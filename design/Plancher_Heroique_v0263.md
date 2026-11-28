@@ -1,5 +1,7 @@
 # Plancher des PV de l'Héroïque (v0.263)
 
+> **Renfort des bonus en v0.264** (décision du porteur, 28 novembre 2026) : troisième choix héroïque à la vague 2 à partir du chapitre 11, et chapitres 11 à 20 recalibrés au-dessus du plancher. Voir `Renfort_Heroique_v0264.md`. Cette fiche décrit la v0.263.
+
 **Statut.** Décisions du porteur du 28 novembre 2026, après la v0.262 :
 
 - **Règle.** Les PV ennemis montent avec la difficulté, mission par mission. L'Héroïque a toujours plus de PV que le Normal, et le Mythique en aura plus que l'Héroïque. Ce sont les bonus qui doivent porter le joueur.

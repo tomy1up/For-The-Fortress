@@ -237,13 +237,22 @@ var heroic_bonus_chapter: int = 0
 ## v0.261 : second choix héroïque après le choix ordinaire des vagues 4 et 8, et valeurs renforcées. Faux pour rejouer un rapport de la v0.260.
 var rules_v261: bool = true
 var heroic_choice: bool = false # vrai pendant le second choix (cartes héroïques seulement)
+## v0.264 : choix héroïque de plus après la vague 2 à partir du chapitre 11 (`Campaign.heroic_offer_waves`). Faux pour rejouer un rapport des v0.261 à v0.263.
+var rules_v264: bool = true
+## Vagues imposées aux choix héroïques, pour les études de renfort des bonus (`HEROIC_WAVES` dans `tools/faction_study.gd`) ; vide en jeu : règle du chapitre.
+var heroic_offer_waves: Array[int] = []
+
+## Vagues dont le choix ordinaire est suivi d'un choix héroïque (règles v0.261 et suivantes).
+func heroic_waves() -> Array[int]:
+	if not heroic_offer_waves.is_empty(): return heroic_offer_waves
+	return Campaign.heroic_offer_waves(heroic_bonus_chapter,rules_v264)
 
 func hv(key: String) -> Variant:
 	return (HEROIC_VALUES if rules_v261 else HEROIC_VALUES_V260)[key]
 
-## Nombre de bonus qu'une partie peut prendre : quatre choix ordinaires, plus deux choix héroïques en Héroïque depuis la v0.261.
+## Nombre de bonus qu'une partie peut prendre : quatre choix ordinaires, plus deux choix héroïques en Héroïque depuis la v0.261 (trois à partir du chapitre 11 depuis la v0.264).
 func max_bonuses() -> int:
-	return bonus_waves().size()+(Campaign.HEROIC_OFFER_WAVES.size() if heroic_bonus_chapter > 0 and rules_v261 else 0)
+	return bonus_waves().size()+(heroic_waves().size() if heroic_bonus_chapter > 0 and rules_v261 else 0)
 const AURA_RADIUS := 4.2 # plus petit rayon qui garantit un voisin sur chacune des 181 cartes de la campagne (distance maximale entre deux emplacements voisins : 4,12)
 const LEGACY_AURA_RADIUS := 3.6
 ## Brûlure des unités à `curse_damage` hors famille du chaman (Pyromancien humain), appliquée depuis la v0.221 (décision du porteur, 16 novembre 2026) ; faux pour rejouer un ancien rapport.
@@ -1406,8 +1415,8 @@ func choose_bonus(code: int) -> bool:
 	_record_action("bonus_choice",{"offered":offered,"chosen":code})
 	if heroic_choice:
 		heroic_choice = false
-	elif rules_v261 and heroic_bonus_chapter > 0 and wave in Campaign.HEROIC_OFFER_WAVES:
-		# Héroïque (v0.261) : après le choix ordinaire des vagues 4 et 8, un second choix entre deux bonus héroïques.
+	elif rules_v261 and heroic_bonus_chapter > 0 and wave in heroic_waves():
+		# Héroïque (v0.261) : après le choix ordinaire des vagues 4 et 8 (et 2 à partir du chapitre 11 depuis la v0.264), un second choix entre deux bonus héroïques.
 		var state_before: String = str(rng.state)
 		var heroic: Array[int] = _draw_heroic_offer([])
 		if not heroic.is_empty():

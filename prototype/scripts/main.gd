@@ -149,8 +149,10 @@ var bonus_body: Panel
 var bonus_impacts: Array[Label] = []
 var bonus_impact_titles: Array[Label] = []
 var bonus_impact_scrollers: Array[ScrollContainer] = []
-var bonus_contexts: Array[String] = ["","","","","",""]
-var bonus_impact_keys: Array[String] = ["","","","","",""]
+## Emplacements de cartes de bonus : trois offres au choix, jusqu'à sept bonus acquis en Héroïque (v0.264).
+const BONUS_SLOTS := 8
+var bonus_contexts: Array[String] = ["","","","","","","",""]
+var bonus_impact_keys: Array[String] = ["","","","","","","",""]
 var bonus_title: Label
 var bonus_subtitle: Label
 var bonus_names: Array[Label] = []
@@ -1072,7 +1074,7 @@ func _sync_countdown() -> void:
 func _prepare_campaign_capture(state: String) -> void:
 	# Référence financée au budget normal ; même politique que test_campaign.gd.
 	model.rng.seed = 42
-	# --capture-heroic (v0.261, contrôle seulement) : partie à bonus héroïques du chapitre 20 (second choix aux vagues 4 et 8).
+	# --capture-heroic (v0.261, contrôle seulement) : partie à bonus héroïques du chapitre 20 (choix héroïques aux vagues 2, 4 et 8 depuis la v0.264).
 	var heroic: bool = "--capture-heroic" in OS.get_cmdline_user_args()
 	if heroic: model.heroic_bonus_chapter = 20
 	model.buy(0,model.faction*3)
@@ -1092,7 +1094,7 @@ func _prepare_campaign_capture(state: String) -> void:
 			model.advance(5)
 			return
 		model.advance(300)
-		if state == "bonus" and wave == (Model.Campaign.HEROIC_OFFER_WAVES[0] if heroic else model.bonus_waves()[0]):
+		if state == "bonus" and wave == (model.heroic_waves()[0] if heroic else model.bonus_waves()[0]):
 			if heroic and model.phase == "bonus": model.choose_bonus(model.bonus_offer[0]) # second choix héroïque affiché
 			return
 		if model.phase == "defeat": return
@@ -1480,8 +1482,8 @@ func _build_run_summary(screen: Control) -> void:
 	for index in range(6):
 		summary_army.append(_label(summary_wave_content,"",Vector2(24,472+16*index),Vector2(610,18),12,Color("bbcbbf")))
 		summary_army[-1].size.y = 18
-	for index in range(4):
-		summary_bonuses.append(_label(summary_wave_content,"",Vector2(650,472+25*index),Vector2(298,24),13,Color("bbcbbf")))
+	for index in range(8): # deux colonnes au-delà de quatre bonus (Héroïque : jusqu'à sept depuis la v0.264)
+		summary_bonuses.append(_label(summary_wave_content,"",Vector2(650,472+25*(index%4)),Vector2(298,24),13,Color("bbcbbf")))
 		summary_bonuses[-1].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	summary_wave_arrivals = _label(summary_wave_content,"",Vector2(24,574),Vector2(924,20),13,Color("cdb47e"))
 	summary_wave_arrivals.size.y = 20
@@ -1653,7 +1655,7 @@ func _select_summary_wave(number: int) -> void:
 			var unit: Dictionary = model.defenders[slot].duplicate(true);unit.slot = slot;army.append(unit)
 	var lines: Array[String] = _army_description(army)
 	for index in range(summary_army.size()): summary_army[index].text = lines[index] if index < lines.size() else "Aucun défenseur" if index == 0 else ""
-	for index in range(summary_bonuses.size()): summary_bonuses[index].text = Model.Campaign.BONUSES[bonuses[index]].name if index < bonuses.size() else "Aucun bonus" if index == 0 else ""
+	_fill_summary_bonuses(bonuses)
 
 func _populate_performance() -> void:
 	performance_rows = RunReport.performance(model)
@@ -1795,8 +1797,19 @@ func _populate_run_summary() -> void:
 			army.append(unit)
 	var lines: Array[String] = _army_description(army)
 	for index in range(summary_army.size()): summary_army[index].text = lines[index] if index < lines.size() else "Aucun défenseur" if index == 0 else ""
+	_fill_summary_bonuses(model.bonuses)
+
+## Bonus du bilan : une colonne jusqu'à quatre bonus ; au-delà (Héroïque), deux colonnes de quatre, noms abrégés si besoin.
+func _fill_summary_bonuses(codes: Array) -> void:
+	var two_columns: bool = codes.size() > 4
 	for index in range(summary_bonuses.size()):
-		summary_bonuses[index].text = Model.Campaign.BONUSES[model.bonuses[index]].name if index < model.bonuses.size() else "Aucun bonus" if index == 0 else ""
+		var label: Label = summary_bonuses[index]
+		label.position = Vector2(650+(index/4)*152 if two_columns else 650,472+25*(index%4))
+		label.size = Vector2(146 if two_columns else 298,24)
+		label.autowrap_mode = TextServer.AUTOWRAP_OFF if two_columns else TextServer.AUTOWRAP_WORD_SMART
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if two_columns else TextServer.OVERRUN_NO_TRIMMING
+		label.add_theme_font_size_override("font_size",12 if two_columns else 13)
+		label.text = Model.Campaign.BONUSES[codes[index]].name if index < codes.size() else "Aucun bonus" if index == 0 else ""
 
 func _build_enemy_inspector(screen: Control) -> void:
 	enemy_prompt = _label(screen,"Survolez un ennemi pour l’inspecter.",Vector2(946,96),Vector2(310,22),12,Color("aabbb0"))
@@ -2551,8 +2564,8 @@ func _reset() -> void:
 	purchase_quiet_rect = Rect2()
 	breach_remaining = 0.0
 	map_view.breach_feedback = {}
-	bonus_contexts.assign(["","","","","",""])
-	bonus_impact_keys.assign(["","","","","",""])
+	bonus_contexts.assign(["","","","","","","",""])
+	bonus_impact_keys.assign(["","","","","","","",""])
 	bonus_detail_index = -1
 	bonus_view_context = ""
 	for scroll in bonus_impact_scrollers: scroll.scroll_vertical = 0
@@ -3053,8 +3066,9 @@ func _build_bonus_selector(screen: Control) -> void:
 	bonus_title = _label(panel,"",Vector2(28,24),Vector2(1024,40),26,Color("e0dbbf"))
 	bonus_subtitle = _label(panel,"",Vector2(28,78),Vector2(1024,46),15,Color("aabbb0"))
 	bonus_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# Six emplacements : trois offres au choix, jusqu'à six bonus acquis (quatre choix par partie depuis la v0.232, plus deux choix héroïques en Héroïque depuis la v0.261).
-	for index in range(6):
+	# Huit emplacements : trois offres au choix, jusqu'à sept bonus acquis (quatre choix par partie depuis la v0.232, plus deux choix héroïques en Héroïque depuis la v0.261,
+	# trois à partir du chapitre 11 depuis la v0.264).
+	for index in range(BONUS_SLOTS):
 		var x: int = 28+index*348
 		bonus_cards.append(_panel(panel,Rect2(x,126,328,464)))
 		bonus_names.append(_label(panel,"",Vector2(x,148),Vector2(328,54),18,Color("e0dbbf")))
@@ -3148,17 +3162,19 @@ func _update_bonus_panel() -> void:
 	bonus_subtitle.text = "Règle complète et effet sur votre défense." if detailed and choosing else "Ce bonus reste actif pour cette partie." if detailed else "Vague %d terminée · Prenez votre temps. Après le choix : 30 s de préparation." % model.wave if choosing else "Aucun bonus acquis." if entries.is_empty() else "Actifs jusqu’à la fin de cette partie."
 	# Le choix suspend le combat ; recalculer uniquement si une donnée d’aperçu change.
 	var impact_key: String = JSON.stringify([model.faction,model.wave,model.bonus_offer,model.bonuses,model.defenders,model.gold,model.fortress_hp,model.max_hp,model.synergies_enabled]) if choosing else ""
-	# Quatre bonus acquis : cartes plus étroites pour tenir sur une ligne ; cinq ou six (Héroïque, v0.261) : deux rangées de trois ; sinon trois colonnes.
+	# Quatre bonus acquis : cartes plus étroites pour tenir sur une ligne ; cinq ou six (Héroïque, v0.261) : deux rangées de trois ;
+	# sept ou huit (Héroïque, chapitres 11 à 20, v0.264) : deux rangées de quatre cartes étroites ; sinon trois colonnes.
 	var two_rows: bool = not choosing and entries.size() > 4
-	var four_columns: bool = not choosing and entries.size() == 4
+	var four_columns: bool = not choosing and (entries.size() == 4 or entries.size() > 6)
+	var columns: int = 4 if four_columns else 3
 	var step: int = 262 if four_columns else 348
 	var card_width: int = 246 if four_columns else 328
 	if two_rows:
 		bonus_body.position.y = 95
 		bonus_body.size.y = 610
-	for index in range(6):
-		var x: int = 28+(index%3 if two_rows else index)*step
-		var dy: int = (index/3)*246 if two_rows else 0
+	for index in range(BONUS_SLOTS):
+		var x: int = 28+(index%columns if two_rows else index)*step
+		var dy: int = (index/columns)*246 if two_rows else 0
 		var inner: int = card_width-36
 		var listed: bool = index < entries.size() and not detailed
 		var selected_detail: bool = detailed and index == bonus_detail_index
@@ -3168,7 +3184,7 @@ func _update_bonus_panel() -> void:
 		bonus_names[index].visible = listed
 		bonus_names[index].position = Vector2(x+18,148+dy)
 		bonus_names[index].size = Vector2(inner,56)
-		bonus_names[index].add_theme_font_size_override("font_size",20)
+		bonus_names[index].add_theme_font_size_override("font_size",17 if four_columns else 20) # cartes étroites : un nom long tient sur une ligne
 		var rarity: String = Model.Campaign.bonus_rarity(entries[index]) if index < entries.size() else ""
 		bonus_names[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
 		bonus_rarity_labels[index].visible = listed and rarity in ["rare","epic","heroic"]

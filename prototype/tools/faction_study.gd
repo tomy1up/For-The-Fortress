@@ -55,6 +55,10 @@ func play(mission: int, faction: int, tree: int, types: Array, auxiliary: int = 
 	m.configure_wave_reinforcements(Catalogue.wave_reinforcements(mission,faction) if OS.get_environment("REINFORCE") == "" else _reinforcements_from_env())
 	if OS.get_environment("HEROIC") == "1":
 		m.configure_heroic_bonuses((mission-1)/Catalogue.CHAPTER_SIZE+1) # bonus héroïques (v0.260)
+		# HEROIC_WAVES=4,6,8 : vagues des choix héroïques essayées (renfort des bonus, après la v0.263) ; 4 et 8 par défaut.
+		if OS.get_environment("HEROIC_WAVES") != "":
+			m.heroic_offer_waves.clear()
+			for part in OS.get_environment("HEROIC_WAVES").split(","): m.heroic_offer_waves.append(int(part))
 		m.configure_recalled_affix(Catalogue.recalled_affix(mission,1))
 		m.configure_recalled_attackers(Catalogue.recalled_attackers(mission,1))
 	if auxiliary >= 0: m.configure_auxiliary(auxiliary)
