@@ -10,7 +10,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Icônes des 12 traits de champions mutants (Héroïque)** — Planche de pictogrammes à 11 px et aura segmentée. Les douze traits ont été contrôlés dans les deux factions sur v0.263. Validé par le porteur le 28 novembre 2026. À intégrer par Claude Code. [Planche et captures](design/Visuels_Champions_Heroiques.md).
 
-- [ ] **Bouquetin des crêtes (Ardoises, missions 31 à 40)** — Marche et mort, `enemy.neutral.ibex`, taille 1,05. Il charge sous 50 % de ses PV : une pose de course serait un plus. Silhouette provisoire teintée. [Fiche](design/Attaquants_par_biome_v0246.md).
+- [ ] **Bouquetin des crêtes (Ardoises, missions 31 à 40)** — Pose fixe dessinée et contrôlée en combat dans les deux factions, en attente d’avis. Restent la marche, la charge et la mort pour `enemy.neutral.ibex`. [Fiche et captures](design/Visuels_Bouquetin_Cretes.md).
 
 - [ ] **Golem de magma et Braise (Volcan, missions 71 à 80)** — Marche et mort, `enemy.neutral.magma_golem` (taille 1,45) et `enemy.neutral.ember` (taille 0,55). Le golem éclate en deux Braises à sa mort. Silhouettes provisoires teintées. [Fiche](design/Attaquants_par_biome_v0246.md).
 
