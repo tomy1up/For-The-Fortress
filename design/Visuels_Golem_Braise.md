@@ -90,3 +90,16 @@ Pour le branchement après validation, charger effect.magma_golem_burst/death à
 - [Éclatement et naissance côté Horde](essais/golem_eclatement_v0270/Golem_eclatement_horde.gif)
 
 Éclatement validé dans sa version actuelle par le porteur le 28 novembre 2026 (f70b7100).
+
+## Extinction de la Braise
+
+La dernière posture s’efface en 0,07 s. La flamme se replie au point d’appui, puis les fragments de basalte se posent et se dissipent avec la poussière. Le signal dure 0,30 s. La planche effect.ember_extinction/death compte 24 poses de 96 × 76 px, avec une ancre (48, 52) et une hauteur d’affichage de 38 px. Au branchement, jouer l’effet à l’impact visuel et remplacer les particules génériques pour la Braise.
+
+Dans la copie d’essai, les éliminations à 16 px et 65 ms au plus partagent un effet centré sur leurs appuis, agrandi de 14 % par Braise supplémentaire jusqu’à trois. Un survivant poursuit sa course. Le chevauchement des deux sprites avant l’impact reste visible lorsqu’ils sont groupés.
+
+192 captures de la vague 4 sur la v0.270. Une Braise éliminée à la fois dans la mission 74, les deux ensemble dans la mission 71, Alliance et Horde. Éliminations déclenchées dans le moteur pour les prises. L’essai vérifie le nombre de survivants et un seul effet par séquence. Validateur à zéro problème sur 81 dossiers et 1 310 contrôles ciblés réussis.
+
+- [Extinction côté Alliance](essais/braise_extinction_v0270/Braise_extinction_alliance.gif)
+- [Extinction côté Horde](essais/braise_extinction_v0270/Braise_extinction_horde.gif)
+
+Extinction proposée à la validation du porteur.
