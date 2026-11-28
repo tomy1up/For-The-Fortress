@@ -1,5 +1,15 @@
 # For the Fortress!
 
+**Prototype v0.269**. Héroïque : laurier pour chaque chapitre héroïque terminé, et unité héroïque unique en fin d'Héroïque (Paladin du Rempart, Seigneur de guerre). [Notes](design/essais/v0269_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.269).
+
+**Prototype v0.268**. Héroïque : les PO servent à une amélioration héroïque des unités de boutique déjà achetées (+30 % de dégâts en Héroïque, au prix de l'achat). [Notes](design/essais/v0268_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.268).
+
+**Prototype v0.267**. Héroïque : l'écran de campagne annonce les traits possibles des champions, les bonus héroïques débloqués et les nouveautés de chaque chapitre, avec une fiche détaillée. [Notes](design/essais/v0267_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.267).
+
+**Prototype v0.266**. Héroïque : PV des chapitres 1 à 10 affinés sur six tirages ; 184 réglages sur 200 dans la cible en moyenne sur neuf tirages, marge moyenne 52 % (Alliance) et 56 % (Horde). [Notes](design/essais/v0266_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.266).
+
+**Prototype v0.265**. Visuels validés : Cor d'alarme animé (cor, éclats, boucliers), pictogrammes et aura des champions de l'Héroïque, Bouquetin des crêtes dessiné (silhouette, marche, charge, élimination). [Notes](design/essais/v0265_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.265).
+
 **Prototype v0.264**. Héroïque : à partir du chapitre 11, un troisième choix de bonus héroïque à la vague 2 (sept bonus par partie), et PV des chapitres 11 à 20 recalibrés au-dessus du Normal. [Notes](design/essais/v0264_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.264).
 
 **Prototype v0.263**. Héroïque : toujours plus de PV ennemis que le Normal, au moins + 5 % (149 réglages relevés aux chapitres 10 à 20). [Notes](design/essais/v0263_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.263).

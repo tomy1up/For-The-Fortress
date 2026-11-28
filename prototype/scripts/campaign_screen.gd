@@ -2,12 +2,14 @@ extends ColorRect
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 const DecorArt = preload("res://scripts/decor_art.gd")
 const Scout = preload("res://scripts/mission_scout.gd")
+const Overview = preload("res://scripts/heroic_overview.gd")
 const Maps = preload("res://scripts/map_definition.gd")
 const MarshArt = preload("res://scripts/marsh_art.gd")
 const Drowned = preload("res://scripts/drowned_encounters.gd")
 const Campaign = preload("res://scripts/campaign_data.gd")
 const Attackers = preload("res://scripts/biome_attackers.gd")
 const Champions = preload("res://scripts/champions.gd")
+const ShopCatalogue = preload("res://scripts/shop_catalogue.gd")
 signal mission_requested(id: String)
 signal talents_requested(faction: int)
 signal shop_requested(faction: int)
@@ -75,6 +77,24 @@ class TerrainPreview extends Control:
 	func _background() -> StyleBoxFlat:
 		var box := StyleBoxFlat.new();box.bg_color = Color("0c1d17");box.set_corner_radius_all(6);return box
 
+## Laurier d'un chapitre héroïque terminé (v0.269, choix du porteur du 28 novembre 2026) : deux branches dorées, dessinées par le code en attendant l'icône de Codex.
+class LaurelBadge extends Control:
+	func _draw() -> void:
+		var gold := Color("e5c779")
+		var center: Vector2 = size/2.0+Vector2(0,1)
+		var radius: float = minf(size.x,size.y)*0.40
+		draw_arc(center,radius,PI*0.62,PI*1.38,12,gold,1.4,true)
+		draw_arc(center,radius,-PI*0.38,PI*0.38,12,gold,1.4,true)
+		for step in range(4):
+			var t: float = 0.70+0.22*step
+			for angle in [PI*t,PI*(1.0-t)]:
+				var point: Vector2 = center+Vector2(cos(angle),sin(angle))*radius
+				var outward: Vector2 = (point-center).normalized()
+				var tangent: Vector2 = Vector2(-outward.y,outward.x)*(1.0 if angle > PI*0.5 and angle < PI*1.5 else -1.0)
+				var tip: Vector2 = point+outward*2.2-tangent*2.6
+				draw_colored_polygon(PackedVector2Array([point-tangent*1.2,tip,point+outward*0.6+tangent*1.0]),gold)
+		draw_circle(center+Vector2(0,radius),1.6,gold,true,-1,true)
+
 class PathDrawing extends Control:
 	var points: Array[Vector2] = []
 	var completed: Array[bool] = []
@@ -105,6 +125,17 @@ class MissionNode extends Button:
 			draw_rect(Rect2(34,2,8,6),Color("9ba89f"),false,1.5)
 
 var scout: ColorRect
+## Encart « Héroïque · chapitre N » (v0.267, choix du porteur du 28 novembre 2026) : à droite du chemin des missions, dans l'onglet Héroïque seulement.
+var heroic_box: Panel
+var heroic_title: Label
+var heroic_laurel: Control # laurier de l'encart quand le chapitre héroïque est terminé (v0.269)
+var chapter_laurels: Array[Control] = [] # lauriers de la liste des chapitres, onglet Héroïque seulement (v0.269)
+var heroic_traits_label: Label
+var heroic_icons: Array[TextureRect] = []
+var heroic_bonus_label: Label
+var heroic_news: Label
+var heroic_button: Button
+var overview: ColorRect
 var scout_button: Button
 var shop_button: Button
 var shop_note: Label
@@ -186,6 +217,8 @@ func _ready() -> void:
 		var button := Button.new();button.custom_minimum_size = Vector2(172,34);button.add_theme_font_size_override("font_size",14)
 		style(button,Color("142f24"),Color("394e40"));button.pressed.connect(_chapter.bind(number))
 		list.add_child(button);chapter_buttons.append(button)
+		var laurel := LaurelBadge.new();laurel.position = Vector2(153,9);laurel.size = Vector2(16,16);laurel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		laurel.visible = false;button.add_child(laurel);chapter_laurels.append(laurel)
 	chapter_label = label_at(self,"",Rect2(292,132,508,32),22)
 	label_at(self,"✓ Réussie · Cadenas : verrouillée · Pointillés : à venir",Rect2(292,170,508,22),12,Color("aabeb0"))
 	path_drawing = PathDrawing.new();path_drawing.position = Vector2(292,200);path_drawing.size = Vector2(508,478)
@@ -212,11 +245,25 @@ func _ready() -> void:
 	footer = label_at(self,"",Rect2(646,744,602,42),13,Color("91a799"))
 	scout_button = button_at("Voir les ennemis",Rect2(1080,134,148,30),_scout)
 	scout = Scout.new();add_child(scout);scout.closed.connect(_scout_closed)
+	heroic_box = Panel.new();heroic_box.position = Vector2(616,204);heroic_box.size = Vector2(200,300);heroic_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var heroic_style := StyleBoxFlat.new();heroic_style.bg_color = Color("142f24");heroic_style.border_color = Color("6b5a35");heroic_style.set_border_width_all(1);heroic_style.set_corner_radius_all(8)
+	heroic_box.add_theme_stylebox_override("panel",heroic_style);add_child(heroic_box)
+	heroic_title = label_at(self,"",Rect2(628,212,180,22),15,Color("f2a65a"))
+	heroic_laurel = LaurelBadge.new();heroic_laurel.position = Vector2(792,211);heroic_laurel.size = Vector2(20,20);heroic_laurel.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(heroic_laurel)
+	heroic_traits_label = label_at(self,"Champions possibles",Rect2(628,238,180,18),12,Color("aabeb0"))
+	for index in range(Champions.TRAITS.size()):
+		var icon := TextureRect.new();icon.position = Vector2(628+(index%6)*28,258+(index/6)*28);icon.size = Vector2(22,22)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE;icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST;add_child(icon);heroic_icons.append(icon)
+	heroic_bonus_label = label_at(self,"",Rect2(628,316,180,18),12,Color("aabeb0"))
+	heroic_news = label_at(self,"",Rect2(628,338,180,120),12,Color("e5c779"))
+	heroic_button = button_at("Voir le détail",Rect2(628,462,176,30),_heroic_detail);heroic_button.add_theme_font_size_override("font_size",14)
+	overview = Overview.new();add_child(overview);overview.closed.connect(_overview_closed)
 	hide()
 
 func open(for_profile: RefCounted, for_faction: int, for_chapter: int = 0) -> void:
 	if for_faction not in [0,1]: return
 	if scout.visible: scout.close()
+	if overview.visible: overview.close()
 	profile = for_profile;faction = for_faction;chapter = clampi(for_chapter,1,Catalogue.CHAPTER_COUNT);selected = 0
 	if for_chapter == 0:
 		var number: int = Catalogue.suggested_mission(profile.campaign_status(faction,difficulty) if profile != null else {})
@@ -225,23 +272,27 @@ func open(for_profile: RefCounted, for_faction: int, for_chapter: int = 0) -> vo
 
 func close() -> void:
 	if scout.visible: scout.close()
+	if overview.visible: overview.close()
 	var was_visible: bool = visible;hide()
 	if was_visible: closed.emit()
 
 func initial_focus() -> Button:
 	if scout.visible: return scout.wave_filter if scout.wave_filter.has_focus() else scout.close_button
+	if overview.visible: return overview.close_button
 	return start_button if not start_button.disabled else nodes[selected]
 
 func set_overlay_blocked(value: bool) -> void:
-	value = value or scout.visible
+	value = value or scout.visible or overview.visible
 	if overlay_blocked == value: return
 	overlay_blocked = value
-	for button in chapter_buttons+nodes+difficulty_buttons+[start_button,talents_button,shop_button,scout_button,back_button]:
+	for button in chapter_buttons+nodes+difficulty_buttons+[start_button,talents_button,shop_button,scout_button,back_button,heroic_button]:
 		button.focus_mode = Control.FOCUS_NONE if value else Control.FOCUS_ALL
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if scout.visible:
 		scout._unhandled_key_input(event);return
+	if overview.visible:
+		overview._unhandled_key_input(event);return
 	if visible and not overlay_blocked and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		close();get_viewport().set_input_as_handled()
 
@@ -290,6 +341,7 @@ func refresh() -> void:
 	if profile != null:
 		var extra: Dictionary = profile.Shop.card(profile.data.banks[faction].shop_selected)
 		shop_note.text = "Trois types habituels + option boutique : "+("indisponible" if profile.blocked else "aucune" if extra.is_empty() else extra.name)+" · Choix fixé pendant la mission."
+		if not extra.is_empty() and not profile.blocked and profile.heroic_upgraded(faction,extra.id): shop_note.text += " Amélioration héroïque : +30 % de dégâts en Héroïque."
 	statuses = profile.campaign_statuses(faction) if profile != null else []
 	status = statuses[difficulty] if not statuses.is_empty() else {}
 	var camp: String = "Alliance" if faction == 0 else "Horde"
@@ -320,12 +372,15 @@ func refresh() -> void:
 		chapter_buttons[index].text = "Chapitre %d · %s" % [index+1,detail]
 		style(chapter_buttons[index],Color("254434") if chapter == index+1 else Color("142f24"),Color("d8c481") if chapter == index+1 else Color("394e40"))
 	chapter_label.text = "Chapitre %d · Missions %d–%d" % [chapter,(chapter-1)*10+1,chapter*10]
+	for index in range(chapter_laurels.size()): chapter_laurels[index].visible = heroic_chapter_done(index+1)
+	if difficulty == Catalogue.HEROIC and not status.is_empty() and Catalogue.difficulty_open(difficulty,statuses):
+		progress_label.text += " · Chapitres héroïques : %d/%d" % [heroic_chapters_done(),Catalogue.CHAPTER_COUNT]
 	talents_button.disabled = profile == null
 	footer.text = "Prototype · %d missions jouables sur %d prévues. Les autres contenus sont à venir." % [Catalogue.available_count(),Catalogue.TOTAL_MISSIONS]
 	if profile != null:
 		if not profile.error.is_empty(): footer.text = profile.error
 		elif not profile.migration_notice.is_empty(): footer.text = profile.migration_notice
-	_refresh_nodes();_refresh_detail()
+	_refresh_nodes();_refresh_detail();_refresh_heroic_box()
 	if not chapter_reveal_pending:
 		chapter_reveal_pending = true;_reveal_chapter.call_deferred()
 
@@ -474,6 +529,49 @@ func _talents() -> void:
 
 func _shop() -> void:
 	if not overlay_blocked and visible and profile != null: shop_requested.emit(faction)
+
+## Chapitre héroïque terminé (10 missions sur 10) dans l'onglet Héroïque : laurier (v0.269).
+func heroic_chapter_done(number: int) -> bool:
+	return difficulty == Catalogue.HEROIC and not status.is_empty() and number >= 1 and number <= status.chapters.size() and int(status.chapters[number-1]) >= Catalogue.CHAPTER_SIZE
+
+func heroic_chapters_done() -> int:
+	var count: int = 0
+	for number in range(1,Catalogue.CHAPTER_COUNT+1):
+		if heroic_chapter_done(number): count += 1
+	return count
+
+## Encart de l'onglet Héroïque : pictogrammes des traits possibles, nombre de bonus héroïques débloqués, nouveautés du chapitre.
+func _refresh_heroic_box() -> void:
+	var heroic: bool = difficulty == Catalogue.HEROIC
+	for control in [heroic_box,heroic_title,heroic_traits_label,heroic_bonus_label,heroic_news,heroic_button]: control.visible = heroic
+	heroic_laurel.visible = heroic and heroic_chapter_done(chapter)
+	var traits: Array[String] = Champions.traits_for(chapter)
+	for index in range(heroic_icons.size()):
+		heroic_icons[index].visible = heroic and index < traits.size()
+		if not heroic_icons[index].visible: continue
+		heroic_icons[index].texture = Overview.trait_icon(traits[index])
+		heroic_icons[index].tooltip_text = "%s : %s" % [Champions.NAMES[traits[index]],Champions.RULES[traits[index]]]
+	if not heroic: return
+	heroic_title.text = "Héroïque · chapitre %d" % chapter
+	var unlocked: int = Campaign.heroic_bonuses_for(chapter).size()
+	heroic_bonus_label.text = "Bonus héroïques : %d sur %d" % [unlocked,Campaign.HEROIC_COUNT]
+	var lines: Array[String] = []
+	if heroic_chapter_done(chapter): lines.append("Chapitre terminé : laurier obtenu.")
+	for id in Overview.new_traits(chapter): lines.append("Nouveau trait : %s" % Champions.NAMES[id])
+	for code in Overview.new_bonuses(chapter): lines.append("Nouveau bonus : %s" % Campaign.BONUSES[code].name)
+	lines.append_array(Overview.chapter_news(chapter))
+	if chapter == Catalogue.CHAPTER_COUNT: # récompense de fin d'Héroïque (v0.269)
+		var hero: Dictionary = ShopCatalogue.heroic_unit_for(faction)
+		lines.append(("Unité héroïque débloquée : %s." if profile != null and profile.heroic_unit_unlocked(faction) else "Les 20 chapitres débloquent l'unité héroïque : %s.") % hero.get("name",""))
+	heroic_news.text = "\n".join(lines) if not lines.is_empty() else "Pas de nouveauté dans ce chapitre."
+
+func _heroic_detail() -> void:
+	if overlay_blocked or not visible or difficulty != Catalogue.HEROIC: return
+	if overview.open(chapter,faction): set_overlay_blocked(true)
+
+func _overview_closed() -> void:
+	set_overlay_blocked(false)
+	if visible: heroic_button.grab_focus()
 
 func _scout() -> void:
 	if overlay_blocked or not visible or scout_button.disabled: return

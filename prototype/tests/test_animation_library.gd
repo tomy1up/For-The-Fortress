@@ -26,13 +26,34 @@ func run_checks() -> void:
 	print("ANIMATION_LIBRARY_TESTS checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)
 
-## Marches de la Tortue et de l'Ours (v0.247) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre, attaquants provisoires inchangés.
+## Marches de la Tortue et de l'Ours (v0.247), puis du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre, attaquants provisoires inchangés.
 func verify_route_tilted_walkers() -> void:
 	var turtle: Dictionary = Library.spec_for("enemy.neutral.turtle")
 	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
 	check(not turtle.is_empty() and int(turtle.animations.walk.frames) == 60 and float(turtle.animations.walk.stride) == 13.0 and float(turtle.display_height) == 39.0,"Tortue : 60 images, foulée 13, hauteur 39")
 	check(not bear.is_empty() and int(bear.animations.walk.frames) == 60 and int(bear.animations.walk_up.frames) == 60 and float(bear.animations.walk.stride) == 19.0 and float(bear.display_height) == 49.0,"Ours : deux planches de 60 images, foulée 19, hauteur 49")
-	for id in ["enemy.neutral.turtle","enemy.neutral.bear"]:
+	var ibex: Dictionary = Library.spec_for("enemy.neutral.ibex") # Bouquetin des crêtes (lot Codex 6b9c4c9b, validé le 28 novembre 2026, branché en v0.265)
+	check(not ibex.is_empty() and int(ibex.animations.walk.frames) == 60 and int(ibex.animations.walk_up.frames) == 60 and float(ibex.animations.walk.stride) == 16.0 and float(ibex.display_height) == 51.0 and Vector2(float(ibex.foot[0]),float(ibex.foot[1])) == Vector2(50,106),"Bouquetin : deux planches de 60 images, foulée 16, hauteur 51, ancre (50 ; 106)")
+	check(Library.enemy_state(ibex,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(ibex,{"direction":Vector2(2,1).normalized()}) == "walk","Bouquetin : vue montante sur un trajet qui monte")
+	# Charge du Bouquetin (lot Codex 3fd547c7, branché en v0.265) : quatre degrés de posture, mêmes réglages que la marche.
+	for degree in range(1,5):
+		var charge: Dictionary = Library.spec_for("enemy.neutral.ibex.charge_%d" % degree)
+		check(not charge.is_empty() and int(charge.animations.walk.frames) == 60 and int(charge.animations.walk_up.frames) == 60 and float(charge.animations.walk.stride) == 16.0 and float(charge.display_height) == 51.0 and Vector2(float(charge.foot[0]),float(charge.foot[1])) == Vector2(50,106) and Library.texture_for("enemy.neutral.ibex.charge_%d" % degree,charge.animations.walk_up) != null,"Charge du Bouquetin, degré %d : deux planches de 60 images, réglages de la marche" % degree)
+	var charging: Dictionary = {"charged":true,"boost_start":10.0,"boost_until":12.0,"boost_rate":Model.Attackers.CHARGE_RATE}
+	check(View.ibex_charge_degree(charging,10.0) == 0 and View.ibex_charge_degree(charging,10.28) == 4 and View.ibex_charge_degree(charging,11.0) == 4 and View.ibex_charge_degree(charging,11.95) == 0,"Charge : montée en 0,28 s, retour dans les 0,33 dernières secondes")
+	check(View.ibex_charge_degree(charging,10.14) in [2,3] and View.ibex_charge_effort(charging,11.835) > 0.3 and View.ibex_charge_effort(charging,11.835) < 0.7,"Charge : degrés intermédiaires pendant les raccords")
+	var galvanized: Dictionary = charging.duplicate();galvanized.boost_rate = 0.3
+	check(View.ibex_charge_effort({"boost_start":10.0,"boost_until":12.0,"boost_rate":Model.Attackers.CHARGE_RATE},11.0) == 0.0 and View.ibex_charge_effort(galvanized,11.0) == 0.0 and View.ibex_charge_effort({"charged":true},11.0) == 0.0,"Charge : seulement la charge propre au Bouquetin")
+	# Élimination du Bouquetin (lot Codex 9ce24ce7, branché en v0.265) : poussière de 15 images sur 0,25 s ; posture de charge figée à l'élimination.
+	var dust: Dictionary = Library.spec_for(View.IBEX_DUST_ID)
+	check(not dust.is_empty() and int(dust.animations.death.frames) == 15 and float(dust.animations.death.duration) == 0.25 and Library.texture_for(View.IBEX_DUST_ID,dust.animations.death) != null and Library.death_state(Library.spec_for("enemy.neutral.ibex"),Vector2.RIGHT) == "","Bouquetin : poussière d'élimination, la silhouette garde sa dernière posture")
+	var frozen: Dictionary = charging.duplicate();frozen.charge_time = 11.0
+	check(View.ibex_charge_degree(frozen,float(frozen.charge_time)) == 4 and View.ibex_charge_degree(frozen,11.99) == 0,"Charge : degré figé à l'instant de l'élimination")
+	var ibex_model := Model.new(true,Model.Maps.for_id("valley_ford"));ibex_model.select_faction(0)
+	var victim: Dictionary = Model.make_enemy(7,Model.Attackers.IBEX,0.0,0,100);victim.distance = 3.0;victim.charged = true;victim.boost_start = 0.0;victim.boost_until = 2.0;victim.boost_rate = Model.Attackers.CHARGE_RATE
+	ibex_model.enemies.append(victim);ibex_model._apply_damage({7:10000.0})
+	check(ibex_model.elimination_events.size() == 1 and ibex_model.elimination_events[0].get("charged",false) and float(ibex_model.elimination_events[0].boost_until) == 2.0,"Élimination en charge : début et fin du bonus gardés pour figer la posture")
+	for id in ["enemy.neutral.turtle","enemy.neutral.bear","enemy.neutral.ibex"]:
 		check(Library.texture_for(id,Library.spec_for(id).animations.walk) != null,"Planche de marche chargée : %s" % id)
 		check(id in View.ROUTE_TILTED_WALKERS,"Inclinaison active : %s" % id)
 	check(Library.enemy_state(bear,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(bear,{"direction":Vector2(2,1).normalized()}) == "walk","Ours : vue montante sur un trajet qui monte")

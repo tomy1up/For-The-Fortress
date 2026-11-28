@@ -10,8 +10,9 @@ const TEXTURES: Dictionary = {
 	"enemy.neutral.bear": preload("res://assets/enemies/rosters/neutres_v001.png"),
 	"enemy.neutral.eagle": preload("res://assets/enemies/rosters/aigle_des_cimes_v001.png"),
 	"enemy.neutral.revenant": preload("res://assets/enemies/rosters/revenant_v001.png"),
-	# Attaquants de la v0.246 : silhouettes existantes teintées (PLACEHOLDER_TINTS), en attendant les dessins de Codex.
-	"enemy.neutral.ibex": preload("res://assets/enemies/rosters/neutres_v001.png"),
+	# Bouquetin des crêtes : silhouette fixe de Codex (lot f3c95498, validée par le porteur le 28 novembre 2026), même ressource pour les deux factions.
+	"enemy.neutral.ibex": preload("res://assets/enemies/rosters/bouquetin_des_cretes_v001.png"),
+	# Autres attaquants de la v0.246 : silhouettes existantes teintées (PLACEHOLDER_TINTS), en attendant les dessins de Codex.
 	"enemy.neutral.magma_golem": preload("res://assets/enemies/rosters/horde_v003.png"),
 	"enemy.neutral.ember": preload("res://assets/enemies/rosters/neutres_v001.png"),
 	"enemy.neutral.scorpion": preload("res://assets/enemies/rosters/tortue_gardienne_v001.png"),
@@ -38,7 +39,7 @@ const FRAMES: Dictionary = {
 	"enemy.neutral.bear": {"source":Rect2(1412,100,741,553),"foot":Vector2(1758.409,653),"height":34.0},
 	"enemy.neutral.eagle": {"source":Rect2(0,0,336,256),"foot":Vector2(179,234),"height":52.0},
 	"enemy.neutral.revenant": {"source":Rect2(0,0,372,354),"foot":Vector2(170,327),"height":45.5},
-	"enemy.neutral.ibex": {"source":Rect2(742,198,618,452),"foot":Vector2(1026.745,650),"height":34.0},
+	"enemy.neutral.ibex": {"source":Rect2(0,0,526,560),"foot":Vector2(154,560),"height":36.9},
 	"enemy.neutral.magma_golem": {"source":Rect2(866,200,370,399),"foot":Vector2(1045.418,599),"height":34.0},
 	"enemy.neutral.ember": {"source":Rect2(27,208,633,437),"foot":Vector2(354.164,645),"height":34.0},
 	"enemy.neutral.scorpion": {"source":Rect2(90,265,1075,732),"foot":Vector2(650,997),"height":34.0},
@@ -59,7 +60,6 @@ const FRAMES: Dictionary = {
 }
 ## Teintes des silhouettes provisoires : elles distinguent les nouveaux attaquants jusqu'à leurs dessins.
 const PLACEHOLDER_TINTS: Dictionary = {
-	"enemy.neutral.ibex":Color(0.62,0.74,1.0),
 	"enemy.neutral.magma_golem":Color(1.0,0.48,0.26),
 	"enemy.neutral.ember":Color(1.0,0.62,0.18),
 	"enemy.neutral.scorpion":Color(1.0,0.88,0.22),

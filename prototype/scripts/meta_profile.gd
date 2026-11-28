@@ -5,6 +5,7 @@ const Codec = preload("res://scripts/profile_codec.gd")
 const Missions = preload("res://scripts/mission_progress.gd")
 const Experience = preload("res://scripts/talent_experience.gd")
 const Shop = preload("res://scripts/shop_catalogue.gd")
+const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 const SCHEMA_VERSION: int = 7
 var shop_locked: bool = false # État de la session, sans changement d’une mission déjà lancée.
 var shop_notice: String = ""
@@ -37,6 +38,7 @@ static func valid(value: Variant) -> bool:
 		var item: Variant = value.banks[faction_index]
 		if not item is Dictionary: return false
 		if value.schema >= 7 and not Shop.valid_inventory(faction_index,item.get("shop_owned"),item.get("shop_selected")): return false
+		if item.has("shop_heroic") and not valid_heroic_upgrades(faction_index,item.get("shop_owned"),item.shop_heroic): return false
 		for key in ["resource","points","resets"]:
 			if not Talents.integer(item.get(key),0,1000000000): return false
 		if not (Talents.Legacy.valid(item.get("ranks")) if value.schema == 1 else Talents.Linked.valid(item.get("ranks")) if value.schema >= 6 else Talents.Expanded.valid(item.get("ranks")) if value.schema >= 4 else Talents.current_valid(item.get("ranks"))): return false
@@ -332,6 +334,56 @@ func respec(faction: int) -> bool:
 	next.banks[faction].resets = mini(int(next.banks[faction].resets)+1,1000000000)
 	next.banks[faction].ranks = bank().ranks
 	return _commit(next)
+
+## Amélioration héroïque des unités de boutique (v0.268, décisions du porteur du 28 novembre 2026) : une unité déjà achetée peut être améliorée, une fois
+## l'Héroïque ouvert pour la faction, au prix de son achat ; elle gagne +30 % à tous ses dégâts en Héroïque et en Mythique (`ValleyModel.HEROIC_UPGRADE_BONUS`).
+## Clé facultative `shop_heroic` (identifiant -> PO payées) : les profils plus anciens restent valides et sans amélioration.
+static func valid_heroic_upgrades(faction: int, owned: Variant, upgrades: Variant) -> bool:
+	if not upgrades is Dictionary or not owned is Dictionary or upgrades.size() > 100: return false
+	for id in upgrades:
+		var card: Dictionary = Shop.card(id)
+		if card.is_empty() or int(card.faction) != faction or not owned.has(id) or not Talents.integer(upgrades[id],0,1000000000): return false
+	return true
+
+func heroic_upgraded(faction: int, id: String) -> bool:
+	return faction in [0,1] and data.banks[faction].get("shop_heroic",{}).has(id)
+
+## Types de combat des unités améliorées de la faction, transmis au modèle des missions héroïques.
+func heroic_upgraded_types(faction: int) -> Array[int]:
+	var result: Array[int] = []
+	if faction not in [0,1]: return result
+	for id in data.banks[faction].get("shop_heroic",{}):
+		var card: Dictionary = Shop.card(id)
+		if not card.is_empty(): result.append(int(card.type))
+	result.sort()
+	return result
+
+## Unité héroïque (v0.269) : débloquée quand les 200 missions héroïques de la faction sont réussies.
+func heroic_unit_unlocked(faction: int) -> bool:
+	return faction in [0,1] and int(campaign_status(faction,Catalogue.HEROIC).get("completed",0)) >= Catalogue.TOTAL_MISSIONS
+
+func heroic_upgrade_error(faction: int, id: String) -> String:
+	if blocked: return error if not error.is_empty() else "Progression indisponible."
+	if shop_locked: return "La boutique est accessible entre les missions."
+	if faction not in [0,1]: return "Faction inconnue."
+	var entry: Dictionary = Shop.card(id)
+	if entry.is_empty() or entry.faction != faction: return "Cette unité n’appartient pas à cette faction."
+	if not data.banks[faction].shop_owned.has(id): return "Débloquez d’abord cette unité."
+	if heroic_upgraded(faction,id): return "Amélioration héroïque déjà acquise."
+	if not Catalogue.difficulty_open(Catalogue.HEROIC,campaign_statuses(faction)): return "Amélioration héroïque disponible quand l’Héroïque est ouvert (100 missions réussies en Normal)."
+	if data.banks[faction].resource < entry.po: return "PO insuffisantes : %d requises." % entry.po
+	return ""
+
+func buy_heroic_upgrade(faction: int, id: String) -> bool:
+	var problem: String = heroic_upgrade_error(faction,id)
+	if not problem.is_empty(): shop_notice = problem;return false
+	var entry: Dictionary = Shop.card(id);var next: Dictionary = data.duplicate(true)
+	next.banks[faction].resource -= entry.po
+	if not next.banks[faction].has("shop_heroic"): next.banks[faction].shop_heroic = {}
+	next.banks[faction].shop_heroic[id] = int(entry.po)
+	var saved: bool = _commit(next)
+	shop_notice = "" if saved else error
+	return saved
 
 func shop_error(faction: int, id: String) -> String:
 	if blocked: return error if not error.is_empty() else "Progression indisponible."

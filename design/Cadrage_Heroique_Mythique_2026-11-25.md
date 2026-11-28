@@ -26,7 +26,7 @@
 ### Durcissement de l'Héroïque
 - **Cumul des nouveautés** : à partir du chapitre 3, chaque mission reçoit en plus l'affixe ou l'attaquant d'un biome déjà traversé, différent d'une mission à l'autre ; à partir du chapitre 11, deux.
 - **PV calibrés pour un joueur avisé** : la meilleure composition, jouée par un joueur qui choisit bien ses bonus et relance, doit finir entre 40 et 70 % de marge. En Normal, ce joueur finit vers 80 à 85 %. La cible du Normal ne change pas (MAJ-79).
-- **Récompense** : à la première victoire de chaque mission, les PO du Normal majorées de moitié, une seule fois. Pas d'XP, la limite de 51 points restant atteinte.
+- **Récompense** : à la première victoire de chaque mission, les PO du Normal majorées de moitié, une seule fois. Pas d'XP, la limite de 51 points restant atteinte. **Validé par le porteur le 28 novembre 2026**, avec un usage des PO : l'amélioration héroïque des unités de boutique (+30 % de dégâts en Héroïque et en Mythique, au prix de l'achat ; v0.268, `Amelioration_heroique_v0268.md`). Puis, le même jour : laurier pour chaque chapitre héroïque terminé et unité héroïque unique en fin d'Héroïque, Paladin du Rempart et Seigneur de guerre (v0.269, `Recompenses_heroiques_v0269.md`).
 
 ### Champions mutants
 - **Nombre** : un champion par vague à partir de la vague 3, soit huit par mission. Jamais le boss.
@@ -67,6 +67,7 @@
 - Ce que le Mythique reprend de l'Héroïque : champions, bonus héroïques, cumul.
 
 ### Interface
+- **Livré en v0.267** (choix du porteur du 28 novembre 2026, `Ecran_Heroique_v0267.md`) : encart « Héroïque · chapitre N » et fiche des champions et bonus héroïques dans l'écran de campagne.
 - Dans l'écran de campagne, des onglets Normal, Héroïque et Mythique au-dessus des chapitres. Une difficulté verrouillée affiche sa condition, par exemple « 100 missions réussies en Normal : 42/100 ».
 
 ## Découpage proposé du développement
@@ -74,8 +75,8 @@
 | Lot | Contenu | Dépend de Codex |
 | --- | --- | --- |
 | 1. Socle des difficultés | **Livré en v0.257** (`Difficultes_socle_v0257.md`) : progression par faction et par difficulté (identifiants propres, sans migration), onglets, Héroïque jouable, rapports et rejeu, récompense | Non |
-| 2. Champions mutants | **Livré en v0.258** (`Champions_mutants_v0258.md`) : douze traits validés le 25 novembre 2026, un par chapitre jusqu'au chapitre 11, aura et pastilles dessinées par le code | Non (icônes plus tard) |
+| 2. Champions mutants | **Livré en v0.258** (`Champions_mutants_v0258.md`) : douze traits validés le 25 novembre 2026, un par chapitre jusqu'au chapitre 11, aura et pastilles dessinées par le code ; **pictogrammes et aura de Codex intégrés en v0.265** (`Integration_visuels_v0265.md`) | Non |
 | 3. Cumul des nouveautés | **Livré en v0.259** (`Cumul_nouveautes_v0259.md`) : règles validées le 26 novembre 2026, un rappel par mission à partir du chapitre 3, deux à partir du chapitre 11 | Non |
 | 4. Bonus héroïques | **Livré en v0.260** (`Bonus_heroiques_v0260.md`) : quinze bonus validés le 27 novembre 2026, introduits du chapitre 1 au chapitre 14 ; **renforcé en v0.261** (`Bonus_heroiques_v0261.md`) : second choix héroïque aux vagues 4 et 8, valeurs relevées | Non |
-| 5. Calibrage de l'Héroïque | **Livré en v0.262** (`Calibrage_Heroique_v0262.md`) : cible validée le 27 novembre 2026, coefficient de PV par mission et par faction, 386 réglages sur 400 dans la cible, 95 sous les PV du Normal (chapitres 11 à 20) ; **plancher de + 5 % en v0.263** (`Plancher_Heroique_v0263.md`) ; **renfort des bonus en v0.264** (`Renfort_Heroique_v0264.md`) : troisième choix héroïque à la vague 2 à partir du chapitre 11, chapitres 11 à 20 recalibrés | Non |
+| 5. Calibrage de l'Héroïque | **Livré en v0.262** (`Calibrage_Heroique_v0262.md`) : cible validée le 27 novembre 2026, coefficient de PV par mission et par faction, 386 réglages sur 400 dans la cible, 95 sous les PV du Normal (chapitres 11 à 20) ; **plancher de + 5 % en v0.263** (`Plancher_Heroique_v0263.md`) ; **renfort des bonus en v0.264** (`Renfort_Heroique_v0264.md`) : troisième choix héroïque à la vague 2 à partir du chapitre 11, chapitres 11 à 20 recalibrés ; **chapitres 1 à 10 fiabilisés en v0.266** (`Calibrage_Heroique_ch1_10_v0266.md`) | Non |
 | 6. Mythique | Questions ci-dessus tranchées, puis course par chapitre | Non |

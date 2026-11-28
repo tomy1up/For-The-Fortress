@@ -173,6 +173,10 @@ static func verify(data: Variant) -> Dictionary:
 		if _minor_version(str(data.get("game_version",""))) < 259 or not model.configure_recalled_affix(data.recalled_affix): return _fail("Rappels invalides.")
 	if data.has("recalled_attackers"):
 		if _minor_version(str(data.get("game_version",""))) < 259 or not model.configure_recalled_attackers(data.recalled_attackers): return _fail("Rappels invalides.")
+	if data.has("heroic_unit"): # Unité héroïque depuis la v0.269 seulement.
+		if _minor_version(str(data.get("game_version",""))) < 269 or not model.configure_heroic_unit(data.heroic_unit): return _fail("Unité héroïque invalide.")
+	if data.has("heroic_upgrades"): # Amélioration héroïque des unités de boutique depuis la v0.268 seulement.
+		if _minor_version(str(data.get("game_version",""))) < 268 or not model.configure_heroic_upgrades(data.heroic_upgrades): return _fail("Améliorations héroïques invalides.")
 	if data.has("auxiliary_type") and not model.configure_auxiliary(data.auxiliary_type): return _fail("Alternative de boutique invalide.")
 	if data.has("auxiliary_base_cost"):
 		if not model.configure_auxiliary_cost(data.auxiliary_base_cost): return _fail("Coût historique d’alternative invalide.")

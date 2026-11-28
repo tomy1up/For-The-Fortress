@@ -1737,6 +1737,10 @@ func _draw() -> void:
 			actors.append({"point": project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy))), "enemy": enemy,"order":actors.size()})
 		if not ghost.is_empty(): actors.append({"point":ghost.point,"ghost":ghost,"order":actors.size()})
 		actors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order if a.point.y == b.point.y else a.point.y < b.point.y)
+		var enemy_points: Dictionary = {}
+		for actor in actors:
+			if actor.has("enemy"): enemy_points[int(actor.enemy.id)] = actor.point
+		_update_alarm_crowd(enemy_points)
 		for actor in actors:
 			if actor.has("ghost"):
 				_draw_purchase_ghost(actor.ghost)
@@ -1809,6 +1813,12 @@ static func merge_glint(glints: Array[Dictionary], point: Vector2, age: float) -
 		return
 	glints.append({"point":point,"age":age,"count":1})
 
+## Élimination du Bouquetin (lot Codex 9ce24ce7, validé par le porteur le 28 novembre 2026) : la silhouette garde sa dernière posture, charge comprise,
+## et s'efface en 0,15 s ; une bouffée de poussière (planche `death`, 0,25 s, échelle 0,77) la remplace, partagée par les éliminations proches
+## comme l'éclat de la Garnison (moins de 43 px et 45 ms, +14 % par ennemi jusqu'à trois). Particules génériques si la planche manque.
+const IBEX_DUST_ID := "effect.ibex_elimination"
+const IBEX_DUST_SCALE := 0.77
+
 static func glint_scale(count: int) -> float:
 	return 1.0+GLINT_GROWTH*float(clampi(count,1,3)-1)
 
@@ -1817,6 +1827,9 @@ func _draw_eliminations() -> void:
 	var glints: Array[Dictionary] = []
 	var glint_spec: Dictionary = SheetAnimations.spec_for(GARRISON_GLINT_ID)
 	var glint_duration: float = float(glint_spec.animations.death.duration) if not glint_spec.is_empty() and glint_spec.animations.has("death") and SheetAnimations.texture_for(GARRISON_GLINT_ID,glint_spec.animations.death) != null else 0.0
+	var dusts: Array[Dictionary] = []
+	var dust_spec: Dictionary = SheetAnimations.spec_for(IBEX_DUST_ID)
+	var dust_duration: float = float(dust_spec.animations.death.duration) if not dust_spec.is_empty() and dust_spec.animations.has("death") and SheetAnimations.texture_for(IBEX_DUST_ID,dust_spec.animations.death) != null else 0.0
 	for effect in recent_eliminations(maxf(BOSS_ELIMINATION_DURATION,SheetAnimations.death_window())):
 		var event: Dictionary = effect.event
 		var age: float = effect.age
@@ -1824,9 +1837,13 @@ func _draw_eliminations() -> void:
 		var id: String = enemy_art_id({"type":type},model.faction)
 		var spec: Dictionary = SheetAnimations.spec_for(id)
 		var enemy := {"id":event.enemy_id,"type":type,"distance":float(event.get("distance",0.0)),"route_id":event.get("route_id",""),"hp":0.0}
+		for key in ["charged","boost_start","boost_until","boost_rate"]:
+			if event.has(key): enemy[key] = event[key]
+		if event.has("boost_until"): enemy.charge_time = float(event.time)
 		var motion := EnemyWalkArt.path_motion(enemy.distance,model.enemy_route_points(enemy),AXIS)
 		var state: String = SheetAnimations.death_state(spec,motion.get("direction",Vector2.ZERO))
 		if type == Model.Garrison.TYPE and glint_duration > 0.0 and age >= 0.0 and age < glint_duration: merge_glint(glints,project(event.point),age)
+		if type == Model.Attackers.IBEX and dust_duration > 0.0 and age >= 0.0 and age < dust_duration: merge_glint(dusts,project(event.point),age)
 		if state != "" and age >= 0.0:
 			_draw_sheet_death(id,state,event,age)
 			continue
@@ -1838,6 +1855,7 @@ func _draw_eliminations() -> void:
 		if age >= duration: continue
 		if type not in BOSS_TYPES: _draw_fading_enemy(enemy,event,age,duration,type in ELITE_TYPES)
 		if type == Model.Garrison.TYPE and glint_duration > 0.0: continue # L'éclat remplace les particules génériques.
+		if type == Model.Attackers.IBEX and dust_duration > 0.0: continue # La poussière du Bouquetin aussi.
 		var point: Vector2 = project(event.point)
 		var merged: bool = false
 		if type not in BOSS_TYPES and type not in ELITE_TYPES:
@@ -1854,6 +1872,12 @@ func _draw_eliminations() -> void:
 		var rect: Rect2 = SheetAnimations.destination(glint_spec,anim)
 		var scale: float = glint_scale(int(glint.count))
 		draw_texture_rect_region(SheetAnimations.texture_for(GARRISON_GLINT_ID,anim),Rect2(glint.point+rect.position*scale,rect.size*scale),region)
+	for dust in dusts:
+		var anim: Dictionary = dust_spec.animations.death
+		var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,0.0,float(dust.age))))
+		var rect: Rect2 = SheetAnimations.destination(dust_spec,anim)
+		var scale: float = IBEX_DUST_SCALE*glint_scale(int(dust.count))
+		draw_texture_rect_region(SheetAnimations.texture_for(IBEX_DUST_ID,anim),Rect2(dust.point+rect.position*scale,rect.size*scale),region)
 
 ## Pose courante de l'ennemi éliminé, qui s'éclaircit jusqu'à disparaître ; les élites fléchissent légèrement sur place.
 func _draw_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, duration: float, flex: bool, flash: bool = true) -> void:
@@ -2334,7 +2358,7 @@ func display_distance(enemy: Dictionary) -> float:
 
 ## Marche inclinée sur la pente du chemin (Tortue gardienne et Ours, validée par le porteur le 23 novembre 2026, lots Codex a6951c04 et 5a9e4c1e) :
 ## la moitié de l'angle projeté, soit 13,3° sur les diagonales isométriques, signée selon le sens du trajet. Seule la silhouette tourne, autour de son ancre.
-const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.turtle","enemy.neutral.bear"]
+const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.turtle","enemy.neutral.bear","enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
 
 static func route_tilt(direction: Vector2) -> float:
 	if absf(direction.x) < 0.05: return 0.0
@@ -2349,8 +2373,31 @@ static func route_tilted(body: Transform2D, direction: Vector2) -> Transform2D:
 static func route_tilted_bounds(image: Rect2, direction: Vector2) -> Rect2:
 	return Transform2D(route_tilt(Vector2(absf(direction.x),direction.y)),Vector2.ZERO)*image
 
+## Charge du Bouquetin (lot Codex 3fd547c7, validé par le porteur le 28 novembre 2026) : quatre degrés de posture (`enemy.neutral.ibex.charge_1` à `_4`),
+## mêmes cadre, ancre, hauteur et foulée que la marche. Pendant la charge propre au profil 13 (`charged`, bonus de vitesse `Attackers.CHARGE_RATE`),
+## l'effort monte en 0,28 s, puis redescend pendant les 0,33 dernières secondes du bonus, avec une interpolation douce sur le temps de combat ;
+## le degré le plus proche de l'effort est dessiné (aucun : marche). Orientation, inclinaison et phase de foulée restent celles de la marche.
+const IBEX_SHEET_ID := "enemy.neutral.ibex"
+const IBEX_CHARGE_DEGREES := 4
+const IBEX_CHARGE_IN := 0.28
+const IBEX_CHARGE_OUT := 0.33
+
+static func ibex_charge_effort(enemy: Dictionary, time: float) -> float:
+	if not enemy.get("charged",false) or not enemy.has("boost_until") or not is_equal_approx(float(enemy.get("boost_rate",0.0)),Model.Attackers.CHARGE_RATE): return 0.0
+	var start: float = float(enemy.get("boost_start",float(enemy.boost_until)-Model.Attackers.CHARGE_SECONDS))
+	var rise: float = clampf((time-start)/IBEX_CHARGE_IN,0.0,1.0)
+	var fall: float = clampf((float(enemy.boost_until)-time)/IBEX_CHARGE_OUT,0.0,1.0)
+	return smoothstep(0.0,1.0,minf(rise,fall))
+
+static func ibex_charge_degree(enemy: Dictionary, time: float) -> int:
+	return int(round(ibex_charge_effort(enemy,time)*IBEX_CHARGE_DEGREES))
+
 ## Ennemi animé par une planche d'images (format de `animation_library.gd`) : cycle de marche réglé sur la distance parcourue.
 func _draw_sheet_walker(id: String, enemy: Dictionary, motion: Dictionary, scale: float, facing: float, body: Transform2D, hit_strength: float) -> void:
+	if id == IBEX_SHEET_ID:
+		var degree: int = ibex_charge_degree(enemy,float(enemy.get("charge_time",model.elapsed))) # éliminé : posture figée à l'instant de l'élimination
+		var charge_id: String = "%s.charge_%d" % [IBEX_SHEET_ID,degree]
+		if degree > 0 and SheetAnimations.has_animation(charge_id,"walk"): id = charge_id
 	var spec: Dictionary = SheetAnimations.spec_for(id)
 	var info: Dictionary = {"hurt_age":last_hit_age(enemy.id),"direction":motion.get("direction",Vector2.ZERO)}
 	if model.active: info.spawn_age = model.elapsed-float(enemy.get("spawn_time",0.0))
@@ -2757,7 +2804,10 @@ func _draw_biome_affix_events() -> void:
 				draw_string_outline(font,spot,label,HORIZONTAL_ALIGNMENT_LEFT,-1,15,4,Color(0.1,0.07,0.05,1.0-t))
 				draw_string(font,spot,label,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color(1.0,0.83,0.32,1.0-t))
 			"alarm":
+				if _draw_alarm_event("level_up",event,age): continue
 				draw_arc(project(event.at)+Vector2(0,-14),10.0+14.0*t,0.0,TAU,24,Color(color,0.85*(1.0-t)),2.0,true)
+			"shield_break":
+				_draw_alarm_event("death",event,age)
 			"updraft":
 				var from: Vector2 = project(event.from)
 				var to: Vector2 = project(event.to)
@@ -2799,16 +2849,27 @@ func _draw_speed_lines(point: Vector2, enemy: Dictionary) -> void:
 		draw_line(from,from+back*17.0*size,Color(0.14,0.1,0.07,0.55*(1.0-phase*0.6)),4.5,true)
 		draw_line(from,from+back*17.0*size,Color(1.0,0.96,0.78,1.0-phase*0.6),2.5,true)
 
-## Bouclier du Cor d'alarme : anneau autour de l'ennemi et jauge au-dessus de ses PV.
+## Bouclier du Cor d'alarme : bouclier à facettes de Codex (planche `idle`) dans les missions au cor, anneau provisoire sinon ; jauge au-dessus des PV.
 func _draw_enemy_shield(point: Vector2, enemy: Dictionary, bar_position: Vector2) -> void:
 	var shield: float = float(enemy.get("shield",0.0))
 	if shield <= 0.0: return
 	var size: float = _enemy_scale(enemy)
-	draw_arc(point+Vector2(0,-16.0*size),16.0*size,0.0,TAU,28,Color(0.98,0.84,0.46,0.75),1.6,true)
+	var idle: Dictionary = _alarm_spec().animations.idle if alarm_sheets_ready() else {}
+	if idle.is_empty() or not _draw_alarm_frame("idle",point,SheetAnimations.phase(idle,0.0,model.elapsed,0.0,fposmod(float(enemy.id)*0.37,1.0)),size,alarm_crowding(int(enemy.id))):
+		draw_arc(point+Vector2(0,-16.0*size),16.0*size,0.0,TAU,28,Color(0.98,0.84,0.46,0.75),1.6,true)
 	var full: float = float(enemy.max_hp)*(Model.Champions.SHIELD_FRACTION if Model.Champions.has_trait(enemy,"shield") else float(model.affix_of("alarm").get("shield_percent",10))/100.0)
-	draw_rect(Rect2(bar_position+Vector2(0,-3),Vector2(24.0*clampf(shield/full,0.0,1.0),2)),Color(0.98,0.84,0.46))
+	draw_rect(Rect2(bar_position+Vector2(0,-4),Vector2(24.0*clampf(shield/full,0.0,1.0),2)),Color(0.98,0.84,0.46))
 
-## Champion mutant (v0.258) : aura au sol, couleur du premier trait, liseré du second. Dessin provisoire en attendant les icônes de Codex.
+## Champion mutant (v0.258) : aura au sol, couleur du premier trait, anneau intérieur du second. Habillage de Codex (lot d7a5ed24, validé par le porteur
+## le 28 novembre 2026) : anneau segmenté blanc teinté, 44 × 19,8 px avant l'échelle de l'ennemi, au centre de l'ombre ; second trait à 77 % de la taille.
+## Le contour externe pulse en temps de combat. Repère provisoire (ellipse pleine) si la texture manque.
+const CHAMPION_TRAITS_TEXTURE := preload("res://assets/effects/champions/traits.png")
+const CHAMPION_AURA_TEXTURE := preload("res://assets/effects/champions/aura.png")
+const CHAMPION_ICON_SIZE := 11
+const CHAMPION_ICON_STEP := 12
+const CHAMPION_AURA_SIZE := Vector2(44.0,19.8)
+const CHAMPION_AURA_INNER := 0.77
+
 func _draw_champion_aura(point: Vector2, enemy: Dictionary) -> void:
 	if not enemy.get("champion",false): return
 	var traits: Array = enemy.get("traits",[])
@@ -2816,6 +2877,13 @@ func _draw_champion_aura(point: Vector2, enemy: Dictionary) -> void:
 	var size: float = _enemy_scale(enemy)
 	var color: Color = Model.Champions.COLORS.get(traits[0],Color.WHITE)
 	var pulse: float = 0.5+0.5*sin(model.elapsed*4.0)
+	if CHAMPION_AURA_TEXTURE != null:
+		var outer: Vector2 = CHAMPION_AURA_SIZE*size
+		draw_texture_rect(CHAMPION_AURA_TEXTURE,Rect2(point-outer/2.0,outer),false,Color(color,0.72+0.28*pulse))
+		if traits.size() > 1:
+			var inner: Vector2 = outer*CHAMPION_AURA_INNER
+			draw_texture_rect(CHAMPION_AURA_TEXTURE,Rect2(point-inner/2.0,inner),false,Model.Champions.COLORS.get(traits[1],color))
+		return
 	var ring := PackedVector2Array()
 	for index in range(24):
 		var angle: float = TAU*index/24.0
@@ -2824,12 +2892,18 @@ func _draw_champion_aura(point: Vector2, enemy: Dictionary) -> void:
 	ring.append(ring[0])
 	draw_polyline(ring,Model.Champions.COLORS.get(traits[-1],color),1.6,true)
 
-## Icônes des traits, à gauche de la jauge : pastille de la couleur du trait et sa lettre.
+## Icônes des traits, à gauche de la jauge : pictogramme de Codex à taille native (cellule `index × 12` de la planche, origine arrondie au pixel) ;
+## pastille de la couleur du trait et sa lettre pour un trait inconnu ou sans planche.
 func _draw_champion_glyphs(enemy: Dictionary, bar_position: Vector2) -> void:
 	if not enemy.get("champion",false): return
 	var traits: Array = enemy.get("traits",[])
 	for index in range(traits.size()):
 		var center: Vector2 = bar_position+Vector2(-7.0-11.0*index,2.0)
+		var cell: int = Model.Champions.TRAITS.find(str(traits[index]))
+		if cell >= 0 and CHAMPION_TRAITS_TEXTURE != null:
+			var origin: Vector2 = (center-Vector2.ONE*CHAMPION_ICON_SIZE/2.0).round()
+			draw_texture_rect_region(CHAMPION_TRAITS_TEXTURE,Rect2(origin,Vector2.ONE*CHAMPION_ICON_SIZE),Rect2(cell*CHAMPION_ICON_STEP,0,CHAMPION_ICON_SIZE,CHAMPION_ICON_SIZE))
+			continue
 		draw_circle(center,5.5,Color(0.08,0.06,0.05,0.9),true,-1,true)
 		draw_circle(center,4.5,Model.Champions.COLORS.get(traits[index],Color.WHITE),true,-1,true)
 		var glyph: String = Model.Champions.GLYPHS.get(traits[index],"?")
@@ -3000,6 +3074,82 @@ func _draw_eruption() -> void:
 
 ## Bandeau d'affixe de la mission (lisibilité, v0.223) : annonce, compte à rebours et effet de l'événement en cours, au-dessus du plateau.
 ## Retourne {} sans affixe actif ; sinon {"text", "state" ("warning", "active" ou "permanent"), "fraction" (temps restant / durée de la phase)}.
+## Habillage du Cor d'alarme (lot Codex 1ceb2750, validé par le porteur le 28 novembre 2026 ; lisibilité des boucliers en groupe à affiner ensuite) :
+## cor dans le bandeau (`warning` en progression pendant l'annonce, `spawn` à l'impulsion puis dernière pose tenue), éclat d'application (`level_up`)
+## suivi sur l'ennemi, bouclier à facettes (`idle`) tant que la réserve tient, éclats de rupture (`death`). Contour et éclat atténués quand un autre
+## ennemi est proche à l'écran (entre 46 et 15 px : opacité de 0,94 à 0,42, échelle de 1 à 0,80). Rendu seulement, sur le temps de combat.
+const ALARM_EFFECT_ID := "effect.alarm"
+const ALARM_BANNER_SCALE := 0.44
+const ALARM_BANNER_OFFSET := Vector2(-1,1)
+const ALARM_CROWD_FAR := 46.0
+const ALARM_CROWD_NEAR := 15.0
+var alarm_crowd: Dictionary = {} # identifiant d'ennemi -> distance à l'écran du voisin le plus proche, recalculée à chaque image
+
+func _alarm_spec() -> Dictionary:
+	return SheetAnimations.spec_for(ALARM_EFFECT_ID)
+
+## Vrai si la mission a le Cor d'alarme (biome ou rappel) et si les cinq planches sont présentes ; sinon les repères provisoires restent.
+func alarm_sheets_ready() -> bool:
+	if model == null or model.affix_of("alarm").is_empty(): return false
+	var spec: Dictionary = _alarm_spec()
+	if spec.is_empty(): return false
+	for sheet_name in ["warning","spawn","level_up","idle","death"]:
+		if not spec.animations.has(sheet_name) or SheetAnimations.texture_for(ALARM_EFFECT_ID,spec.animations[sheet_name]) == null: return false
+	return true
+
+## Atténuation dans les groupes : [opacité, échelle] selon la distance au voisin le plus proche.
+static func alarm_crowd_factor(distance: float) -> Vector2:
+	var t: float = clampf((ALARM_CROWD_FAR-distance)/(ALARM_CROWD_FAR-ALARM_CROWD_NEAR),0.0,1.0)
+	return Vector2(lerpf(0.94,0.42,t),lerpf(1.0,0.80,t))
+
+func alarm_crowding(enemy_id: int) -> Vector2:
+	return alarm_crowd_factor(float(alarm_crowd.get(enemy_id,INF)))
+
+func _update_alarm_crowd(points: Dictionary) -> void:
+	alarm_crowd.clear()
+	if not alarm_sheets_ready(): return
+	var ids: Array = points.keys()
+	for a in ids:
+		var nearest: float = INF
+		for b in ids:
+			if a != b: nearest = minf(nearest,(points[a] as Vector2).distance_to(points[b]))
+		alarm_crowd[a] = nearest
+
+## Une image d'une planche du cor, ancrée au point donné ; faux si les planches manquent.
+func _draw_alarm_frame(sheet_name: String, point: Vector2, cycle: float, size: float, crowd: Vector2 = Vector2(1.0,1.0)) -> bool:
+	if not alarm_sheets_ready(): return false
+	var spec: Dictionary = _alarm_spec()
+	var anim: Dictionary = spec.animations[sheet_name]
+	draw_set_transform(point,0.0,Vector2.ONE*size*crowd.y)
+	draw_texture_rect_region(SheetAnimations.texture_for(ALARM_EFFECT_ID,anim),SheetAnimations.destination(spec,anim),SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,clampf(cycle,0.0,0.9999) if sheet_name != "idle" else cycle)),Color(1,1,1,crowd.x))
+	draw_set_transform(Vector2.ZERO)
+	return true
+
+## Éclat d'application (`level_up`) ou de rupture (`death`) suivi sur l'ennemi par son identifiant, position de l'événement en repli.
+func _draw_alarm_event(sheet_name: String, event: Dictionary, age: float) -> bool:
+	if not alarm_sheets_ready(): return false
+	var duration: float = float(_alarm_spec().animations[sheet_name].duration)
+	if age >= duration: return true
+	var id: int = int(event.get("enemy_id",-1))
+	var point: Vector2 = project(event.at)
+	var size: float = 1.0
+	for enemy in model.enemies:
+		if int(enemy.id) == id:
+			point = project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy)))
+			size = _enemy_scale(enemy)
+	return _draw_alarm_frame(sheet_name,point,age/duration,size,alarm_crowding(id))
+
+## Cor dans le bandeau : annonce en progression, puis ondes de l'impulsion et dernière pose tenue jusqu'à la fin du bandeau.
+func _draw_alarm_banner_horn(banner: Dictionary, icon: Vector2) -> bool:
+	if str(banner.get("id","")) != "alarm" or not alarm_sheets_ready(): return false
+	var spec: Dictionary = _alarm_spec()
+	var cycle: float = 1.0-float(banner.fraction)
+	var sheet_name: String = "warning"
+	if banner.state != "warning":
+		sheet_name = "spawn"
+		cycle = minf(1.0,(1.0-float(banner.fraction))*Model.BIOME_PULSE_DISPLAY/float(spec.animations.spawn.duration))
+	return _draw_alarm_frame(sheet_name,icon+ALARM_BANNER_OFFSET,cycle,ALARM_BANNER_SCALE)
+
 static func affix_banner(model) -> Dictionary:
 	if model == null: return {}
 	var banners: Array[Dictionary] = [affix_banner_for(model,model.combat_affix),affix_banner_for(model,model.active_recalled_affix(),true)]
@@ -3042,7 +3192,7 @@ static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -
 	var text: String = ("%s dans %d s" % [name,int(ceil(remaining))]) if warning else ("%s · encore %d s" % [name,int(ceil(remaining))])
 	if not warning and not affix.has("duration"): text = name # Impulsion instantanée : pas de durée à afficher.
 	if not effect.is_empty(): text += " · " + effect
-	return {"text":prefix+text,"state":str(status.state),"fraction":clampf(remaining/phase_length,0.0,1.0) if phase_length > 0.0 else 0.0}
+	return {"text":prefix+text,"state":str(status.state),"fraction":clampf(remaining/phase_length,0.0,1.0) if phase_length > 0.0 else 0.0,"id":id}
 
 ## Place commune du bandeau d'affixe (v0.241, après les missions 36 et 39 des Vents contraires et 173, 177 et 178 de la Brume marine) :
 ## une place fixe, la même pour tous les affixes et toutes les cartes, dans la bande du haut de l'écran, entre le titre et le bloc
@@ -3077,7 +3227,8 @@ func _draw_affix_banner() -> void:
 	draw_style_box(box,area)
 	# Pictogramme : triangle d'alerte (annonce), disque plein (en cours), vague (permanent).
 	var icon: Vector2 = area.position+Vector2(20,17)
-	if banner.state == "permanent":
+	if _draw_alarm_banner_horn(banner,icon): pass
+	elif banner.state == "permanent":
 		draw_arc(icon,7.0,0.0,TAU,16,accent,2.0,true)
 	else:
 		draw_colored_polygon(PackedVector2Array([icon+Vector2(0,-9),icon+Vector2(9,7),icon+Vector2(-9,7)]),accent)
