@@ -26,4 +26,4 @@ Dessin de dos produit avec l’outil d’image intégré à partir de la Taupe a
 
 > Draw a matching rear three-quarter view of this exact approved game mole for the same isometric 2D game. The mole crawls away toward upper right. Camera sees its back and rump near lower left, the top of its body and the near broad forepaw at upper right, not a frontal face. Keep anatomy very close to the reference: low wide dark violet furry body, two large cream-clawed splayed forepaws attached at the shoulders, two smaller cream-clawed hind feet under the rump, short unexceptional tail if visible, pink nose hidden or only a sliver in profile. Four feet total with distinct toe endpoints and natural partial occlusion. Slight top-down 3/4 isometric camera. Broad graphic angular fur planes, bold charcoal outline, consistent purple/slate palette, shape legible at 31px high. One complete mole, actual transparent cutout, no ground or shadows, no visible haze, no spotlight, no text.
 
-Marche en surface proposée à la validation du porteur.
+Marche validée le 29 novembre 2026 (98444613). Copier animation.json, walk.png et walk_up.png de ce lot dans assets/animations/enemy.neutral.mole/.
