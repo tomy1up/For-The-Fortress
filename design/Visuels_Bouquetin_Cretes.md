@@ -30,3 +30,15 @@ L’essai reprend les deux variantes de pente et l’inclinaison de 13,3° des m
 Les deux planches de 60 images sont dans `design/essais/bouquetin_marche_v0263/`. Cadre 132 × 118, ancre (50 ; 106), hauteur d’affichage 51 px, foulée de 16 px en mode distance. Le validateur a été lancé après copie des planches dans `assets/animations/enemy.neutral.ibex/` dans un projet isolé. Le jeu choisit `walk_up` lorsqu’il monte à l’écran. L’essai ajoute le Bouquetin à `ROUTE_TILTED_WALKERS`.
 
 432 captures sur la mission 31, vague 3, dans les deux factions. La relecture à ×2 prend une image de combat sur deux. Vérification de 2 880 contours à taille de jeu sur les deux pentes, avec miroir et décalages d’un demi-pixel. Aucun fragment opaque isolé aux seuils testés. Validateur à zéro problème sur 72 dossiers. Les suites bibliothèque, marche et pose fixe totalisent 1 781 contrôles réussis. Marche validée par le porteur le 28 novembre 2026 (6b9c4c9b). La pose spéciale de charge et la mort restent à animer.
+
+## Charge · Mise en mouvement et récupération
+
+Proposition sur la v0.264. Le Bouquetin abaisse la tête et engage les épaules, avec des sabots qui se lèvent davantage entre deux appuis. La tête et les cornes suivent la même déformation autour de l’encolure. Le mouvement revient progressivement à la marche. La phase de foulée reste liée à la distance et garde la même ancre d’une posture à l’autre.
+
+- [Charge en ligne droite, Alliance](essais/bouquetin_charge_v0264/Bouquetin_charge_alliance.gif)
+- [Charge après un virage, Horde](essais/bouquetin_charge_v0264/Bouquetin_charge_horde.gif)
+- [Comparaison à vitesse de déplacement identique](essais/bouquetin_charge_v0264/Bouquetin_charge_comparatif.jpg)
+
+Les quatre degrés de posture sont dans `essais/bouquetin_charge_v0264/enemy.neutral.ibex.charge_*`. Chacun comporte une planche `walk` et `walk_up` de 60 images. Ils partagent avec la marche le cadre 132 × 118, l’ancre (50 ; 106), la hauteur 51 px et la foulée 16 px. Dans la copie d’essai, sélectionner le degré le plus proche de l’effort visuel, nul en marche, pendant la charge propre au profil 13 (`charged`, `boost_until` et `boost_rate` égal à `Attackers.CHARGE_RATE`). Le raccord à l’aller dure 0,28 s, et le retour commence 0,33 s avant la fin du bonus de vitesse. Les deux fondus suivent une interpolation douce dans le temps de combat. L’orientation, l’inclinaison et la phase sont calculées comme pour la marche. Les planches sont des ressources de rendu, et le profil d’ennemi reste `enemy.neutral.ibex`.
+
+492 captures sur la mission 31 en v0.264, avec comparaison des deux rendus dans chaque faction. L’essai amène les PV à 45 % à un instant choisi, puis laisse le moteur déclencher la charge réelle. Les positions, les changements de sens et les durées correspondent entre rendus. Les journaux confirment 2 secondes de charge à +70 % de vitesse. 11 520 contrôles de contour à taille de jeu, sans fragment aux seuils testés. Validateur à zéro problème sur 76 dossiers. Bibliothèque, marche et attaquants de biome passent, soit 2 492 contrôles. Charge en attente de l’avis du porteur. La mort reste à animer.
