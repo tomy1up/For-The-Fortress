@@ -446,7 +446,13 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 28 novembre 2026 — Claude Code (v0.269 publiée)
+## État au 28 novembre 2026 — Claude Code (v0.270 publiée)
+
+- **v0.270, Golem et Braise** (MAJ-125, fiche `design/Integration_Golem_Braise_v0270.md`) : lots Codex `419f6446` et `31c1d9cf` repris sur `main` (cherry-pick) ; `enemy_art.gd` (textures, cadres, teintes retirées), trois listes d'export, `test_biome_attackers.gd`. La marche du Golem (`1017fedb`) attend l'avis du porteur : non intégrée.
+- **v0.270, mesure de l'Héroïque pour un joueur ordinaire** (fiche `design/Heroique_joueur_ordinaire_v0270.md`, scripts `design/essais/equilibre_bonus/v270/`) : aucune règle ne change. Horde ordinaire 27 % de marge contre 58 % en joueur avisé, 186 parties sur 600 perdues par les 30 compositions. **Question ouverte au porteur** : garder la cible avisée, recalibrer pour le joueur ordinaire, ou revoir les 16 bonus faibles de la Horde.
+- Contrôles v0.270 : régression 158/158 (267 482 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 706 contrôles de sources sur bureau caché ; captures du Golem et des Braises inspectées (sources et jeu exporté, missions 71 et 74, deux factions).
+
+### v0.269 (publiée)
 
 - **v0.269, laurier et unité héroïque** (MAJ-124, fiche `design/Recompenses_heroiques_v0269.md`, décisions du porteur du 28 novembre 2026) : `shop_catalogue.gd` (`HEROIC_UNITS`, `heroic_unit_for`, `is_heroic_unit`), `valley_model.gd` (types 48 et 49, `configure_heroic_unit`, `guardian_rate`, limite d'un exemplaire, niveau 3), `meta_profile.gd` (`heroic_unit_unlocked`), `main.gd` (cinq boutons d'achat, `--capture-heroic-unit`), rapport et rejeu (`heroic_unit`, v0.269 et plus), `shop_art.gd` et `animation_library.gd` (visuels provisoires), `campaign_screen.gd` (`LaurelBadge`, lauriers, compte). Rayon d'aura mis à 4,2 cases (3,6 annoncé par erreur), **confirmé par le porteur le 28 novembre 2026**. Dessins demandés à Codex (`TODO_VISUELS.md`, boîte aux lettres). Test `test_heroic_units.gd`.
 - Contrôles v0.269 : régression 158/158 (267 482 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 702 contrôles de sources sur bureau caché ; captures des lauriers et des unités héroïques inspectées (sources et jeu exporté).
