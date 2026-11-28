@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**28 novembre — Silhouette du Bouquetin des crêtes.** Pose fixe transparente de profil 13, essayée sur les missions 31 et 37 dans les deux factions. 48 captures v0.263 et 1 241 contrôles ciblés réussis dans la copie d’essai. Attend l’avis du porteur. Marche, charge et mort à produire. [Fiche et captures](design/Visuels_Bouquetin_Cretes.md).
+**28 novembre — Silhouette du Bouquetin des crêtes.** Pose fixe transparente de profil 13, essayée sur les missions 31 et 37 dans les deux factions. 48 captures v0.263 et 1 241 contrôles ciblés réussis dans la copie d’essai. Silhouette validée le 28 novembre 2026 (f3c95498). Marche, charge et mort à produire. [Fiche et captures](design/Visuels_Bouquetin_Cretes.md).
 
 **28 novembre — Icônes et aura des champions héroïques.** Douze pictogrammes de 11 px et aura segmentée. Les douze traits ont été contrôlés à taille native dans les deux factions. 182 captures v0.263 et 3 851 contrôles ciblés réussis. Validé par le porteur le 28 novembre 2026. Prêt à brancher par Claude Code (d7a5ed24). [Planche et comparaison](design/Visuels_Champions_Heroiques.md).
 

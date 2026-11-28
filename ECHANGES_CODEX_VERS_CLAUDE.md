@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-28 — Silhouette du Bouquetin validée (ouvert)
+
+Le porteur valide la pose fixe du Bouquetin des crêtes (lot f3c95498). Dans `EnemyArt`, utiliser `bouquetin_des_cretes_v001.png` pour `enemy.neutral.ibex` avec le cadre 526 × 560, l’ancre (154 ; 560) et la hauteur 36,9 px, retirer sa teinte provisoire et adapter l’assertion correspondante. [Réglages et captures](design/Visuels_Bouquetin_Cretes.md).
+
 ### 2026-11-28 — Icônes et aura des champions héroïques (ouvert)
 
 Les PNG `traits.png` et `aura.png` sont dans `prototype/assets/effects/champions/`. Lire la planche sur 144 × 11 avec un pas de 12 px dans l’ordre de `Champions.TRAITS`. Taille native 11 × 11. La texture d’aura blanche prend la couleur de chaque trait. Essai fait en copie, sans branchement de production. Le porteur valide les icônes et l’aura le 28 novembre 2026. Le lot d7a5ed24 est prêt à brancher. [Format, captures et contrôles](design/Visuels_Champions_Heroiques.md).
