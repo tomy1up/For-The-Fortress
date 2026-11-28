@@ -43,4 +43,4 @@ Proposition de branchement après validation. Charger effect.scorpion_eliminatio
 - [Élimination côté Alliance](essais/scorpion_elimination_v0270/Scorpion_elimination_alliance.gif)
 - [Élimination côté Horde](essais/scorpion_elimination_v0270/Scorpion_elimination_horde.gif)
 
-Élimination proposée à la validation du porteur.
+Élimination validée par le porteur le 28 novembre 2026 (acac6997), à brancher.
