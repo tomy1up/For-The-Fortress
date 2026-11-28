@@ -1,0 +1,24 @@
+# Golem de magma et Braise · Silhouettes
+
+Proposition du 28 novembre 2026 pour les Terres volcaniques. Le Golem a des avant-bras massifs et un torse de basalte parcouru de fissures orange. Deux noyaux visibles annoncent les créatures libérées à sa mort. La Braise a une crête de flamme couchée et deux petits pieds de pierre. Sa forme plus vive et compacte se distingue du Golem sur le plateau.
+
+[Captures en combat à taille de jeu](essais/magma_v0264/Golem_Braises_sur_le_plateau.jpg)
+
+## Réglages essayés
+
+| Attaquant | Ressource | Cadre | Ancre | Hauteur avant échelle |
+| --- | --- | --- | --- | ---: |
+| `enemy.neutral.magma_golem` | `golem_de_magma_v001.png` | 680 × 466 | (344 ; 466) | 38 px |
+| `enemy.neutral.ember` | `braise_v001.png` | 585 × 580 | (323 ; 580) | 40 px |
+
+Les deux PNG transparents sont dans `prototype/assets/enemies/rosters/`. Les échelles de combat donnent environ 55 px pour le Golem et 22 px pour la Braise. La copie d’essai retire les teintes provisoires des profils 14 et 15. Les silhouettes se retournent selon la direction de la route dans cette première mise en place statique. Adapter les assertions de teinte de ces deux profils au branchement.
+
+56 captures sur la v0.264, missions 71 et 74, vague 4 Alliance et Horde. Une élimination déclenchée à 17,4 s produit deux Braises dans chaque essai. Leurs appuis sont espacés de 9,06 px à la capture suivante sur les portions rectilignes. Leurs silhouettes et leurs jauges se recouvrent. L’éclatement et la mise en mouvement restent à animer et devront rendre les deux naissances visibles. Les suites de rendu, d’attaquants de biome et d’élimination passent, avec l’assertion de teinte adaptée dans la copie.
+
+## Consignes d’illustration
+
+Les poses ont été générées avec l’outil intégré. L’Ours sert de référence de style pour le Golem, puis le Golem sert de référence de matière pour la Braise.
+
+> Create one original game sprite, the Magma Golem, for this same indie isometric tower defense game. The bear is a style reference only: tightly controlled dark outlines and angular clean cel-shaded facets, clear distinct shapes at game scale, strong readable silhouette. A hulking deliberately asymmetry-free basalt golem, huge low shoulders and massive separate heavy forearms, two stout slab feet planted. Small low-set stone head built into shoulders, two bright amber eyes. Dark slate charcoal basalt with large cooled crust faces and only a few broad hot orange glowing seams; TWO small distinct orange cores in the chest express that two little embers emerge when it breaks, but do not show any separate creatures. Natural rough stone shapes with some slate-blue lit planes to be legible against a dark slate board. Three-quarters near-side / mild top-down game view facing right, full-body and entire limbs visible, compact and formidable, grounded. Simple matte graphic surfaces, no gritty microdetail, no armor, no weapon, no clothing, no environment, no ground, no cast shadow, no text. Isolated with real transparent background and clear generous margin. One character only, at stand-ready neutral pose, animated game art reference.
+
+> Create a single original tiny lava creature game sprite 'Braise' for the same indie isometric tower defense game as the Magma Golem in the reference. It emerges from one of the two little glowing cores when the golem breaks. Make the two designs look related by material yet instantly distinguishable by silhouette at a native display of just 20 pixels high. The new creature consists of one rounded angular ember seed in bright burnt orange and golden center, wrapped by two small charcoal basalt shell fragments, two visibly separated short backward-swept dark pebble feet, tiny warm eyes, and one unmistakable swept-back flame crest shaped like a single three-tipped flick. Its posture leans forward, nimble and low. Render bold inked dark outlines and flat graphic cel-shaded facets, 3/4 side view facing to the right, very slight top-down pitch like an isometric game sprite. Strong orange silhouette dominates, small visible dark feet are crucial for animating running later. One creature, full body visible, no separate floating particles, no cast shadow, no ground, no text, no diffuse aura, genuine transparent background, generous clear margins.

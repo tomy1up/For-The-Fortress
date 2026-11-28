@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**28 novembre — Silhouettes du Golem de magma et de la Braise.** Deux PNG pour les profils 14 et 15, 56 captures v0.264 dans les deux factions et suites ciblées réussies. Deux Braises générées à chaque éclatement. Leurs appuis ne sont séparés que de 9 px sur une ligne droite et les silhouettes se recouvrent. Poses fixes en attente d’avis, marches et éliminations à produire. [Fiche et captures](design/Visuels_Golem_Braise.md).
+
 **28 novembre — Élimination du Bouquetin.** Fondu de la dernière posture et poussière mutualisée pour les chutes groupées. 152 captures v0.264, validateur à zéro problème, 318 contrôles ciblés réussis. Élimination validée le 28 novembre 2026 (9ce24ce7). Prête à intégrer. [GIF et fiche](design/Visuels_Bouquetin_Cretes.md#élimination--poussière-au-sol).
 
 **28 novembre — Charge du Bouquetin.** Posture de charge et retour à la marche, essayés en combat sur v0.264. 492 captures, 11 520 contours contrôlés, validateur et 2 492 contrôles ciblés réussis. Charge validée le 28 novembre 2026 (3fd547c7). Prête à intégrer. Mort à produire. [GIF et fiche](design/Visuels_Bouquetin_Cretes.md#charge--mise-en-mouvement-et-récupération).
