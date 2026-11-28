@@ -1,6 +1,7 @@
 extends SceneTree
 ## Bonus héroïques (v0.260, renforcés en v0.261 ; validés par le porteur le 27 novembre 2026) : catalogue, second choix héroïque après le choix ordinaire
 ## des vagues 4 et 8 en Héroïque seulement, quinze effets aux valeurs renforcées, règle et valeurs de la v0.260 pour le rejeu, interface, rapport et rejeu.
+## v0.264 (renfort validé par le porteur le 28 novembre 2026) : à partir du chapitre 11, un choix héroïque de plus après la vague 2 ; sept cartes.
 const Main = preload("res://scripts/main.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
@@ -21,6 +22,7 @@ func run_checks() -> void:
 	verify_catalogue()
 	verify_offers()
 	verify_offers_v260()
+	verify_offers_v264()
 	verify_damage_bonuses()
 	verify_events()
 	verify_games()
@@ -42,9 +44,10 @@ func verify_catalogue() -> void:
 	check(Reference.BONUS_VALUES[0].size() == 75 and Reference.BONUS_VALUES[1].size() == 75,"Une note par bonus pour le joueur avisé des mesures")
 	check(data.BONUSES[60].description.begins_with("+100 %") and Replay.BONUS_TEXTS_V260[60][0].begins_with("+60 %") and Replay.BONUS_TEXTS_V260.size() == 13,"Textes renforcés en v0.261 ; ceux de la v0.260 gardés pour le rejeu")
 
-func army(chapter: int = 0, rules_v261: bool = true) -> Model:
+func army(chapter: int = 0, rules_v261: bool = true, rules_v264: bool = true) -> Model:
 	var m := Model.new(true,Model.Maps.for_id("valley_ford"))
 	m.rules_v261 = rules_v261
+	m.rules_v264 = rules_v264
 	if chapter > 0: m.configure_difficulty(1);m.configure_heroic_bonuses(chapter)
 	m.select_faction(0)
 	m.buy(3,0);m.buy(4,1)
@@ -60,7 +63,7 @@ func verify_offers() -> void:
 	var heroic := army(20)
 	check(not heroic.configure_heroic_bonuses(3),"Chapitre fixé avant la première action")
 	check(not Model.new(true,Model.Maps.for_id("valley_ford")).configure_heroic_bonuses(21),"Chapitre borné à 20")
-	check(normal.max_bonuses() == 4 and heroic.max_bonuses() == 6,"Quatre bonus en Normal, six en Héroïque")
+	check(normal.max_bonuses() == 4 and heroic.max_bonuses() == 7 and army(10).max_bonuses() == 6,"Quatre bonus en Normal ; en Héroïque, six jusqu'au chapitre 10 et sept ensuite")
 	var seen: Dictionary = {}
 	for seed in range(40):
 		for wave in [2,4,6,8]:
@@ -73,7 +76,7 @@ func verify_offers() -> void:
 			check(heroic.bonus_offer.size() == 3 and heroic.bonus_offer.all(func(code): return code < 60),"Héroïque, vague %d : offre ordinaire de trois cartes" % wave)
 			heroic.bonuses.clear()
 			check(heroic.choose_bonus(heroic.bonus_offer[0]),"Héroïque : choix ordinaire")
-			if wave in [4,8]:
+			if wave in [2,4,8]: # vague 2 : chapitres 11 à 20 depuis la v0.264
 				var second: Array = heroic.bonus_offer.duplicate()
 				check(heroic.phase == "bonus" and heroic.heroic_choice and second.size() == 2 and second[0] != second[1] and second.all(func(code): return code >= 60 and code not in [Model.H_DOCTRINE,Model.H_SEAL,Model.H_PLAGUE]),"Héroïque, vague %d : second choix entre deux bonus héroïques utiles (%s)" % [wave,str(second)])
 				for code in second: seen[code] = true
@@ -115,6 +118,20 @@ func verify_offers_v260() -> void:
 			check(old.phase == "finished" and not old.heroic_choice,"Règle v0.260 : pas de second choix")
 			old.bonuses.clear()
 	check(old.max_bonuses() == 4,"Règle v0.260 : quatre bonus au plus")
+
+## Renfort de la v0.264 : choix héroïque de plus après la vague 2 à partir du chapitre 11 ; règle des v0.261 à v0.263 gardée pour le rejeu.
+func verify_offers_v264() -> void:
+	var data = Model.Campaign
+	check(data.heroic_offer_waves(1) == [4,8] and data.heroic_offer_waves(10) == [4,8] and data.heroic_offer_waves(11) == [2,4,8] and data.heroic_offer_waves(20) == [2,4,8],"Vagues des choix héroïques : 4 et 8, puis 2, 4 et 8 à partir du chapitre 11")
+	check(data.heroic_offer_waves(15,false) == [4,8] and army(15,true,false).max_bonuses() == 6 and army(11).max_bonuses() == 7,"Règle des v0.261 à v0.263 : deux choix héroïques, six bonus")
+	for case in [[10,true,false],[11,true,true],[20,true,true],[15,false,false]]:
+		var m := army(int(case[0]),true,bool(case[1]))
+		offer_at(m,2,5)
+		check(m.choose_bonus(m.bonus_offer[0]),"Chapitre %d : choix ordinaire de la vague 2" % case[0])
+		check(m.heroic_choice == bool(case[2]) and (m.phase == "bonus") == bool(case[2]) and (not case[2] or m.bonus_offer.size() == 2 and m.bonus_offer.all(func(code): return code >= 60)),"Chapitre %d : choix héroïque après la vague 2 : %s" % [case[0],str(case[2])])
+	var study := army(10)
+	study.heroic_offer_waves.assign([2,6])
+	check(study.heroic_waves() == [2,6] and study.max_bonuses() == 6,"Vagues imposées pour les études")
 
 ## Gain de dégâts direct d'un défenseur avec un bonus de plus.
 func gain(m: Model, slot: int, code: int, victim: Dictionary = {"type":1}) -> float:
@@ -261,10 +278,11 @@ func play(m: Model, faction: int, number: int, step: float) -> Dictionary:
 		if wave < 10: m.prepare_next_wave()
 	return JSON.parse_string(JSON.stringify(Report.build(m)))
 
-func heroic_model(number: int, faction: int, rules_v261: bool = true) -> Model:
+func heroic_model(number: int, faction: int, rules_v261: bool = true, rules_v264: bool = true) -> Model:
 	var runtime: Dictionary = Catalogue.runtime(Catalogue.id_for(number,1))
 	var m := Model.new(true,Model.Maps.for_id(runtime.map_id))
 	m.rules_v261 = rules_v261
+	m.rules_v264 = rules_v264
 	var chapter: int = (number-1)/10+1
 	m.configure_enemy_hp(100);m.configure_wave_set(runtime.get("wave_set_id","ford"));m.configure_difficulty(1)
 	m.configure_champions(chapter);m.configure_heroic_bonuses(chapter);m.configure_combat_affix(runtime.get("combat_affix",{}))
@@ -275,6 +293,7 @@ func heroic_model(number: int, faction: int, rules_v261: bool = true) -> Model:
 func verify_games() -> void:
 	var taken: Dictionary = {}
 	var six: int = 0
+	var seven: int = 0
 	for number in [12,24,46,58,72,95,118,137,141,166,183,199]:
 		for faction in [0,1]:
 			var report: Dictionary = play(heroic_model(number,faction),faction,number,1000.0)
@@ -284,9 +303,10 @@ func verify_games() -> void:
 			var heroic: int = 0
 			for bonus in report.get("bonuses",[]):
 				if int(bonus.index) >= 60: taken[int(bonus.index)] = true;heroic += 1
-			check(heroic <= 2,"Mission héroïque %d : deux bonus héroïques au plus" % number)
-			if report.get("bonuses",[]).size() == 6: six += 1
-	check(taken.size() >= 6 and six >= 4,"Plusieurs bonus héroïques pris, et des parties à six bonus (%s ; %d)" % [str(taken.keys()),six])
+			check(heroic <= (3 if number > 100 else 2),"Mission héroïque %d : deux bonus héroïques au plus jusqu'au chapitre 10, trois ensuite" % number)
+			if report.get("bonuses",[]).size() >= 6: six += 1
+			if report.get("bonuses",[]).size() == 7: seven += 1
+	check(taken.size() >= 6 and six >= 4 and seven >= 4,"Plusieurs bonus héroïques pris, des parties à six bonus et, aux chapitres 11 à 20, à sept (%s ; %d ; %d)" % [str(taken.keys()),six,seven])
 	for number in [58,141,183]:
 		var coarse: Dictionary = play(heroic_model(number,0),0,number,300.0)
 		var fine: Dictionary = play(heroic_model(number,0),0,number,0.05)
@@ -307,12 +327,23 @@ func verify_games() -> void:
 	check(legacy_heroic and legacy_replay.ok,"Un rapport de la v0.260 se rejoue avec ses règles et ses textes : %s" % str(legacy_replay.get("error","")))
 	var as_new: Dictionary = legacy.duplicate(true);as_new.game_version = "0.261"
 	check(not Replay.verify(as_new).ok,"Le même rapport présenté comme v0.261 est incohérent")
+	# Rapport des v0.261 à v0.263 au chapitre 15 : deux choix héroïques (vagues 4 et 8), sans celui de la vague 2.
+	var v263: Dictionary = play(heroic_model(141,0,true,false),0,141,300.0)
+	v263.game_version = "0.263"
+	var v263_heroic: int = v263.bonuses.filter(func(bonus): return int(bonus.index) >= 60).size()
+	var v263_replay: Dictionary = Replay.verify(v263)
+	check(v263_heroic == 2 and v263_replay.ok,"Un rapport de la v0.263 se rejoue avec deux choix héroïques : %s" % str(v263_replay.get("error","")))
+	var v263_as_new: Dictionary = v263.duplicate(true);v263_as_new.game_version = "0.264"
+	check(not Replay.verify(v263_as_new).ok,"Le même rapport présenté comme v0.264 est incohérent")
+	var v264: Dictionary = play(heroic_model(141,0),0,141,300.0)
+	var v264_as_old: Dictionary = v264.duplicate(true);v264_as_old.game_version = "0.263"
+	check(Replay.verify(v264).ok and not Replay.verify(v264_as_old).ok,"Une partie à trois choix héroïques ne passe pas pour un rapport de la v0.263")
 
 func verify_interface() -> void:
 	var game = Main.new();root.add_child(game);game.set_process(false)
 	game._choose_faction(0)
 	var model = game.model
-	model.heroic_bonus_chapter = 20 # partie héroïque simulée (la faction est déjà choisie)
+	model.heroic_bonus_chapter = 10 # partie héroïque simulée (la faction est déjà choisie) ; chapitre 10 : six bonus au plus
 	model.bonuses.assign([0,36,53,59,66,71])
 	game.overview_open = true
 	game._update_interface()
@@ -321,7 +352,21 @@ func verify_interface() -> void:
 		if game.bonus_cards[index].visible: visible += 1
 	check(visible == 6 and game.bonus_cards[3].position.y > game.bonus_cards[0].position.y and is_equal_approx(game.bonus_cards[3].position.x,game.bonus_cards[0].position.x),"Six bonus acquis : deux rangées de trois cartes")
 	check(game.bonus_cards[5].position.y+game.bonus_cards[5].size.y <= game.bonus_body.size.y and game.bonus_close.visible and game.bonus_close.position.y < game.bonus_cards[0].position.y,"Six bonus : cartes dans le panneau, bouton Fermer en haut")
-	check(game.bonus_summary_button.text == "Bonus acquis · 6/6","Compteur des bonus : six en Héroïque")
+	check(game.bonus_summary_button.text == "Bonus acquis · 6/6","Compteur des bonus : six en Héroïque jusqu'au chapitre 10")
+	# Sept bonus (chapitres 11 à 20, v0.264) : deux rangées de quatre cartes étroites dans le panneau.
+	model.heroic_bonus_chapter = 20
+	model.bonuses.assign([0,36,53,59,66,71,64])
+	game._update_interface()
+	visible = 0
+	for index in range(Main.BONUS_SLOTS):
+		if game.bonus_cards[index].visible: visible += 1
+	check(visible == 7 and is_equal_approx(game.bonus_cards[4].position.x,game.bonus_cards[0].position.x) and game.bonus_cards[4].position.y > game.bonus_cards[0].position.y and game.bonus_cards[3].position.y == game.bonus_cards[0].position.y,"Sept bonus acquis : deux rangées de quatre cartes")
+	check(game.bonus_cards[3].position.x+game.bonus_cards[3].size.x <= game.bonus_body.size.x and game.bonus_cards[6].position.y+game.bonus_cards[6].size.y <= game.bonus_body.size.y,"Sept bonus : cartes dans le panneau")
+	check(game.bonus_summary_button.text == "Bonus acquis · 7/7","Compteur des bonus : sept en Héroïque à partir du chapitre 11")
+	game._fill_summary_bonuses([0,36,53,59,66,71,64])
+	check(game.summary_bonuses[4].position.x > game.summary_bonuses[0].position.x and game.summary_bonuses[4].position.y == game.summary_bonuses[0].position.y and not game.summary_bonuses[6].text.is_empty() and game.summary_bonuses[7].text.is_empty(),"Bilan : sept bonus sur deux colonnes")
+	game._fill_summary_bonuses([0,36])
+	check(game.summary_bonuses[0].size.x > 200 and game.summary_bonuses[1].text == Model.Campaign.BONUSES[36].name and game.summary_bonuses[4].text.is_empty(),"Bilan : une colonne jusqu'à quatre bonus")
 	game.overview_open = false
 	model.phase = "bonus";model.heroic_choice = true;model.bonus_offer.assign([60,64])
 	game._update_interface()

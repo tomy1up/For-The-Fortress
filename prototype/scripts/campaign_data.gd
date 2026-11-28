@@ -105,8 +105,17 @@ const RARITIES: Array[String] = ["common","rare","epic"]
 ## Bonus héroïques (v0.260) : codes 60 à 74, hors des tirages ordinaires ; deux débloqués au chapitre 1, puis un par chapitre jusqu'au chapitre 14.
 const HEROIC_FIRST: int = 60
 const HEROIC_COUNT: int = 15
-## Choix (vagues) qui reçoivent une carte héroïque en Héroïque.
+## Choix (vagues) suivis d'un choix héroïque en Héroïque (v0.261).
 const HEROIC_OFFER_WAVES: Array[int] = [4,8]
+## Renfort des bonus (v0.264, décision du porteur du 28 novembre 2026) : à partir du chapitre 11, où commencent les deux rappels par mission,
+## un choix héroïque de plus, après le choix ordinaire de la vague 2 ; sept bonus par partie. Réglage de prototype à confirmer en jeu.
+const HEROIC_LATE_CHAPTER := 11
+const HEROIC_OFFER_WAVES_LATE: Array[int] = [2,4,8]
+
+## Vagues dont le choix ordinaire est suivi d'un choix héroïque, selon le chapitre ; `rules_v264` faux : règle des v0.261 à v0.263 (rejeu).
+static func heroic_offer_waves(chapter: int, rules_v264: bool = true) -> Array[int]:
+	var waves: Array[int] = HEROIC_OFFER_WAVES_LATE if rules_v264 and chapter >= HEROIC_LATE_CHAPTER else HEROIC_OFFER_WAVES
+	return waves.duplicate()
 
 static func is_heroic_bonus(code: int) -> bool:
 	return code >= HEROIC_FIRST and code < HEROIC_FIRST+HEROIC_COUNT

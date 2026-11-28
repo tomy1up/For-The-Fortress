@@ -119,6 +119,10 @@ const BONUS_TEXTS_V260 := {
 static func rules_v261_for(version: String) -> bool:
 	return _minor_version(version) >= 261
 
+## Troisième choix héroïque à partir du chapitre 11 (v0.264) : les rapports plus anciens gardent les choix des vagues 4 et 8.
+static func rules_v264_for(version: String) -> bool:
+	return _minor_version(version) >= 264
+
 ## Bonus rééquilibrés (v0.254) : les rapports plus anciens gardent les anciennes valeurs.
 static func rules_v254_for(version: String) -> bool:
 	return _minor_version(version) >= 254
@@ -150,6 +154,7 @@ static func verify(data: Variant) -> Dictionary:
 	model.rules_v253 = rules_v253_for(data.game_version)
 	model.rules_v254 = rules_v254_for(data.game_version)
 	model.rules_v261 = rules_v261_for(data.game_version)
+	model.rules_v264 = rules_v264_for(data.game_version)
 	model.talent_rules = talent_rules_for(data.game_version) # Chaque rapport garde les valeurs de talents de sa version.
 	if data.has("combat_affix") and not model.configure_combat_affix(data.combat_affix): return _fail("Affixe de combat invalide.")
 	if not model.routes.is_empty():
