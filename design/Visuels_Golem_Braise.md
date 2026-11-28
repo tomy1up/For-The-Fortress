@@ -89,4 +89,4 @@ Pour le branchement après validation, charger effect.magma_golem_burst/death à
 - [Éclatement et naissance côté Alliance](essais/golem_eclatement_v0270/Golem_eclatement_alliance.gif)
 - [Éclatement et naissance côté Horde](essais/golem_eclatement_v0270/Golem_eclatement_horde.gif)
 
-Éclatement proposé à la validation du porteur.
+Éclatement validé dans sa version actuelle par le porteur le 28 novembre 2026 (f70b7100).
