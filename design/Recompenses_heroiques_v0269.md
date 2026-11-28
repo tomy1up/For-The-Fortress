@@ -35,7 +35,7 @@ Ce sont des réglages de prototype à confirmer en jeu. Les dessins reviennent �
 | Aura | +20 % de dégâts aux défenseurs proches | cri de guerre : +20 % de dégâts et +20 % de cadence aux défenseurs proches |
 | Rayon de l'aura | **4,2 cases** | **4,2 cases** |
 
-**Rayon de l'aura, à confirmer par le porteur.** La proposition indiquait 3,6 cases, chiffre lu sur la fiche de boutique du Prêtre guerrier. Or le jeu applique 4,2 cases à toutes les auras (`AURA_RADIUS`) : c'est le plus petit rayon qui garantit un voisin sur chacune des cartes de la campagne. Avec 3,6, l'aura ne toucherait aucun défenseur sur certaines cartes. Les deux unités utilisent donc 4,2 cases, comme le Prêtre guerrier.
+**Rayon de l'aura : 4,2 cases, confirmé par le porteur le 28 novembre 2026 (« Garder 4,2 »).** La proposition indiquait 3,6 cases, chiffre lu sur la fiche de boutique du Prêtre guerrier. Or le jeu applique 4,2 cases à toutes les auras (`AURA_RADIUS`) : c'est le plus petit rayon qui garantit un voisin sur chacune des cartes de la campagne. Avec 3,6, l'aura ne toucherait aucun défenseur sur certaines cartes. Les deux unités utilisent donc 4,2 cases, comme le Prêtre guerrier.
 
 **Fonctionnement :**
 - L'aura s'applique aux autres défenseurs, pas à l'unité elle-même, et se cumule avec les autres gains de dégâts.
@@ -77,4 +77,4 @@ Demande ajoutée à `TODO_VISUELS.md` et à la boîte aux lettres de Codex.
 ## Limites
 
 - **Puissance non mesurée.** Le calibrage de l'Héroïque ne compte pas cette unité. Elle n'arrive qu'à la fin de l'Héroïque : elle sert aux rejeux héroïques et servira au Mythique.
-- **Questions encore à trancher** : le rayon d'aura de 4,2 cases ; l'amélioration mythique ; les récompenses de fin du Normal et du Mythique (piste du GDD : une unité par difficulté).
+- **Questions encore à trancher** : l'amélioration mythique ; les récompenses de fin du Normal et du Mythique (piste du GDD : une unité par difficulté).

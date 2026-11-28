@@ -9,7 +9,7 @@ Décisions du porteur du 28 novembre 2026. Réglages de prototype à confirmer e
   - **Alliance : Paladin du Rempart.** 150 or, 40 dégâts toutes les 2 s, portée 2,5, chaque coup ralentit, aura +20 % de dégâts aux défenseurs proches.
   - **Horde : Seigneur de guerre.** 150 or, 40 dégâts toutes les 2 s, portée 3, cri de guerre +20 % de dégâts et de cadence aux défenseurs proches.
   - Un seul exemplaire par mission, en plus des trois types et de l'option de boutique, niveau 3 au plus, en Héroïque et en Mythique seulement.
-- **Rayon des auras : 4,2 cases**, comme le Prêtre guerrier, au lieu des 3,6 annoncés (à confirmer par le porteur ; voir la fiche).
+- **Rayon des auras : 4,2 cases**, comme le Prêtre guerrier, au lieu des 3,6 annoncés (confirmé par le porteur après la publication ; voir la fiche).
 - Les dessins des deux unités et du laurier sont demandés à Codex. En attendant, les unités reprennent les silhouettes du Prêtre guerrier et du Chef de guerre vétéran.
 
 Fiche : `design/Recompenses_heroiques_v0269.md`.

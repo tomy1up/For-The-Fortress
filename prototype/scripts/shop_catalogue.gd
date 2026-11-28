@@ -118,7 +118,7 @@ static func talent_description(text: String, faction: int) -> String:
 
 ## Unités héroïques (v0.269, décisions du porteur du 28 novembre 2026) : une par faction, débloquée quand les 200 missions héroïques de la faction sont réussies,
 ## une seule par mission, en plus des trois types habituels et de l'option de boutique, en Héroïque et en Mythique. Hors boutique (aucun achat en PO).
-## Valeurs validées par le porteur, à confirmer en jeu ; rayon des auras aligné sur celui du Prêtre guerrier (4,2 cases, `AURA_RADIUS`) au lieu des 3,6 proposés, à confirmer. Dessins de Codex à venir : silhouettes provisoires du Prêtre guerrier et du Chef de guerre vétéran.
+## Valeurs validées par le porteur, à confirmer en jeu ; rayon des auras aligné sur celui du Prêtre guerrier (4,2 cases, `AURA_RADIUS`) au lieu des 3,6 proposés, confirmé par le porteur le 28 novembre 2026. Dessins de Codex à venir : silhouettes provisoires du Prêtre guerrier et du Chef de guerre vétéran.
 const HEROIC_UNITS: Array[Dictionary] = [
 	{"id":"alliance.paladin","faction":0,"type":48,"family":-1,"name":"Paladin du Rempart","po":0,"heroic_unit":true,"role":"Héros du rempart","tradeoff":"Frappe fort de près et ralentit sa cible 1,5 s ; +20 % de dégâts aux défenseurs à moins de 4,2 cases. Un seul par mission.","stats":{"price":150,"damage":40.0,"interval":2.0,"range":2.5,"slow_seconds":1.5,"aura_radius":4.2,"aura_bonus":0.2}},
 	{"id":"horde.warlord","faction":1,"type":49,"family":-1,"name":"Seigneur de guerre","po":0,"heroic_unit":true,"role":"Cri de guerre","tradeoff":"Coups lourds ; +20 % de dégâts et de cadence aux défenseurs à moins de 4,2 cases. Un seul par mission.","stats":{"price":150,"damage":40.0,"interval":2.0,"range":3.0,"aura_radius":4.2,"aura_bonus":0.2,"aura_rate":0.2}},
