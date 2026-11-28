@@ -26,7 +26,7 @@
 ### Durcissement de l'Héroïque
 - **Cumul des nouveautés** : à partir du chapitre 3, chaque mission reçoit en plus l'affixe ou l'attaquant d'un biome déjà traversé, différent d'une mission à l'autre ; à partir du chapitre 11, deux.
 - **PV calibrés pour un joueur avisé** : la meilleure composition, jouée par un joueur qui choisit bien ses bonus et relance, doit finir entre 40 et 70 % de marge. En Normal, ce joueur finit vers 80 à 85 %. La cible du Normal ne change pas (MAJ-79).
-- **Récompense** : à la première victoire de chaque mission, les PO du Normal majorées de moitié, une seule fois. Pas d'XP, la limite de 51 points restant atteinte.
+- **Récompense** : à la première victoire de chaque mission, les PO du Normal majorées de moitié, une seule fois. Pas d'XP, la limite de 51 points restant atteinte. **Validé par le porteur le 28 novembre 2026**, avec un usage des PO : l'amélioration héroïque des unités de boutique (+30 % de dégâts en Héroïque et en Mythique, au prix de l'achat ; v0.268, `Amelioration_heroique_v0268.md`).
 
 ### Champions mutants
 - **Nombre** : un champion par vague à partir de la vague 3, soit huit par mission. Jamais le boss.

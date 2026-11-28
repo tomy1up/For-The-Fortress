@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.268**. Héroïque : les PO servent à une amélioration héroïque des unités de boutique déjà achetées (+30 % de dégâts en Héroïque, au prix de l'achat). [Notes](design/essais/v0268_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.268).
+
 **Prototype v0.267**. Héroïque : l'écran de campagne annonce les traits possibles des champions, les bonus héroïques débloqués et les nouveautés de chaque chapitre, avec une fiche détaillée. [Notes](design/essais/v0267_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.267).
 
 **Prototype v0.266**. Héroïque : PV des chapitres 1 à 10 affinés sur six tirages ; 184 réglages sur 200 dans la cible en moyenne sur neuf tirages, marge moyenne 52 % (Alliance) et 56 % (Horde). [Notes](design/essais/v0266_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.266).

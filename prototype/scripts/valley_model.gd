@@ -31,6 +31,10 @@ var wave_set_id: String = "ford"
 var wave_reinforcements: Array = []
 ## Difficulté de campagne de la partie (v0.257) : 0 Normal, 1 Héroïque, 2 Mythique (`CampaignCatalogue.DIFFICULTY_NAMES`).
 var difficulty: int = 0
+## Amélioration héroïque des unités de boutique (v0.268, décisions du porteur du 28 novembre 2026) : types améliorés par le joueur, +30 % à tous leurs dégâts
+## en Héroïque et en Mythique seulement. Réglage de prototype à confirmer en jeu.
+const HEROIC_UPGRADE_BONUS := 0.30
+var heroic_upgrades: Array[int] = []
 ## Champions mutants (v0.258) : chapitre de la mission en Héroïque, 0 sans champion ; prochaine impulsion (régénération, soins, élan) et champions tirés par vague.
 var champion_chapter: int = 0
 var champion_pulse_next: float = Champions.PULSE
@@ -885,6 +889,17 @@ func configure_wave_set(value: Variant) -> bool:
 	if not Banks.valid_set(value) or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
 	wave_set_id = value;spawn_schedule = Campaign.schedule(wave,wave_set_id,extra_groups());return true
 
+func configure_heroic_upgrades(value: Variant) -> bool:
+	if not value is Array or difficulty < 1 or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	var types: Array[int] = []
+	for item in value:
+		if not (item is int or item is float) or float(item) != floorf(float(item)) or Shop.for_type(int(item)).is_empty() or int(item) in types: return false
+		types.append(int(item))
+	types.sort();heroic_upgrades = types;return true
+
+func heroic_upgrade_bonus(type: int) -> float:
+	return HEROIC_UPGRADE_BONUS if difficulty >= 1 and type in heroic_upgrades else 0.0
+
 func configure_difficulty(value: Variant) -> bool:
 	if not (value is int or value is float) or float(value) != floorf(float(value)) or int(value) < 0 or int(value) > 2 or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
 	difficulty = int(value);return true
@@ -1101,7 +1116,7 @@ func _stats_with_bonuses(slot: int, branch_override: int, candidate: Dictionary,
 	# Dégâts sur la durée du Pyromancien : ils progressent avec les talents d'explosion du Mage (v0.222).
 	if rules_v222 and float(meta.curse) == 0.0 and family(defender.type) == 2 and float(ROSTER[defender.type].get("curse_damage",0.0)) > 0.0: meta.curse = float(meta.secondary)
 	var extra_bonus: Dictionary = _extra_bonus_effects(slot,defender,level,active_bonuses)
-	var common: float = (0.10 if 0 in active_bonuses else 0.0) + (0.15 if 6 in active_bonuses and level <= 2 else 0.0) + (0.12 if 7 in active_bonuses and level >= 3 else 0.0) + guardian_aura(slot,active_bonuses) + pivot_bonus(defender) + float(extra_bonus.common)
+	var common: float = (0.10 if 0 in active_bonuses else 0.0) + (0.15 if 6 in active_bonuses and level <= 2 else 0.0) + (0.12 if 7 in active_bonuses and level >= 3 else 0.0) + guardian_aura(slot,active_bonuses) + pivot_bonus(defender) + float(extra_bonus.common) + heroic_upgrade_bonus(int(defender.type))
 	stats.reference_damage = stats.damage
 	stats.reference_secondary = stats.secondary_damage
 	stats.reference_curse = stats.curse_damage

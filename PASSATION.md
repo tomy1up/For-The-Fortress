@@ -444,7 +444,12 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 28 novembre 2026 — Claude Code (v0.267 publiée)
+## État au 28 novembre 2026 — Claude Code (v0.268 publiée)
+
+- **v0.268, amélioration héroïque des unités de boutique** (MAJ-123, fiche `design/Amelioration_heroique_v0268.md`, décisions du porteur du 28 novembre 2026) : `meta_profile.gd` (clé facultative `shop_heroic`, `heroic_upgraded`, `heroic_upgraded_types`, `heroic_upgrade_error`, `buy_heroic_upgrade`, `valid_heroic_upgrades`), `valley_model.gd` (`HEROIC_UPGRADE_BONUS` 0,30, `configure_heroic_upgrades`, `heroic_upgrade_bonus` dans les bonus communs), `main.gd` (transmission au lancement héroïque, capture `--capture-shop-heroic`), `run_report.gd` et `report_replay.gd` (`heroic_upgrades`, v0.268 et plus), `shop_screen.gd` (bouton d'amélioration), `campaign_screen.gd` (mention sur la ligne de l'option), test `test_heroic_upgrades.gd`. **Questions ouvertes pour le porteur** : distinction de fin de chapitre héroïque, récompense de fin d'Héroïque (nouvelle unité, titre ou plus tard), amélioration mythique.
+- Contrôles v0.268 : régression 157/157 (266 916 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 702 contrôles de sources sur bureau caché ; captures de la boutique (sources et jeu exporté) inspectées.
+
+### v0.267 (publiée)
 
 - **v0.267, encart et fiche de l'Héroïque** (MAJ-122, fiche `design/Ecran_Heroique_v0267.md`, choix du porteur du 28 novembre 2026) : `scripts/heroic_overview.gd` (nouveau, trois listes d'export ; `new_traits`, `new_bonuses`, `chapter_news`, `trait_icon`, `listing`), encart dans `campaign_screen.gd` (`heroic_box`, `_refresh_heroic_box`, `_heroic_detail`, fiche bloquante comme l'aperçu), option `--capture-heroic-overview` (`main.gd`), test `test_heroic_overview.gd`.
 - Contrôles v0.267 : régression 156/156 (266 868 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 702 contrôles de sources sur bureau caché ; captures de l'encart et de la fiche (chapitres 3, 11 et 20) inspectées, sources et jeu exporté.

@@ -154,10 +154,14 @@ func refresh() -> void:
 		panel.get_node("Talents").text = "Talents communs : "+Shop.family_label(card.type)+"."
 		var owned: bool = bank.shop_owned.has(card.id)
 		var selected: bool = bank.shop_selected == card.id
+		var upgraded: bool = profile.heroic_upgraded(faction,card.id)
 		status_labels[index].text = "Progression indisponible" if profile.blocked else "Choisie pour la mission" if selected else "Débloquée définitivement" if owned else "Déblocage permanent : %d PO" % card.po
-		buy_buttons[index].text = "Déjà acquise" if owned else "Débloquer · %d PO" % card.po
-		buy_buttons[index].disabled = not profile.shop_error(faction,card.id).is_empty()
-		buy_buttons[index].tooltip_text = profile.shop_error(faction,card.id)
+		if upgraded and not profile.blocked: status_labels[index].text += " · Héroïque : +30 % de dégâts"
+		# Amélioration héroïque (v0.268) : une unité acquise s'améliore au prix de son achat, une fois l'Héroïque ouvert ; effet en Héroïque et en Mythique.
+		var heroic_problem: String = profile.heroic_upgrade_error(faction,card.id) if owned else ""
+		buy_buttons[index].text = ("Améliorée · Héroïque" if upgraded else "Amélioration héroïque · %d PO" % card.po) if owned else "Débloquer · %d PO" % card.po
+		buy_buttons[index].disabled = not (heroic_problem if owned else profile.shop_error(faction,card.id)).is_empty()
+		buy_buttons[index].tooltip_text = ("+30 % à tous les dégâts de cette unité en Héroïque et en Mythique. " if owned and not upgraded else "")+(heroic_problem if owned else profile.shop_error(faction,card.id))
 		select_buttons[index].text = "Option choisie" if selected else "Choisir pour la mission"
 		select_buttons[index].disabled = profile.blocked or profile.shop_locked or not owned or selected
 	none_button.disabled = profile.blocked or profile.shop_locked or bank.shop_selected.is_empty()
@@ -167,7 +171,9 @@ func _turn_page(direction: int) -> void:
 	page = clampi(page+direction,0,maxi(0,(all_cards.size()-1)/PAGE_SIZE));refresh()
 func _buy(index: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null or index < 0 or index >= cards.size(): return
-	profile.buy_shop_unit(faction,cards[index].id);refresh()
+	if profile.data.banks[faction].shop_owned.has(cards[index].id): profile.buy_heroic_upgrade(faction,cards[index].id)
+	else: profile.buy_shop_unit(faction,cards[index].id)
+	refresh()
 func _select(index: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null or index < 0 or index >= cards.size(): return
 	profile.select_shop_unit(faction,cards[index].id);refresh()

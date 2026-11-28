@@ -317,6 +317,7 @@ func refresh() -> void:
 	if profile != null:
 		var extra: Dictionary = profile.Shop.card(profile.data.banks[faction].shop_selected)
 		shop_note.text = "Trois types habituels + option boutique : "+("indisponible" if profile.blocked else "aucune" if extra.is_empty() else extra.name)+" · Choix fixé pendant la mission."
+		if not extra.is_empty() and not profile.blocked and profile.heroic_upgraded(faction,extra.id): shop_note.text += " Amélioration héroïque : +30 % de dégâts en Héroïque."
 	statuses = profile.campaign_statuses(faction) if profile != null else []
 	status = statuses[difficulty] if not statuses.is_empty() else {}
 	var camp: String = "Alliance" if faction == 0 else "Horde"

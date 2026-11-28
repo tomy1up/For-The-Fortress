@@ -814,6 +814,12 @@ func _capture_shop_menu(camp: int) -> void:
 		if argument.begins_with("--capture-shop-comparison="): index=int(argument.trim_prefix("--capture-shop-comparison="))
 	if "--capture-shop-owned" in OS.get_cmdline_user_args():
 		shop_menu._buy(0);shop_menu._buy(1);shop_menu._select(1)
+	if "--capture-shop-heroic" in OS.get_cmdline_user_args(): # amélioration héroïque (v0.268, contrôle seulement) : Héroïque ouvert, deux unités achetées, la première améliorée
+		for number in range(1,101):
+			var run: int = meta_profile.begin_mission(camp,CampaignCatalogue.id_for(number),0,10,0)
+			meta_profile.credit_mission(run,camp,10,true)
+		meta_profile.data.banks[camp].resource = 2000
+		shop_menu._buy(0);shop_menu._buy(1);shop_menu._buy(0);shop_menu._select(0)
 	var before: String=JSON.stringify(meta_profile.data)
 	if index in [0,1]: shop_menu._compare(index)
 	print("SHOP_COMPARISON_SNAPSHOT=",JSON.stringify({"isolated":meta_profile.path.is_empty(),"faction":camp,"comparison":shop_menu.comparison_overlay.visible,"index":index,"title":shop_menu.comparison_title.text,"headers":shop_menu.comparison_headers.map(func(label: Label):return label.text),"rows":shop_menu.comparison_rows.filter(func(row: Array):return row[0].visible).map(func(row: Array):return row.map(func(label: Label):return label.text)),"profile_unchanged":before==JSON.stringify(meta_profile.data),"balance":meta_profile.data.banks[camp].resource,"selected":meta_profile.selected_shop_type(camp)}))
@@ -2149,6 +2155,7 @@ func _launch_campaign_mission(id: String) -> void:
 	# Cumul de l'Héroïque (v0.259) : ancien affixe décalé de 6 s et anciens attaquants, fixés par mission.
 	if not prepared.configure_recalled_affix(CampaignCatalogue.recalled_affix(CampaignCatalogue.number_for(id),difficulty)): return
 	if not prepared.configure_recalled_attackers(CampaignCatalogue.recalled_attackers(CampaignCatalogue.number_for(id),difficulty)): return
+	if difficulty > 0 and not prepared.configure_heroic_upgrades(meta_profile.heroic_upgraded_types(campaign_menu.faction)): return # amélioration héroïque des unités de boutique (v0.268)
 	mission_definition = candidate
 	_choose_faction(campaign_menu.faction,prepared)
 	if choosing_faction:
