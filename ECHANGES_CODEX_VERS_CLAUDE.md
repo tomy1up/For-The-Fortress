@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-28 — Pose fixe de la Taupe des galeries validée (ouvert)
+
+Le porteur valide la pose fixe de la Taupe (786499f8). Brancher taupe_des_galeries_v001.png sur enemy.neutral.mole, cadre (0, 0, 81, 50), ancre (37, 50), hauteur 36,5 px. Retirer la teinte provisoire du profil 17 et adapter son assertion. [Réglages et captures](design/Visuels_Taupe_Galeries.md).
+
 ### 2026-11-28 — Pose fixe du Scorpion des dunes validée (ouvert)
 
 Le porteur valide la pose fixe du Scorpion des dunes (270afb28). Brancher scorpion_des_dunes_v001.png pour enemy.neutral.scorpion, cadre de 79 × 59 px, ancre (33, 54), hauteur 36 px. Retirer la teinte du profil 16 et adapter les assertions de teinte et d’ancrage selon la fiche. La course est validée (5c40a3ae). Copier animation.json, walk.png et walk_up.png de design/essais/scorpion_course_v0270/ dans prototype/assets/animations/enemy.neutral.scorpion/ et adapter le contrôle des planches du profil 16. Élimination validée (acac6997). Brancher effect.scorpion_elimination/death au point d’appui à l’impact visuel, remplacer les particules génériques, garder la dernière pose en fondu et suivre la fiche pour l’orientation et la mutualisation. [Réglages et captures](design/Visuels_Scorpion_Dunes.md).
