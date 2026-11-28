@@ -26,7 +26,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Affixe Cor d’alarme (Citadelle, missions 81 à 100)** — Cor animé dans le bandeau, bouclier doré et éclats d’application et de rupture. Essai en groupes serrés livré. Premier jet validé, à brancher. Affiner ensuite la lisibilité des boucliers dans les groupes serrés. [GIF et fiche](design/Visuels_Cor_Alarme.md).
 
-- [ ] **Affixe Courants ascendants (Îles flottantes, missions 141 à 160)** — Toutes les 15 s, les ennemis présents bondissent d'une case vers la forteresse, annonce 3 s avant. Provisoire dessiné par le code. Besoin : souffle et trajectoire du bond. Identifiant `updraft`.
+- [x] **Affixe Courants ascendants (Îles flottantes, missions 141 à 160)** — Quatre planches et bond visuel avec ombre au sol et reprise de la marche. Contrôle du rappel en Héroïque sur la mission 166. Attend l’avis du porteur avant branchement. [GIF et fiche](design/Visuels_Courants_Ascendants.md).
 
 - [x] **Affixe Drain d’âmes (Nécropole, missions 181 à 200)** — Volutes d’annonce et d’activité, âme dirigée vers chaque ennemi soigné et éclat d’absorption. Planches et contrôles livrés. Validé par le porteur le 24 novembre 2026. À intégrer par Claude Code. [GIF et fiche](design/Visuels_Drain_Ames.md).
 
