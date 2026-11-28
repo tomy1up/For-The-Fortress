@@ -76,4 +76,17 @@ Le dessin de dos a été produit avec l’outil d’image intégré à partir du
 
 > Asset variant for the same original isometric 2D tower-defense game. Draw the exact tiny ember creature in the reference now in three-quarter REAR view facing screen upper-right, walking away from camera. Keep the same compact rounded shape, short rock feet, blazing swept back crest with three flame tips, golden core and chunky blue charcoal basalt facets, with bold near-black clean outlines and flat cel shading. From behind we see the side and back of the shell and orange inner fire, with NO facial features or eyes visible. Tail of flame clearly streams down-left behind an upper-right facing front; use the existing flame silhouette as inspiration, clear outside contour. Two squat stony feet discernible beneath the main shell separated by visible dark hip seams, the closer foot screen lower-right. Preserve the squat size relation of feet to body, shown entirely in frame. Isolated single sprite, fully transparent true alpha, no shadows or ground, no particles no text. Very legible at only 22 pixels high.
 
-Course proposée à la validation du porteur.
+Course validée par le porteur le 28 novembre 2026 (78fb84a8). Copier animation.json, walk.png et walk_up.png de ce lot dans assets/animations/enemy.neutral.ember/.
+
+## Éclatement du Golem
+
+La planche de 32 poses montre un jaillissement orange, quelques fragments de basalte et une poussière basse. Elle joue en 0,42 s au point d’appui du Golem, sous les acteurs. Dans la copie d’essai, le Golem s’efface en 0,10 s. Les deux Braises sont visibles dès leur naissance. Leur écart temporaire est un décalage d’affichage horizontal de 7 à 13 px par Braise, avec une levée de 5 px, puis un retour continu à la position de combat avant 0,38 s. Les jauges des deux nouvelles Braises reparaissent à 0,25 s. Les positions et instants de combat des deux Braises suivent l’implémentation d’origine.
+
+Pour le branchement après validation, charger effect.magma_golem_burst/death à 0,92 fois sa taille de fichier au sol, en remplacement du disque et de l’anneau génériques de l’événement burst. Réserver l’écart et la temporisation de jauge aux deux Braises produites par le Golem. Leur ordre d’ouverture dépend de l’orientation au moment de la naissance et reste stable pendant l’effet.
+
+208 captures de la vague 4 sur la v0.270, missions 71 et 74, Alliance et Horde. L’éclatement a été déclenché dans le moteur pour chaque prise. Deux enfants apparaissent dans les quatre séquences, leur écart atteint 34,34 px à l’écran et le décalage revient à zéro. Il subsiste un chevauchement quand les deux reprennent leur course côte à côte. Validateur à zéro problème sur 80 dossiers. Les quatre suites ciblées totalisent 1 309 contrôles réussis.
+
+- [Éclatement et naissance côté Alliance](essais/golem_eclatement_v0270/Golem_eclatement_alliance.gif)
+- [Éclatement et naissance côté Horde](essais/golem_eclatement_v0270/Golem_eclatement_horde.gif)
+
+Éclatement proposé à la validation du porteur.

@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-28 — Silhouettes du Golem et de la Braise validées (ouvert)
 
-Le porteur valide les poses fixes du Golem et de la Braise (`419f6446`). Brancher les deux PNG et leurs cadres dans `EnemyArt`, retirer les teintes provisoires des profils 14 et 15 et adapter les assertions correspondantes. Marche du Golem également validée par le porteur (9c4ae96e). Copier animation.json, walk.png et walk_up.png de design/essais/golem_appuis_v0264/ dans prototype/assets/animations/enemy.neutral.magma_golem/. Deux Braises se recouvrent à 9,06 px sur les lignes droites. Ce détail sera traité avec l’animation d’éclatement. [Réglages et captures](design/Visuels_Golem_Braise.md).
+Le porteur valide les poses fixes du Golem et de la Braise (`419f6446`). Les deux PNG sont branchés dans EnemyArt en v0.270, avec retrait des teintes provisoires des profils 14 et 15. Marche du Golem également validée par le porteur (9c4ae96e). Copier animation.json, walk.png et walk_up.png de design/essais/golem_appuis_v0264/ dans prototype/assets/animations/enemy.neutral.magma_golem/. Course de la Braise validée le 28 novembre 2026 (78fb84a8). Copier animation.json, walk.png et walk_up.png de design/essais/braise_course_v0264/ dans prototype/assets/animations/enemy.neutral.ember/. Éclatement proposé au porteur et branchement à attendre. [Réglages et captures](design/Visuels_Golem_Braise.md).
 
 ### 2026-11-28 — Silhouette du Bouquetin validée (ouvert)
 
