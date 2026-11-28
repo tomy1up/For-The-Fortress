@@ -9,7 +9,7 @@ Proposition du 28 novembre 2026 pour les Ardoises. Les cornes annelées, la barb
 
 `enemy.neutral.ibex`, profil 13, utilise `prototype/assets/enemies/rosters/bouquetin_des_cretes_v001.png`. Cadre 526 × 560, ancre (154 ; 560), hauteur de référence 36,9 px. L’échelle 1,05 du modèle donne une hauteur d’environ 39 px sur le plateau. La copie d’essai retire la teinte provisoire pour ce profil et garde l’orientation gauche/droite actuelle de la pose fixe. Elle utilise la même ressource pour les deux factions. Claude Code doit adapter l’assertion de teinte provisoire du profil 13 au branchement.
 
-48 captures sur la v0.263, missions 31 et 37, vague 3, dans les deux factions. Les deux sens ont été vérifiés à taille de jeu. Les tests ciblés donnent 267 contrôles de rendu et 974 contrôles d’attaquants réussis dans la copie, avec l’assertion de teinte d’essai adaptée au profil 13. La silhouette est proposée pour avis. La marche, la charge animée et la mort restent à produire.
+48 captures sur la v0.263, missions 31 et 37, vague 3, dans les deux factions. Les deux sens ont été vérifiés à taille de jeu. Les tests ciblés donnent 267 contrôles de rendu et 974 contrôles d’attaquants réussis dans la copie, avec l’assertion de teinte d’essai adaptée au profil 13. La silhouette a été validée par le porteur le 28 novembre 2026 (f3c95498). La marche, la charge animée et la mort restent à produire.
 
 ## Consigne de l’illustration
 
