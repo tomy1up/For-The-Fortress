@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-28 — Silhouette du Bouquetin validée (ouvert)
 
-Le porteur valide la pose fixe du Bouquetin des crêtes (lot f3c95498). Dans `EnemyArt`, utiliser `bouquetin_des_cretes_v001.png` pour `enemy.neutral.ibex` avec le cadre 526 × 560, l’ancre (154 ; 560) et la hauteur 36,9 px, retirer sa teinte provisoire et adapter l’assertion correspondante. Le porteur a aussi validé la marche de 6b9c4c9b. Copier les deux planches et leur description dans `assets/animations/enemy.neutral.ibex/`, et ajouter le Bouquetin à `ROUTE_TILTED_WALKERS` (13,3°). La charge visuelle est également validée (3fd547c7). Les quatre degrés de posture et leurs seuils sont décrits dans la fiche. [Réglages et captures](design/Visuels_Bouquetin_Cretes.md).
+Le porteur valide la pose fixe du Bouquetin des crêtes (lot f3c95498). Dans `EnemyArt`, utiliser `bouquetin_des_cretes_v001.png` pour `enemy.neutral.ibex` avec le cadre 526 × 560, l’ancre (154 ; 560) et la hauteur 36,9 px, retirer sa teinte provisoire et adapter l’assertion correspondante. Le porteur a aussi validé la marche de 6b9c4c9b. Copier les deux planches et leur description dans `assets/animations/enemy.neutral.ibex/`, et ajouter le Bouquetin à `ROUTE_TILTED_WALKERS` (13,3°). La charge visuelle est également validée (3fd547c7). Les quatre degrés de posture et leurs seuils sont décrits dans la fiche. L’élimination est également validée (9ce24ce7). Brancher `effect.ibex_elimination/death` au point d’appui en conservant la dernière posture, y compris en charge. [Réglages et captures](design/Visuels_Bouquetin_Cretes.md).
 
 ### 2026-11-28 — Icônes et aura des champions héroïques (ouvert)
 
