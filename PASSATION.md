@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**28 novembre — Icônes et aura des champions héroïques.** Douze pictogrammes de 11 px et aura segmentée. Les douze traits ont été contrôlés à taille native dans les deux factions. 182 captures v0.263 et 3 851 contrôles ciblés réussis. Prêt pour avis du porteur et branchement par Claude Code. [Planche et comparaison](design/Visuels_Champions_Heroiques.md).
+**28 novembre — Icônes et aura des champions héroïques.** Douze pictogrammes de 11 px et aura segmentée. Les douze traits ont été contrôlés à taille native dans les deux factions. 182 captures v0.263 et 3 851 contrôles ciblés réussis. Validé par le porteur le 28 novembre 2026. Prêt à brancher par Claude Code (d7a5ed24). [Planche et comparaison](design/Visuels_Champions_Heroiques.md).
 
 **28 novembre — Habillage des Courants ascendants.** Quatre planches pour `effect.updraft`. Essai de bond visuel à 0,34 s sur les routes, ombre au sol et reprise de la marche. 153 captures v0.263, dont le rappel héroïque de la mission 166. Validateur et 1 428 contrôles ciblés réussis. En attente d’avis du porteur et de branchement. [GIF et fiche](design/Visuels_Courants_Ascendants.md).
 

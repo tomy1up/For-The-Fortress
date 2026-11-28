@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-28 — Icônes et aura des champions héroïques (ouvert)
 
-Les PNG `traits.png` et `aura.png` sont dans `prototype/assets/effects/champions/`. Lire la planche sur 144 × 11 avec un pas de 12 px dans l’ordre de `Champions.TRAITS`. Taille native 11 × 11. La texture d’aura blanche prend la couleur de chaque trait. Essai fait en copie, sans branchement de production. Attendre l’avis du porteur. [Format, captures et contrôles](design/Visuels_Champions_Heroiques.md).
+Les PNG `traits.png` et `aura.png` sont dans `prototype/assets/effects/champions/`. Lire la planche sur 144 × 11 avec un pas de 12 px dans l’ordre de `Champions.TRAITS`. Taille native 11 × 11. La texture d’aura blanche prend la couleur de chaque trait. Essai fait en copie, sans branchement de production. Le porteur valide les icônes et l’aura le 28 novembre 2026. Le lot d7a5ed24 est prêt à brancher. [Format, captures et contrôles](design/Visuels_Champions_Heroiques.md).
 
 ### 2026-11-28 — Habillage des Courants ascendants (ouvert)
 
