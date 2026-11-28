@@ -16,3 +16,17 @@ Proposition du 28 novembre 2026 pour les Ardoises. Les cornes annelées, la barb
 Illustration générée avec l’outil intégré, à partir de l’Ours comme référence de style. Demande utilisée en anglais.
 
 > Create a single original 2D alpine ibex enemy game sprite for the same indie isometric tower defense game as the provided bear style reference. Do not reproduce the bear, use that reference for bold dark outlines, clean angular color facets, vivid local tones and readable game proportions only. Transparent background, no ground, no shadow, no scenery, no text. Full animal silhouette, 3/4 lateral view facing right and very slightly towards the camera with mild downward perspective, the near side of torso visible. Clear silhouette between two long thick backward-curving ridged horns, one slightly behind the other; amber eye, broad muzzle, short beard, stocky shoulders, compact sure-footed mountain body and distinctly caprine legs with small dark cloven hooves. Four limbs anatomically joined, four legs differentiated by depth and value, natural planted alert pose, all hooves intact. Fur like muted warm sand and slate-taupe, dark umber limbs, pale tawny muzzle and cream saddle shading, near black outline, horns pale ochre with a few readable broad ridges. Slightly exaggerated proportions (strong neck and horns), coherent with the reference's hand-inked graphic cel-shaded stylized aesthetic and readable at 36px height, no noisy detail. Leave a small transparent margin on every side. Put only one complete ibex on the image.
+
+## Marche · 120 poses
+
+Le cycle part de la silhouette validée. Les sabots arrière et avant se posent successivement. Le cycle conserve au moins deux appuis. Le sabot qui porte le poids accompagne la progression sur la route, puis se replie pendant son retour. La tête, les épaules et le bassin bougent avec les appuis. La phase dépend de la distance parcourue.
+
+L’essai reprend les deux variantes de pente et l’inclinaison de 13,3° des marches de l’Ours et de la Tortue. Le corps tourne d’un bloc autour de l’ancre. Le changement gauche-droite reste instantané au virage.
+
+- [Descente, virage et montée en combat, Alliance à ×1](essais/bouquetin_marche_v0263/Bouquetin_marche_alliance_x1.gif)
+- [Relecture accélérée, Alliance à ×2](essais/bouquetin_marche_v0263/Bouquetin_marche_alliance_x2.gif)
+- [Relecture côté Horde à ×1](essais/bouquetin_marche_v0263/Bouquetin_marche_horde_x1.gif)
+
+Les deux planches de 60 images sont dans `design/essais/bouquetin_marche_v0263/`. Cadre 132 × 118, ancre (50 ; 106), hauteur d’affichage 51 px, foulée de 16 px en mode distance. Le validateur a été lancé après copie des planches dans `assets/animations/enemy.neutral.ibex/` dans un projet isolé. Le jeu choisit `walk_up` lorsqu’il monte à l’écran. L’essai ajoute le Bouquetin à `ROUTE_TILTED_WALKERS`.
+
+432 captures sur la mission 31, vague 3, dans les deux factions. La relecture à ×2 prend une image de combat sur deux. Vérification de 2 880 contours à taille de jeu sur les deux pentes, avec miroir et décalages d’un demi-pixel. Aucun fragment opaque isolé aux seuils testés. Validateur à zéro problème sur 72 dossiers. Les suites bibliothèque, marche et pose fixe totalisent 1 781 contrôles réussis. Marche proposée pour avis. La pose spéciale de charge et la mort restent à animer.
