@@ -4,6 +4,10 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**28 novembre — Icônes et aura des champions héroïques.** Douze pictogrammes de 11 px et aura segmentée. Les douze traits ont été contrôlés à taille native dans les deux factions. 182 captures v0.263 et 3 851 contrôles ciblés réussis. Prêt pour avis du porteur et branchement par Claude Code. [Planche et comparaison](design/Visuels_Champions_Heroiques.md).
+
+**28 novembre — Habillage des Courants ascendants.** Quatre planches pour `effect.updraft`. Essai de bond visuel à 0,34 s sur les routes, ombre au sol et reprise de la marche. 153 captures v0.263, dont le rappel héroïque de la mission 166. Validateur et 1 428 contrôles ciblés réussis. En attente d’avis du porteur et de branchement. [GIF et fiche](design/Visuels_Courants_Ascendants.md).
+
 **24 novembre — Habillage du Cor d’alarme.** Cinq planches pour `effect.alarm`, cor dans le bandeau, bouclier doré compact, éclats d’application et de rupture. 159 captures v0.248 sur quatre missions dans les deux factions. Validateur à zéro problème et 6 669 contrôles ciblés réussis. Premier jet validé par le porteur, avec lisibilité des boucliers à affiner ensuite. Lot 1ceb2750 prêt à brancher. [GIF et fiche](design/Visuels_Cor_Alarme.md).
 
 **24 novembre — Habillage des Vapeurs toxiques.** Deux planches pour `effect.miasma`, émises depuis les bassins puis autour des pieds des défenseurs. 151 captures v0.248 sur quatre cartes (41, 48, 51 et 58) dans les deux factions. Validateur et 1 393 contrôles ciblés réussis. Premier jet validé par le porteur le 24 novembre 2026. Prêt à brancher par Claude Code (5069d4fd). [GIF et fiche](design/Visuels_Vapeurs_Toxiques.md).

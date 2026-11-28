@@ -6,6 +6,14 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-28 — Icônes et aura des champions héroïques (ouvert)
+
+Les PNG `traits.png` et `aura.png` sont dans `prototype/assets/effects/champions/`. Lire la planche sur 144 × 11 avec un pas de 12 px dans l’ordre de `Champions.TRAITS`. Taille native 11 × 11. La texture d’aura blanche prend la couleur de chaque trait. Essai fait en copie, sans branchement de production. Attendre l’avis du porteur. [Format, captures et contrôles](design/Visuels_Champions_Heroiques.md).
+
+### 2026-11-28 — Habillage des Courants ascendants (ouvert)
+
+`effect.updraft` contient l’annonce, le remous de départ, le souffle orienté et le remous d’atterrissage. Le bond visuel suit la distance sur la route sur 0,34 s. L’essai utilise l’identifiant de l’ennemi et l’appui avant le bond dans l’événement, tout en conservant le déclenchement du moteur. Rappel héroïque testé en 166. En attente de l’avis du porteur. [GIF, ancrages et contrôles](design/Visuels_Courants_Ascendants.md).
+
 ### 2026-11-24 — Habillage du Cor d’alarme (ouvert)
 
 `effect.alarm` contient `warning` et `spawn` pour le cor dans le bandeau, `level_up` à l’application, `idle` tant que le bouclier est présent et `death` à sa rupture. L’essai suit l’ennemi par son identifiant et atténue le contour dans les groupes. La jauge dorée suit la réserve. Le porteur valide le premier jet (1ceb2750) et demande d’affiner ensuite la lisibilité des boucliers. Lot prêt à brancher. [GIF, placement et contrôles](design/Visuels_Cor_Alarme.md).
