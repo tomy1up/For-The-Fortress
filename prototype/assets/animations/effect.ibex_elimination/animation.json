@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "effect.ibex_elimination",
+  "foot": [
+    46,
+    46
+  ],
+  "display_height": 68,
+  "animations": {
+    "death": {
+      "file": "death.png",
+      "frames": 15,
+      "frame_size": [
+        92,
+        68
+      ],
+      "mode": "event",
+      "duration": 0.25
+    }
+  }
+}

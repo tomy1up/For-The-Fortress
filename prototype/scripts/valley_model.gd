@@ -660,7 +660,7 @@ func _biome_pulses_for(id: String) -> void:
 		for enemy in enemies:
 			if id == "alarm":
 				enemy.shield = maxf(float(enemy.get("shield",0.0)),float(enemy.max_hp)*float(affix.shield_percent)/100.0)
-				_affix_event({"kind":"alarm","at":enemy_position(enemy)})
+				_affix_event({"kind":"alarm","at":enemy_position(enemy),"enemy_id":enemy.id})
 			else:
 				var hop: float = minf(float(affix.tiles),maxf(0.0,enemy_route_length(enemy)-float(enemy.distance)-UPDRAFT_MARGIN))
 				if hop <= 0.0: continue
@@ -681,7 +681,7 @@ func _absorb_shields(damage: Dictionary, hits: Array) -> Dictionary:
 		if incoming <= 0.0 or shield <= 0.0: continue
 		var absorbed: float = minf(shield,incoming)
 		enemy.shield = shield-absorbed
-		if float(enemy.shield) <= EPS: enemy.erase("shield")
+		if float(enemy.shield) <= EPS: _break_shield(enemy)
 		result[enemy.id] = incoming-absorbed
 		ratios[enemy.id] = (incoming-absorbed)/incoming
 	if ratios.is_empty(): return {"damage":damage,"hits":hits}
@@ -692,6 +692,11 @@ func _absorb_shields(damage: Dictionary, hits: Array) -> Dictionary:
 		kept.append(copy)
 	return {"damage":result,"hits":kept}
 
+## Bouclier épuisé (cor d'alarme ou champion Bouclier) : retiré, et signalé à la vue pour l'éclat de rupture (v0.265, rendu seulement).
+func _break_shield(enemy: Dictionary) -> void:
+	enemy.erase("shield")
+	_affix_event({"kind":"shield_break","at":enemy_position(enemy),"enemy_id":enemy.id})
+
 ## Dégâts d'une explosion en chaîne après Vapeurs toxiques et bouclier.
 func _mitigated(enemy: Dictionary, amount: float) -> float:
 	var result: float = amount*miasma_factor_now()
@@ -699,7 +704,7 @@ func _mitigated(enemy: Dictionary, amount: float) -> float:
 	if shield > 0.0 and H_PIERCE not in bonuses:
 		var absorbed: float = minf(shield,result)
 		enemy.shield = shield-absorbed
-		if float(enemy.shield) <= EPS: enemy.erase("shield")
+		if float(enemy.shield) <= EPS: _break_shield(enemy)
 		result -= absorbed
 	return result
 
@@ -2116,6 +2121,8 @@ func _settle_enemy(enemy: Dictionary, survivors: Array[Dictionary], blasts: Arra
 	if enemy.hp <= 0.0:
 		var origin_of_death: Dictionary = _damage_sources.get(enemy.id,{})
 		elimination_events.append({"time":elapsed,"enemy_id":enemy.id,"type":enemy.get("type",1),"point":enemy_position(enemy),"distance":enemy.distance,"route_id":str(enemy.get("route_id","")),"source_type":int(origin_of_death.get("source_type",-1)),"component":str(origin_of_death.get("component",""))})
+		if int(enemy.get("type",1)) == Attackers.IBEX and enemy.get("charged",false) and enemy.has("boost_until"): # posture de charge figée à l'élimination (v0.265, rendu seulement)
+			for key in ["charged","boost_start","boost_until","boost_rate"]: elimination_events[-1][key] = enemy[key]
 		killed += 1
 		total_killed += 1
 		var base: int = enemy.get("reward", 3)

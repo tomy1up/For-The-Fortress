@@ -2,6 +2,7 @@ extends SceneTree
 ## Champions mutants de l'Héroïque (v0.258, validés par le porteur le 25 novembre 2026) : tirage par vague, effets des douze traits, rejeu, absence en Normal.
 const Model = preload("res://scripts/valley_model.gd")
 const Champions = preload("res://scripts/champions.gd")
+const View = preload("res://scripts/valley_view.gd")
 const Report = preload("res://scripts/run_report.gd")
 const Replay = preload("res://tests/report_replay.gd")
 var checks: int = 0
@@ -24,6 +25,10 @@ func run_checks() -> void:
 
 func verify_catalogue() -> void:
 	check(Champions.TRAITS.size() == 12 and Champions.TRAITS.all(func(id): return Champions.NAMES.has(id) and Champions.RULES.has(id) and Champions.COLORS.has(id) and Champions.GLYPHS.has(id)),"Douze traits nommés, décrits et dessinés")
+	# Pictogrammes et aura de Codex (lot d7a5ed24, validés le 28 novembre 2026, branchés en v0.265) : une cellule de 11 px par trait, pas de 12 px.
+	var traits: Texture2D = View.CHAMPION_TRAITS_TEXTURE
+	check(traits != null and traits.get_width() >= (Champions.TRAITS.size()-1)*View.CHAMPION_ICON_STEP+View.CHAMPION_ICON_SIZE and traits.get_height() == View.CHAMPION_ICON_SIZE,"Planche des pictogrammes : douze cellules de 11 × 11 px")
+	check(View.CHAMPION_AURA_TEXTURE != null and View.CHAMPION_AURA_TEXTURE.get_width() == 80 and View.CHAMPION_AURA_TEXTURE.get_height() == 36,"Texture d'aura de 80 × 36 px")
 	check(Champions.traits_for(0).is_empty() and Champions.traits_for(1) == ["haste","shield"] and Champions.traits_for(2).size() == 3 and Champions.traits_for(11).size() == 12 and Champions.traits_for(20).size() == 12,"Deux traits au chapitre 1, un de plus par chapitre, les douze au chapitre 11")
 	check(Champions.trait_count(15,10) == 1 and Champions.trait_count(16,6) == 1 and Champions.trait_count(16,7) == 2 and Champions.trait_count(20,10) == 2,"Deux traits aux vagues 7 à 10 des chapitres 16 à 20")
 

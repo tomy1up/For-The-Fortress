@@ -135,6 +135,9 @@ func verify_alarm() -> void:
 	go(model,20.0)
 	var value: float = float(first.max_hp)*0.1
 	check(is_equal_approx(float(first.get("shield",0.0)),value) and is_equal_approx(float(second.get("shield",0.0)),value),"Le cor donne 10 % des PV maximum aux ennemis présents")
+	var applied: Array = model.affix_events.filter(func(event): return event.kind == "alarm").map(func(event): return int(event.get("enemy_id",-1)))
+	check(applied.has(int(first.id)) and applied.has(int(second.id)),"Éclat d'application signalé à la vue avec l'identifiant de l'ennemi (v0.265)")
+	verify_alarm_view(model)
 	go(model,23.0)
 	check(model.enemies.size() == 3 and not model.enemies[2].has("shield"),"Un ennemi arrivé après le cor n'a pas de bouclier")
 	var hp: float = float(first.hp)
@@ -142,8 +145,27 @@ func verify_alarm() -> void:
 	check(is_equal_approx(float(first.hp),hp) and is_equal_approx(float(first.shield),value*0.5),"Le bouclier absorbe avant les PV")
 	model._apply_damage({first.id:value})
 	check(is_equal_approx(float(first.hp),hp-value*0.5) and not first.has("shield"),"Le surplus touche les PV, le bouclier disparaît")
+	check(model.affix_events.any(func(event): return event.kind == "shield_break" and int(event.enemy_id) == int(first.id)),"Rupture du bouclier signalée à la vue (v0.265)")
 	go(model,40.0)
 	check(is_equal_approx(float(second.get("shield",0.0)),value),"Le bouclier ne se cumule pas")
+
+## Habillage du Cor d'alarme (lot Codex 1ceb2750, v0.265) : planches présentes dans une mission au cor seulement, bandeau identifié, atténuation dans les groupes.
+func verify_alarm_view(model: Model) -> void:
+	var view := View.new();view.model = model;root.add_child(view)
+	check(view.alarm_sheets_ready(),"Cor d'alarme : les cinq planches de Codex sont chargées")
+	var spec: Dictionary = Library.spec_for(View.ALARM_EFFECT_ID)
+	check(Array(spec.animations.keys()).all(func(name): return name in ["warning","spawn","level_up","idle","death"]) and spec.animations.size() == 5 and spec.animations.idle.mode == "time" and spec.animations.death.mode == "event","Planches du cor : annonce, impulsion, application, bouclier, rupture")
+	var banner: Dictionary = View.affix_banner(model)
+	check(banner.get("id","") == "alarm" and banner.state == "active","Bandeau du cor identifié pendant l'impulsion")
+	check(View.alarm_crowd_factor(INF) == Vector2(0.94,1.0) and View.alarm_crowd_factor(46.0) == Vector2(0.94,1.0) and View.alarm_crowd_factor(15.0).is_equal_approx(Vector2(0.42,0.8)) and View.alarm_crowd_factor(5.0).is_equal_approx(Vector2(0.42,0.8)),"Contour atténué entre 46 et 15 px du voisin le plus proche")
+	var middle: Vector2 = View.alarm_crowd_factor(30.5)
+	check(middle.x > 0.42 and middle.x < 0.94 and middle.y > 0.8 and middle.y < 1.0,"Atténuation progressive")
+	view._update_alarm_crowd({1:Vector2(0,0),2:Vector2(20,0),3:Vector2(200,0)})
+	check(is_equal_approx(float(view.alarm_crowd[1]),20.0) and is_equal_approx(float(view.alarm_crowd[3]),180.0) and view.alarm_crowding(3) == Vector2(0.94,1.0),"Voisin le plus proche calculé à l'écran")
+	view.free()
+	var other := View.new();other.model = arena(FLOOD,[0.0]);root.add_child(other)
+	check(not other.alarm_sheets_ready(),"Hors des missions au cor, le bouclier garde son repère provisoire")
+	other.free()
 
 func verify_updraft() -> void:
 	var model := arena(UPDRAFT,[0.0])
