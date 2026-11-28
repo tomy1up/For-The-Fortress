@@ -874,6 +874,7 @@ func _capture_campaign_menu(camp: int) -> void:
 	if variant == "future":
 		campaign_menu._select(9);campaign_menu.nodes[9].grab_focus()
 	if variant == "talents": campaign_menu._talents()
+	if "--capture-heroic-overview" in OS.get_cmdline_user_args(): campaign_menu._heroic_detail() # fiche Héroïque du chapitre affiché (v0.267, contrôle seulement)
 	if variant == "returned":
 		meta_profile.data.banks[camp].points = 51;meta_profile.data.banks[camp].xp = 10000
 		meta_profile.data.banks[camp].ranks = _capture_expanded_ranks(0)

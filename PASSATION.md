@@ -444,7 +444,12 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 28 novembre 2026 — Claude Code (v0.266 publiée)
+## État au 28 novembre 2026 — Claude Code (v0.267 publiée)
+
+- **v0.267, encart et fiche de l'Héroïque** (MAJ-122, fiche `design/Ecran_Heroique_v0267.md`, choix du porteur du 28 novembre 2026) : `scripts/heroic_overview.gd` (nouveau, trois listes d'export ; `new_traits`, `new_bonuses`, `chapter_news`, `trait_icon`, `listing`), encart dans `campaign_screen.gd` (`heroic_box`, `_refresh_heroic_box`, `_heroic_detail`, fiche bloquante comme l'aperçu), option `--capture-heroic-overview` (`main.gd`), test `test_heroic_overview.gd`.
+- Contrôles v0.267 : régression 156/156 (266 868 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 702 contrôles de sources sur bureau caché ; captures de l'encart et de la fiche (chapitres 3, 11 et 20) inspectées, sources et jeu exporté.
+
+### v0.266 (publiée)
 
 - **v0.266, chapitres 1 à 10 de l'Héroïque fiabilisés** (MAJ-121, fiche `design/Calibrage_Heroique_ch1_10_v0266.md`, demande du porteur du 28 novembre 2026) : missions 1 à 100 de `HEROIC_HP_COEFFICIENTS` affinées sur la moyenne des tirages 4 à 9 (`design/essais/equilibre_bonus/v266/affinage_ch1_10.py`), contrôle sur 1 à 3 ; 26 réglages modifiés ; 184 réglages sur 200 dans la cible en moyenne sur neuf tirages, marge moyenne 52 % (Alliance) et 56 % (Horde) ; `test_heroic_calibration.gd` : aucun coefficient calibré sous le plancher.
 - Contrôles v0.266 : régression 155/155 (266 839 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 701 contrôles de sources sur bureau caché ; capture de l'onglet Héroïque du jeu exporté inspectée. Contrôle sur les tirages 1 à 3 : Alliance 44 % (plus bas que sur les six tirages de l'affinage), Horde 57 % ; sur neuf tirages, 52 et 56 %.

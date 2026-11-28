@@ -67,6 +67,7 @@
 - Ce que le Mythique reprend de l'Héroïque : champions, bonus héroïques, cumul.
 
 ### Interface
+- **Livré en v0.267** (choix du porteur du 28 novembre 2026, `Ecran_Heroique_v0267.md`) : encart « Héroïque · chapitre N » et fiche des champions et bonus héroïques dans l'écran de campagne.
 - Dans l'écran de campagne, des onglets Normal, Héroïque et Mythique au-dessus des chapitres. Une difficulté verrouillée affiche sa condition, par exemple « 100 missions réussies en Normal : 42/100 ».
 
 ## Découpage proposé du développement
