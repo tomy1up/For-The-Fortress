@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-28 — Pose fixe du Scorpion des dunes validée (ouvert)
 
-Le porteur valide la pose fixe du Scorpion des dunes (270afb28). Brancher scorpion_des_dunes_v001.png pour enemy.neutral.scorpion, cadre de 79 × 59 px, ancre (33, 54), hauteur 36 px. Retirer la teinte du profil 16 et adapter les assertions de teinte et d’ancrage selon la fiche. [Réglages et captures](design/Visuels_Scorpion_Dunes.md).
+Le porteur valide la pose fixe du Scorpion des dunes (270afb28). Brancher scorpion_des_dunes_v001.png pour enemy.neutral.scorpion, cadre de 79 × 59 px, ancre (33, 54), hauteur 36 px. Retirer la teinte du profil 16 et adapter les assertions de teinte et d’ancrage selon la fiche. La course est validée (5c40a3ae). Copier animation.json, walk.png et walk_up.png de design/essais/scorpion_course_v0270/ dans prototype/assets/animations/enemy.neutral.scorpion/ et adapter le contrôle des planches du profil 16. [Réglages et captures](design/Visuels_Scorpion_Dunes.md).
 
 ### 2026-11-28 — Silhouettes du Golem et de la Braise validées (ouvert)
 
