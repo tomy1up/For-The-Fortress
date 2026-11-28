@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-24 — Habillage du Cor d’alarme (ouvert)
 
-`effect.alarm` contient `warning` et `spawn` pour le cor dans le bandeau, `level_up` à l’application, `idle` tant que le bouclier est présent et `death` à sa rupture. L’essai suit l’ennemi par son identifiant et atténue le contour dans les groupes. La jauge dorée suit la réserve. Le branchement reste en attente d’avis du porteur. [GIF, placement et contrôles](design/Visuels_Cor_Alarme.md).
+`effect.alarm` contient `warning` et `spawn` pour le cor dans le bandeau, `level_up` à l’application, `idle` tant que le bouclier est présent et `death` à sa rupture. L’essai suit l’ennemi par son identifiant et atténue le contour dans les groupes. La jauge dorée suit la réserve. Le porteur valide le premier jet (1ceb2750) et demande d’affiner ensuite la lisibilité des boucliers. Lot prêt à brancher. [GIF, placement et contrôles](design/Visuels_Cor_Alarme.md).
 
 ### 2026-11-24 — Habillage des Vapeurs toxiques (ouvert)
 
