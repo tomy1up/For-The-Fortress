@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**28 novembre — Élimination du Bouquetin.** Fondu de la dernière posture et poussière mutualisée pour les chutes groupées. 152 captures v0.264, validateur à zéro problème, 318 contrôles ciblés réussis. En attente de l’avis du porteur. [GIF et fiche](design/Visuels_Bouquetin_Cretes.md#élimination--poussière-au-sol).
+
 **28 novembre — Charge du Bouquetin.** Posture de charge et retour à la marche, essayés en combat sur v0.264. 492 captures, 11 520 contours contrôlés, validateur et 2 492 contrôles ciblés réussis. Charge validée le 28 novembre 2026 (3fd547c7). Prête à intégrer. Mort à produire. [GIF et fiche](design/Visuels_Bouquetin_Cretes.md#charge--mise-en-mouvement-et-récupération).
 
 **28 novembre — Marche du Bouquetin des crêtes.** Deux planches de 60 images, foulée de 16 px et inclinaison de 13,3° à l’essai. 432 captures v0.263, 2 880 contrôles de contour sans fragment, validateur et 1 781 contrôles ciblés réussis. Marche validée le 28 novembre 2026 (6b9c4c9b). Prête à intégrer. Charge et mort à produire. [GIF et fiche](design/Visuels_Bouquetin_Cretes.md#marche--120-poses).
