@@ -49,4 +49,14 @@ Le dessin de dos a été produit avec l’outil d’image intégré à partir du
 
 > Edit this exact game character into a REAR THREE QUARTER view oriented toward upper right (NE, receding away from camera along an isometric road). Match original squat massive shape, same big low fists and very stout legs, blue charcoal basalt and a few saturated thin orange fissures, heavy dark ink contours and angular simple cel shading. This must be the REAR, so no face, eyes, nor two glowing front chest cores are visible: show shield-like interlocking back slabs, back of head offset slightly to the upper right. Camera slightly elevated like a 2D isometric game. Exactly two legs and two arms, both feet separated and visible with slightly staggered stance: nearest foot on screen lower-right, farther foot upper-left, clear dark line for ankle and hips so it can be animated. Fists close to same size as original proportions. Full isolated sprite only, centered with margin, no ground, no drop shadow, no lettering, real transparent alpha. Solid connected stone anatomy, no detached bits. Use the image only as character identity and exact visual style.
 
-Cette marche est proposée à la validation du porteur. L’éclatement du Golem, la course et l’élimination de la Braise restent à produire.
+## Marche du Golem · Poses de jambes révisées
+
+La planche de descente reprend les 60 poses à l’identique du premier essai. En montée, la vue de dos reprend l’alternance et la hauteur de levée des pieds du cycle initial. Les genoux se plient pendant le retour du pied et les appuis sont rapprochés pour garder des jambes courtes. La bascule d’orientation se fait au changement de segment, à la phase de foulée courante.
+
+448 nouvelles captures en combat dans la mission 71, avec les deux factions sur la v0.264. Les deux clips montrent une bascule dans chaque sens. Le contrôle de contour couvre 2 880 cas à taille native et ne relève aucun fragment isolé de plus d’un pixel. Le validateur signale zéro problème sur 78 dossiers et les trois suites ciblées totalisent 1 787 contrôles réussis.
+
+- [Six poses comparées](essais/golem_appuis_v0264/Golem_poses.png)
+- [Virages côté Alliance](essais/golem_appuis_v0264/Golem_virages_alliance.gif)
+- [Virages côté Horde](essais/golem_appuis_v0264/Golem_virages_horde.gif)
+
+Cette version est proposée à la validation du porteur. L’éclatement du Golem, la course et l’élimination de la Braise restent à produire.
