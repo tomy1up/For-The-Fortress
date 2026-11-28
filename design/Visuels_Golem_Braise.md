@@ -59,4 +59,4 @@ La planche de descente reprend les 60 poses à l’identique du premier essai. E
 - [Virages côté Alliance](essais/golem_appuis_v0264/Golem_virages_alliance.gif)
 - [Virages côté Horde](essais/golem_appuis_v0264/Golem_virages_horde.gif)
 
-Cette version est proposée à la validation du porteur. L’éclatement du Golem, la course et l’élimination de la Braise restent à produire.
+Le porteur valide cette version le 28 novembre 2026 (9c4ae96e). Copier animation.json, walk.png et walk_up.png de ce lot dans assets/animations/enemy.neutral.magma_golem/. L’éclatement du Golem, la course et l’élimination de la Braise restent à produire.
