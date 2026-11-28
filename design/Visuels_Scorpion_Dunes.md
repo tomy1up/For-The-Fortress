@@ -1,6 +1,6 @@
 # Scorpion des dunes · Pose fixe
 
-Pose fixe validée par le porteur le 28 novembre 2026 (270afb28) pour le profil 16, `enemy.neutral.scorpion`, qui apparaît à partir de la vague 3 des missions 111 à 120. Carapace basse ocre et ardoise, deux pinces et dard recourbé pour être identifiable sur le sable. Quatre pattes visibles côté caméra, avec les pattes éloignées partiellement masquées par le corps. La course est proposée ci-dessous. L’élimination reste à produire.
+Pose fixe validée par le porteur le 28 novembre 2026 (270afb28) pour le profil 16, `enemy.neutral.scorpion`, qui apparaît à partir de la vague 3 des missions 111 à 120. Carapace basse ocre et ardoise, deux pinces et dard recourbé pour être identifiable sur le sable. Quatre pattes visibles côté caméra, avec les pattes éloignées partiellement masquées par le corps. La course est proposée ci-dessous. L’élimination est proposée dans la dernière section.
 
 [Avant-après sur le plateau](essais/scorpion_v0270/Scorpion_sur_le_plateau.png) · [Dessin source transparent](essais/scorpion_v0270/source_scorpion.png)
 
@@ -31,3 +31,16 @@ Le dessin de dos a été produit avec l’outil d’image intégré à partir du
 > Create the matching REAR THREE QUARTER game sprite for this exact approved desert scorpion. The scorpion faces toward the UPPER RIGHT corner away from the viewer. We see the back plates and rear tail base closest to us at lower left, and the pincers are forward on the far upper-right side; no face or eyes visible from the rear. Same broad ochre and charcoal segmented armor, thick angular black-brown outlines, exact same tapering low silhouette, one hooked tail arch with amber plates and dark stinger, two clearly readable pincers separated from legs. Four near-side walking legs, each with a readable attachment under the same side of the abdomen and its own point of contact; far legs naturally partially occluded behind the scorpion. The four near legs fan from the lower-right edge of the body with no overlap. Slight top-down isometric view. Entire sprite centered with margins on all sides and a true transparent background including the hole inside the tail arch. No shadow, haze, text, sand, glow or detached pieces. The result must be recognizably the same creature genuinely turned away, with consistent proportions and coloring.
 
 Course validée par le porteur le 28 novembre 2026 (5c40a3ae). Copier animation.json, walk.png et walk_up.png dans assets/animations/enemy.neutral.scorpion/.
+
+## Élimination
+
+Le Scorpion s’affaisse depuis la dernière pose de course et s’efface en 0,13 s au point d’appui. Un nuage bas laisse voir quelques grains projetés, puis se dissipe en 0,28 s. Jouer la planche au moment de l’impact visuel. Les prises de la mission 114 placent l’élimination pendant la rafale.
+
+Proposition de branchement après validation. Charger effect.scorpion_elimination/death, 20 poses de 108 × 70 px, ancre (49, 47), hauteur du cadre de 54 px. Appliquer une échelle de 0,78 et retourner la poussière selon le sens de la dernière foulée. Le montage d’essai remplace les particules génériques pour ce profil et regroupe les événements à 24 px et 65 ms au plus. Les séquences capturées montrent une élimination à la fois.
+
+192 captures dans la copie de combat v0.270 sur les missions 111 et 114, vague 4, Alliance et Horde. Une élimination déclenchée par capture, avec et sans l’accélération de la rafale. Validateur à zéro problème sur 79 dossiers et 1 308 contrôles ciblés réussis dans la copie d’essai.
+
+- [Élimination côté Alliance](essais/scorpion_elimination_v0270/Scorpion_elimination_alliance.gif)
+- [Élimination côté Horde](essais/scorpion_elimination_v0270/Scorpion_elimination_horde.gif)
+
+Élimination proposée à la validation du porteur.
