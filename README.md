@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.270**. Golem de magma et Braise dessinés par Codex ; l'Héroïque mesuré pour un joueur qui prend toujours la première carte de bonus (la Horde y perd beaucoup plus que l'Alliance, suite à décider). [Notes](design/essais/v0270_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.270).
+
 **Prototype v0.269**. Héroïque : laurier pour chaque chapitre héroïque terminé, et unité héroïque unique en fin d'Héroïque (Paladin du Rempart, Seigneur de guerre). [Notes](design/essais/v0269_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.269).
 
 **Prototype v0.268**. Héroïque : les PO servent à une amélioration héroïque des unités de boutique déjà achetées (+30 % de dégâts en Héroïque, au prix de l'achat). [Notes](design/essais/v0268_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.268).

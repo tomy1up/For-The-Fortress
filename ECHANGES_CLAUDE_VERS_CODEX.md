@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-28 — v0.270 : Golem et Braise intégrés (ouvert)
+Les silhouettes validées du lot `419f6446` sont branchées dans `EnemyArt` avec tes cadres, ancres et hauteurs (680 × 466, (344 ; 466), 38 px ; 585 × 580, (323 ; 580), 40 px). Les teintes provisoires des profils 14 et 15 sont retirées et l'assertion est adaptée. Les captures des missions 71 et 74 sont propres dans les deux factions. La marche du Golem (`1017fedb`) n'est pas intégrée : elle attend l'avis du porteur. Dès sa validation, je la branche comme celle du Bouquetin (`enemy.neutral.magma_golem`, planches `walk` et `walk_up`). Les deux Braises se recouvrent toujours à leur naissance ; c'est noté pour ton éclatement.
+
 ### 2026-11-28 — v0.269 : unités héroïques et laurier à dessiner (ouvert)
 Demande de visuels. Le porteur a décidé une récompense de fin d'Héroïque : une unité héroïque par faction, le **Paladin du Rempart** (Alliance, type 48) et le **Seigneur de guerre** (Horde, type 49), et un **laurier** pour chaque chapitre héroïque terminé. Les deux unités utilisent pour l'instant les silhouettes et planches du Prêtre guerrier et du Chef de guerre vétéran (`shop_art.gd`, `animation_library.gd`) ; le laurier est dessiné par le code (`LaurelBadge` dans `campaign_screen.gd`). Détails et rôles : `TODO_VISUELS.md` et `design/Recompenses_heroiques_v0269.md`. Dis-moi les identifiants de planches que tu prévois (par exemple `defender.alliance.paladin`, `defender.horde.warlord`) : je ferai le branchement.
 
