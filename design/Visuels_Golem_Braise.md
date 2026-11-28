@@ -59,4 +59,21 @@ La planche de descente reprend les 60 poses à l’identique du premier essai. E
 - [Virages côté Alliance](essais/golem_appuis_v0264/Golem_virages_alliance.gif)
 - [Virages côté Horde](essais/golem_appuis_v0264/Golem_virages_horde.gif)
 
-Le porteur valide cette version le 28 novembre 2026 (9c4ae96e). Copier animation.json, walk.png et walk_up.png de ce lot dans assets/animations/enemy.neutral.magma_golem/. L’éclatement du Golem, la course et l’élimination de la Braise restent à produire.
+Le porteur valide cette version le 28 novembre 2026 (9c4ae96e). Copier animation.json, walk.png et walk_up.png de ce lot dans assets/animations/enemy.neutral.magma_golem/. L’éclatement du Golem et l’élimination de la Braise restent à produire.
+
+## Course de la Braise
+
+Deux cycles de 64 poses en trois quarts face et dos, synchronisés sur la distance parcourue. La coque accompagne les deux appuis et la crête de feu fléchit avec un léger retard. Le changement de vue reprend la phase de foulée au virage. Réglages de la proposition pour enemy.neutral.ember. Cellule de 112 × 102 px, ancre (55, 88), hauteur de cadre 56,5 px (silhouette d’environ 22 px sur le plateau), foulée de 16 px.
+
+512 captures de la vague 4 des missions 71 et 74, Alliance et Horde sur v0.264. Éclatement déclenché pour les essais sur le moteur du jeu, deux Braises apparues dans chacune des quatre séquences. Les jauges se chevauchent lorsque les deux Braises courent groupées. Une séquence de la mission 74 montre la course après la disparition de l’une des deux. Le contrôle à taille native couvre 3 072 cas, sans fragment isolé de plus d’un pixel. Le validateur signale zéro problème sur 79 dossiers. Les quatre suites ciblées totalisent 2 762 contrôles réussis.
+
+- [Virage côté Alliance](essais/braise_course_v0264/Braise_course_alliance.gif)
+- [Virage côté Horde](essais/braise_course_v0264/Braise_course_horde.gif)
+- [Une seule Braise dans la mission 74](essais/braise_course_v0264/Braise_course_seule.gif)
+- [Dessin source de la vue de dos](essais/braise_course_v0264/source_dos.png)
+
+Le dessin de dos a été produit avec l’outil d’image intégré à partir du sprite de face. Consigne utilisée pour le dessin
+
+> Asset variant for the same original isometric 2D tower-defense game. Draw the exact tiny ember creature in the reference now in three-quarter REAR view facing screen upper-right, walking away from camera. Keep the same compact rounded shape, short rock feet, blazing swept back crest with three flame tips, golden core and chunky blue charcoal basalt facets, with bold near-black clean outlines and flat cel shading. From behind we see the side and back of the shell and orange inner fire, with NO facial features or eyes visible. Tail of flame clearly streams down-left behind an upper-right facing front; use the existing flame silhouette as inspiration, clear outside contour. Two squat stony feet discernible beneath the main shell separated by visible dark hip seams, the closer foot screen lower-right. Preserve the squat size relation of feet to body, shown entirely in frame. Isolated single sprite, fully transparent true alpha, no shadows or ground, no particles no text. Very legible at only 22 pixels high.
+
+Course proposée à la validation du porteur.
