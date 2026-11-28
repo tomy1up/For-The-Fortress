@@ -102,4 +102,4 @@ Dans la copie d’essai, les éliminations à 16 px et 65 ms au plus partagent u
 - [Extinction côté Alliance](essais/braise_extinction_v0270/Braise_extinction_alliance.gif)
 - [Extinction côté Horde](essais/braise_extinction_v0270/Braise_extinction_horde.gif)
 
-Extinction proposée à la validation du porteur.
+Extinction validée par le porteur le 28 novembre 2026 (67de7243), à brancher.
