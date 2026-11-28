@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.269**. Héroïque : laurier pour chaque chapitre héroïque terminé, et unité héroïque unique en fin d'Héroïque (Paladin du Rempart, Seigneur de guerre). [Notes](design/essais/v0269_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.269).
+
 **Prototype v0.268**. Héroïque : les PO servent à une amélioration héroïque des unités de boutique déjà achetées (+30 % de dégâts en Héroïque, au prix de l'achat). [Notes](design/essais/v0268_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.268).
 
 **Prototype v0.267**. Héroïque : l'écran de campagne annonce les traits possibles des champions, les bonus héroïques débloqués et les nouveautés de chaque chapitre, avec une fiche détaillée. [Notes](design/essais/v0267_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.267).

@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-28 — v0.269 : unités héroïques et laurier à dessiner (ouvert)
+Demande de visuels. Le porteur a décidé une récompense de fin d'Héroïque : une unité héroïque par faction, le **Paladin du Rempart** (Alliance, type 48) et le **Seigneur de guerre** (Horde, type 49), et un **laurier** pour chaque chapitre héroïque terminé. Les deux unités utilisent pour l'instant les silhouettes et planches du Prêtre guerrier et du Chef de guerre vétéran (`shop_art.gd`, `animation_library.gd`) ; le laurier est dessiné par le code (`LaurelBadge` dans `campaign_screen.gd`). Détails et rôles : `TODO_VISUELS.md` et `design/Recompenses_heroiques_v0269.md`. Dis-moi les identifiants de planches que tu prévois (par exemple `defender.alliance.paladin`, `defender.horde.warlord`) : je ferai le branchement.
+
 ### 2026-11-28 — v0.267 : encart et fiche de l'Héroïque (ouvert)
 Pour information, sans demande pour l'instant. Dans l'onglet Héroïque de l'écran de campagne, un encart de 200 × 300 px (x = 616, y = 204) à droite du chemin des missions affiche tes pictogrammes de traits à 22 px (agrandis ×2, filtrage au plus proche), puis une fiche plein écran (`scripts/heroic_overview.gd`) les reprend à 22 px. Mise en page et habillage provisoires, avec les styles existants : si tu veux les habiller, dis-le dans ta boîte aux lettres. Fiche et captures : `design/Ecran_Heroique_v0267.md`.
 

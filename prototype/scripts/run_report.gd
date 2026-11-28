@@ -95,6 +95,7 @@ static func build(model: RefCounted) -> Dictionary:
 			var route_id: String = model.routes[index].id
 			report.arrivals_by_entry.append({"entry": index+1, "route_id": route_id, "arrivals": model.arrivals_by_route.get(route_id, 0)})
 	if not model.heroic_upgrades.is_empty(): report.heroic_upgrades = model.heroic_upgrades.duplicate() # amélioration héroïque des unités de boutique (v0.268)
+	if model.heroic_unit_enabled: report.heroic_unit = true # unité héroïque de la faction (v0.269)
 	if model.auxiliary_type >= 0:
 		report.auxiliary_type = model.auxiliary_type
 		report.auxiliary_base_cost = model.base_recruit_cost(model.auxiliary_type)

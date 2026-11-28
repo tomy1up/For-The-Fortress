@@ -895,6 +895,12 @@ func _capture_campaign_menu(camp: int) -> void:
 	var preview: Dictionary = campaign_menu.terrain_preview.geometry()
 	var paths: Array = preview.get("paths",[])
 	print("CAMPAIGN_SNAPSHOT=",JSON.stringify({"mission_states":campaign_menu.nodes.map(func(node): return node.state),"chapter_visible":campaign_menu.chapter_in_view(),"start_label":campaign_menu.start_button.text,"preview_map":preview.get("id",""),"preview_slots":preview.get("slots",[]).size(),"preview_routes":paths.size(),"preview_segments":0 if paths.is_empty() else paths[0].size()-1,"variant":variant,"faction":camp,"isolated":meta_profile.path.is_empty(),"menu":campaign_menu.visible,"talents":meta_menu.visible,"chapter":campaign_menu.chapter,"selected":(campaign_menu.chapter-1)*10+campaign_menu.selected+1,"completed":status.get("completed",-1),"other_completed":other.get("completed",-1),"disabled":campaign_menu.start_button.disabled,"po":bank.resource,"xp":bank.xp,"nodes":campaign_menu.nodes.size(),"chapters":campaign_menu.chapter_buttons.size(),"fresh":model.gold == 150 and model.bonuses.is_empty() and model.defenders.all(func(unit): return unit.is_empty()),"choosing":choosing_faction}))
+	if "--capture-heroic-unit" in OS.get_cmdline_user_args() and campaign_menu.difficulty > 0: # unité héroïque (v0.269, contrôle seulement) : les 200 missions héroïques réussies
+		for number in range(1,CampaignCatalogue.TOTAL_MISSIONS+1):
+			if meta_profile.campaign_status(camp,campaign_menu.difficulty).missions[number-1]: continue
+			var heroic_run: int = meta_profile.begin_mission(camp,CampaignCatalogue.id_for(number,campaign_menu.difficulty),1,10,0)
+			meta_profile.credit_mission(heroic_run,camp,10,true)
+		campaign_menu.refresh()
 	if mountain_preview and variant.ends_with("play"):
 		campaign_menu._launch()
 		for argument in OS.get_cmdline_user_args(): # --capture-seed=N : graine fixe de la partie (tirages des bonus et des champions), pour des captures reproductibles.
@@ -905,6 +911,9 @@ func _capture_campaign_menu(camp: int) -> void:
 		if model.eruption_enabled(): print("ERUPTIONS_SNAPSHOT=",JSON.stringify({"affix":model.combat_affix,"visible":affix_label.visible,"text":affix_label.text}))
 		if model.mist_enabled(): print("SEAMIST_SNAPSHOT=",JSON.stringify({"affix":model.combat_affix,"visible":affix_label.visible,"text":affix_label.text}))
 		if model.storm_enabled(): print("SANDSTORM_SNAPSHOT=",JSON.stringify({"affix":model.combat_affix,"visible":affix_label.visible,"text":affix_label.text}))
+		if "--capture-heroic-unit" in OS.get_cmdline_user_args() and model.heroic_unit_enabled: # unité héroïque posée à l'emplacement 3, emplacement 1 libre affiché
+			model.gold = 5000;model.buy(2,model.available_types()[-1])
+			selected = 0;map_view.selected = 0;_update_interface()
 		if "--capture-mountain-defence" in OS.get_cmdline_user_args():
 			if "--capture-full-army" in OS.get_cmdline_user_args():
 				# Armée complète pour le contrôle visuel : six défenseurs de niveaux variés (or d'essai, pas une campagne jouée).
@@ -1261,7 +1270,7 @@ Cette lecture ne suspend pas le combat ni le départ automatique."
 	inspection_numbers_button.add_theme_font_size_override("font_size",13)
 	inspection_numbers_button.tooltip_text = "Alterner les fiches et aides simplifiées ou chiffrées.\nPour comparer une recrue, survolez ensuite son bouton."
 	details_label = _label(info, "", Vector2(24, 41), Vector2(876, 44), 14, Color("bbcbbf"))
-	for type in range(4):
+	for type in range(5): # trois types, l'option de boutique et l'unité héroïque (v0.269)
 		var button: Button = _button(info, "", Rect2(24 + type * 294, 96, 278, 40), _buy.bind(type))
 		button.add_theme_font_size_override("font_size", 14)
 		button.mouse_entered.connect(_purchase_hover.bind(type, true))
@@ -2156,6 +2165,7 @@ func _launch_campaign_mission(id: String) -> void:
 	if not prepared.configure_recalled_affix(CampaignCatalogue.recalled_affix(CampaignCatalogue.number_for(id),difficulty)): return
 	if not prepared.configure_recalled_attackers(CampaignCatalogue.recalled_attackers(CampaignCatalogue.number_for(id),difficulty)): return
 	if difficulty > 0 and not prepared.configure_heroic_upgrades(meta_profile.heroic_upgraded_types(campaign_menu.faction)): return # amélioration héroïque des unités de boutique (v0.268)
+	if difficulty > 0 and meta_profile.heroic_unit_unlocked(campaign_menu.faction) and not prepared.configure_heroic_unit(true): return # unité héroïque (v0.269)
 	mission_definition = candidate
 	_choose_faction(campaign_menu.faction,prepared)
 	if choosing_faction:
@@ -2391,7 +2401,7 @@ func _cancel_specialisation() -> void:
 
 ## Alternatives de la boutique étendue (types 10 et suivants) : leur texte de rôle et d'effet vient de leur carte, pas de leur famille de combat (le prêtre guerrier, de la famille du mage, ne produit pas d'explosion ; le totem, de celle des haches, ne rebondit pas).
 func _shop_text_card(type: int) -> Dictionary:
-	return Model.Shop.for_type(type) if type >= 10 else {}
+	return Model.Shop.for_type(type) if type >= 10 else {} # unités de boutique et unités héroïques (v0.269)
 
 func _effect_text(stats: Dictionary, type: int) -> String:
 	var shop_card := _shop_text_card(type)
@@ -2859,14 +2869,15 @@ func _update_interface() -> void:
 		if type >= model.available_types().size():
 			button.hide();button.disabled = true;button.focus_mode = Control.FOCUS_NONE;continue
 		button.focus_mode = Control.FOCUS_NONE if modal else Control.FOCUS_ALL
-		var four: bool = model.available_types().size() == 4
-		button.position = Vector2(24+type*(221.5 if four else 294),88 if four else 96)
-		button.size = Vector2(211.5 if four else 278,48 if four else 40)
-		button.add_theme_font_size_override("font_size",13 if four else 14)
+		var offers: int = model.available_types().size()
+		var four: bool = offers >= 4
+		button.position = Vector2(24+type*(177.0 if offers == 5 else 221.5 if four else 294),88 if four else 96)
+		button.size = Vector2(168.0 if offers == 5 else 211.5 if four else 278,48 if four else 40)
+		button.add_theme_font_size_override("font_size",12 if offers == 5 else 13 if four else 14)
 		var actual_type: int = model.available_types()[type]
 		var offer: Dictionary = Model.ROSTER[actual_type]
 		button.visible = not occupied
-		button.text = ("%s\n%d or · %d/2" if four else "%s · %d or  (%d/2)") % [offer.get("short_name", offer.name), model.purchase_cost(actual_type), model.count_type(actual_type)]
+		button.text = ("%s\n%d or · %d/%d" if four else "%s · %d or  (%d/%d)") % [offer.get("short_name", offer.name), model.purchase_cost(actual_type), model.count_type(actual_type), 1 if Model.Shop.is_heroic_unit(actual_type) else 2]
 		var purchase_error: String = model.purchase_error(selected, actual_type)
 		button.tooltip_text = _recruit_tooltip(actual_type,purchase_error)
 		button.disabled = modal or not purchase_error.is_empty()

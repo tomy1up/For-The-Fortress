@@ -8,6 +8,10 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Unités héroïques : Paladin du Rempart (Alliance) et Seigneur de guerre (Horde)** — Récompense de fin d'Héroïque, décidée par le porteur le 28 novembre 2026 (v0.269). Types de combat 48 et 49, à dessiner comme les unités de boutique (silhouette, repos, attaque ; 64 à 66 px de haut en jeu). Paladin : combattant en armure dorée, coups de près (portée 2,5), ralentit sa cible, aura de +20 % de dégâts. Seigneur de guerre : chef orc colossal, coups lourds, cri de guerre (+20 % de dégâts et de cadence aux voisins). Un effet d'aura ou de cri serait bienvenu. En attendant : silhouettes et planches du Prêtre guerrier (`defender.alliance.priest`) et du Chef de guerre vétéran (`defender.horde.warveteran`). [Fiche](design/Recompenses_heroiques_v0269.md).
+
+- [ ] **Laurier des chapitres héroïques terminés** — Icône dorée de 16 à 20 px, dans la liste des chapitres (onglet Héroïque) et dans l'encart « Héroïque · chapitre N » de l'écran de campagne. Dessinée par le code pour l'instant (`LaurelBadge`, `campaign_screen.gd`). [Fiche](design/Recompenses_heroiques_v0269.md).
+
 - [x] **Icônes des 12 traits de champions mutants (Héroïque)** — Planche de pictogrammes à 11 px et aura segmentée. Les douze traits ont été contrôlés dans les deux factions sur v0.263. Validé par le porteur le 28 novembre 2026. À intégrer par Claude Code. [Planche et captures](design/Visuels_Champions_Heroiques.md).
 
 - [x] **Bouquetin des crêtes (Ardoises, missions 31 à 40)** — Pose fixe, marche (6b9c4c9b), charge (3fd547c7) et élimination (9ce24ce7) validées le 28 novembre 2026. Lot à brancher pour `enemy.neutral.ibex`. [Fiche et captures](design/Visuels_Bouquetin_Cretes.md).

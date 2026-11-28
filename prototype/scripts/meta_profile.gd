@@ -358,6 +358,10 @@ func heroic_upgraded_types(faction: int) -> Array[int]:
 	result.sort()
 	return result
 
+## Unité héroïque (v0.269) : débloquée quand les 200 missions héroïques de la faction sont réussies.
+func heroic_unit_unlocked(faction: int) -> bool:
+	return faction in [0,1] and int(campaign_status(faction,Catalogue.HEROIC).get("completed",0)) >= Catalogue.TOTAL_MISSIONS
+
 func heroic_upgrade_error(faction: int, id: String) -> String:
 	if blocked: return error if not error.is_empty() else "Progression indisponible."
 	if shop_locked: return "La boutique est accessible entre les missions."

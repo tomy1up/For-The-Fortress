@@ -36,7 +36,7 @@ func run_checks() -> void:
 		check(not scene.choosing_faction and scene.model.available_types().size() == 4 and scene.model.available_types()[3] == shop.cards[1].type and p.shop_locked,"La mission fige son quatrième type et verrouille les achats persistants")
 		scene.selected = 0;scene.map_view.selected = 0;scene._update_interface()
 		check(scene.buy_buttons.filter(func(button):return button.visible).size() == 4,"Quatre options de recrutement visibles pour un emplacement libre")
-		for button in scene.buy_buttons:
+		for button in scene.buy_buttons.filter(func(button):return button.visible): # le cinquième bouton (unité héroïque, v0.269) reste caché ici
 			check(Rect2(330,608,926,152).encloses(button.get_global_rect()),"Les quatre options restent dans le panneau de recrutement")
 		scene.buy_buttons[3].pressed.emit()
 		check(scene.model.defenders[0].type == shop.cards[1].type and scene.model.gold == 150-int(shop.cards[1].stats.price),"Recruter la quatrième option utilise le bon type et l’or de combat")

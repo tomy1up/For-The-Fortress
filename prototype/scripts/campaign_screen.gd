@@ -9,6 +9,7 @@ const Drowned = preload("res://scripts/drowned_encounters.gd")
 const Campaign = preload("res://scripts/campaign_data.gd")
 const Attackers = preload("res://scripts/biome_attackers.gd")
 const Champions = preload("res://scripts/champions.gd")
+const ShopCatalogue = preload("res://scripts/shop_catalogue.gd")
 signal mission_requested(id: String)
 signal talents_requested(faction: int)
 signal shop_requested(faction: int)
@@ -76,6 +77,24 @@ class TerrainPreview extends Control:
 	func _background() -> StyleBoxFlat:
 		var box := StyleBoxFlat.new();box.bg_color = Color("0c1d17");box.set_corner_radius_all(6);return box
 
+## Laurier d'un chapitre héroïque terminé (v0.269, choix du porteur du 28 novembre 2026) : deux branches dorées, dessinées par le code en attendant l'icône de Codex.
+class LaurelBadge extends Control:
+	func _draw() -> void:
+		var gold := Color("e5c779")
+		var center: Vector2 = size/2.0+Vector2(0,1)
+		var radius: float = minf(size.x,size.y)*0.40
+		draw_arc(center,radius,PI*0.62,PI*1.38,12,gold,1.4,true)
+		draw_arc(center,radius,-PI*0.38,PI*0.38,12,gold,1.4,true)
+		for step in range(4):
+			var t: float = 0.70+0.22*step
+			for angle in [PI*t,PI*(1.0-t)]:
+				var point: Vector2 = center+Vector2(cos(angle),sin(angle))*radius
+				var outward: Vector2 = (point-center).normalized()
+				var tangent: Vector2 = Vector2(-outward.y,outward.x)*(1.0 if angle > PI*0.5 and angle < PI*1.5 else -1.0)
+				var tip: Vector2 = point+outward*2.2-tangent*2.6
+				draw_colored_polygon(PackedVector2Array([point-tangent*1.2,tip,point+outward*0.6+tangent*1.0]),gold)
+		draw_circle(center+Vector2(0,radius),1.6,gold,true,-1,true)
+
 class PathDrawing extends Control:
 	var points: Array[Vector2] = []
 	var completed: Array[bool] = []
@@ -109,6 +128,8 @@ var scout: ColorRect
 ## Encart « Héroïque · chapitre N » (v0.267, choix du porteur du 28 novembre 2026) : à droite du chemin des missions, dans l'onglet Héroïque seulement.
 var heroic_box: Panel
 var heroic_title: Label
+var heroic_laurel: Control # laurier de l'encart quand le chapitre héroïque est terminé (v0.269)
+var chapter_laurels: Array[Control] = [] # lauriers de la liste des chapitres, onglet Héroïque seulement (v0.269)
 var heroic_traits_label: Label
 var heroic_icons: Array[TextureRect] = []
 var heroic_bonus_label: Label
@@ -196,6 +217,8 @@ func _ready() -> void:
 		var button := Button.new();button.custom_minimum_size = Vector2(172,34);button.add_theme_font_size_override("font_size",14)
 		style(button,Color("142f24"),Color("394e40"));button.pressed.connect(_chapter.bind(number))
 		list.add_child(button);chapter_buttons.append(button)
+		var laurel := LaurelBadge.new();laurel.position = Vector2(153,9);laurel.size = Vector2(16,16);laurel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		laurel.visible = false;button.add_child(laurel);chapter_laurels.append(laurel)
 	chapter_label = label_at(self,"",Rect2(292,132,508,32),22)
 	label_at(self,"✓ Réussie · Cadenas : verrouillée · Pointillés : à venir",Rect2(292,170,508,22),12,Color("aabeb0"))
 	path_drawing = PathDrawing.new();path_drawing.position = Vector2(292,200);path_drawing.size = Vector2(508,478)
@@ -226,6 +249,7 @@ func _ready() -> void:
 	var heroic_style := StyleBoxFlat.new();heroic_style.bg_color = Color("142f24");heroic_style.border_color = Color("6b5a35");heroic_style.set_border_width_all(1);heroic_style.set_corner_radius_all(8)
 	heroic_box.add_theme_stylebox_override("panel",heroic_style);add_child(heroic_box)
 	heroic_title = label_at(self,"",Rect2(628,212,180,22),15,Color("f2a65a"))
+	heroic_laurel = LaurelBadge.new();heroic_laurel.position = Vector2(792,211);heroic_laurel.size = Vector2(20,20);heroic_laurel.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(heroic_laurel)
 	heroic_traits_label = label_at(self,"Champions possibles",Rect2(628,238,180,18),12,Color("aabeb0"))
 	for index in range(Champions.TRAITS.size()):
 		var icon := TextureRect.new();icon.position = Vector2(628+(index%6)*28,258+(index/6)*28);icon.size = Vector2(22,22)
@@ -348,6 +372,9 @@ func refresh() -> void:
 		chapter_buttons[index].text = "Chapitre %d · %s" % [index+1,detail]
 		style(chapter_buttons[index],Color("254434") if chapter == index+1 else Color("142f24"),Color("d8c481") if chapter == index+1 else Color("394e40"))
 	chapter_label.text = "Chapitre %d · Missions %d–%d" % [chapter,(chapter-1)*10+1,chapter*10]
+	for index in range(chapter_laurels.size()): chapter_laurels[index].visible = heroic_chapter_done(index+1)
+	if difficulty == Catalogue.HEROIC and not status.is_empty() and Catalogue.difficulty_open(difficulty,statuses):
+		progress_label.text += " · Chapitres héroïques : %d/%d" % [heroic_chapters_done(),Catalogue.CHAPTER_COUNT]
 	talents_button.disabled = profile == null
 	footer.text = "Prototype · %d missions jouables sur %d prévues. Les autres contenus sont à venir." % [Catalogue.available_count(),Catalogue.TOTAL_MISSIONS]
 	if profile != null:
@@ -503,10 +530,21 @@ func _talents() -> void:
 func _shop() -> void:
 	if not overlay_blocked and visible and profile != null: shop_requested.emit(faction)
 
+## Chapitre héroïque terminé (10 missions sur 10) dans l'onglet Héroïque : laurier (v0.269).
+func heroic_chapter_done(number: int) -> bool:
+	return difficulty == Catalogue.HEROIC and not status.is_empty() and number >= 1 and number <= status.chapters.size() and int(status.chapters[number-1]) >= Catalogue.CHAPTER_SIZE
+
+func heroic_chapters_done() -> int:
+	var count: int = 0
+	for number in range(1,Catalogue.CHAPTER_COUNT+1):
+		if heroic_chapter_done(number): count += 1
+	return count
+
 ## Encart de l'onglet Héroïque : pictogrammes des traits possibles, nombre de bonus héroïques débloqués, nouveautés du chapitre.
 func _refresh_heroic_box() -> void:
 	var heroic: bool = difficulty == Catalogue.HEROIC
 	for control in [heroic_box,heroic_title,heroic_traits_label,heroic_bonus_label,heroic_news,heroic_button]: control.visible = heroic
+	heroic_laurel.visible = heroic and heroic_chapter_done(chapter)
 	var traits: Array[String] = Champions.traits_for(chapter)
 	for index in range(heroic_icons.size()):
 		heroic_icons[index].visible = heroic and index < traits.size()
@@ -518,9 +556,13 @@ func _refresh_heroic_box() -> void:
 	var unlocked: int = Campaign.heroic_bonuses_for(chapter).size()
 	heroic_bonus_label.text = "Bonus héroïques : %d sur %d" % [unlocked,Campaign.HEROIC_COUNT]
 	var lines: Array[String] = []
+	if heroic_chapter_done(chapter): lines.append("Chapitre terminé : laurier obtenu.")
 	for id in Overview.new_traits(chapter): lines.append("Nouveau trait : %s" % Champions.NAMES[id])
 	for code in Overview.new_bonuses(chapter): lines.append("Nouveau bonus : %s" % Campaign.BONUSES[code].name)
 	lines.append_array(Overview.chapter_news(chapter))
+	if chapter == Catalogue.CHAPTER_COUNT: # récompense de fin d'Héroïque (v0.269)
+		var hero: Dictionary = ShopCatalogue.heroic_unit_for(faction)
+		lines.append(("Unité héroïque débloquée : %s." if profile != null and profile.heroic_unit_unlocked(faction) else "Les 20 chapitres débloquent l'unité héroïque : %s.") % hero.get("name",""))
 	heroic_news.text = "\n".join(lines) if not lines.is_empty() else "Pas de nouveauté dans ce chapitre."
 
 func _heroic_detail() -> void:

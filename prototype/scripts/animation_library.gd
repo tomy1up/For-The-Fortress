@@ -24,6 +24,7 @@ const DEFENDER_IDS: Array[String] = [
 	"defender.alliance.lightning","defender.alliance.doublearcher","defender.alliance.heavycrossbow","defender.alliance.sling","defender.horde.chainaxe","defender.horde.doublethrower","defender.horde.maceman","defender.horde.blowgun",
 	"defender.alliance.frostmage","defender.alliance.observer","defender.alliance.priest","defender.horde.swampshaman","defender.horde.wartotem","defender.horde.elder",
 	"defender.alliance.mercenary","defender.alliance.trapper","defender.alliance.ballista","defender.alliance.alchemist","defender.alliance.veteran","defender.horde.pillager","defender.horde.minelayer","defender.horde.warballista","defender.horde.kamikaze","defender.horde.warveteran","defender.horde.skeleton","defender.alliance.gnome",
+	"defender.alliance.priest","defender.horde.warveteran", # unités héroïques (v0.269) : planches provisoires du Prêtre guerrier et du Chef de guerre vétéran
 ]
 
 static var _specs: Dictionary = {}

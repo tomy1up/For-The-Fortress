@@ -35,6 +35,8 @@ var difficulty: int = 0
 ## en Héroïque et en Mythique seulement. Réglage de prototype à confirmer en jeu.
 const HEROIC_UPGRADE_BONUS := 0.30
 var heroic_upgrades: Array[int] = []
+## Unité héroïque de la faction (v0.269) : achetable dans la mission, un seul exemplaire, niveau 3 au plus ; Héroïque et Mythique seulement.
+var heroic_unit_enabled: bool = false
 ## Champions mutants (v0.258) : chapitre de la mission en Héroïque, 0 sans champion ; prochaine impulsion (régénération, soins, élan) et champions tirés par vague.
 var champion_chapter: int = 0
 var champion_pulse_next: float = Champions.PULSE
@@ -112,6 +114,8 @@ const ROSTER: Array[Dictionary] = [
 	{"name":"Chef de guerre vétéran","price":60,"damage":11.0,"interval":2.0,"range":4.0,"pivot_bonus":0.16},
 	{"name":"Fantassin squelette","price":40,"damage":6.0,"interval":0.6,"range":2.0},
 	{"name":"Tirailleur gnome","price":45,"damage":6.0,"interval":0.65,"range":2.6},
+	{"name":"Paladin du Rempart","heroic_unit":true,"price":150,"damage":40.0,"interval":2.0,"range":2.5,"slow_seconds":1.5,"aura_radius":4.2,"aura_bonus":0.2},
+	{"name":"Seigneur de guerre","heroic_unit":true,"price":150,"damage":40.0,"interval":2.0,"range":3.0,"aura_radius":4.2,"aura_bonus":0.2,"aura_rate":0.2}
 ]
 
 const ENEMY_TYPES: Array[Dictionary] = [
@@ -357,6 +361,7 @@ func available_types() -> Array[int]:
 	result.assign([0,1,2] if faction == 0 else [3,4,5])
 	var extra: Dictionary = Shop.for_type(auxiliary_type)
 	if not extra.is_empty() and extra.faction == faction: result.append(auxiliary_type)
+	if heroic_unit_enabled and difficulty >= 1: result.append(int(Shop.heroic_unit_for(faction).type))
 	return result
 
 static func family(type: int) -> int:
@@ -364,7 +369,7 @@ static func family(type: int) -> int:
 
 func configure_auxiliary(value: Variant) -> bool:
 	if not (value is int or value is float) or not is_finite(float(value)) or value != floorf(float(value)): return false
-	if int(value) != -1 and Shop.for_type(int(value)).is_empty(): return false
+	if int(value) != -1 and (Shop.for_type(int(value)).is_empty() or Shop.is_heroic_unit(int(value))): return false
 	if not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
 	auxiliary_type = int(value);auxiliary_base_cost = -1;return true
 
@@ -373,7 +378,7 @@ func configure_auxiliary(value: Variant) -> bool:
 func change_auxiliary(value: Variant) -> bool:
 	if not (value is int or value is float) or not is_finite(float(value)) or value != floorf(float(value)): return false
 	var type: int = int(value)
-	if type != -1 and (Shop.for_type(type).is_empty() or Shop.for_type(type).faction != faction): return false
+	if type != -1 and (Shop.for_type(type).is_empty() or Shop.is_heroic_unit(type) or Shop.for_type(type).faction != faction): return false
 	if phase != "preparation" or wave != 1 or spawned != 0 or gold != INITIAL_GOLD or not bonuses.is_empty(): return false
 	for kind in action_history:
 		if kind.kind != "faction": return false
@@ -893,9 +898,13 @@ func configure_heroic_upgrades(value: Variant) -> bool:
 	if not value is Array or difficulty < 1 or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
 	var types: Array[int] = []
 	for item in value:
-		if not (item is int or item is float) or float(item) != floorf(float(item)) or Shop.for_type(int(item)).is_empty() or int(item) in types: return false
+		if not (item is int or item is float) or float(item) != floorf(float(item)) or Shop.for_type(int(item)).is_empty() or Shop.is_heroic_unit(int(item)) or int(item) in types: return false
 		types.append(int(item))
 	types.sort();heroic_upgrades = types;return true
+
+func configure_heroic_unit(value: Variant) -> bool:
+	if not value is bool or (value and difficulty < 1) or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	heroic_unit_enabled = value;return true
 
 func heroic_upgrade_bonus(type: int) -> float:
 	return HEROIC_UPGRADE_BONUS if difficulty >= 1 and type in heroic_upgrades else 0.0
@@ -1020,6 +1029,8 @@ func purchase_error(slot: int, type: int) -> String:
 		return "Ce défenseur appartient à l’autre faction."
 	if not defenders[slot].is_empty():
 		return "Cet emplacement est occupé."
+	if Shop.is_heroic_unit(type) and count_type(type) >= 1:
+		return "Une seule unité héroïque par mission."
 	if count_type(type) >= 2:
 		return "Deux exemplaires de ce type sont déjà déployés."
 	if gold < purchase_cost(type):
@@ -1048,7 +1059,7 @@ static func stats_for(type: int, level: int = 1, branch: int = -1) -> Dictionary
 	stats.secondary_cap = stats.get("secondary_cap", 0)
 	stats.radius = stats.get("radius", 1.0)
 	stats.branch_name = ""
-	if level == 4 and branch in [0, 1]:
+	if level == 4 and branch in [0, 1] and (type < 6 or Shop.BRANCHES.has(type)): # unités héroïques (v0.269) : sans spécialisation
 		var specialization: Dictionary = Progression.BRANCHES[type * 2 + branch] if type < 6 else Shop.BRANCHES[type][branch]
 		for key in specialization:
 			if key == "name":
@@ -1132,6 +1143,8 @@ func _stats_with_bonuses(slot: int, branch_override: int, candidate: Dictionary,
 	if 4 in active_bonuses and family(defender.type) in [2,3,4]: stats.radius += 0.2
 	if float(extra_bonus.range) != 0.0: stats.range = maxf(1.0,stats.range+float(extra_bonus.range))
 	if float(extra_bonus.rate) != 1.0: stats.interval /= float(extra_bonus.rate)
+	var war_cry: float = guardian_rate(slot,active_bonuses)
+	if war_cry > 0.0: stats.interval /= 1.0+war_cry
 	if int(extra_bonus.cap) > 0 and int(stats.secondary_cap) > 0:
 		stats.secondary_cap += int(extra_bonus.cap)
 		stats.radius += float(extra_bonus.radius) # Pluie de feu (R-58) : rayon et distance de rebond des unités à effet de zone
@@ -1255,6 +1268,16 @@ func guardian_aura(slot: int, active_bonuses: Variant = null) -> float:
 		if other == slot or defenders[other].is_empty(): continue
 		var guard: Dictionary = ROSTER[defenders[other].type]
 		if float(guard.get("aura_bonus",0.0)) > 0.0 and slots[slot].distance_to(slots[other]) <= (float(guard.get("aura_radius",0.0)) if rules_v222 else LEGACY_AURA_RADIUS)+EPS: bonus += float(guard.aura_bonus)*strength
+	return bonus
+
+## Cri de guerre du Seigneur de guerre (v0.269) : cadence accrue des défenseurs voisins, comme l'aura de dégâts (renforcée par Soutien).
+func guardian_rate(slot: int, active_bonuses: Variant = null) -> float:
+	var bonus := 0.0
+	var strength: float = 1.3 if B_SUPPORT in (bonuses if active_bonuses == null else active_bonuses) else 1.0
+	for other in range(defenders.size()):
+		if other == slot or defenders[other].is_empty(): continue
+		var guard: Dictionary = ROSTER[defenders[other].type]
+		if float(guard.get("aura_rate",0.0)) > 0.0 and slots[slot].distance_to(slots[other]) <= float(guard.get("aura_radius",0.0))+EPS: bonus += float(guard.aura_rate)*strength
 	return bonus
 
 func damage_for(stats: Dictionary, component: String, victim: Dictionary) -> float:
@@ -1624,6 +1647,8 @@ func upgrade_error(slot: int, branch: int = -1) -> String:
 	if defenders[slot].type not in available_types():
 		return "Ce défenseur appartient à l’autre faction."
 	var level: int = defenders[slot].get("level", 1)
+	if Shop.is_heroic_unit(int(defenders[slot].type)) and level >= 3:
+		return "Unité héroïque : niveau 3 au plus."
 	if level >= 4:
 		return "Niveau maximum atteint."
 	if gold < upgrade_cost(slot):
