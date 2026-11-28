@@ -12,7 +12,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Bouquetin des crêtes (Ardoises, missions 31 à 40)** — Pose fixe, marche (6b9c4c9b), charge (3fd547c7) et élimination (9ce24ce7) validées le 28 novembre 2026. Lot à brancher pour `enemy.neutral.ibex`. [Fiche et captures](design/Visuels_Bouquetin_Cretes.md).
 
-- [ ] **Golem de magma et Braise (Volcan, missions 71 à 80)** — Marche et mort, `enemy.neutral.magma_golem` (taille 1,45) et `enemy.neutral.ember` (taille 0,55). Le golem éclate en deux Braises à sa mort. Silhouettes provisoires teintées. [Fiche](design/Attaquants_par_biome_v0246.md).
+- [ ] **Golem de magma et Braise (Volcan, missions 71 à 80)** — Silhouettes contrôlées et proposées. Marche, éclatement du Golem et élimination de la Braise à animer. [Fiche et captures](design/Visuels_Golem_Braise.md).
 
 - [ ] **Scorpion des dunes (Désert, missions 111 à 120)** — Marche et mort, `enemy.neutral.scorpion`, taille 1,0. Il court deux fois plus vite pendant la Tempête de sable. Silhouette provisoire teintée. [Fiche](design/Attaquants_par_biome_v0246.md).
 
