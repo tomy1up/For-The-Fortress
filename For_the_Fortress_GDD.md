@@ -1,6 +1,8 @@
 # For the Fortress!
 
-Game Design Document — Version 1.04 — 28 novembre 2026
+Game Design Document — Version 1.05 — 28 novembre 2026
+
+Version 0.266 du jeu (28 novembre 2026) : **Héroïque fiabilisé aux chapitres 1 à 10** (MAJ-121) : PV affinés sur six tirages comme aux chapitres 11 à 20 ; 184 réglages sur 200 dans la cible en moyenne sur neuf tirages, marge moyenne 52 % (Alliance) et 56 % (Horde).
 
 Version 0.265 du jeu (28 novembre 2026) : **visuels validés intégrés** (MAJ-120) : Cor d'alarme (cor du bandeau, éclats, boucliers à facettes, rupture), pictogrammes et aura des champions de l'Héroïque, silhouette, marche, charge et élimination du Bouquetin des crêtes ; aucune règle de jeu ne change.
 
@@ -1811,6 +1813,7 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-121 | **Calibrage de l'Héroïque fiabilisé aux chapitres 1 à 10** : coefficients de PV des missions 1 à 100 affinés sur la moyenne de six tirages (4 à 9), puis contrôlés sur trois autres (1 à 3), comme les chapitres 11 à 20 en v0.264 ; même cible (joueur avisé, 40 à 70 %) et même plancher (+ 5 %) ; 26 réglages modifiés ; 184 réglages sur 200 dans la cible en moyenne sur neuf tirages, marge moyenne 52 % (Alliance) et 56 % (Horde) ; plus aucun coefficient calibré sous le plancher — V (demande) ; coefficients à confirmer en jeu — H | Demande du porteur, 28 novembre 2026 (« Fiabiliser chapitres 1-10 ») ; `design/Calibrage_Heroique_ch1_10_v0266.md` |
 | MAJ-120 | **Visuels de Codex validés et intégrés** : Cor d'alarme (premier jet `1ceb2750` ; cor dans le bandeau, éclat d'application suivi sur l'ennemi, bouclier à facettes tant que la réserve tient, éclats de rupture, atténuation entre 46 et 15 px du voisin le plus proche ; lisibilité des boucliers en groupe à affiner), pictogrammes 11 px et aura segmentée des champions (`d7a5ed24`), Bouquetin des crêtes : silhouette fixe (`f3c95498`), marche en deux planches de 60 images inclinée de 13,3° (`6b9c4c9b`), charge en quatre degrés de posture (`3fd547c7`), élimination avec poussière partagée (`9ce24ce7`) ; Courants ascendants (`e7a44e57`) et poses du Golem et de la Braise (`419f6446`) en attente — V (visuels) ; rendu seulement | Validations du porteur, 28 novembre 2026, relayées par Codex ; `design/Integration_visuels_v0265.md` |
 | MAJ-119 | **Renfort des bonus de l'Héroïque** : à partir du chapitre 11 (deux rappels par mission), un choix entre deux bonus héroïques suit aussi le choix ordinaire de la vague 2 (choix héroïques aux vagues 2, 4 et 8, jusqu'à sept bonus par partie) ; variante choisie parmi quatre mesurées (vague 6 en plus : presque sans effet ; vagues 2, 4, 6 et 8 ; vagues 2 et 8 ; vagues 2, 4 et 8) ; PV des missions 101 à 200 recalibrés avec ce renfort pour la cible du joueur avisé (40 à 70 %), jamais sous le plancher de + 5 % : calibrage sur les tirages 7 à 9 puis affinage sur la moyenne des tirages 4 à 9 (trois tirages ne suffisaient plus avec le troisième choix) ; coefficients moyens 111 % (Alliance) et 115 % (Horde) du Normal ; en moyenne sur neuf tirages, 169 réglages sur 200 dans la cible, marge moyenne 54 % (Alliance) et 55 % (Horde) au lieu de 35 et 32 % en v0.263, aucune mission perdue sur les neuf tirages ; 16 réglages au plancher encore sous 40 % ; rapports des v0.261 à v0.263 rejoués avec deux choix héroïques ; récapitulatif à sept cartes, bilan sur deux colonnes — V (renfort et recalibrage) ; valeurs à confirmer en jeu — H | Décisions du porteur, 28 novembre 2026 (« C : 3e choix héroïque », « Recalibrer, plancher +5 % ») ; `design/Renfort_Heroique_v0264.md` |
 | MAJ-118 | **PV croissants avec la difficulté** : pour chaque mission, l'Héroïque a toujours plus de PV ennemis que le Normal, et le Mythique en aura plus que l'Héroïque ; ce sont les bonus qui doivent porter le joueur ; plancher de l'Héroïque : PV du Normal + 5 % au moins (`HEROIC_MIN_COEFFICIENT` 105), choisi parmi trois planchers mesurés (+5, +10, +20 %) ; 149 réglages relevés (chapitres 10 à 20) ; effet mesuré en joueur avisé sur trois tirages neufs : marge moyenne des chapitres 11 à 20 de 35 % (Alliance) et 32 % (Horde) au lieu de 51 et 54 %, 8 missions sur 400 perdues par toutes les compositions ; renfort des bonus à proposer pour revenir dans la cible (40 à 70 %) — V (règle et plancher) ; effet à confirmer en jeu — H | Décisions du porteur, 28 novembre 2026 (« Évidemment plus de PV que le Normal », plancher « +5 % », « Proposer un renfort ») ; `design/Plancher_Heroique_v0263.md` |
@@ -2127,6 +2130,8 @@ Version 1.03 — 28 novembre 2026 : jeu 0.264. **Renfort des bonus de l'Héroïq
 
 Version 1.04 — 28 novembre 2026 : jeu 0.265. **Visuels validés intégrés** (MAJ-120) : Cor d'alarme, pictogrammes et aura des champions, Bouquetin des crêtes (silhouette, marche, charge, élimination).
 
+Version 1.05 — 28 novembre 2026 : jeu 0.266. **Héroïque fiabilisé aux chapitres 1 à 10** (MAJ-121, section 62) : PV affinés sur six tirages.
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2419,7 +2424,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 28 novembre 2026 (GDD 1.04, jeu 0.265)
+### État au 28 novembre 2026 (GDD 1.05, jeu 0.266)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2441,7 +2446,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.04, jeu 0.265 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.05, jeu 0.266 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -2709,6 +2714,9 @@ Décisions du porteur du 28 novembre 2026 (MAJ-118) : les PV ennemis montent ave
 ### Renfort des bonus de l'Héroïque : v0.264
 Décisions du porteur du 28 novembre 2026 (MAJ-119). Ce sont les bonus qui doivent porter le joueur : à partir du chapitre 11, un choix héroïque de plus suit le choix ordinaire de la vague 2 (sept bonus par partie). Parmi quatre variantes mesurées, seul un bonus héroïque pris tôt changeait nettement la difficulté. Les PV des chapitres 11 à 20 sont ensuite recalibrés avec ce renfort, sans descendre sous le plancher : 111 % (Alliance) et 115 % (Horde) des PV du Normal en moyenne ; en moyenne sur neuf tirages, 169 réglages sur 200 dans la cible, marge moyenne 54 % (Alliance) et 55 % (Horde) au lieu de 35 et 32 % en v0.263, aucune mission perdue sur les neuf tirages. Fiche : `design/Renfort_Heroique_v0264.md`.
 
+### Chapitres 1 à 10 de l'Héroïque fiabilisés : v0.266
+Demande du porteur du 28 novembre 2026 (MAJ-121). Les PV des chapitres 1 à 10, calibrés en v0.262 sur trois tirages, sont affinés sur six tirages comme ceux des chapitres 11 à 20 : 26 réglages modifiés ; 184 réglages sur 200 dans la cible en moyenne sur neuf tirages, marge moyenne 52 % (Alliance) et 56 % (Horde). Fiche : `design/Calibrage_Heroique_ch1_10_v0266.md`.
+
 ### Récompenses de première victoire
 PO : 60 jusqu’au chapitre 10, puis 60 + 5 par chapitre au-delà du dixième (MAJ-31, H). XP : 100 par mission jusqu’à la mission 100, aucune ensuite. Les PO financent la boutique (section 57) ; leur usage après la mission 100 reste ouvert (O-013).
 
@@ -2891,5 +2899,6 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.263 | Plancher des PV de l'Héroïque : toujours plus de PV que le Normal (au moins + 5 %) ; GDD 1.02 |
 | 0.264 | Renfort des bonus de l'Héroïque : troisième choix héroïque à partir du chapitre 11, chapitres 11 à 20 recalibrés ; GDD 1.03 |
 | 0.265 | Visuels validés intégrés : Cor d'alarme, pictogrammes et aura des champions, Bouquetin (silhouette, marche, charge, élimination) ; GDD 1.04 |
+| 0.266 | Héroïque fiabilisé aux chapitres 1 à 10 : PV affinés sur six tirages ; GDD 1.05 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

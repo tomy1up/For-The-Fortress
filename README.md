@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.266**. Héroïque : PV des chapitres 1 à 10 affinés sur six tirages ; 184 réglages sur 200 dans la cible en moyenne sur neuf tirages, marge moyenne 52 % (Alliance) et 56 % (Horde). [Notes](design/essais/v0266_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.266).
+
 **Prototype v0.265**. Visuels validés : Cor d'alarme animé (cor, éclats, boucliers), pictogrammes et aura des champions de l'Héroïque, Bouquetin des crêtes dessiné (silhouette, marche, charge, élimination). [Notes](design/essais/v0265_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.265).
 
 **Prototype v0.264**. Héroïque : à partir du chapitre 11, un troisième choix de bonus héroïque à la vague 2 (sept bonus par partie), et PV des chapitres 11 à 20 recalibrés au-dessus du Normal. [Notes](design/essais/v0264_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.264).

@@ -2,7 +2,7 @@ extends SceneTree
 ## Calibrage de l'Héroïque (v0.262, lot 5 ; cible validée par le porteur le 27 novembre 2026) : un coefficient de PV par mission et par faction,
 ## appliqué aux PV du Normal de la faction ; PV bornés de 100 à 800 % ; Normal inchangé ; écran de campagne et lancement.
 ## Plancher (v0.263, décision du porteur du 28 novembre 2026) : l'Héroïque a toujours plus de PV que le Normal (coefficient d'au moins 105).
-## Recalibrage des missions 101 à 200 avec le renfort des bonus (v0.264) : coefficients calibrés jamais sous le plancher.
+## Recalibrage des missions 101 à 200 avec le renfort des bonus (v0.264), affinage des missions 1 à 100 sur six tirages (v0.266) : coefficients calibrés jamais sous le plancher.
 const Main = preload("res://scripts/main.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
@@ -32,7 +32,7 @@ func verify_table() -> void:
 			var calibrated: int = int(Catalogue.HEROIC_HP_COEFFICIENTS[faction][number-1])
 			check(calibrated >= 30 and calibrated <= 320,"Mission %d, faction %d : coefficient calibré dans les bornes de la recherche (%d)" % [number,faction,calibrated])
 			check(coefficient == maxi(calibrated,Catalogue.HEROIC_MIN_COEFFICIENT) and coefficient >= 105,"Mission %d, faction %d : coefficient relevé au plancher" % [number,faction])
-			if number > 100: check(calibrated >= Catalogue.HEROIC_MIN_COEFFICIENT,"Mission %d, faction %d : recalibrée en v0.264 sans descendre sous le plancher" % [number,faction])
+			check(calibrated >= Catalogue.HEROIC_MIN_COEFFICIENT,"Mission %d, faction %d : calibrée sans descendre sous le plancher (101 à 200 en v0.264, 1 à 100 en v0.266)" % [number,faction])
 			var normal: int = Catalogue.faction_hp_percent(number,faction)
 			var heroic: int = Catalogue.faction_hp_percent(number,faction,Catalogue.HEROIC)
 			check(heroic == clampi(int(round(normal*coefficient/100.0)),100,Model.MAX_ENEMY_HP_PERCENT) and Model.valid_enemy_hp_percent(heroic),"Mission %d, faction %d : PV héroïques = PV du Normal × coefficient, bornés" % [number,faction])
@@ -41,7 +41,7 @@ func verify_table() -> void:
 			if heroic <= normal: below += 1
 			if coefficient > calibrated: raised += 1
 	print("HEROIC_NOT_ABOVE_NORMAL=",below," HEROIC_RAISED_TO_FLOOR=",raised)
-	check(below == 0 and raised == 1,"Plancher : aucun réglage au niveau du Normal ou dessous ; un seul réglage relevé (chapitre 10) depuis le recalibrage de la v0.264, 149 en v0.263")
+	check(below == 0 and raised == 0,"Plancher : aucun réglage au niveau du Normal ou dessous ; aucun coefficient calibré sous le plancher depuis la v0.266 (un en v0.264, 149 en v0.263)")
 	check(Catalogue.heroic_hp_coefficient(0,0) == 100 and Catalogue.heroic_hp_coefficient(201,1) == 100 and Catalogue.heroic_hp_coefficient(5,2) == 100,"Hors campagne : coefficient neutre")
 
 func winner(faction: int, normal: int, heroic: int) -> Profile:
