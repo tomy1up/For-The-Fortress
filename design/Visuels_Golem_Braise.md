@@ -1,6 +1,6 @@
 # Golem de magma et Braise · Silhouettes
 
-Proposition du 28 novembre 2026 pour les Terres volcaniques. Le Golem a des avant-bras massifs et un torse de basalte parcouru de fissures orange. Deux noyaux visibles annoncent les créatures libérées à sa mort. La Braise a une crête de flamme couchée et deux petits pieds de pierre. Sa forme plus vive et compacte se distingue du Golem sur le plateau.
+Silhouettes des Terres volcaniques validées par le porteur le 28 novembre 2026 (419f6446). Le Golem a des avant-bras massifs et un torse de basalte parcouru de fissures orange. Deux noyaux visibles annoncent les créatures libérées à sa mort. La Braise a une crête de flamme couchée et deux petits pieds de pierre. Sa forme plus vive et compacte se distingue du Golem sur le plateau.
 
 [Captures en combat à taille de jeu](essais/magma_v0264/Golem_Braises_sur_le_plateau.jpg)
 
