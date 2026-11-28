@@ -23,7 +23,7 @@ Les poses ont été générées avec l’outil intégré. L’Ours sert de réf�
 
 > Create a single original tiny lava creature game sprite 'Braise' for the same indie isometric tower defense game as the Magma Golem in the reference. It emerges from one of the two little glowing cores when the golem breaks. Make the two designs look related by material yet instantly distinguishable by silhouette at a native display of just 20 pixels high. The new creature consists of one rounded angular ember seed in bright burnt orange and golden center, wrapped by two small charcoal basalt shell fragments, two visibly separated short backward-swept dark pebble feet, tiny warm eyes, and one unmistakable swept-back flame crest shaped like a single three-tipped flick. Its posture leans forward, nimble and low. Render bold inked dark outlines and flat graphic cel-shaded facets, 3/4 side view facing to the right, very slight top-down pitch like an isometric game sprite. Strong orange silhouette dominates, small visible dark feet are crucial for animating running later. One creature, full body visible, no separate floating particles, no cast shadow, no ground, no text, no diffuse aura, genuine transparent background, generous clear margins.
 
-## Marche du Golem
+## Marche du Golem · Premier essai
 
 Les deux planches comptent chacune 60 poses de 136 × 111 px. L’ancre commune est (72, 99), la hauteur de référence est de 60,3 px et la foulée est réglée sur 20 px en mode distance. Le plateau utilise la variante de montée selon la pente projetée, et peut retourner la silhouette symétrique sur les trajets vers la gauche. Les pieds suivent le plan de la route tandis que les blocs du torse, des épaules et des poings conservent leur volume. Les virages utilisent la bascule d’orientation du jeu.
 
@@ -33,4 +33,20 @@ Les deux planches comptent chacune 60 poses de 136 × 111 px. L’ancre commune 
 - [Horde ×1](essais/golem_marche_v0264/Golem_marche_horde_x1.gif)
 - [Alliance ×2](essais/golem_marche_v0264/Golem_marche_alliance_x2.gif)
 
-La marche est proposée à la validation du porteur. L’éclatement du Golem, la course et l’élimination de la Braise restent à produire.
+L’orientation de cet essai est remplacée par la correction ci-dessous.
+
+## Marche du Golem · Orientation et profondeur des jambes
+
+La montée utilise désormais un dessin de trois quarts dos. Dans chaque vue, la jambe éloignée est dessinée avant la jambe proche et ses appuis suivent une ligne décalée sur la chaussée. Le changement de vue conserve la phase de la foulée. Le virage reste une bascule au changement de segment. Les deux vues, de 60 poses chacune, reprennent les dimensions, l’ancre et le réglage de distance du premier essai.
+
+Contrôle sur 448 captures de la vague 4 de la mission 71 dans la copie v0.264, Alliance et Horde. Les deux changements de pente déclenchent chacun la vue attendue. Le contrôle des contours couvre 2 880 cas à taille native. Les plus petits résidus de contour sont au maximum de 3 px. Le validateur signale zéro problème sur 78 dossiers. Les trois suites ciblées totalisent 1 787 contrôles réussis.
+
+- [Deux virages côté Alliance](essais/golem_virages_v0264/Golem_virages_alliance.gif)
+- [Deux virages côté Horde](essais/golem_virages_v0264/Golem_virages_horde.gif)
+- [Dessin source de la vue de dos](essais/golem_virages_v0264/source_dos.png)
+
+Le dessin de dos a été produit avec l’outil d’image intégré à partir du sprite existant, puis préparé en planche. Consigne utilisée pour le dessin
+
+> Edit this exact game character into a REAR THREE QUARTER view oriented toward upper right (NE, receding away from camera along an isometric road). Match original squat massive shape, same big low fists and very stout legs, blue charcoal basalt and a few saturated thin orange fissures, heavy dark ink contours and angular simple cel shading. This must be the REAR, so no face, eyes, nor two glowing front chest cores are visible: show shield-like interlocking back slabs, back of head offset slightly to the upper right. Camera slightly elevated like a 2D isometric game. Exactly two legs and two arms, both feet separated and visible with slightly staggered stance: nearest foot on screen lower-right, farther foot upper-left, clear dark line for ankle and hips so it can be animated. Fists close to same size as original proportions. Full isolated sprite only, centered with margin, no ground, no drop shadow, no lettering, real transparent alpha. Solid connected stone anatomy, no detached bits. Use the image only as character identity and exact visual style.
+
+Cette marche est proposée à la validation du porteur. L’éclatement du Golem, la course et l’élimination de la Braise restent à produire.
