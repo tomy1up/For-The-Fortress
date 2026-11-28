@@ -1666,6 +1666,7 @@ func _draw() -> void:
 			highlighted_segments[segment] = tint
 	for segment: Vector4 in highlighted_segments:
 		draw_line(Vector2(segment.x, segment.y), Vector2(segment.z, segment.w), highlighted_segments[segment], 5.0, true)
+	if model != null: _draw_flood(screen_routes,MarshArt.ROAD if marsh else Color("b3a17b"))
 	if definition.decoration == "valley":
 		var bridge: Dictionary = DecorArt.ford_overlay(str(definition.get("id","")),"pont_du_gue")
 		if bridge.is_empty(): _draw_valley_bridge()
@@ -1747,6 +1748,7 @@ func _draw() -> void:
 			else:
 				if Model.enemy_is_slowed(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
 				var feedback: Array[Dictionary] = recent_enemy_damage(actor.enemy.id)
+				_draw_champion_aura(actor.point,actor.enemy)
 				_draw_pillager(actor.point, actor.enemy,enemy_hit_strength(feedback),enemy_reaction_pose(actor.enemy,feedback,model.elapsed))
 				if actor.enemy.has("boost_until"): _draw_speed_lines(actor.point,actor.enemy)
 				var ratio: float = clampf(visual_hp(actor.enemy) / actor.enemy.get("max_hp", 40.0), 0.0, 1.0)
@@ -1755,6 +1757,7 @@ func _draw() -> void:
 				draw_rect(Rect2(bar_position, Vector2(24 * ratio, 4)), Color("edcc80") if actor.enemy.id == inspected_enemy_id else Color("a1ba75"))
 				_draw_enemy_badges(actor.enemy,bar_position)
 				_draw_enemy_shield(actor.point,actor.enemy,bar_position)
+				_draw_champion_glyphs(actor.enemy,bar_position)
 				for event in feedback:
 					if str(event.get("component","")) == "curse" and int(event.get("source_type",-1)) in FIRE_CURSE_TYPES:
 						_draw_burn_tick(actor.point,actor.enemy,float(event.hp_before)-float(event.hp_after),event_age(event))
@@ -2029,7 +2032,7 @@ func defender_pose(slot: int) -> Dictionary:
 	var eruption: Dictionary = model.eruption_status()
 	if not eruption.is_empty() and eruption.state == "active" and eruption.slot == slot:
 		pose.disabled = true
-		pose.disabled_age = float(model.combat_affix.duration)-float(eruption.remaining)
+		pose.disabled_age = float(model.affix_of("eruptions").duration)-float(eruption.remaining)
 	# Garder le côté du dernier tir de cet emplacement après la fin du mouvement.
 	for index in range(model.shots.size()-1,-1,-1):
 		var shot: Dictionary = with_arm(model.shots[index])
@@ -2168,7 +2171,8 @@ func _track_defenders() -> void:
 ## Vrai tant qu'une animation par planche exige un redessin continu (repos, achat, revente, niveau).
 func _sheet_animation_running() -> bool:
 	if model == null: return false
-	if model.combat_affix.get("id","") in ["headwinds","sandstorm","rockfall","seamist","flood","miasma","alarm","updraft","souldrain"]: return true
+	for affix in [model.combat_affix,model.recalled_affix]:
+		if affix.get("id","") in ["headwinds","sandstorm","rockfall","seamist","flood","miasma","alarm","updraft","souldrain"]: return true
 	if not _sold_ghosts.is_empty(): return true
 	for defender in model.defenders:
 		if not defender.is_empty() and not SheetAnimations.spec_for(SheetAnimations.defender_id(int(defender.type))).is_empty(): return true
@@ -2248,7 +2252,8 @@ func _draw_fortress(anchor: Vector2) -> void:
 	draw_string(font,center+Vector2(-width/2,34),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("ed9989") if condition >= 2 else Color("d7bd83") if condition == 1 else INK)
 
 static func _enemy_scale(enemy: Dictionary) -> float:
-	return [0.7, 1.0, 0.85, 1.2, 1.0, 1.5, 1.3, 1.7, 1.4, 1.1, 1.6, 0.8, 1.1, 1.05, 1.45, 0.55, 1.0, 0.85, 1.0][enemy.get("type", 1)]
+	var scale: float = [0.7, 1.0, 0.85, 1.2, 1.0, 1.5, 1.3, 1.7, 1.4, 1.1, 1.6, 0.8, 1.1, 1.05, 1.45, 0.55, 1.0, 0.85, 1.0][enemy.get("type", 1)]
+	return scale*Model.Champions.COLOSSUS_SCALE if Model.Champions.has_trait(enemy,"colossus") else scale
 
 static func enemy_color(type: int) -> Color:
 	return [Color("789263"), Color("b45f4c"), Color("c6a16a"), Color("9e6659"), Color("967556"), Color("838e85"), Color("9777a6"), Color("aca384"),Color("91ab72"),Color("5f9aa0"),Color("b8a05c"),Color("8fb4d8"),Color("8a7f9c"),Color("c9cfe0"),Color("d9683a"),Color("f09a35"),Color("e3c25c"),Color("7a6d80"),Color("d85c52")][type]
@@ -2388,12 +2393,12 @@ func _draw_sandstorm() -> void:
 		if texture != null:
 			var bounds := Rect2(area[0],Vector2.ZERO)
 			for point in area: bounds = bounds.expand(point)
-			var progress_value: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0) if status.state == "warning" else 0.0
+			var progress_value: float = clampf(1.0-float(status.remaining)/float(model.affix_of("sandstorm").warning),0.0,1.0) if status.state == "warning" else 0.0
 			var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,model.elapsed,progress_value)))
 			draw_texture_rect_region(texture,bounds,region)
 			return
 	if status.state == "warning":
-		var progress: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0)
+		var progress: float = clampf(1.0-float(status.remaining)/float(model.affix_of("sandstorm").warning),0.0,1.0)
 		var outline: PackedVector2Array = area.duplicate();outline.append(outline[0])
 		draw_polyline(outline,Color(0.93,0.78,0.45,0.25+0.5*progress),2.0+4.0*progress,true)
 	else:
@@ -2404,6 +2409,28 @@ func _draw_sandstorm() -> void:
 			var shift: float = fposmod(clock*0.5+float(index)*0.173,1.0)
 			var start: Vector2 = project(Vector2(float(board.x)*(shift*1.2-0.1),float(board.y)*lane))
 			draw_line(start,start+Vector2(34,-7),Color(0.97,0.88,0.62,0.45),1.5,true)
+
+## État et phase de la planche d'Éboulement (lot Codex ff4df682, validé par le porteur le 24 novembre 2026) : chute dès l'activation, tas en boucle sur un nombre entier
+## de cycles pour raccorder son image 0 aux deux transitions, dégagement sur la fin du blocage. Rendu seulement : les horaires de réouverture ne changent pas.
+static func rockfall_sheet(spec: Dictionary, status: Dictionary, duration: float, warning: float, elapsed: float) -> Dictionary:
+	if spec.is_empty() or status.is_empty(): return {}
+	var animations: Dictionary = spec.animations
+	if status.state == "warning":
+		if not animations.has("warning"): return {}
+		return {"state":"warning","phase":clampf(1.0-float(status.remaining)/warning,0.0,1.0)}
+	if not animations.has("blocked"): return {}
+	var blocked: Dictionary = animations.blocked
+	var arrival: float = float(animations.spawn.duration) if animations.has("spawn") else 0.0
+	var clearance: float = float(animations.death.duration) if animations.has("death") else 0.0
+	if arrival+clearance <= 0.0 or arrival+clearance >= duration:
+		return {"state":"blocked","phase":SheetAnimations.phase(blocked,0.0,elapsed,0.0)}
+	var remaining: float = float(status.remaining)
+	var age: float = duration-remaining
+	if age < arrival: return {"state":"spawn","phase":age/arrival}
+	if remaining <= clearance: return {"state":"death","phase":1.0-remaining/clearance}
+	var middle: float = duration-arrival-clearance
+	var cycles: float = maxf(1.0,round(middle*float(blocked.fps)/float(blocked.frames)))
+	return {"state":"blocked","phase":fposmod((age-arrival)/middle*cycles,1.0)}
 
 ## Repère fonctionnel provisoire de l'affixe Éboulement (chapitre 14) : anneau qui pulse à l'entrée touchée pendant l'avertissement,
 ## éboulis gris pendant le blocage. L'habillage revient à Codex (TODO_VISUELS.md). Le mouvement suit le temps de combat.
@@ -2421,19 +2448,18 @@ func _draw_rockfall() -> void:
 	if not found: return
 	# Habillage de Codex : planches de l'effet `effect.rockfall` posées au sol sur l'entrée visée (avertissement en progression, blocage en boucle).
 	var spec: Dictionary = SheetAnimations.spec_for(ROCKFALL_EFFECT_ID)
-	var sheet_name: String = "warning" if status.state == "warning" else "blocked"
-	if not spec.is_empty() and spec.animations.has(sheet_name):
-		var anim: Dictionary = spec.animations[sheet_name]
+	var sheet: Dictionary = rockfall_sheet(spec,status,float(model.affix_of("rockfall").duration),float(model.affix_of("rockfall").warning),model.elapsed)
+	if not sheet.is_empty():
+		var anim: Dictionary = spec.animations[sheet.state]
 		var texture: Texture2D = SheetAnimations.texture_for(ROCKFALL_EFFECT_ID,anim)
 		if texture != null:
-			var progress_value: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0) if status.state == "warning" else 0.0
-			var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,model.elapsed,progress_value)))
+			var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,float(sheet.phase)))
 			draw_set_transform(origin,0.0,Vector2.ONE)
 			draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region)
 			draw_set_transform(Vector2.ZERO)
 			return
 	if status.state == "warning":
-		var progress: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0)
+		var progress: float = clampf(1.0-float(status.remaining)/float(model.affix_of("rockfall").warning),0.0,1.0)
 		var pulse: float = 0.5+0.5*sin(model.elapsed*TAU*2.0)
 		draw_arc(origin,16.0+10.0*progress,0.0,TAU,32,Color(0.95,0.55,0.25,0.35+0.4*pulse),2.0+2.0*progress,true)
 	else:
@@ -2452,18 +2478,26 @@ const BIOME_AFFIX_COLORS: Dictionary = {"flood":Color(0.30,0.62,0.85),"miasma":C
 const BIOME_EVENT_DURATION := 0.5
 
 func _draw_biome_affix() -> void:
-	if model == null or not model.biome_affix_enabled(): return
-	var status: Dictionary = model.biome_affix_status()
+	if model == null: return
+	for id in model.biome_affix_ids(): _draw_biome_affix_for(id)
+
+## Un affixe de biome (celui du biome ou le rappelé de l'Héroïque, v0.259).
+func _draw_biome_affix_for(id: String) -> void:
+	var affix: Dictionary = model.affix_of(id)
+	var status: Dictionary = model.biome_affix_status(id)
 	if status.is_empty(): return
 	var board: Vector2i = model.map_definition.size
 	var area := PackedVector2Array()
 	for corner in [Vector2.ZERO,Vector2(board.x,0),Vector2(board.x,board.y),Vector2(0,board.y)]: area.append(project(corner))
-	var color: Color = BIOME_AFFIX_COLORS[str(model.combat_affix.id)]
+	var color: Color = BIOME_AFFIX_COLORS[id]
+	if id == "souldrain" and _draw_souldrain_sheets(status,area,color): return
+	if id == "flood" and _flood_ready(): return # Eau dessinée sur la chaussée, sous le pont (`_draw_flood`).
+	if id == "miasma" and _draw_miasma_sheets(status): return
 	if status.state == "warning":
-		var progress: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0)
+		var progress: float = clampf(1.0-float(status.remaining)/float(affix.warning),0.0,1.0)
 		var outline: PackedVector2Array = area.duplicate();outline.append(outline[0])
 		draw_polyline(outline,Color(color,0.25+0.5*progress),2.0+4.0*progress,true)
-	elif model.combat_affix.has("duration"):
+	elif affix.has("duration"):
 		draw_colored_polygon(area,Color(color,0.16))
 		for index in range(10):
 			var lane: float = fposmod(float(index)*0.381966,1.0)
@@ -2471,10 +2505,242 @@ func _draw_biome_affix() -> void:
 			var start: Vector2 = project(Vector2(float(board.x)*shift,float(board.y)*lane))
 			draw_line(start,start+Vector2(34,-7),Color(color.lightened(0.35),0.32*sin(shift*PI)),2.5,true)
 
+## Habillage de la Crue (lot Codex 1220a07b, validé par le porteur le 24 novembre 2026) : filets d'eau à l'annonce, puis lame d'eau au centre de la chaussée,
+## rides et écume orientées sur chaque tronçon, avec un fondu aux extrémités. Dessinée après la chaussée et son surlignage, sous le pont, le décor et les unités.
+## L'eau est pré-mélangée à la couleur de la chaussée : les tronçons et les raccords arrondis se recouvrent sans former de taches plus sombres.
+const FLOOD_EFFECT_ID := "effect.flood"
+const FLOOD_COLOR := Color(0.10,0.47,0.57)
+const FLOOD_OPACITY := 0.62
+const FLOOD_WIDTH := 16.1
+const FLOOD_RISE := 0.52
+const FLOOD_RECEDE := 0.62
+const FLOOD_EDGE_FADE := 14.0
+
+static func flood_level(age: float, remaining: float) -> float:
+	return clampf(minf(age/FLOOD_RISE,remaining/FLOOD_RECEDE),0.0,1.0)
+
+## Tronçons de chaussée à l'écran, une seule fois chacun quand plusieurs entrées les partagent.
+static func unique_segments(routes: Array[PackedVector2Array]) -> Array[PackedVector2Array]:
+	var seen: Dictionary = {}
+	var result: Array[PackedVector2Array] = []
+	for route in routes:
+		for index in range(1,route.size()):
+			var start: Vector2 = route[index-1]
+			var finish: Vector2 = route[index]
+			if start.is_equal_approx(finish): continue
+			var key: String = "%.2f,%.2f,%.2f,%.2f" % [start.x,start.y,finish.x,finish.y]
+			if seen.has(key): continue
+			seen[key] = true
+			result.append(PackedVector2Array([start,finish]))
+	return result
+
+## Opacité de l'écume à une distance `along` du début d'un tronçon de longueur `length`.
+static func flood_edge_alpha(along: float, length: float) -> float:
+	return clampf(minf(along,length-along)/FLOOD_EDGE_FADE,0.0,1.0)
+
+func _flood_ready() -> bool:
+	var spec: Dictionary = SheetAnimations.spec_for(FLOOD_EFFECT_ID)
+	if spec.is_empty(): return false
+	for sheet_name in ["warning","storm"]:
+		if not spec.animations.has(sheet_name) or SheetAnimations.texture_for(FLOOD_EFFECT_ID,spec.animations[sheet_name]) == null: return false
+	return true
+
+func _draw_flood(screen_routes: Array[PackedVector2Array], road: Color) -> void:
+	if not model.flood_enabled() or not _flood_ready(): return
+	var status: Dictionary = model.biome_affix_status("flood")
+	if status.is_empty(): return
+	var spec: Dictionary = SheetAnimations.spec_for(FLOOD_EFFECT_ID)
+	var warning: bool = status.state == "warning"
+	var anim: Dictionary = spec.animations["warning" if warning else "storm"]
+	var level: float = 1.0
+	var cycle: float = 0.0
+	if warning:
+		cycle = clampf(1.0-float(status.remaining)/float(model.affix_of("flood").warning),0.0,1.0)
+	else:
+		level = flood_level(float(model.affix_of("flood").duration)-float(status.remaining),float(status.remaining))
+		cycle = SheetAnimations.phase(anim,0.0,model.elapsed,0.0)
+	if level <= 0.0: return
+	var segments: Array[PackedVector2Array] = unique_segments(screen_routes)
+	if not warning:
+		var water: Color = road.lerp(FLOOD_COLOR,FLOOD_OPACITY*level)
+		var width: float = FLOOD_WIDTH*level
+		for segment in segments: draw_line(segment[0],segment[1],water,width,true)
+		for route in screen_routes:
+			for index in range(1,route.size()-1): draw_circle(route[index],width/2.0,water,true,-1,true)
+	var texture: Texture2D = SheetAnimations.texture_for(FLOOD_EFFECT_ID,anim)
+	var frame: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
+	var tile: Rect2 = SheetAnimations.destination(spec,anim)
+	var sheet_width: float = float(texture.get_width())
+	for segment in segments:
+		var length: float = segment[0].distance_to(segment[1])
+		var along: Vector2 = (segment[1]-segment[0])/length
+		var across := Vector2(-along.y,along.x)
+		var cuts: Array[float] = [0.0,length,minf(FLOOD_EDGE_FADE,length),maxf(0.0,length-FLOOD_EDGE_FADE)]
+		var step: float = tile.size.x
+		var mark: float = step
+		while mark < length:
+			cuts.append(mark);mark += step
+		cuts.sort()
+		for index in range(1,cuts.size()):
+			var from: float = cuts[index-1]
+			var to: float = cuts[index]
+			if to-from < 0.01: continue
+			var start_in_tile: float = from-floorf((from+0.001)/step)*step
+			var u0: float = (frame.position.x+start_in_tile/step*frame.size.x)/sheet_width
+			var u1: float = (frame.position.x+(start_in_tile+to-from)/step*frame.size.x)/sheet_width
+			var top: float = tile.position.y
+			var bottom: float = tile.end.y
+			var points := PackedVector2Array([segment[0]+along*from+across*top,segment[0]+along*to+across*top,segment[0]+along*to+across*bottom,segment[0]+along*from+across*bottom])
+			var a0 := Color(1.0,1.0,1.0,level*flood_edge_alpha(from,length))
+			var a1 := Color(1.0,1.0,1.0,level*flood_edge_alpha(to,length))
+			draw_polygon(points,PackedColorArray([a0,a1,a1,a0]),PackedVector2Array([Vector2(u0,0.0),Vector2(u1,0.0),Vector2(u1,1.0),Vector2(u0,1.0)]),texture)
+
+## Habillage des Vapeurs toxiques (lot Codex 5069d4fd, validé par le porteur le 24 novembre 2026) : une volute sur chaque bassin à l'annonce,
+## puis des nappes sur les bassins et une volute plus petite au pied de chaque défenseur pendant l'effet. Dessiné avant les silhouettes et les jauges.
+const MIASMA_EFFECT_ID := "effect.miasma"
+const MIASMA_RISE := 0.43
+const MIASMA_FADE := 0.72
+const MIASMA_SLOT_SCALE := 0.67
+const MIASMA_SLOT_OPACITY := 0.88
+const MIASMA_SLOT_DROP := 4.0
+## Côté (racine de l'aire, en cases) du plus petit et du plus grand bassin des missions 41 à 60 : échelle de 0,74 à 1,27 entre les deux.
+const MIASMA_POOL_SIDES := Vector2(1.095,3.399)
+const MIASMA_POOL_SCALES := Vector2(0.74,1.27)
+
+static func miasma_alpha(age: float, remaining: float) -> float:
+	return clampf(minf(age/MIASMA_RISE,remaining/MIASMA_FADE),0.0,1.0)
+
+static func miasma_pool_scale(pool: Rect2) -> float:
+	var t: float = clampf((sqrt(pool.get_area())-MIASMA_POOL_SIDES.x)/(MIASMA_POOL_SIDES.y-MIASMA_POOL_SIDES.x),0.0,1.0)
+	return lerpf(MIASMA_POOL_SCALES.x,MIASMA_POOL_SCALES.y,t)
+
+func _draw_miasma_sheets(status: Dictionary) -> bool:
+	var spec: Dictionary = SheetAnimations.spec_for(MIASMA_EFFECT_ID)
+	var warning: bool = status.state == "warning"
+	var sheet_name: String = "warning" if warning else "mist"
+	if spec.is_empty() or not spec.animations.has(sheet_name): return false
+	var anim: Dictionary = spec.animations[sheet_name]
+	var texture: Texture2D = SheetAnimations.texture_for(MIASMA_EFFECT_ID,anim)
+	if texture == null: return false
+	var progress: float = clampf(1.0-float(status.remaining)/float(model.affix_of("miasma").warning),0.0,1.0) if warning else 0.0
+	var alpha: float = 1.0 if warning else miasma_alpha(float(model.affix_of("miasma").duration)-float(status.remaining),float(status.remaining))
+	var destination: Rect2 = SheetAnimations.destination(spec,anim)
+	var spots: Array[Dictionary] = []
+	for pool in model.map_definition.get("water_areas",MarshArt.POOLS):
+		spots.append({"point":project(pool.get_center()),"scale":miasma_pool_scale(pool),"alpha":alpha})
+	if not warning:
+		for slot in range(model.defenders.size()):
+			if model.defenders[slot].is_empty(): continue
+			spots.append({"point":project(_map_slots()[slot])+Vector2(0.0,MIASMA_SLOT_DROP),"scale":MIASMA_SLOT_SCALE,"alpha":alpha*MIASMA_SLOT_OPACITY})
+	for spot in spots:
+		var point: Vector2 = spot.point
+		var cycle: float = progress if warning else SheetAnimations.phase(anim,0.0,model.elapsed,0.0,fposmod(point.x*0.013+point.y*0.029,1.0))
+		draw_set_transform(point,0.0,Vector2.ONE*float(spot.scale))
+		draw_texture_rect_region(texture,destination,SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle)),Color(1.0,1.0,1.0,float(spot.alpha)))
+	draw_set_transform(Vector2.ZERO)
+	return true
+
+## Habillage du Drain d'âmes (lot Codex 666c6ac9, validé par le porteur le 24 novembre 2026) : volutes près des bords à l'annonce et pendant l'effet,
+## puis, à chaque soin, un éclat au point de chute, une âme qui file vers l'ennemi soigné et un éclat d'absorption. Rendu seulement, sur le temps de combat.
+const SOULDRAIN_EFFECT_ID := "effect.souldrain"
+const SOULDRAIN_WISPS: Array[Vector2] = [Vector2(0.17,0.08),Vector2(0.53,0.09),Vector2(0.88,0.10),Vector2(0.91,0.49),Vector2(0.89,0.84),Vector2(0.58,0.91),Vector2(0.25,0.89),Vector2(0.11,0.48)]
+const SOULDRAIN_WISP_SCALE := 0.83
+const SOULDRAIN_FADE_IN := 0.26
+const SOULDRAIN_FADE_OUT := 0.34
+const SOULDRAIN_TINT := 0.052
+const SOUL_FLIGHT_START := 0.10
+const SOUL_FLIGHT_END := 0.33
+const SOUL_ABSORB_START := 0.30
+const SOUL_SOURCE_LIFT := 9.0
+const SOUL_TARGET_LIFT := 12.0
+const SOUL_TRAIL_SEGMENTS := 6
+
+static func souldrain_mist_alpha(age: float, remaining: float) -> float:
+	return clampf(minf(age/SOULDRAIN_FADE_IN,remaining/SOULDRAIN_FADE_OUT),0.0,1.0)
+
+static func soul_arc_height(length: float) -> float:
+	return clampf(length*0.2,4.0,11.0)
+
+static func soul_size(length: float) -> float:
+	return clampf(length/48.0,0.32,1.0)
+
+static func soul_point(source: Vector2, target: Vector2, t: float) -> Vector2:
+	return source.lerp(target,t)+Vector2(0.0,-sin(clampf(t,0.0,1.0)*PI)*soul_arc_height(source.distance_to(target)))
+
+func _draw_souldrain_sheets(status: Dictionary, area: PackedVector2Array, color: Color) -> bool:
+	var spec: Dictionary = SheetAnimations.spec_for(SOULDRAIN_EFFECT_ID)
+	var warning: bool = status.state == "warning"
+	var sheet_name: String = "warning" if warning else "mist"
+	if spec.is_empty() or not spec.animations.has(sheet_name): return false
+	var anim: Dictionary = spec.animations[sheet_name]
+	var texture: Texture2D = SheetAnimations.texture_for(SOULDRAIN_EFFECT_ID,anim)
+	if texture == null: return false
+	var progress: float = 0.0
+	var alpha: float = 1.0
+	if warning:
+		progress = clampf(1.0-float(status.remaining)/float(model.affix_of("souldrain").warning),0.0,1.0)
+		var outline: PackedVector2Array = area.duplicate();outline.append(outline[0])
+		draw_polyline(outline,Color(color,0.25+0.5*progress),2.0,true)
+	else:
+		alpha = souldrain_mist_alpha(float(model.affix_of("souldrain").duration)-float(status.remaining),float(status.remaining))
+		draw_colored_polygon(area,Color(color,SOULDRAIN_TINT*alpha))
+	var board: Vector2i = model.map_definition.size
+	var destination: Rect2 = SheetAnimations.destination(spec,anim)
+	for index in range(SOULDRAIN_WISPS.size()):
+		var spot: Vector2 = SOULDRAIN_WISPS[index]
+		var cycle: float = progress if warning else SheetAnimations.phase(anim,0.0,model.elapsed,0.0,float(index)*0.137)
+		draw_set_transform(project(Vector2(float(board.x)*spot.x,float(board.y)*spot.y)),0.0,Vector2.ONE*SOULDRAIN_WISP_SCALE)
+		draw_texture_rect_region(texture,destination,SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle)),Color(1.0,1.0,1.0,alpha))
+	draw_set_transform(Vector2.ZERO)
+	return true
+
+## Appui de l'ennemi soigné, suivi pendant sa marche ; sa position au moment du soin sert de repli s'il a disparu.
+func _soul_target_foot(event: Dictionary) -> Vector2:
+	var id: int = int(event.get("target_id",-1))
+	for enemy in model.enemies:
+		if int(enemy.id) == id: return project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy)))
+	return project(event.to)
+
+func _draw_soul_frame(spec: Dictionary, sheet_name: String, point: Vector2, cycle: float, rotation_value: float = 0.0, size: float = 1.0) -> void:
+	var anim: Dictionary = spec.animations[sheet_name]
+	draw_set_transform(point,rotation_value,Vector2.ONE*size)
+	draw_texture_rect_region(SheetAnimations.texture_for(SOULDRAIN_EFFECT_ID,anim),SheetAnimations.destination(spec,anim),SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle)))
+	draw_set_transform(Vector2.ZERO)
+
+## Faux si les planches manquent : le repère provisoire reste alors dessiné. `bursts` retient les éclats de départ déjà posés pour cet événement.
+func _draw_soul_sheet(event: Dictionary, age: float, color: Color, bursts: Dictionary) -> bool:
+	var spec: Dictionary = SheetAnimations.spec_for(SOULDRAIN_EFFECT_ID)
+	if spec.is_empty(): return false
+	for sheet_name in ["spawn","idle","death"]:
+		if not spec.animations.has(sheet_name) or SheetAnimations.texture_for(SOULDRAIN_EFFECT_ID,spec.animations[sheet_name]) == null: return false
+	var source: Vector2 = project(event.from)+Vector2(0.0,-SOUL_SOURCE_LIFT)
+	var target: Vector2 = _soul_target_foot(event)+Vector2(0.0,-SOUL_TARGET_LIFT)
+	var burst_key: String = "%s:%s" % [str(event.time),str(event.get("source_id",event.from))]
+	var burst_time: float = float(spec.animations.spawn.duration)
+	if age < burst_time and not bursts.has(burst_key):
+		bursts[burst_key] = true
+		_draw_soul_frame(spec,"spawn",source,age/burst_time)
+	if age >= SOUL_FLIGHT_START and age < SOUL_FLIGHT_END:
+		var t: float = (age-SOUL_FLIGHT_START)/(SOUL_FLIGHT_END-SOUL_FLIGHT_START)
+		var head: Vector2 = soul_point(source,target,t)
+		for step in range(SOUL_TRAIL_SEGMENTS):
+			var near: float = maxf(0.0,t-0.035*step)
+			var far: float = maxf(0.0,t-0.035*(step+1))
+			draw_line(soul_point(source,target,near),soul_point(source,target,far),Color(color.lightened(0.25),0.55*(1.0-float(step)/SOUL_TRAIL_SEGMENTS)),1.2,true)
+		var ahead: Vector2 = soul_point(source,target,minf(1.0,t+0.04))-head
+		var heading: float = ahead.angle() if ahead.length_squared() > 0.0001 else (target-source).angle()
+		_draw_soul_frame(spec,"idle",head,SheetAnimations.phase(spec.animations.idle,0.0,age,0.0),heading,soul_size(source.distance_to(target)))
+	var absorb: Dictionary = spec.animations.death
+	if age >= SOUL_ABSORB_START and age < SOUL_ABSORB_START+float(absorb.duration):
+		_draw_soul_frame(spec,"death",target,(age-SOUL_ABSORB_START)/float(absorb.duration))
+	return true
+
 func _draw_biome_affix_events() -> void:
 	if model == null or model.affix_events.is_empty(): return
-	var color: Color = BIOME_AFFIX_COLORS.get(str(model.combat_affix.get("id","")),Color.WHITE)
+	var default_color: Color = BIOME_AFFIX_COLORS.get(str(model.combat_affix.get("id","")),Color.WHITE)
+	var soul_bursts: Dictionary = {}
 	for event in model.affix_events:
+		var color: Color = BIOME_AFFIX_COLORS.get({"alarm":"alarm","updraft":"updraft","soul":"souldrain"}.get(str(event.kind),""),default_color)
 		var age: float = model.elapsed-float(event.time)
 		var lifetime: float = THEFT_EVENT_DURATION if str(event.kind) == "theft" else BIOME_EVENT_DURATION
 		if age < 0.0 or age >= lifetime: continue
@@ -2498,6 +2764,7 @@ func _draw_biome_affix_events() -> void:
 				draw_line(from+Vector2(0,-6),to+Vector2(0,-6),Color(color,0.8*(1.0-t)),3.0,true)
 				draw_circle(to+Vector2(0,-6),4.0*(1.0-t)+1.0,Color(color,0.8*(1.0-t)),true,-1,true)
 			"soul":
+				if _draw_soul_sheet(event,age,color,soul_bursts): continue
 				var source: Vector2 = project(event.from)+Vector2(0,-12)
 				var target: Vector2 = project(event.to)+Vector2(0,-12)
 				draw_line(source,source.lerp(target,minf(1.0,t*2.0)),Color(color,0.8*(1.0-t)),2.0,true)
@@ -2538,8 +2805,36 @@ func _draw_enemy_shield(point: Vector2, enemy: Dictionary, bar_position: Vector2
 	if shield <= 0.0: return
 	var size: float = _enemy_scale(enemy)
 	draw_arc(point+Vector2(0,-16.0*size),16.0*size,0.0,TAU,28,Color(0.98,0.84,0.46,0.75),1.6,true)
-	var full: float = float(enemy.max_hp)*float(model.combat_affix.get("shield_percent",10))/100.0
+	var full: float = float(enemy.max_hp)*(Model.Champions.SHIELD_FRACTION if Model.Champions.has_trait(enemy,"shield") else float(model.affix_of("alarm").get("shield_percent",10))/100.0)
 	draw_rect(Rect2(bar_position+Vector2(0,-3),Vector2(24.0*clampf(shield/full,0.0,1.0),2)),Color(0.98,0.84,0.46))
+
+## Champion mutant (v0.258) : aura au sol, couleur du premier trait, liseré du second. Dessin provisoire en attendant les icônes de Codex.
+func _draw_champion_aura(point: Vector2, enemy: Dictionary) -> void:
+	if not enemy.get("champion",false): return
+	var traits: Array = enemy.get("traits",[])
+	if traits.is_empty(): return
+	var size: float = _enemy_scale(enemy)
+	var color: Color = Model.Champions.COLORS.get(traits[0],Color.WHITE)
+	var pulse: float = 0.5+0.5*sin(model.elapsed*4.0)
+	var ring := PackedVector2Array()
+	for index in range(24):
+		var angle: float = TAU*index/24.0
+		ring.append(point+Vector2(cos(angle)*17.0,sin(angle)*7.0)*size)
+	draw_colored_polygon(ring,Color(color,0.22+0.12*pulse))
+	ring.append(ring[0])
+	draw_polyline(ring,Model.Champions.COLORS.get(traits[-1],color),1.6,true)
+
+## Icônes des traits, à gauche de la jauge : pastille de la couleur du trait et sa lettre.
+func _draw_champion_glyphs(enemy: Dictionary, bar_position: Vector2) -> void:
+	if not enemy.get("champion",false): return
+	var traits: Array = enemy.get("traits",[])
+	for index in range(traits.size()):
+		var center: Vector2 = bar_position+Vector2(-7.0-11.0*index,2.0)
+		draw_circle(center,5.5,Color(0.08,0.06,0.05,0.9),true,-1,true)
+		draw_circle(center,4.5,Model.Champions.COLORS.get(traits[index],Color.WHITE),true,-1,true)
+		var glyph: String = Model.Champions.GLYPHS.get(traits[index],"?")
+		var width: float = font.get_string_size(glyph,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x
+		draw_string(font,center+Vector2(-width/2.0,3.0),glyph,HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color(0.08,0.06,0.05))
 
 func _draw_seamist() -> void:
 	if model == null or not model.mist_enabled(): return
@@ -2557,12 +2852,12 @@ func _draw_seamist() -> void:
 		if texture != null:
 			var bounds := Rect2(area[0],Vector2.ZERO)
 			for point in area: bounds = bounds.expand(point)
-			var progress_value: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0) if status.state == "warning" else 0.0
+			var progress_value: float = clampf(1.0-float(status.remaining)/float(model.affix_of("seamist").warning),0.0,1.0) if status.state == "warning" else 0.0
 			var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,model.elapsed,progress_value)))
 			draw_texture_rect_region(texture,bounds,region)
 			return
 	if status.state == "warning":
-		var progress: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0)
+		var progress: float = clampf(1.0-float(status.remaining)/float(model.affix_of("seamist").warning),0.0,1.0)
 		var outline: PackedVector2Array = area.duplicate();outline.append(outline[0])
 		draw_polyline(outline,Color(0.85,0.93,0.96,0.25+0.5*progress),2.0+4.0*progress,true)
 	else:
@@ -2621,7 +2916,7 @@ func _draw_sold_defenders() -> void:
 ## du plateau, sous le décor et les unités, pendant le combat seulement. Sa phase suit `model.elapsed` : elle suit la vitesse
 ## du jeu et s'arrête avec la pause. Le bandeau reste affiché en préparation.
 func headwinds_sheet_visible() -> bool:
-	if model == null or model.combat_affix.get("id","") != "headwinds" or not model.active: return false
+	if model == null or model.affix_of("headwinds").is_empty() or not model.active: return false
 	if not SheetAnimations.has_animation(HEADWINDS_EFFECT_ID,"idle"): return false
 	return SheetAnimations.texture_for(HEADWINDS_EFFECT_ID,SheetAnimations.spec_for(HEADWINDS_EFFECT_ID).animations.idle) != null
 
@@ -2642,7 +2937,7 @@ func _draw_headwinds_sheet() -> void:
 
 ## Repli si la planche des rafales manque : traînées claires provisoires qui traversent le plateau à contre-courant des défenseurs.
 func _draw_headwinds() -> void:
-	if model == null or model.combat_affix.get("id","") != "headwinds": return
+	if model == null or model.affix_of("headwinds").is_empty(): return
 	if SheetAnimations.has_animation(HEADWINDS_EFFECT_ID,"idle") and SheetAnimations.texture_for(HEADWINDS_EFFECT_ID,SheetAnimations.spec_for(HEADWINDS_EFFECT_ID).animations.idle) != null: return
 	var board := Vector2(model.map_definition.size)
 	var clock: float = _ambient_clock()
@@ -2668,7 +2963,7 @@ func _draw_eruption_warning() -> void:
 	var anim: Dictionary = spec.animations.warning
 	var texture: Texture2D = SheetAnimations.texture_for(ERUPTION_EFFECT_ID,anim)
 	if texture == null: return
-	var progress: float = clampf(1.0-float(status.remaining)/float(model.combat_affix.warning),0.0,1.0)
+	var progress: float = clampf(1.0-float(status.remaining)/float(model.affix_of("eruptions").warning),0.0,1.0)
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,0.0,progress)))
 	draw_set_transform(project(_map_slots()[status.slot]),0.0,Vector2.ONE)
 	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region)
@@ -2686,7 +2981,7 @@ func _draw_eruption() -> void:
 		var anim: Dictionary = spec.animations.disabled
 		var texture: Texture2D = SheetAnimations.texture_for(ERUPTION_EFFECT_ID,anim)
 		if texture != null:
-			var age: float = float(model.combat_affix.duration)-float(status.remaining)
+			var age: float = float(model.affix_of("eruptions").duration)-float(status.remaining)
 			var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,0.0,age)))
 			draw_set_transform(center,0.0,Vector2.ONE)
 			draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region)
@@ -2706,23 +3001,33 @@ func _draw_eruption() -> void:
 ## Bandeau d'affixe de la mission (lisibilité, v0.223) : annonce, compte à rebours et effet de l'événement en cours, au-dessus du plateau.
 ## Retourne {} sans affixe actif ; sinon {"text", "state" ("warning", "active" ou "permanent"), "fraction" (temps restant / durée de la phase)}.
 static func affix_banner(model) -> Dictionary:
-	if model == null or model.combat_affix.is_empty(): return {}
-	var id: String = str(model.combat_affix.get("id",""))
+	if model == null: return {}
+	var banners: Array[Dictionary] = [affix_banner_for(model,model.combat_affix),affix_banner_for(model,model.active_recalled_affix(),true)]
+	for state in ["active","warning","permanent"]:
+		for banner in banners:
+			if not banner.is_empty() and banner.state == state: return banner
+	return {}
+
+## Bandeau d'un affixe : celui du biome ou, préfixé « Rappel », l'affixe rappelé de l'Héroïque (v0.259).
+static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -> Dictionary:
+	if model == null or affix.is_empty(): return {}
+	var id: String = str(affix.get("id",""))
+	var prefix: String = "Rappel · " if recalled else ""
 	if id == "headwinds":
-		return {"text":"Vents contraires · cadence −%d %%" % (100-int(model.combat_affix.cadence_percent)),"state":"permanent","fraction":1.0}
+		return {"text":prefix+"Vents contraires · cadence −%d %%" % (100-int(affix.cadence_percent)),"state":"permanent","fraction":1.0}
 	var status: Dictionary = {}
 	var name: String = ""
 	var effect: String = ""
 	match id:
 		"flood","miasma","alarm","updraft","souldrain":
-			status = model.biome_affix_status();name = Model.Campaign.BIOME_AFFIX_NAMES[id];effect = Model.Campaign.biome_affix_effect(model.combat_affix)
+			status = model.biome_affix_status(id);name = Model.Campaign.BIOME_AFFIX_NAMES[id];effect = Model.Campaign.biome_affix_effect(affix)
 		"eruptions":
 			status = model.eruption_status();name = "Éruption"
 			if not status.is_empty(): effect = "E%d %s" % [int(status.slot)+1,"sera désactivé" if status.state == "warning" else "désactivé"]
 		"sandstorm":
-			status = model.storm_status();name = "Tempête de sable";effect = "portée −%d %%" % int(model.combat_affix.range_percent)
+			status = model.storm_status();name = "Tempête de sable";effect = "portée −%d %%" % int(affix.range_percent)
 		"seamist":
-			status = model.mist_status();name = "Brume marine";effect = "or −%d %%" % int(model.combat_affix.gold_percent)
+			status = model.mist_status();name = "Brume marine";effect = "or −%d %%" % int(affix.gold_percent)
 		"rockfall":
 			status = model.rockfall_status();name = "Éboulement"
 			if not status.is_empty():
@@ -2733,11 +3038,11 @@ static func affix_banner(model) -> Dictionary:
 	if status.is_empty(): return {}
 	var remaining: float = maxf(0.0,float(status.remaining))
 	var warning: bool = status.state == "warning"
-	var phase_length: float = float(model.combat_affix.warning) if warning else float(model.combat_affix.get("duration",Model.BIOME_PULSE_DISPLAY))
+	var phase_length: float = float(affix.warning) if warning else float(affix.get("duration",Model.BIOME_PULSE_DISPLAY))
 	var text: String = ("%s dans %d s" % [name,int(ceil(remaining))]) if warning else ("%s · encore %d s" % [name,int(ceil(remaining))])
-	if not warning and not model.combat_affix.has("duration"): text = name # Impulsion instantanée : pas de durée à afficher.
+	if not warning and not affix.has("duration"): text = name # Impulsion instantanée : pas de durée à afficher.
 	if not effect.is_empty(): text += " · " + effect
-	return {"text":text,"state":str(status.state),"fraction":clampf(remaining/phase_length,0.0,1.0) if phase_length > 0.0 else 0.0}
+	return {"text":prefix+text,"state":str(status.state),"fraction":clampf(remaining/phase_length,0.0,1.0) if phase_length > 0.0 else 0.0}
 
 ## Place commune du bandeau d'affixe (v0.241, après les missions 36 et 39 des Vents contraires et 173, 177 et 178 de la Brume marine) :
 ## une place fixe, la même pour tous les affixes et toutes les cartes, dans la bande du haut de l'écran, entre le titre et le bloc

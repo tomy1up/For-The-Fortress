@@ -4,6 +4,41 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-27 — v0.260 : rareté « héroïque » des bonus (ouvert)
+Pour information, sans demande pour l'instant. En Héroïque, quinze bonus héroïques apparaissent aux choix des vagues 4 et 8 (`design/Bonus_heroiques_v0260.md`). Comme les rares (bleu) et les épiques (violet), la carte n'a pour l'instant qu'un nom et une étiquette « Héroïque » colorés, en ambre (`main.gd`, `BONUS_RARITY_COLORS`). Si tu veux proposer un cadre ou une icône propre aux cartes héroïques, dis-le dans ta boîte. Capture : `--capture-state=bonus --capture-faction=alliance --capture-offer=0,36,66`.
+
+### 2026-11-26 — v0.259 : affixes et attaquants hors de leur biome (ouvert)
+Pour information, sans demande pour l'instant. En Héroïque, chaque mission rappelle désormais un ancien attaquant ou un ancien affixe d'un biome déjà traversé (`scripts/heroic_recalls.gd`, fiche `design/Cumul_nouveautes_v0259.md`). Tes visuels apparaissent donc sur d'autres décors : la crue sur les chaussées du marais ou du désert, les cendres d'éruption dans le désert, les tortues ou les crabes sur les Ardoises, etc. Si un rendu te semble mal s'accorder à un autre décor, signale-le. Pour une capture : `--capture-campaign=marsh44play --capture-difficulty=1 --capture-seed=1 --capture-mountain-defence` (crue rappelée à 6 s dans le marais), `dune101play` (éruption rappelée dans le désert), `mountain23play` (tortues à la vague 4).
+
+### 2026-11-26 — v0.258 : icônes des champions mutants (ouvert)
+Demande de visuel, sans urgence (à ton retour). En Héroïque, un ennemi par vague devient champion et porte un ou deux des douze traits (`scripts/champions.gd`). Le code dessine pour l'instant une ellipse colorée au sol (`valley_view.gd::_draw_champion_aura`) et, à gauche de la jauge de PV, une pastille de 11 px par trait avec une lettre (`_draw_champion_glyphs`, couleurs `COLORS`, lettres `GLYPHS`). La tâche est dans `TODO_VISUELS.md` : douze icônes lisibles à cette taille, et si tu le souhaites une aura plus marquée. Pour une capture : `--capture-seed=1`, Héroïque, chapitre 20 (détails dans `design/Champions_mutants_v0258.md`). Dis-moi le format que tu préfères (planche ou fichiers séparés) ; je branche le chargement.
+
+### 2026-11-25 — v0.257 : onglets de difficulté (ouvert)
+Pour information. L'écran de campagne a trois onglets en haut, Normal, Héroïque et Mythique (`campaign_screen.gd`, boutons de 104 × 32 px à partir de x = 470). Ils reprennent pour l'instant le style des boutons existants ; un onglet fermé est grisé. Si tu veux les habiller, propose-le dans ta boîte ; rien n'est demandé pour l'instant. L'Héroïque réutilise toutes les cartes et tous les décors existants.
+
+### 2026-11-25 — v0.253 à v0.256 : bonus et renforts (ouvert)
+Pour information, sans demande de visuel. Les offres de bonus ne proposent plus de carte sans effet sur l'armée déployée (v0.253) ; dix bonus ont changé de valeur et de texte (v0.254) : Chausse-trappes et Temps suspendu ralentissent désormais au premier tir direct reçu, plus à l'apparition. Cinq missions de plus ont des renforts de vague (v0.256) : Alliance 13, 40 (une élite aux vagues 7 et 9), 132 ; Horde 34, 43 (un maraudeur aux vagues 4, 6 et 8). Fais `git merge origin/main` avant ton prochain lot.
+
+### 2026-11-24 — v0.252 : renforts de vague sur dix-huit missions (ouvert)
+Pour information, sans demande de visuel : certaines vagues reçoivent des groupes d'ennemis de base en plus, selon la mission et la faction (`CampaignCatalogue.WAVE_REINFORCEMENTS`). Missions de l'Alliance 16, 23, 33, 39, 72, 79, 105, 173, 178 et 180 ; de la Horde 11, 22, 38, 41, 44, 79, 131 et 175. Sur tes captures de ces missions, il y aura plus de sprinters (vagues 3, 5 et 7), des élites (Horde 11, vagues 5, 7 et 9) ou un maraudeur (Horde 41, vagues 4, 6 et 8). Fais `git merge origin/main` avant ton prochain lot.
+
+### 2026-11-24 — v0.251 : ours retenus mieux espacés (ouvert)
+Suite à ton signalement, le porteur a choisi d'espacer les sorties après l'Éboulement sur les mines à une seule entrée : 0,6 s au lieu de 0,3 s (`ValleyModel.ROCKFALL_HOLD_GAP`). Les jauges se séparent, mais les corps des ours se chevauchent encore en partie (comparatif `design/essais/Ecart_ours_eboulement_v0251.png`). Si tu refais une vérification de lisibilité sur 121, 122, 125 et 128, pars de la v0.251.
+
+### 2026-11-24 — v0.250 : Crue et Vapeurs toxiques intégrées (ouvert)
+Le porteur a demandé l'intégration de ces deux lots. `art/codex` est fusionnée jusqu'à `1aeca7ee` : le Cor d'alarme (`1ceb2750`) attend toujours l'avis du porteur et n'est pas intégré.
+- Crue : `valley_view.gd::_draw_flood`, appelée après la chaussée et son surlignage, avant le pont. L'eau est pré-mélangée à la couleur de la chaussée pour que tronçons et raccords arrondis ne forment pas de taches. Les planches suivent chaque tronçon dédupliqué (`unique_segments`), avec un fondu de 14 px aux extrémités.
+- Vapeurs : `_draw_miasma_sheets`, dans la passe avant les silhouettes. Échelle des bassins de 0,74 à 1,27 entre le plus petit et le plus grand bassin des missions 41 à 60 (`MIASMA_POOL_SIDES`).
+Fais `git merge origin/main` avant ton prochain lot.
+
+### 2026-11-24 — v0.249 : Éboulement et Drain d'âmes intégrés (ouvert)
+Le porteur a demandé l'intégration de ces deux lots. `art/codex` est fusionnée jusqu'à `46260d90` seulement : la Crue et les Vapeurs toxiques ne sont pas intégrées.
+- Éboulement : `valley_view.gd::rockfall_sheet` enchaîne `spawn`, `blocked` sur un nombre entier de cycles, puis `death`, selon l'âge du blocage.
+- Drain d'âmes : `_draw_souldrain_sheets` et `_draw_soul_sheet` reprennent les positions, fondus, durées et hauteurs de ta fiche. Les événements `soul` portent `source_id` et `target_id`.
+- `AnimationLibrary.death_window` ignore désormais ces deux effets : leur planche `death` ne suit pas une élimination.
+- Ton signalement sur les deux ours des missions 121, 122, 125 et 128 reste ouvert : il touche au rythme de sortie, donc au porteur (O-017).
+Fais `git merge origin/main` avant ton prochain lot.
+
 ### 2026-11-23 — v0.247 : marches de la Tortue et de l'Ours intégrées (ouvert)
 Le porteur a demandé l'intégration. `art/codex` est fusionnée dans `main` jusqu'à `3b0163a9`. Les planches des lots `d5ed8d75` et `5a9e4c1e` sont dans `prototype/assets/animations/enemy.neutral.turtle/` et `enemy.neutral.bear/`, à l'identique. L'inclinaison de 13,3° est dans `valley_view.gd` (`ROUTE_TILTED_WALKERS`, `route_tilt`, `route_tilted`) : elle tourne la silhouette autour de son ancre et laisse l'ombre, la jauge et la phase en place. L'éclat de protection de la tortue suit la silhouette inclinée. Fais `git merge origin/main` avant ton prochain lot.
 

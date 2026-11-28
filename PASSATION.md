@@ -432,12 +432,100 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 24 novembre 2026 — Claude Code (v0.248 publiée)
+## État au 28 novembre 2026 — Claude Code (v0.263 publiée)
+
+- **v0.263, plancher des PV de l'Héroïque** (MAJ-118, fiche `design/Plancher_Heroique_v0263.md`, décisions du porteur du 28 novembre 2026) : l'Héroïque a toujours plus de PV que le Normal et le Mythique en aura plus que l'Héroïque ; plancher + 5 % (`HEROIC_MIN_COEFFICIENT` 105, `heroic_hp_coefficient` = max(calibré, plancher)) ; 149 réglages relevés. Mesure (`design/essais/equilibre_bonus/v262/planchers_heroique.py`, tirages 4, 5 et 6) : chapitres 11 à 20 à 35 % (Alliance) et 32 % (Horde) de marge, 8 missions perdues par toutes les compositions. **Prochaine étape demandée par le porteur : proposer un renfort des bonus** pour revenir dans la cible aux chapitres 11 à 20. Le Mythique (lot 6) devra avoir plus de PV que l'Héroïque, mission par mission.
+- Contrôles v0.263 : régression 155/155 (266 306 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 672 contrôles de sources sur bureau caché ; captures de l'onglet Héroïque du jeu exporté inspectées (mission 101 à 256 et 260 %).
+
+### v0.262 (publiée)
+
+- **v0.262, calibrage de l'Héroïque** (lot 5 du cadrage, MAJ-117, fiche `design/Calibrage_Heroique_v0262.md`, cible validée par le porteur le 27 novembre 2026 : joueur avisé, 40 à 70 % de marge) : `campaign_catalogue.gd` : `HEROIC_HP_COEFFICIENTS` (2 × 200 coefficients en % des PV du Normal de la faction), `heroic_hp_coefficient()`, `faction_hp_percent(…, HEROIC)` borné de 100 à 800 ; `HEROIC_HP_PERCENT` (130) gardé pour mémoire. Rapports des v0.257 à v0.261 inchangés au rejeu (PV joués enregistrés). `tools/faction_study.gd` : `HEROIC_COEF`. Tests : `test_heroic_calibration.gd` (nouveau), `test_difficulties.gd` adapté.
+- Calibrage (`design/essais/equilibre_bonus/v262/`, `calibrage_heroique.py`, état repris au relancement) : encadrement sur le tirage 7 puis moyenne des tirages 7, 8 et 9, environ 4 650 études. 386 réglages sur 400 dans la cible (marge moyenne 56 % Alliance, 58 % Horde) ; quatorze falaises hors cible (32 à 80 %) ; **95 réglages sous les PV du Normal** (44 Alliance, 51 Horde), tous aux chapitres 11 à 20, sans plancher : le porteur peut en demander un. Contrôle sur les tirages 4, 5 et 6 (`controle_heroique.py`) : 294 sur 400 dans la cible, marge moyenne 49 % et 51 %, 377 entre 30 et 80 %, aucune mission perdue sur les trois tirages ; biais d'environ 7 points sous les tirages du calibrage.
+- Contrôles v0.262 : régression 155/155 (265 505 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 672 contrôles de sources sur bureau caché ; captures de l'onglet Héroïque du jeu exporté inspectées (PV calibrés affichés pour les missions 25 et 101).
+
+### v0.261 (publiée)
+
+- **v0.261, bonus héroïques renforcés** (MAJ-116, fiche `design/Bonus_heroiques_v0261.md`, validés par le porteur le 27 novembre 2026) : `ValleyModel.rules_v261`, `HEROIC_VALUES` / `HEROIC_VALUES_V260` lues par `hv()`, second choix héroïque (`heroic_choice`, ouvert par `choose_bonus` aux vagues 4 et 8, offre journalisée `"heroic": true`, `_draw_heroic_offer`, relance), `max_bonuses()` ; rejeu : `rules_v261_for`, `BONUS_TEXTS_V260` ; `main.gd` : six emplacements de cartes, deux rangées au-delà de quatre bonus, titre « Choisissez un bonus héroïque », compteur sur `max_bonuses()` ; `tools/faction_study.gd` : boucle sur le second choix. `test_heroic_bonuses.gd` réécrit.
+- Mesure : en joueur avisé, marge moyenne de l'Héroïque 31 % (Alliance) et 41 % (Horde), contre 23 et 35 % en v0.260 ; missions perdues par toutes les compositions : 20 et 12 sur 40 (25 et 21) ; gain surtout aux chapitres 4 à 10 ; chapitres 11 à 20 toujours perdus (PV × 1,3) : le lot 5 reste à faire. Notes des bonus remesurées (`design/essais/equilibre_bonus/v261/`).
+- Contrôles v0.261 : régression 154/154 (264 299 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 672 contrôles de sources sur bureau caché ; captures du second choix et des six bonus inspectées (sources et jeu exporté). Option de capture `--capture-heroic` (états `bonus` et `overview`) ajoutée à `main.gd`.
+
+### v0.260 (publiée)
+
+- **v0.260, bonus héroïques** (lot 4 du cadrage, MAJ-115, fiche `design/Bonus_heroiques_v0260.md`, validés par le porteur le 27 novembre 2026) : quinze bonus ajoutés à `Campaign.BONUSES` (codes 60 à 74, rareté `heroic`, champ `chapter` ; `HEROIC_FIRST`, `heroic_bonuses_for`, `HEROIC_OFFER_WAVES` [4, 8]) ; les tirages ordinaires ne parcourent que les codes 0 à 59 ; `ValleyModel.configure_heroic_bonuses(chapter)`, carte héroïque dans `_draw_offers`, constantes `H_*`, `hero_slot`, `_heroic_spawn`, `_spread_plague`, Muraille, Forge, Pacte, Arsenal ; champ `heroic_bonus_chapter` du rapport (rejeu ≥ 0.260) ; rareté « Héroïque » en ambre dans `main.gd` ; quinze notes ajoutées à `tests/reference_army.gd` (`design/essais/equilibre_bonus/v260/`) ; `tools/faction_study.gd` : `HEROIC_HP=normal`. Nouvelle suite `test_heroic_bonuses.gd` ; `test_bonus_catalogue`, `test_bonus_rarity`, `test_reference_wise` et `test_bonus_preview` adaptés aux 75 bonus.
+- Mesure : notes des bonus héroïques entre 36 et 83 (en moyenne un bon rare, sous les épiques) ; en joueur avisé, l'Héroïque reste à 23 % de marge moyenne pour l'Alliance et 35 % pour la Horde, comme en v0.259 (`design/essais/equilibre_bonus/v260/`). Les bonus héroïques sont donc moins marqués que voulu au cadrage : question ouverte pour le porteur (les renforcer ou non), avant le calibrage (lot 5).
+- Contrôles v0.260 : régression 154/154 (247 677 contrôles Godot, 17 tests Python), puis `test_bonus_preview.gd` renforcé et relancé seul (54 184 contrôles) ; paquet 1 050 cas et 672 contrôles de sources sur bureau caché ; captures des offres héroïques inspectées (sources et jeu exporté).
+
+### v0.259 (publiée)
+
+- **v0.259, cumul des nouveautés de l'Héroïque** (lot 3 du cadrage, MAJ-114, fiche `design/Cumul_nouveautes_v0259.md`, règles validées par le porteur le 26 novembre 2026) : nouveau `scripts/heroic_recalls.gd` (rotation `plan`, table des attaquants) ; `CampaignCatalogue.biome_affix`, `recalled_affix`, `recalled_attackers`, `recall_text` ; le combat accepte un second affixe (`recalled_affix`, `configure_recalled_affix`, `affix_of`, `affix_shift` −6 s, `recall_next`, validation `valid_affix`) et des attaquants rappelés (`recalled_attackers`, `extra_groups`) ; la vue dessine chaque affixe actif et un bandeau par affixe (`affix_banner_for`) ; rapport `recalled_affix` / `recalled_attackers` (rejeu ≥ 0.259) ; bloc « Rappels de l'Héroïque » de l'écran de campagne ; ligne d'affixe de `main.gd` ; option de capture : une variante de mission ouvre cette mission dans l'onglet `--capture-difficulty` ; `tools/faction_study.gd` : `HEROIC=1` (complet), `champ`, `hp`. Nouvelle suite `test_heroic_recalls.gd`.
+- Mesure de l'Héroïque complet (`design/essais/equilibre_bonus/v259/`) : le cumul coûte en moyenne 10 points de marge (Alliance) et 15 (Horde) sur les missions encore gagnables, surtout aux chapitres 4 à 7 ; missions perdues par toutes les compositions sur 40 : 28 et 23 (27 et 22 en v0.258), 27 et 19 en joueur avisé. À partir du chapitre 11, tout reste perdu à cause des PV × 1,3 uniformes : le lot 5 (calibrage) est indispensable.
+- Contrôles v0.259 : régression 153/153 (252 514 contrôles Godot, 17 tests Python), paquet 1 050 cas et 672 contrôles de sources sur bureau caché, captures du cumul inspectées (sources et jeu exporté : missions héroïques 23, 44 et 101, écran de campagne). Travail interrompu le 26 novembre au soir (extinction du PC), repris et publié le 27.
+
+### v0.258 (publiée)
+
+- **v0.258, champions mutants de l'Héroïque** (lot 2 du cadrage, MAJ-113, fiche `design/Champions_mutants_v0258.md`, liste validée par le porteur le 25 novembre 2026) : nouveau `scripts/champions.gd` (douze traits, `traits_for`, `trait_count`, `plan` à générateur propre), `ValleyModel.configure_champions(chapter)`, `champion_plan_for_wave`, `_make_champion`, `_champion_pulses`, `_champion_death`, relève du Revenant ; champ `champion_chapter` du rapport (rejeu ≥ 0.258) ; aura, pastilles et taille du Colosse dans `valley_view.gd` ; inspection et option de capture `--capture-seed=N` dans `main.gd` ; infobulle héroïque de `campaign_screen.gd` ; `tools/faction_study.gd` accepte `HEROIC=hp|1` (51 points de talent). Nouvelle suite `test_champions.gd`. Icônes demandées à Codex (`TODO_VISUELS.md`, boîte du 26 novembre).
+- Mesure de l'Héroïque (`design/essais/equilibre_bonus/v258/`) : avec PV × 1,3 uniformes, l'Héroïque est plus facile que le Normal aux premiers chapitres (51 points de talent) et presque perdu partout à partir du chapitre 7 (Alliance) ou 11 (Horde), même en joueur avisé (`POLICY=refwise` : 3 et 4 missions sur 40 dans la cible, 23 et 15 perdues par toutes les compositions). Les champions coûtent de 3 à 20 points de marge (environ 8). Le lot 5 (calibrage) est nécessaire avant de juger l'Héroïque.
+- Contrôles v0.258 : régression 152/152 (250 120 contrôles Godot, 17 tests Python), paquet 1 050 cas et 671 contrôles de sources sur bureau caché, captures de champions inspectées (sources et jeu exporté, Alliance et Horde). Dans une meute serrée, l'aura d'un champion se voit mal (signalé à Codex).
+
+### v0.257 (publiée)
+
+- **v0.257, socle des difficultés** (lot 1 du cadrage, MAJ-112, fiche `design/Difficultes_socle_v0257.md`) : identifiants `heroic.NNN` / `mythic.NNN` (`CampaignCatalogue.difficulty_for`, `difficulty_open`, `difficulty_playable`, `reward_po_for`, `reward_xp_for`, `faction_hp_percent(…, difficulty)`, `HEROIC_HP_PERCENT` 130 provisoire, `HEROIC_PO_PERCENT` 150), `MetaProfile.campaign_status(faction, difficulty)` et `campaign_statuses`, onglets de `campaign_screen.gd`, `ValleyModel.difficulty` / `configure_difficulty`, champ `difficulty` du rapport (rejeu ≥ 0.257), `MAX_ENEMY_HP_PERCENT` 800, option de capture `--capture-difficulty=N`. Nouvelle suite `test_difficulties.gd`. Prochain lot proposé : champions mutants (liste des traits à soumettre au porteur d'abord).
+- Contrôles v0.257 : régression 151/151 (249 930 contrôles Godot, 17 tests Python), paquet 1 050 cas et 670 contrôles de sources sur bureau caché, captures des onglets et d'une partie héroïque inspectées (sources et jeu exporté). Les 17 suites qui vérifiaient la limite de 400 % de PV la vérifient à 800 %.
+
+### v0.256 (publiée)
+
+- **Cadrage Héroïque et Mythique (GDD 0.95, jeu 0.256 inchangé)** : décisions du porteur du 25 novembre 2026 et propositions à confirmer dans `design/Cadrage_Heroique_Mythique_2026-11-25.md` (MAJ-111, O-014). Prochaine étape proposée : lot 1, socle des difficultés (progression par faction et difficulté, onglets, lancement en Héroïque, rapports).
+- **v0.256, derniers réglages par renforts** (demande du porteur : « Derniers réglages », MAJ-110, fiche `design/Missions_renforts_v0256.md`) : `CampaignCatalogue.WAVE_REINFORCEMENTS` passe à 23 réglages (Alliance 13, 40, 132 et Horde 34, 43 ajoutés) ; `test_wave_reinforcements.gd` mis à jour. 391 réglages sur 398 dans la cible ; nouvelle base `design/essais/equilibre_bonus/v256/marges_campagne.json`. Restent hors cible : missions 2 et 3 des deux factions, Alliance 33 (au-dessus), Alliance 67 et Horde 40 (39,9 %).
+- Contrôles v0.256 : régression 150/150 (249 877 contrôles Godot, 17 tests Python), garde des 28 suites sans défaite, paquet 1 050 cas et 670 contrôles de sources sur bureau caché.
+
+### v0.255 (publiée)
+
+- **v0.255, armée de référence en joueur avisé** (décisions du porteur : « Joueur avisé d'abord », « Garantie des tests seulement », MAJ-109, fiche `design/Reference_avisee_v0255.md`) : `tests/reference_army.gd` (`BONUS_VALUES`, `REROLL_BELOW`, `best_bonus`, `choose_bonus`) branché dans les 18 suites de la référence, dans `test_slate_campaign.gd` pour la Horde et dans `test_headwinds.gd` quand la composition est celle de la référence. Contrôles de budget de `test_marsh_campaign.gd` et `test_headwinds.gd` : or des bonus compté. Nouvelle suite `test_reference_wise.gd` ; option `POLICY=refwise` de `tools/faction_study.gd`. 21 coefficients de la Horde remontés ; 386 réglages sur 398 dans la cible ; nouvelle base `design/essais/equilibre_bonus/v255/marges_campagne.json`.
+- Contrôles v0.255 : régression 150/150 (249 833 contrôles Godot, 17 tests Python), garde des 28 suites sans défaite, campagne remesurée, paquet 1 050 cas et 670 contrôles de sources sur bureau caché.
+
+### v0.254 (publiée)
+
+- **v0.254, bonus rééquilibrés** (décision du porteur : « Tout valider », MAJ-108, fiche `design/Bonus_reequilibres_v0254.md`) : `ValleyModel.rules_v254` (valeurs de R-02, R-20, R-21, R-23, R-24, R-25, R-37, R-39, R-40, R-60), `_trap_on_first_hit`, `_market_upgrade_factor` ; `Replay.rules_v254_for`. Textes des cartes dans `campaign_data.gd` et `main.gd`. Nouvelle suite `test_bonus_values_v254.gd` ; tests de bonus mis aux nouvelles valeurs. Recalage : 62 coefficients (dont 23 baissés par la garde de l'armée de référence), `BELOW_CURVE_MISSIONS` suit les coefficients. 379 réglages sur 398 dans la cible ; nouvelle base `design/essais/equilibre_bonus/v254/marges_campagne.json`.
+- Le poids du tirage baisse peu (écart entre tirages 78 et 77 points) : épiques et rares forts, et stratégie de référence sans relance.
+- Contrôles v0.254 : régression 149/149 (249 818 contrôles Godot, 17 tests Python), campagne remesurée et garde des 28 suites, paquet 1 050 cas et 670 contrôles de sources sur bureau caché, cartes des dix bonus capturées dans les deux factions. Le rejeu rétablit les textes d'avant la v0.254 (`Replay.BONUS_TEXTS_V253`) ; tolérance d'un millionième sur la fin du boss dans `test_boss_report.gd` et `verify_windows_export.py`.
+
+### v0.253 (publiée)
+
+- **v0.253, offres de bonus utiles** (décisions du porteur : « Offres utiles seulement », puis « Garder et recaler l'Alliance », MAJ-107, fiche `design/Offres_utiles_v0253.md`) : `ValleyModel.bonus_useful`, `_useful_substitute`, `rules_v253` ; `Replay.rules_v253_for`. Nouvel outil `tools/bonus_study.gd` (bonus imposé au premier choix de la référence) et option `V252` de `tools/faction_study.gd`. Nouvelle suite `test_useful_offers.gd`. Recalage : 57 coefficients de l'Alliance (+1 à +7), Alliance 64 sortie de `BELOW_CURVE_MISSIONS`. 386 réglages sur 398 dans la cible ; nouvelle base `design/essais/equilibre_bonus/v253/marges_campagne.json`.
+- Piste ouverte, non retenue : bonus faibles ou trop forts (vrai levier du poids du tirage) ; second recalage de l'Alliance vers sa marge d'avant (63 % contre 55 %).
+- Contrôles v0.253 : régression 148/148 (249 807 contrôles Godot, 17 tests Python), campagne remesurée (398 réglages) et garde des 28 suites de campagne, paquet 1 050 cas et 670 contrôles de sources sur bureau caché, offres de bonus inspectées dans les deux factions.
+
+### v0.252 (publiée)
+
+- **v0.252, renforts de vague** (demande du porteur : « attaque ce sujet », MAJ-106, fiche `design/Missions_renforts_v0252.md`) : `Campaign.groups_for`, `valid_reinforcements`, `ValleyModel.wave_reinforcements` et `configure_wave_reinforcements`, `CampaignCatalogue.WAVE_REINFORCEMENTS` et `wave_reinforcements(number, faction)`. Rapport : champ `wave_reinforcements`, refusé au rejeu avant la v0.252. Outil : `REINFORCE` dans `tools/faction_study.gd`. Nouvelle suite `test_wave_reinforcements.gd`. 392 réglages sur 398 dans la cible ; restent au-dessus A2, A3, H2, H3 (prise en main) et H23, H39 (référence). Données : `design/essais/equilibre_bonus/v252/` (`marges_campagne.json` est la nouvelle base).
+- Son : en attente de longue durée sur décision du porteur du 24 novembre 2026 (O-019) ; ne plus le proposer.
+- Contrôles v0.252 : régression 147/147 (237 586 contrôles Godot, 17 tests Python), paquet 1 050 cas et 670 contrôles de sources sur bureau caché, captures du jeu exporté inspectées sur 180 (deux factions), 11, 38 et 41 (Horde). `verify_windows_export.py` lit désormais `WAVE_REINFORCEMENTS` pour la préparation de mission (ordre et première vague des ennemis).
+
+### v0.251 (publiée) et finales remesurées (GDD 0.89)
+
+- **Finales remesurées (GDD 0.89, jeu 0.251 inchangé)** : le porteur a choisi « Clore la question ». O-016 et O-018 sont closes (MAJ-105, fiche `design/Finales_remesure_v0251.md`). Les vingt finales de la Horde sont dans la cible ; l'armée de référence dépend du tirage des bonus (tirage 8 : 85 victoires sur 200 côté Horde). Données : `design/essais/equilibre_bonus/v251/reference_trois_tirages.json`.
+- Codex n'a plus de crédit jusqu'au 28 novembre 2026 environ (annonce du porteur) : aucun lot visuel n'arrivera d'ici là ; le Cor d'alarme (`1ceb2750`) reste en attente.
+
+- **v0.251, ours mieux espacés après l'Éboulement** (décision du porteur : « Espacer les ours », MAJ-104, fiche `design/Missions_mines_ecart_eboulement_v0251.md`) : `ROCKFALL_HOLD_GAP` 0,6 s, `rockfall_hold_gap` sur le modèle, `Replay.rockfall_hold_gap_for` (0,3 s avant la v0.251). Recalage `REBALANCE_PERCENT` : Horde 121 (163), Alliance 125 (126). 374 réglages sur 398 dans la cible. Données : `design/essais/equilibre_bonus/v251/`.
+- Contrôles v0.251 : régression 146/146 (237 183 contrôles Godot, 17 tests Python), paquet 1 050 cas et 670 contrôles de sources sur bureau caché, captures du jeu exporté inspectées sur 121, 125 et 128.
+
+### v0.250 (publiée)
+
+- **v0.250, Crue et Vapeurs toxiques dessinées** (demande du porteur : « Oui, intègre-les », MAJ-103) : `art/codex` fusionnée jusqu'à `1aeca7ee`. `valley_view.gd` : `_draw_flood`, `unique_segments`, `flood_level`, `flood_edge_alpha`, `_draw_miasma_sheets`, `miasma_alpha`, `miasma_pool_scale`. Contrôles dans `test_biome_affixes.gd`. Aucune règle ni valeur d'équilibrage modifiée.
+- Contrôles v0.250 : régression 146/146 (237 182 contrôles Godot, 17 tests Python), paquet 1 050 cas et 670 contrôles de sources sur bureau caché, captures du jeu exporté inspectées dans les deux factions sur 4, 11, 51 et 58.
+- `art/codex` contient après `1aeca7ee` le Cor d'alarme (`1ceb2750`), en attente de l'avis du porteur : ne pas fusionner sans sa demande.
+
+### v0.249 (publiée)
+
+- **v0.249, Éboulement et Drain d'âmes dessinés** (demande du porteur : « Oui, intègre-les », MAJ-102) : `art/codex` fusionnée jusqu'à `46260d90`. `valley_view.gd` : `rockfall_sheet`, `_draw_souldrain_sheets`, `_draw_soul_sheet`, `soul_point`. `valley_model.gd` : les événements `soul` portent `source_id` et `target_id`. `animation_library.gd` : `NON_ELIMINATION_EFFECTS`. Contrôles dans `test_rockfall.gd` et `test_biome_affixes.gd`. Aucune règle ni valeur d'équilibrage modifiée.
+- Contrôles v0.249 : régression 146/146 (237 160 contrôles Godot, 17 tests Python), paquet 1 050 cas et 664 contrôles de sources sur bureau caché, captures du jeu exporté inspectées dans les deux factions sur 121, 134, 181 et 191.
+- Signalement de Codex non tranché (O-017) : aux missions 121, 122, 125 et 128, les deux premiers ours sortent à 0,3 s d'écart après l'Éboulement et se lisent comme un seul.
+
+### v0.248 (publiée)
 
 - **v0.248, trois missions de la Horde durcies** (décision du porteur du 24 novembre 2026 : « Les trois hausses », MAJ-101, fiche `design/Missions_trop_faciles_v0248.md`) : `REBALANCE_PERCENT` des missions 34 (125), 37 (119) et 64 (104). Mesure : 374 réglages sur 398 dans la cible, aucun sous 40 %, 24 au-dessus. Données et scripts : `design/essais/equilibre_bonus/v248/`.
 - Les 24 réglages restants ne rejoignent pas la cible par les PV : 10 basculent sous 40 % au point suivant, 14 sont limités par l'armée de référence. Le porteur garde la référence garantie.
 - Contrôles v0.248 : régression 146/146 (237 135 contrôles Godot, 17 tests Python), paquet 1 050 cas et 656 contrôles de sources sur bureau caché, captures du jeu exporté inspectées sur les trois missions.
-- `art/codex` a six commits non fusionnés (Éboulement, Drain d'âmes, contrôle de lisibilité des affixes) : attendre la demande du porteur.
 
 ### v0.247 (publiée)
 

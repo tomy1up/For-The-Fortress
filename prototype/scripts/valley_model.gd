@@ -24,12 +24,27 @@ const Garrison = preload("res://scripts/garrison_encounters.gd")
 const Eagle = preload("res://scripts/eagle_encounters.gd")
 const Revenant = preload("res://scripts/revenant_encounters.gd")
 const Attackers = preload("res://scripts/biome_attackers.gd")
+const Champions = preload("res://scripts/champions.gd")
+const Recalls = preload("res://scripts/heroic_recalls.gd")
 var wave_set_id: String = "ford"
+## Renforts de la mission pour la faction jouée (v0.252), voir `Campaign.groups_for`.
+var wave_reinforcements: Array = []
+## Difficulté de campagne de la partie (v0.257) : 0 Normal, 1 Héroïque, 2 Mythique (`CampaignCatalogue.DIFFICULTY_NAMES`).
+var difficulty: int = 0
+## Champions mutants (v0.258) : chapitre de la mission en Héroïque, 0 sans champion ; prochaine impulsion (régénération, soins, élan) et champions tirés par vague.
+var champion_chapter: int = 0
+var champion_pulse_next: float = Champions.PULSE
+var _champion_plans: Dictionary = {}
 var route_target_policy: String = "arrival_time"
 var protection_events: Array[Dictionary] = [] # Observation visuelle, aucun effet de jeu.
 var explosion_events: Array[Dictionary] = [] # Explosions de réaction en chaîne (instant, position, rayon) : observation visuelle, aucun effet de jeu.
 var enemy_hp_percent: int = 100
 var combat_affix: Dictionary = {}
+## Cumul de l'Héroïque (v0.259) : affixe d'un biome déjà traversé, décalé de `Recalls.AFFIX_OFFSET` s (jamais celui du biome), et attaquants rappelés,
+## ajoutés aux vagues comme des renforts. Vides en Normal.
+var recalled_affix: Dictionary = {}
+var recalled_attackers: Array = []
+var recall_next: int = 0 # Crues ou impulsions de l'affixe rappelé déjà passées dans la vague (pendant de `affix_next`).
 var eruption_next: int = 1 # Numéro de la prochaine éruption de la vague (affixe Éruptions).
 var storm_next: int = 0 # Indice de la prochaine frontière de tempête de sable (début puis fin de chaque rafale).
 var affix_next: int = 0 # Affixes de biome de la v0.245 : crues ou impulsions déjà passées dans la vague.
@@ -153,6 +168,15 @@ const B_LOOT := 35
 ## Règles de la v0.233 (second lot, décision du porteur, 21 novembre 2026) : rareté des offres (commun, rare, épique, plus de rares en fin de partie), une relance gratuite par partie,
 ## et 24 bonus rares et épiques (R-37 à R-60). Faux pour rejouer un rapport plus ancien (tirage uniforme parmi les 36 premiers bonus, sans relance).
 var rules_v233: bool = true
+## Offres utiles (v0.253, décision du porteur, 24 novembre 2026) : une carte tirée qui ne sert à aucun défenseur déployé est remplacée par le bonus utile suivant
+## (critère : `bonus_useful`, remplacement : `_useful_substitute`). Faux pour rejouer un rapport plus ancien, dont les offres gardaient toute carte tirée.
+var rules_v253: bool = true
+## Bonus rééquilibrés (v0.254, décision du porteur, 24 novembre 2026 : « Tout valider ») : Exercice de tir +8 % de cadence, Pari risqué +20 %, Cadence effrénée +15 %,
+## Lames runiques +12 % et +6 %, Marché noir +5 % aux améliorations, Forteresse blindée −5 %, Élite sacrifiée −5 % aux niveaux 1-2, Malédiction tenace +100 % aux dégâts
+## sur la durée, Chausse-trappes et Temps suspendu ralentissent au premier tir direct reçu (3 s et 8 s) au lieu de l'apparition. Faux pour rejouer un rapport plus ancien.
+var rules_v254: bool = true
+const CALTROPS_HIT_SECONDS := 3.0
+const STASIS_HIT_SECONDS := 8.0
 const B_RUNIC := 36
 const B_ECHO := 37
 const B_TENACIOUS := 38
@@ -169,6 +193,30 @@ const B_DESPAIR := 48
 const B_LEVY := 49
 const B_HUNTMARK := 50
 const B_BOUNTY := 51
+## Bonus héroïques (v0.260, validés par le porteur le 27 novembre 2026) : codes 60 à 74, proposés seulement en Héroïque.
+const H_HUNTER := 60
+const H_CHAMPION_GOLD := 61
+const H_FORGE := 62
+const H_SEAL := 63
+const H_WINTER := 64
+const H_CHAIN := 65
+const H_HERO := 66
+const H_DOCTRINE := 67
+const H_NUMBERS := 68
+const H_PIERCE := 69
+const H_WALL := 70
+const H_PACT := 71
+const H_ARSENAL := 72
+const H_PLAGUE := 73
+const H_LAST_SQUARE := 74
+const HERO_BONUS := 0.60
+const HERO_RANGE := 1.0
+## Valeurs des bonus héroïques : renforcées en v0.261 (validation du porteur, 27 novembre 2026 : « Tout valider ») ; celles de la v0.260 restent pour le rejeu.
+const HEROIC_VALUES := {"hunter":1.00,"champion_gold":50,"seal_hp":0.40,"seal_damage":0.15,"winter":0.70,"chain_fraction":0.40,"chain_radius":1.5,"doctrine":0.80,
+	"numbers":0.15,"pierce_heavy":0.50,"wall":5,"pact":1.00,"arsenal":0.40,"plague":1.00,"last_from":0.75,"last_bonus":1.50}
+const HEROIC_VALUES_V260 := {"hunter":0.60,"champion_gold":30,"seal_hp":0.60,"seal_damage":0.0,"winter":0.80,"chain_fraction":0.25,"chain_radius":1.2,"doctrine":0.50,
+	"numbers":0.10,"pierce_heavy":0.25,"wall":3,"pact":0.60,"arsenal":0.60,"plague":0.50,"last_from":0.80,"last_bonus":1.00}
+const PLAGUE_RADIUS := 2.0
 const B_LASTSTAND := 52
 const B_ELITEARMY := 53
 const B_ASCENSION := 54
@@ -182,6 +230,20 @@ const REROLLS_PER_RUN := 1
 var rerolls_left: int = 0
 var last_stand_used: bool = false # Dernier souffle (R-53) : une fois par partie.
 var gate_wave: int = -1 # Herse (R-47) : vague où le premier passage a déjà été bloqué.
+var wall_wave: int = -1 # Muraille vivante (v0.260) : vague des passages déjà bloqués…
+var wall_blocked: int = 0 # … et leur nombre (trois au plus par vague).
+## Bonus héroïques (v0.260) : chapitre de la mission en Héroïque (0 : aucune carte héroïque).
+var heroic_bonus_chapter: int = 0
+## v0.261 : second choix héroïque après le choix ordinaire des vagues 4 et 8, et valeurs renforcées. Faux pour rejouer un rapport de la v0.260.
+var rules_v261: bool = true
+var heroic_choice: bool = false # vrai pendant le second choix (cartes héroïques seulement)
+
+func hv(key: String) -> Variant:
+	return (HEROIC_VALUES if rules_v261 else HEROIC_VALUES_V260)[key]
+
+## Nombre de bonus qu'une partie peut prendre : quatre choix ordinaires, plus deux choix héroïques en Héroïque depuis la v0.261.
+func max_bonuses() -> int:
+	return bonus_waves().size()+(Campaign.HEROIC_OFFER_WAVES.size() if heroic_bonus_chapter > 0 and rules_v261 else 0)
 const AURA_RADIUS := 4.2 # plus petit rayon qui garantit un voisin sur chacune des 181 cartes de la campagne (distance maximale entre deux emplacements voisins : 4,12)
 const LEGACY_AURA_RADIUS := 3.6
 ## Brûlure des unités à `curse_damage` hors famille du chaman (Pyromancien humain), appliquée depuis la v0.221 (décision du porteur, 16 novembre 2026) ; faux pour rejouer un ancien rapport.
@@ -249,7 +311,12 @@ func reset() -> void:
 	rerolls_left = REROLLS_PER_RUN
 	last_stand_used = false
 	gate_wave = -1
-	spawn_schedule = Campaign.schedule(wave,wave_set_id)
+	wall_wave = -1
+	wall_blocked = 0
+	heroic_choice = false
+	champion_pulse_next = Champions.PULSE
+	_champion_plans.clear()
+	spawn_schedule = Campaign.schedule(wave,wave_set_id,extra_groups())
 	fortress_hp = INITIAL_HP
 	elapsed = 0.0
 	phase = "preparation"
@@ -329,70 +396,129 @@ func _record_action(kind: String, details: Dictionary = {}) -> void:
 	action_history.append(entry)
 
 ## Limite des PV ennemis : 264 % jusqu'à la v0.231, 400 % depuis le rééquilibrage de la v0.232 (les anciens rapports restent valides).
-const MAX_ENEMY_HP_PERCENT := 400
+const MAX_ENEMY_HP_PERCENT := 800 # 400 avant la v0.257 : les PV de l'Héroïque dépassent les 370 % du Normal
 
 static func valid_enemy_hp_percent(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and value == floorf(float(value)) and value >= 100 and value <= MAX_ENEMY_HP_PERCENT
 
+## Affixe de combat valide (dictionnaire non vide) : mêmes règles pour l'affixe du biome et pour l'affixe rappelé.
+static func valid_affix(value: Variant) -> bool:
+	if not value is Dictionary or value.is_empty(): return false
+	match value.get("id"):
+		"headwinds":
+			if value.size() != 2: return false
+			var percent: Variant = value.get("cadence_percent")
+			if not _whole_number(percent) or percent < 1 or percent > 100: return false
+		"eruptions":
+			# Intervalle entre deux éruptions, délai d'annonce et durée de désactivation, en secondes de combat.
+			if value.size() != 4: return false
+			var interval: Variant = value.get("interval");var warning: Variant = value.get("warning");var duration: Variant = value.get("duration")
+			if not _whole_number(interval) or not _whole_number(warning) or not _whole_number(duration): return false
+			if interval < 8 or interval > 40 or warning < 1 or warning > 4 or duration < 2 or duration > 12 or duration+warning+1 > interval: return false
+		"sandstorm":
+			# Tempête de sable : portée de tous les défenseurs réduite de `range_percent` % pendant `duration` s, toutes les `interval` s, annoncée `warning` s avant.
+			if value.size() != 5: return false
+			var s_interval: Variant = value.get("interval");var s_warning: Variant = value.get("warning");var s_duration: Variant = value.get("duration");var s_percent: Variant = value.get("range_percent")
+			if not _whole_number(s_interval) or not _whole_number(s_warning) or not _whole_number(s_duration) or not _whole_number(s_percent): return false
+			if s_interval < 10 or s_interval > 40 or s_warning < 1 or s_warning > 4 or s_duration < 2 or s_duration > 12 or s_percent < 5 or s_percent > 60 or s_duration+s_warning+1 > s_interval: return false
+		"seamist":
+			# Brume marine : l'or d'élimination est réduit de `gold_percent` % pendant `duration` s, toutes les `interval` s, annoncée `warning` s avant.
+			if value.size() != 5: return false
+			var m_interval: Variant = value.get("interval");var m_warning: Variant = value.get("warning");var m_duration: Variant = value.get("duration");var m_percent: Variant = value.get("gold_percent")
+			if not _whole_number(m_interval) or not _whole_number(m_warning) or not _whole_number(m_duration) or not _whole_number(m_percent): return false
+			if m_interval < 10 or m_interval > 40 or m_warning < 1 or m_warning > 4 or m_duration < 2 or m_duration > 12 or m_percent < 10 or m_percent > 60 or m_duration+m_warning+1 > m_interval: return false
+		"rockfall":
+			# Éboulement : une entrée est bloquée `duration` s toutes les `interval` s, annoncée `warning` s avant ; les apparitions prévues pendant ce temps passent par l'entrée suivante. Sur une carte à une seule entrée, elles attendent la fin du blocage (décision du porteur, 23 novembre 2026). Auparavant : au moins deux entrées.
+			if value.size() != 4: return false
+			var r_interval: Variant = value.get("interval");var r_warning: Variant = value.get("warning");var r_duration: Variant = value.get("duration")
+			if not _whole_number(r_interval) or not _whole_number(r_warning) or not _whole_number(r_duration): return false
+			if r_interval < 10 or r_interval > 40 or r_warning < 1 or r_warning > 4 or r_duration < 2 or r_duration > 12 or r_duration+r_warning+1 > r_interval: return false
+		"flood","miasma","alarm","updraft","souldrain":
+			if not Campaign.valid_biome_affix(value): return false
+		_: return false
+	return true
+
 func configure_combat_affix(value: Variant) -> bool:
 	if not value is Dictionary or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
-	if not value.is_empty():
-		match value.get("id"):
-			"headwinds":
-				if value.size() != 2: return false
-				var percent: Variant = value.get("cadence_percent")
-				if not _whole_number(percent) or percent < 1 or percent > 100: return false
-			"eruptions":
-				# Intervalle entre deux éruptions, délai d'annonce et durée de désactivation, en secondes de combat.
-				if value.size() != 4: return false
-				var interval: Variant = value.get("interval");var warning: Variant = value.get("warning");var duration: Variant = value.get("duration")
-				if not _whole_number(interval) or not _whole_number(warning) or not _whole_number(duration): return false
-				if interval < 8 or interval > 40 or warning < 1 or warning > 4 or duration < 2 or duration > 12 or duration+warning+1 > interval: return false
-			"sandstorm":
-				# Tempête de sable : portée de tous les défenseurs réduite de `range_percent` % pendant `duration` s, toutes les `interval` s, annoncée `warning` s avant.
-				if value.size() != 5: return false
-				var s_interval: Variant = value.get("interval");var s_warning: Variant = value.get("warning");var s_duration: Variant = value.get("duration");var s_percent: Variant = value.get("range_percent")
-				if not _whole_number(s_interval) or not _whole_number(s_warning) or not _whole_number(s_duration) or not _whole_number(s_percent): return false
-				if s_interval < 10 or s_interval > 40 or s_warning < 1 or s_warning > 4 or s_duration < 2 or s_duration > 12 or s_percent < 5 or s_percent > 60 or s_duration+s_warning+1 > s_interval: return false
-			"seamist":
-				# Brume marine : l'or d'élimination est réduit de `gold_percent` % pendant `duration` s, toutes les `interval` s, annoncée `warning` s avant.
-				if value.size() != 5: return false
-				var m_interval: Variant = value.get("interval");var m_warning: Variant = value.get("warning");var m_duration: Variant = value.get("duration");var m_percent: Variant = value.get("gold_percent")
-				if not _whole_number(m_interval) or not _whole_number(m_warning) or not _whole_number(m_duration) or not _whole_number(m_percent): return false
-				if m_interval < 10 or m_interval > 40 or m_warning < 1 or m_warning > 4 or m_duration < 2 or m_duration > 12 or m_percent < 10 or m_percent > 60 or m_duration+m_warning+1 > m_interval: return false
-			"rockfall":
-				# Éboulement : une entrée est bloquée `duration` s toutes les `interval` s, annoncée `warning` s avant ; les apparitions prévues pendant ce temps passent par l'entrée suivante. Sur une carte à une seule entrée, elles attendent la fin du blocage (décision du porteur, 23 novembre 2026). Auparavant : au moins deux entrées.
-				if value.size() != 4: return false
-				var r_interval: Variant = value.get("interval");var r_warning: Variant = value.get("warning");var r_duration: Variant = value.get("duration")
-				if not _whole_number(r_interval) or not _whole_number(r_warning) or not _whole_number(r_duration): return false
-				if r_interval < 10 or r_interval > 40 or r_warning < 1 or r_warning > 4 or r_duration < 2 or r_duration > 12 or r_duration+r_warning+1 > r_interval: return false
-			"flood","miasma","alarm","updraft","souldrain":
-				if not Campaign.valid_biome_affix(value): return false
-			_: return false
+	if not value.is_empty() and (not valid_affix(value) or str(value.get("id")) == str(recalled_affix.get("id",""))): return false
 	combat_affix = value.duplicate(true)
 	return true
+
+## Affixe rappelé (v0.259) : vide, ou un affixe valide différent de celui du biome.
+func configure_recalled_affix(value: Variant) -> bool:
+	if not value is Dictionary or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	if not value.is_empty() and (not valid_affix(value) or str(value.get("id")) == str(combat_affix.get("id",""))): return false
+	recalled_affix = value.duplicate(true)
+	return true
+
+## Attaquants rappelés (v0.259) : groupes `[vague, type, nombre, espacement]` ajoutés après les renforts de la mission.
+func configure_recalled_attackers(value: Variant) -> bool:
+	if not Recalls.valid_attackers(value) or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	recalled_attackers = Recalls.normalized_attackers(value);spawn_schedule = Campaign.schedule(wave,wave_set_id,extra_groups());return true
+
+## Groupes ajoutés aux jeux de vagues : renforts de la mission, puis attaquants rappelés.
+func extra_groups() -> Array:
+	return wave_reinforcements+recalled_attackers
+
+## Affixe actif d'identifiant `id` (celui du biome ou le rappelé), {} sinon. Les deux ne portent jamais le même identifiant.
+func affix_of(id: String) -> Dictionary:
+	if str(combat_affix.get("id","")) == id: return combat_affix
+	if str(recalled_affix.get("id","")) == id and H_SEAL not in bonuses: return recalled_affix # Sceau des anciens (v0.260) : affixe rappelé sans effet
+	return {}
+
+## Affixe rappelé encore actif ({} sans rappel ou sous le Sceau des anciens).
+func active_recalled_affix() -> Dictionary:
+	return {} if H_SEAL in bonuses else recalled_affix
+
+## Décalage de l'affixe `id` en secondes de combat : 0 pour l'affixe du biome, −6 s pour l'affixe rappelé (déclenchements à 6, 18, 30 s pour 12 s).
+func affix_shift(id: String) -> float:
+	return -Recalls.AFFIX_OFFSET if str(combat_affix.get("id","")) != id and str(recalled_affix.get("id","")) == id else 0.0
+
+## Numéro du déclenchement en cours ou passé de l'affixe `id` à l'instant `time` (0 avant le premier).
+func _affix_number(id: String, time: float) -> int:
+	return int(floor((time-affix_shift(id)+EPS)/float(affix_of(id).interval)))
+
+func _pulse_count(id: String) -> int:
+	return affix_next if str(combat_affix.get("id","")) == id else recall_next
+
+func _advance_pulse(id: String) -> void:
+	if str(combat_affix.get("id","")) == id: affix_next += 1
+	else: recall_next += 1
+
+## Identifiants des affixes de biome de la v0.245 actifs (affixe du biome puis rappelé).
+func biome_affix_ids() -> Array[String]:
+	var result: Array[String] = []
+	for affix in [combat_affix,active_recalled_affix()]:
+		if Campaign.BIOME_AFFIX_IDS.has(str(affix.get("id",""))): result.append(str(affix.id))
+	return result
 
 static func _whole_number(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and value == floorf(float(value))
 
 func affix_description() -> String:
-	if biome_affix_enabled(): return Campaign.biome_affix_description(combat_affix)
-	match combat_affix.get("id",""):
-		"headwinds": return "Vents contraires · −%d %% de cadence" % (100-int(combat_affix.cadence_percent))
-		"eruptions": return "Éruptions · un défenseur désactivé %d s toutes les %d s" % [int(combat_affix.duration),int(combat_affix.interval)]
-		"seamist": return "Brume marine · or d'élimination −%d %% pendant %d s toutes les %d s" % [int(combat_affix.gold_percent),int(combat_affix.duration),int(combat_affix.interval)]
-		"rockfall": return "Éboulement · une entrée bloquée %d s toutes les %d s" % [int(combat_affix.duration),int(combat_affix.interval)]
-		"sandstorm": return "Tempête de sable · portée −%d %% pendant %d s toutes les %d s" % [int(combat_affix.range_percent),int(combat_affix.duration),int(combat_affix.interval)]
+	return describe_affix(combat_affix)
+
+func describe_affix(affix: Dictionary) -> String:
+	if Campaign.BIOME_AFFIX_IDS.has(str(affix.get("id",""))): return Campaign.biome_affix_description(affix)
+	match affix.get("id",""):
+		"headwinds": return "Vents contraires · −%d %% de cadence" % (100-int(affix.cadence_percent))
+		"eruptions": return "Éruptions · un défenseur désactivé %d s toutes les %d s" % [int(affix.duration),int(affix.interval)]
+		"seamist": return "Brume marine · or d'élimination −%d %% pendant %d s toutes les %d s" % [int(affix.gold_percent),int(affix.duration),int(affix.interval)]
+		"rockfall": return "Éboulement · une entrée bloquée %d s toutes les %d s" % [int(affix.duration),int(affix.interval)]
+		"sandstorm": return "Tempête de sable · portée −%d %% pendant %d s toutes les %d s" % [int(affix.range_percent),int(affix.duration),int(affix.interval)]
 	return ""
 
 func affix_tooltip() -> String:
-	if biome_affix_enabled(): return Campaign.biome_affix_rule(combat_affix)
-	match combat_affix.get("id",""):
+	return affix_rule(combat_affix)
+
+func affix_rule(affix: Dictionary) -> String:
+	if Campaign.BIOME_AFFIX_IDS.has(str(affix.get("id",""))): return Campaign.biome_affix_rule(affix)
+	match affix.get("id",""):
 		"headwinds": return "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme. Réglage d’essai."
-		"seamist": return "Toutes les %d s de combat, une brume marine réduit de %d %% l'or gagné par élimination pendant %d s (arrondi à l'entier le plus proche, au moins 1 or). Elle est annoncée %d s avant. Réglage d’essai." % [int(combat_affix.interval),int(combat_affix.gold_percent),int(combat_affix.duration),int(combat_affix.warning)]
-		"rockfall": return ("Toutes les %d s de combat, un éboulement bloque l'entrée pendant %d s : les ennemis attendent, puis sortent groupés. Il est signalé %d s avant. Réglage d’essai." if routes.size() < 2 else "Toutes les %d s de combat, un éboulement bloque une entrée pendant %d s : les ennemis qui devaient y apparaître passent par l'entrée suivante. L'entrée touchée est signalée %d s avant. Réglage d’essai.") % [int(combat_affix.interval),int(combat_affix.duration),int(combat_affix.warning)]
-		"sandstorm": return "Toutes les %d s de combat, une rafale de sable réduit de %d %% la portée de tous les défenseurs pendant %d s. Elle est annoncée %d s avant. Réglage d’essai." % [int(combat_affix.interval),int(combat_affix.range_percent),int(combat_affix.duration),int(combat_affix.warning)]
-		"eruptions": return "Toutes les %d s de combat, un défenseur choisi au hasard parmi ceux en place est désactivé pendant %d s : il ne tire plus. Son emplacement est signalé %d s avant. Les dégâts périodiques déjà appliqués continuent. Réglage d’essai." % [int(combat_affix.interval),int(combat_affix.duration),int(combat_affix.warning)]
+		"seamist": return "Toutes les %d s de combat, une brume marine réduit de %d %% l'or gagné par élimination pendant %d s (arrondi à l'entier le plus proche, au moins 1 or). Elle est annoncée %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.gold_percent),int(affix.duration),int(affix.warning)]
+		"rockfall": return ("Toutes les %d s de combat, un éboulement bloque l'entrée pendant %d s : les ennemis attendent, puis sortent groupés. Il est signalé %d s avant. Réglage d’essai." if routes.size() < 2 else "Toutes les %d s de combat, un éboulement bloque une entrée pendant %d s : les ennemis qui devaient y apparaître passent par l'entrée suivante. L'entrée touchée est signalée %d s avant. Réglage d’essai.") % [int(affix.interval),int(affix.duration),int(affix.warning)]
+		"sandstorm": return "Toutes les %d s de combat, une rafale de sable réduit de %d %% la portée de tous les défenseurs pendant %d s. Elle est annoncée %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.range_percent),int(affix.duration),int(affix.warning)]
+		"eruptions": return "Toutes les %d s de combat, un défenseur choisi au hasard parmi ceux en place est désactivé pendant %d s : il ne tire plus. Son emplacement est signalé %d s avant. Les dégâts périodiques déjà appliqués continuent. Réglage d’essai." % [int(affix.interval),int(affix.duration),int(affix.warning)]
 	return ""
 
 ## Affixes de biome de la v0.245 : Crue, Vapeurs toxiques, Cor d'alarme, Courants ascendants, Drain d'âmes. Fonctions du seul temps de combat,
@@ -406,29 +532,35 @@ func biome_affix_enabled() -> bool:
 	return Campaign.BIOME_AFFIX_IDS.has(str(combat_affix.get("id","")))
 
 func flood_enabled() -> bool:
-	return combat_affix.get("id","") == "flood"
+	return not affix_of("flood").is_empty()
 
-func _biome_window_now() -> bool:
-	var number: int = int(floor((elapsed+EPS)/float(combat_affix.interval)))
-	return number >= 1 and elapsed < float(combat_affix.interval)*number+float(combat_affix.duration)-EPS
+func _biome_window_now(id: String) -> bool:
+	var affix: Dictionary = affix_of(id)
+	if affix.is_empty(): return false
+	var number: int = _affix_number(id,elapsed)
+	return number >= 1 and elapsed < affix_shift(id)+float(affix.interval)*number+float(affix.duration)-EPS
 
 func miasma_factor_now() -> float:
-	return 1.0-float(combat_affix.damage_percent)/100.0 if combat_affix.get("id","") == "miasma" and _biome_window_now() else 1.0
+	return 1.0-float(affix_of("miasma").damage_percent)/100.0 if _biome_window_now("miasma") else 1.0
 
 func souldrain_active_now() -> bool:
-	return combat_affix.get("id","") == "souldrain" and _biome_window_now()
+	return _biome_window_now("souldrain")
 
 ## État observé par l'interface : {} hors combat, sinon l'avertissement ("warning") ou l'effet en cours ("active").
-func biome_affix_status() -> Dictionary:
-	if not biome_affix_enabled() or not active: return {}
-	var interval: float = float(combat_affix.interval)
-	var length: float = float(combat_affix.get("duration",BIOME_PULSE_DISPLAY))
-	var number: int = int(floor((elapsed+EPS)/interval))
-	if number >= 1 and elapsed < interval*number+length-EPS:
-		return {"state":"active","number":number,"remaining":interval*number+length-elapsed}
+## `id` vide : l'affixe de biome du biome (v0.245) ; sinon l'affixe de biome `id`, rappelé compris (v0.259).
+func biome_affix_status(id: String = "") -> Dictionary:
+	if id.is_empty(): id = str(combat_affix.get("id",""))
+	var affix: Dictionary = affix_of(id)
+	if not Campaign.BIOME_AFFIX_IDS.has(id) or affix.is_empty() or not active: return {}
+	var shift: float = affix_shift(id)
+	var interval: float = float(affix.interval)
+	var length: float = float(affix.get("duration",BIOME_PULSE_DISPLAY))
+	var number: int = _affix_number(id,elapsed)
+	if number >= 1 and elapsed < shift+interval*number+length-EPS:
+		return {"state":"active","number":number,"remaining":shift+interval*number+length-elapsed}
 	var upcoming: int = number+1
-	if elapsed >= interval*upcoming-float(combat_affix.warning)-EPS:
-		return {"state":"warning","number":upcoming,"remaining":interval*upcoming-elapsed}
+	if elapsed >= shift+interval*upcoming-float(affix.warning)-EPS:
+		return {"state":"warning","number":upcoming,"remaining":shift+interval*upcoming-elapsed}
 	return {}
 
 func _affix_event(event: Dictionary) -> void:
@@ -437,10 +569,10 @@ func _affix_event(event: Dictionary) -> void:
 	while affix_events.size() > MAX_AFFIX_EVENTS: affix_events.pop_front()
 
 func _flood_rate() -> float:
-	return float(combat_affix.speed_percent)/100.0
+	return float(affix_of("flood").speed_percent)/100.0
 
 func _flood_end() -> float:
-	return flood_start+float(combat_affix.duration)
+	return flood_start+float(affix_of("flood").duration)
 
 ## Fin de crue : l'avance gagnée est reportée dans le retard de chaque ennemi, comme la fin d'un ralentissement.
 func _end_flood() -> void:
@@ -449,9 +581,9 @@ func _end_flood() -> void:
 	for enemy in enemies:
 		var from: float = maxf(flood_start,float(enemy.spawn_time))
 		if end > from: enemy.delay = float(enemy.get("delay",0.0))-_flood_rate()*(end-from)
-	event_log.append("%.9f crue %d fin" % [elapsed,affix_next+1])
+	event_log.append("%.9f crue %d fin" % [elapsed,_pulse_count("flood")+1])
 	flood_start = -1.0
-	affix_next += 1
+	_advance_pulse("flood")
 
 ## Instant où l'ennemi atteint la distance `d` avec une crue, un ralentissement ou une poussée en cours : courbe affine par morceaux.
 func _time_piecewise(enemy: Dictionary, d: float) -> float:
@@ -494,38 +626,41 @@ func _end_boosts() -> void:
 ## Scorpion des dunes : deux fois plus rapide pendant une rafale de la Tempête de sable, y compris s'il apparaît pendant celle-ci.
 func _boost_scorpions_in_storm() -> void:
 	if not storm_active_now(): return
-	var number: int = int(floor((elapsed+EPS)/float(combat_affix.interval)))
+	var number: int = _affix_number("sandstorm",elapsed)
 	for enemy in enemies:
 		if int(enemy.get("type",1)) != Attackers.SCORPION or enemy.has("boost_until"): continue
 		enemy.boost_start = maxf(storm_start_time(number),float(enemy.spawn_time))
-		enemy.boost_until = storm_start_time(number)+float(combat_affix.duration)
+		enemy.boost_until = storm_start_time(number)+float(affix_of("sandstorm").duration)
 		enemy.boost_rate = Attackers.STORM_RATE
 
 ## Début de crue et impulsions (bouclier du cor, bond des courants ascendants).
 func _biome_affix_pulses() -> void:
-	if not biome_affix_enabled(): return
-	var interval: float = float(combat_affix.interval)
-	var id: String = str(combat_affix.id)
+	for id in biome_affix_ids(): _biome_pulses_for(id)
+
+func _biome_pulses_for(id: String) -> void:
+	var affix: Dictionary = affix_of(id)
+	var interval: float = float(affix.interval)
+	var shift: float = affix_shift(id)
 	if id == "flood":
-		if flood_start < 0.0 and interval*(affix_next+1) <= elapsed+EPS:
-			flood_start = interval*(affix_next+1)
-			event_log.append("%.9f crue %d début" % [elapsed,affix_next+1])
+		if flood_start < 0.0 and shift+interval*(_pulse_count(id)+1) <= elapsed+EPS:
+			flood_start = shift+interval*(_pulse_count(id)+1)
+			event_log.append("%.9f crue %d début" % [elapsed,_pulse_count(id)+1])
 		return
 	if id != "alarm" and id != "updraft": return
-	while interval*(affix_next+1) <= elapsed+EPS:
+	while shift+interval*(_pulse_count(id)+1) <= elapsed+EPS:
 		for enemy in enemies:
 			if id == "alarm":
-				enemy.shield = maxf(float(enemy.get("shield",0.0)),float(enemy.max_hp)*float(combat_affix.shield_percent)/100.0)
+				enemy.shield = maxf(float(enemy.get("shield",0.0)),float(enemy.max_hp)*float(affix.shield_percent)/100.0)
 				_affix_event({"kind":"alarm","at":enemy_position(enemy)})
 			else:
-				var hop: float = minf(float(combat_affix.tiles),maxf(0.0,enemy_route_length(enemy)-float(enemy.distance)-UPDRAFT_MARGIN))
+				var hop: float = minf(float(affix.tiles),maxf(0.0,enemy_route_length(enemy)-float(enemy.distance)-UPDRAFT_MARGIN))
 				if hop <= 0.0: continue
 				var from: Vector2 = enemy_position(enemy)
 				enemy.delay = float(enemy.get("delay",0.0))-hop/float(enemy.speed)
 				enemy.distance = distance_at(enemy,elapsed)
 				_affix_event({"kind":"updraft","from":from,"to":enemy_position(enemy)})
-		event_log.append("%.9f %s %d" % [elapsed,"cor" if id == "alarm" else "courant",affix_next+1])
-		affix_next += 1
+		event_log.append("%.9f %s %d" % [elapsed,"cor" if id == "alarm" else "courant",_pulse_count(id)+1])
+		_advance_pulse(id)
 
 ## Bouclier du cor d'alarme : absorbe les dégâts avant les PV ; les crédits de dégâts ne comptent que ce qui a touché les PV.
 func _absorb_shields(damage: Dictionary, hits: Array) -> Dictionary:
@@ -552,7 +687,7 @@ func _absorb_shields(damage: Dictionary, hits: Array) -> Dictionary:
 func _mitigated(enemy: Dictionary, amount: float) -> float:
 	var result: float = amount*miasma_factor_now()
 	var shield: float = float(enemy.get("shield",0.0))
-	if shield > 0.0:
+	if shield > 0.0 and H_PIERCE not in bonuses:
 		var absorbed: float = minf(shield,result)
 		enemy.shield = shield-absorbed
 		if float(enemy.shield) <= EPS: enemy.erase("shield")
@@ -569,70 +704,73 @@ func _drain_souls(before: Array, after: Array) -> void:
 		for enemy in after:
 			if int(enemy.get("type",1)) == 7 or float(enemy.hp) >= float(enemy.max_hp): continue
 			if enemy_separation_squared(dead,enemy) > SOULDRAIN_RADIUS*SOULDRAIN_RADIUS: continue
-			enemy.hp = minf(float(enemy.max_hp),float(enemy.hp)+float(enemy.max_hp)*float(combat_affix.heal_percent)/100.0)
-			_affix_event({"kind":"soul","from":enemy_position(dead),"to":enemy_position(enemy)})
+			enemy.hp = minf(float(enemy.max_hp),float(enemy.hp)+float(enemy.max_hp)*float(affix_of("souldrain").heal_percent)/100.0)
+			_affix_event({"kind":"soul","from":enemy_position(dead),"to":enemy_position(enemy),"source_id":dead.id,"target_id":enemy.id})
 
 func mist_enabled() -> bool:
-	return combat_affix.get("id","") == "seamist"
+	return not affix_of("seamist").is_empty()
 
 ## Instant de la vague (secondes de combat) où la brume numéro `number` (à partir de 1) se lève.
 func mist_start_time(number: int) -> float:
-	return float(combat_affix.interval)*number
+	return affix_shift("seamist")+float(affix_of("seamist").interval)*number
 
 func mist_active_now() -> bool:
 	if not mist_enabled(): return false
-	var number: int = int(floor((elapsed+EPS)/float(combat_affix.interval)))
-	return number >= 1 and elapsed < mist_start_time(number)+float(combat_affix.duration)-EPS
+	var number: int = _affix_number("seamist",elapsed)
+	return number >= 1 and elapsed < mist_start_time(number)+float(affix_of("seamist").duration)-EPS
 
 ## Or d'une élimination à l'instant courant : réduit pendant la brume, arrondi à l'entier le plus proche, au moins 1 or.
 func kill_reward(base: int) -> int:
 	if not mist_active_now(): return base
-	return maxi(1,roundi(float(base)*(100.0-float(combat_affix.gold_percent))/100.0))
+	return maxi(1,roundi(float(base)*(100.0-float(affix_of("seamist").gold_percent))/100.0))
 
 ## État observé par l'interface : {} hors combat, sinon l'avertissement ("warning") ou la brume en cours ("active").
 func mist_status() -> Dictionary:
 	if not mist_enabled() or not active: return {}
-	var interval: float = float(combat_affix.interval)
-	var number: int = int(floor((elapsed+EPS)/interval))
-	if number >= 1 and elapsed < mist_start_time(number)+float(combat_affix.duration)-EPS:
-		return {"state":"active","number":number,"remaining":mist_start_time(number)+float(combat_affix.duration)-elapsed}
+	var affix: Dictionary = affix_of("seamist")
+	var number: int = _affix_number("seamist",elapsed)
+	if number >= 1 and elapsed < mist_start_time(number)+float(affix.duration)-EPS:
+		return {"state":"active","number":number,"remaining":mist_start_time(number)+float(affix.duration)-elapsed}
 	var upcoming: int = number+1
-	if elapsed >= mist_start_time(upcoming)-float(combat_affix.warning)-EPS:
+	if elapsed >= mist_start_time(upcoming)-float(affix.warning)-EPS:
 		return {"state":"warning","number":upcoming,"remaining":mist_start_time(upcoming)-elapsed}
 	return {}
 
 func rockfall_enabled() -> bool:
-	return combat_affix.get("id","") == "rockfall"
+	return not affix_of("rockfall").is_empty()
 
 ## Instant de la vague (secondes de combat) où l'éboulement numéro `number` (à partir de 1) bloque son entrée.
 func rockfall_time(number: int) -> float:
-	return float(combat_affix.interval)*number
+	return affix_shift("rockfall")+float(affix_of("rockfall").interval)*number
 
 ## Entrée bloquée à l'instant `time` de la vague `wave_number` ("" si aucune) : l'éboulement n tombe sur l'entrée (n + vague) modulo le nombre d'entrées.
 func rockfall_blocked_route(time: float, wave_number: int) -> String:
 	if not rockfall_enabled() or routes.size() < 2: return ""
-	var number: int = int(floor((time+EPS)/float(combat_affix.interval)))
-	if number < 1 or time >= rockfall_time(number)+float(combat_affix.duration)-EPS: return ""
+	var number: int = _affix_number("rockfall",time)
+	if number < 1 or time >= rockfall_time(number)+float(affix_of("rockfall").duration)-EPS: return ""
 	return str(routes[(number+wave_number)%routes.size()].id)
 
 func _rockfall_route_id(number: int) -> String:
 	return "" if routes.is_empty() else str(routes[(number+wave)%routes.size()].id)
 
 ## Éboulement sur une carte à une seule entrée (décision du porteur, 23 novembre 2026) : les apparitions prévues pendant un blocage attendent sa fin, puis
-## sortent groupées, espacées de ROCKFALL_HOLD_GAP secondes (réglage de prototype à confirmer). L'ordre des ennemis ne change pas.
-const ROCKFALL_HOLD_GAP := 0.3
+## sortent groupées, espacées de `rockfall_hold_gap` secondes (réglage de prototype à confirmer). L'ordre des ennemis ne change pas.
+## Écart porté de 0,3 à 0,6 s en v0.251 (décision du porteur du 24 novembre 2026) : deux ours retenus se lisaient comme un seul. Les rapports plus anciens se rejouent à 0,3 s.
+const ROCKFALL_HOLD_GAP := 0.6
+const ROCKFALL_HOLD_GAP_V244 := 0.3
+var rockfall_hold_gap: float = ROCKFALL_HOLD_GAP
 
-static func rockfall_held_times(times: Array, interval: float, duration: float) -> Array[float]:
+static func rockfall_held_times(times: Array, interval: float, duration: float, gap: float = ROCKFALL_HOLD_GAP, shift: float = 0.0) -> Array[float]:
 	var result: Array[float] = []
 	var last: float = -INF
 	var holding: bool = false
 	for value in times:
 		var time: float = float(value)
-		var pushed: bool = holding and time < last+ROCKFALL_HOLD_GAP
-		if pushed: time = last+ROCKFALL_HOLD_GAP
-		var number: int = int(floor((time+EPS)/interval))
-		var blocked: bool = number >= 1 and time < interval*number+duration-EPS
-		if blocked: time = interval*number+duration
+		var pushed: bool = holding and time < last+gap
+		if pushed: time = last+gap
+		var number: int = int(floor((time-shift+EPS)/interval))
+		var blocked: bool = number >= 1 and time < shift+interval*number+duration-EPS
+		if blocked: time = shift+interval*number+duration
 		holding = blocked or pushed
 		result.append(time)
 		last = time
@@ -640,61 +778,61 @@ static func rockfall_held_times(times: Array, interval: float, duration: float) 
 
 func _hold_spawns_for_rockfall() -> void:
 	if not rockfall_enabled() or routes.size() >= 2: return
-	var held: Array[float] = rockfall_held_times(spawn_schedule.map(func(entry: Dictionary) -> float: return float(entry.time)),float(combat_affix.interval),float(combat_affix.duration))
+	var held: Array[float] = rockfall_held_times(spawn_schedule.map(func(entry: Dictionary) -> float: return float(entry.time)),float(affix_of("rockfall").interval),float(affix_of("rockfall").duration),rockfall_hold_gap,affix_shift("rockfall"))
 	for index in range(spawn_schedule.size()): spawn_schedule[index].time = held[index]
 
 ## État observé par l'interface : {} hors combat, sinon l'avertissement ("warning") ou le blocage en cours ("active") avec l'entrée touchée.
 func rockfall_status() -> Dictionary:
 	if not rockfall_enabled() or not active: return {}
-	var interval: float = float(combat_affix.interval)
-	var number: int = int(floor((elapsed+EPS)/interval))
-	if number >= 1 and elapsed < rockfall_time(number)+float(combat_affix.duration)-EPS:
-		return {"state":"active","number":number,"route_id":_rockfall_route_id(number),"remaining":rockfall_time(number)+float(combat_affix.duration)-elapsed}
+	var affix: Dictionary = affix_of("rockfall")
+	var number: int = _affix_number("rockfall",elapsed)
+	if number >= 1 and elapsed < rockfall_time(number)+float(affix.duration)-EPS:
+		return {"state":"active","number":number,"route_id":_rockfall_route_id(number),"remaining":rockfall_time(number)+float(affix.duration)-elapsed}
 	var upcoming: int = number+1
-	if elapsed >= rockfall_time(upcoming)-float(combat_affix.warning)-EPS:
+	if elapsed >= rockfall_time(upcoming)-float(affix.warning)-EPS:
 		return {"state":"warning","number":upcoming,"route_id":_rockfall_route_id(upcoming),"remaining":rockfall_time(upcoming)-elapsed}
 	return {}
 
 func eruption_enabled() -> bool:
-	return combat_affix.get("id","") == "eruptions"
+	return not affix_of("eruptions").is_empty()
 
 ## Tempête de sable (affixe) : rafales régulières qui réduisent la portée de tous les défenseurs.
 func storm_enabled() -> bool:
-	return combat_affix.get("id","") == "sandstorm"
+	return not affix_of("sandstorm").is_empty()
 
 func storm_start_time(number: int) -> float:
-	return float(combat_affix.interval)*number
+	return affix_shift("sandstorm")+float(affix_of("sandstorm").interval)*number
 
 ## Frontières de rafale : indice 2k = début de la rafale k+1, 2k+1 = sa fin.
 func storm_boundary_time(index: int) -> float:
 	var number: int = index/2+1
-	return storm_start_time(number)+(float(combat_affix.duration) if index%2 == 1 else 0.0)
+	return storm_start_time(number)+(float(affix_of("sandstorm").duration) if index%2 == 1 else 0.0)
 
 ## Vrai pendant une rafale (instant de combat courant) ; la portée est alors réduite.
 func storm_active_now() -> bool:
 	if not storm_enabled(): return false
-	var number: int = int(floor((elapsed+EPS)/float(combat_affix.interval)))
-	return number >= 1 and elapsed < storm_start_time(number)+float(combat_affix.duration)-EPS
+	var number: int = _affix_number("sandstorm",elapsed)
+	return number >= 1 and elapsed < storm_start_time(number)+float(affix_of("sandstorm").duration)-EPS
 
 ## Coefficient de portée en vigueur : 1 hors rafale, 1 − pourcentage pendant la rafale.
 func range_factor_now() -> float:
-	return 1.0-float(combat_affix.range_percent)/100.0 if storm_active_now() else 1.0
+	return 1.0-float(affix_of("sandstorm").range_percent)/100.0 if storm_active_now() else 1.0
 
 ## État observé par l'interface : {} hors combat, sinon l'avertissement ("warning") ou la rafale en cours ("active").
 func storm_status() -> Dictionary:
 	if not storm_enabled() or not active: return {}
-	var interval: float = float(combat_affix.interval)
-	var number: int = int(floor((elapsed+EPS)/interval))
-	if number >= 1 and elapsed < storm_start_time(number)+float(combat_affix.duration)-EPS:
-		return {"state":"active","number":number,"remaining":storm_start_time(number)+float(combat_affix.duration)-elapsed}
+	var affix: Dictionary = affix_of("sandstorm")
+	var number: int = _affix_number("sandstorm",elapsed)
+	if number >= 1 and elapsed < storm_start_time(number)+float(affix.duration)-EPS:
+		return {"state":"active","number":number,"remaining":storm_start_time(number)+float(affix.duration)-elapsed}
 	var upcoming: int = number+1
-	if elapsed >= storm_start_time(upcoming)-float(combat_affix.warning)-EPS:
+	if elapsed >= storm_start_time(upcoming)-float(affix.warning)-EPS:
 		return {"state":"warning","number":upcoming,"remaining":storm_start_time(upcoming)-elapsed}
 	return {}
 
 ## Instant de la vague (secondes de combat) où l'éruption numéro `number` désactive son défenseur.
 func eruption_time(number: int) -> float:
-	return float(combat_affix.interval)*number
+	return affix_shift("eruptions")+float(affix_of("eruptions").interval)*number
 
 # Tirage déterministe, sans toucher au générateur du combat : mêmes éruptions quel que soit le pas de temps et au rejeu.
 func _eruption_roll(number: int) -> int:
@@ -713,13 +851,14 @@ func eruption_slot(number: int) -> int:
 ## État observé par l'interface : {} hors combat, sinon l'éruption annoncée ("warning") ou en cours ("active").
 func eruption_status() -> Dictionary:
 	if not eruption_enabled() or not active: return {}
-	var interval: float = float(combat_affix.interval)
-	var number: int = int(floor(elapsed/interval+EPS))
-	if number >= 1 and elapsed < eruption_time(number)+float(combat_affix.duration)-EPS:
+	var affix: Dictionary = affix_of("eruptions")
+	var interval: float = float(affix.interval)
+	var number: int = int(floor((elapsed-affix_shift("eruptions"))/interval+EPS))
+	if number >= 1 and elapsed < eruption_time(number)+float(affix.duration)-EPS:
 		var struck: int = eruption_slot(number)
-		if struck >= 0: return {"slot":struck,"state":"active","number":number,"remaining":eruption_time(number)+float(combat_affix.duration)-elapsed}
+		if struck >= 0: return {"slot":struck,"state":"active","number":number,"remaining":eruption_time(number)+float(affix.duration)-elapsed}
 	var upcoming: int = number+1
-	if elapsed >= eruption_time(upcoming)-float(combat_affix.warning)-EPS:
+	if elapsed >= eruption_time(upcoming)-float(affix.warning)-EPS:
 		var announced: int = eruption_slot(upcoming)
 		if announced >= 0: return {"slot":announced,"state":"warning","number":upcoming,"remaining":eruption_time(upcoming)-elapsed}
 	return {}
@@ -730,7 +869,25 @@ func configure_enemy_hp(value: Variant) -> bool:
 
 func configure_wave_set(value: Variant) -> bool:
 	if not Banks.valid_set(value) or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
-	wave_set_id = value;spawn_schedule = Campaign.schedule(wave,wave_set_id);return true
+	wave_set_id = value;spawn_schedule = Campaign.schedule(wave,wave_set_id,extra_groups());return true
+
+func configure_difficulty(value: Variant) -> bool:
+	if not (value is int or value is float) or float(value) != floorf(float(value)) or int(value) < 0 or int(value) > 2 or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	difficulty = int(value);return true
+
+## Bonus héroïques (v0.260) : 0 hors Héroïque, sinon le chapitre de la mission (1 à 20), qui fixe les bonus héroïques proposables.
+func configure_heroic_bonuses(chapter: Variant) -> bool:
+	if not (chapter is int or chapter is float) or float(chapter) != floorf(float(chapter)) or int(chapter) < 0 or int(chapter) > 20: return false
+	if not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	heroic_bonus_chapter = int(chapter);return true
+
+func configure_champions(chapter: Variant) -> bool:
+	if not (chapter is int or chapter is float) or float(chapter) != floorf(float(chapter)) or int(chapter) < 0 or int(chapter) > 20 or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	champion_chapter = int(chapter);return true
+
+func configure_wave_reinforcements(value: Variant) -> bool:
+	if not Campaign.valid_reinforcements(value) or not action_history.is_empty() or phase != "preparation" or wave != 1 or gold != INITIAL_GOLD: return false
+	wave_reinforcements = Campaign.normalized_reinforcements(value);spawn_schedule = Campaign.schedule(wave,wave_set_id,extra_groups());return true
 
 static func enemy_definition(type: int) -> Dictionary:
 	return Banks.GUARD if type == Banks.GUARD_TYPE else Drowned.DEFINITION if type == Drowned.TYPE else Garrison.DEFINITION if type == Garrison.TYPE else Eagle.DEFINITION if type == Eagle.TYPE else Revenant.DEFINITION if type == Revenant.TYPE else Attackers.DEFINITIONS[type] if Attackers.DEFINITIONS.has(type) else ENEMY_TYPES[type]
@@ -749,15 +906,16 @@ static func make_enemy(id: int, type: int, spawn_time: float, defending_faction:
 		enemy.merge({"identity_id":identity.id,"name":identity.name,"origin":identity.origin})
 	return enemy
 
-static func wave_forecast(number: int, defending_faction: int = -1, hp_percent: int = 100, set_id: String = "ford") -> Dictionary:
-	if not Banks.valid_set(set_id): return {}
+static func wave_forecast(number: int, defending_faction: int = -1, hp_percent: int = 100, set_id: String = "ford", reinforcements: Array = [], recalled: Array = []) -> Dictionary:
+	if not Banks.valid_set(set_id) or not Campaign.valid_reinforcements(reinforcements) or not Recalls.valid_attackers(recalled): return {}
+	reinforcements = reinforcements+recalled
 	if number < 1 or number > Campaign.WAVES.size() or not valid_enemy_hp_percent(hp_percent): return {}
 	if defending_faction != -1 and defending_faction not in [0,1]: return {}
-	var schedule: Array[Dictionary] = Campaign.schedule(number,set_id)
+	var schedule: Array[Dictionary] = Campaign.schedule(number,set_id,reinforcements)
 	var groups: Array[Dictionary] = []
 	var offset: int = 0
 	var income: int = 0
-	for source in Campaign.waves_for(set_id)[number-1]:
+	for source in Campaign.groups_for(number,set_id,reinforcements):
 		var type: int = source[0]
 		var count: int = source[1]
 		var enemy: Dictionary = enemy_definition(type)
@@ -781,9 +939,9 @@ func spawn_route_id(index: int, entry: Dictionary, forecast_wave: int = -1) -> S
 	return routes[route_index].id
 
 func forecast_for_routes(number: int) -> Dictionary:
-	var data: Dictionary = wave_forecast(number,faction,enemy_hp_percent,wave_set_id)
+	var data: Dictionary = wave_forecast(number,faction,enemy_hp_percent,wave_set_id,wave_reinforcements,recalled_attackers)
 	if not data.is_empty() and rockfall_enabled() and routes.size() < 2: # Une seule entrée : la prévision annonce les sorties retardées par l'éboulement.
-		var held: Array[float] = rockfall_held_times(Campaign.schedule(number,wave_set_id).map(func(entry: Dictionary) -> float: return float(entry.time)),float(combat_affix.interval),float(combat_affix.duration))
+		var held: Array[float] = rockfall_held_times(Campaign.schedule(number,wave_set_id,extra_groups()).map(func(entry: Dictionary) -> float: return float(entry.time)),float(affix_of("rockfall").interval),float(affix_of("rockfall").duration),rockfall_hold_gap,affix_shift("rockfall"))
 		var first: int = 0
 		for group in data.groups:
 			group.first_at = held[first];group.last_at = held[first+int(group.count)-1]
@@ -794,7 +952,7 @@ func forecast_for_routes(number: int) -> Dictionary:
 	for index in range(routes.size()):
 		indices[routes[index].id] = index
 		data.entries.append({"route_id":routes[index].id,"number":index+1,"count":0,"first_at":-1.0,"last_at":-1.0})
-	var schedule: Array[Dictionary] = Campaign.schedule(number,wave_set_id)
+	var schedule: Array[Dictionary] = Campaign.schedule(number,wave_set_id,extra_groups())
 	var offset: int = 0
 	for group in data.groups:
 		var allocations: Array[Dictionary] = []
@@ -940,8 +1098,8 @@ func _stats_with_bonuses(slot: int, branch_override: int, candidate: Dictionary,
 	stats.secondary_damage = stats.reference_secondary * (1.0+stats.secondary_bonus)
 	stats.curse_damage = stats.reference_curse * (1.0+stats.curse_bonus)
 	stats.range += synergy.range + meta.range + (0.5 if 2 in active_bonuses else 0.0)
-	if 1 in active_bonuses and (family(defender.type) != 5 or (rules_v222 and defender.type >= 6)): stats.interval /= 1.12 # v0.222 : les alternatives de boutique du chaman en profitent
-	if combat_affix.get("id","") == "headwinds": stats.interval /= float(combat_affix.cadence_percent)/100.0
+	if 1 in active_bonuses and (family(defender.type) != 5 or (rules_v222 and defender.type >= 6)): stats.interval /= 1.08 if rules_v254 else 1.12 # v0.254 : +8 % (+12 % avant) ; v0.222 : les alternatives de boutique du chaman en profitent
+	if not affix_of("headwinds").is_empty(): stats.interval /= float(affix_of("headwinds").cadence_percent)/100.0
 	if 4 in active_bonuses and family(defender.type) in [2,3,4]: stats.radius += 0.2
 	if float(extra_bonus.range) != 0.0: stats.range = maxf(1.0,stats.range+float(extra_bonus.range))
 	if float(extra_bonus.rate) != 1.0: stats.interval /= float(extra_bonus.rate)
@@ -976,15 +1134,15 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 	if B_FAR in active_bonuses and base_range >= 4.5-EPS: common += 0.20
 	if B_CLOSE in active_bonuses and base_range <= 3.6+EPS: common += 0.25
 	if B_SUPPORT in active_bonuses and (reference.has("aura_bonus") or reference.has("mark_bonus") or reference.has("slow_seconds") or reference.has("loot_bonus") or reference.has("volatile_damage")): result.support = 1.3
-	if B_GAMBLE in active_bonuses: common += 0.30
+	if B_GAMBLE in active_bonuses: common += 0.20 if rules_v254 else 0.30
 	if B_FRENZY in active_bonuses:
-		result.rate *= 1.25
+		result.rate *= 1.15 if rules_v254 else 1.25
 		result.range -= 0.5
 	if B_LONG in active_bonuses:
 		result.range += 1.0
 		common -= 0.10
-	if B_FORTRESS in active_bonuses: common -= 0.10
-	if B_ELITE in active_bonuses: common += 0.30 if level >= 3 else -0.10
+	if B_FORTRESS in active_bonuses: common -= 0.05 if rules_v254 else 0.10
+	if B_ELITE in active_bonuses: common += 0.30 if level >= 3 else (-0.05 if rules_v254 else -0.10)
 	if B_MORALE in active_bonuses: common += 0.02*float(maxi(0,wave-1))
 	if B_TIGHT in active_bonuses or B_LONE in active_bonuses or B_MIXED in active_bonuses:
 		var nearest: float = INF
@@ -1001,8 +1159,9 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 	# Rares et épiques (règles v0.233).
 	var group: bool = int(reference.get("secondary_cap",0)) > 0
 	if B_RUNIC in active_bonuses:
-		common += 0.20
-		result.rate *= 1.10
+		common += 0.12 if rules_v254 else 0.20
+		result.rate *= 1.06 if rules_v254 else 1.10
+	if B_TENACIOUS in active_bonuses and rules_v254 and float(reference.get("curse_damage",0.0)) > 0.0: result.curse += 1.0 # Malédiction tenace (v0.254) : +100 % aux dégâts sur la durée
 	if B_ECHO in active_bonuses:
 		result.cap += 2
 		if group: result.secondary += 0.25
@@ -1019,7 +1178,38 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 		result.radius += 0.5
 		if group: result.secondary += 0.40
 	if B_STASIS in active_bonuses: result.slow = 1.5
+	# Bonus héroïques (v0.260).
+	if H_HERO in active_bonuses and slot >= 0 and slot == hero_slot():
+		common += HERO_BONUS
+		result.range += HERO_RANGE
+	if H_DOCTRINE in active_bonuses and deployed_families().size() == 1: common += float(hv("doctrine"))
+	if H_NUMBERS in active_bonuses: common += float(hv("numbers"))*float(deployed_count())
+	if H_PACT in active_bonuses: common += float(hv("pact"))
+	if H_SEAL in active_bonuses: common += float(hv("seal_damage")) # Sceau des anciens (v0.261) : +15 % à tous les dégâts
+	if H_PLAGUE in active_bonuses and float(reference.get("curse_damage",0.0)) > 0.0: result.curse += float(hv("plague"))
 	result.common = common
+	return result
+
+## Héros du rempart (v0.260) : le défenseur déployé de plus haut niveau, puis qui a coûté le plus d'or, puis le premier emplacement ; -1 sans défenseur.
+func hero_slot() -> int:
+	var best: int = -1
+	for slot in range(defenders.size()):
+		if defenders[slot].is_empty(): continue
+		if best < 0: best = slot;continue
+		var level: int = int(defenders[slot].level);var best_level: int = int(defenders[best].level)
+		if level > best_level or (level == best_level and int(defenders[slot].get("paid",0)) > int(defenders[best].get("paid",0))): best = slot
+	return best
+
+func deployed_count() -> int:
+	var count: int = 0
+	for defender in defenders:
+		if not defender.is_empty(): count += 1
+	return count
+
+func deployed_families() -> Array[int]:
+	var result: Array[int] = []
+	for defender in defenders:
+		if not defender.is_empty() and family(int(defender.type)) not in result: result.append(family(int(defender.type)))
 	return result
 
 ## Unité-pivot : +`pivot_bonus` par vague survivée depuis son achat, plafonné à +90 %.
@@ -1039,7 +1229,9 @@ func guardian_aura(slot: int, active_bonuses: Variant = null) -> float:
 	return bonus
 
 func damage_for(stats: Dictionary, component: String, victim: Dictionary) -> float:
-	return _damage_with_bonuses(stats,component,victim,bonuses)
+	var amount: float = _damage_with_bonuses(stats,component,victim,bonuses)
+	if component == "direct" and Champions.has_trait(victim,"armored") and H_PIERCE not in bonuses: amount *= Champions.ARMOR_FACTOR # Champion Blindé (v0.258), ignoré par Perce-armures (v0.260)
+	return amount
 
 ## Types d'ennemis lourds, petits et rapides pour les règles des unités de boutique (valeurs de prototype à confirmer).
 const HEAVY_ENEMY_TYPES: Array[int] = [3,5,6,7,10,14]
@@ -1083,12 +1275,15 @@ func _victim_bonus(component: String, victim: Dictionary, active_bonuses: Array)
 			any = true
 			break
 	if not any: return extra
-	if (B_LAST in active_bonuses or B_AMBUSH in active_bonuses) and victim.has("distance"):
+	if (B_LAST in active_bonuses or B_AMBUSH in active_bonuses or H_LAST_SQUARE in active_bonuses) and victim.has("distance"):
 		var length: float = enemy_route_length(victim) if victim.has("route_id") or routes.is_empty() else path_length
 		if length > 0.0:
 			var fraction: float = float(victim.distance)/length
 			if B_LAST in active_bonuses and fraction > 0.65: extra += 0.25
 			if B_AMBUSH in active_bonuses and fraction < 0.35: extra += 0.25
+			if H_LAST_SQUARE in active_bonuses and fraction > float(hv("last_from")): extra += float(hv("last_bonus")) # Dernier carré (v0.260)
+	if H_HUNTER in active_bonuses and (victim.get("champion",false) or int(victim.get("type",-1)) == 7): extra += float(hv("hunter")) # Chasseur de champions (v0.260)
+	if H_PIERCE in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += float(hv("pierce_heavy")) # Perce-armures (v0.260)
 	if victim.has("hp") and victim.has("max_hp"):
 		if B_FIRST in active_bonuses and component == "direct" and float(victim.hp) >= float(victim.max_hp)-EPS: extra += 0.25
 		if B_FINISH in active_bonuses and float(victim.hp) < 0.5*float(victim.max_hp)-EPS: extra += 0.30
@@ -1103,22 +1298,27 @@ func _refresh_windows() -> void:
 			defenders[slot].windows = coverage_windows(slots[slot], get_stats(slot).range, path_points)
 			if not routes.is_empty(): defenders[slot].route_windows = Routes.network_coverage(slots[slot],get_stats(slot).range,routes)
 			if storm_enabled():
-				var reduced: float = get_stats(slot).range*(1.0-float(combat_affix.range_percent)/100.0)
+				var reduced: float = get_stats(slot).range*(1.0-float(affix_of("sandstorm").range_percent)/100.0)
 				defenders[slot].storm_windows = coverage_windows(slots[slot], reduced, path_points)
 				if not routes.is_empty(): defenders[slot].storm_route_windows = Routes.network_coverage(slots[slot],reduced,routes)
 
 func purchase_cost(type: int) -> int:
 	return _discounted_cost(base_recruit_cost(type),10,bonuses)
 
+## Marché noir (R-23) : améliorations +5 % depuis la v0.254, +15 % avant.
+func _market_upgrade_factor() -> float:
+	return 1.05 if rules_v254 else 1.15
+
 func _discounted_cost(base: float, discount_code: int, active_bonuses: Array) -> int:
+	if discount_code == 9 and H_ARSENAL in active_bonuses: base *= float(hv("arsenal")) # Arsenal royal (v0.260) : améliorations et spécialisations −40 %
 	if B_LEVY in active_bonuses or B_ROYAL in active_bonuses:
 		# Levée en masse (R-50, −30 %) et Fortune royale (R-59, −20 %) : achats et améliorations ; multipliés avec R-10, R-11 et R-23. Arrondi supérieur.
 		var reduced: float = (0.9 if discount_code in active_bonuses else 1.0)*(0.7 if B_LEVY in active_bonuses else 1.0)*(0.8 if B_ROYAL in active_bonuses else 1.0)
-		if B_MARKET in active_bonuses: reduced *= 0.75 if discount_code == 10 else 1.15
+		if B_MARKET in active_bonuses: reduced *= 0.75 if discount_code == 10 else _market_upgrade_factor()
 		return maxi(1,int(ceil(base*reduced-0.000000001)))
 	if B_MARKET in active_bonuses:
 		# Marché noir (R-23) : achats −25 %, améliorations +15 % ; marge d'un milliardième contre les erreurs d'arrondi des flottants.
-		var factor: float = (0.9 if discount_code in active_bonuses else 1.0)*(0.75 if discount_code == 10 else 1.15)
+		var factor: float = (0.9 if discount_code in active_bonuses else 1.0)*(0.75 if discount_code == 10 else _market_upgrade_factor())
 		return maxi(1,int(ceil(base*factor-0.000000001)))
 	return maxi(1,int(ceil(base * (0.9 if discount_code in active_bonuses else 1.0))))
 
@@ -1183,7 +1383,8 @@ func prepare_next_wave() -> bool:
 	bought_waves.clear()
 	curses.clear()
 	event_log.clear()
-	spawn_schedule = Campaign.schedule(wave,wave_set_id)
+	champion_pulse_next = Champions.PULSE
+	spawn_schedule = Campaign.schedule(wave,wave_set_id,extra_groups())
 	phase = "preparation"
 	_record_action("wave_prepare")
 	return true
@@ -1203,6 +1404,17 @@ func choose_bonus(code: int) -> bool:
 	_refresh_windows()
 	phase = "finished"
 	_record_action("bonus_choice",{"offered":offered,"chosen":code})
+	if heroic_choice:
+		heroic_choice = false
+	elif rules_v261 and heroic_bonus_chapter > 0 and wave in Campaign.HEROIC_OFFER_WAVES:
+		# Héroïque (v0.261) : après le choix ordinaire des vagues 4 et 8, un second choix entre deux bonus héroïques.
+		var state_before: String = str(rng.state)
+		var heroic: Array[int] = _draw_heroic_offer([])
+		if not heroic.is_empty():
+			bonus_offer.assign(heroic)
+			heroic_choice = true
+			phase = "bonus"
+			_record_action("bonus_offer",{"offered":bonus_offer.duplicate(),"heroic":true,"rng_state_before":state_before,"rng_state_after":str(rng.state)})
 	return true
 
 ## Vagues après lesquelles le joueur choisit un bonus : 3, 6 et 9 avant la v0.232 ; 2, 4, 6 et 8 depuis (quatre choix, réglage de prototype à confirmer).
@@ -1236,7 +1448,7 @@ static func promoted_level(code: int, defender: Dictionary) -> int:
 ## Politique de choix de référence des essais automatiques (non jouée) : le premier bonus proposé qui ne comporte aucune contrepartie ; sinon le premier proposé.
 static func reference_bonus(offer: Array) -> int:
 	for code in offer:
-		if int(code) not in [B_GAMBLE,B_FRENZY,B_LONG,B_MARKET,B_FORTRESS,B_ELITE]: return int(code)
+		if int(code) not in [B_GAMBLE,B_FRENZY,B_LONG,B_MARKET,B_FORTRESS,B_ELITE,H_PACT]: return int(code)
 	return int(offer[0])
 
 func _offer_bonus() -> void:
@@ -1261,31 +1473,106 @@ func _draw_offers(excluded: Array) -> Array[int]:
 		return offer
 	var rank: int = clampi(bonus_waves().find(wave),0,Campaign.RARITY_WEIGHTS.size()-1)
 	var weights: Array = Campaign.RARITY_WEIGHTS[rank]
+	var drawn_codes: Array[int] = [] # cartes tirées avant remplacement : elles seules sont exclues des tirages suivants, comme avant la v0.253
 	for index in range(3):
 		var roll: int = rng.randi_range(0,99)
 		var tier: int = 0 if roll < int(weights[0]) else 1 if roll < int(weights[0])+int(weights[1]) else 2
 		var candidates: Array[int] = []
 		for attempt in [tier,tier-1,tier-2,tier+1,tier+2]:
 			if attempt < 0 or attempt > 2: continue
-			candidates = _offer_candidates(Campaign.RARITIES[attempt],offer,excluded)
+			candidates = _offer_candidates(Campaign.RARITIES[attempt],drawn_codes,excluded)
 			if not candidates.is_empty(): break
-		if candidates.is_empty(): candidates = _offer_candidates("",offer,[])
+		if candidates.is_empty(): candidates = _offer_candidates("",drawn_codes,[])
+		var drawn: int = rng.randi_range(0,candidates.size()-1)
+		drawn_codes.append(candidates[drawn])
+		offer.append(_useful_substitute(candidates,drawn,offer,excluded) if rules_v253 else candidates[drawn])
+	if heroic_bonus_chapter > 0 and wave in Campaign.HEROIC_OFFER_WAVES and not rules_v261:
+		# Héroïque, règle de la v0.260 (rejeu) : la troisième carte devient un bonus héroïque débloqué, pas encore pris et utile ; à la relance, un autre si possible.
+		var heroic: Array[int] = _heroic_candidates(offer,excluded)
+		if not heroic.is_empty(): offer[2] = heroic[rng.randi_range(0,heroic.size()-1)]
+	return offer
+
+## Bonus héroïques proposables : débloqués par le chapitre, pas encore pris, hors de l'offre et utiles ; ceux qui ne sont pas dans `excluded` d'abord (relance).
+func _heroic_candidates(offer: Array, excluded: Array) -> Array[int]:
+	var heroic: Array[int] = []
+	for code in Campaign.heroic_bonuses_for(heroic_bonus_chapter):
+		if code not in bonuses and code not in offer and bonus_useful(code): heroic.append(code)
+	var fresh: Array[int] = heroic.filter(func(code): return code not in excluded)
+	return fresh if not fresh.is_empty() else heroic
+
+## Second choix héroïque (v0.261) : deux cartes héroïques distinctes (une seule s'il n'en reste qu'une).
+func _draw_heroic_offer(excluded: Array) -> Array[int]:
+	var offer: Array[int] = []
+	for index in range(2):
+		var candidates: Array[int] = _heroic_candidates(offer,excluded)
+		if candidates.is_empty(): break
 		offer.append(candidates[rng.randi_range(0,candidates.size()-1)])
 	return offer
 
+## Offres utiles (v0.253) : la carte tirée est gardée si elle sert à un défenseur déployé ; sinon elle est remplacée par le premier bonus utile qui la suit dans la même liste
+## (même rareté, ordre des codes, en boucle), sans nouveau tirage aléatoire : les offres déjà utiles et toute la suite de la partie restent celles d'avant la v0.253.
+## Si aucun bonus de cette rareté n'est utile, le premier bonus utile de tout le catalogue, à défaut la carte tirée.
+func _useful_substitute(candidates: Array[int], drawn: int, offer: Array, excluded: Array) -> int:
+	for step in range(candidates.size()):
+		var code: int = candidates[(drawn+step)%candidates.size()]
+		if code not in offer and bonus_useful(code): return code
+	for code in _offer_candidates("",offer,excluded):
+		if bonus_useful(code): return code
+	return candidates[drawn] if candidates[drawn] not in offer else _offer_candidates("",offer,[])[0]
+
 func _offer_candidates(rarity: String, offer: Array, excluded: Array) -> Array[int]:
 	var result: Array[int] = []
-	for code in range(Campaign.BONUSES.size()):
+	for code in range(Campaign.HEROIC_FIRST): # bonus héroïques (v0.260) : jamais dans les tirages ordinaires
 		if code in bonuses or code in offer or code in excluded: continue
 		if rarity.is_empty() or Campaign.bonus_rarity(code) == rarity: result.append(code)
 	return result
+
+## Offres utiles (v0.253) : vrai si au moins un défenseur déployé profite du bonus, avec les mêmes critères que le combat (`_stats_with_bonuses`, `_extra_bonus_effects`,
+## `promoted_level`, malédictions). Les bonus généraux (dégâts de tous, portée, forteresse, or, prix, ennemis visés, ralentissement à l'apparition) et ceux qui suivent
+## le niveau des défenseurs au fil de la partie (Recrues aguerries, Vétérans, Élite sacrifiée) sont toujours utiles. Sans défenseur déployé, tout bonus est utile.
+func bonus_useful(code: int) -> bool:
+	var deployed: Array[int] = []
+	for slot in range(defenders.size()):
+		if not defenders[slot].is_empty(): deployed.append(slot)
+	if deployed.is_empty(): return true
+	if code == H_SEAL: return not recalled_affix.is_empty() or not recalled_attackers.is_empty() # Sceau des anciens : seulement avec des rappels
+	if code == H_DOCTRINE: # Doctrine unique : seulement si l'armée déployée n'a qu'une famille
+		var families: Array[int] = []
+		for slot in deployed:
+			if family(int(defenders[slot].type)) not in families: families.append(family(int(defenders[slot].type)))
+		return families.size() == 1
+	if code not in [1,3,4,B_RAPID,B_SLOW,B_BARRAGE,B_ECHO,B_FIRESTORM,B_CURSE,B_TENACIOUS,B_FAR,B_COVER,B_CLOSE,B_SUPPORT,B_TIGHT,B_LONE,B_PROMOTION,B_ASCENSION,H_PLAGUE]: return true
+	for slot in deployed:
+		var defender: Dictionary = defenders[slot]
+		var type: int = int(defender.type)
+		var reference: Dictionary = ROSTER[type]
+		var useful: bool = false
+		if code == 1: useful = family(type) != 5 or (rules_v222 and type >= 6) # Exercice de tir : pas le chaman orc de base ni ses spécialisations
+		elif code in [3,4,B_BARRAGE,B_ECHO,B_FIRESTORM]:
+			# Cibles secondaires (explosions, rebonds) : Éclats meurtriers et Propagation seulement pour le mage, les haches et le sapeur ; un rayon plus grand ne sert à rien sans elles.
+			var own: Dictionary = stats_for(type,int(defender.get("level",1)),int(defender.get("branch",-1)))
+			useful = int(own.get("secondary_cap",0)) > 0 and (code not in [3,4] or family(type) in [2,3,4]) and (code != 3 or float(own.get("secondary_damage",0.0)) > 0.0)
+		elif code == B_RAPID: useful = float(reference.interval) <= 1.3+EPS
+		elif code == B_SLOW: useful = float(reference.interval) >= 2.4-EPS
+		elif code in [B_CURSE,B_TENACIOUS,H_PLAGUE]: useful = float(reference.get("curse_damage",0.0)) > 0.0
+		elif code in [B_FAR,B_COVER]: useful = float(reference.range) >= 4.5-EPS
+		elif code == B_CLOSE: useful = float(reference.range) <= 3.6+EPS
+		elif code == B_SUPPORT: useful = reference.has("aura_bonus") or reference.has("mark_bonus") or reference.has("slow_seconds") or reference.has("loot_bonus") or reference.has("volatile_damage")
+		elif code in [B_TIGHT,B_LONE]:
+			var nearest: float = INF
+			for other in deployed:
+				if other != slot: nearest = minf(nearest,slots[slot].distance_to(slots[other]))
+			useful = nearest <= 3.0+EPS if code == B_TIGHT else nearest > 4.2+EPS
+		elif code in [B_PROMOTION,B_ASCENSION]: useful = promoted_level(code,defender) > 0
+		if useful: return true
+	return false
 
 ## Relance (règles v0.233) : remplace les trois offres par trois autres, une fois par partie, sans coût. Le tirage suit les mêmes raretés que l'offre remplacée.
 func reroll_bonus() -> bool:
 	if phase != "bonus" or not rules_v232 or not rules_v233 or rerolls_left <= 0: return false
 	var previous: Array[int] = bonus_offer.duplicate()
 	var state_before: String = str(rng.state)
-	bonus_offer.assign(_draw_offers(previous))
+	bonus_offer.assign(_draw_heroic_offer(previous) if heroic_choice else _draw_offers(previous))
 	rerolls_left -= 1
 	_record_action("bonus_reroll",{"previous":previous,"offered":bonus_offer.duplicate(),"rng_state_before":state_before,"rng_state_after":str(rng.state)})
 	return true
@@ -1371,6 +1658,7 @@ func start() -> bool:
 	eruption_next = 1
 	storm_next = 0
 	affix_next = 0
+	recall_next = 0
 	flood_start = -1.0
 	_resolve_instant()
 	return true
@@ -1400,7 +1688,14 @@ func _end_slows() -> void:
 			enemy.delay = float(enemy.get("delay",0.0))+(1.0-SLOW_FACTOR)*(float(enemy.slow_until)-float(enemy.slow_start))
 			enemy.erase("slow_until");enemy.erase("slow_start")
 
+## Chausse-trappes (R-40, 3 s) et Temps suspendu (R-60, 8 s), depuis la v0.254 : ralenti au premier tir direct reçu, une seule fois par ennemi.
+func _trap_on_first_hit(enemy: Dictionary) -> void:
+	if not rules_v254 or enemy.has("trap_hit") or not (B_CALTROPS in bonuses or B_STASIS in bonuses): return
+	enemy.trap_hit = true
+	_slow_enemy(enemy,STASIS_HIT_SECONDS if B_STASIS in bonuses else CALTROPS_HIT_SECONDS)
+
 func _slow_enemy(enemy: Dictionary, seconds: float) -> void:
+	if Champions.has_trait(enemy,"immune"): return # Champion Insensible (v0.258)
 	var until: float = elapsed+seconds
 	if enemy.has("slow_until"): enemy.slow_until = maxf(float(enemy.slow_until),until)
 	else:
@@ -1439,12 +1734,14 @@ func _next_event_time() -> float:
 		next_time = minf(next_time, curse.next_at)
 	if eruption_enabled(): next_time = minf(next_time,eruption_time(eruption_next))
 	if storm_enabled(): next_time = minf(next_time,storm_boundary_time(storm_next))
-	if flood_enabled(): next_time = minf(next_time,_flood_end() if flood_start >= 0.0 else float(combat_affix.interval)*(affix_next+1))
-	elif combat_affix.get("id","") in ["alarm","updraft"]: next_time = minf(next_time,float(combat_affix.interval)*(affix_next+1))
+	if flood_enabled(): next_time = minf(next_time,_flood_end() if flood_start >= 0.0 else affix_shift("flood")+float(affix_of("flood").interval)*(_pulse_count("flood")+1))
+	for id in ["alarm","updraft"]:
+		if not affix_of(id).is_empty(): next_time = minf(next_time,affix_shift(id)+float(affix_of(id).interval)*(_pulse_count(id)+1))
 	for enemy in enemies:
 		next_time = minf(next_time, time_at_distance(enemy,enemy_route_length(enemy)))
 		if enemy.has("slow_until") and float(enemy.slow_until) > elapsed+EPS: next_time = minf(next_time,float(enemy.slow_until))
 		if enemy.has("boost_until") and float(enemy.boost_until) > elapsed+EPS: next_time = minf(next_time,float(enemy.boost_until))
+		if _pulsing_champion(enemy): next_time = minf(next_time,champion_pulse_next)
 	for defender in defenders:
 		if defender.is_empty():
 			continue
@@ -1476,19 +1773,24 @@ func _resolve_instant() -> void:
 		var entry: Dictionary = spawn_schedule[spawned]
 		var enemy: Dictionary = make_enemy(spawned, entry.type, entry.time,faction,enemy_hp_percent)
 		if not routes.is_empty(): enemy.route_id = spawn_route_id(spawned,entry)
-		# Chausse-trappes (R-40, 2 s) et Temps suspendu (R-60, 4 s) : ralenti dès l'apparition.
-		var entry_slow: float = 4.0 if B_STASIS in bonuses else 2.0 if B_CALTROPS in bonuses else 0.0
+		_heroic_spawn(enemy,true)
+		# Chausse-trappes (R-40, 2 s) et Temps suspendu (R-60, 4 s) : ralenti dès l'apparition avant la v0.254 ; depuis, au premier tir direct reçu (`_trap_on_first_hit`).
+		var entry_slow: float = 0.0 if rules_v254 else 4.0 if B_STASIS in bonuses else 2.0 if B_CALTROPS in bonuses else 0.0
 		if entry_slow > 0.0: _slow_enemy(enemy,entry_slow)
+		if champion_chapter > 0:
+			var champion_plan: Dictionary = champion_plan_for_wave()
+			if not champion_plan.is_empty() and int(champion_plan.index) == spawned: _make_champion(enemy,champion_plan.traits)
 		enemies.append(enemy)
 		spawned += 1
 	_boost_scorpions_in_storm()
 	_update_positions()
 	_biome_affix_pulses()
+	_champion_pulses()
 	# 1 bis. Éruptions (affixe) : le défenseur frappé ne tire plus avant la fin de sa désactivation.
 	while eruption_enabled() and eruption_time(eruption_next) <= elapsed + EPS:
 		var struck: int = eruption_slot(eruption_next)
 		if struck >= 0:
-			defenders[struck].ready_at = maxf(float(defenders[struck].ready_at),eruption_time(eruption_next)+float(combat_affix.duration))
+			defenders[struck].ready_at = maxf(float(defenders[struck].ready_at),eruption_time(eruption_next)+float(affix_of("eruptions").duration))
 			event_log.append("%.9f éruption %d emplacement %d" % [elapsed,eruption_next,struck])
 		eruption_next += 1
 	# 1 ter. Tempête de sable (affixe) : les frontières de rafale sont des événements ; les fenêtres de portée suivent l'instant courant.
@@ -1535,6 +1837,7 @@ func _resolve_instant() -> void:
 		_add_damage(damage, primary.id, direct_damage)
 		hits.append({"source_id":defender.instance_id,"enemy_id":primary.id,"component":"direct","amount":direct_damage})
 		if float(stats.get("slow_seconds",0.0)) > 0.0: _slow_enemy(primary,float(stats.slow_seconds))
+		_trap_on_first_hit(primary)
 		# Pillage posé par ce tir : « new » si la cible n'était pas pillée, « renewed » sinon (lu par la vue pour le badge du Pillard gobelin, sans effet sur le combat).
 		var loot_state: String = "renewed" if float(primary.get("loot_until",-1.0)) >= elapsed else "new"
 		if float(stats.get("loot_seconds",0.0)) > 0.0:
@@ -1550,11 +1853,11 @@ func _resolve_instant() -> void:
 		var mark_state: String = "renewed" if float(primary.get("marked_until",-1.0)) > elapsed else "new"
 		var placed_mark: bool = float(stats.get("mark_seconds",0.0)) > 0.0 or B_HUNTMARK in bonuses
 		if float(stats.get("mark_seconds",0.0)) > 0.0:
-			primary.marked_until = elapsed+float(stats.mark_seconds)
+			if not Champions.has_trait(primary,"immune"): primary.marked_until = elapsed+float(stats.mark_seconds)
 			primary.mark_bonus = maxf(float(primary.get("mark_bonus",0.0)),float(stats.get("mark_bonus",0.0)))
 		elif B_HUNTMARK in bonuses:
 			# Marque du chasseur (R-51) : tout tir direct marque sa cible 3 s, +10 % de dégâts des autres défenseurs ; une marque plus forte ou plus longue est conservée.
-			primary.marked_until = maxf(float(primary.get("marked_until",-1.0)),elapsed+3.0)
+			if not Champions.has_trait(primary,"immune"): primary.marked_until = maxf(float(primary.get("marked_until",-1.0)),elapsed+3.0)
 			primary.mark_bonus = maxf(float(primary.get("mark_bonus",0.0)),0.10)
 		var shot: Dictionary = {"time": elapsed, "slot": slot, "type": defender.type,
 			"target_id": primary.id, "from": slots[slot], "to": impact, "secondary": [], "radius": stats.radius}
@@ -1602,10 +1905,15 @@ func _resolve_instant() -> void:
 				var route_id: String = enemy.route_id
 				arrivals_by_route[route_id] = arrivals_by_route.get(route_id, 0)+1
 				wave_arrivals_by_route[route_id] = wave_arrivals_by_route.get(route_id, 0)+1
+			if wall_wave != wave: wall_wave = wave;wall_blocked = 0
 			if B_GATE in bonuses and gate_wave != wave:
 				# Herse (R-47) : le premier ennemi qui atteint la forteresse dans la vague ne lui inflige aucun dégât.
 				gate_wave = wave
 				event_log.append("%.9f herse %d" % [elapsed, enemy.id])
+			elif H_WALL in bonuses and wall_blocked < int(hv("wall")):
+				# Muraille vivante (v0.260) : les trois premiers passages de la vague (après la Herse) sont sans dégâts.
+				wall_blocked += 1
+				event_log.append("%.9f muraille %d" % [elapsed, enemy.id])
 			else:
 				arrival_damage += enemy.get("fortress_damage", 1)
 				if int(enemy.get("type",1)) == Attackers.CRAB: _steal_gold(enemy)
@@ -1644,6 +1952,19 @@ func _wave_cleared_bonuses() -> void:
 			gold += interest
 			total_income += interest
 			event_log.append("%.9f intérêts +%d" % [elapsed, interest])
+	if H_FORGE in bonuses: # Forge ardente (v0.260) : le défenseur de plus bas niveau (premier emplacement à égalité) gagne un niveau, jusqu'au niveau 3.
+		var lowest: int = -1
+		for slot in range(defenders.size()):
+			if defenders[slot].is_empty() or int(defenders[slot].level) >= 3: continue
+			if lowest < 0 or int(defenders[slot].level) < int(defenders[lowest].level): lowest = slot
+		if lowest >= 0:
+			defenders[lowest].level = int(defenders[lowest].level)+1
+			event_log.append("%.9f forge %d niveau %d" % [elapsed, lowest, int(defenders[lowest].level)])
+			_refresh_windows()
+	if H_PACT in bonuses and max_hp > 1: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1.
+		max_hp -= 1
+		fortress_hp = mini(fortress_hp,max_hp)
+		event_log.append("%.9f pacte %d" % [elapsed, max_hp])
 
 func _finish_wave_record() -> void:
 	if _wave_record.is_empty() or _wave_record.wave != wave: return
@@ -1704,7 +2025,7 @@ func _apply_damage(damage: Dictionary, hits: Array = []) -> void:
 			protection_events.append({"time":elapsed,"from":positions[transfer.protected_id],"to":positions[transfer.guardian_id],
 				"amount":transfer.amount,"guardian_id":transfer.guardian_id,"protected_id":transfer.protected_id})
 		while protection_events.size() > 24: protection_events.pop_front()
-	if combat_affix.get("id","") == "alarm":
+	if (not affix_of("alarm").is_empty() or champion_chapter > 0) and H_PIERCE not in bonuses: # Perce-armures (v0.260) : boucliers ignorés
 		var shielded: Dictionary = _absorb_shields(damage,hits)
 		damage = shielded.damage;hits = shielded.hits
 	Metrics.credit(_wave_record.get("performance",[]),enemies,damage,hits)
@@ -1718,6 +2039,7 @@ func _apply_damage(damage: Dictionary, hits: Array = []) -> void:
 			enemy.hp = 0.0
 			event_log.append("%.9f exécution %d" % [elapsed, enemy.id])
 		if enemy.hp < hp_before:
+			if enemy.get("champion",false): enemy.last_hit_at = elapsed # Régénération du champion : seulement après 2 s sans être touché.
 			var origin: Dictionary = _damage_sources.get(enemy.id,{})
 			damage_events.append({"time":elapsed,"enemy_id":enemy.id,"hp_before":hp_before,"hp_after":maxf(0.0,enemy.hp),"source_type":int(origin.get("source_type",-1)),"component":str(origin.get("component",""))})
 		_settle_enemy(enemy,survivors,blasts)
@@ -1738,8 +2060,29 @@ func _apply_damage(damage: Dictionary, hits: Array = []) -> void:
 		survivors = remaining
 		blasts = next_blasts
 	_drain_souls(enemies,survivors)
+	if H_PLAGUE in bonuses: _spread_plague(enemies,survivors)
 	enemies = survivors
 	_purge_curses()
+
+## Fléau (v0.260) : la malédiction d'un ennemi mort passe, entière, à l'ennemi survivant le plus proche à 2 cases ou moins, s'il n'a pas déjà celle de cette source.
+func _spread_plague(before: Array, after: Array) -> void:
+	var alive: Dictionary = {}
+	for enemy in after: alive[enemy.id] = enemy
+	var by_id: Dictionary = {}
+	for enemy in before: by_id[enemy.id] = enemy
+	for curse in curses:
+		if alive.has(curse.enemy_id) or not by_id.has(curse.enemy_id): continue
+		var dead: Dictionary = by_id[curse.enemy_id]
+		var best: Dictionary = {}
+		var best_distance: float = PLAGUE_RADIUS*PLAGUE_RADIUS+EPS
+		for enemy in after:
+			if curses.any(func(other): return other.source_id == curse.source_id and other.enemy_id == enemy.id): continue
+			var separation: float = enemy_separation_squared(dead,enemy)
+			if separation <= best_distance and (best.is_empty() or separation < best_distance or int(enemy.id) < int(best.id)):
+				best = enemy;best_distance = separation
+		if not best.is_empty():
+			event_log.append("%.9f fléau %d vers %d" % [elapsed,dead.id,best.id])
+			curse.enemy_id = best.id
 
 ## Règle d'un ennemi après dégâts : relève du revenant (une seule fois), élimination avec or (pillage et brume marine compris) et explosion éventuelle, sinon survie.
 func _settle_enemy(enemy: Dictionary, survivors: Array[Dictionary], blasts: Array[Dictionary]) -> void:
@@ -1752,6 +2095,15 @@ func _settle_enemy(enemy: Dictionary, survivors: Array[Dictionary], blasts: Arra
 		event_log.append("%.9f relève %d" % [elapsed, enemy.id])
 		survivors.append(enemy)
 		return
+	if enemy.hp <= 0.0 and Champions.has_trait(enemy,"revenant") and not enemy.get("risen",false):
+		# Champion Revenant : se relève une seule fois avec 40 % de ses PV maximum, comme le revenant de la Nécropole.
+		enemy.risen = true
+		enemy.risen_at = elapsed
+		enemy.risen_distance = enemy.distance
+		enemy.hp = enemy.max_hp*Champions.REVENANT_FRACTION
+		event_log.append("%.9f relève champion %d" % [elapsed, enemy.id])
+		survivors.append(enemy)
+		return
 	if enemy.hp <= 0.0:
 		var origin_of_death: Dictionary = _damage_sources.get(enemy.id,{})
 		elimination_events.append({"time":elapsed,"enemy_id":enemy.id,"type":enemy.get("type",1),"point":enemy_position(enemy),"distance":enemy.distance,"route_id":str(enemy.get("route_id","")),"source_type":int(origin_of_death.get("source_type",-1)),"component":str(origin_of_death.get("component",""))})
@@ -1762,6 +2114,7 @@ func _settle_enemy(enemy: Dictionary, survivors: Array[Dictionary], blasts: Arra
 		if float(enemy.get("loot_until",-1.0)) >= elapsed-EPS: base = roundi(float(base)*(1.0+float(enemy.get("loot_bonus",0.0))))
 		if B_LOOT in bonuses: base = roundi(float(base)*1.25) # Prime de butin (R-36)
 		var reward: int = kill_reward(base)
+		if enemy.get("champion",false) and H_CHAMPION_GOLD in bonuses: reward += int(hv("champion_gold")) # Prime des champions (v0.260)
 		gold += reward
 		total_income += reward
 		event_log.append("%.9f mort %d +%d" % [elapsed, enemy.id, reward])
@@ -1771,7 +2124,15 @@ func _settle_enemy(enemy: Dictionary, survivors: Array[Dictionary], blasts: Arra
 			explosion_events.append({"time":elapsed,"position":enemy_position(enemy),"radius":float(enemy.get("volatile_radius",1.0))})
 			while explosion_events.size() > 24: explosion_events.pop_front()
 			blasts.append({"source":enemy,"damage":float(enemy.get("volatile_damage",0.0)),"radius":float(enemy.get("volatile_radius",1.0))})
+		if H_CHAIN in bonuses and not enemy.get("chained",false):
+			# Charges en chaîne (v0.260) : chaque mort explose, 25 % des PV maximum de la victime à 1,2 case ; une seule fois par ennemi.
+			enemy.chained = true
+			event_log.append("%.9f chaîne %d" % [elapsed, enemy.id])
+			explosion_events.append({"time":elapsed,"position":enemy_position(enemy),"radius":float(hv("chain_radius"))})
+			while explosion_events.size() > 24: explosion_events.pop_front()
+			blasts.append({"source":enemy,"damage":float(enemy.max_hp)*float(hv("chain_fraction")),"radius":float(hv("chain_radius"))})
 		if int(enemy.get("type",1)) == Attackers.GOLEM: _burst_golem(enemy,survivors)
+		if enemy.get("champion",false): _champion_death(enemy,survivors)
 	else:
 		if int(enemy.get("type",1)) == Attackers.IBEX and not enemy.get("charged",false) and float(enemy.hp) < float(enemy.max_hp)*Attackers.CHARGE_THRESHOLD: _start_charge(enemy)
 		survivors.append(enemy)
@@ -1791,14 +2152,84 @@ func _burst_golem(golem: Dictionary, survivors: Array[Dictionary]) -> void:
 	_affix_event({"kind":"burst","at":enemy_position(golem)})
 	for index in range(Attackers.EMBERS):
 		var ember: Dictionary = make_enemy(Attackers.FIRST_EXTRA_ID+extra_enemies,Attackers.EMBER,elapsed,faction,enemy_hp_percent)
+		_heroic_spawn(ember,false)
 		extra_enemies += 1
 		if golem.has("route_id"): ember.route_id = golem.route_id
 		var start: float = maxf(0.0,float(golem.distance)-index*Attackers.EMBER_SPACING)
 		ember.distance = start
 		ember.delay = -start/float(ember.speed)
-		var entry_slow: float = 4.0 if B_STASIS in bonuses else 2.0 if B_CALTROPS in bonuses else 0.0
+		var entry_slow: float = 0.0 if rules_v254 else 4.0 if B_STASIS in bonuses else 2.0 if B_CALTROPS in bonuses else 0.0
 		if entry_slow > 0.0: _slow_enemy(ember,entry_slow)
 		survivors.append(ember)
+
+## Bonus héroïques à l'apparition (v0.260) : Hiver éternel (vitesse ×0,8) pour tout ennemi ; Sceau des anciens (PV ×0,6) pour les attaquants rappelés
+## du calendrier de la vague. Les types rappelés ne sont jamais des attaquants propres au biome de la mission.
+func _heroic_spawn(enemy: Dictionary, scheduled: bool) -> void:
+	if H_WINTER in bonuses: enemy.speed = float(enemy.speed)*float(hv("winter"))
+	if scheduled and H_SEAL in bonuses and recalled_attackers.any(func(group): return int(group[1]) == int(enemy.type)):
+		enemy.max_hp = float(enemy.max_hp)*float(hv("seal_hp"))
+		enemy.hp = enemy.max_hp
+
+## Champion de la vague en cours (v0.258) : tiré une fois par vague avec la graine de la partie (`Champions.plan`), sans toucher au générateur des bonus.
+func champion_plan_for_wave() -> Dictionary:
+	if champion_chapter <= 0: return {}
+	if not _champion_plans.has(wave):
+		_champion_plans[wave] = Champions.plan(spawn_schedule,wave,champion_chapter,posmod(int(initial_rng_seed),2147483629))
+	return _champion_plans[wave]
+
+## Transforme un ennemi en champion : PV (+50 %, doublés pour le Colosse), or doublé, puis effets permanents des traits.
+func _make_champion(enemy: Dictionary, traits: Array) -> void:
+	enemy.champion = true
+	enemy.traits = traits.duplicate()
+	var factor: float = Champions.COLOSSUS_HP_FACTOR if "colossus" in traits else Champions.HP_FACTOR
+	enemy.max_hp = float(enemy.max_hp)*factor
+	enemy.hp = enemy.max_hp
+	enemy.reward = int(enemy.get("reward",3))*Champions.REWARD_FACTOR
+	enemy.last_hit_at = float(enemy.spawn_time)
+	if "haste" in traits: enemy.speed = float(enemy.speed)*Champions.HASTE_SPEED
+	if "colossus" in traits: enemy.speed = float(enemy.speed)*Champions.COLOSSUS_SPEED
+	if "shield" in traits: enemy.shield = float(enemy.max_hp)*Champions.SHIELD_FRACTION
+	if "plunderer" in traits: enemy.fortress_damage = int(enemy.get("fortress_damage",1))*Champions.PLUNDER_FACTOR
+	event_log.append("%.9f champion %d %s" % [elapsed,enemy.id,",".join(traits)])
+
+func _pulsing_champion(enemy: Dictionary) -> bool:
+	return enemy.get("champion",false) and (Champions.has_trait(enemy,"regen") or Champions.has_trait(enemy,"healer") or Champions.has_trait(enemy,"galvanizing"))
+
+## Impulsion d'une seconde : régénération, soins des voisins et élan des voisins. Événement du moteur : même résultat quel que soit le pas.
+func _champion_pulses() -> void:
+	if champion_chapter <= 0: return
+	while champion_pulse_next <= elapsed+EPS:
+		for champion in enemies:
+			if not _pulsing_champion(champion) or float(champion.hp) <= 0.0: continue
+			if Champions.has_trait(champion,"regen") and champion_pulse_next-float(champion.get("last_hit_at",-INF)) >= Champions.REGEN_QUIET-EPS:
+				champion.hp = minf(float(champion.max_hp),float(champion.hp)+float(champion.max_hp)*Champions.REGEN_FRACTION)
+			for other in enemies:
+				if other.id == champion.id or float(other.hp) <= 0.0 or enemy_underground(other) or enemy_separation_squared(champion,other) > Champions.NEAR_RADIUS*Champions.NEAR_RADIUS: continue
+				if Champions.has_trait(champion,"healer"): other.hp = minf(float(other.max_hp),float(other.hp)+float(other.max_hp)*Champions.HEAL_FRACTION)
+				if Champions.has_trait(champion,"galvanizing") and not other.has("boost_until"):
+					other.boost_start = elapsed;other.boost_until = elapsed+Champions.PULSE;other.boost_rate = Champions.GALVANIZE_RATE
+		champion_pulse_next += Champions.PULSE
+
+## À la mort d'un champion : Scission (deux petits ennemis à 25 % de ses PV, sur sa route) et Vengeur (élan des voisins pendant 3 s).
+func _champion_death(champion: Dictionary, survivors: Array[Dictionary]) -> void:
+	if Champions.has_trait(champion,"split"):
+		for index in range(Champions.SPLIT_PARTS):
+			var part: Dictionary = make_enemy(Attackers.FIRST_EXTRA_ID+extra_enemies,Champions.SPLIT_TYPE,elapsed,faction,enemy_hp_percent)
+			_heroic_spawn(part,false)
+			extra_enemies += 1
+			if champion.has("route_id"): part.route_id = champion.route_id
+			part.max_hp = float(champion.max_hp)*Champions.SPLIT_FRACTION
+			part.hp = part.max_hp
+			var start: float = maxf(0.0,float(champion.distance)-index*Attackers.EMBER_SPACING)
+			part.distance = start
+			part.delay = -start/float(part.speed)
+			survivors.append(part)
+		event_log.append("%.9f scission %d" % [elapsed,champion.id])
+	if Champions.has_trait(champion,"avenger"):
+		for other in enemies+survivors: # ennemis encore présents, y compris ceux pas encore traités dans cet instant et les morceaux d'une Scission
+			if other.id == champion.id or float(other.hp) <= 0.0 or other.has("boost_until") or enemy_separation_squared(champion,other) > Champions.AVENGER_RADIUS*Champions.AVENGER_RADIUS: continue
+			other.boost_start = elapsed;other.boost_until = elapsed+Champions.AVENGER_SECONDS;other.boost_rate = Champions.AVENGER_RATE
+		event_log.append("%.9f vengeur %d" % [elapsed,champion.id])
 
 ## Crabe pilleur : vole de l'or en atteignant la forteresse, sans jamais rendre le trésor négatif ; la Herse l'en empêche.
 func _steal_gold(enemy: Dictionary) -> void:

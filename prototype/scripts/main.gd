@@ -149,8 +149,8 @@ var bonus_body: Panel
 var bonus_impacts: Array[Label] = []
 var bonus_impact_titles: Array[Label] = []
 var bonus_impact_scrollers: Array[ScrollContainer] = []
-var bonus_contexts: Array[String] = ["","","",""]
-var bonus_impact_keys: Array[String] = ["","","",""]
+var bonus_contexts: Array[String] = ["","","","","",""]
+var bonus_impact_keys: Array[String] = ["","","","","",""]
 var bonus_title: Label
 var bonus_subtitle: Label
 var bonus_names: Array[Label] = []
@@ -736,7 +736,7 @@ func _ready() -> void:
 			for argument in OS.get_cmdline_user_args():
 				if argument.begins_with("--capture-route-wave="):
 					model.wave = clampi(argument.trim_prefix("--capture-route-wave=").to_int(), 1, 10)
-					model.spawn_schedule = Model.Campaign.schedule(model.wave, model.wave_set_id)
+					model.spawn_schedule = Model.Campaign.schedule(model.wave, model.wave_set_id, model.extra_groups())
 					_update_interface()
 				if argument.begins_with("--capture-route-entry="):
 					set_process(false)
@@ -852,7 +852,20 @@ func _capture_campaign_menu(camp: int) -> void:
 	if variant == "blocked":
 		meta_profile.blocked = true;meta_profile.error = "Sauvegarde indisponible simulée pour le contrôle."
 	_open_campaign(camp,20 if variant == "future" else (mountain_number-1)/10+1 if mountain_preview else 1)
-	if mountain_preview: campaign_menu._select((mountain_number-1)%10)
+	# --capture-difficulty=1 : onglet de difficulté affiché (v0.257), avant un éventuel lancement « play ».
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--capture-difficulty="): campaign_menu._difficulty(clampi(argument.trim_prefix("--capture-difficulty=").to_int(),0,2))
+	# Difficulté supérieure (v0.259) : les missions qui précèdent celle de la variante sont aussi réussies dans cette difficulté, puis la mission est choisie.
+	if mountain_preview and campaign_menu.difficulty > 0:
+		for number in range(mountain_number if variant.ends_with("completed") else mountain_number-1,CampaignCatalogue.INFINITE_REQUIREMENT): # ouverture : 100 missions du Normal
+			var normal_run: int = meta_profile.begin_mission(camp,CampaignCatalogue.id_for(number+1),1,10,0)
+			meta_profile.credit_mission(normal_run,camp,10,true)
+		for number in range(1,mountain_number):
+			var heroic_run: int = meta_profile.begin_mission(camp,CampaignCatalogue.id_for(number,campaign_menu.difficulty),1,10,0)
+			meta_profile.credit_mission(heroic_run,camp,10,true)
+		campaign_menu._difficulty(campaign_menu.difficulty)
+		campaign_menu._chapter((mountain_number-1)/10+1);campaign_menu._select((mountain_number-1)%10)
+	if mountain_preview and campaign_menu.difficulty == 0: campaign_menu._select((mountain_number-1)%10)
 	if variant.begins_with("terrain") or variant == "locked2":
 		campaign_menu._select(clampi(int(variant.trim_prefix("terrain")),2,10)-1 if variant != "locked2" else 1)
 		campaign_menu.initial_focus().grab_focus()
@@ -875,6 +888,8 @@ func _capture_campaign_menu(camp: int) -> void:
 	print("CAMPAIGN_SNAPSHOT=",JSON.stringify({"mission_states":campaign_menu.nodes.map(func(node): return node.state),"chapter_visible":campaign_menu.chapter_in_view(),"start_label":campaign_menu.start_button.text,"preview_map":preview.get("id",""),"preview_slots":preview.get("slots",[]).size(),"preview_routes":paths.size(),"preview_segments":0 if paths.is_empty() else paths[0].size()-1,"variant":variant,"faction":camp,"isolated":meta_profile.path.is_empty(),"menu":campaign_menu.visible,"talents":meta_menu.visible,"chapter":campaign_menu.chapter,"selected":(campaign_menu.chapter-1)*10+campaign_menu.selected+1,"completed":status.get("completed",-1),"other_completed":other.get("completed",-1),"disabled":campaign_menu.start_button.disabled,"po":bank.resource,"xp":bank.xp,"nodes":campaign_menu.nodes.size(),"chapters":campaign_menu.chapter_buttons.size(),"fresh":model.gold == 150 and model.bonuses.is_empty() and model.defenders.all(func(unit): return unit.is_empty()),"choosing":choosing_faction}))
 	if mountain_preview and variant.ends_with("play"):
 		campaign_menu._launch()
+		for argument in OS.get_cmdline_user_args(): # --capture-seed=N : graine fixe de la partie (tirages des bonus et des champions), pour des captures reproductibles.
+			if argument.begins_with("--capture-seed="): model.rng.seed = argument.trim_prefix("--capture-seed=").to_int()
 		print("SLATE_MISSION=",JSON.stringify({"map":model.map_definition.id,"routes":model.routes.size(),"hp_percent":model.enemy_hp_percent,"mission":mission_definition.get("id",""),"faction":model.faction,"menu":campaign_menu.visible,"hp":model.fortress_hp,"gold":model.gold,"forecast":map_view.entry_forecast.size(),"active_profile_run":meta_run_id > 0}))
 		if variant.begins_with("marsh"): print("MARSH_SNAPSHOT=",JSON.stringify({"isolated":meta_profile.path.is_empty(),"map":model.map_definition.id,"decoration":model.map_definition.decoration,"scenery_count":map_view.terrain_details.size(),"affix_empty":model.combat_affix.is_empty(),"affix_visible":affix_label.visible}))
 		if model.combat_affix.get("id","") == "headwinds": print("HEADWINDS_SNAPSHOT=",JSON.stringify({"affix":model.combat_affix,"visible":affix_label.visible,"text":affix_label.text}))
@@ -1057,6 +1072,9 @@ func _sync_countdown() -> void:
 func _prepare_campaign_capture(state: String) -> void:
 	# Référence financée au budget normal ; même politique que test_campaign.gd.
 	model.rng.seed = 42
+	# --capture-heroic (v0.261, contrôle seulement) : partie à bonus héroïques du chapitre 20 (second choix aux vagues 4 et 8).
+	var heroic: bool = "--capture-heroic" in OS.get_cmdline_user_args()
+	if heroic: model.heroic_bonus_chapter = 20
 	model.buy(0,model.faction*3)
 	model.buy(1,model.faction*3+1)
 	selected = 0
@@ -1074,9 +1092,12 @@ func _prepare_campaign_capture(state: String) -> void:
 			model.advance(5)
 			return
 		model.advance(300)
-		if state == "bonus" and wave == model.bonus_waves()[0]: return
+		if state == "bonus" and wave == (Model.Campaign.HEROIC_OFFER_WAVES[0] if heroic else model.bonus_waves()[0]):
+			if heroic and model.phase == "bonus": model.choose_bonus(model.bonus_offer[0]) # second choix héroïque affiché
+			return
 		if model.phase == "defeat": return
-		if model.phase == "bonus": model.choose_bonus(model.bonus_offer[0])
+		for _choice in range(3):
+			if model.phase == "bonus": model.choose_bonus(model.bonus_offer[0])
 		if (state == "forecast" and wave == 8) or (state == "forecast_boss" and wave == 9): return
 		if state == "overview" and wave == 9:
 			overview_open = true
@@ -1355,7 +1376,7 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 	if choosing_faction or pending_slot >= 0 or overview_open or summary_open or model.phase not in ["preparation","finished"]: return
 	var number: int = model.wave+1 if model.phase == "finished" else model.wave
 	if number < 1 or number > Model.Campaign.WAVES.size(): return
-	var key: String = JSON.stringify([number,model.faction,model.enemy_hp_percent,model.wave_set_id,model.routes.map(func(route: Dictionary):return route.id)])
+	var key: String = JSON.stringify([number,model.faction,model.enemy_hp_percent,model.wave_set_id,model.extra_groups(),model.recalled_affix,model.routes.map(func(route: Dictionary):return route.id)])
 	if forecast_wave != number or forecast_key != key:
 		forecast_wave = number
 		forecast_key = key
@@ -1536,7 +1557,8 @@ func _build_run_summary(screen: Control) -> void:
 
 func _summary_mission_caption() -> String:
 	var number: int = CampaignCatalogue.number_for(mission_definition.get("id",""))
-	return "Mission %d · %s" % [number,model.map_definition.title] if number > 0 else model.map_definition.title
+	var level: String = " · "+CampaignCatalogue.DIFFICULTY_NAMES[model.difficulty] if model.difficulty > 0 else "" # difficulté de campagne (v0.257)
+	return ("Mission %d · %s" % [number,model.map_definition.title] if number > 0 else model.map_definition.title)+level
 
 func _set_summary_tab(index: int) -> void:
 	if not summary_open or index not in [0,1,2,3] or (index == 3 and not _run_finished()): return
@@ -1815,7 +1837,7 @@ func _update_enemy_inspector() -> void:
 		map_view.inspected_enemy_id = id
 		enemy_inspector.visible = true
 		enemy_prompt.visible = false
-		enemy_name.text = Model.Enemies.for_profile(enemy.type,model.faction).name + (" · BOSS" if enemy.type == 7 else "")
+		enemy_name.text = Model.Enemies.for_profile(enemy.type,model.faction).name + (" · BOSS" if enemy.type == 7 else " · CHAMPION" if enemy.get("champion",false) else "")
 		enemy_health.text = _enemy_health_text(enemy)
 		enemy_health_bar.max_value = enemy.max_hp
 		enemy_health_bar.value = enemy.hp
@@ -1848,6 +1870,13 @@ func _update_enemy_inspector() -> void:
 		else:
 			enemy_status.text = origin + (" · Malédiction active" if cursed else " · Lecture sans pause")
 		enemy_status.add_theme_color_override("font_color",Color("d3afe4") if cursed else Color("aabbb0"))
+		enemy_status.tooltip_text = ""
+		if enemy.get("champion",false): # Champion mutant (v0.258) : traits en clair, règles au survol.
+			var names: Array[String] = []
+			for id_trait in enemy.get("traits",[]): names.append(Model.Champions.NAMES.get(id_trait,id_trait))
+			enemy_status.text = "Champion · " + " · ".join(names) + (" · Maudit" if cursed else "")
+			enemy_status.tooltip_text = Model.Champions.describe(enemy.get("traits",[]))
+			enemy_status.add_theme_color_override("font_color",Color("e5c779"))
 		return
 
 func _build_faction_selector(screen: Control) -> void:
@@ -2092,12 +2121,20 @@ func _meta_closed() -> void:
 func _launch_campaign_mission(id: String) -> void:
 	if not choosing_faction or not campaign_menu.visible or meta_menu.visible or meta_profile == null or meta_profile.blocked: return
 	var candidate: Dictionary = CampaignCatalogue.runtime(id)
-	if candidate.is_empty() or not CampaignCatalogue.unlocked(CampaignCatalogue.number_for(id),meta_profile.campaign_status(campaign_menu.faction)): return
+	var difficulty: int = CampaignCatalogue.difficulty_for(id)
+	if candidate.is_empty() or not CampaignCatalogue.difficulty_open(difficulty,meta_profile.campaign_statuses(campaign_menu.faction)) or not CampaignCatalogue.unlocked(CampaignCatalogue.number_for(id),meta_profile.campaign_status(campaign_menu.faction,difficulty)): return
 	var definition: Dictionary = Model.Maps.for_id(candidate.map_id)
 	if definition.is_empty(): return
 	var prepared = Model.new(true,definition)
-	if not prepared.map_error.is_empty() or not prepared.configure_enemy_hp(CampaignCatalogue.faction_hp_percent(CampaignCatalogue.number_for(id),campaign_menu.faction)) or not prepared.configure_wave_set(candidate.get("wave_set_id","ford")): return
+	if not prepared.map_error.is_empty() or not prepared.configure_enemy_hp(CampaignCatalogue.faction_hp_percent(CampaignCatalogue.number_for(id),campaign_menu.faction,difficulty)) or not prepared.configure_wave_set(candidate.get("wave_set_id","ford")): return
+	if not prepared.configure_difficulty(difficulty): return
+	if difficulty > 0 and not prepared.configure_champions((CampaignCatalogue.number_for(id)-1)/CampaignCatalogue.CHAPTER_SIZE+1): return # champions mutants (v0.258)
+	if difficulty > 0 and not prepared.configure_heroic_bonuses((CampaignCatalogue.number_for(id)-1)/CampaignCatalogue.CHAPTER_SIZE+1): return # bonus héroïques (v0.260)
 	if not prepared.configure_combat_affix(candidate.get("combat_affix",{})): return
+	if not prepared.configure_wave_reinforcements(CampaignCatalogue.wave_reinforcements(CampaignCatalogue.number_for(id),campaign_menu.faction)): return
+	# Cumul de l'Héroïque (v0.259) : ancien affixe décalé de 6 s et anciens attaquants, fixés par mission.
+	if not prepared.configure_recalled_affix(CampaignCatalogue.recalled_affix(CampaignCatalogue.number_for(id),difficulty)): return
+	if not prepared.configure_recalled_attackers(CampaignCatalogue.recalled_attackers(CampaignCatalogue.number_for(id),difficulty)): return
 	mission_definition = candidate
 	_choose_faction(campaign_menu.faction,prepared)
 	if choosing_faction:
@@ -2120,7 +2157,7 @@ func _choose_faction(choice: int, replacement: RefCounted = null) -> void:
 			_update_interface();return
 	if replacement != null:
 		model = replacement;map_view.model = model
-		map_caption.text = model.map_definition.title.to_upper()
+		map_caption.text = model.map_definition.title.to_upper()+(" · "+CampaignCatalogue.DIFFICULTY_NAMES[model.difficulty].to_upper() if model.difficulty > 0 else "")
 		get_window().title = "%s · v%s" % ["For the Fortress! — "+model.map_definition.title,ProjectSettings.get_setting("application/config/version")]
 	if meta_profile != null: model.meta_ranks = prepared_ranks
 	if model.select_faction(choice):
@@ -2514,8 +2551,8 @@ func _reset() -> void:
 	purchase_quiet_rect = Rect2()
 	breach_remaining = 0.0
 	map_view.breach_feedback = {}
-	bonus_contexts.assign(["","","",""])
-	bonus_impact_keys.assign(["","","",""])
+	bonus_contexts.assign(["","","","","",""])
+	bonus_impact_keys.assign(["","","","","",""])
 	bonus_detail_index = -1
 	bonus_view_context = ""
 	for scroll in bonus_impact_scrollers: scroll.scroll_vertical = 0
@@ -2691,7 +2728,14 @@ func _combat_tally_text() -> String:
 func _update_interface() -> void:
 	affix_label.text = model.affix_description()
 	affix_label.tooltip_text = model.affix_tooltip()
-	affix_label.visible = not choosing_faction and not model.combat_affix.is_empty()
+	if not model.recalled_affix.is_empty(): # Affixe rappelé de l'Héroïque (v0.259) : noms courts sur la ligne, règles complètes au survol.
+		var recalled_name: String = str(CampaignCatalogue.AFFIX_NAMES.get(str(model.recalled_affix.id),""))
+		affix_label.text = ("%s · rappel : %s" % [CampaignCatalogue.AFFIX_NAMES.get(str(model.combat_affix.get("id","")),""),recalled_name]) if not model.combat_affix.is_empty() else "Rappel : " + model.describe_affix(model.recalled_affix)
+		affix_label.tooltip_text = (model.affix_tooltip()+"\n\n" if not model.combat_affix.is_empty() else "")+"Rappel d'un biome déjà traversé, décalé de 6 s : "+model.affix_rule(model.recalled_affix)
+		if model.active_recalled_affix().is_empty(): # Sceau des anciens (v0.260)
+			affix_label.text += " (scellé)"
+			affix_label.tooltip_text += "\nSceau des anciens : cet affixe rappelé n'a plus d'effet."
+	affix_label.visible = not choosing_faction and not (model.combat_affix.is_empty() and model.recalled_affix.is_empty())
 	_refresh_loadout_label()
 	_refresh_home_progress()
 	_refresh_purchase_quiet(get_global_mouse_position())
@@ -2751,7 +2795,7 @@ func _update_interface() -> void:
 	countdown_fill.bg_color = Color("77968e") if _countdown_paused() else Color("e49a7b") if countdown_remaining <= WAVE_COUNTDOWN_NOTICE_SECONDS else Color("d0b874")
 	var preview_wave: int = mini(10, model.wave+1 if model.phase == "finished" else model.wave)
 	var preview: Array[String] = []
-	for group in Model.Campaign.waves_for(model.wave_set_id)[preview_wave-1]:
+	for group in Model.Campaign.groups_for(preview_wave,model.wave_set_id,model.extra_groups()):
 		preview.append("%d %s · %s" % [group[1],Model.Enemies.for_profile(group[0],model.faction).name,"ennemi unique" if group[1] == 1 else "intervalle %s s" % _number(group[2])])
 	start_button.tooltip_text = "Vague %d\n%s\n4 s entre la dernière apparition d’un groupe et la première du suivant.\nHoraires et intervalles à vitesse ×1 ; divisés par 2 en ×2 et par 10 en ×10 debug." % [preview_wave,"\n".join(preview)]
 	if countdown_remaining >= 0.0:
@@ -2771,7 +2815,7 @@ func _update_interface() -> void:
 		"defeat": status_label.text = "Forteresse détruite\nRelancez un nouvel essai"
 	if countdown_remaining >= 0.0:
 		status_label.text = "Vague %d terminée\n%s" % [model.wave,"Décompte suspendu" if _countdown_paused() else "Préparation : %d s" % ceili(countdown_remaining)]
-	bonus_summary_button.text = "Bonus acquis · %d/%d" % [model.bonuses.size(),model.bonus_waves().size()]
+	bonus_summary_button.text = "Bonus acquis · %d/%d" % [model.bonuses.size(),model.max_bonuses()]
 	bonus_summary_button.disabled = modal
 	_update_bonus_panel()
 	tally_label.text = _combat_tally_text()
@@ -3009,8 +3053,8 @@ func _build_bonus_selector(screen: Control) -> void:
 	bonus_title = _label(panel,"",Vector2(28,24),Vector2(1024,40),26,Color("e0dbbf"))
 	bonus_subtitle = _label(panel,"",Vector2(28,78),Vector2(1024,46),15,Color("aabbb0"))
 	bonus_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# Quatre emplacements : trois offres au choix, jusqu'à quatre bonus acquis (quatre choix par partie depuis la v0.232).
-	for index in range(4):
+	# Six emplacements : trois offres au choix, jusqu'à six bonus acquis (quatre choix par partie depuis la v0.232, plus deux choix héroïques en Héroïque depuis la v0.261).
+	for index in range(6):
 		var x: int = 28+index*348
 		bonus_cards.append(_panel(panel,Rect2(x,126,328,464)))
 		bonus_names.append(_label(panel,"",Vector2(x,148),Vector2(328,54),18,Color("e0dbbf")))
@@ -3070,12 +3114,12 @@ func _close_bonus_details() -> void:
 		bonus_detail_buttons[previous].grab_focus()
 
 ## Couleurs des raretés de bonus (habillage fonctionnel de prototype, à confirmer) : rare bleu, épique violet.
-const BONUS_RARITY_COLORS: Dictionary = {"rare":Color("8fb8e8"),"epic":Color("d6a6f0")}
+const BONUS_RARITY_COLORS: Dictionary = {"rare":Color("8fb8e8"),"epic":Color("d6a6f0"),"heroic":Color("f2a65a")} # héroïque : ambre (v0.260), habillage de prototype
 
 func _reroll_bonus() -> void:
 	if model.phase != "bonus" or bonus_detail_index >= 0: return
 	if model.reroll_bonus():
-		bonus_impact_keys.assign(["","","",""])
+		bonus_impact_keys.assign(["","","","","",""])
 		_update_interface()
 
 func _choose_bonus(index: int) -> void:
@@ -3100,43 +3144,48 @@ func _update_bonus_panel() -> void:
 	var detailed: bool = bonus_detail_index >= 0 and bonus_detail_index < entries.size()
 	bonus_body.position.y = 95 if choosing or detailed else 166
 	bonus_body.size.y = 610 if choosing or detailed else 468
-	bonus_title.text = Model.Campaign.BONUSES[entries[bonus_detail_index]].name if detailed else "Choisissez un bonus" if choosing else "Vos bonus de partie"
+	bonus_title.text = Model.Campaign.BONUSES[entries[bonus_detail_index]].name if detailed else ("Choisissez un bonus héroïque" if model.heroic_choice else "Choisissez un bonus") if choosing else "Vos bonus de partie"
 	bonus_subtitle.text = "Règle complète et effet sur votre défense." if detailed and choosing else "Ce bonus reste actif pour cette partie." if detailed else "Vague %d terminée · Prenez votre temps. Après le choix : 30 s de préparation." % model.wave if choosing else "Aucun bonus acquis." if entries.is_empty() else "Actifs jusqu’à la fin de cette partie."
 	# Le choix suspend le combat ; recalculer uniquement si une donnée d’aperçu change.
 	var impact_key: String = JSON.stringify([model.faction,model.wave,model.bonus_offer,model.bonuses,model.defenders,model.gold,model.fortress_hp,model.max_hp,model.synergies_enabled]) if choosing else ""
-	# Quatre bonus acquis : cartes plus étroites pour tenir sur une ligne ; sinon trois colonnes.
-	var four_columns: bool = not choosing and entries.size() > 3
+	# Quatre bonus acquis : cartes plus étroites pour tenir sur une ligne ; cinq ou six (Héroïque, v0.261) : deux rangées de trois ; sinon trois colonnes.
+	var two_rows: bool = not choosing and entries.size() > 4
+	var four_columns: bool = not choosing and entries.size() == 4
 	var step: int = 262 if four_columns else 348
 	var card_width: int = 246 if four_columns else 328
-	for index in range(4):
-		var x: int = 28+index*step
+	if two_rows:
+		bonus_body.position.y = 95
+		bonus_body.size.y = 610
+	for index in range(6):
+		var x: int = 28+(index%3 if two_rows else index)*step
+		var dy: int = (index/3)*246 if two_rows else 0
 		var inner: int = card_width-36
 		var listed: bool = index < entries.size() and not detailed
 		var selected_detail: bool = detailed and index == bonus_detail_index
 		bonus_cards[index].visible = listed
-		bonus_cards[index].position.x = x
-		bonus_cards[index].size = Vector2(card_width,464 if choosing else 250)
+		bonus_cards[index].position = Vector2(x,126+dy)
+		bonus_cards[index].size = Vector2(card_width,464 if choosing else 236 if two_rows else 250)
 		bonus_names[index].visible = listed
-		bonus_names[index].position = Vector2(x+18,148)
+		bonus_names[index].position = Vector2(x+18,148+dy)
 		bonus_names[index].size = Vector2(inner,56)
 		bonus_names[index].add_theme_font_size_override("font_size",20)
 		var rarity: String = Model.Campaign.bonus_rarity(entries[index]) if index < entries.size() else ""
 		bonus_names[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
-		bonus_rarity_labels[index].visible = listed and rarity in ["rare","epic"]
-		bonus_rarity_labels[index].text = {"rare":"Rare","epic":"Épique"}.get(rarity,"")
+		bonus_rarity_labels[index].visible = listed and rarity in ["rare","epic","heroic"]
+		bonus_rarity_labels[index].text = {"rare":"Rare","epic":"Épique","heroic":"Héroïque"}.get(rarity,"")
 		bonus_rarity_labels[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
-		bonus_rarity_labels[index].position = Vector2(x+card_width-118,131)
+		bonus_rarity_labels[index].position = Vector2(x+card_width-118,131+dy)
 		bonus_effects[index].visible = listed
-		bonus_effects[index].position = Vector2(x+18,218 if choosing else 206)
+		bonus_effects[index].position = Vector2(x+18,(218 if choosing else 200 if two_rows else 206)+dy)
 		bonus_effects[index].size = Vector2(inner,78 if choosing else 60)
 		bonus_effects[index].add_theme_font_size_override("font_size",25 if choosing else 17 if four_columns else 19)
 		bonus_scopes[index].visible = listed
-		bonus_scopes[index].position = Vector2(x+18,310 if choosing else 274)
+		bonus_scopes[index].position = Vector2(x+18,(310 if choosing else 264 if two_rows else 274)+dy)
 		bonus_scopes[index].size = Vector2(inner,60 if choosing else 48)
 		bonus_notes[index].visible = listed and choosing
 		bonus_notes[index].position.x = x+18
 		bonus_detail_buttons[index].visible = listed
-		bonus_detail_buttons[index].position = Vector2(x+18,468 if choosing else 330)
+		bonus_detail_buttons[index].position = Vector2(x+18,468 if choosing else (324 if two_rows else 330)+dy)
 		bonus_detail_buttons[index].size.x = inner
 		bonus_descriptions[index].visible = selected_detail
 		bonus_descriptions[index].position = Vector2(28,96)
@@ -3171,6 +3220,7 @@ func _update_bonus_panel() -> void:
 			elif not choosing:
 				bonus_impacts[index].text = card.scope+"\n\n"+_bonus_audience_text(entries[index])+"\n"+card.note
 	bonus_close.visible = not choosing and not detailed
+	bonus_close.position = Vector2(784,26) if two_rows else Vector2(442,408)
 	bonus_details_back.visible = detailed
 	var rerolls: int = model.rerolls_available()
 	bonus_reroll.visible = choosing and not detailed and model.rules_v232 and model.rules_v233
@@ -3216,7 +3266,7 @@ func _bonus_card_content(code: int) -> Dictionary:
 	var alliance: bool = model.faction == 0
 	match code:
 		0: return {"effect":"+10 % à tous les dégâts","scope":"Tous vos défenseurs.","note":"Actuels et futurs."}
-		1: return {"effect":"Tirs 12 % plus rapides","scope":"Tous vos défenseurs." if alliance else "Tous sauf les chamans.","note":"Spécialisations incluses."}
+		1: return {"effect":"Tirs 8 % plus rapides","scope":"Tous vos défenseurs." if alliance else "Tous sauf les chamans.","note":"Spécialisations incluses."}
 		2: return {"effect":"Portée +0,5","scope":"Tous vos défenseurs.","note":"Le cercle d’attaque s’agrandit."}
 		3: return {"effect":"Dégâts d’explosion +20 %" if alliance else "Dégâts rebonds et\nexplosions +20 %","scope":"Vos mages." if alliance else "Trolls et gobelins, alternatives incluses.","note":"Tirs directs inchangés."}
 		4: return {"effect":"Rayon d’explosion +0,2" if alliance else "Explosions / rebonds\n+0,2 de distance","scope":"Vos mages." if alliance else "Trolls et gobelins, alternatives incluses.","note":"Maximum de cibles inchangé."}

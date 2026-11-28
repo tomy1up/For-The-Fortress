@@ -1,5 +1,35 @@
 # For the Fortress!
 
+**Prototype v0.263**. Héroïque : toujours plus de PV ennemis que le Normal, au moins + 5 % (149 réglages relevés aux chapitres 10 à 20). [Notes](design/essais/v0263_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.263).
+
+**Prototype v0.262**. Héroïque calibré mission par mission : la meilleure composition d'un joueur avisé finit avec 40 à 70 % de ses PV de forteresse (386 réglages sur 400) ; premiers chapitres plus durs, derniers chapitres enfin jouables. [Notes](design/essais/v0262_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.262).
+
+**Prototype v0.261**. Héroïque : bonus héroïques renforcés, avec un second choix entre deux bonus héroïques aux vagues 4 et 8, en plus du choix ordinaire. [Notes](design/essais/v0261_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.261).
+
+**Prototype v0.260**. Héroïque : quinze bonus héroïques, une carte aux choix des vagues 4 et 8, débloqués au fil des chapitres (Héros du rempart, Hiver éternel, Pacte de sang…). [Notes](design/essais/v0260_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.260).
+
+**Prototype v0.259**. Héroïque : à partir du chapitre 3, chaque mission rappelle un ancien attaquant ou un ancien affixe d'un biome déjà traversé, deux à partir du chapitre 11. [Notes](design/essais/v0259_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.259).
+
+**Prototype v0.258**. Héroïque : un champion mutant par vague à partir de la vague 3, avec douze traits introduits au fil des chapitres (Hâte, Bouclier, Régénération, Colosse, Scission…). [Notes](design/essais/v0258_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.258).
+
+**Prototype v0.257**. Socle des difficultés : onglets Normal, Héroïque et Mythique ; l'Héroïque s'ouvre après les 100 premières missions du Normal et se joue sur les mêmes missions, plus dures. [Notes](design/essais/v0257_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.257).
+
+**Prototype v0.256**. Derniers réglages : cinq missions de plus reçoivent des renforts de vague, et 391 réglages sur 398 sont dans la cible de difficulté. [Notes](design/essais/v0256_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.256).
+
+**Prototype v0.255**. L'armée de référence des tests choisit ses bonus en joueur avisé, et 21 missions de la Horde retrouvent leur difficulté ; 386 réglages sur 398 dans la cible. [Notes](design/essais/v0255_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.255).
+
+**Prototype v0.254**. Bonus rééquilibrés : quatre bonus trop forts baissés, six bonus faibles relevés (Chausse-trappes et Temps suspendu ralentissent au premier tir reçu), 62 missions recalées. [Notes](design/essais/v0254_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.254).
+
+**Prototype v0.253**. Offres de bonus utiles : une carte sans effet sur vos défenseurs est remplacée par un bonus utile, et 57 missions de l'Alliance sont recalées. [Notes](design/essais/v0253_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.253).
+
+**Prototype v0.252**. Renforts de vague : dix-huit missions trop faciles reçoivent des groupes d'ennemis en plus, et 392 réglages sur 398 sont dans la cible de difficulté. [Notes](design/essais/v0252_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.252).
+
+**Prototype v0.251**. Ours mieux espacés après l'Éboulement : sur les mines à une seule entrée, les ennemis retenus ressortent à 0,6 s d'écart, et deux réglages sont recalés. [Notes](design/essais/v0251_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.251).
+
+**Prototype v0.250**. Crue et Vapeurs toxiques dessinées : l'eau monte sur les routes du Gué, les bassins du Marais fument jusqu'au pied des défenseurs. [Notes](design/essais/v0250_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.250).
+
+**Prototype v0.249**. Éboulement et Drain d'âmes dessinés : chute et dégagement des rochers dans les mines, volutes et âmes qui soignent les ennemis dans la Nécropole. [Notes](design/essais/v0249_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.249).
+
 **Prototype v0.248**. Trois missions de la Horde durcies (34, 37 et 64) : 374 réglages sur 398 sont désormais dans la cible de difficulté. [Notes](design/essais/v0248_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.248).
 
 **Prototype v0.247**. La Tortue gardienne et l'Ours sauvage marchent enfin : 60 images par foulée et une inclinaison de 13,3° sur la pente du chemin. [Notes](design/essais/v0247_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.247).

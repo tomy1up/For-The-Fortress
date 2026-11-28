@@ -81,6 +81,52 @@ static func rules_v233_for(version: String) -> bool:
 	if parts.size() < 2 or parts[0] != "0" or not parts[1].is_valid_int(): return true
 	return int(parts[1]) >= 233
 
+## Offres utiles (v0.253) : les rapports plus anciens tiraient leurs offres parmi tous les bonus non pris.
+static func rules_v253_for(version: String) -> bool:
+	return _minor_version(version) >= 253
+
+## Textes des bonus rééquilibrés en v0.254, tels qu'ils étaient enregistrés dans les rapports plus anciens (par faction : Alliance, Horde).
+const BONUS_TEXTS_V253 := {
+	1:["+12 % de fréquence d’attaque : archer elfe, rôdeur elfe, arbalétrier nain, mousquetaire nain et mage humain. Spécialisations incluses.", "+12 % de fréquence d’attaque : lanceur de haches troll, traqueur troll, sapeur gobelin, grenadier gobelin, Brûleur de cendres et Chaman des marais. Le chaman orc de base et ses spécialisations sont exclus."],
+	19:["+30 % à tous les dégâts, mais −4 PV maximum de forteresse (PV actuels réduits d’autant, jamais sous 1).", "+30 % à tous les dégâts, mais −4 PV maximum de forteresse (PV actuels réduits d’autant, jamais sous 1)."],
+	20:["+25 % de fréquence d’attaque pour tous les défenseurs, mais −0,5 de portée.", "+25 % de fréquence d’attaque pour tous les défenseurs, mais −0,5 de portée."],
+	22:["−25 % au prix des achats futurs, mais +15 % au prix des améliorations et spécialisations futures. Arrondi supérieur.", "−25 % au prix des achats futurs, mais +15 % au prix des améliorations et spécialisations futures. Arrondi supérieur."],
+	23:["+8 PV actuels et maximum de forteresse, mais −10 % à tous les dégâts.", "+8 PV actuels et maximum de forteresse, mais −10 % à tous les dégâts."],
+	24:["+30 % aux dégâts des défenseurs de niveau 3 ou 4, mais −10 % à ceux des défenseurs de niveau 1 ou 2.", "+30 % aux dégâts des défenseurs de niveau 3 ou 4, mais −10 % à ceux des défenseurs de niveau 1 ou 2."],
+	36:["+20 % à tous les dégâts et +10 % de fréquence d’attaque pour tous les défenseurs.", "+20 % à tous les dégâts et +10 % de fréquence d’attaque pour tous les défenseurs."],
+	38:["La brûlure du Pyromancien humain et de vos autres unités à dégâts sur la durée frappe trois fois au lieu de deux.", "Les malédictions du chaman orc, du Brûleur de cendres et de vos autres unités à dégâts sur la durée frappent trois fois au lieu de deux."],
+	39:["Chaque ennemi est ralenti pendant 2 s à son apparition (vitesse ×0,6).", "Chaque ennemi est ralenti pendant 2 s à son apparition (vitesse ×0,6)."],
+	59:["Chaque ennemi est ralenti pendant 4 s à son apparition (vitesse ×0,6), et vos ralentissements durent 50 % de plus.", "Chaque ennemi est ralenti pendant 4 s à son apparition (vitesse ×0,6), et vos ralentissements durent 50 % de plus."]
+}
+
+## Bonus héroïques renforcés en v0.261 : textes de la v0.260 (identiques pour les deux factions) et règle de la carte de remplacement.
+const BONUS_TEXTS_V260 := {
+	60:["+60 % à tous les dégâts contre les champions mutants et le boss.","+60 % à tous les dégâts contre les champions mutants et le boss."],
+	61:["Chaque champion mutant éliminé rapporte 30 or de plus, en plus de son or doublé.","Chaque champion mutant éliminé rapporte 30 or de plus, en plus de son or doublé."],
+	63:["L'affixe rappelé de l'Héroïque n'a plus d'effet, et les attaquants rappelés ont 40 % de PV en moins.","L'affixe rappelé de l'Héroïque n'a plus d'effet, et les attaquants rappelés ont 40 % de PV en moins."],
+	64:["Tous les ennemis avancent 20 % moins vite.","Tous les ennemis avancent 20 % moins vite."],
+	65:["Chaque ennemi éliminé explose et inflige 25 % de ses PV maximum aux ennemis à 1,2 case ou moins ; les explosions peuvent s'enchaîner.","Chaque ennemi éliminé explose et inflige 25 % de ses PV maximum aux ennemis à 1,2 case ou moins ; les explosions peuvent s'enchaîner."],
+	67:["+50 % à tous les dégâts si tous vos défenseurs sont de la même famille, spécialisations comprises.","+50 % à tous les dégâts si tous vos défenseurs sont de la même famille, spécialisations comprises."],
+	68:["+10 % à tous les dégâts par défenseur déployé, jusqu'à +60 % avec six.","+10 % à tous les dégâts par défenseur déployé, jusqu'à +60 % avec six."],
+	69:["Vos dégâts ignorent les boucliers (Cor d'alarme, champions Bouclier) et le trait Blindé, et font +25 % contre les ennemis lourds.","Vos dégâts ignorent les boucliers (Cor d'alarme, champions Bouclier) et le trait Blindé, et font +25 % contre les ennemis lourds."],
+	70:["Les trois premiers ennemis qui atteignent la forteresse à chaque vague ne lui infligent aucun dégât.","Les trois premiers ennemis qui atteignent la forteresse à chaque vague ne lui infligent aucun dégât."],
+	71:["+60 % à tous les dégâts, mais la forteresse perd 1 PV maximum à la fin de chaque vague gagnée (jamais sous 1).","+60 % à tous les dégâts, mais la forteresse perd 1 PV maximum à la fin de chaque vague gagnée (jamais sous 1)."],
+	72:["−40 % au prix des améliorations et des spécialisations futures. Arrondi supérieur.","−40 % au prix des améliorations et des spécialisations futures. Arrondi supérieur."],
+	73:["Les malédictions infligent +50 %, et quand un ennemi maudit meurt, sa malédiction passe entière à l'ennemi le plus proche, à 2 cases ou moins.","Les malédictions infligent +50 %, et quand un ennemi maudit meurt, sa malédiction passe entière à l'ennemi le plus proche, à 2 cases ou moins."],
+	74:["+100 % à tous les dégâts contre les ennemis qui ont parcouru plus de 80 % de leur route.","+100 % à tous les dégâts contre les ennemis qui ont parcouru plus de 80 % de leur route."]
+}
+
+static func rules_v261_for(version: String) -> bool:
+	return _minor_version(version) >= 261
+
+## Bonus rééquilibrés (v0.254) : les rapports plus anciens gardent les anciennes valeurs.
+static func rules_v254_for(version: String) -> bool:
+	return _minor_version(version) >= 254
+
+## Écart de sortie après un Éboulement sur une carte à une seule entrée : 0,6 s depuis la v0.251, 0,3 s avant.
+static func rockfall_hold_gap_for(version: String) -> float:
+	return Model.ROCKFALL_HOLD_GAP if _minor_version(version) >= 251 else Model.ROCKFALL_HOLD_GAP_V244
+
 static func verify(data: Variant) -> Dictionary:
 	if not data is Dictionary: return _fail("Le rapport doit être un objet JSON.")
 	if data.get("schema_version") != 2: return _fail("Seuls les rapports au format 2 sont pris en charge.")
@@ -100,12 +146,28 @@ static func verify(data: Variant) -> Dictionary:
 	model.rules_v222 = rules_v222_for(data.game_version)
 	model.rules_v232 = rules_v232_for(data.game_version)
 	model.rules_v233 = rules_v233_for(data.game_version)
+	model.rockfall_hold_gap = rockfall_hold_gap_for(data.game_version)
+	model.rules_v253 = rules_v253_for(data.game_version)
+	model.rules_v254 = rules_v254_for(data.game_version)
+	model.rules_v261 = rules_v261_for(data.game_version)
 	model.talent_rules = talent_rules_for(data.game_version) # Chaque rapport garde les valeurs de talents de sa version.
 	if data.has("combat_affix") and not model.configure_combat_affix(data.combat_affix): return _fail("Affixe de combat invalide.")
 	if not model.routes.is_empty():
 		if not model.configure_route_target_policy(data.get("route_target_policy","remaining_distance")): return _fail("Règle de ciblage multitrajet invalide.")
 	elif data.has("route_target_policy"): return _fail("Règle multitrajet sans réseau de routes.")
 	if data.has("wave_set_id") and not model.configure_wave_set(data.wave_set_id): return _fail("Rencontres de mission invalides.")
+	if data.has("difficulty"): # Difficulté de campagne depuis la v0.257 seulement.
+		if _minor_version(str(data.get("game_version",""))) < 257 or not model.configure_difficulty(data.difficulty): return _fail("Difficulté de campagne invalide.")
+	if data.has("champion_chapter"): # Champions mutants depuis la v0.258 seulement.
+		if _minor_version(str(data.get("game_version",""))) < 258 or not model.configure_champions(data.champion_chapter): return _fail("Champions invalides.")
+	if data.has("wave_reinforcements"): # Renforts de mission depuis la v0.252 seulement.
+		if _minor_version(str(data.get("game_version",""))) < 252 or not model.configure_wave_reinforcements(data.wave_reinforcements): return _fail("Renforts de mission invalides.")
+	if data.has("heroic_bonus_chapter"): # Bonus héroïques depuis la v0.260 seulement.
+		if _minor_version(str(data.get("game_version",""))) < 260 or not model.configure_heroic_bonuses(data.heroic_bonus_chapter): return _fail("Bonus héroïques invalides.")
+	if data.has("recalled_affix"): # Cumul de l'Héroïque depuis la v0.259 seulement.
+		if _minor_version(str(data.get("game_version",""))) < 259 or not model.configure_recalled_affix(data.recalled_affix): return _fail("Rappels invalides.")
+	if data.has("recalled_attackers"):
+		if _minor_version(str(data.get("game_version",""))) < 259 or not model.configure_recalled_attackers(data.recalled_attackers): return _fail("Rappels invalides.")
 	if data.has("auxiliary_type") and not model.configure_auxiliary(data.auxiliary_type): return _fail("Alternative de boutique invalide.")
 	if data.has("auxiliary_base_cost"):
 		if not model.configure_auxiliary_cost(data.auxiliary_base_cost): return _fail("Coût historique d’alternative invalide.")
@@ -152,6 +214,14 @@ static func verify(data: Variant) -> Dictionary:
 		# Avant la v0.176, Gueule-de-Vase s'appelait « Noyé » dans le catalogue des ennemis.
 		for item in observed.enemy_catalog:
 			if item.id == "enemy.neutral.drowned": item.name = "Noyé"
+	if _minor_version(str(data.get("game_version",""))) < 254:
+		# v0.254 : dix bonus ont changé de valeur et de texte ; les rapports plus anciens gardent leur texte d'origine.
+		for bonus in observed.bonuses:
+			if BONUS_TEXTS_V253.has(int(bonus.index)): bonus.description = BONUS_TEXTS_V253[int(bonus.index)][model.faction]
+	if _minor_version(str(data.get("game_version",""))) < 261:
+		# v0.261 : treize bonus héroïques renforcés ; les rapports de la v0.260 gardent leur texte d'origine.
+		for bonus in observed.bonuses:
+			if BONUS_TEXTS_V260.has(int(bonus.index)): bonus.description = BONUS_TEXTS_V260[int(bonus.index)][model.faction]
 	if not data.has("enemy_catalog"):
 		# Les rapports historiques gardent les noms de profils et le libellé R-12.
 		observed.boss_encounter.name = Model.ENEMY_TYPES[7].name

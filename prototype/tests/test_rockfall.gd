@@ -23,6 +23,7 @@ func run_checks() -> void:
 	verify_status()
 	verify_replay()
 	await verify_rendering()
+	verify_rockfall_transitions()
 	await verify_sheets()
 	await verify_single_entry()
 	verify_biome_affixes()
@@ -173,6 +174,27 @@ func verify_rendering() -> void:
 	view.free()
 	check(before != "","Dessin de l'avertissement et du blocage sans erreur")
 
+## Chute, tas et dégagement livrés par Codex (v0.249) : enchaînement sur l'âge du blocage, raccord sur l'image 0, réouverture inchangée.
+func verify_rockfall_transitions() -> void:
+	Library.clear_cache()
+	var spec: Dictionary = Library.spec_for("effect.rockfall")
+	check(not spec.is_empty() and int(spec.animations.spawn.frames) == 41 and is_equal_approx(float(spec.animations.spawn.duration),0.68) and int(spec.animations.death.frames) == 32 and is_equal_approx(float(spec.animations.death.duration),0.54),"Planches de chute et de dégagement chargées")
+	var at := func(age: float) -> Dictionary: return View.rockfall_sheet(spec,{"state":"active","remaining":5.0-age},5.0,3.0,12.0+age)
+	var index := func(sheet: Dictionary) -> int: return Library.frame_index(spec.animations[sheet.state],float(sheet.phase))
+	check(at.call(0.0).state == "spawn" and index.call(at.call(0.0)) == 0,"La chute commence dès l'activation")
+	check(at.call(0.679).state == "spawn" and index.call(at.call(0.679)) == 40,"La chute va jusqu'à sa dernière image")
+	check(at.call(0.681).state == "blocked" and index.call(at.call(0.681)) == 0,"Le tas reprend sur son image 0")
+	check(at.call(4.459).state == "blocked" and index.call(at.call(4.459)) == 23,"Le tas finit son dernier cycle sur sa dernière image")
+	check(at.call(4.461).state == "death" and index.call(at.call(4.461)) == 0,"Le dégagement part de l'image 0")
+	check(at.call(4.999).state == "death" and index.call(at.call(4.999)) == 31,"Le dégagement va jusqu'à sa dernière image")
+	check(View.rockfall_sheet(spec,{"state":"warning","remaining":1.5},5.0,3.0,10.5).state == "warning" and is_equal_approx(float(View.rockfall_sheet(spec,{"state":"warning","remaining":1.5},5.0,3.0,10.5).phase),0.5),"L'annonce suit sa progression")
+	var short: Dictionary = View.rockfall_sheet(spec,{"state":"active","remaining":0.5},1.0,1.0,12.5)
+	check(short.state == "blocked","Blocage trop court pour les transitions : le tas reste affiché")
+	var old: Dictionary = spec.duplicate(true);old.animations.erase("spawn");old.animations.erase("death")
+	check(View.rockfall_sheet(old,{"state":"active","remaining":4.9},5.0,3.0,12.1).state == "blocked","Sans transition : le tas reste affiché")
+	check(View.rockfall_sheet({},{"state":"active","remaining":4.0},5.0,3.0,13.0).is_empty(),"Sans planche : repli sur le repère provisoire")
+	Library.clear_cache()
+
 ## Habillage par planches (`effect.rockfall`) : accepté, dessiné sans modifier le jeu, repli sur le repère provisoire sans planche.
 func verify_sheets() -> void:
 	Library.clear_cache()
@@ -208,9 +230,13 @@ func verify_sheets() -> void:
 ## Éboulement sur une carte à une seule entrée (décision du porteur, 23 novembre 2026) : les ennemis attendent la fin du blocage, puis sortent groupés dans le même ordre.
 func verify_single_entry() -> void:
 	var expected: Array[float] = [0.0,1.0,17.0,25.0,25.3,25.6,25.9,26.2,30.0]
-	var held: Array[float] = Model.rockfall_held_times([0.0,1.0,17.0,18.0,19.0,24.9,25.0,26.0,30.0],18.0,7.0)
-	check(held.size() == expected.size() and range(held.size()).all(func(i: int) -> bool: return is_equal_approx(held[i],expected[i])),"Sorties retardées à la fin du blocage, espacées de 0,3 s, sans toucher aux apparitions hors blocage : %s" % str(held))
-	var chained: Array[float] = Model.rockfall_held_times([24.9,25.0,35.9,36.0,36.1],18.0,7.0)
+	var held: Array[float] = Model.rockfall_held_times([0.0,1.0,17.0,18.0,19.0,24.9,25.0,26.0,30.0],18.0,7.0,Model.ROCKFALL_HOLD_GAP_V244)
+	check(held.size() == expected.size() and range(held.size()).all(func(i: int) -> bool: return is_equal_approx(held[i],expected[i])),"Écart de 0,3 s (rapports d'avant la v0.251) : sorties retardées à la fin du blocage, sans toucher aux apparitions hors blocage : %s" % str(held))
+	var spaced: Array[float] = Model.rockfall_held_times([0.0,1.0,17.0,18.0,19.0,24.9,25.0,26.0,30.0],18.0,7.0)
+	var spaced_expected: Array[float] = [0.0,1.0,17.0,25.0,25.6,26.2,26.8,27.4,30.0]
+	check(is_equal_approx(Model.ROCKFALL_HOLD_GAP,0.6) and range(spaced.size()).all(func(i: int) -> bool: return is_equal_approx(spaced[i],spaced_expected[i])),"Depuis la v0.251, les ennemis retenus sortent à 0,6 s d'écart : %s" % str(spaced))
+	check(is_equal_approx(Replay.rockfall_hold_gap_for("0.250"),0.3) and is_equal_approx(Replay.rockfall_hold_gap_for("0.251"),0.6) and is_equal_approx(Model.new().rockfall_hold_gap,0.6),"Les rapports d'avant la v0.251 se rejouent avec l'écart de 0,3 s")
+	var chained: Array[float] = Model.rockfall_held_times([24.9,25.0,35.9,36.0,36.1],18.0,7.0,Model.ROCKFALL_HOLD_GAP_V244)
 	check(is_equal_approx(chained[0],25.0) and is_equal_approx(chained[1],25.3) and is_equal_approx(chained[2],35.9) and is_equal_approx(chained[3],43.0) and is_equal_approx(chained[4],43.3),"Chaque blocage retient ses propres apparitions")
 	for number in [121,122,125,128]:
 		var definition: Dictionary = Catalogue.definition(number)

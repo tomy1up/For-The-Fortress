@@ -44,18 +44,40 @@ func play(mission: int, faction: int, tree: int, types: Array, auxiliary: int = 
 		var before: float = float(m.enemy_hp_percent)*100.0/Catalogue.rebalance_percent(mission,played_faction)
 		m.enemy_hp_percent = int(round(before*float(OS.get_environment("HPMUL"))/100.0))
 	m.configure_combat_affix(catalogue.get("combat_affix",{}))
+	# HEROIC=hp : PV de l'Héroïque seuls ; HEROIC=champ : PV et champions mutants du chapitre (jeu v0.258) ; HEROIC=1 : Héroïque complet, rappels du cumul compris (v0.259).
+	var heroic: bool = OS.get_environment("HEROIC") in ["1","hp","champ"]
+	if heroic:
+		if OS.get_environment("HEROIC_HP") != "normal": m.enemy_hp_percent = Catalogue.faction_hp_percent(mission,faction,1) # HEROIC_HP=normal : contexte héroïque aux PV du Normal (notes des bonus héroïques, v0.260)
+		if OS.get_environment("HEROIC_COEF") != "": m.enemy_hp_percent = clampi(int(round(Catalogue.faction_hp_percent(mission,faction)*float(OS.get_environment("HEROIC_COEF"))/100.0)),100,Model.MAX_ENEMY_HP_PERCENT) # HEROIC_COEF=NNN : coefficient héroïque essayé (calibrage v0.262), en % des PV du Normal de la faction
+		m.configure_difficulty(1)
+		if OS.get_environment("HEROIC") in ["1","champ"]: m.configure_champions((mission-1)/Catalogue.CHAPTER_SIZE+1)
+	# REINFORCE="vague:type:quantité:intervalle;…" : renforts essayés à la place de ceux du catalogue (calibrage v0.252) ; REINFORCE=none : aucun renfort.
+	m.configure_wave_reinforcements(Catalogue.wave_reinforcements(mission,faction) if OS.get_environment("REINFORCE") == "" else _reinforcements_from_env())
+	if OS.get_environment("HEROIC") == "1":
+		m.configure_heroic_bonuses((mission-1)/Catalogue.CHAPTER_SIZE+1) # bonus héroïques (v0.260)
+		m.configure_recalled_affix(Catalogue.recalled_affix(mission,1))
+		m.configure_recalled_attackers(Catalogue.recalled_attackers(mission,1))
 	if auxiliary >= 0: m.configure_auxiliary(auxiliary)
-	m.meta_ranks = ranks_for(tree,faction,mission)
+	m.meta_ranks = ranks_for(tree,faction,Catalogue.INFINITE_REQUIREMENT+1 if heroic else mission) # Héroïque : ouvert après 100 missions, donc 51 points
 	m.select_faction(faction)
 	m.rng.seed = int(OS.get_environment("SEED")) if OS.get_environment("SEED") != "" else 7
 	if OS.get_environment("LEGACY") == "1": m.rules_v232 = false # anciennes règles : douze bonus, choix après les vagues 3, 6 et 9
 	if OS.get_environment("V232") == "1": m.rules_v233 = false # règles de la v0.232 : 36 bonus tirés uniformément, sans rareté ni relance
+	if OS.get_environment("V252") == "1": m.rules_v253 = false # offres d'avant la v0.253 : tous les bonus non pris, même sans effet sur l'armée
 	var slots := [3,4,2]
 	types = types.duplicate()
 	types.sort_custom(func(x, y): return m.purchase_cost(x) < m.purchase_cost(y)) # les deux moins chères à l'ouverture, la plus chère à la vague 2
 	if not (m.buy(slots[0],types[0]) and m.buy(slots[1],types[1])): return {"result":"refus","hp":-1,"max":m.max_hp}
 	_play_waves(m,1,slots,types,OS.get_environment("POLICY") in ["look","wise"])
 	return {"result":m.phase,"hp":m.fortress_hp,"max":m.max_hp}
+
+static func _reinforcements_from_env() -> Array:
+	var result: Array = []
+	if OS.get_environment("REINFORCE") == "none": return result
+	for spec in OS.get_environment("REINFORCE").split(";",false):
+		var part: PackedStringArray = spec.split(":")
+		result.append([int(part[0]),int(part[1]),int(part[2]),float(part[3])])
+	return result
 
 ## Suite de la partie à partir de la vague `first` (achats et améliorations fixes). `look` : choix de bonus guidé par simulation (voir `_look_pick`).
 func _play_waves(m, first: int, slots: Array, types: Array, look: bool) -> void:
@@ -68,9 +90,11 @@ func _play_waves(m, first: int, slots: Array, types: Array, look: bool) -> void:
 		if not m.start(): break
 		m.advance(10000)
 		if m.phase == "defeat": break
-		if m.phase == "bonus":
+		for _choice in range(3): # second choix héroïque (v0.261) : une seconde phase de bonus aux vagues 4 et 8
+			if m.phase != "bonus": break
 			if look and OS.get_environment("POLICY") == "wise": _wise_pick(m,wave,slots,types)
 			elif look: _look_pick(m,wave,slots,types)
+			elif OS.get_environment("POLICY") == "refwise": Reference.choose_bonus(m) # v0.255 : choix avisé de l'armée de référence des suites
 			else: m.choose_bonus(_pick(m))
 		if wave < 10: m.prepare_next_wave()
 
@@ -85,6 +109,7 @@ func _look_pick(m, wave: int, slots: Array, types: Array) -> void:
 		for code in base.bonus_offer.duplicate():
 			var trial = _clone(base)
 			trial.choose_bonus(int(code))
+			if trial.phase == "bonus": trial.choose_bonus(int(trial.bonus_offer[0])) # second choix héroïque (v0.261) : première carte
 			if wave < 10: trial.prepare_next_wave()
 			if wave < 10: _play_waves(trial,wave+1,slots,types,false)
 			var score: float = (1000.0 if trial.phase == "victory" else 0.0)+float(trial.fortress_hp)*10.0+float(trial.wave)
@@ -99,6 +124,7 @@ func _wise_score(base, code: int, wave: int, slots: Array, types: Array, salt: i
 	var trial = _clone(base)
 	trial.rng.seed = hash([str(base.rng.state),code,salt,wave])
 	trial.choose_bonus(code)
+	if trial.phase == "bonus": trial.choose_bonus(int(trial.bonus_offer[0])) # second choix héroïque (v0.261) : première carte
 	if wave < 10:
 		trial.prepare_next_wave()
 		_play_waves(trial,wave+1,slots,types,false)

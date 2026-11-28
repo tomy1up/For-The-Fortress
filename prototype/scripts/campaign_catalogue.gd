@@ -5,15 +5,70 @@ const CHAPTER_SIZE: int = 10
 const CHAPTER_COUNT: int = TOTAL_MISSIONS/CHAPTER_SIZE
 const INFINITE_REQUIREMENT: int = 100
 
-static func id_for(number: int) -> String:
-	return "campaign.%03d" % number if number >= 1 and number <= TOTAL_MISSIONS else ""
+## Difficultés de campagne (CAMP-020 ; cadrage du 25 novembre 2026, `design/Cadrage_Heroique_Mythique_2026-11-25.md`). Chaque difficulté a ses propres
+## identifiants de mission, donc ses propres réussites et récompenses dans le profil ; les identifiants « campaign.NNN » restent ceux du Normal.
+const NORMAL := 0
+const HEROIC := 1
+const MYTHIC := 2
+const DIFFICULTY_NAMES: Array[String] = ["Normal","Héroïque","Mythique"]
+const DIFFICULTY_PREFIXES: Array[String] = ["campaign","heroic","mythic"]
+## Héroïque, lot 1 (v0.257) : PV ennemis du Normal × 1,3 (réglage provisoire, recalibré au lot 5) ; PO de première victoire majorées de moitié, sans XP
+## (proposition de Claude Code à confirmer par le porteur). Le Mythique (course par chapitre) n'est pas encore jouable.
+const HEROIC_HP_PERCENT := 130 # PV héroïques uniformes de la v0.257 à la v0.261 (× 1,3), remplacés en v0.262 par `HEROIC_HP_COEFFICIENTS`.
+## Calibrage de l'Héroïque (v0.262, lot 5 du cadrage ; cible validée par le porteur le 27 novembre 2026) : coefficient (en %) des PV du Normal de la faction,
+## mission par mission (Alliance, Horde), tel que la meilleure des 30 compositions d'un joueur avisé (bonus choisis d'après leur note, relance) finisse entre
+## 40 et 70 % de ses PV de forteresse, en moyenne sur les tirages 7, 8 et 9, avec champions, rappels et bonus héroïques. Réglages de prototype à confirmer.
+## Mesure : `design/essais/equilibre_bonus/v262/`.
+const HEROIC_HP_COEFFICIENTS := [
+	[199,199,200,184,183,163,167,176,172,154,155,150,156,161,164,156,154,162,166,154,145,150,141,159,159,144,147,142,146,145,145,139,133,143,142,133,144,133,128,137,139,125,142,145,133,130,147,133,137,124,131,134,136,121,132,134,134,122,137,127,137,114,130,123,135,124,135,118,135,113,116,116,122,114,114,129,122,135,111,107,126,115,129,115,116,106,123,124,116,108,115,115,120,102,120,123,123,112,119,117,85,106,99,98,103,97,109,85,90,115,100,96,96,98,113,99,106,104,106,100,99,96,100,94,109,109,99,107,94,91,102,95,103,85,92,100,103,100,97,107,92,107,97,97,106,104,109,101,100,91,94,108,114,108,99,104,105,104,100,108,92,101,94,99,101,108,112,92,100,106,92,91,94,103,101,110,95,96,96,99,98,105,91,100,104,98,100,99,96,100,96,101,94,109,106,109,106,111,104,105],
+	[224,217,224,202,206,224,188,202,214,202,179,170,193,202,185,202,183,190,202,202,151,163,162,161,175,159,151,161,163,166,166,167,152,141,146,160,141,144,148,154,151,127,150,145,145,127,145,157,139,157,142,148,144,126,160,163,148,142,161,154,139,125,134,139,139,145,139,121,139,125,117,133,121,115,117,120,133,121,133,116,128,111,134,127,130,112,127,125,125,125,149,128,113,105,134,149,149,117,120,106,90,104,105,90,101,101,108,88,92,112,107,104,98,109,119,102,114,102,105,98,101,94,107,91,101,114,101,102,87,100,99,85,94,91,85,85,96,101,104,85,99,101,100,99,99,102,114,99,98,82,93,99,113,106,98,99,106,111,102,118,97,99,96,93,100,100,102,85,101,104,91,91,103,109,100,108,94,96,96,96,95,97,90,95,103,96,105,108,98,96,91,103,90,109,120,94,93,112,97,97]
+]
+
+## Plancher (v0.263, décision du porteur du 28 novembre 2026) : l'Héroïque a toujours plus de PV que le Normal, et le Mythique en aura plus que l'Héroïque ;
+## ce sont les bonus qui portent le joueur. Coefficient au moins égal à `HEROIC_MIN_COEFFICIENT` (PV du Normal + 5 %, choisi par le porteur, à confirmer en jeu).
+## Les coefficients calibrés de la v0.262 restent dans `HEROIC_HP_COEFFICIENTS` ; 149 réglages sur 400 (chapitres 10 à 20) sont relevés au plancher.
+const HEROIC_MIN_COEFFICIENT := 105
+
+static func heroic_hp_coefficient(number: int, faction: int) -> int:
+	if faction not in [0,1] or number < 1 or number > TOTAL_MISSIONS: return 100
+	return maxi(int(HEROIC_HP_COEFFICIENTS[faction][number-1]),HEROIC_MIN_COEFFICIENT)
+const HEROIC_PO_PERCENT := 150
+const PLAYABLE_DIFFICULTIES: Array[int] = [NORMAL,HEROIC]
+
+static func id_for(number: int, difficulty: int = NORMAL) -> String:
+	if number < 1 or number > TOTAL_MISSIONS or difficulty < NORMAL or difficulty > MYTHIC: return ""
+	return "%s.%03d" % [DIFFICULTY_PREFIXES[difficulty],number]
+
+static func difficulty_for(id: Variant) -> int:
+	if not id is String: return -1
+	for difficulty in range(DIFFICULTY_PREFIXES.size()):
+		var prefix: String = DIFFICULTY_PREFIXES[difficulty]+"."
+		if id.begins_with(prefix):
+			var suffix: String = id.trim_prefix(prefix)
+			if suffix.is_valid_int() and id_for(int(suffix),difficulty) == id: return difficulty
+	return -1
 
 static func number_for(id: Variant) -> int:
-	if not id is String or not id.begins_with("campaign."): return 0
-	var suffix: String = id.trim_prefix("campaign.")
-	if not suffix.is_valid_int(): return 0
-	var number: int = int(suffix)
-	return number if id_for(number) == id else 0
+	var difficulty: int = difficulty_for(id)
+	return int(str(id).trim_prefix(DIFFICULTY_PREFIXES[difficulty]+".")) if difficulty >= 0 else 0
+
+## Une difficulté est ouverte pour une faction quand les 100 premières missions de la précédente sont réussies (CAMP-020). `statuses[d]` : état de la difficulté d.
+static func difficulty_open(difficulty: int, statuses: Array) -> bool:
+	if difficulty == NORMAL: return true
+	if difficulty < NORMAL or difficulty > MYTHIC or statuses.size() < difficulty: return false
+	var previous: Dictionary = statuses[difficulty-1]
+	return not previous.is_empty() and int(previous.get("first_hundred",0)) >= INFINITE_REQUIREMENT
+
+static func difficulty_playable(difficulty: int) -> bool:
+	return difficulty in PLAYABLE_DIFFICULTIES
+
+## PO de première victoire d'une mission dans une difficulté ; l'XP n'existe qu'en Normal.
+static func reward_po_for(number: int, difficulty: int = NORMAL) -> int:
+	var po: int = int(definition(number).get("po",0))
+	return int(round(po*HEROIC_PO_PERCENT/100.0)) if difficulty == HEROIC else po
+
+static func reward_xp_for(number: int, difficulty: int = NORMAL) -> int:
+	return int(definition(number).get("xp",0)) if difficulty == NORMAL else 0
 
 static func definition(number: int) -> Dictionary:
 	if number < 1 or number > TOTAL_MISSIONS: return {}
@@ -145,17 +200,67 @@ const HORDE_FINALE_FACTOR := 0.85
 ## Recalibrage v0.234 (suite demandée par le porteur le 21 novembre 2026 : même cible avec les 60 bonus, la rareté et la relance de la v0.233) : même méthode, meilleure marge moyennée sur trois tirages de bonus (7, 8, 9), grille de PV affinée par pas de 5 %. Fiche : `design/Rebalancage_v0234.md`. Les rapports antérieurs gardent leurs PV enregistrés.
 ## Horde v0.235 (décision du porteur, 21 novembre 2026, O-028 : changer la référence) : référence des tests deux sapeurs et un chaman (arbre Démolition) à partir de la mission 71, suites des chapitres 4, 7 et 13 jouées avec les règles de bonus actuelles ; coefficients de la Horde des missions 31-40 et 61-200 recalculés. Fiche : `design/Rebalancage_v0235.md`.
 ## Sous la courbe de base (décision du porteur, 23 novembre 2026) : avec les Éruptions au chapitre 7, huit cas restaient trop durs à 100 % ; Alliance 63, 64, 65, 66, 68, 69 et Horde 66, 68 passent de 92 à 98 %.
-const BELOW_CURVE_MISSIONS := {0:[23,41,46,60,63,64,65,66,68,69,75,90,93,96,97,113,118,127,143,147,148,170,180,191],1:[66,68]}
+## Offres utiles v0.253 (décision du porteur, 24 novembre 2026 : garder le filtre et recaler l'Alliance) : 57 coefficients de l'Alliance relevés de 1 à 7 points pour revenir sous 70 % ;
+## l'Alliance 64 repasse au-dessus de la courbe (101). Mesures : `design/essais/equilibre_bonus/v253/`, fiche `design/Offres_utiles_v0253.md`.
+## Bonus rééquilibrés v0.254 (décision du porteur, 24 novembre 2026) : 62 coefficients recalés (12 hausses, 50 baisses), dont 23 baissés pour que l'armée de référence regagne ;
+## sous la courbe : Alliance 84, Horde 22, 23, 25, 60, 84 et 91 ajoutées. Mesures : `design/essais/equilibre_bonus/v254/`, fiche `design/Bonus_reequilibres_v0254.md`.
+## Armée de référence en joueur avisé v0.255 (décision du porteur, 25 novembre 2026) : 21 coefficients de la Horde remontés vers leur valeur d'avant la garde de la v0.254
+## (Horde 22, 23, 25, 84 et 91 repassent à 100 ou plus). Mesures : `design/essais/equilibre_bonus/v255/`, fiche `design/Reference_avisee_v0255.md`.
+const BELOW_CURVE_MISSIONS := {0:[23,41,46,60,63,65,66,68,69,75,84,90,93,96,97,113,118,127,143,147,148,170,180,191],1:[60,66,68]}
 const REBALANCE_PERCENT := [
-	[100,110,118,115,113,136,135,133,120,146,104,119,125,109,104,123,123,122,112,123,105,100,98,107,100,109,105,111,100,100,120,106,109,127,120,119,121,130,111,109,98,109,105,104,116,96,105,117,111,104,100,100,104,100,100,112,114,105,111,98,110,123,98,96,98,96,105,94,92,100,112,120,115,102,97,102,107,101,124,122,100,105,100,100,117,100,106,100,109,96,104,106,96,107,107,96,96,100,106,100,121,115,111,109,156,100,100,112,109,100,134,117,96,105,121,106,105,92,106,106,137,111,111,109,125,104,98,115,108,104,125,113,112,122,111,105,108,121,109,107,128,107,98,100,114,100,94,98,105,100,101,124,100,106,101,104,102,104,102,100,118,109,100,100,111,103,102,113,109,96,105,107,113,109,109,104,106,112,108,94,117,109,114,103,107,109,104,110,107,107,96,105,114,100,118,105,100,109,100,100],
-	[100,112,111,117,107,121,134,124,119,122,104,123,115,111,107,112,125,121,108,111,111,100,100,114,100,111,118,115,103,100,117,102,112,125,115,119,119,116,102,106,103,120,103,102,113,111,111,112,121,106,100,111,100,106,100,100,107,108,103,100,111,115,103,104,104,96,108,98,103,111,114,118,113,114,108,113,109,112,117,120,108,116,105,100,121,100,109,109,113,102,102,103,107,131,100,105,100,111,124,129,124,135,127,135,167,110,121,121,111,138,148,123,108,107,140,126,120,100,106,128,162,129,122,148,165,134,121,122,126,126,146,143,134,133,135,114,130,141,127,127,141,107,110,108,142,113,116,107,104,126,132,166,140,136,133,128,129,136,127,128,147,148,146,140,141,126,132,140,141,120,132,139,143,148,144,146,144,143,142,106,151,137,141,141,142,135,135,134,142,141,125,132,136,121,151,134,135,121,134,136]
+	[100,110,118,115,113,143,135,135,120,146,104,125,126,113,104,124,123,122,112,124,108,100,98,107,100,109,106,111,100,106,122,109,109,127,121,122,121,130,111,109,98,109,106,107,116,96,106,117,111,106,100,100,104,100,100,113,114,105,111,98,110,123,98,101,98,96,106,94,92,100,112,120,115,102,97,102,107,101,124,122,100,105,100,95,120,100,106,101,111,96,104,107,96,107,110,96,96,102,106,100,122,115,111,109,157,100,103,112,109,100,136,122,96,107,124,106,105,92,108,106,138,111,111,109,127,104,98,115,108,106,125,111,112,123,111,105,109,123,109,107,128,107,98,101,116,103,94,98,105,100,102,124,100,106,101,105,102,104,104,100,118,111,100,102,115,103,103,113,111,97,109,109,113,109,112,104,108,112,107,94,120,109,114,104,110,109,104,111,112,106,99,105,114,100,118,105,101,109,100,100],
+	[100,112,111,117,107,121,134,124,119,122,104,123,115,111,107,112,125,121,108,111,111,100,100,114,100,109,118,115,103,100,117,102,111,122,115,119,119,116,115,104,103,120,101,102,112,111,111,112,121,106,100,111,100,106,100,100,107,108,103,98,111,115,103,104,104,93,108,98,102,111,114,118,113,114,108,113,109,112,117,120,106,115,105,100,121,100,109,109,113,102,102,103,107,131,100,105,100,111,124,129,124,135,127,135,167,110,121,121,111,138,148,123,108,107,140,126,120,100,106,128,163,129,122,146,165,131,120,122,126,126,146,143,134,133,135,114,130,141,127,127,141,107,110,106,142,113,116,107,104,125,132,166,140,133,133,128,126,136,127,125,147,148,146,140,139,125,132,140,141,120,129,139,143,148,144,146,144,143,142,106,151,137,141,138,142,135,135,134,142,139,123,132,133,121,146,134,135,121,134,136]
 ]
+
+## Renforts de vague v0.252 (demande du porteur, 24 novembre 2026 : réglages encore au-dessus de la cible malgré les PV) : par faction (Alliance, Horde),
+## numéro de mission -> groupes `[vague, type, quantité, intervalle]` ajoutés après ceux du jeu de vagues (`Campaign.groups_for`). Réglages de prototype à confirmer.
+## Sprinters (type 2) aux vagues 3, 5 et 7, maraudeurs (type 4) aux vagues 4, 6 et 8 ou élites (type 6) aux vagues 5, 7 et 9 ; jamais à la vague 10 du boss.
+## Mesurés pour ramener la meilleure marge entre 40 et 70 % (30 compositions, tirages 7, 8 et 9) sans faire perdre l'armée de référence des suites.
+## v0.256 (demande du porteur, 25 novembre 2026 : « Derniers réglages ») : cinq de plus, Alliance 13, 40 et 132, Horde 34 et 43, avec l'armée de référence avisée.
+## Restent sans renfort au-dessus de la cible : missions 2 et 3 des deux factions (la stratégie simple de premier joueur perdrait).
+## Fiches : `design/Missions_renforts_v0252.md`, `design/Missions_renforts_v0256.md`.
+const WAVE_REINFORCEMENTS := [
+	{13:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],16:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],23:[[3,2,8,0.6],[5,2,8,0.6],[7,2,8,0.6]],33:[[3,2,1,0.6],[5,2,1,0.6],[7,2,1,0.6]],39:[[3,2,4,0.6],[5,2,4,0.6],[7,2,4,0.6]],40:[[7,6,1,3.0],[9,6,1,3.0]],72:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],79:[[3,2,7,0.6],[5,2,7,0.6],[7,2,7,0.6]],105:[[3,2,3,0.6],[5,2,3,0.6],[7,2,3,0.6]],132:[[3,2,6,0.6],[5,2,6,0.6],[7,2,6,0.6]],173:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],178:[[3,2,3,0.6],[5,2,3,0.6],[7,2,3,0.6]],180:[[3,2,8,0.6],[5,2,8,0.6],[7,2,8,0.6]]},
+	{11:[[5,6,2,3.0],[7,6,2,3.0],[9,6,2,3.0]],22:[[3,2,3,0.6],[5,2,3,0.6],[7,2,3,0.6]],34:[[3,2,2,0.6],[5,2,2,0.6],[7,2,2,0.6]],38:[[3,2,7,0.6],[5,2,7,0.6],[7,2,7,0.6]],41:[[4,4,1,1.5],[6,4,1,1.5],[8,4,1,1.5]],43:[[4,4,1,1.5],[6,4,1,1.5],[8,4,1,1.5]],44:[[3,2,10,0.6],[5,2,10,0.6],[7,2,10,0.6]],79:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],131:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],175:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]]}
+]
+
+static func wave_reinforcements(number: int, faction: int) -> Array:
+	if faction not in [0,1]: return []
+	return WAVE_REINFORCEMENTS[faction].get(number,[]).duplicate(true)
+
+## Cumul des nouveautés de l'Héroïque (v0.259, validé par le porteur le 26 novembre 2026) : à partir du chapitre 3, ancien attaquant ou ancien affixe d'un biome
+## déjà traversé ; deux rappels à partir du chapitre 11 (`scripts/heroic_recalls.gd`). Rien en Normal.
+const Recalls = preload("res://scripts/heroic_recalls.gd")
+const AFFIX_NAMES: Dictionary = {"headwinds":"Vents contraires","eruptions":"Éruptions","sandstorm":"Tempête de sable","rockfall":"Éboulement","seamist":"Brume marine","flood":"Crue","miasma":"Vapeurs toxiques","alarm":"Cor d'alarme","updraft":"Courants ascendants","souldrain":"Drain d'âmes"}
+
+## Affixe d'un biome (1 à 10), avec les valeurs de son premier chapitre.
+static func biome_affix(biome: int) -> Dictionary:
+	var chapter: int = 2*biome-1
+	if NEW_BIOME_AFFIXES.has(chapter): return NEW_BIOME_AFFIXES[chapter].duplicate(true)
+	return BIOME_FIRST_CHAPTER_AFFIXES.get(chapter,{}).duplicate(true)
+
+static func recalled_affix(number: int, difficulty: int) -> Dictionary:
+	if difficulty == NORMAL: return {}
+	var biome: int = int(Recalls.plan(number).affix)
+	return biome_affix(biome) if biome > 0 else {}
+
+static func recalled_attackers(number: int, difficulty: int) -> Array:
+	if difficulty == NORMAL: return []
+	return Recalls.attacker_groups(int(Recalls.plan(number).attacker))
+
+## « Rappel : Golem de magma (Terres volcaniques) · Crue (Gué) », vide en Normal ou sans rappel.
+static func recall_text(number: int, difficulty: int) -> String:
+	if difficulty == NORMAL: return ""
+	var ids: Dictionary = {}
+	for biome in range(1,11): ids[biome] = str(biome_affix(biome).get("id",""))
+	return Recalls.describe(number,AFFIX_NAMES,ids)
 
 static func rebalance_percent(number: int, faction: int) -> float:
 	return float(REBALANCE_PERCENT[faction][clampi(number,1,REBALANCE_PERCENT[faction].size())-1])
 
 ## PV ennemis effectivement joués par une faction : `hp_percent` de la mission, réduit de 10 % pour la Horde à partir de la mission 150, puis multiplié par le coefficient de rééquilibrage.
-static func faction_hp_percent(number: int, faction: int) -> int:
+static func faction_hp_percent(number: int, faction: int, difficulty: int = NORMAL) -> int:
+	if difficulty == HEROIC: return clampi(int(round(faction_hp_percent(number,faction)*heroic_hp_coefficient(number,faction)/100.0)),100,800) # calibrage mission par mission (v0.262)
 	var base: float = float(definition(number).get("hp_percent",hp_percent_for(number)))
 	if faction == 1 and number == HORDE_FINALE_MISSION: base = float(int(round(base*HORDE_FINALE_FACTOR)))
 	elif faction == 1 and number >= HORDE_HP_FROM: base = float(int(round(base*HORDE_HP_FACTOR)))
@@ -177,9 +282,12 @@ static func reward_text(po: int, xp: int, signed: bool = true) -> String:
 	return "%s%d PO · %s%d XP" % [plus,po,plus,xp] if xp > 0 else "%s%d PO" % [plus,po]
 
 static func runtime(id: String) -> Dictionary:
+	var difficulty: int = difficulty_for(id)
 	var data: Dictionary = definition(number_for(id))
-	if data.is_empty() or not data.available: return {}
-	var result: Dictionary = {"id":data.id,"po":data.po,"xp":data.xp,"waves":data.waves,"map_id":data.map_id,"hp_percent":data.hp_percent}
+	if data.is_empty() or not data.available or not difficulty_playable(difficulty): return {}
+	var number: int = number_for(id)
+	var result: Dictionary = {"id":id,"po":reward_po_for(number,difficulty),"xp":reward_xp_for(number,difficulty),"waves":data.waves,"map_id":data.map_id,"hp_percent":data.hp_percent}
+	if difficulty != NORMAL: result.difficulty = difficulty
 	if data.has("wave_set_id"): result.wave_set_id = data.wave_set_id
 	if data.has("combat_affix"): result.combat_affix = data.combat_affix.duplicate(true)
 	return result
