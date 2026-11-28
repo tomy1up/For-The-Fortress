@@ -1,6 +1,6 @@
 # Scorpion des dunes · Pose fixe
 
-Proposition pour le profil 16, `enemy.neutral.scorpion`, qui apparaît à partir de la vague 3 des missions 111 à 120. Carapace basse ocre et ardoise, deux pinces et dard recourbé pour être identifiable sur le sable. Quatre pattes visibles côté caméra, avec les pattes éloignées partiellement masquées par le corps. La course et l’élimination suivent après validation de la silhouette. La course sera calée sur la distance parcourue pour que la fréquence des appuis suive l’accélération pendant la rafale.
+Pose fixe validée par le porteur le 28 novembre 2026 (270afb28) pour le profil 16, `enemy.neutral.scorpion`, qui apparaît à partir de la vague 3 des missions 111 à 120. Carapace basse ocre et ardoise, deux pinces et dard recourbé pour être identifiable sur le sable. Quatre pattes visibles côté caméra, avec les pattes éloignées partiellement masquées par le corps. La course et l’élimination restent à produire. La course sera calée sur la distance parcourue pour que la fréquence des appuis suive l’accélération pendant la rafale.
 
 [Avant-après sur le plateau](essais/scorpion_v0270/Scorpion_sur_le_plateau.png) · [Dessin source transparent](essais/scorpion_v0270/source_scorpion.png)
 

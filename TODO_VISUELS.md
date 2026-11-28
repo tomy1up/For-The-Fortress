@@ -18,7 +18,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Golem de magma et Braise (Volcan, missions 71 à 80)** — Silhouettes contrôlées et validées le 28 novembre 2026 (419f6446). Marche du Golem validée le 28 novembre 2026 (9c4ae96e), à brancher. Course de la Braise validée le 28 novembre 2026 (78fb84a8), à brancher. Éclatement du Golem validé dans sa version actuelle le 28 novembre 2026 (f70b7100), à brancher. Élimination de la Braise validée le 28 novembre 2026 (67de7243), à brancher. [Fiche et captures](design/Visuels_Golem_Braise.md).
 
-- [ ] **Scorpion des dunes (Désert, missions 111 à 120)** — Marche et mort, `enemy.neutral.scorpion`, taille 1,0. Il court deux fois plus vite pendant la Tempête de sable. Pose fixe proposée et contrôlée en combat sur v0.270. [Fiche et captures](design/Visuels_Scorpion_Dunes.md).
+- [ ] **Scorpion des dunes (Désert, missions 111 à 120)** — Marche et mort, `enemy.neutral.scorpion`, taille 1,0. Il court deux fois plus vite pendant la Tempête de sable. Pose fixe validée le 28 novembre 2026 (270afb28), à brancher. [Fiche et captures](design/Visuels_Scorpion_Dunes.md).
 
 - [ ] **Taupe des galeries (Mines, missions 131 à 140)** — Marche et mort, `enemy.neutral.mole`, taille 0,85, et si possible un monticule en mouvement pour ses passages sous terre (dessiné par le code pour l'instant). Silhouette provisoire teintée. [Fiche](design/Attaquants_par_biome_v0246.md).
 

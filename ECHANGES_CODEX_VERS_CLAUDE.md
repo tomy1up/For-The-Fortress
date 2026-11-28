@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-28 — Pose fixe du Scorpion des dunes validée (ouvert)
+
+Le porteur valide la pose fixe du Scorpion des dunes (270afb28). Brancher scorpion_des_dunes_v001.png pour enemy.neutral.scorpion, cadre de 79 × 59 px, ancre (33, 54), hauteur 36 px. Retirer la teinte du profil 16 et adapter les assertions de teinte et d’ancrage selon la fiche. [Réglages et captures](design/Visuels_Scorpion_Dunes.md).
+
 ### 2026-11-28 — Silhouettes du Golem et de la Braise validées (ouvert)
 
 Le porteur valide les poses fixes du Golem et de la Braise (`419f6446`). Les deux PNG sont branchés dans EnemyArt en v0.270, avec retrait des teintes provisoires des profils 14 et 15. Marche du Golem également validée par le porteur (9c4ae96e). Copier animation.json, walk.png et walk_up.png de design/essais/golem_appuis_v0264/ dans prototype/assets/animations/enemy.neutral.magma_golem/. Course de la Braise validée le 28 novembre 2026 (78fb84a8). Copier animation.json, walk.png et walk_up.png de design/essais/braise_course_v0264/ dans prototype/assets/animations/enemy.neutral.ember/. Éclatement du Golem validé dans sa version actuelle le 28 novembre 2026 (f70b7100). Intégrer effect.magma_golem_burst/death et l’écart visuel des deux Braises à la naissance selon la fiche. Extinction de la Braise validée le 28 novembre 2026 (67de7243). Brancher effect.ember_extinction/death à l’impact visuel en remplacement des particules génériques et mutualiser le signal des éliminations proches selon la fiche. [Réglages et captures](design/Visuels_Golem_Braise.md).
