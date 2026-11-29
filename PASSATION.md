@@ -446,12 +446,19 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 29 novembre 2026 — Claude Code (v0.273 publiée)
+## État au 29 novembre 2026 — Claude Code (v0.274 publiée)
+
+- **v0.274, neuf lots de Codex validés** (MAJ-129, fiche `design/Integration_visuels_v0274.md`) : fichiers repris un par un depuis `art/codex`. Rendu et interface seulement ; le modèle ne gagne qu'une copie de marche dans l'événement d'élimination du Seigneur (`walk`). Tests : `test_visuals_v274.gd`.
+- **Non intégrés** : élimination du Crabe et Courants ascendants (avis du porteur).
+- **À décider par le porteur (O-030)** : le bonus des deux Vétérans (+16 % par vague survivée) vaut toujours 0 en partie réelle, `prepare_next_wave()` vide `bought_waves`. Non corrigé : cela renforce deux unités et demande un jeu de règles pour les anciens rapports. Si on corrige, vérifier que le cri du Seigneur ne se joue toujours qu'une fois (il compare la vague d'achat à la vague courante : c'est déjà le cas).
+- **Toujours à décider** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance.
+- Contrôles v0.274 : régression 161/161 (273 159 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; 28 parties égales à la v0.273 ; 11 références visuelles renouvelées après regard.
+
+### v0.273 (publiée)
 
 - **v0.273, Héroïque de la Horde recalé** (MAJ-128, fiche `design/Recalage_Horde_Heroique_v0273.md`) : 35 coefficients baissés, aucun relevé ; Normal et Alliance inchangés. Règles de réglage écrites avant les mesures, contrôle sur graines neuves (31 à 60). Un écart noté : mission 111 à 113 au lieu de 108.
 - **Panneau du boss** : commence à x 460 (460 px de large) ; la ligne d'affixe n'est plus recouverte. Contrôle de largeur dans `test_boss_status.gd`.
 - **Décisions attendues du porteur** : six missions de la Horde trop dures déjà au plancher (101, 131, 132, 141, 183, 189) ; mission 85 de l'Alliance en Héroïque (29 %, 9 tirages sur 30 sans gagnant).
-- **Prochain lot** : visuels de Codex validés le 29 novembre (Seigneur de guerre, onglets, fiche, encart, cadre de bonus, laurier ; voir sa boîte aux lettres). L'aura du Paladin, l'élimination du Crabe et les Courants ascendants attendent l'avis du porteur.
 - Contrôles v0.273 : régression 160/160 (267 911 contrôles Godot, 17 tests Python ; `test_slate_campaign.gd` dure de 4 à 7 minutes, ne pas passer `--timeout 120`) ; paquet 1 050 cas et 752 contrôles de sources sur bureau caché ; 28 références visuelles (boss) renouvelées après regard.
 
 ### v0.272 (publiée)

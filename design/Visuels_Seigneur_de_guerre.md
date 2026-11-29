@@ -118,3 +118,26 @@ Visuel approuvé par le porteur le 29 novembre 2026 (lot 01c05806). Le Seigneur 
 Les ondulations commencent à 0,360 s et à 0,455 s après le début du cri. Chacune se propage sur 0,44 s, de 0,12 case au rayon réel de l’aura. Le renfort apparaît autour de l’allié à l’arrivée de la première onde, pendant 0,45 s. Le test affiche le cri à 0,20 s après le début de la vague. Proposition pour l’intégration. Jouer le cri une fois à l’ouverture de la première vague après placement, en donnant la priorité à l’attaque et à la désactivation. Le cri rend visible le bonus permanent déjà appliqué. Les 71 captures ont été prises à des instants contrôlés du combat en copie v0.270. L’intégration, le raccord à la garde animée et la lecture interactive à ×2 restent à vérifier.
 
 Les poses ont été produites avec l’outil d’image intégré, avec cette consigne de travail. Garder la prise horizontale à hauteur de ventre, le manche devant la boucle de ceinture, la silhouette et les appuis de la garde. Animer l’inspiration, la levée du menton et l’ouverture de la mâchoire, puis revenir en garde. Placer les six poses complètes sur une planche transparente de trois colonnes et deux rangées, sans effets.
+
+## Raccord de la frappe au sol à la garde animée
+
+Le porteur valide ce raccord pour le prototype le 29 novembre 2026 (lot 729aebcd). Six nouvelles poses complètes rapprochent l’armé et le retour de la garde animée intégrée en v0.272. Les images 22 à 99 incluses reprennent à l’identique la séquence validée au centre du mouvement. La première et la dernière cellule sont la première image de la garde du jeu, pixel pour pixel. Les images intermédiaires de ce raccord sont calculées entre dessins entiers.
+
+[GIF en combat, à taille native et agrandi ×2](essais/seigneur_raccord_v0272/Seigneur_raccord_en_combat.gif) · [Planche](essais/seigneur_raccord_v0272/attack.png) · [Dessins sources](essais/seigneur_raccord_v0272/source.png).
+
+Brancher `attack.png` dans `defender.horde.warlord` avec le nom `attack`, mode `event`, 120 cellules de 224 × 230 px, 12 colonnes, durée 1,32 s. Reprendre les mipmaps de la garde existante et sa même échelle. Faire repartir la garde à son image zéro à la fin du geste, puis reprendre sa boucle. Aucun mouvement d’élan supplémentaire n’est nécessaire avec la planche active. La synchro d’essai conserve l’éclat au sol à 0,748 s, son départ à 0,808 s et le vol à 0,20 s quand la cible est suffisamment loin devant le point de départ. Les dégâts du modèle restent inchangés.
+
+Contrôles en copie v0.272. 154 captures sur la mission 171 en Héroïque, E6 vers la gauche et E4 vers la droite, des deux côtés du raccord. La comparaison des contours couvre quatre seuils d’opacité pour chaque image et ne trouve aucun fragment d’au moins 8 px. Validateur à zéro problème et 313 contrôles ciblés réussis. L’essai repose sur une timeline de captures, à vérifier en lecture interactive à ×2 une fois branché.
+
+Les six dessins de raccord ont été produits avec l’outil d’image intégré. La consigne était de garder les deux pieds plantés, la carrure et les deux mains sur le même manche, puis de relever progressivement le couperet avant de le ramener devant la ceinture.
+
+
+## Raccord du cri à la garde animée
+
+Raccord validé pour le prototype par le porteur le 29 novembre 2026 (24119203). Le cri reprend la hauteur du couperet de la garde intégrée en v0.272. Ses deux extrémités sont la pose zéro de cette garde, pixel pour pixel. Les six poses de souffle et de tête ont été produites avec l’outil d’image intégré, avec les deux mains sur le même manche, des appuis fixes et le visage qui s’ouvre progressivement. Les intermédiaires sont calculés entre dessins complets.
+
+[GIF à taille native et agrandi ×2](essais/seigneur_cri_raccord_v0272/Seigneur_cri_de_guerre.gif) · [Planche](essais/seigneur_cri_raccord_v0272/cri_120.png) · [Poses sources](essais/seigneur_cri_raccord_v0272/source.png)
+
+Réglages de la planche. 120 cellules de 224 × 230 px en grille de 12 × 10. Mode événement, 1,20 s, appui (103, 209), hauteur 79,672493 px et mipmaps comme la garde. L’essai utilise le nom spawn dans la copie. Pour le jeu, utiliser un événement de cri distinct de l’apparition et de la frappe, avec priorité à la frappe et à la désactivation. Après le cri, reprendre le cycle de garde à l’image zéro. Conserver la propagation et le signal allié du cri validé au lot 01c05806.
+
+71 captures d’instants de combat sur la mission 171 en Héroïque. Le modèle confirme les +20 % de dégâts et de cadence pour E5 et aucun bonus pour E6. Deux lectures via la boucle de combat à cadence de rendu fixée à 60 ips. Du départ de vague au retour en garde, on mesure 84 trames à ×1 et 42 à ×2 pour 1,40 s simulée dans les deux cas. L’ordre de déclenchement en partie réelle reste à contrôler après intégration. Le validateur signale zéro problème sur 89 dossiers, les suites ciblées passent (313 contrôles) et les 480 vérifications de contours ne trouvent aucun fragment isolé de 8 px ou plus.

@@ -52,7 +52,7 @@ func verify_screen() -> void:
 		menu._difficulty(1);menu._chapter(11)
 		var shown: int = menu.heroic_icons.filter(func(icon): return icon.visible).size()
 		check(menu.heroic_box.visible and menu.heroic_title.text == "Héroïque · chapitre 11" and shown == Champions.traits_for(11).size(),"Faction %d : encart du chapitre 11 avec les pictogrammes des traits possibles" % faction)
-		check(menu.heroic_news.text.contains("Nouveau trait : Revenant") and menu.heroic_news.text.contains("Deux rappels") and menu.heroic_bonus_label.text == "Bonus héroïques : 12 sur 15","Faction %d : nouveautés et bonus du chapitre 11" % faction)
+		check(menu.heroic_news.text.contains("Nouveau trait : Revenant") and menu.heroic_news.text.contains("Deux rappels") and menu.heroic_bonus_label.text == "12/15 bonus héroïques","Faction %d : nouveautés et bonus du chapitre 11" % faction)
 		check(menu.heroic_icons[0].tooltip_text.begins_with("Hâte : "),"Faction %d : effet du trait au survol de son pictogramme" % faction)
 		menu._chapter(12)
 		check(menu.heroic_news.text.contains("Nouveau bonus") and not menu.heroic_news.text.contains("Nouveau trait"),"Faction %d : chapitre 12, un nouveau bonus et aucun nouveau trait" % faction)

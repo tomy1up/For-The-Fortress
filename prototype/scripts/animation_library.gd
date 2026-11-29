@@ -5,12 +5,12 @@ extends RefCounted
 const ROOT := "res://assets/animations/"
 const VERSION := 1
 ## Noms d'animations connus, tous pilotés par le jeu depuis la v0.175.
-## Ennemis : walk, hurt, spawn, death. Défenseurs : idle, attack, disabled, buy, level_up, sell.
+## Ennemis : walk, hurt, spawn, death. Défenseurs : idle, attack, disabled, buy, level_up, sell, cry (cri de guerre, v0.274).
 ## Variantes de marche selon la pente du trajet à l'écran (`walk_up` : le trajet monte, `walk_down` : il descend) ; `warning` : effet d'avertissement lié à un événement de jeu (mode progress).
-const NAMES: Array[String] = ["walk","walk_up","walk_down","idle","attack","disabled","death","hurt","spawn","buy","sell","level_up","warning","regen","storm","blocked","mist","rise","walk_nw","walk_ne","walk_sw","walk_se","death_nw","death_ne","death_sw","death_se","attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","idle_up","idle_down","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down"]
+const NAMES: Array[String] = ["walk","walk_up","walk_down","idle","attack","disabled","death","hurt","spawn","buy","sell","level_up","warning","regen","storm","blocked","mist","rise","walk_nw","walk_ne","walk_sw","walk_se","death_nw","death_ne","death_sw","death_se","attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","idle_up","idle_down","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down","cry"]
 ## Animations jouées une seule fois sur un événement : le mode `event` est obligatoire.
 const ATTACK_VARIANTS: Array[String] = ["attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down"] # attaque inclinée selon la hauteur de la cible à l'écran (Tireur d'élite elfe)
-const EVENT_ONLY: Array[String] = ["attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down","death","death_nw","death_ne","death_sw","death_se","hurt","spawn","buy","sell","level_up","rise"]
+const EVENT_ONLY: Array[String] = ["attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down","death","death_nw","death_ne","death_sw","death_se","hurt","spawn","buy","sell","level_up","rise","cry"]
 const MODES: Array[String] = ["distance","time","event","progress"]
 const MAX_FRAMES := 64
 ## Planche en grille (v0.272, demande de Codex) : `columns` facultatif, images lues de gauche à droite puis de haut en bas ; 120 images au plus.
@@ -74,7 +74,7 @@ static func validation_error(data: Variant, expected_id: String = "") -> String:
 		if name == "warning" and data.animations[name].mode != "progress": return "warning : l'avertissement suit la progression d'un événement du jeu (mode progress obligatoire)."
 		if name != "warning" and data.animations[name].mode == "progress": return "%s : le mode progress est réservé à l'animation warning." % name
 		if name in EVENT_ONLY and data.animations[name].mode != "event": return "%s : cette animation se joue une fois sur un événement (mode event obligatoire)." % name
-		if name in ["death","death_nw","death_ne","death_sw","death_se","hurt","spawn","buy","sell","level_up","rise"] and float(data.animations[name].duration) > 3.0: return "%s : durée limitée à 3 s." % name
+		if name in ["death","death_nw","death_ne","death_sw","death_se","hurt","spawn","buy","sell","level_up","rise","cry"] and float(data.animations[name].duration) > 3.0: return "%s : durée limitée à 3 s." % name
 	var four_names: Array = ["walk_nw","walk_ne","walk_sw","walk_se"]
 	if data.get("directions","") == "four":
 		for variant in four_names:
@@ -172,7 +172,7 @@ static func muzzle(spec: Dictionary) -> Vector2:
 	var scale: float = float(spec.display_height)/float(spec.animations.values()[0].frame_size[1])
 	return (Vector2(float(spec.muzzle[0]),float(spec.muzzle[1]))-Vector2(float(spec.foot[0]),float(spec.foot[1])))*scale
 
-## Animation à jouer pour un défenseur, par priorité : revente, désactivé, tir en cours, achat, passage de niveau, repos.
+## Animation à jouer pour un défenseur, par priorité : revente, désactivé, tir en cours, cri de guerre, achat, passage de niveau, repos.
 ## Chaque état peut manquer : on prend le premier disponible.
 static func defender_state(spec: Dictionary, pose: Dictionary) -> String:
 	var wanted: Array[String] = []
@@ -184,6 +184,7 @@ static func defender_state(spec: Dictionary, pose: Dictionary) -> String:
 		if (attack.mode == "event" and float(pose.attack_age) < float(attack.duration)) or (attack.mode != "event" and float(pose.get("pulse",0.0)) > 0.0):
 			wanted.append(str(pose.get("attack_variant","attack")))
 			wanted.append("attack")
+	if pose.has("cry_age") and not pose.get("disabled",false) and _event_running(spec,"cry",float(pose.cry_age)): wanted.append("cry")
 	if pose.has("buy_age") and _event_running(spec,"buy",float(pose.buy_age)): wanted.append("buy")
 	if pose.has("level_up_age") and _event_running(spec,"level_up",float(pose.level_up_age)): wanted.append("level_up")
 	if pose.has("idle_variant"): wanted.append(str(pose.idle_variant))

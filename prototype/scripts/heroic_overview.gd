@@ -1,6 +1,6 @@
 extends ColorRect
 ## Fiche « Héroïque » d'un chapitre (v0.266, choix du porteur du 28 novembre 2026 : encart et fiche) : traits possibles des champions et bonus héroïques
-## débloqués, nouveautés du chapitre mises en avant. Lecture seule ; les règles viennent de `champions.gd`, `campaign_data.gd` et `heroic_recalls.gd`.
+## débloqués, nouveautés du chapitre mises en avant. Habillage de Codex (lot 86143952, validé par le porteur le 29 novembre 2026). Lecture seule ; les règles viennent de `champions.gd`, `campaign_data.gd` et `heroic_recalls.gd`.
 const Champions = preload("res://scripts/champions.gd")
 const Campaign = preload("res://scripts/campaign_data.gd")
 const Recalls = preload("res://scripts/heroic_recalls.gd")
@@ -63,15 +63,20 @@ func label_at(parent: Control, text: String, area: Rect2, size: int = 16, color:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART;label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size",size);label.add_theme_color_override("font_color",color);parent.add_child(label);return label
 
+static func stripe(parent: Control, area: Rect2, tone: Color) -> void:
+	var band := ColorRect.new();band.color = tone;band.position = area.position;band.size = area.size
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE;parent.add_child(band)
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);color = Color(0.02,0.04,0.035,0.96)
 	panel = Panel.new();panel.position = Vector2(50,40);panel.size = Vector2(1180,720)
-	var style := StyleBoxFlat.new();style.bg_color = Color("122a21");style.border_color = Color("41604b");style.set_border_width_all(1);style.set_corner_radius_all(8)
+	var style := StyleBoxFlat.new();style.bg_color = Color("132820");style.border_color = Color("78613d");style.set_border_width_all(1);style.border_width_top = 2;style.set_corner_radius_all(8)
 	panel.add_theme_stylebox_override("panel",style);add_child(panel)
-	heading = label_at(panel,"",Rect2(24,18,1132,36),26)
+	for item in [[Rect2(24,101,1132,1),"574d34"],[Rect2(16,113,540,541),"0e221b"],[Rect2(572,113,592,541),"17261d"],[Rect2(16,113,540,2),"526b53"],[Rect2(572,113,592,2),"a87742"],[Rect2(24,658,1132,1),"574d34"]]: stripe(panel,item[0],Color(str(item[1])))
+	heading = label_at(panel,"",Rect2(24,18,1132,36),26,Color("f8cb88"))
 	subtitle = label_at(panel,"",Rect2(24,58,1132,44),14,Color("aabeb0"))
-	champions_heading = label_at(panel,"",Rect2(24,108,540,26),18,NEW_COLOR)
-	bonuses_heading = label_at(panel,"",Rect2(588,108,568,26),18,HEROIC_COLOR)
+	champions_heading = label_at(panel,"",Rect2(30,120,520,26),18,NEW_COLOR)
+	bonuses_heading = label_at(panel,"",Rect2(586,120,568,26),18,HEROIC_COLOR)
 	rows = Control.new();rows.position = Vector2.ZERO;rows.size = panel.size;rows.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(rows)
 	note = label_at(panel,"",Rect2(24,664,740,40),14,Color("aabeb0"))
 	close_button = Button.new();close_button.text = "Retour au parcours · Échap";close_button.position = Vector2(800,662);close_button.size = Vector2(356,38)
@@ -86,7 +91,7 @@ func open(number: int, camp: int) -> bool:
 	if number < 1 or number > 20 or camp not in [0,1]: return false
 	chapter = number
 	for child in rows.get_children(): child.free()
-	heading.text = "Héroïque · chapitre %d · champions et bonus héroïques" % number
+	heading.text = "Héroïque · chapitre %d" % number
 	var news: Array[String] = chapter_news(number)
 	subtitle.text = "Un champion par vague à partir de la vague %d : +50 %% de PV, or doublé. Bonus héroïques : choix entre deux cartes après les vagues %s." % [Champions.FIRST_WAVE,listing(Campaign.heroic_offer_waves(number))]
 	if not news.is_empty(): subtitle.text += "\nNouveau dans ce chapitre : " + " ".join(news)
@@ -96,25 +101,28 @@ func open(number: int, camp: int) -> bool:
 	var step: float = minf(42.0,520.0/maxf(1.0,float(traits.size())))
 	for index in range(traits.size()):
 		var id: String = traits[index]
-		var y: float = 142.0+step*index
-		var icon := TextureRect.new();icon.texture = trait_icon(id);icon.position = Vector2(24,y+2);icon.size = Vector2(22,22)
+		var y: float = 150.0+step*index
+		stripe(rows,Rect2(22,y,528,step-1),Color("2b3022") if id in fresh_traits else Color("162d24") if index%2 == 0 else Color("10281f"))
+		var icon := TextureRect.new();icon.texture = trait_icon(id);icon.position = Vector2(30,y+8);icon.size = Vector2(22,22)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE;icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST;icon.mouse_filter = Control.MOUSE_FILTER_IGNORE;rows.add_child(icon)
-		var name_label: Label = label_at(rows,Champions.NAMES[id]+("  · NOUVEAU" if id in fresh_traits else ""),Rect2(56,y,500,20),15,Champions.COLORS.get(id,Color.WHITE) if id not in fresh_traits else NEW_COLOR)
+		var name_label: Label = label_at(rows,Champions.NAMES[id]+("  · NOUVEAU" if id in fresh_traits else ""),Rect2(64,y+2,486,20),15,Champions.COLORS.get(id,Color.WHITE) if id not in fresh_traits else NEW_COLOR)
 		name_label.name = "Trait_%s" % id
 		var rule: String = Champions.RULES[id]
-		label_at(rows,rule.substr(0,1).to_upper()+rule.substr(1)+".",Rect2(56,y+19,500,20),13,Color("bbcbbf"))
+		label_at(rows,rule.substr(0,1).to_upper()+rule.substr(1)+".",Rect2(64,y+19,486,20),13,Color("bbcbbf"))
 	var bonuses: Array[int] = Campaign.heroic_bonuses_for(number)
 	var fresh_bonuses: Array[int] = new_bonuses(number)
-	bonuses_heading.text = "Bonus héroïques · %d débloqué%s sur %d" % [bonuses.size(),"s" if bonuses.size() > 1 else "",Campaign.HEROIC_COUNT]
-	var bonus_step: float = minf(42.0,520.0/maxf(1.0,float(bonuses.size())))
+	bonuses_heading.text = "Bonus héroïques · %d/%d débloqué%s" % [bonuses.size(),Campaign.HEROIC_COUNT,"s" if bonuses.size() > 1 else ""]
+	var bonus_step: float = minf(42.0,502.0/maxf(1.0,float(bonuses.size())))
 	for index in range(bonuses.size()):
 		var code: int = bonuses[index]
-		var y: float = 142.0+bonus_step*index
-		var title: Label = label_at(rows,str(Campaign.BONUSES[code].name)+("  · NOUVEAU" if code in fresh_bonuses else ""),Rect2(588,y,568,20),15,NEW_COLOR if code in fresh_bonuses else HEROIC_COLOR)
+		var y: float = 150.0+bonus_step*index
+		stripe(rows,Rect2(578,y,580,bonus_step-1),Color("302a1b") if code in fresh_bonuses else Color("1b2c20") if index%2 == 0 else Color("19291d"))
+		var title: Label = label_at(rows,str(Campaign.BONUSES[code].name)+("  · NOUVEAU" if code in fresh_bonuses else ""),Rect2(588,y+1,568,17),14,NEW_COLOR if code in fresh_bonuses else HEROIC_COLOR)
 		title.name = "Bonus_%d" % code
 		var data: Dictionary = Campaign.BONUSES[code]
-		var effect: Label = label_at(rows,"%s · %s" % [str(data.get("effect","")).replace("\n",", "),str(data.get("scope",""))],Rect2(588,y+19,568,20),13,Color("bbcbbf"))
-		effect.autowrap_mode = TextServer.AUTOWRAP_OFF;effect.clip_text = true;effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		var effect: Label = label_at(rows,"%s · %s" % [str(data.get("effect","")).replace("\n",", "),str(data.get("scope",""))],Rect2(588,y+16,568,16),12,Color("bbcbbf"))
+		effect.clip_text = true;effect.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS;effect.autowrap_mode = TextServer.AUTOWRAP_OFF
+		effect.size = Vector2(568,16) # après la coupe : un texte long élargissait l'étiquette au-delà de la colonne
 		effect.tooltip_text = Campaign.bonus_description(code,camp);effect.mouse_filter = Control.MOUSE_FILTER_PASS
 	var remaining: int = Campaign.HEROIC_COUNT-bonuses.size()
 	note.text = ("%d autre%s bonus héroïque%s à découvrir dans les chapitres suivants. " % [remaining,"s" if remaining > 1 else "","s" if remaining > 1 else ""] if remaining > 0 else "Tous les bonus héroïques sont débloqués. ")+"Réglages de prototype à confirmer."

@@ -1,0 +1,11 @@
+{
+  "contact_frame": 69,
+  "duration": 1.32,
+  "contact_seconds": 0.748,
+  "launch_seconds": 0.808,
+  "flight_seconds": 0.2,
+  "origin_pixels": [
+    23.7285,
+    0
+  ]
+}

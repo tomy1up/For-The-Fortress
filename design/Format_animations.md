@@ -73,15 +73,16 @@ Toutes sont pilotées par le jeu depuis la v0.175.
 | `buy` | Défenseurs | À l'achat (préparation) | `event` |
 | `level_up` | Défenseurs | À l'amélioration d'un niveau | `event` |
 | `sell` | Défenseurs | À la revente : joue à l'ancien emplacement | `event` |
+| `cry` | Seigneur de guerre (v0.274) | Cri de guerre, une fois, 0,20 s après le début de la première vague qui suit le placement ; priorité à la frappe et à la désactivation | `event` |
 | `warning` | Effets de jeu (id `effect.eruption`, `effect.sandstorm`) | Avertissement des Éruptions (au sol sous les unités, centré sur l'emplacement visé) ou de la tempête de sable (sur tout le plateau), pendant l'état `warning` | `progress` |
 | `storm` | Effet `effect.sandstorm` | Rafale de la tempête de sable, en boucle pendant toute la rafale ; image étirée sur l'emprise du plateau projeté (`foot` et `display_height` sont ignorés pour cet effet) | `time` (obligatoire) |
 | `blocked` | Effet `effect.rockfall` | Entrée bloquée par l'Éboulement (chapitre 14), en boucle pendant les 7 s de blocage ; posée au sol sur le point d'entrée de la route visée : `foot` = point de la planche posé sur l'entrée, `display_height` = hauteur d'une image en pixels de jeu. Mode `time` obligatoire. L'avertissement de 3 s avant utilise `warning` (mode `progress`) au même endroit. Sans planche, le jeu dessine un repère provisoire (anneau puis éboulis). |
 | `mist` | Effet `effect.seamist` | Brume marine (chapitre 18), en boucle pendant les 6 s de brume ; image étirée sur l'emprise du plateau projeté (`foot` et `display_height` sont ignorés), comme `storm`. Mode `time` obligatoire. L'avertissement de 3 s avant utilise `warning` (mode `progress`) sur la même emprise. Sans planche, le jeu dessine un repère provisoire (liséré puis voile). |
 | `regen` | Effet `effect.regeneration` | Remous de Gueule-de-Vase dans l'eau | `time` (obligatoire) |
 
-Les animations `death`, `hurt`, `spawn`, `buy`, `sell` et `level_up` ne se jouent qu'une fois par événement : mode `event` obligatoire, durée de 3 s au plus (validé). Les achats, niveaux et reventes sont repérés par le rendu en temps réel (le modèle ne bouge pas en préparation) ; ils ne sont pas animés au chargement d'une partie.
+Les animations `death`, `hurt`, `spawn`, `buy`, `sell`, `level_up` et `cry` ne se jouent qu'une fois par événement : mode `event` obligatoire, durée de 3 s au plus (validé). Les achats, niveaux et reventes sont repérés par le rendu en temps réel (le modèle ne bouge pas en préparation) ; ils ne sont pas animés au chargement d'une partie.
 
-Un défenseur choisit son animation dans cet ordre : `sell` (fantôme à l'ancien emplacement), `disabled`, `attack`, `buy`, `level_up`, `idle`. Si un état manque, le suivant est utilisé ; s'il n'y a ni `idle` ni état applicable, l'illustration fixe est dessinée. Un ennemi choisit : `hurt`, `spawn`, sinon `walk_up` ou `walk_down` (selon la pente du trajet à l'écran, si elles existent), sinon `walk`.
+Un défenseur choisit son animation dans cet ordre : `sell` (fantôme à l'ancien emplacement), `disabled`, `attack`, `cry`, `buy`, `level_up`, `idle`. Si un état manque, le suivant est utilisé ; s'il n'y a ni `idle` ni état applicable, l'illustration fixe est dessinée. Un ennemi choisit : `hurt`, `spawn`, sinon `walk_up` ou `walk_down` (selon la pente du trajet à l'écran, si elles existent), sinon `walk`.
 
 ## Contrôle
 

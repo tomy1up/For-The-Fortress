@@ -52,3 +52,24 @@ Proposition de branchement après validation. Jouer effect.crab_elimination/deat
 - [Élimination côté Horde](essais/crabe_elimination_v0270/Crabe_elimination_horde.gif)
 
 Élimination proposée à la validation du porteur.
+
+### Contrôle avec la marche intégrée en v0.272
+
+[GIF en combat, à taille native et agrandi ×2](essais/crabe_elimination_v0272/Crabe_elimination_v0272.gif)
+
+La copie v0.272 utilise la planche d’élimination déjà livrée dans crabe_elimination_v0270. L’impact garde la direction de la dernière foulée. Le Crabe s’affaisse jusqu’à 30 % en hauteur en s’effaçant sur 0,16 s. Le signal de sable dure 0,29 s. Deux éliminations proches partagent une projection légèrement agrandie selon la règle des autres effets groupés (+14 % par unité supplémentaire, limité à trois). Aucune pastille de vol d’or ne se déclenche lors de ces éliminations.
+
+148 captures comparées sur les missions 171 (un Crabe, Alliance) et 174 (deux Crabes rapprochés, Horde). Les impacts de contrôle ont été déclenchés dans le moteur, avec 0,12 s de délai de vol visuel. Le validateur signale zéro problème sur 90 dossiers et les trois suites ciblées passent (345 contrôles). Habillage en attente d’avis du porteur.
+
+
+## Vol d’or à la forteresse
+
+Habillage validé pour le prototype par le porteur le 29 novembre 2026 (e51aa9a6). La perte d’or se lit dans une pastille ambre à côté de la forteresse, avec une pièce qui se tourne brièvement. La perte de PV conserve son propre bandeau rouge au-dessus de la forteresse. La pastille utilise le montant réellement retiré du trésor.
+
+[GIF en combat](essais/crabe_vol_v0272/Crabe_vol_or_v0272.gif) · [Comparatif et cas limites](essais/crabe_vol_v0272/Crabe_vol_or_comparaison.png) · [Planche de la pièce](essais/crabe_vol_v0272/piece_vol_12.png)
+
+Utiliser les événements visuels theft avec leur position, leur temps de combat et leur montant. Le repère dure 1,20 s avec effacement de 0,78 à 1,20 s. La planche de 12 images de 16 × 16 px se joue une fois sur les 0,23 premières secondes, puis conserve son image finale. Placer la pastille à droite des limites visuelles de la forteresse avec une marge de 10 px ou à gauche si elle déborde. Sa coordonnée verticale est le haut des limites visuelles +50 px. Hauteur 25 px, largeur du texte +40 px, police de 15 px. L’exemple utilise le fond #291d11 et le bord #e0a64d.
+
+Si plusieurs événements ont lieu en 0,12 s au même bout de route (au plus 48 px projetés), additionner leurs montants et repartir du temps du dernier événement du groupe. Les deux Crabes de l’essai produisent deux événements de 20 or et une seule pastille « −40 or ». L’événement existant couvre aussi un trésor insuffisant. Rien à afficher en l’absence de vol effectif, par exemple quand la Herse arrête le Crabe.
+
+84 captures en copie v0.272 avec des arrivées rapprochées mises en place pour le contrôle. Missions 171 en Alliance et 172 en Horde. Essais avec un seul Crabe, deux Crabes, un trésor limité à 7 or et une Herse. Les suites des attaquants de biome et du chapitre de la Brume marine passent (7 088 contrôles).
