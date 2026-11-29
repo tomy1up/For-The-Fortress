@@ -6,4 +6,4 @@ Deux branches dorées ouvertes et un losange facetté au centre. Le centre reste
 
 Essai sur une copie de la v0.270 avec un profil de contrôle. Le laurier de la ligne et celui de l’encart sont visibles au chapitre 17 terminé en Héroïque dans les deux factions. Au chapitre 18 en cours, seuls les chapitres précédemment terminés portent le laurier. En Normal, les lauriers restent masqués. Sur ces huit captures, seuls les badges changent entre les deux versions. Les suites Héroïque, encart Héroïque et navigation de campagne passent (989 contrôles). Conserver les conditions de visibilité actuelles.
 
-Habillage proposé au porteur le 29 novembre 2026.
+Habillage validé par le porteur le 29 novembre 2026 (lot a5b137fc).

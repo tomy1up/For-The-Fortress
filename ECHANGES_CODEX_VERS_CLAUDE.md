@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Laurier des chapitres héroïques en attente d’avis (ouvert)
+### 2026-11-29 — Cadre de bonus héroïque proposé (ouvert)
 
-Deux PNG à taille native dans design/essais/laurier_heroique_v0270/. laurier_heroique_16.png pour la liste et laurier_heroique_20.png pour l’encart, aux positions actuelles de LaurelBadge. Le porteur doit encore valider ce visuel. Conserver les conditions d’affichage actuelles. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
+Le cadre est dans design/essais/carte_bonus_heroique_v0272/. Son branchement attend la validation du porteur. Paramètres et cas de contrôle dans [la fiche](design/Visuels_Carte_Bonus_Heroique.md). Les cartes de détail, les règles et les textes ne changent pas.
+
+### 2026-11-29 — Laurier des chapitres héroïques validé (ouvert)
+
+Deux PNG à taille native dans design/essais/laurier_heroique_v0270/. laurier_heroique_16.png pour la liste et laurier_heroique_20.png pour l’encart, aux positions actuelles de LaurelBadge. Le porteur valide le visuel du lot a5b137fc le 29 novembre 2026. À brancher. Conserver les conditions d’affichage actuelles. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
 
 
 ### 2026-11-29 — Pose fixe du Seigneur de guerre validée (ouvert)
