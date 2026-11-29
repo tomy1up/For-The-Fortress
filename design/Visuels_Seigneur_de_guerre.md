@@ -96,7 +96,7 @@ Demande du porteur. Faire descendre l’arme jusqu’au sol et utiliser l’éti
 
 Planche d’essai de 12 × 10 cellules (224 × 230 px, pied 103, 209, durée de 1,32 s), avec intermédiaires calculés entre poses complètes pendant la production. Le premier contact intervient à l’image 69, soit 0,748 s. Point relatif à l’appui (+23,7285 px, 0), coordonnée horizontale inversée pour une frappe à gauche. Le projectile naît à 0,808 s. Durée du vol 0,20 s dans les deux essais. Si la cible est à quatre pixels ou moins devant le point de départ sur l’axe horizontal, le rendu joue directement l’impact sur la cible au moment du départ prévu. Aucun changement aux règles de portée ou de dégâts.
 
-Essai en copie de jeu v0.270 sur la mission 171 en Héroïque, depuis E6 vers le haut à gauche et depuis E4 vers le bas à droite. 160 captures, validateur à zéro problème sur 81 dossiers et 335 contrôles ciblés réussis. Le lot reste une proposition artistique et technique en attendant l’avis du porteur et le raccord final en jeu.
+Essai en copie de jeu v0.270 sur la mission 171 en Héroïque, depuis E6 vers le haut à gauche et depuis E4 vers le bas à droite. 160 captures, validateur à zéro problème sur 81 dossiers et 335 contrôles ciblés réussis. Le porteur valide cette version pour le prototype le 29 novembre 2026 (lot 15f49bbb). Le raccord à la garde en jeu et les dessins intermédiaires restent à finaliser.
 
 ### Consignes des dessins de contact
 
