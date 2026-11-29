@@ -2,7 +2,7 @@
 
 Proposition du 29 novembre 2026 pour la récompense héroïque de l’Alliance, type 48. Le porteur demande un homme imposant et charismatique. Le dessin montre un vétéran au visage découvert, avec une armure dorée et un bouclier bleu frappé d’une porte de forteresse. Il tient un marteau court dans la main droite et garde le bouclier au bras gauche.
 
-Le marteau est tenu près du corps pour préparer une frappe courte, avec transfert du poids vers la cible. Le bouclier reste près du buste et suit son mouvement. Le porteur valide la pose fixe le 29 novembre 2026 (8930b81a). Identifiant des futures planches `defender.alliance.paladin`.
+Le marteau est tenu près du corps. Le bouclier reste près du buste et suit son mouvement. Le porteur valide la pose fixe le 29 novembre 2026 (8930b81a). Identifiant des futures planches `defender.alliance.paladin`.
 
 [Dessin source transparent](essais/paladin_v0270/paladin_du_rempart_v001.png) · [Comparaison agrandie et à taille de jeu](essais/paladin_v0270/Paladin_sur_le_plateau.png)
 
@@ -17,7 +17,7 @@ Dessin produit avec l’outil d’image intégré, à partir du Prêtre guerrier
 
 ## Garde au repos
 
-Proposition animée du 29 novembre 2026. Le Paladin respire sous sa cuirasse et déplace légèrement le haut du corps. Le bouclier et le marteau suivent le mouvement des bras. Les bottes restent ancrées à l’emplacement, et le cycle rejoint la posture de départ pour préparer le raccord avec la future frappe.
+Proposition animée du 29 novembre 2026. Le Paladin respire sous sa cuirasse et déplace légèrement le haut du corps. Le bouclier et le marteau suivent le mouvement des bras. Les bottes restent ancrées à l’emplacement, et le cycle rejoint la posture de départ pour préparer le raccord avec l’attaque.
 
 Planche idle de 64 poses à 30 IPS, boucle d’environ 2,13 s. Images de 176 × 238 px, appui (88, 221), hauteur de cadre 72,046505 px pour une silhouette de 64 px environ. Format version 1, mode time. Activer les mipmaps comme pour l’illustration fixe.
 
@@ -26,14 +26,12 @@ Planche idle de 64 poses à 30 IPS, boucle d’environ 2,13 s. Images de 176 × 
 Contrôle du cycle complet sur 64 captures rendues par Godot dans la copie v0.270, avec une horloge de capture contrôlée. La partie basse est identique dans les 64 poses source. Au niveau des bottes sur le plateau, l’écart maximal relevé est d’un niveau de couleur sur 255. Validateur à zéro problème sur 80 dossiers. Bibliothèque d’animations (266) et unités héroïques (46) au vert. La garde est validée par le porteur le 29 novembre 2026 (74f5a44e).
 
 
-## Frappe au marteau
+## Éclat de lumière
 
-Proposition du 29 novembre 2026. Le Paladin arme le marteau en reculant légèrement l’épaule, engage le poids du corps dans le coup, puis ramène la main en garde. Le marteau reste dans le poing, le bouclier reste près du buste et les bottes restent au sol. La tête du marteau s’oriente selon la pente de la cible.
+Le porteur a demandé de remplacer le coup de contact du lot 53895ed9 par une projection de lumière. La première version paraissait trop courte par rapport à la distance de la cible. Le Paladin lève le marteau devant lui, le charge d’une lueur chaude, l’oriente vers l’ennemi et projette un éclat blanc et or. Le bouclier suit le buste et les bottes gardent leur appui durant le retour en garde.
 
-Le lot complet defender.alliance.paladin contient la garde validée et trois planches de frappe à 64 poses sur 1,04 s chacune (attack, attack_up, attack_down). Le cadre, l’échelle et l’appui sont communs à la garde. Activer les mipmaps. La première et la dernière pose de chacune des trois frappes sont identiques à la pose initiale de garde.
+Le lot defender.alliance.paladin contient la garde validée et trois planches de projection de 64 poses sur 1,08 s (attack, attack_up et attack_down). Elles partagent le cadrage et l’appui de la garde. Activer les mipmaps. La charge sur le métal est dessinée dans les planches. [Voir le GIF sur le plateau](essais/paladin_lumiere_v0270/Paladin_eclat_en_jeu.gif).
 
-[Capture animée des deux diagonales](essais/paladin_frappe_v0270/Paladin_frappe_en_jeu.gif)
+Branchement proposé après validation. Utiliser attack_up quand la cible est au-dessus de max(5 px, 0,33 × écart horizontal), attack_down à l’inverse, et attack dans l’intervalle. L’éclat est dessiné en ligne droite, avec un cœur blanc, des bords dorés et une courte traînée, à partir du centre lumineux du marteau. Lâcher à 0,46 s, vol de 0,17 s, arrivée à 0,63 s. Les trois ancrages écran mesurés dans les planches sont dans [lacher.json](essais/paladin_lumiere_v0270/lacher.json). Inverser la coordonnée x quand le défenseur est tourné à gauche. Dans l’essai, la cible vivante est projetée à sa position prévue à l’instant de l’arrivée. L’éclat marque brièvement l’arrivée et le rendu des PV, de l’élimination et du début du ralentissement suit cet instant. Le combat conserve sa portée actuelle de 2,5 cases et son calcul de dégâts.
 
-Branchement proposé après validation du porteur. Le rendu choisit attack_up si la cible est au-dessus de max(5 px, 0,33 × écart horizontal), attack_down selon le même seuil en dessous, et attack dans l’intervalle. Le côté gauche ou droit utilise le comportement de retournement des défenseurs. À 0,45 s, afficher un éclat de contact doré bref sur la cible, sans vol de projectile. Utiliser ce même instant pour le rendu de la perte de PV, de la disparition éventuelle et du début du marqueur de ralentissement lié au coup. Les règles de combat restent réglées sur la résolution actuelle. Ce raccord a été essayé dans la copie de contrôle v0.270.
-
-138 captures de la vague 1 en Héroïque, mission 171, E6 vers le haut à gauche et E4 vers le bas à droite. Les 192 poses conservent les bottes à l’identique, et les 768 contrôles de contours ne détectent aucun élément détaché aux seuils examinés. Validateur à zéro problème sur 80 dossiers. Les suites animation (266), unités héroïques (46) et signal d’élimination (22) passent. Frappe en attente de validation.
+146 captures en v0.270, vague 1 de la mission 171 en Héroïque, vers le haut à gauche depuis E6 et vers le bas à droite depuis E4. Les 192 poses gardent les bottes et le raccord de départ et retour à l’identique. Les 768 contrôles de contours ne détectent aucun fragment isolé. Validateur à zéro problème sur 80 dossiers et 334 contrôles ciblés réussis dans la copie d’essai. Nouvelle animation proposée au porteur.
