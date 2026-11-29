@@ -29,7 +29,7 @@ Le branchement est essayé dans une copie du jeu. Chaque événement `soul` y tr
 
 ## Pictogramme du Drain d’âmes en v0.274
 
-Un feu follet s’élève au-dessus d’un anneau court. Il prend la couleur dorée de l’annonce et devient violet pendant les soins, comme les âmes du plateau. En Héroïque, sa silhouette verticale se distingue des nappes horizontales de la Brume marine approuvée. Proposition pour le prototype.
+Un feu follet s’élève au-dessus d’un anneau court. Il prend la couleur dorée de l’annonce et devient violet pendant les soins, comme les âmes du plateau. En Héroïque, sa silhouette verticale se distingue des nappes horizontales de la Brume marine approuvée. Pictogrammes validés par le porteur pour le prototype le 29 novembre 2026 (9d65a560).
 
 [Avant-après et succession des affixes à taille native](essais/bandeau_drain_v0274/Drain_bandeau_avant_apres.png) · [Combat normal](essais/bandeau_drain_v0274/Drain_en_combat.png) · [Combat héroïque](essais/bandeau_drain_v0274/Drain_heroique_en_combat.png)
 

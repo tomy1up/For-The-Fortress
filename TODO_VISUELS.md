@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogramme du Drain d’âmes** — Feu follet doré à l’annonce, violet sous l’effet. Vérifié à taille native dans les deux factions, dont la succession avec la Brume marine en Héroïque. Attend l’avis du porteur. [Comparatif](design/Visuels_Drain_Ames.md#pictogramme-du-drain-dâmes-en-v0274).
+- [x] **Pictogramme de l’Éboulement** — Deux états à taille native. Blocage des entrées 1 et 2 observé en 134, rappel héroïque en 146 et 174. Attend l’avis du porteur. [Comparatif](design/Visuels_Transitions_Eboulement.md#pictogramme-de-léboulement-en-v0274).
+
+- [x] **Pictogramme du Drain d’âmes** — Feu follet doré à l’annonce, violet sous l’effet. Vérifié à taille native dans les deux factions, dont la succession avec la Brume marine en Héroïque. Validé pour le prototype le 29 novembre (9d65a560), à brancher. [Comparatif](design/Visuels_Drain_Ames.md#pictogramme-du-drain-dâmes-en-v0274).
 
 - [x] **Pictogramme de la Brume marine** — Nappes dorées à l’annonce et bleu pâle sous l’effet. Comparaison à taille native en Normal et en rappel Héroïque sur copie v0.274. Validé pour le prototype le 29 novembre (bdd0bb32), à brancher. [Comparatif](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274).
 
