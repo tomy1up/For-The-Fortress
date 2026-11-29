@@ -2267,6 +2267,7 @@ func _burst_golem(golem: Dictionary, survivors: Array[Dictionary]) -> void:
 		var start: float = maxf(0.0,float(golem.distance)-index*Attackers.EMBER_SPACING)
 		ember.distance = start
 		ember.delay = -start/float(ember.speed)
+		ember.birth = {"golem":golem.id,"index":index,"distance":start} # naissance affichée à l'éclatement (v0.272, rendu seulement)
 		var entry_slow: float = 0.0 if rules_v254 else 4.0 if B_STASIS in bonuses else 2.0 if B_CALTROPS in bonuses else 0.0
 		if entry_slow > 0.0: _slow_enemy(ember,entry_slow)
 		survivors.append(ember)

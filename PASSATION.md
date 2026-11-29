@@ -446,7 +446,14 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 29 novembre 2026 — Claude Code (v0.271 publiée)
+## État au 29 novembre 2026 — Claude Code (v0.272 publiée)
+
+- **v0.272, visuels validés de Codex** (MAJ-127, fiche `design/Integration_visuels_v0272.md`) : fichiers repris un par un depuis `art/codex`, rendu dans `valley_view.gd`, repère `birth` des Braises dans le modèle (rendu seulement), grille de planches `columns`. Combat identique à la v0.271 (112 études égales ligne à ligne).
+- **Non intégrés** : élimination du Crabe, laurier, Courants ascendants (avis du porteur) ; frappe et cri du Seigneur de guerre (à finaliser par Codex).
+- Contrôles v0.272 : régression 160/160 (267 791 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 752 contrôles de sources sur bureau caché ; 267 captures égales à celles de la v0.271.
+- **À faire** : renouveler les images de référence de `visual_regression.py` (du 17 novembre, 215 écarts sur 227 dans les deux versions), après les avoir regardées.
+
+### v0.271 (publiée)
 
 - **v0.271, versions Horde de 14 bonus** (MAJ-126, fiche `design/Bonus_Horde_v0271.md`) : `rules_v271`, textes, rejeu ; PV et notes de référence inchangés, décision du porteur du 29 novembre (« Oui, publie », sans relever les PV).
 - **Méthode de mesure** : l'observation est la graine (une graine donne presque les mêmes offres partout). Mesurer sur 30 graines et une vingtaine de missions, par paires de graines, avec un intervalle (`v271/mesure_graines.py`). Les calibrages des v0.255 à v0.266 et la cible MAJ-79 reposent sur trois à six graines : à refaire si le porteur le décide. Les notes en ligne de la v0.270 gardent leurs chiffres : ne pas les modifier sans son accord.

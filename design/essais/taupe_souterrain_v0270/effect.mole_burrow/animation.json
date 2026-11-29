@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "effect.mole_burrow",
+  "foot": [
+    58,
+    53
+  ],
+  "display_height": 43,
+  "facing": "right",
+  "animations": {
+    "warning": {
+      "file": "warning.png",
+      "frames": 24,
+      "frame_size": [
+        116,
+        72
+      ],
+      "mode": "progress"
+    },
+    "walk": {
+      "file": "walk.png",
+      "frames": 48,
+      "frame_size": [
+        116,
+        72
+      ],
+      "mode": "distance",
+      "stride": 16.0
+    },
+    "rise": {
+      "file": "rise.png",
+      "frames": 24,
+      "frame_size": [
+        116,
+        72
+      ],
+      "mode": "event",
+      "duration": 0.21
+    }
+  }
+}

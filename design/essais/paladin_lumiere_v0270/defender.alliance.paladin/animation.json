@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "defender.alliance.paladin",
+  "facing": "right",
+  "foot": [
+    88,
+    221
+  ],
+  "display_height": 72.046505,
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 64,
+      "frame_size": [
+        176,
+        238
+      ],
+      "fps": 30,
+      "mode": "time"
+    },
+    "attack": {
+      "file": "attack.png",
+      "frames": 64,
+      "frame_size": [
+        176,
+        238
+      ],
+      "duration": 1.08,
+      "mode": "event"
+    },
+    "attack_up": {
+      "file": "attack_up.png",
+      "frames": 64,
+      "frame_size": [
+        176,
+        238
+      ],
+      "duration": 1.08,
+      "mode": "event"
+    },
+    "attack_down": {
+      "file": "attack_down.png",
+      "frames": 64,
+      "frame_size": [
+        176,
+        238
+      ],
+      "duration": 1.08,
+      "mode": "event"
+    }
+  }
+}

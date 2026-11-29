@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "enemy.neutral.ember",
+  "foot": [
+    55,
+    88
+  ],
+  "display_height": 56.5,
+  "facing": "right",
+  "animations": {
+    "walk": {
+      "file": "walk.png",
+      "frames": 64,
+      "frame_size": [
+        112,
+        102
+      ],
+      "mode": "distance",
+      "stride": 16.0
+    },
+    "walk_up": {
+      "file": "walk_up.png",
+      "frames": 64,
+      "frame_size": [
+        112,
+        102
+      ],
+      "mode": "distance",
+      "stride": 16.0
+    }
+  }
+}

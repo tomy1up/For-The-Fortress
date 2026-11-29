@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "effect.ember_extinction",
+  "foot": [
+    48,
+    52
+  ],
+  "display_height": 38,
+  "animations": {
+    "death": {
+      "file": "death.png",
+      "frames": 24,
+      "frame_size": [
+        96,
+        76
+      ],
+      "mode": "event",
+      "duration": 0.3
+    }
+  }
+}

@@ -46,9 +46,9 @@ const TEXTURES: Dictionary = {
 	43: preload("res://assets/units/shop/baliste_guerre_v001.png"),
 	44: preload("res://assets/units/shop/gobelin_kamikaze_v001.png"),
 	45: preload("res://assets/units/shop/chef_guerre_veteran_v001.png"),
-	# Unités héroïques (v0.269) : silhouettes provisoires du Prêtre guerrier et du Chef de guerre vétéran, en attendant les dessins de Codex.
-	48: preload("res://assets/units/shop/pretre_guerrier_v001.png"),
-	49: preload("res://assets/units/shop/chef_guerre_veteran_v001.png"),
+	# Unités héroïques : poses fixes de Codex (lots 8930b81a et 8cb9733c, validées par le porteur le 29 novembre 2026, v0.272).
+	48: preload("res://assets/units/shop/paladin_du_rempart_v001.png"),
+	49: preload("res://assets/units/shop/seigneur_de_guerre_v001.png"),
 	46: preload("res://assets/units/shop/fantassin_squelette_v001.png"),
 	47: preload("res://assets/units/shop/tirailleur_gnome_v001.png"),
 	30: preload("res://assets/units/shop/mage_givre_v001.png"),
@@ -93,8 +93,8 @@ const FRAMES: Dictionary = {
 	43: {"source":Rect2(0,0,1583,820),"foot":Vector2(791.0,820),"height":44.0},
 	44: {"source":Rect2(0,0,1115,1113),"foot":Vector2(401.0,1113),"height":58.0},
 	45: {"source":Rect2(0,0,925,1149),"foot":Vector2(520.0,1149),"height":66.0},
-	48: {"source":Rect2(0,0,965,1452),"foot":Vector2(492.0,1452),"height":64.0},
-	49: {"source":Rect2(0,0,925,1149),"foot":Vector2(520.0,1149),"height":66.0},
+	48: {"source":Rect2(10,8,1005,1521),"foot":Vector2(512.0,1529),"height":64.0},
+	49: {"source":Rect2(22,33,1112,1314),"foot":Vector2(506.0,1347),"height":66.0},
 	46: {"source":Rect2(0,0,1290,1116),"foot":Vector2(470.0,1116),"height":59.0},
 	47: {"source":Rect2(0,0,1105,1192),"foot":Vector2(413.0,1192),"height":58.0},
 	30: {"source":Rect2(0,0,957,1197),"foot":Vector2(287.0,1197),"height":64.0},

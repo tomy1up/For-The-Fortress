@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "effect.magma_golem_burst",
+  "foot": [
+    64,
+    77
+  ],
+  "display_height": 100,
+  "animations": {
+    "death": {
+      "file": "death.png",
+      "frames": 32,
+      "frame_size": [
+        128,
+        100
+      ],
+      "mode": "event",
+      "duration": 0.42
+    }
+  }
+}

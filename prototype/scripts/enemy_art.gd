@@ -15,10 +15,10 @@ const TEXTURES: Dictionary = {
 	# Golem de magma et Braise : silhouettes fixes de Codex (lot 419f6446, validées par le porteur le 28 novembre 2026), mêmes ressources pour les deux factions.
 	"enemy.neutral.magma_golem": preload("res://assets/enemies/rosters/golem_de_magma_v001.png"),
 	"enemy.neutral.ember": preload("res://assets/enemies/rosters/braise_v001.png"),
-	# Autres attaquants de la v0.246 : silhouettes existantes teintées (PLACEHOLDER_TINTS), en attendant les dessins de Codex.
-	"enemy.neutral.scorpion": preload("res://assets/enemies/rosters/tortue_gardienne_v001.png"),
-	"enemy.neutral.mole": preload("res://assets/enemies/rosters/neutres_v001.png"),
-	"enemy.neutral.crab": preload("res://assets/enemies/rosters/tortue_gardienne_v001.png"),
+	# Scorpion, Taupe et Crabe : poses fixes de Codex (lots 270afb28, 786499f8 et 5c5be361, validées par le porteur les 28 et 29 novembre 2026, v0.272).
+	"enemy.neutral.scorpion": preload("res://assets/enemies/rosters/scorpion_des_dunes_v001.png"),
+	"enemy.neutral.mole": preload("res://assets/enemies/rosters/taupe_des_galeries_v001.png"),
+	"enemy.neutral.crab": preload("res://assets/enemies/rosters/crabe_pilleur_v001.png"),
 	"enemy.alliance.infantry": preload("res://assets/enemies/rosters/alliance_v002.png"),
 	"enemy.alliance.scout": preload("res://assets/enemies/rosters/alliance_v002.png"),
 	"enemy.alliance.siegebreaker": preload("res://assets/enemies/rosters/alliance_v002.png"),
@@ -43,9 +43,9 @@ const FRAMES: Dictionary = {
 	"enemy.neutral.ibex": {"source":Rect2(0,0,526,560),"foot":Vector2(154,560),"height":36.9},
 	"enemy.neutral.magma_golem": {"source":Rect2(0,0,680,466),"foot":Vector2(344,466),"height":38.0},
 	"enemy.neutral.ember": {"source":Rect2(0,0,585,580),"foot":Vector2(323,580),"height":40.0},
-	"enemy.neutral.scorpion": {"source":Rect2(90,265,1075,732),"foot":Vector2(650,997),"height":34.0},
-	"enemy.neutral.mole": {"source":Rect2(1412,100,741,553),"foot":Vector2(1758.409,653),"height":34.0},
-	"enemy.neutral.crab": {"source":Rect2(90,265,1075,732),"foot":Vector2(650,997),"height":34.0},
+	"enemy.neutral.scorpion": {"source":Rect2(0,0,79,59),"foot":Vector2(33,54),"height":36.0},
+	"enemy.neutral.mole": {"source":Rect2(0,0,81,50),"foot":Vector2(37,50),"height":36.5},
+	"enemy.neutral.crab": {"source":Rect2(0,0,98,59),"foot":Vector2(42,51),"height":35.5},
 	"enemy.alliance.infantry": {"source":Rect2(64,314,246,308),"foot":Vector2(176.077,622),"height":34.0},
 	"enemy.alliance.scout": {"source":Rect2(492,316,283,305),"foot":Vector2(607.628,621),"height":34.0},
 	"enemy.alliance.siegebreaker": {"source":Rect2(904,304,312,317),"foot":Vector2(1059.396,621),"height":34.0},
@@ -59,12 +59,8 @@ const FRAMES: Dictionary = {
 	"enemy.horde.warchief": {"source":Rect2(1716,182,416,417),"foot":Vector2(1920.095,599),"height":34.0},
 	"enemy.horde.garrison": {"source":Rect2(0,0,1084,999),"foot":Vector2(559,999),"height":34.0},
 }
-## Teintes des silhouettes provisoires : elles distinguent les nouveaux attaquants jusqu'à leurs dessins.
-const PLACEHOLDER_TINTS: Dictionary = {
-	"enemy.neutral.scorpion":Color(1.0,0.88,0.22),
-	"enemy.neutral.mole":Color(0.5,0.45,0.6),
-	"enemy.neutral.crab":Color(1.0,0.42,0.38),
-}
+## Teintes des silhouettes provisoires, en attendant un dessin : aucune depuis la v0.272, tous les attaquants ont leur pose de Codex.
+const PLACEHOLDER_TINTS: Dictionary = {}
 
 static func placeholder_tint(id: String) -> Color:
 	return PLACEHOLDER_TINTS.get(id,Color.WHITE)
