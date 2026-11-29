@@ -69,6 +69,7 @@ func play(mission: int, faction: int, tree: int, types: Array, auxiliary: int = 
 	if OS.get_environment("V232") == "1": m.rules_v233 = false # règles de la v0.232 : 36 bonus tirés uniformément, sans rareté ni relance
 	if OS.get_environment("V252") == "1": m.rules_v253 = false # offres d'avant la v0.253 : tous les bonus non pris, même sans effet sur l'armée
 	if OS.get_environment("V270") == "1": m.rules_v271 = false # bonus d'avant la v0.271 : mêmes versions pour les deux factions
+	if OS.get_environment("V274") == "1": m.rules_v275 = false # bonus des Vétérans effacé à chaque vague, comme avant la v0.275
 	var slots := [3,4,2]
 	types = types.duplicate()
 	types.sort_custom(func(x, y): return m.purchase_cost(x) < m.purchase_cost(y)) # les deux moins chères à l'ouverture, la plus chère à la vague 2
@@ -181,6 +182,7 @@ func run_auxiliary(missions: Array, factions: Array) -> void:
 			var base: int = 0 if faction == 0 else 3
 			for card in Shop.for_faction(faction):
 				if int(card.get("unlock_missions",0)) > mission-1: continue
+				if OS.get_environment("AUXTYPES") != "" and str(int(card.type)) not in OS.get_environment("AUXTYPES").split(","): continue # v0.275 : limite aux types demandés
 				for tree in range(3):
 					for a in range(4):
 						for b in range(a,4):

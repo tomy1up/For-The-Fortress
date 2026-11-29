@@ -1,0 +1,66 @@
+== Alliance Vétéran royal : missions (183, 188, 193, 198)
+  sans boutique : 61.6 [53.9 ; 69.0] ; tirages sans gagnant 2 sur 120
+  Vétéran avant : 9.9 [5.8 ; 14.6] ; compositions gagnantes 0.6 sur 30 ; tirages sans gagnant 74
+  Vétéran après : 26.0 [18.3 ; 34.3] ; compositions gagnantes 2.2 sur 30 ; tirages sans gagnant 39
+  écart après - avant : 16.0 [11.4 ; 21.1] ; après - sans boutique : -35.6 [-39.6 ; -31.1]
+    mission 183 : sans 68, avant 13, après 29
+    mission 188 : sans 54, avant 9, après 19
+    mission 193 : sans 56, avant 4, après 18
+    mission 198 : sans 68, avant 14, après 38
+  classement, missions (188, 198)
+    1. Pyromancien humain                 100.0 [100.0 ; 100.0]
+    2. Piquier humain                     82.7 [76.8 ; 88.0]
+    3. Fronde elfe                        66.4 [61.0 ; 71.9]
+    4. sans boutique                      61.3 [53.2 ; 68.8]
+    5. Rôdeur elfe                        58.2 [49.3 ; 66.6]
+    6. Archer double                      56.4 [47.3 ; 65.4]
+    7. Balliste royale                    51.5 [43.1 ; 60.1]
+    8. Arquebusière naine                 46.6 [36.4 ; 56.7]
+    9. Éclaireur-observateur              43.4 [33.5 ; 53.2]
+   10. Mousquetaire nain                  37.6 [27.9 ; 47.7]
+   11. Tireur d’élite elfe                36.6 [27.7 ; 46.3]
+   12. Piégeur nain                       31.1 [24.0 ; 38.9]
+   13. Arbalète lourde                    30.4 [21.5 ; 40.2]
+   14. Vétéran royal (après)              28.3 [20.1 ; 36.9]
+   15. Prêtre guerrier                    24.7 [18.6 ; 30.5]
+   16. Alchimiste                         18.0 [8.4 ; 29.1]
+   17. Marchand mercenaire                13.5 [7.1 ; 21.5]
+   18. Vétéran royal (avant)              11.6 [6.7 ; 17.0]
+   19. Mage de givre                      10.1 [4.0 ; 17.9]
+   20. Bombardier nain                    9.5 [4.1 ; 15.8]
+   21. Mage de la foudre humain           7.7 [3.2 ; 13.3]
+   22. Sentinelle elfe                    3.9 [0.4 ; 8.3]
+  au-dessus du Vétéran (après) : 12 unités sur 19 ; écart au mieux classé -71.7 [-79.7 ; -63.1]
+== Horde Chef de guerre vétéran : missions (183, 188, 193, 198)
+  sans boutique : 63.9 [56.4 ; 71.1] ; tirages sans gagnant 3 sur 120
+  Vétéran avant : 43.6 [36.3 ; 51.1] ; compositions gagnantes 1.0 sur 30 ; tirages sans gagnant 22
+  Vétéran après : 58.1 [52.0 ; 64.0] ; compositions gagnantes 1.9 sur 30 ; tirages sans gagnant 10
+  écart après - avant : 14.5 [11.6 ; 17.5] ; après - sans boutique : -5.8 [-9.5 ; -2.1]
+    mission 183 : sans 63, avant 44, après 63
+    mission 188 : sans 66, avant 16, après 26
+    mission 193 : sans 59, avant 54, après 69
+    mission 198 : sans 68, avant 60, après 74
+  classement, missions (188, 198)
+    1. Lance-épieu orc                    98.4 [97.0 ; 99.5]
+    2. Grenadier gobelin                  94.1 [92.3 ; 95.9]
+    3. Poseur de mines                    90.1 [87.3 ; 92.9]
+    4. Catapulte gobeline                 89.0 [85.4 ; 92.3]
+    5. Sarbacane gobeline                 88.5 [85.9 ; 91.0]
+    6. Gobelin des braises                86.4 [82.2 ; 90.2]
+    7. Baliste de guerre                  86.1 [81.8 ; 90.1]
+    8. Lanceur double troll               84.0 [80.0 ; 87.7]
+    9. Traqueur troll                     80.6 [76.4 ; 84.4]
+   10. Lanceur de javeline troll          78.0 [72.7 ; 83.1]
+   11. Lance-éclats gobelin               75.6 [70.6 ; 80.7]
+   12. Chaman des marais                  73.9 [67.9 ; 79.9]
+   13. Totem de guerre                    70.2 [63.5 ; 76.5]
+   14. sans boutique                      66.8 [59.0 ; 74.3]
+   15. Hache en chaîne                    66.4 [57.9 ; 74.1]
+   16. Lanceur de masse orc               65.6 [57.7 ; 73.2]
+   17. Ancien des tribus                  50.9 [41.5 ; 59.6]
+   18. Chef de guerre vétéran (après)     50.3 [44.2 ; 56.9]
+   19. Pillard gobelin                    47.0 [39.4 ; 54.4]
+   20. Chef de guerre vétéran (avant)     38.1 [31.1 ; 45.6]
+   21. Brûleur de cendres                 28.0 [19.4 ; 37.4]
+   22. Veilleur des cendres               25.0 [20.0 ; 30.2]
+  au-dessus du Vétéran (après) : 16 unités sur 19 ; écart au mieux classé -48.1 [-54.3 ; -41.7]

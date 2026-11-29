@@ -84,7 +84,7 @@ Archétypes 14 à 18 : pilleur, sapeur d'entrée, tourelle de forteresse, réact
 - **Pillage** : l'ennemi touché par un pilleur rapporte +120 % d'or (arrondi, puis brume marine éventuelle) s'il est éliminé dans les 4 s, par n'importe quel défenseur.
 - **Entrée et forteresse** : la position de la cible est sa distance parcourue divisée par la longueur de sa route ; moins de 35 % = entrée, plus de 65 % = forteresse ; entre les deux, aucun multiplicateur.
 - **Réaction en chaîne** : un ennemi touché devient volatil 4 s ; s'il meurt, il explose et inflige 80 dégâts aux ennemis à moins de 1,4 case. Les explosions peuvent tuer d'autres ennemis volatils (chaîne) ; chaque ennemi n'explose qu'une fois. Les éliminations par explosion rapportent leur or normalement.
-- **Unité-pivot** : +16 % de dégâts par vague survivée depuis l'achat (le compteur repart à zéro si l'unité est revendue puis rachetée), plafonné à +90 %.
+- **Unité-pivot** (effective depuis la v0.275 seulement : un bogue effaçait le compteur à chaque vague) : +16 % de dégâts par vague survivée depuis l'achat (le compteur repart à zéro si l'unité est revendue puis rachetée), plafonné à +90 %.
 - Le moteur reste déterministe et indépendant du pas de simulation ; les anciens rapports sont toujours rejouables (`tests/test_shop_lot4.gd`).
 - Limites : aucun indicateur visuel pour le pillage, la volatilité ni l'aura (à demander à Codex), et la boutique est toujours paginée (deux cartes par page, dix pages).
 

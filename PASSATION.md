@@ -446,7 +446,14 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 29 novembre 2026 — Claude Code (v0.274 publiée)
+## État au 29 novembre 2026 — Claude Code (v0.275 publiée)
+
+- **v0.275, bonus des Vétérans** (MAJ-130, O-030 tranchée, fiche `design/Bonus_Veterans_v0275.md`) : `prepare_next_wave()` ne vide plus `bought_waves` ; `rules_v275` pour les anciens rapports ; `test_veterans_v275.gd` enchaîne vraiment les vagues. `faction_study.gd` : `V274=1` (ancien comportement) et `AUXTYPES=40,45` (types de boutique à jouer).
+- **À décider par le porteur (O-031)** : unités de boutique très inégales (Pyromancien 100 %, Lance-épieu 98 %, Sentinelle 4 %, missions 188 et 198). Rien n'est changé.
+- **Toujours à décider** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance ; avis sur l'élimination du Crabe et les Courants ascendants.
+- Contrôles v0.275 : régression 162/162 (273 628 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; 28 parties sans Vétéran égales à la v0.274.
+
+### v0.274 (publiée)
 
 - **v0.274, neuf lots de Codex validés** (MAJ-129, fiche `design/Integration_visuels_v0274.md`) : fichiers repris un par un depuis `art/codex`. Rendu et interface seulement ; le modèle ne gagne qu'une copie de marche dans l'événement d'élimination du Seigneur (`walk`). Tests : `test_visuals_v274.gd`.
 - **Non intégrés** : élimination du Crabe et Courants ascendants (avis du porteur).

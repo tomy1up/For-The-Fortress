@@ -39,7 +39,7 @@
 
 ## Constaté, non corrigé : le bonus des Vétérans
 
-Le Vétéran royal (type 40) et le Chef de guerre vétéran (type 45) doivent gagner +16 % de dégâts par vague survivée, 90 % au plus (MAJ-42, règle validée). **En partie réelle, ce bonus vaut toujours 0** : `prepare_next_wave()` vide la mémoire des vagues d'achat (`bought_waves`) depuis la v0.196. Vérifié en enchaînant quatre vagues. Les tests modifiaient la vague sans passer par cette fonction. La correction renforce deux unités de boutique : elle attend la décision du porteur (O-030).
+Le Vétéran royal (type 40) et le Chef de guerre vétéran (type 45) doivent gagner +16 % de dégâts par vague survivée, 90 % au plus (MAJ-42, règle validée). **En partie réelle, ce bonus vaut toujours 0** : `prepare_next_wave()` vide la mémoire des vagues d'achat (`bought_waves`) depuis la v0.196. Vérifié en enchaînant quatre vagues. Les tests modifiaient la vague sans passer par cette fonction. Corrigé en v0.275 sur décision du porteur (« Oui, corrige-le », MAJ-130, `Bonus_Veterans_v0275.md`).
 
 ## Contrôles
 

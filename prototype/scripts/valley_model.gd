@@ -250,6 +250,9 @@ var rules_v264: bool = true
 ## v0.271 : versions Horde des bonus ordinaires faibles pour ses unités (O-014, choix du porteur du 28 novembre 2026 : « Revoir les bonus Horde ») ; l'Alliance garde les siennes.
 ## Réglages de prototype à confirmer. Faux pour rejouer un rapport plus ancien. Effets : `_horde_v271` et ses appels.
 var rules_v271: bool = true
+## v0.275 : le bonus de l'unité-pivot (Vétéran royal, Chef de guerre vétéran : +16 % par vague survivée, MAJ-42) garde sa mémoire d'une vague à l'autre (O-030, décision du porteur
+## du 29 novembre 2026 : « Oui, corrige-le »). Avant, `prepare_next_wave` l'effaçait et le bonus valait toujours 0. Faux pour rejouer un rapport plus ancien.
+var rules_v275: bool = true
 ## Vagues imposées aux choix héroïques, pour les études de renfort des bonus (`HEROIC_WAVES` dans `tools/faction_study.gd`) ; vide en jeu : règle du chapitre.
 var heroic_offer_waves: Array[int] = []
 
@@ -1481,7 +1484,7 @@ func prepare_next_wave() -> bool:
 	elimination_events.clear()
 	affix_events.clear()
 	extra_enemies = 0
-	bought_waves.clear()
+	if not rules_v275: bought_waves.clear()
 	curses.clear()
 	event_log.clear()
 	champion_pulse_next = Champions.PULSE

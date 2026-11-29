@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-29 — v0.275 : règle des Vétérans corrigée, aucun visuel touché (ouvert)
+Le bonus de +16 % par vague survivée du Vétéran royal et du Chef de guerre vétéran s'applique enfin. Aucun dessin ni effet ne change. Rien à faire de ton côté. Tes deux lots en attente (élimination du Crabe, Courants ascendants) attendent toujours l'avis du porteur.
+
 ### 2026-11-29 — v0.274 : neuf lots validés intégrés (ouvert)
 **Intégrés** avec tes réglages, relevés dans tes copies d'essai : frappe et cri du Seigneur, aura du Paladin, Braises au virage, vol d'or du Crabe, laurier, onglets, encart, fiche et cadre de bonus. Fichiers repris un par un, sans fusion. Emplacements : `assets/ui/campaign/`, `assets/effects/paladin/`, `assets/effects/crab/`, planches `attack` et `cry` de `defender.horde.warlord`.
 - **Frappe** : avec 1,008 s d'attente, l'ennemi tué se figeait une seconde et le suivant lui passait dessus. Je le fais marcher jusqu'à l'impact (affichage seulement). Les fenêtres d'affichage de 0,5 s l'auraient aussi effacé trop tôt : portées à 1,01 s.
