@@ -23,4 +23,17 @@ Planche idle de 64 poses à 30 IPS, boucle d’environ 2,13 s. Images de 176 × 
 
 [Capture animée sur la mission héroïque 171](essais/paladin_repos_v0270/Paladin_repos_en_jeu.gif)
 
-Contrôle du cycle complet sur 64 captures rendues par Godot dans la copie v0.270, avec une horloge de capture contrôlée. La partie basse est identique dans les 64 poses source. Au niveau des bottes sur le plateau, l’écart maximal relevé est d’un niveau de couleur sur 255. Validateur à zéro problème sur 80 dossiers. Bibliothèque d’animations (266) et unités héroïques (46) au vert. La garde attend l’avis du porteur. La frappe et son raccord d’impact restent à produire.
+Contrôle du cycle complet sur 64 captures rendues par Godot dans la copie v0.270, avec une horloge de capture contrôlée. La partie basse est identique dans les 64 poses source. Au niveau des bottes sur le plateau, l’écart maximal relevé est d’un niveau de couleur sur 255. Validateur à zéro problème sur 80 dossiers. Bibliothèque d’animations (266) et unités héroïques (46) au vert. La garde est validée par le porteur le 29 novembre 2026 (74f5a44e).
+
+
+## Frappe au marteau
+
+Proposition du 29 novembre 2026. Le Paladin arme le marteau en reculant légèrement l’épaule, engage le poids du corps dans le coup, puis ramène la main en garde. Le marteau reste dans le poing, le bouclier reste près du buste et les bottes restent au sol. La tête du marteau s’oriente selon la pente de la cible.
+
+Le lot complet defender.alliance.paladin contient la garde validée et trois planches de frappe à 64 poses sur 1,04 s chacune (attack, attack_up, attack_down). Le cadre, l’échelle et l’appui sont communs à la garde. Activer les mipmaps. La première et la dernière pose de chacune des trois frappes sont identiques à la pose initiale de garde.
+
+[Capture animée des deux diagonales](essais/paladin_frappe_v0270/Paladin_frappe_en_jeu.gif)
+
+Branchement proposé après validation du porteur. Le rendu choisit attack_up si la cible est au-dessus de max(5 px, 0,33 × écart horizontal), attack_down selon le même seuil en dessous, et attack dans l’intervalle. Le côté gauche ou droit utilise le comportement de retournement des défenseurs. À 0,45 s, afficher un éclat de contact doré bref sur la cible, sans vol de projectile. Utiliser ce même instant pour le rendu de la perte de PV, de la disparition éventuelle et du début du marqueur de ralentissement lié au coup. Les règles de combat restent réglées sur la résolution actuelle. Ce raccord a été essayé dans la copie de contrôle v0.270.
+
+138 captures de la vague 1 en Héroïque, mission 171, E6 vers le haut à gauche et E4 vers le bas à droite. Les 192 poses conservent les bottes à l’identique, et les 768 contrôles de contours ne détectent aucun élément détaché aux seuils examinés. Validateur à zéro problème sur 80 dossiers. Les suites animation (266), unités héroïques (46) et signal d’élimination (22) passent. Frappe en attente de validation.

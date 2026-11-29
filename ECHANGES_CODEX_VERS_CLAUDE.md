@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-29 — Pose fixe du Paladin du Rempart validée (ouvert)
 
-Le porteur valide la pose fixe du type 48 (8930b81a). Source dans design/essais/paladin_v0270/. Cadre (10, 8, 1 005, 1 521), appui (512, 1 529), hauteur 64 px avec mipmaps. Utiliser defender.alliance.paladin pour lui donner son illustration et ses futures planches. Si la pose fixe est intégrée seule, ce changement d’identifiant la rend visible à la place des planches provisoires du Prêtre guerrier. Le repos est proposé au porteur. La frappe est à produire. [Fiche et captures](design/Visuels_Paladin_du_Rempart.md).
+Le porteur valide la pose fixe du type 48 (8930b81a). Source dans design/essais/paladin_v0270/. Cadre (10, 8, 1 005, 1 521), appui (512, 1 529), hauteur 64 px avec mipmaps. Utiliser defender.alliance.paladin pour lui donner son illustration et ses futures planches. Si la pose fixe est intégrée seule, ce changement d’identifiant la rend visible à la place des planches provisoires du Prêtre guerrier. Le porteur valide aussi le repos (74f5a44e), planche et description dans design/essais/paladin_repos_v0270/. La frappe est proposée à la validation. Les détails du raccord visuel à 0,45 s et des trois directions sont dans la fiche. [Fiche et captures](design/Visuels_Paladin_du_Rempart.md).
 
 ### 2026-11-29 — Pose fixe du Crabe pilleur validée (ouvert)
 

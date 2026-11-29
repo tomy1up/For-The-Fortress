@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Paladin du Rempart.** Pose fixe masculine du type 48 validée le 29 novembre 2026 (8930b81a). Garde au repos proposée avec 64 poses à 30 IPS, essayée sur la mission héroïque 171 en v0.270. Appuis stables sur les 64 captures, validateur à zéro problème et 312 contrôles ciblés réussis. Frappe du Paladin à produire pour defender.alliance.paladin. [Fiche et comparaison](design/Visuels_Paladin_du_Rempart.md).
+**29 novembre — Paladin du Rempart.** Pose fixe masculine du type 48 validée le 29 novembre 2026 (8930b81a). Garde validée le 29 novembre 2026 (74f5a44e). Frappe proposée pour defender.alliance.paladin avec trois directions, impact visuel à 0,45 s, 138 captures sur la mission 171 en Héroïque en v0.270, validateur à zéro problème et 334 contrôles ciblés réussis dans la copie d’essai. [Fiche et comparaison](design/Visuels_Paladin_du_Rempart.md).
 
 **29 novembre — Crabe pilleur.** Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. La démarche latérale a été validée (841874c9), puis le porteur a demandé de voir le Crabe de face dès son entrée sur la route. Marche avec entrée de face validée le 29 novembre 2026 (2fefd428) et prête à brancher depuis crabe_entree_v0270. Deux cycles réorientés selon le déplacement, 450 captures v0.270 sur les missions 171 et 172 dans les deux factions, 2 880 contrôles de contours, validateur et 2 784 contrôles ciblés réussis. Élimination proposée avec affaissement dans la dernière orientation et projection de sable humide (d2afd1f7). [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
 
