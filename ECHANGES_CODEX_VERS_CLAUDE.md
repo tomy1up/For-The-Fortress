@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-28 — Pose fixe de la Taupe des galeries validée (ouvert)
 
-Le porteur valide la pose fixe de la Taupe (786499f8). Brancher taupe_des_galeries_v001.png sur enemy.neutral.mole, cadre (0, 0, 81, 50), ancre (37, 50), hauteur 36,5 px. Retirer la teinte provisoire du profil 17 et adapter son assertion. Marche validée (98444613). Copier animation.json, walk.png et walk_up.png de design/essais/taupe_marche_v0270/ dans prototype/assets/animations/enemy.neutral.mole/ et adapter le contrôle du profil 17 sans planche. [Réglages et captures](design/Visuels_Taupe_Galeries.md).
+Le porteur valide la pose fixe de la Taupe (786499f8). Brancher taupe_des_galeries_v001.png sur enemy.neutral.mole, cadre (0, 0, 81, 50), ancre (37, 50), hauteur 36,5 px. Retirer la teinte provisoire du profil 17 et adapter son assertion. Marche validée (98444613). Copier animation.json, walk.png et walk_up.png de design/essais/taupe_marche_v0270/ dans prototype/assets/animations/enemy.neutral.mole/ et adapter le contrôle du profil 17 sans planche. Passage sous terre validé (720f1976). Brancher effect.mole_burrow depuis design/essais/taupe_souterrain_v0270/ selon la fiche, avec trois planches et des transitions liées à la distance sur la route. [Réglages et captures](design/Visuels_Taupe_Galeries.md).
 
 ### 2026-11-28 — Pose fixe du Scorpion des dunes validée (ouvert)
 

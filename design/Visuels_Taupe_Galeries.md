@@ -39,4 +39,4 @@ Trois planches pour effect.mole_burrow, cellules de 116 × 72 px, ancre (58, 53)
 - [Passage sous terre côté Alliance](essais/taupe_souterrain_v0270/Taupe_souterrain_alliance.gif)
 - [Passage sous terre côté Horde](essais/taupe_souterrain_v0270/Taupe_souterrain_horde.gif)
 
-Passage sous terre proposé à la validation du porteur.
+Passage sous terre validé le 29 novembre 2026 (720f1976), à brancher.
