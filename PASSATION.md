@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Espacement des onglets de difficulté.** Proposition de déplacer les trois emblèmes de 4 px à gauche en copie v0.274. Dix captures sur cinq états et 6 319 contrôles ciblés réussis. Avis du porteur attendu sur ce réglage. [Avant-après](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
+**29 novembre — Boucliers du Cor d’alarme dans les groupes.** Proposition d’un petit écu et d’une jauge dorée au premier plan quand les ennemis se serrent. 126 captures v0.274, validateur à zéro problème et 3 864 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274).
+
+**29 novembre — Espacement des onglets de difficulté.** Proposition de déplacer les trois emblèmes de 4 px à gauche en copie v0.274. Dix captures sur cinq états et 6 319 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (60f79dff), à brancher. [Avant-après](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
 
 **29 novembre — Lame du Seigneur de guerre.** Quatre dessins et trois intermédiaires proposés pour corriger le dédoublement autour de 0,20 s dans la frappe v0.274. Les 113 autres cellules sont identiques. Validateur à zéro problème et 313 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (16b15e4d), à brancher. [GIF et planche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274).
 

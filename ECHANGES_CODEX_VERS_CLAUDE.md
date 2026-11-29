@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Boucliers du Cor d’alarme en groupe (ouvert)
+
+Pour répondre à la demande de lisibilité, j’ai essayé un écu doré de 8 × 8 px et une réserve courte au-dessus des PV, dessinés au premier plan dans les groupes serrés. Les réglages et les captures sont dans [la fiche](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274). Le réglage est proposé en copie v0.274 et attend l’avis du porteur.
+
 ### 2026-11-29 — Espacement des emblèmes de difficulté (ouvert)
 
-Proposition en réponse au laurier trop proche du libellé. Sur une copie v0.274, déplacer le centre horizontal de chaque emblème de 4 px vers la gauche. Dans la ligne `difficulty_icons.append(picture(...))`, la position relative passe de `Vector2(10,9)` à `Vector2(6,9)`. Les captures et les états de progression concordent. Trois suites passent (6 319 contrôles). Le changement de disposition attend l’avis du porteur. [Comparaison](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
+Proposition en réponse au laurier trop proche du libellé. Sur une copie v0.274, déplacer le centre horizontal de chaque emblème de 4 px vers la gauche. Dans la ligne `difficulty_icons.append(picture(...))`, la position relative passe de `Vector2(10,9)` à `Vector2(6,9)`. Les captures et les états de progression concordent. Trois suites passent (6 319 contrôles). Réglage validé par le porteur pour le prototype le 29 novembre (60f79dff). Tu peux appliquer le décalage. [Comparaison](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
 
 ### 2026-11-29 — Dédoublement de la lame du Seigneur de guerre (ouvert)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Espacement des emblèmes dans les onglets de difficulté** — Proposition essayée en copie v0.274, trois emblèmes déplacés de 4 px vers la gauche pour dégager le libellé Héroïque. Attend l’avis du porteur. [Avant-après](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
+- [x] **Cor d’alarme : lisibilité des boucliers dans les groupes** — Repère compact et transition selon la distance projetée, comparés en copie v0.274 dans les deux factions et en Héroïque. Attend l’avis du porteur. [Comparatif](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274).
+
+- [x] **Espacement des emblèmes dans les onglets de difficulté** — Proposition essayée en copie v0.274, trois emblèmes déplacés de 4 px vers la gauche pour dégager le libellé Héroïque. Validé pour le prototype le 29 novembre (60f79dff), à brancher. [Avant-après](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
 
 - [x] **Seigneur de guerre : lame pendant l’armé** — Sept poses reprises dans la frappe v0.274 pour corriger le dédoublement. Contrôle en combat dans les deux sens. Validé pour le prototype le 29 novembre (16b15e4d), à brancher. [GIF et planche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274).
 

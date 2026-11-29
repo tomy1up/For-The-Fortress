@@ -17,7 +17,7 @@ Huit captures sur quatre états. Le Normal est jouable dès le départ, l’Hér
 
 ## Espacement des emblèmes en v0.274
 
-Claude Code a relevé que le laurier frôle le mot « Héroïque ». Sur la copie d’essai, les trois emblèmes passent de (10, 9) à (6, 9) dans leur onglet. Le décalage de 4 px libère le libellé tout en conservant l’alignement des emblèmes. Le texte reste centré et les icônes d’état gardent leur espace à droite. Proposition à confirmer par le porteur.
+Claude Code a relevé que le laurier frôle le mot « Héroïque ». Sur la copie d’essai, les trois emblèmes passent de (10, 9) à (6, 9) dans leur onglet. Le décalage de 4 px libère le libellé tout en conservant l’alignement des emblèmes. Le texte reste centré et les icônes d’état gardent leur espace à droite. Le porteur valide le réglage pour le prototype le 29 novembre 2026 (60f79dff).
 
 [Comparaison agrandie et à taille native](essais/onglets_v0274/Onglets_espacement_avant_apres.png) · [Écran Héroïque entier](essais/onglets_v0274/Campagne_heroique.png)
 
