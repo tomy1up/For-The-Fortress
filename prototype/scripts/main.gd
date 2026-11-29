@@ -1309,9 +1309,10 @@ Cette lecture ne suspend pas le combat ni le départ automatique."
 	meta_menu.closed.connect(_meta_closed)
 
 func _build_boss_status(screen: Control) -> void:
-	boss_panel = _panel(screen,Rect2(340,82,580,72))
-	boss_name = _label(boss_panel,"",Vector2(16,6),Vector2(350,24),18,Color("e3c58c"))
-	boss_health = _label(boss_panel,"",Vector2(386,8),Vector2(178,22),14,Color("e0e7db"))
+	# Commence après la plus longue ligne d'affixe (34 à 445, v0.273) : le panneau en cachait la fin.
+	boss_panel = _panel(screen,Rect2(460,82,460,72))
+	boss_name = _label(boss_panel,"",Vector2(16,6),Vector2(256,24),18,Color("e3c58c"))
+	boss_health = _label(boss_panel,"",Vector2(276,8),Vector2(168,22),14,Color("e0e7db"))
 	boss_health.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	boss_bar = ProgressBar.new()
 	boss_bar.position = Vector2(16,34)
@@ -1324,8 +1325,8 @@ func _build_boss_status(screen: Control) -> void:
 		style.set_corner_radius_all(3)
 		boss_bar.add_theme_stylebox_override(key,style)
 	boss_panel.add_child(boss_bar)
-	boss_bar.size = Vector2(548,8)
-	boss_threat = _label(boss_panel,"",Vector2(16,48),Vector2(548,18),13,Color("e0dbbf"))
+	boss_bar.size = Vector2(428,8)
+	boss_threat = _label(boss_panel,"",Vector2(16,48),Vector2(428,18),13,Color("e0dbbf"))
 	boss_panel.visible = false
 
 func _update_boss_status() -> void:

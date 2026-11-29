@@ -1,6 +1,7 @@
 extends SceneTree
 const Main = preload("res://scripts/main.gd")
 const Model = preload("res://scripts/valley_model.gd")
+const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 # Les nettoyages de nouvelle partie sont testés après une défaite simulée ; les verrous de parcours sont couverts séparément.
 var checks: int = 0
 var failures: int = 0
@@ -51,6 +52,26 @@ func run_checks() -> void:
 		check(not scene.boss_panel.visible and m.enemies.is_empty(),"Nouvel essai efface le boss affiché")
 		check(scene.boss_panel.get_rect().end.x < scene.forecast_panel.position.x and scene.boss_panel.get_rect().end.y <= 154,"Jauge séparée de la fiche ennemie et des ennemis à l’entrée")
 		check(scene.boss_bar.mouse_filter == Control.MOUSE_FILTER_IGNORE and scene.boss_panel.mouse_filter == Control.MOUSE_FILTER_IGNORE,"Lecture sans capturer les commandes de la carte")
+		var font: Font = scene.boss_name.get_theme_font("font")
+		var width := func(text: String, size: int) -> float: return font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+		check(width.call("BOSS · "+Model.Enemies.for_profile(7,faction).name,18) <= scene.boss_health.position.x-scene.boss_name.position.x,"Nom du boss séparé de ses PV")
+		check(width.call("PV : 9999,99 / 9999,99",14) <= scene.boss_health.size.x and scene.boss_health.position.x+scene.boss_health.size.x <= scene.boss_panel.size.x,"PV du boss dans le panneau")
+		check(scene.boss_bar.position.x+scene.boss_bar.size.x <= scene.boss_panel.size.x and width.call("S’il atteint la forteresse, elle perd 20 PV · Défaite",13) <= scene.boss_threat.size.x,"Jauge et menace dans le panneau")
+		# v0.273 : la ligne d'affixe reste entière pendant la vague du boss, sur les 200 missions et pour tous les rappels de l'Héroïque.
+		var room: float = scene.boss_panel.position.x-scene.affix_label.position.x-8
+		var seen: Dictionary = {}
+		for number in range(1,Catalogue.TOTAL_MISSIONS+1):
+			for difficulty in [Catalogue.NORMAL,Catalogue.HEROIC]:
+				var affix: Dictionary = Catalogue.definition(number).get("combat_affix",{})
+				var recalled: Dictionary = Catalogue.recalled_affix(number,difficulty)
+				var key: String = "%s/%s" % [m.describe_affix(affix),recalled.get("id","")]
+				if seen.has(key): continue
+				seen[key] = true
+				m.combat_affix = affix.duplicate(true);m.recalled_affix = recalled
+				m.bonuses.assign([Model.H_SEAL] if not recalled.is_empty() else [])
+				scene._update_interface()
+				check(width.call(scene.affix_label.text,13) <= room,"Ligne d'affixe cachée par le panneau du boss, mission %d : %s" % [number,scene.affix_label.text])
+		check(seen.size() > 11,"Affixes et rappels parcourus : %d" % seen.size())
 		scene.free()
 	print("BOSS_STATUS_TESTS checks=%d failures=%d" % [checks,failures])
 	quit(0 if failures == 0 else 1)
