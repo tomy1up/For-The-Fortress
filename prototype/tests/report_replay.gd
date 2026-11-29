@@ -123,6 +123,28 @@ static func rules_v261_for(version: String) -> bool:
 static func rules_v264_for(version: String) -> bool:
 	return _minor_version(version) >= 264
 
+## Textes de la Horde, avant la v0.271, des bonus revus (versions Horde) : les rapports plus anciens les ont enregistrés.
+const BONUS_TEXTS_V270_HORDE := {
+	3:"+20 % aux dégâts des rebonds du lanceur de haches et du traqueur troll, et des explosions du sapeur et du grenadier gobelin.",
+	7:"+12 % à tous les dégâts des défenseurs de niveau 3 ou spécialisés (niveau 4), actuels et futurs.",
+	8:"+4 PV actuels et maximum de forteresse. Aucun soin automatique ultérieur.",
+	9:"Réduit de 10 % le coût des prochaines améliorations et spécialisations. Le prix final est arrondi à la pièce d’or supérieure.",
+	14:"+1 victime secondaire maximale des rebonds et des explosions de vos trolls et gobelins.",
+	15:"+35 % aux dégâts des malédictions du chaman orc, du Brûleur de cendres et de vos autres unités à dégâts sur la durée.",
+	16:"+20 % à tous les dégâts des défenseurs à longue portée (portée de base de 4,5 ou plus), actuels et futurs.",
+	23:"+8 PV actuels et maximum de forteresse, mais −5 % à tous les dégâts.",
+	24:"+30 % aux dégâts des défenseurs de niveau 3 ou 4, mais −5 % à ceux des défenseurs de niveau 1 ou 2.",
+	29:"+25 % aux dégâts contre les ennemis qui ont parcouru moins de 35 % de leur route.",
+	30:"+25 % aux dégâts directs contre les ennemis qui n’ont encore perdu aucun PV.",
+	37:"+2 victimes secondaires maximales et +25 % aux dégâts des rebonds et des explosions de vos trolls, gobelins et autres unités à effet de zone.",
+	52:"Une fois par partie, quand la forteresse devrait tomber, elle reste debout à 1 PV et regagne 10 PV (sans dépasser son maximum).",
+	56:"+12 PV maximum de forteresse, et PV actuels remis au maximum."
+}
+
+## Versions Horde des bonus faibles (v0.271) : les rapports plus anciens gardent les mêmes versions pour les deux factions.
+static func rules_v271_for(version: String) -> bool:
+	return _minor_version(version) >= 271
+
 ## Bonus rééquilibrés (v0.254) : les rapports plus anciens gardent les anciennes valeurs.
 static func rules_v254_for(version: String) -> bool:
 	return _minor_version(version) >= 254
@@ -155,6 +177,7 @@ static func verify(data: Variant) -> Dictionary:
 	model.rules_v254 = rules_v254_for(data.game_version)
 	model.rules_v261 = rules_v261_for(data.game_version)
 	model.rules_v264 = rules_v264_for(data.game_version)
+	model.rules_v271 = rules_v271_for(data.game_version)
 	model.talent_rules = talent_rules_for(data.game_version) # Chaque rapport garde les valeurs de talents de sa version.
 	if data.has("combat_affix") and not model.configure_combat_affix(data.combat_affix): return _fail("Affixe de combat invalide.")
 	if not model.routes.is_empty():
@@ -223,6 +246,10 @@ static func verify(data: Variant) -> Dictionary:
 		# Avant la v0.176, Gueule-de-Vase s'appelait « Noyé » dans le catalogue des ennemis.
 		for item in observed.enemy_catalog:
 			if item.id == "enemy.neutral.drowned": item.name = "Noyé"
+	if model.faction == 1 and _minor_version(str(data.get("game_version",""))) < 271:
+		# v0.271 : quatorze bonus ont une version Horde ; les rapports plus anciens gardent leur texte d'origine (puis, plus bas, celui de leur époque).
+		for bonus in observed.bonuses:
+			if BONUS_TEXTS_V270_HORDE.has(int(bonus.index)): bonus.description = BONUS_TEXTS_V270_HORDE[int(bonus.index)]
 	if _minor_version(str(data.get("game_version",""))) < 254:
 		# v0.254 : dix bonus ont changé de valeur et de texte ; les rapports plus anciens gardent leur texte d'origine.
 		for bonus in observed.bonuses:

@@ -15,7 +15,7 @@ func check(ok: bool, message: String) -> void:
 		push_error(message)
 func _initialize() -> void: call_deferred("run_checks")
 func campaign(faction: int, seed: int = 42, prefer_robust: bool = false, legacy: bool = false) -> RefCounted:
-	var m = Model.new();m.select_faction(faction);m.rng.seed = seed;m.rules_v232 = not legacy # Rapports historiques (légende) : tirage de douze bonus
+	var m = Model.new();m.select_faction(faction);m.rng.seed = seed;m.rules_v232 = not legacy;m.rules_v271 = not legacy # Rapports historiques (légende) : tirage de douze bonus
 	m.buy(0,faction*3);m.buy(1,faction*3+1)
 	for wave in range(1,11):
 		if wave >= 4 and m.defenders[2].is_empty(): m.buy(2,faction*3+2)
@@ -80,7 +80,9 @@ func run_checks() -> void:
 		var altered: Dictionary = report.duplicate(true);altered.enemy_catalog[1].origin = "alliance" if faction == 0 else "horde"
 		check(not Replay.verify(altered).ok,"Rejeu : détecter une origine falsifiée")
 		var legacy: Dictionary = JSON.parse_string(JSON.stringify(Report.build(campaign(faction,42,false,true))));legacy.erase("enemy_catalog");legacy.game_version = "0.64";legacy.boss_encounter.name = Model.ENEMY_TYPES[7].name
-		for bonus in legacy.bonuses:bonus.description = bonus.description.replace("ours, unités lourdes, gardes d’élite et boss","Brutes, Colosses, Élites et boss")
+		for bonus in legacy.bonuses:
+			if faction == 1 and Replay.BONUS_TEXTS_V270_HORDE.has(int(bonus.index)): bonus.description = Replay.BONUS_TEXTS_V270_HORDE[int(bonus.index)] # textes d'avant la v0.271
+			bonus.description = bonus.description.replace("ours, unités lourdes, gardes d’élite et boss","Brutes, Colosses, Élites et boss")
 		check(Replay.verify(legacy).ok,"Rapport historique avec anciens noms de profils toujours vérifiable")
 		var robust = campaign(faction,0,true,true)
 		for seed in range(1,32):
@@ -89,7 +91,9 @@ func run_checks() -> void:
 		check(11 in robust.bonuses,"Contrôle de migration avec un R-12 réellement proposé et acquis")
 		var old_bonus_report: Dictionary = JSON.parse_string(JSON.stringify(Report.build(robust)))
 		old_bonus_report.erase("enemy_catalog");old_bonus_report.game_version = "0.64";old_bonus_report.boss_encounter.name = Model.ENEMY_TYPES[7].name
-		for bonus in old_bonus_report.bonuses:bonus.description = bonus.description.replace("ours, unités lourdes, gardes d’élite et boss","Brutes, Colosses, Élites et boss")
+		for bonus in old_bonus_report.bonuses:
+			if faction == 1 and Replay.BONUS_TEXTS_V270_HORDE.has(int(bonus.index)): bonus.description = Replay.BONUS_TEXTS_V270_HORDE[int(bonus.index)] # textes d'avant la v0.271
+			bonus.description = bonus.description.replace("ours, unités lourdes, gardes d’élite et boss","Brutes, Colosses, Élites et boss")
 		check(Replay.verify(old_bonus_report).ok,"R-12 historique : ancien libellé reconnu sans accepter un bonus non joué")
 	check(all_ids.size() == 13,"Treize identités totales, sans doublons entre les camps")
 	check(Catalogue.available(-1).is_empty() and Catalogue.available(2).is_empty() and Catalogue.for_profile(19,0).is_empty() and Catalogue.by_id("defender.archer",0).is_empty(),"Catalogue fermé aux factions, profils et identifiants invalides")

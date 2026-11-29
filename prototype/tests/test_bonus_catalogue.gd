@@ -73,12 +73,14 @@ func run_checks() -> void:
 			check(is_equal_approx(ratio(stats_with(type,faction,[12]).damage,base.damage),1.25 if interval <= 1.3 else 1.0),"R-13 : +25 %% au tir rapide (%s)" % name)
 			check(is_equal_approx(ratio(stats_with(type,faction,[13]).damage,base.damage),1.25 if interval >= 2.4 else 1.0),"R-14 : +25 %% au tir lent (%s)" % name)
 			# R-15 : +1 cible secondaire seulement pour les unités à zone ou rebonds.
+			var horde: bool = faction == 1 # Versions Horde (v0.271), `test_bonus_horde_v271.gd`
 			check(int(stats_with(type,faction,[14]).secondary_cap) == int(base.secondary_cap)+(1 if int(base.secondary_cap) > 0 else 0),"R-15 : +1 cible secondaire (%s)" % name)
+			check(is_equal_approx(stats_with(type,faction,[14]).radius-base.radius,0.2 if horde and int(base.secondary_cap) > 0 else 0.0),"R-15 : rayon ou rebond +0,2 pour la Horde (%s)" % name)
 			# R-16 : malédictions +35 %.
 			var r16: Dictionary = stats_with(type,faction,[15])
-			check(is_equal_approx(ratio(r16.curse_damage,base.curse_damage),1.35 if float(base.curse_damage) > 0.0 else 1.0) and is_equal_approx(r16.damage,base.damage),"R-16 : malédiction +35 %% (%s)" % name)
+			check(is_equal_approx(ratio(r16.curse_damage,base.curse_damage),(1.43 if horde else 1.35) if float(base.curse_damage) > 0.0 else 1.0) and is_equal_approx(r16.damage,base.damage*(1.08 if horde else 1.0)),"R-16 : malédiction +35 %% (Horde : et +8 %% à tous) (%s)" % name)
 			# R-17 / R-18 : longue portée (≥ 4,5), courte portée (≤ 3,6).
-			check(is_equal_approx(ratio(stats_with(type,faction,[16]).damage,base.damage),1.20 if range_base >= 4.5 else 1.0),"R-17 : +20 %% longue portée (%s)" % name)
+			check(is_equal_approx(ratio(stats_with(type,faction,[16]).damage,base.damage),1.20 if range_base >= 4.5 else (1.10 if horde else 1.0)),"R-17 : +20 %% longue portée (Horde : autres +10 %%) (%s)" % name)
 			check(is_equal_approx(ratio(stats_with(type,faction,[17]).damage,base.damage),1.25 if range_base <= 3.6 else 1.0),"R-18 : +25 %% courte portée (%s)" % name)
 			# R-19 : soutiens +30 %.
 			var r19: Dictionary = stats_with(type,faction,[18])
@@ -93,9 +95,9 @@ func run_checks() -> void:
 			check(is_equal_approx(r22.range-base.range,1.0) and is_equal_approx(ratio(r22.damage,base.damage),0.9),"R-22 : portée +1 et dégâts −10 %% (%s)" % name)
 			check(is_equal_approx(ratio(stats_with(type,faction,[23]).damage,base.damage),0.95),"R-24 : dégâts −5 %% (%s)" % name)
 			# R-25 : élite sacrifiée (niveau 1-2 : −5 % depuis la v0.254, niveau 3-4 : +30 %).
-			for level in [1,3]:
+			for level in [1,2,3]:
 				var level_base: Dictionary = stats_with(type,faction,[],level)
-				check(is_equal_approx(ratio(stats_with(type,faction,[24],level).damage,level_base.damage),1.3 if level >= 3 else 0.95),"R-25 : niveau %d (%s)" % [level,name])
+				check(is_equal_approx(ratio(stats_with(type,faction,[24],level).damage,level_base.damage),1.3 if level >= (2 if horde else 3) else 0.95),"R-25 : niveau %d (%s)" % [level,name])
 			# R-28 : armée variée (un seul type : +5 %).
 			check(is_equal_approx(ratio(stats_with(type,faction,[27]).damage,base.damage),1.05),"R-28 : +5 %% pour un seul type (%s)" % name)
 			# R-33 : moral montant, +2 % par vague déjà jouée.

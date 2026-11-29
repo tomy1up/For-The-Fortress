@@ -13,7 +13,7 @@ func scene_for(faction: int = 0) -> Node:
 	root.add_child(scene)
 	scene.set_process(false)
 	scene._choose_faction(faction)
-	scene.model.rules_v232 = false # Références historiques : choix après les vagues 3, 6 et 9, douze bonus
+	scene.model.rules_v232 = false;scene.model.rules_v271 = false # Références historiques : choix après les vagues 3, 6 et 9, douze bonus
 	return scene
 func _initialize() -> void:
 	call_deferred("run_checks")

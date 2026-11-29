@@ -515,6 +515,7 @@ func _ready() -> void:
 			model.bonus_offer.assign([0,8,11] if capture_type == 0 else [9,10,7])
 			if capture_type == 2: model.bonus_offer.assign([1,3,4])
 			if capture_type == 3: model.bonus_offer.assign([2,5,6])
+			if capture_type in [4,5,6,7]: model.bonus_offer.assign([[14,15,16],[23,24,29],[30,37,52],[56,3,7]][capture_type-4]) # bonus à version Horde (v0.271)
 		if capture_state == "defender_catalogue":
 			model.reset(); model.select_faction(capture_faction); model.gold = 10000
 			for slot in range(6):
@@ -3290,15 +3291,24 @@ func _bonus_audience_text(code: int) -> String:
 		if code == 1 and unit.type == 5: continue
 		if code in [3,4] and unit.type not in [2,3,4]: continue
 		if code == 6 and unit.level > 2: continue
-		if code == 7 and unit.level < 3: continue
+		if code == 7 and unit.level < (Model.HORDE_VETERANS_LEVEL if model.faction == 1 and model.rules_v271 else 3): continue # Vétérans, version Horde (v0.271) : dès le niveau 2
 		count += 1
 	return "Aucun défenseur actuel concerné." if count == 0 else "%d défenseur%s concerné%s actuellement." % [count,"s" if count > 1 else "","s" if count > 1 else ""]
 
 func _bonus_card_content(code: int) -> Dictionary:
+	# Versions Horde des bonus faibles (v0.271) : textes de carte propres à la Horde (`horde_card` du catalogue pour les bonus 13 et suivants).
+	var horde_v271: bool = model.faction == 1 and model.rules_v271
 	if code >= Model.Campaign.LEGACY_BONUS_COUNT:
 		var data: Dictionary = Model.Campaign.BONUSES[code]
+		if horde_v271 and data.has("horde_card"): return data.horde_card.duplicate()
 		return {"effect":data.effect,"scope":data.scope,"note":data.note}
 	var alliance: bool = model.faction == 0
+	if horde_v271:
+		match code:
+			3: return {"effect":"Rebonds et explosions\n+30 %, impacts +10 %","scope":"Trolls et gobelins, alternatives incluses.","note":"Malédictions inchangées."}
+			7: return {"effect":"Dégâts +20 %","scope":"Défenseurs de niveau 2, 3 ou 4.","note":"Actuels et futurs."}
+			8: return {"effect":"+4 PV, puis +1 PV\npar vague gagnée","scope":"Votre forteresse.","note":"Jamais au-delà du maximum."}
+			9: return {"effect":"Améliorations −30 %","scope":"Prochaines améliorations et spécialisations.","note":"Achats passés inchangés."}
 	match code:
 		0: return {"effect":"+10 % à tous les dégâts","scope":"Tous vos défenseurs.","note":"Actuels et futurs."}
 		1: return {"effect":"Tirs 8 % plus rapides","scope":"Tous vos défenseurs." if alliance else "Tous sauf les chamans.","note":"Spécialisations incluses."}

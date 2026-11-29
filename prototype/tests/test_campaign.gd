@@ -12,7 +12,7 @@ func check(ok: bool, message: String) -> void:
 func close(a: float, b: float) -> bool:
 	return absf(a-b) < 0.00000001
 func fixture(faction: int = 0) -> RefCounted:
-	var m = Model.new(); m.rules_v232 = false # Références historiques : douze bonus, choix après les vagues 3, 6 et 9
+	var m = Model.new(); m.rules_v232 = false;m.rules_v271 = false # Références historiques : douze bonus, choix après les vagues 3, 6 et 9
 	m.select_faction(faction)
 	m.gold = 10000 # Budget de vérification, jamais attribué par le parcours normal.
 	return m
@@ -195,7 +195,7 @@ func run_checks() -> void:
 	check(runs[0].gold == runs[1].gold and runs[1].gold == runs[2].gold and runs[0].fortress_hp == runs[2].fortress_hp,"Vague 8 : mêmes gains et PV aux deux vitesses")
 	# Références financées réellement : départ à 150, aucun achat ou niveau gratuit.
 	for faction in range(2):
-		m = Model.new(); m.select_faction(faction); m.rng.seed = 42; m.rules_v232 = false # Références historiques : tirage de douze bonus
+		m = Model.new(); m.select_faction(faction); m.rng.seed = 42; m.rules_v232 = false;m.rules_v271 = false # Références historiques : tirage de douze bonus
 		m.buy(0,faction*3); m.buy(1,faction*3+1)
 		for wave in range(1,11):
 			if wave >= 4 and m.defenders[2].is_empty(): m.buy(2,faction*3+2)
@@ -223,7 +223,7 @@ func run_checks() -> void:
 		m._resolve_instant()
 		check(m.phase == ("defeat" if fortress == 20 else "victory") and m.fortress_hp == fortress-20 and m.total_income == 0,"Arrivée du boss et priorité défaite")
 	# L'interface suit les phases réelles et impose le choix avant la suite.
-	var scene = Main.new(); root.add_child(scene); scene.set_process(false); scene._choose_faction(0); scene.model.rules_v232 = false
+	var scene = Main.new(); root.add_child(scene); scene.set_process(false); scene._choose_faction(0); scene.model.rules_v232 = false;scene.model.rules_v271 = false
 	finish_fixture(scene.model,3); scene._update_interface()
 	check(scene.bonus_panel.visible and scene.start_button.disabled and scene.bonus_close.visible == false,"Offre obligatoire affichée")
 	var gold_before: int = scene.model.gold

@@ -15,6 +15,7 @@ func _initialize() -> void: call_deferred("run_checks")
 func fresh(faction: int, v254: bool = true) -> Model:
 	var m = Model.new(true,Model.Maps.for_id("valley_ford"))
 	m.select_faction(faction);m.gold = 50000;m.rules_v254 = v254
+	m.rules_v271 = false # valeurs de la v0.254 seules, sans les versions Horde de la v0.271 (`test_bonus_horde_v271.gd`)
 	return m
 
 func stats(faction: int, type: int, codes: Array, v254: bool, level: int = 1) -> Dictionary:

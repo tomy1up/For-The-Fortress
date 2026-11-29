@@ -247,6 +247,9 @@ var rules_v261: bool = true
 var heroic_choice: bool = false # vrai pendant le second choix (cartes héroïques seulement)
 ## v0.264 : choix héroïque de plus après la vague 2 à partir du chapitre 11 (`Campaign.heroic_offer_waves`). Faux pour rejouer un rapport des v0.261 à v0.263.
 var rules_v264: bool = true
+## v0.271 : versions Horde des bonus ordinaires faibles pour ses unités (O-014, choix du porteur du 28 novembre 2026 : « Revoir les bonus Horde ») ; l'Alliance garde les siennes.
+## Réglages de prototype à confirmer. Faux pour rejouer un rapport plus ancien. Effets : `_horde_v271` et ses appels.
+var rules_v271: bool = true
 ## Vagues imposées aux choix héroïques, pour les études de renfort des bonus (`HEROIC_WAVES` dans `tools/faction_study.gd`) ; vide en jeu : règle du chapitre.
 var heroic_offer_waves: Array[int] = []
 
@@ -1127,12 +1130,14 @@ func _stats_with_bonuses(slot: int, branch_override: int, candidate: Dictionary,
 	# Dégâts sur la durée du Pyromancien : ils progressent avec les talents d'explosion du Mage (v0.222).
 	if rules_v222 and float(meta.curse) == 0.0 and family(defender.type) == 2 and float(ROSTER[defender.type].get("curse_damage",0.0)) > 0.0: meta.curse = float(meta.secondary)
 	var extra_bonus: Dictionary = _extra_bonus_effects(slot,defender,level,active_bonuses)
-	var common: float = (0.10 if 0 in active_bonuses else 0.0) + (0.15 if 6 in active_bonuses and level <= 2 else 0.0) + (0.12 if 7 in active_bonuses and level >= 3 else 0.0) + guardian_aura(slot,active_bonuses) + pivot_bonus(defender) + float(extra_bonus.common) + heroic_upgrade_bonus(int(defender.type))
+	var common: float = (0.10 if 0 in active_bonuses else 0.0) + (0.15 if 6 in active_bonuses and level <= 2 else 0.0) + _veterans_bonus(level,active_bonuses) + guardian_aura(slot,active_bonuses) + pivot_bonus(defender) + float(extra_bonus.common) + heroic_upgrade_bonus(int(defender.type))
 	stats.reference_damage = stats.damage
 	stats.reference_secondary = stats.secondary_damage
 	stats.reference_curse = stats.curse_damage
-	stats.direct_bonus = common + synergy.direct + meta.direct + (0.15 if 5 in active_bonuses else 0.0)
-	stats.secondary_bonus = common + synergy.secondary + meta.secondary + (0.20 if 3 in active_bonuses and family(defender.type) in [2,3,4] else 0.0) + float(extra_bonus.secondary)
+	# Éclats meurtriers (R-04) : +20 % aux dégâts secondaires du mage, des haches et du sapeur ; version Horde v0.271 : +30 % aux secondaires et +10 % aux impacts des haches et du sapeur.
+	var shards: bool = 3 in active_bonuses and family(defender.type) in [2,3,4]
+	stats.direct_bonus = common + synergy.direct + meta.direct + (0.15 if 5 in active_bonuses else 0.0) + (HORDE_SHARDS_DIRECT if shards and _horde_v271() else 0.0)
+	stats.secondary_bonus = common + synergy.secondary + meta.secondary + ((HORDE_SHARDS_SECONDARY if _horde_v271() else 0.20) if shards else 0.0) + float(extra_bonus.secondary)
 	stats.curse_bonus = common + synergy.curse + meta.curse + float(extra_bonus.curse)
 	stats.damage = stats.reference_damage * (1.0+stats.direct_bonus)
 	stats.secondary_damage = stats.reference_secondary * (1.0+stats.secondary_bonus)
@@ -1155,6 +1160,43 @@ func _stats_with_bonuses(slot: int, branch_override: int, candidate: Dictionary,
 	stats.synergies = synergy.codes
 	return stats
 
+## Versions Horde des bonus faibles (v0.271, O-014 ; réglages de prototype à confirmer) : vrai si la partie suit ces règles et que le joueur joue la Horde.
+func _horde_v271() -> bool:
+	return rules_v271 and faction == 1
+const HORDE_SHARDS_SECONDARY := 0.30 # Éclats meurtriers (R-04) : rebonds et explosions (+20 % avant, et pour l'Alliance)
+const HORDE_SHARDS_DIRECT := 0.10 # … et impacts des haches et du sapeur
+const HORDE_VETERANS_LEVEL := 2 # Vétérans (R-08) : dès le niveau 2 (niveau 3 avant, et pour l'Alliance)…
+const HORDE_VETERANS_BONUS := 0.20 # … +20 % (+12 % avant)
+const HORDE_MASONRY_REPAIRS := 1 # Maçonnerie renforcée (R-09) : +1 PV à la fin de chaque vague gagnée, en plus des +4 PV
+const HORDE_WORKSHOP_FACTOR := 0.7 # Ateliers efficaces (R-10) : −30 % aux améliorations (−10 % avant)
+const HORDE_BARRAGE_RADIUS := 0.2 # Tir de barrage (R-15) : +0,2 au rayon et à la distance de rebond, en plus de la victime secondaire
+const HORDE_CURSE_COMMON := 0.08 # Sortilèges durables (R-16) : +8 % à tous les dégâts de tous les défenseurs, en plus des malédictions
+const HORDE_FAR_OTHERS := 0.10 # Vue dégagée (R-17) : +10 % aux défenseurs qui ne sont pas à longue portée
+const HORDE_FORTRESS_REPAIRS := 2 # Forteresse blindée (R-24) : +2 PV à la fin de chaque vague gagnée, en plus des +8 PV (malus de −5 % gardé)
+const HORDE_ELITE_BONUS := 0.30 # Élite sacrifiée (R-25) : +30 % dès le niveau 2, −5 % au niveau 1
+const HORDE_AMBUSH_FRACTION := 0.5 # Embuscade (R-30) : moins de 50 % de la route (35 % avant)
+const HORDE_ECHO_SECONDARY := 0.50 # Écho des ricochets (R-38) : secondaires +50 % (+25 % avant) …
+const HORDE_ECHO_RADIUS := 0.2 # … et +0,2 au rayon et à la distance de rebond
+const HORDE_BASTION_REPAIRS := 3 # Forteresse imprenable (R-57) : +3 PV à la fin de chaque vague gagnée
+const HORDE_FIRST_BONUS := 0.40 # Premier sang (R-31) : +40 % à tous les dégâts contre un ennemi intact (+25 % aux tirs directs avant)
+const HORDE_LASTSTAND_MAX := 6 # Dernier souffle (R-53) : soin complet et +6 PV maximum
+
+## Vétérans (R-08) : +12 % aux défenseurs de niveau 3 ou 4 ; version Horde (v0.271) : +15 % dès le niveau 2.
+func _veterans_bonus(level: int, active_bonuses: Array) -> float:
+	if 7 not in active_bonuses: return 0.0
+	if _horde_v271(): return HORDE_VETERANS_BONUS if level >= HORDE_VETERANS_LEVEL else 0.0
+	return 0.12 if level >= 3 else 0.0
+
+## Remise propre d'un bonus d'économie : Ateliers efficaces (R-10, code 9, améliorations) et Recrutement organisé (R-11, code 10, achats), −10 % ; Ateliers −20 % pour la Horde (v0.271).
+func _discount_factor(discount_code: int, active_bonuses: Array) -> float:
+	if discount_code not in active_bonuses: return 1.0
+	return HORDE_WORKSHOP_FACTOR if discount_code == 9 and _horde_v271() else 0.9
+
+## PV regagnés à la fin d'une vague gagnée par les versions Horde (v0.271) de Maçonnerie renforcée et de Forteresse imprenable (en plus de Réparations).
+func _horde_repairs() -> int:
+	if not _horde_v271(): return 0
+	return (HORDE_MASONRY_REPAIRS if 8 in bonuses else 0)+(HORDE_FORTRESS_REPAIRS if B_FORTRESS in bonuses else 0)+(HORDE_BASTION_REPAIRS if B_BASTION in bonuses else 0)
+
 ## Effets des bonus R-13 à R-36 sur un défenseur (règles v0.232) : gain commun à tous les dégâts, gain de malédiction, portée, cadence (facteur), cibles secondaires et force des soutiens.
 ## Les rôles se lisent sur les valeurs de base du roster, jamais sur les valeurs déjà modifiées.
 func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bonuses: Array) -> Dictionary:
@@ -1171,9 +1213,12 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 	var common: float = 0.0
 	if B_RAPID in active_bonuses and base_interval <= 1.3+EPS: common += 0.25
 	if B_SLOW in active_bonuses and base_interval >= 2.4-EPS: common += 0.25
-	if B_BARRAGE in active_bonuses: result.cap += 1
+	if B_BARRAGE in active_bonuses:
+		result.cap += 1
+		if _horde_v271(): result.radius += HORDE_BARRAGE_RADIUS # Tir de barrage, version Horde (v0.271) : rayon et distance de rebond
 	if B_CURSE in active_bonuses and float(reference.get("curse_damage",0.0)) > 0.0: result.curse = 0.35
-	if B_FAR in active_bonuses and base_range >= 4.5-EPS: common += 0.20
+	if B_CURSE in active_bonuses and _horde_v271(): common += HORDE_CURSE_COMMON # Sortilèges durables, version Horde (v0.271) : tous les défenseurs
+	if B_FAR in active_bonuses: common += 0.20 if base_range >= 4.5-EPS else (HORDE_FAR_OTHERS if _horde_v271() else 0.0) # Vue dégagée, version Horde (v0.271) : les autres défenseurs aussi
 	if B_CLOSE in active_bonuses and base_range <= 3.6+EPS: common += 0.25
 	if B_SUPPORT in active_bonuses and (reference.has("aura_bonus") or reference.has("mark_bonus") or reference.has("slow_seconds") or reference.has("loot_bonus") or reference.has("volatile_damage")): result.support = 1.3
 	if B_GAMBLE in active_bonuses: common += 0.20 if rules_v254 else 0.30
@@ -1184,7 +1229,9 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 		result.range += 1.0
 		common -= 0.10
 	if B_FORTRESS in active_bonuses: common -= 0.05 if rules_v254 else 0.10
-	if B_ELITE in active_bonuses: common += 0.30 if level >= 3 else (-0.05 if rules_v254 else -0.10)
+	if B_ELITE in active_bonuses:
+		if _horde_v271(): common += HORDE_ELITE_BONUS if level >= 2 else -0.05 # Élite sacrifiée, version Horde (v0.271) : dès le niveau 2
+		else: common += 0.30 if level >= 3 else (-0.05 if rules_v254 else -0.10)
 	if B_MORALE in active_bonuses: common += 0.02*float(maxi(0,wave-1))
 	if B_TIGHT in active_bonuses or B_LONE in active_bonuses or B_MIXED in active_bonuses:
 		var nearest: float = INF
@@ -1206,7 +1253,8 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 	if B_TENACIOUS in active_bonuses and rules_v254 and float(reference.get("curse_damage",0.0)) > 0.0: result.curse += 1.0 # Malédiction tenace (v0.254) : +100 % aux dégâts sur la durée
 	if B_ECHO in active_bonuses:
 		result.cap += 2
-		if group: result.secondary += 0.25
+		if group: result.secondary += HORDE_ECHO_SECONDARY if _horde_v271() else 0.25
+		if _horde_v271(): result.radius += HORDE_ECHO_RADIUS # Écho des ricochets, version Horde (v0.271)
 	if B_COVER in active_bonuses and base_range >= 4.5-EPS:
 		common += 0.15
 		result.range += 1.0
@@ -1332,12 +1380,12 @@ func _victim_bonus(component: String, victim: Dictionary, active_bonuses: Array)
 		if length > 0.0:
 			var fraction: float = float(victim.distance)/length
 			if B_LAST in active_bonuses and fraction > 0.65: extra += 0.25
-			if B_AMBUSH in active_bonuses and fraction < 0.35: extra += 0.25
+			if B_AMBUSH in active_bonuses and fraction < (HORDE_AMBUSH_FRACTION if _horde_v271() else 0.35): extra += 0.25 # Embuscade, version Horde (v0.271) : première moitié de la route
 			if H_LAST_SQUARE in active_bonuses and fraction > float(hv("last_from")): extra += float(hv("last_bonus")) # Dernier carré (v0.260)
 	if H_HUNTER in active_bonuses and (victim.get("champion",false) or int(victim.get("type",-1)) == 7): extra += float(hv("hunter")) # Chasseur de champions (v0.260)
 	if H_PIERCE in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += float(hv("pierce_heavy")) # Perce-armures (v0.260)
 	if victim.has("hp") and victim.has("max_hp"):
-		if B_FIRST in active_bonuses and component == "direct" and float(victim.hp) >= float(victim.max_hp)-EPS: extra += 0.25
+		if B_FIRST in active_bonuses and (component == "direct" or _horde_v271()) and float(victim.hp) >= float(victim.max_hp)-EPS: extra += HORDE_FIRST_BONUS if _horde_v271() else 0.25 # Premier sang, version Horde (v0.271) : rebonds, explosions et malédictions aussi
 		if B_FINISH in active_bonuses and float(victim.hp) < 0.5*float(victim.max_hp)-EPS: extra += 0.30
 	if B_FASTHUNT in active_bonuses and int(victim.get("type",-1)) in FAST_ENEMY_TYPES: extra += 0.30
 	if B_SMALLHUNT in active_bonuses and int(victim.get("type",-1)) in SMALL_ENEMY_TYPES: extra += 0.25
@@ -1365,14 +1413,14 @@ func _discounted_cost(base: float, discount_code: int, active_bonuses: Array) ->
 	if discount_code == 9 and H_ARSENAL in active_bonuses: base *= float(hv("arsenal")) # Arsenal royal (v0.260) : améliorations et spécialisations −40 %
 	if B_LEVY in active_bonuses or B_ROYAL in active_bonuses:
 		# Levée en masse (R-50, −30 %) et Fortune royale (R-59, −20 %) : achats et améliorations ; multipliés avec R-10, R-11 et R-23. Arrondi supérieur.
-		var reduced: float = (0.9 if discount_code in active_bonuses else 1.0)*(0.7 if B_LEVY in active_bonuses else 1.0)*(0.8 if B_ROYAL in active_bonuses else 1.0)
+		var reduced: float = _discount_factor(discount_code,active_bonuses)*(0.7 if B_LEVY in active_bonuses else 1.0)*(0.8 if B_ROYAL in active_bonuses else 1.0)
 		if B_MARKET in active_bonuses: reduced *= 0.75 if discount_code == 10 else _market_upgrade_factor()
 		return maxi(1,int(ceil(base*reduced-0.000000001)))
 	if B_MARKET in active_bonuses:
 		# Marché noir (R-23) : achats −25 %, améliorations +15 % ; marge d'un milliardième contre les erreurs d'arrondi des flottants.
-		var factor: float = (0.9 if discount_code in active_bonuses else 1.0)*(0.75 if discount_code == 10 else _market_upgrade_factor())
+		var factor: float = _discount_factor(discount_code,active_bonuses)*(0.75 if discount_code == 10 else _market_upgrade_factor())
 		return maxi(1,int(ceil(base*factor-0.000000001)))
-	return maxi(1,int(ceil(base * (0.9 if discount_code in active_bonuses else 1.0))))
+	return maxi(1,int(ceil(base * _discount_factor(discount_code,active_bonuses))))
 
 func bonus_preview(code: int) -> Dictionary:
 	# Lecture seule : aucun choix, soin, paiement, recalcul de fenêtres ou tirage.
@@ -1604,10 +1652,11 @@ func bonus_useful(code: int) -> bool:
 			# Cibles secondaires (explosions, rebonds) : Éclats meurtriers et Propagation seulement pour le mage, les haches et le sapeur ; un rayon plus grand ne sert à rien sans elles.
 			var own: Dictionary = stats_for(type,int(defender.get("level",1)),int(defender.get("branch",-1)))
 			useful = int(own.get("secondary_cap",0)) > 0 and (code not in [3,4] or family(type) in [2,3,4]) and (code != 3 or float(own.get("secondary_damage",0.0)) > 0.0)
+			if code == 3 and _horde_v271() and family(type) in [3,4]: useful = true # Éclats meurtriers, version Horde (v0.271) : +10 % aux impacts, même sans rebond ni explosion
 		elif code == B_RAPID: useful = float(reference.interval) <= 1.3+EPS
 		elif code == B_SLOW: useful = float(reference.interval) >= 2.4-EPS
-		elif code in [B_CURSE,B_TENACIOUS,H_PLAGUE]: useful = float(reference.get("curse_damage",0.0)) > 0.0
-		elif code in [B_FAR,B_COVER]: useful = float(reference.range) >= 4.5-EPS
+		elif code in [B_CURSE,B_TENACIOUS,H_PLAGUE]: useful = float(reference.get("curse_damage",0.0)) > 0.0 or (code == B_CURSE and _horde_v271())
+		elif code in [B_FAR,B_COVER]: useful = float(reference.range) >= 4.5-EPS or (code == B_FAR and _horde_v271())
 		elif code == B_CLOSE: useful = float(reference.range) <= 3.6+EPS
 		elif code == B_SUPPORT: useful = reference.has("aura_bonus") or reference.has("mark_bonus") or reference.has("slow_seconds") or reference.has("loot_bonus") or reference.has("volatile_damage")
 		elif code in [B_TIGHT,B_LONE]:
@@ -1980,7 +2029,10 @@ func _resolve_instant() -> void:
 	if fortress_hp == 0 and B_LASTSTAND in bonuses and not last_stand_used:
 		# Dernier souffle (R-53) : une fois par partie, la forteresse reste debout à 1 PV et regagne 10 PV.
 		last_stand_used = true
-		fortress_hp = mini(max_hp,1+10)
+		if _horde_v271(): # version Horde (v0.271) : +6 PV maximum et soin complet
+			max_hp += HORDE_LASTSTAND_MAX
+			fortress_hp = max_hp
+		else: fortress_hp = mini(max_hp,1+10)
 		event_log.append("%.9f dernier souffle" % elapsed)
 	# 5. Défaite prioritaire sur le choix, la fin et la victoire.
 	if fortress_hp == 0:
@@ -1997,8 +2049,9 @@ func _resolve_instant() -> void:
 
 ## Effets de fin de vague gagnée : Réparations (R-41, +2 PV sans dépasser le maximum) et Intérêts (R-43, +10 % de l'or possédé, 25 au plus, arrondi inférieur, compté dans les gains).
 func _wave_cleared_bonuses() -> void:
-	if B_REPAIRS in bonuses and fortress_hp < max_hp:
-		fortress_hp = mini(max_hp,fortress_hp+2)
+	var repairs: int = (2 if B_REPAIRS in bonuses else 0)+_horde_repairs()
+	if repairs > 0 and fortress_hp < max_hp:
+		fortress_hp = mini(max_hp,fortress_hp+repairs)
 		event_log.append("%.9f réparations" % elapsed)
 	if B_INTEREST in bonuses:
 		var interest: int = mini(25,int(floor(float(gold)*0.10)))

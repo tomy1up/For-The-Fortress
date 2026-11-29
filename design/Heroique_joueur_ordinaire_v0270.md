@@ -1,5 +1,7 @@
 # L'Héroïque pour un joueur ordinaire (mesure, v0.270)
 
+> **Correction du 29 novembre 2026, à lire d'abord.** Les chiffres de cette fiche viennent de trois graines, soit environ trois observations (voir `Bonus_Horde_v0271.md`). Mesure refaite sur 30 graines et 20 missions, écart avisé − première carte en Héroïque : **Horde 18,5 points [12,0 ; 25,1]** (31 ici), **Alliance 9,4 [3,3 ; 16,1]** (environ 2 ici). La Horde dépend donc davantage du choix des bonus (différence 9,0 [3,0 ; 15,0]), mais moins que ne le disait cette fiche. La « cause » (16 bonus sous 20 pour la Horde, aucun pour l'Alliance) comparait des notes dont le niveau neutre diffère (10 et 31). Enfin, 24 des 30 compositions sont réellement jouées.
+
 **Statut.** Mesure seulement : aucune règle ni aucun réglage ne change. Elle répond à une question restée ouverte depuis le calibrage de la v0.262. L'Héroïque est réglé pour un joueur avisé (cible validée par le porteur le 27 novembre 2026). Comment s'en sort un joueur qui prend toujours la première carte de bonus ? La suite à donner est une décision du porteur (voir « Question au porteur »).
 
 ## Méthode

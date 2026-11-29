@@ -110,7 +110,8 @@ func run_checks() -> void:
 			check(is_equal_approx(runic.damage/base.damage,1.12) and is_equal_approx(base.interval/runic.interval,1.06),"R-37 : +12 %% et cadence +6 %% (%s)" % name)
 			var echo: Dictionary = stats_with(type,faction,[Model.B_ECHO])
 			check(int(echo.secondary_cap) == int(base.secondary_cap)+(2 if int(base.secondary_cap) > 0 else 0),"R-38 : +2 cibles secondaires (%s)" % name)
-			if group and float(base.secondary_damage) > 0.0: check(is_equal_approx(echo.secondary_damage/base.secondary_damage,1.25) and is_equal_approx(echo.damage,base.damage),"R-38 : secondaires +25 %%, tir direct inchangé (%s)" % name)
+			# Écho des ricochets, version Horde (v0.271) : secondaires +50 % et rayon ou distance de rebond +0,2.
+			if group and float(base.secondary_damage) > 0.0: check(is_equal_approx(echo.secondary_damage/base.secondary_damage,1.25 if faction == 0 else 1.50) and is_equal_approx(echo.damage,base.damage) and is_equal_approx(echo.radius-base.radius,0.0 if faction == 0 else 0.2),"R-38 : secondaires +25 %% (Horde +50 %% et +0,2 de rayon), tir direct inchangé (%s)" % name)
 			var cover: Dictionary = stats_with(type,faction,[Model.B_COVER])
 			var far: bool = float(ref.range) >= 4.5
 			check(is_equal_approx(cover.damage/base.damage,1.15 if far else 1.0) and is_equal_approx(cover.range-base.range,1.0 if far else 0.0),"R-48 : longue portée +15 %% et +1 (%s)" % name)

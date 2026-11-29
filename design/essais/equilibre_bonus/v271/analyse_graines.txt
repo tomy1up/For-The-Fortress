@@ -1,0 +1,33 @@
+30 graines, 20 missions
+== Marge de la meilleure composition (points de PV de forteresse), moyenne par graine
+ancien Horde heroique avise                                      49.9  IC 95 % [ 45.4 ;  54.5]  écart-type entre graines 12.7
+ancien Horde heroique premiere                                   31.4  IC 95 % [ 25.7 ;  37.2]  écart-type entre graines 16.2
+nouveau Horde heroique avise                                     53.4  IC 95 % [ 46.9 ;  60.4]  écart-type entre graines 18.9
+nouveau Horde heroique premiere                                  37.2  IC 95 % [ 31.6 ;  43.0]  écart-type entre graines 16.0
+ancien Horde normal premiere                                     54.8  IC 95 % [ 45.7 ;  63.6]  écart-type entre graines 24.9
+nouveau Horde normal premiere                                    66.7  IC 95 % [ 60.3 ;  73.3]  écart-type entre graines 17.9
+ancien Alliance heroique avise                                   53.0  IC 95 % [ 48.2 ;  58.2]  écart-type entre graines 14.0
+ancien Alliance heroique premiere                                43.6  IC 95 % [ 38.1 ;  49.0]  écart-type entre graines 15.4
+ancien Alliance normal premiere                                  67.1  IC 95 % [ 59.8 ;  74.1]  écart-type entre graines 19.8
+== Part des parties où les 30 compositions perdent (%)
+ancien Horde heroique avise                                       7.5  IC 95 % [  5.0 ;  10.2]  écart-type entre graines  7.4
+ancien Horde heroique premiere                                   29.7  IC 95 % [ 23.3 ;  36.2]  écart-type entre graines 17.8
+nouveau Horde heroique avise                                      8.3  IC 95 % [  5.3 ;  11.8]  écart-type entre graines  9.0
+nouveau Horde heroique premiere                                  22.7  IC 95 % [ 17.8 ;  27.8]  écart-type entre graines 14.1
+ancien Horde normal premiere                                     11.7  IC 95 % [  5.5 ;  18.5]  écart-type entre graines 18.1
+nouveau Horde normal premiere                                     2.5  IC 95 % [  0.7 ;   5.0]  écart-type entre graines  6.2
+ancien Alliance heroique avise                                    3.2  IC 95 % [  1.7 ;   4.8]  écart-type entre graines  4.4
+ancien Alliance heroique premiere                                14.2  IC 95 % [  9.7 ;  18.8]  écart-type entre graines 12.9
+ancien Alliance normal premiere                                   1.8  IC 95 % [  0.2 ;   4.0]  écart-type entre graines  5.4
+== Différences appariées par graine
+Horde héroïque ancien : avisé − première                         18.5  IC 95 % [ 12.0 ;  25.1]  écart-type entre graines 18.2
+Horde héroïque nouveau : avisé − première                        16.2  IC 95 % [  8.5 ;  24.2]  écart-type entre graines 21.8
+Horde héroïque première : nouveau − ancien                        5.8  IC 95 % [  2.7 ;   9.0]  écart-type entre graines  8.9
+Horde héroïque avisé : nouveau − ancien                           3.5  IC 95 % [ -1.2 ;   9.2]  écart-type entre graines 14.3
+Horde normal première : nouveau − ancien                         11.9  IC 95 % [  6.6 ;  17.6]  écart-type entre graines 15.4
+Alliance héroïque ancien : avisé − première                       9.4  IC 95 % [  3.3 ;  16.1]  écart-type entre graines 17.8
+Horde − Alliance, première, héroïque ancien                     -12.2  IC 95 % [-16.4 ;  -7.9]  écart-type entre graines 11.9
+Horde − Alliance, avisé, héroïque ancien                         -3.2  IC 95 % [ -8.1 ;   1.5]  écart-type entre graines 13.3
+Horde − Alliance, première, normal ancien                       -12.3  IC 95 % [-18.0 ;  -7.0]  écart-type entre graines 15.4
+Horde − Alliance, première, héroïque nouveau (Alliance inchangée)   -6.4  IC 95 % [-10.7 ;  -2.1]  écart-type entre graines 12.1
+Horde − Alliance, avisé, héroïque nouveau (Alliance inchangée)    0.3  IC 95 % [ -6.8 ;   7.9]  écart-type entre graines 20.4

@@ -86,7 +86,7 @@ func run_checks() -> void:
 		check(simulations[0].wave_history[0].performance == simulations[1].wave_history[0].performance,"Mesures identiques indépendamment des images affichées")
 	# Deux campagnes normales : aucun changement de résultat ou de budget.
 	for faction in range(2):
-		m = Model.new(); m.select_faction(faction); m.rng.seed = 42; m.rules_v232 = false # Références historiques : tirage de douze bonus
+		m = Model.new(); m.select_faction(faction); m.rng.seed = 42; m.rules_v232 = false;m.rules_v271 = false # Références historiques : tirage de douze bonus
 		m.buy(0,faction*3); m.buy(1,faction*3+1)
 		for wave in range(1,11):
 			if wave >= 4 and m.defenders[2].is_empty(): m.buy(2,faction*3+2)

@@ -1,0 +1,10 @@
+marge avisee, nouveau, notes v0.270 : 49.8 [45.4 ; 54.7]
+nouveau - ancien : -0.1 [-1.4 ; 1.4]
+ecart avise - premiere, nouveau : 12.6 [7.1 ; 18.0] | ancien : 18.5 [12.2 ; 25.1] | variation : -5.9 [-9.7 ; -1.8]
+Horde - Alliance, avise, nouveau : -3.3 [-8.2 ; 1.4]
+parties perdues par les 30, avise nouveau : 7.8 [5.2 ; 10.7]
+ancien avise missions dans 40-70 % : 13/20, min 31, max 74
+nouveau avise missions dans 40-70 % : 14/20, min 31, max 74
+Normal Horde ancien missions dans 40-70 % : 19/20, au-dessus 1, min 41, max 72
+Normal Horde nouveau missions dans 40-70 % : 14/20, au-dessus 6, min 54, max 84
+Normal Alliance missions dans 40-70 % : 13/20, au-dessus 7, min 59, max 78
