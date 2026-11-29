@@ -55,7 +55,7 @@ Proposition de branchement après validation. Jouer effect.crab_elimination/deat
 
 ## Vol d’or à la forteresse
 
-Habillage proposé, en attente d’avis du porteur. La perte d’or se lit dans une pastille ambre à côté de la forteresse, avec une pièce qui se tourne brièvement. La perte de PV conserve son propre bandeau rouge au-dessus de la forteresse. La pastille utilise le montant réellement retiré du trésor.
+Habillage validé pour le prototype par le porteur le 29 novembre 2026 (e51aa9a6). La perte d’or se lit dans une pastille ambre à côté de la forteresse, avec une pièce qui se tourne brièvement. La perte de PV conserve son propre bandeau rouge au-dessus de la forteresse. La pastille utilise le montant réellement retiré du trésor.
 
 [GIF en combat](essais/crabe_vol_v0272/Crabe_vol_or_v0272.gif) · [Comparatif et cas limites](essais/crabe_vol_v0272/Crabe_vol_or_comparaison.png) · [Planche de la pièce](essais/crabe_vol_v0272/piece_vol_12.png)
 

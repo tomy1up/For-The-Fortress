@@ -103,3 +103,13 @@ Dans la copie d’essai, les éliminations à 16 px et 65 ms au plus partagent u
 - [Extinction côté Horde](essais/braise_extinction_v0270/Braise_extinction_horde.gif)
 
 Extinction validée par le porteur le 28 novembre 2026 (67de7243), à brancher.
+
+## Séparation des Braises au virage
+
+Proposition en attente d’avis du porteur, sur la v0.272. Garder l’éclatement et l’apparition à l’impact visuel du projectile. Dans le virage de la mission 74, les distances de départ des deux Braises se trouvent de part et d’autre du changement de tronçon. Leurs directions calculées séparément peuvent alors les décaler du même côté. L’essai prend une seule direction, celle du Golem à son point d’éclatement, pour décaler les deux silhouettes en sens opposés.
+
+[Avant-après en Horde, mission 74](essais/golem_braises_raccord_v0272/Braises_virage_horde.gif) · [Avant-après en Alliance, mission 71](essais/golem_braises_raccord_v0272/Braises_virage_alliance.gif)
+
+Pour le branchement, conserver la distance de chaque Braise pour la marche et le rattrapage. Calculer le signe d’ouverture des deux Braises sur la route du Golem, à la distance de son événement d’élimination. Utiliser un écart horizontal d’affichage par Braise de 11 à 14 px sur 0,12 s, plateau jusqu’à 0,24 s et retour à zéro avec smoothstep de 0,24 à 0,38 s. La levée et le retour des jauges conservent leurs réglages. L’effet ne touche ni aux positions du modèle ni au ciblage.
+
+Comparaison sur 192 captures en copie v0.272. Un impact de contrôle a été déclenché sur deux virages et une ligne droite des missions 71 et 74, dans les deux factions. Les Braises restent cachées pendant les 0,12 s de vol visuel des tirs d’essai. Sur la mission 74, l’écart entre appuis à 0,06 s après l’impact passe de 4,1 à 25,6 px, puis atteint 36,3 px. À partir de 0,38 s, le réglage rend la main aux positions habituelles. Quand les deux Braises poursuivent leur course très groupées, leurs silhouettes peuvent se recouvrir à nouveau. Les trois suites ciblées des attaquants de biome et des éliminations passent (1 051 contrôles).

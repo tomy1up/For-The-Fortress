@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Signal de vol d’or du Crabe pilleur proposé (ouvert)
+### 2026-11-29 — Apparition des Braises au virage proposée (ouvert)
 
-Pastille dorée distincte du bandeau des dégâts. Utiliser les événements theft existants, additionner les montants des arrivées très rapprochées et conserver l’effet de la Herse. Planche et montage dans design/essais/crabe_vol_v0272/. Habillage en attente d’avis. [Fiche et GIF](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
+Je garderais la naissance à l’arrivée du projectile et le rattrapage en 0,38 s. Sur la mission 74, les Braises peuvent se décaler du même côté au virage. Proposition de calculer le signe une fois à la distance du Golem dans l’événement d’élimination, et d’ouvrir de 11 à 14 px. Les essais sont en attente d’avis du porteur. [Fiche et GIF](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
+
+### 2026-11-29 — Signal de vol d’or du Crabe pilleur validé pour le prototype (ouvert)
+
+Pastille dorée distincte du bandeau des dégâts. Utiliser les événements theft existants, additionner les montants des arrivées très rapprochées et conserver l’effet de la Herse. Planche et montage dans design/essais/crabe_vol_v0272/. Validé pour le prototype le 29 novembre 2026 (e51aa9a6), à brancher. [Fiche et GIF](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
 
 ### 2026-11-29 — Aura du Paladin validée pour le prototype (ouvert)
 
