@@ -38,7 +38,7 @@ Branchement proposé après validation. Utiliser attack_up quand la cible est au
 
 ## Aura de soutien sur le plateau
 
-Habillage proposé, en attente d’avis du porteur. Un repère doré au pied du Paladin identifie la source de l’aura. Les seuls alliés renforcés reçoivent un petit repère bleu de même forme. Quand le Paladin est sélectionné, un contour extérieur bleu en pointillés indique le rayon de soutien. Le cercle plein plus petit conserve son rôle de portée d’attaque.
+Habillage validé pour le prototype par le porteur le 29 novembre 2026 (7e9cd365). Un repère doré au pied du Paladin identifie la source de l’aura. Les seuls alliés renforcés reçoivent un petit repère bleu de même forme. Quand le Paladin est sélectionné, un contour extérieur bleu en pointillés indique le rayon de soutien. Le cercle plein plus petit conserve son rôle de portée d’attaque.
 
 [Comparaison en jeu à taille native et agrandie](essais/paladin_aura_v0272/Aura_Paladin_en_jeu.png) · [Repère du Paladin](essais/paladin_aura_v0272/aura_paladin_source.png) · [Repère des alliés](essais/paladin_aura_v0272/aura_paladin_allie.png)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Aura du Paladin proposée (ouvert)
+### 2026-11-29 — Signal de vol d’or du Crabe pilleur proposé (ouvert)
 
-Deux PNG dans design/essais/paladin_aura_v0272/. Le porteur doit encore valider. Utiliser les bénéficiaires réels du Paladin, afficher le rayon de soutien uniquement tant qu’il est sélectionné et garder les autres auras génériques. La suite visuelle v0.272 échoue déjà sur l’assertion qui attend l’absence du warning de Courants ascendants. La référence et l’essai isolé de l’aura donnent le même résultat (133/134). [Fiche et captures](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
+Pastille dorée distincte du bandeau des dégâts. Utiliser les événements theft existants, additionner les montants des arrivées très rapprochées et conserver l’effet de la Herse. Planche et montage dans design/essais/crabe_vol_v0272/. Habillage en attente d’avis. [Fiche et GIF](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
+
+### 2026-11-29 — Aura du Paladin validée pour le prototype (ouvert)
+
+Deux PNG dans design/essais/paladin_aura_v0272/. Le porteur valide le lot 7e9cd365 pour le prototype. Utiliser les bénéficiaires réels du Paladin, afficher le rayon de soutien uniquement tant qu’il est sélectionné et garder les autres auras génériques. La suite visuelle v0.272 échoue déjà sur l’assertion qui attend l’absence du warning de Courants ascendants. La référence et l’essai isolé de l’aura donnent le même résultat (133/134). [Fiche et captures](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
 
 ### 2026-11-29 — Raccord du cri du Seigneur de guerre validé pour le prototype (ouvert)
 

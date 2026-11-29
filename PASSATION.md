@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Aura du Paladin.** Proposition de deux repères au sol et d’une zone de soutien en sélection. Six captures v0.272 et 425 contrôles ciblés réussis. La suite visuelle v0.272 retrouve le même échec de référence sur Courants ascendants avec ou sans cet habillage. Avis du porteur attendu. [Fiche](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
+**29 novembre — Crabe pilleur, signal de vol d’or.** Pastille dorée près de la forteresse, lisible avec le bandeau de PV. 84 captures en copie v0.272 et 7 088 contrôles ciblés réussis. Avis du porteur attendu. [Fiche](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
+
+**29 novembre — Aura du Paladin.** Proposition de deux repères au sol et d’une zone de soutien en sélection. Six captures v0.272 et 425 contrôles ciblés réussis. La suite visuelle v0.272 retrouve le même échec de référence sur Courants ascendants avec ou sans cet habillage. Validé pour le prototype le 29 novembre 2026 (7e9cd365), à brancher. [Fiche](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
 
 **29 novembre — Onglets de difficulté.** Proposition en copie v0.272 avec icônes d’état distinctes et trait de sélection. Huit captures et 1 070 contrôles ciblés réussis. Validé pour le prototype par le porteur le 29 novembre 2026 (f408da3d), à brancher. [Fiche et comparaison](design/Visuels_Onglets_Difficulte.md).
 

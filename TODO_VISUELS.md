@@ -12,7 +12,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Laurier des chapitres héroïques terminés** — Icône dorée de 16 à 20 px, dans la liste des chapitres (onglet Héroïque) et dans l'encart « Héroïque · chapitre N » de l'écran de campagne. Dessinée par le code dans la v0.270. Visuel validé par le porteur le 29 novembre 2026 (a5b137fc), à intégrer en 16 et 20 px. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
 
-- [ ] **Aura du Paladin du Rempart** — Repères au sol et portée du soutien en sélection proposés en v0.272, en attente d’avis. [Fiche et captures](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
+- [ ] **Signal de vol d’or du Crabe pilleur** — Pastille près de la forteresse, à partir du montant réel. Essai v0.272 en attente d’avis. [Fiche et GIF](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
+
+- [x] **Aura du Paladin du Rempart** — Repères au sol et portée du soutien en sélection validés pour le prototype le 29 novembre 2026 (7e9cd365), à brancher. [Fiche et captures](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
 
 - [x] **Habillage des onglets de difficulté** — Onglet actif souligné, cadenas et sablier suivant la disponibilité du mode. Validé pour le prototype le 29 novembre 2026 (f408da3d), à intégrer. [Fiche et comparaison](design/Visuels_Onglets_Difficulte.md).
 
