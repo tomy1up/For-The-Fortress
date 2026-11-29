@@ -21,3 +21,13 @@ Pour l’essai, renseigner l’identifiant de l’ennemi, sa distance avant l’
 ## Contrôles
 
 153 captures sur une copie v0.263. Missions 141, 148, 151 et 160 en Normal dans les deux factions, puis mission 166 Horde en Héroïque. Sur le Ponton des Nuées, sept ennemis bondissent à l’impulsion. Deux cycles contrôlés dans chaque essai. Le rappel en Héroïque se déclenche à 9 s et 24 s sur la mission 166, avec cinq ennemis à la première impulsion. Vérifié dans les journaux que le bond du moteur reste d’au plus une case et que le dessin rejoint la distance du modèle après le bond. Validateur à zéro problème sur 71 dossiers. 235 contrôles de bibliothèque d’animations et 1 193 d’affixes réussis. Le branchement a été essayé en copie isolée et attend l’avis du porteur avant intégration par Claude Code.
+
+## Contrôle des remous regroupés en v0.273
+
+Proposition en attente d’avis. Quand des ennemis voisins bondissent ensemble, ils partagent un remous de départ ou de retour au sol. Chaque silhouette garde son propre bond, son ombre, sa jauge et son filet de vent. Le rendu du bond reste lié au temps de combat.
+
+[Avant-après en combat, mission 141](essais/courants_v0273/Courants_regroupes_en_combat.gif) · [Rappel en Héroïque, mission 166](essais/courants_v0273/Courants_rappel_heroique.png)
+
+Pour le branchement, regrouper séparément les remous de départ et d’arrivée à moins de 25 px et 45 ms d’écart. Prendre la position projetée moyenne du groupe. Augmenter la taille de 10 % par ennemi supplémentaire jusqu’à trois. Les filets individuels et la durée du bond de 0,34 s conservent les réglages ci-dessus. La même planche sert aux deux factions.
+
+168 captures sur la copie v0.273. Sur la mission 141, deux ennemis ont été rapprochés pour observer le cas encombré en Alliance. Sept ennemis bondissent et le regroupement réduit de sept à six les remous de départ. Le pic de levée est de 20 px. Le rappel naturel sur la mission 166 en Héroïque, côté Horde, montre cinq ennemis à la première impulsion. Les distances de combat et les instants de déclenchement sont identiques dans les comparaisons de la mission 141. Le validateur signale zéro problème sur 89 dossiers. Les trois suites ciblées totalisent 3 865 contrôles réussis.

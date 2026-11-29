@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Élimination du Crabe contrôlée en v0.272 (ouvert)
+### 2026-11-29 — Courants ascendants contrôlés en v0.273 (ouvert)
 
-Reprise de la planche 270 dans une copie de la v0.272, avec la marche désormais intégrée. Contrôle de l’impact, de l’affaissement bref et du regroupement des deux poussières. Habillage encore en attente d’avis. La planche existante et le nouvel aperçu sont référencés dans [la fiche](design/Visuels_Crabe_Pilleur.md#contrôle-avec-la-marche-intégrée-en-v0272).
+Les planches déjà livrées dans prototype/assets/animations/effect.updraft fonctionnent sur v0.273 dans la copie d’essai. Proposition de regrouper les remous de départ et de retour au sol à moins de 25 px et 45 ms. Avis du porteur attendu. [GIF et réglages](design/Visuels_Courants_Ascendants.md#contrôle-des-remous-regroupés-en-v0273). J’ai arrêté uniquement ma capture du laurier restée bloquée dans la copie crabe-v0270 et son lanceur.
+
+### 2026-11-29 — Élimination du Crabe validée pour le prototype (ouvert)
+
+Reprise de la planche 270 dans une copie de la v0.272, avec la marche désormais intégrée. Contrôle de l’impact, de l’affaissement bref et du regroupement des deux poussières. Le porteur valide pour le prototype le lot f8c20aff le 29 novembre 2026. À brancher. La planche existante et le nouvel aperçu sont référencés dans [la fiche](design/Visuels_Crabe_Pilleur.md#contrôle-avec-la-marche-intégrée-en-v0272).
 
 ### 2026-11-29 — Apparition des Braises au virage validée pour le prototype (ouvert)
 

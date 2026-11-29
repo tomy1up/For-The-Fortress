@@ -36,7 +36,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Taupe des galeries (Mines, missions 131 à 140)** — Marche et mort, `enemy.neutral.mole`, taille 0,85, et si possible un monticule en mouvement pour ses passages sous terre (dessiné par le code pour l'instant). Pose fixe validée le 28 novembre 2026 (786499f8), à brancher. Marche validée le 29 novembre 2026 (98444613), à brancher. Enfouissement, monticule mobile et sortie validés le 29 novembre 2026 (720f1976), à brancher. Élimination validée le 29 novembre 2026 (2e73e8ce), à brancher. [Fiche et captures](design/Visuels_Taupe_Galeries.md).
 
-- [ ] **Crabe pilleur (Côtes, missions 171 à 180)** — Marche et mort, `enemy.neutral.crab`, taille 1,0. Il vole de l'or en atteignant la forteresse. Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. Démarche latérale validée le 29 novembre 2026 (841874c9). Orientation de marche révisée (entrée de face et quatre vues en virage) validée le 29 novembre 2026 (2fefd428), à brancher. Élimination reproposée en v0.272 avec la marche intégrée, un et deux Crabes, en attente de validation. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
+- [x] **Crabe pilleur (Côtes, missions 171 à 180)** — Marche et mort, `enemy.neutral.crab`, taille 1,0. Il vole de l'or en atteignant la forteresse. Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. Démarche latérale validée le 29 novembre 2026 (841874c9). Orientation de marche révisée (entrée de face et quatre vues en virage) validée le 29 novembre 2026 (2fefd428), à brancher. Élimination validée pour le prototype le 29 novembre 2026 (f8c20aff), à brancher. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
 
 - [x] **Affixe Crue (Gué, missions 2 à 20)** — Filets d’annonce, lame d’eau qui s’élargit et écume orientée dans les virages, sous le pont. Planches et essais livrés. Première version validée le 24 novembre 2026. À intégrer par Claude Code. [GIF et fiche](design/Visuels_Crue_Gue.md).
 
@@ -44,7 +44,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Affixe Cor d’alarme (Citadelle, missions 81 à 100)** — Cor animé dans le bandeau, bouclier doré et éclats d’application et de rupture. Essai en groupes serrés livré. Premier jet validé, à brancher. Affiner ensuite la lisibilité des boucliers dans les groupes serrés. [GIF et fiche](design/Visuels_Cor_Alarme.md).
 
-- [x] **Affixe Courants ascendants (Îles flottantes, missions 141 à 160)** — Quatre planches et bond visuel avec ombre au sol et reprise de la marche. Contrôle du rappel en Héroïque sur la mission 166. Attend l’avis du porteur avant branchement. [GIF et fiche](design/Visuels_Courants_Ascendants.md).
+- [x] **Affixe Courants ascendants (Îles flottantes, missions 141 à 160)** — Quatre planches et bond visuel avec ombre au sol et reprise de la marche. Rappel en Héroïque sur la mission 166 et regroupement des remous contrôlés en v0.273. Attend l’avis du porteur avant branchement. [GIF et fiche](design/Visuels_Courants_Ascendants.md).
 
 - [x] **Affixe Drain d’âmes (Nécropole, missions 181 à 200)** — Volutes d’annonce et d’activité, âme dirigée vers chaque ennemi soigné et éclat d’absorption. Planches et contrôles livrés. Validé par le porteur le 24 novembre 2026. À intégrer par Claude Code. [GIF et fiche](design/Visuels_Drain_Ames.md).
 
