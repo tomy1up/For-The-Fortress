@@ -8,7 +8,7 @@ Usage (écran de droite, sans fenêtre minimisée) :
     python prototype/tests/visual_regression.py --only unit46_pose  # une capture
     python prototype/tests/visual_regression.py --update            # créer ou remplacer les références
     python prototype/tests/visual_regression.py --types 40-47       # une plage de types
-    python prototype/tests/visual_regression.py --group menus       # un groupe : units, menus, missions, effects
+    python prototype/tests/visual_regression.py --group menus       # un groupe : units, menus, missions, effects, affixes, armies, attackers
 Rapport : dist/visual/report.json et, pour chaque écart, une image « courant | référence | écart » dans dist/visual/.
 """
 import argparse
@@ -31,12 +31,15 @@ TILE_LIMIT = 0.8      # écart moyen par canal sur une tuile de 20 x 20 px de la
 TILE = 20
 CAPTURE_TIMEOUT = 90
 # Tolérances particulières : les traits de vent des Vents contraires (mission 31) suivent l'horloge réelle et varient d'une capture à l'autre.
-TILE_LIMIT_BY_NAME = {"mountain31": 2.0, "ash71": 12.0}
-# Éruptions (mission 71) : la position des ennemis aux instants de l'affixe varie légèrement avec la cadence d'images de la machine ; on ne surveille que les écarts nets.
-MEAN_LIMIT_BY_NAME = {"ash71": 0.4}
+TILE_LIMIT_BY_NAME = {"mountain31": 2.0}
+MEAN_LIMIT_BY_NAME = {}
+# Graine fixe de toutes les missions jouées (v0.272) : sans elle, les Éruptions visaient un emplacement au hasard à chaque capture (missions 71 et 74).
+SEED = "--capture-seed=3"
 
 
-GROUPS = ("units", "menus", "missions", "effects", "affixes", "armies")
+GROUPS = ("units", "menus", "missions", "effects", "affixes", "armies", "attackers")
+# Attaquants des chapitres pairs, vague 4, armée complète (v0.272) : les autres groupes ne montrent aucun d'eux. Instants : en marche, puis au combat.
+ATTACKER_VARIANTS = {"mountain34play": "4:8,4:14", "ash74play": "4:10,4:18", "dune114play": "4:8,4:16", "mine134play": "4:8,4:13", "coast174play": "4:8,4:16"}
 # Armées complètes (six défenseurs de niveaux 1 à 3) face aux vagues 5 et 10 de trois missions, pour voir une vraie bataille.
 ARMY_VARIANTS = ["mountain31play", "garrison94play", "necro195play"]
 # Affixes de mission (variante main.gd, instants de combat en secondes simulées).
@@ -66,6 +69,12 @@ def scenarios(types, groups):
         if "affixes" in groups:
             for variant, instants in AFFIX_VARIANTS.items():
                 yield f"affix_{faction}_{variant}", ["--capture-state=campaign_menu", f"--capture-faction={faction}", f"--capture-campaign={variant}", "--capture-mountain-defence", f"--capture-timeline={instants}"], True
+        if "attackers" in groups:
+            base = ["--capture-state=campaign_menu", f"--capture-faction={faction}"]
+            for variant, instants in ATTACKER_VARIANTS.items():
+                yield f"attacker_{faction}_{variant}", base + [f"--capture-campaign={variant}", "--capture-mountain-defence", "--capture-full-army", f"--capture-timeline={instants}"], True
+            # Unité héroïque (types 48 et 49) posée en E3 de la mission 171 en Héroïque : garde, puis combat.
+            yield f"hero_{faction}_coast171play", base + ["--capture-campaign=coast171play", "--capture-difficulty=1", "--capture-heroic-unit", "--capture-seed=3", "--capture-timeline=1:5,1:12"], True
         if "effects" in groups:
             # Signal bref d'élimination (v0.217) : élites de la garnison (vague 10) et foule d'ennemis ordinaires (vague 5), quelques centièmes de seconde après le coup fatal.
             base = ["--capture-state=campaign_menu", f"--capture-faction={faction}", "--capture-campaign=garrison94play", "--capture-mountain-defence", "--capture-full-army"]
@@ -86,6 +95,8 @@ def scenarios(types, groups):
 
 
 def capture(name, extra, destination):
+    if any(argument.endswith("play") for argument in extra) and not any(argument.startswith("--capture-seed=") for argument in extra):
+        extra = [*extra, SEED]
     if EXECUTABLE:
         command = [EXECUTABLE, "--screen", "1", "--", f"--capture={destination}", *extra]  # jeu exporté : mêmes arguments, sans projet
     else:

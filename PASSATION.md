@@ -451,7 +451,8 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 - **v0.272, visuels validés de Codex** (MAJ-127, fiche `design/Integration_visuels_v0272.md`) : fichiers repris un par un depuis `art/codex`, rendu dans `valley_view.gd`, repère `birth` des Braises dans le modèle (rendu seulement), grille de planches `columns`. Combat identique à la v0.271 (112 études égales ligne à ligne).
 - **Non intégrés** : élimination du Crabe, laurier, Courants ascendants (avis du porteur) ; frappe et cri du Seigneur de guerre (à finaliser par Codex).
 - Contrôles v0.272 : régression 160/160 (267 791 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 752 contrôles de sources sur bureau caché ; 267 captures égales à celles de la v0.271.
-- **À faire** : renouveler les images de référence de `visual_regression.py` (du 17 novembre, 215 écarts sur 227 dans les deux versions), après les avoir regardées.
+- Après publication (29 novembre, tests et documents seulement, jeu inchangé) : références de `visual_regression.py` renouvelées (251 captures, nouveau groupe `attackers`, graine fixe `--capture-seed=3`, tolérance de la mission 71 retirée : `design/Regression_visuelle.md`). Lecture ×2 et ×3 et unités héroïques regardées dans le jeu exporté.
+- **À corriger dans la prochaine version** : pendant la vague du boss, le panneau du boss (`main.gd`, x 340) recouvre la fin de la ligne d'affixe (34 à 474) dans dix des onze biomes ; antérieur à la v0.272.
 
 ### v0.271 (publiée)
 
