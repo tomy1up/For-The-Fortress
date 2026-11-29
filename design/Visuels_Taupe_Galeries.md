@@ -52,4 +52,4 @@ Proposition de branchement après validation. Jouer effect.mole_elimination/deat
 - [Élimination côté Alliance](essais/taupe_elimination_v0270/Taupe_elimination_alliance.gif)
 - [Élimination côté Horde](essais/taupe_elimination_v0270/Taupe_elimination_horde.gif)
 
-Élimination proposée à la validation du porteur.
+Élimination validée le 29 novembre 2026 (2e73e8ce), à brancher.
