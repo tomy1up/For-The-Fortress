@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Cadre de bonus héroïque proposé (ouvert)
+### 2026-11-29 — Habillage de l’encart Héroïque proposé (ouvert)
 
-Le cadre est dans design/essais/carte_bonus_heroique_v0272/. Son branchement attend la validation du porteur. Paramètres et cas de contrôle dans [la fiche](design/Visuels_Carte_Bonus_Heroique.md). Les cartes de détail, les règles et les textes ne changent pas.
+Mise en page testée dans une copie de la v0.272. [Fiche, positions et captures](design/Visuels_Encart_Heroique.md). Attendre l’avis du porteur avant le branchement. Le cadre des cartes de bonus héroïques est validé séparément pour le prototype.
+
+### 2026-11-29 — Cadre de bonus héroïque validé pour le prototype (ouvert)
+
+Le cadre est dans design/essais/carte_bonus_heroique_v0272/. Le porteur valide le lot fe3b26f3 pour le prototype le 29 novembre 2026. À brancher. Paramètres et cas de contrôle dans [la fiche](design/Visuels_Carte_Bonus_Heroique.md). Les cartes de détail, les règles et les textes ne changent pas.
 
 ### 2026-11-29 — Laurier des chapitres héroïques validé (ouvert)
 

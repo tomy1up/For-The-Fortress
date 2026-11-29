@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Cartes de bonus héroïques.** Cadre ambre testé en copie v0.272. Six captures de choix comparées et trois suites ciblées (55 967 contrôles). En attente de validation du porteur avant intégration. [Fiche et comparaison](design/Visuels_Carte_Bonus_Heroique.md).
+**29 novembre — Encart de campagne Héroïque.** Mise en page proposée en copie v0.272. Neuf captures, 80 cas de mise en page et 943 contrôles ciblés réussis. Avis du porteur attendu. [Fiche et comparaison](design/Visuels_Encart_Heroique.md).
+
+**29 novembre — Cartes de bonus héroïques.** Cadre ambre testé en copie v0.272. Six captures de choix comparées et trois suites ciblées (55 967 contrôles). Validé pour le prototype par le porteur le 29 novembre 2026 (fe3b26f3), à brancher. [Fiche et comparaison](design/Visuels_Carte_Bonus_Heroique.md).
 
 **29 novembre — Laurier des chapitres héroïques.** Proposition en 16 px dans la liste et 20 px dans l’encart. Essai sur une copie v0.270. Trois suites ciblées, 989 contrôles réussis. Validé par le porteur le 29 novembre 2026 (a5b137fc), à intégrer par Claude Code. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
 
