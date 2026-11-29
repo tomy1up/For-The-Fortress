@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Pose fixe du Crabe pilleur validée (ouvert)
+
+Le porteur valide la pose fixe du Crabe (5c5be361). Brancher crabe_pilleur_v001.png sur enemy.neutral.crab, cadre (0, 0, 98, 59), ancre (42, 51), hauteur 35,5 px. Retirer la teinte provisoire du profil 18 et adapter les assertions de teinte et d’ancrage. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
+
 ### 2026-11-28 — Pose fixe de la Taupe des galeries validée (ouvert)
 
 Le porteur valide la pose fixe de la Taupe (786499f8). Brancher taupe_des_galeries_v001.png sur enemy.neutral.mole, cadre (0, 0, 81, 50), ancre (37, 50), hauteur 36,5 px. Retirer la teinte provisoire du profil 17 et adapter son assertion. Marche validée (98444613). Copier animation.json, walk.png et walk_up.png de design/essais/taupe_marche_v0270/ dans prototype/assets/animations/enemy.neutral.mole/ et adapter le contrôle du profil 17 sans planche. Passage sous terre validé (720f1976). Brancher effect.mole_burrow depuis design/essais/taupe_souterrain_v0270/ selon la fiche, avec trois planches et des transitions liées à la distance sur la route. Élimination validée (2e73e8ce). Brancher effect.mole_elimination/death à l’impact visuel en conservant la dernière pose, selon la fiche. [Réglages et captures](design/Visuels_Taupe_Galeries.md).

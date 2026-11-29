@@ -22,7 +22,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Taupe des galeries (Mines, missions 131 à 140)** — Marche et mort, `enemy.neutral.mole`, taille 0,85, et si possible un monticule en mouvement pour ses passages sous terre (dessiné par le code pour l'instant). Pose fixe validée le 28 novembre 2026 (786499f8), à brancher. Marche validée le 29 novembre 2026 (98444613), à brancher. Enfouissement, monticule mobile et sortie validés le 29 novembre 2026 (720f1976), à brancher. Élimination validée le 29 novembre 2026 (2e73e8ce), à brancher. [Fiche et captures](design/Visuels_Taupe_Galeries.md).
 
-- [ ] **Crabe pilleur (Côtes, missions 171 à 180)** — Marche et mort, `enemy.neutral.crab`, taille 1,0. Il vole de l'or en atteignant la forteresse. Pose fixe proposée et contrôlée en combat. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
+- [ ] **Crabe pilleur (Côtes, missions 171 à 180)** — Marche et mort, `enemy.neutral.crab`, taille 1,0. Il vole de l'or en atteignant la forteresse. Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
 
 - [x] **Affixe Crue (Gué, missions 2 à 20)** — Filets d’annonce, lame d’eau qui s’élargit et écume orientée dans les virages, sous le pont. Planches et essais livrés. Première version validée le 24 novembre 2026. À intégrer par Claude Code. [GIF et fiche](design/Visuels_Crue_Gue.md).
 

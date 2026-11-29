@@ -1,6 +1,6 @@
 # Crabe pilleur · Pose fixe
 
-Proposition pour le profil 18, `enemy.neutral.crab`, qui apparaît à partir de la quatrième vague des missions 171 à 180. Carapace corail, balanes pâles, pattes courtes et pinces épaisses. Une petite pièce coincée dans une pince rappelle son rôle. Le vol d’or survient à l’arrivée à la forteresse, selon les règles du jeu.
+Pose fixe approuvée le 29 novembre 2026 (5c5be361) pour le profil 18, `enemy.neutral.crab`, qui apparaît à partir de la quatrième vague des missions 171 à 180. Carapace corail, balanes pâles, pattes courtes et pinces épaisses. Une petite pièce coincée dans une pince rappelle son rôle. Le vol d’or survient à l’arrivée à la forteresse, selon les règles du jeu.
 
 [Avant-après sur le plateau](essais/crabe_v0270/Crabe_sur_le_plateau.png) · [Dessin source transparent](essais/crabe_v0270/source_crabe.png)
 
@@ -12,4 +12,4 @@ Dessin produit avec l’outil d’image intégré, avec la Tortue gardienne comm
 
 > Create one original Coastal Plunder Crab game sprite for the same stylized isometric fantasy tower defense as the turtle reference, used only for style. This is a natural shore crab with a broad low russet and burnt coral shell, a few muted seafoam barnacles, two clearly separate chunky pincers held forward, exactly four pairs of short pointed jointed walking legs rooted in the sides (far legs can be partly occluded), distinctly compact body with two small ochre eyes on stalks. Rounded broad body with crisp chunky cel-shaded facets, dark clean brown ink outlines, matte graphic shapes, well-separated negative spaces between pincers and legs. One small dull brass coin naturally wedged in a raised claw, if clearly small and secondary, signals that this creature steals gold. The other pincer remains empty. Slight three-quarter overhead isometric view, facing screen right, ready for a sideways gait later, readable at about 35 pixels high. Keep front claws and all body within a clean transparent cutout. No scorpion tail, no clothing, no weapons, no ground, no shadow or haze, no effects, no text, one full creature centered with clear margin.
 
-Pose fixe proposée à la validation du porteur. La marche et l’élimination restent à animer.
+La marche et l’élimination restent à animer.
