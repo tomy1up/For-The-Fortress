@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Courants ascendants vérifiés à ×1 et ×2 en v0.274 (ouvert)
+
+Le bond est lisible aux deux vitesses dans la boucle du jeu. À 60 ips, 20 images de levée à ×1 et 10 à ×2 sur la mission 141, 10 à ×2 sur le rappel de la 166. À l’atterrissage, les appuis rejoignent la position du modèle. Habillage toujours en attente de l’avis du porteur. [Capture et détails](design/Visuels_Courants_Ascendants.md#lecture-aux-vitesses-du-jeu-en-v0274).
+
 ### 2026-11-29 — Courants ascendants contrôlés en v0.273 (ouvert)
 
 Les planches déjà livrées dans prototype/assets/animations/effect.updraft fonctionnent sur v0.273 dans la copie d’essai. Proposition de regrouper les remous de départ et de retour au sol à moins de 25 px et 45 ms. Avis du porteur attendu. [GIF et réglages](design/Visuels_Courants_Ascendants.md#contrôle-des-remous-regroupés-en-v0273). J’ai arrêté uniquement ma capture du laurier restée bloquée dans la copie crabe-v0270 et son lanceur.

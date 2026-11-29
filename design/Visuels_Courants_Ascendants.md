@@ -31,3 +31,11 @@ Proposition en attente d’avis. Quand des ennemis voisins bondissent ensemble, 
 Pour le branchement, regrouper séparément les remous de départ et d’arrivée à moins de 25 px et 45 ms d’écart. Prendre la position projetée moyenne du groupe. Augmenter la taille de 10 % par ennemi supplémentaire jusqu’à trois. Les filets individuels et la durée du bond de 0,34 s conservent les réglages ci-dessus. La même planche sert aux deux factions.
 
 168 captures sur la copie v0.273. Sur la mission 141, deux ennemis ont été rapprochés pour observer le cas encombré en Alliance. Sept ennemis bondissent et le regroupement réduit de sept à six les remous de départ. Le pic de levée est de 20 px. Le rappel naturel sur la mission 166 en Héroïque, côté Horde, montre cinq ennemis à la première impulsion. Les distances de combat et les instants de déclenchement sont identiques dans les comparaisons de la mission 141. Le validateur signale zéro problème sur 89 dossiers. Les trois suites ciblées totalisent 3 865 contrôles réussis.
+
+## Lecture aux vitesses du jeu en v0.274
+
+[GIF comparatif à vitesse ×1 et ×2](essais/courants_v0274/Courants_vitesses_1_et_2.gif) · [Rappel Héroïque à vitesse ×2](essais/courants_v0274/Courants_rappel_heroique_x2.png)
+
+L’essai active les deux vitesses du jeu sur une copie de la v0.274 à 60 images par seconde. Sur les sept ennemis de la mission 141, la levée est visible pendant 20 images à ×1 et 10 à ×2. L’ombre reste au sol et les appuis visuels reviennent sur la position du modèle à la fin du bond, après 0,34 s de combat. Le rappel de la mission 166 en Horde Héroïque affiche aussi son impulsion à ×2 sur cinq ennemis, pendant dix images.
+
+165 captures réparties entre ces trois lectures. Les suites des affixes et des rappels héroïques passent (3 598 contrôles). Les réglages d’habillage et de regroupement restent soumis à l’avis du porteur avant branchement.
