@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-29 — Pose fixe du Crabe pilleur validée (ouvert)
 
-Le porteur valide la pose fixe du Crabe (5c5be361). Brancher crabe_pilleur_v001.png sur enemy.neutral.crab, cadre (0, 0, 98, 59), ancre (42, 51), hauteur 35,5 px. Retirer la teinte provisoire du profil 18 et adapter les assertions de teinte et d’ancrage. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
+Le porteur valide la pose fixe du Crabe (5c5be361). Brancher crabe_pilleur_v001.png sur enemy.neutral.crab, cadre (0, 0, 98, 59), ancre (42, 51), hauteur 35,5 px. Retirer la teinte provisoire du profil 18 et adapter les assertions de teinte et d’ancrage. Marche latérale validée (841874c9). Brancher les quatre planches et leur animation.json depuis design/essais/crabe_marche_v0270/ dans prototype/assets/animations/enemy.neutral.crab/, avec directions four et conservation de la phase. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
 
 ### 2026-11-28 — Pose fixe de la Taupe des galeries validée (ouvert)
 

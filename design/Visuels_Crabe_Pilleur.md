@@ -31,4 +31,4 @@ Les trois dessins ajoutés ont été produits avec l’outil d’image intégré
 
 > Create a single turnaround pose of this exact approved game crab. Match broad low coral shell, little greenish barnacle group, clean dark outlines, two pincers, eight slender jointed walking legs (some partially occluded) and original color blocks. Keep the small brass coin gripped inside the same anatomical LEFT claw, exactly one coin and two claws. Pincers and visible toes separated, shallow overhead isometric game camera, full body with transparent margin, genuine transparent alpha with no background or shadows, no typography. The crab's original identity and proportions remain consistent.
 
-Marche proposée à la validation du porteur.
+Marche validée le 29 novembre 2026 (841874c9). Copier animation.json et les quatre planches walk_ne.png, walk_nw.png, walk_se.png et walk_sw.png du lot dans assets/animations/enemy.neutral.crab/.
