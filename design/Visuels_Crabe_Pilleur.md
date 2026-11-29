@@ -12,7 +12,7 @@ Dessin produit avec l’outil d’image intégré, avec la Tortue gardienne comm
 
 > Create one original Coastal Plunder Crab game sprite for the same stylized isometric fantasy tower defense as the turtle reference, used only for style. This is a natural shore crab with a broad low russet and burnt coral shell, a few muted seafoam barnacles, two clearly separate chunky pincers held forward, exactly four pairs of short pointed jointed walking legs rooted in the sides (far legs can be partly occluded), distinctly compact body with two small ochre eyes on stalks. Rounded broad body with crisp chunky cel-shaded facets, dark clean brown ink outlines, matte graphic shapes, well-separated negative spaces between pincers and legs. One small dull brass coin naturally wedged in a raised claw, if clearly small and secondary, signals that this creature steals gold. The other pincer remains empty. Slight three-quarter overhead isometric view, facing screen right, ready for a sideways gait later, readable at about 35 pixels high. Keep front claws and all body within a clean transparent cutout. No scorpion tail, no clothing, no weapons, no ground, no shadow or haze, no effects, no text, one full creature centered with clear margin.
 
-La marche est proposée ci-dessous. L’élimination reste à animer.
+La marche est proposée ci-dessous. L’élimination est présentée à la fin de la fiche.
 
 ## Marche latérale
 
@@ -32,3 +32,16 @@ Les trois dessins ajoutés ont été produits avec l’outil d’image intégré
 > Create a single turnaround pose of this exact approved game crab. Match broad low coral shell, little greenish barnacle group, clean dark outlines, two pincers, eight slender jointed walking legs (some partially occluded) and original color blocks. Keep the small brass coin gripped inside the same anatomical LEFT claw, exactly one coin and two claws. Pincers and visible toes separated, shallow overhead isometric game camera, full body with transparent margin, genuine transparent alpha with no background or shadows, no typography. The crab's original identity and proportions remain consistent.
 
 Marche validée le 29 novembre 2026 (841874c9). Copier animation.json et les quatre planches walk_ne.png, walk_nw.png, walk_se.png et walk_sw.png du lot dans assets/animations/enemy.neutral.crab/.
+
+## Élimination
+
+Le Crabe garde sa dernière orientation et s’affaisse sur place en 0,16 s. Une petite projection de sable humide retombe près des pattes et s’efface en 0,29 s. La pièce reste dans la pince jusqu’à la disparition du Crabe. Le signal de vol d’or conserve son déclenchement à l’arrivée à la forteresse.
+
+Proposition de branchement après validation. Jouer effect.crab_elimination/death à l’impact visuel et remplacer les particules génériques du profil 18. La planche comporte 24 poses de 96 × 66 px, ancre (48, 45), hauteur de cadre 41 px et échelle d’effet 0,88. En cas d’arrivée visuelle différée du projectile, garder la dernière pose entière avant l’impact. Le montage d’essai regroupe les signaux à 26 px et 65 ms au plus.
+
+216 captures sur v0.270, vague 4 des missions 171 et 174, côtés Alliance et Horde. Les séquences montrent une élimination déclenchée à la fois, avant et pendant la brume. Validateur à zéro problème sur 79 dossiers et 1 312 contrôles ciblés réussis dans la copie d’essai.
+
+- [Élimination côté Alliance](essais/crabe_elimination_v0270/Crabe_elimination_alliance.gif)
+- [Élimination côté Horde](essais/crabe_elimination_v0270/Crabe_elimination_horde.gif)
+
+Élimination proposée à la validation du porteur.
