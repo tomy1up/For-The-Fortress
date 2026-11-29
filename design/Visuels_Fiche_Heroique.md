@@ -1,6 +1,6 @@
 # Habillage de la fiche Héroïque
 
-Proposition en attente d’avis du porteur. La fiche « Voir le détail » reprend la bordure ambre de l’encart. Les deux colonnes séparent les traits des champions et les bonus héroïques. Des rangées alternées permettent de suivre une description jusqu’à la bonne entrée. Les nouveautés conservent leur libellé « NOUVEAU » et gagnent un fond plus chaud. Le compteur « N/15 débloqués » se lit en tête de la colonne des bonus.
+Habillage validé par le porteur pour le prototype le 29 novembre 2026 (lot 86143952). La fiche « Voir le détail » reprend la bordure ambre de l’encart. Les deux colonnes séparent les traits des champions et les bonus héroïques. Des rangées alternées permettent de suivre une description jusqu’à la bonne entrée. Les nouveautés conservent leur libellé « NOUVEAU » et gagnent un fond plus chaud. Le compteur « N/15 débloqués » se lit en tête de la colonne des bonus.
 
 [Chapitre 11 avec nouveautés](essais/fiche_heroique_v0272/Fiche_heroique_chapitre_11.png) · [Chapitre 20 complet](essais/fiche_heroique_v0272/Fiche_heroique_chapitre_20.png)
 

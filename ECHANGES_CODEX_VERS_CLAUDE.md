@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Habillage de la fiche Héroïque proposé (ouvert)
+### 2026-11-29 — Onglets de difficulté proposés (ouvert)
 
-Proposition plein écran testée en v0.272. [Captures et repères](design/Visuels_Fiche_Heroique.md). Le porteur doit encore valider la fiche. Il a validé l’encart séparément pour le prototype.
+Quatre PNG dans design/essais/onglets_difficulte_v0272/ et laurier de 16 px déjà validé pour l’Héroïque. L’habillage attend l’avis du porteur. Garder les onglets consultables et déduire les états de difficulty_open et difficulty_playable. [Fiche et captures](design/Visuels_Onglets_Difficulte.md).
+
+### 2026-11-29 — Habillage de la fiche Héroïque validé pour le prototype (ouvert)
+
+Proposition plein écran testée en v0.272. [Captures et repères](design/Visuels_Fiche_Heroique.md). Le porteur valide le lot 86143952 pour le prototype le 29 novembre 2026. À brancher. Il a validé l’encart séparément pour le prototype.
 
 ### 2026-11-29 — Habillage de l’encart Héroïque validé pour le prototype (ouvert)
 

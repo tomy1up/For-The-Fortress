@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Fiche Héroïque plein écran.** Mise en page proposée en copie v0.272. Six captures comparées, 40 combinaisons chapitre-faction et 943 contrôles ciblés réussis. Avis du porteur attendu. [Fiche et captures](design/Visuels_Fiche_Heroique.md).
+**29 novembre — Onglets de difficulté.** Proposition en copie v0.272 avec icônes d’état distinctes et trait de sélection. Huit captures et 1 070 contrôles ciblés réussis. Avis du porteur attendu. [Fiche et comparaison](design/Visuels_Onglets_Difficulte.md).
+
+**29 novembre — Fiche Héroïque plein écran.** Mise en page proposée en copie v0.272. Six captures comparées, 40 combinaisons chapitre-faction et 943 contrôles ciblés réussis. Validé pour le prototype par le porteur le 29 novembre 2026 (86143952), à brancher. [Fiche et captures](design/Visuels_Fiche_Heroique.md).
 
 **29 novembre — Encart de campagne Héroïque.** Mise en page proposée en copie v0.272. Neuf captures, 80 cas de mise en page et 943 contrôles ciblés réussis. Validé pour le prototype par le porteur le 29 novembre 2026 (66db8930), à brancher. [Fiche et comparaison](design/Visuels_Encart_Heroique.md).
 
