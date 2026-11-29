@@ -20,11 +20,11 @@ Pour l’essai, renseigner l’identifiant de l’ennemi, sa distance avant l’
 
 ## Contrôles
 
-153 captures sur une copie v0.263. Missions 141, 148, 151 et 160 en Normal dans les deux factions, puis mission 166 Horde en Héroïque. Sur le Ponton des Nuées, sept ennemis bondissent à l’impulsion. Deux cycles contrôlés dans chaque essai. Le rappel en Héroïque se déclenche à 9 s et 24 s sur la mission 166, avec cinq ennemis à la première impulsion. Vérifié dans les journaux que le bond du moteur reste d’au plus une case et que le dessin rejoint la distance du modèle après le bond. Validateur à zéro problème sur 71 dossiers. 235 contrôles de bibliothèque d’animations et 1 193 d’affixes réussis. Le branchement a été essayé en copie isolée et attend l’avis du porteur avant intégration par Claude Code.
+153 captures sur une copie v0.263. Missions 141, 148, 151 et 160 en Normal dans les deux factions, puis mission 166 Horde en Héroïque. Sur le Ponton des Nuées, sept ennemis bondissent à l’impulsion. Deux cycles contrôlés dans chaque essai. Le rappel en Héroïque se déclenche à 9 s et 24 s sur la mission 166, avec cinq ennemis à la première impulsion. Vérifié dans les journaux que le bond du moteur reste d’au plus une case et que le dessin rejoint la distance du modèle après le bond. Validateur à zéro problème sur 71 dossiers. 235 contrôles de bibliothèque d’animations et 1 193 d’affixes réussis. Le branchement a été essayé en copie isolée et est prêt à intégrer par Claude Code après la validation du 29 novembre.
 
 ## Contrôle des remous regroupés en v0.273
 
-Proposition en attente d’avis. Quand des ennemis voisins bondissent ensemble, ils partagent un remous de départ ou de retour au sol. Chaque silhouette garde son propre bond, son ombre, sa jauge et son filet de vent. Le rendu du bond reste lié au temps de combat.
+Réglage validé pour le prototype le 29 novembre. Quand des ennemis voisins bondissent ensemble, ils partagent un remous de départ ou de retour au sol. Chaque silhouette garde son propre bond, son ombre, sa jauge et son filet de vent. Le rendu du bond reste lié au temps de combat.
 
 [Avant-après en combat, mission 141](essais/courants_v0273/Courants_regroupes_en_combat.gif) · [Rappel en Héroïque, mission 166](essais/courants_v0273/Courants_rappel_heroique.png)
 
@@ -38,4 +38,4 @@ Pour le branchement, regrouper séparément les remous de départ et d’arrivé
 
 L’essai active les deux vitesses du jeu sur une copie de la v0.274 à 60 images par seconde. Sur les sept ennemis de la mission 141, la levée est visible pendant 20 images à ×1 et 10 à ×2. L’ombre reste au sol et les appuis visuels reviennent sur la position du modèle à la fin du bond, après 0,34 s de combat. Le rappel de la mission 166 en Horde Héroïque affiche aussi son impulsion à ×2 sur cinq ennemis, pendant dix images.
 
-165 captures réparties entre ces trois lectures. Les suites des affixes et des rappels héroïques passent (3 598 contrôles). Les réglages d’habillage et de regroupement restent soumis à l’avis du porteur avant branchement.
+165 captures réparties entre ces trois lectures. Les suites des affixes et des rappels héroïques passent (3 598 contrôles). Le porteur a validé l’habillage et le regroupement pour le prototype le 29 novembre. Le branchement par Claude Code reste à faire.

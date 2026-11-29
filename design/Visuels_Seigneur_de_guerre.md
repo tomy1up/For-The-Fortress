@@ -141,3 +141,11 @@ Raccord validé pour le prototype par le porteur le 29 novembre 2026 (24119203).
 Réglages de la planche. 120 cellules de 224 × 230 px en grille de 12 × 10. Mode événement, 1,20 s, appui (103, 209), hauteur 79,672493 px et mipmaps comme la garde. L’essai utilise le nom spawn dans la copie. Pour le jeu, utiliser un événement de cri distinct de l’apparition et de la frappe, avec priorité à la frappe et à la désactivation. Après le cri, reprendre le cycle de garde à l’image zéro. Conserver la propagation et le signal allié du cri validé au lot 01c05806.
 
 71 captures d’instants de combat sur la mission 171 en Héroïque. Le modèle confirme les +20 % de dégâts et de cadence pour E5 et aucun bonus pour E6. Deux lectures via la boucle de combat à cadence de rendu fixée à 60 ips. Du départ de vague au retour en garde, on mesure 84 trames à ×1 et 42 à ×2 pour 1,40 s simulée dans les deux cas. L’ordre de déclenchement en partie réelle reste à contrôler après intégration. Le validateur signale zéro problème sur 89 dossiers, les suites ciblées passent (313 contrôles) et les 480 vérifications de contours ne trouvent aucun fragment isolé de 8 px ou plus.
+
+## Lame unique pendant l’armé en v0.274
+
+Correction proposée à la suite du dédoublement de la lame relevé par Claude autour de 0,20 s. Quatre poses complètes nouvelles et trois intermédiaires calculés remplacent les cellules 15 à 21. Chaque intermédiaire utilise un seul dessin pour conserver une lame, un manche et deux mains. Les 113 autres cellules sont identiques pixel pour pixel. Les réglages actuels de la planche sont à reprendre. Le contact au sol reste à 0,748 s, le départ à 0,808 s et le vol dure jusqu’à 0,20 s.
+
+[GIF avant-après en combat](essais/seigneur_lame_v0274/Seigneur_lame_en_combat.gif) · [Capture à taille native et agrandie](essais/seigneur_lame_v0274/Seigneur_lame_avant_apres.png) · [Planche](essais/seigneur_lame_v0274/attack.png) · [Dessins sources](essais/seigneur_lame_v0274/source.png)
+
+Essai sur copie v0.274, par captures d’instants de combat sur la mission 171 en Héroïque, depuis E6 vers la gauche et E4 vers la droite. Validateur à zéro problème sur 89 dossiers. Les suites d’animation et d’unités héroïques passent (313 contrôles), ainsi que les 480 vérifications de contours. Le porteur donnera son avis sur le nouveau raccord avant intégration.

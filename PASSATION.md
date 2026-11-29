@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Courants ascendants.** Comparaison en copie v0.273 et regroupement des remous proches proposé. 168 captures, validateur sans problème et 3 865 contrôles ciblés. Contrôle supplémentaire en v0.274 à vitesse ×1 et ×2 (165 captures, 3 598 contrôles). Avis du porteur attendu. [Fiche et GIF](design/Visuels_Courants_Ascendants.md#contrôle-des-remous-regroupés-en-v0273).
+**29 novembre — Lame du Seigneur de guerre.** Quatre dessins et trois intermédiaires proposés pour corriger le dédoublement autour de 0,20 s dans la frappe v0.274. Les 113 autres cellules sont identiques. Validateur à zéro problème et 313 contrôles ciblés réussis. Avis du porteur attendu. [GIF et planche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274).
+
+**29 novembre — Courants ascendants.** Comparaison en copie v0.273 et regroupement des remous proches proposé. 168 captures, validateur sans problème et 3 865 contrôles ciblés. Contrôle supplémentaire en v0.274 à vitesse ×1 et ×2 (165 captures, 3 598 contrôles). Validé par le porteur pour le prototype le 29 novembre, à brancher. [Fiche et GIF](design/Visuels_Courants_Ascendants.md#contrôle-des-remous-regroupés-en-v0273).
 
 **29 novembre — Élimination du Crabe en v0.272.** Contrôle avec la marche intégrée, un Crabe et deux rapprochés. 148 captures et 345 contrôles ciblés réussis. Validé pour le prototype le 29 novembre 2026 (f8c20aff), à brancher. [GIF et fiche](design/Visuels_Crabe_Pilleur.md#contrôle-avec-la-marche-intégrée-en-v0272).
 
