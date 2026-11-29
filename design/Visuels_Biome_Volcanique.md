@@ -49,7 +49,7 @@ Les variantes ont été générées avec l’outil d’image intégré en prenan
 
 ## Pictogramme des Éruptions en v0.274
 
-Proposition pour le prototype. Un cratère sombre et une fissure dorée signalent l’annonce. Un panache et des braises prennent le relais pendant la désactivation. Le numéro de l’emplacement reste affiché dans les deux états.
+Pictogrammes validés par le porteur pour le prototype le 30 novembre 2026 (426263a6). Un cratère sombre et une fissure dorée signalent l’annonce. Un panache et des braises prennent le relais pendant la désactivation. Le numéro de l’emplacement reste affiché dans les deux états.
 
 [Avant-après à taille native](essais/bandeau_eruptions_v0274/Eruptions_bandeau_avant_apres.png) · [Combat dans le volcan](essais/bandeau_eruptions_v0274/Eruptions_en_combat.png) · [Rappel sur le littoral](essais/bandeau_eruptions_v0274/Eruptions_rappel_en_combat.png)
 

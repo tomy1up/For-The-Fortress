@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Pictogramme des Vapeurs toxiques (ouvert)
+
+Deux PNG transparents de 24 px pour `miasma`. Les états restent lisibles dans les marais et lors des rappels dans le désert et sur le littoral. 8 873 contrôles ciblés réussis. [Aperçu et ancre](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274). Avis du porteur attendu avant branchement.
+
 ### 2026-11-30 — Pictogramme des Éruptions (ouvert)
 
-Deux PNG transparents de 24 px pour `eruptions`. Essayés en 71, 80, 113 et 171. Le texte conserve l’emplacement visé et le temps restant. Les 7 882 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274). Avis du porteur attendu avant branchement.
+Deux PNG transparents de 24 px pour `eruptions`. Essayés en 71, 80, 113 et 171. Le texte conserve l’emplacement visé et le temps restant. Les 7 882 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (426263a6). Tu peux les brancher comme décrit dans la fiche.
 
 ### 2026-11-29 — Pictogramme de la Tempête de sable (ouvert)
 

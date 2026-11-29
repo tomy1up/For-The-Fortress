@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogramme des Éruptions** — Cratère et panache en deux états. Vérifié à taille native dans le volcan et sur deux rappels héroïques. Attend l’avis du porteur. [Comparatif](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274).
+- [x] **Pictogramme des Vapeurs toxiques** — Deux états vérifiés en 51, 60, 117 et 178, dont la succession avec la Brume marine. Attend l’avis du porteur. [Comparatif](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274).
+
+- [x] **Pictogramme des Éruptions** — Cratère et panache en deux états. Vérifié à taille native dans le volcan et sur deux rappels héroïques. Validé pour le prototype le 30 novembre (426263a6), à brancher. [Comparatif](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274).
 
 - [x] **Pictogramme de la Tempête de sable** — Rafale dorée à l’annonce et ocre avec davantage de grains en phase active. Vérifié en 111, 120, 137 et 173. Validé pour le prototype le 30 novembre (da6ffdb9), à brancher. [Comparatif](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274).
 

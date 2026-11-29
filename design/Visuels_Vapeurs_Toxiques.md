@@ -19,3 +19,13 @@ Utiliser le centre projeté de chaque bassin dans `map_definition.water_areas`, 
 ## Contrôles
 
 151 captures des missions 41, 48, 51 et 58 dans les deux factions. Deux cycles contrôlés, dont des vues à six défenseurs et trois entrées en 58. Le GIF raccourcit l’annonce et le milieu de la phase active. Validateur à zéro problème sur 69 dossiers. Bibliothèque d’animations et affixes de biome au vert, 233 et 1 160 contrôles réussis. Premier jet validé par le porteur le 24 novembre 2026. Le branchement de production reste à faire par Claude Code.
+
+## Pictogramme des Vapeurs toxiques en v0.274
+
+Proposition pour le prototype. Des bulles ambrées montent d’un bassin à l’annonce. Elles deviennent vertes et plus nombreuses pendant la réduction des dégâts. En Héroïque, les bulles se distinguent des nappes de la Brume marine et des traînées de la Tempête de sable.
+
+[Avant-après à taille native](essais/bandeau_vapeurs_v0274/Vapeurs_bandeau_avant_apres.png) · [Combat dans les marais](essais/bandeau_vapeurs_v0274/Vapeurs_en_combat.png) · [Rappel sur le littoral](essais/bandeau_vapeurs_v0274/Vapeurs_rappel_en_combat.png)
+
+Pour `miasma`, centrer le PNG de 24 × 24 px sur l’ancre du pictogramme du bandeau (20, 17). Utiliser `vapeurs_warning_24.png` à l’annonce et `vapeurs_active_24.png` pendant l’effet. Le texte et les réglages du combat suivent la v0.274.
+
+84 captures en copie v0.274. Missions 51 Alliance et 60 Horde, puis rappels héroïques en 117 Alliance et 178 Horde. Les vapeurs succèdent à la Tempête dans le désert et à la Brume sur le littoral. L’ordre des bandeaux, les états et les étiquettes d’entrée concordent entre les essais. Les différences dans le bandeau se limitent au pictogramme. Les tests des bandeaux, des affixes et des rappels héroïques passent (8 873 contrôles).

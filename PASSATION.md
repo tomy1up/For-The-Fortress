@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Bandeau des Éruptions.** Cratère fissuré à l’annonce, panache et braises pendant la désactivation. 84 captures v0.274 sur les missions 71, 80, 113 et 171. Les 7 882 contrôles ciblés passent. Avis du porteur attendu. [Comparatif](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274).
+**30 novembre — Bandeau des Vapeurs toxiques.** Bulles ambrées à l’annonce et vertes pendant la réduction des dégâts. 84 captures v0.274 et 8 873 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274).
+
+**30 novembre — Bandeau des Éruptions.** Cratère fissuré à l’annonce, panache et braises pendant la désactivation. 84 captures v0.274 sur les missions 71, 80, 113 et 171. Les 7 882 contrôles ciblés passent. Validé par le porteur pour le prototype le 30 novembre (426263a6), à brancher. [Comparatif](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274).
 
 **29 novembre — Bandeau de la Tempête de sable.** Deux pictogrammes de rafale oblique et de grains, essayés dans le désert et lors des rappels héroïques des mines et du littoral. 84 captures v0.274 et 7 747 contrôles ciblés réussis. Validé par le porteur pour le prototype le 30 novembre (da6ffdb9), à brancher. [Comparatif](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274).
 
