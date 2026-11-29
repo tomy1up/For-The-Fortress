@@ -474,14 +474,21 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 29 novembre 2026 — Claude Code (v0.272 publiée)
+## État au 29 novembre 2026 — Claude Code (v0.273 publiée)
+
+- **v0.273, Héroïque de la Horde recalé** (MAJ-128, fiche `design/Recalage_Horde_Heroique_v0273.md`) : 35 coefficients baissés, aucun relevé ; Normal et Alliance inchangés. Règles de réglage écrites avant les mesures, contrôle sur graines neuves (31 à 60). Un écart noté : mission 111 à 113 au lieu de 108.
+- **Panneau du boss** : commence à x 460 (460 px de large) ; la ligne d'affixe n'est plus recouverte. Contrôle de largeur dans `test_boss_status.gd`.
+- **Décisions attendues du porteur** : six missions de la Horde trop dures déjà au plancher (101, 131, 132, 141, 183, 189) ; mission 85 de l'Alliance en Héroïque (29 %, 9 tirages sur 30 sans gagnant).
+- **Prochain lot** : visuels de Codex validés le 29 novembre (Seigneur de guerre, onglets, fiche, encart, cadre de bonus, laurier ; voir sa boîte aux lettres). L'aura du Paladin, l'élimination du Crabe et les Courants ascendants attendent l'avis du porteur.
+- Contrôles v0.273 : régression 160/160 (267 911 contrôles Godot, 17 tests Python ; `test_slate_campaign.gd` dure de 4 à 7 minutes, ne pas passer `--timeout 120`) ; paquet 1 050 cas et 752 contrôles de sources sur bureau caché ; 28 références visuelles (boss) renouvelées après regard.
+
+### v0.272 (publiée)
 
 - **v0.272, visuels validés de Codex** (MAJ-127, fiche `design/Integration_visuels_v0272.md`) : fichiers repris un par un depuis `art/codex`, rendu dans `valley_view.gd`, repère `birth` des Braises dans le modèle (rendu seulement), grille de planches `columns`. Combat identique à la v0.271 (112 études égales ligne à ligne).
 - **Non intégrés** : élimination du Crabe, laurier, Courants ascendants (avis du porteur) ; frappe et cri du Seigneur de guerre (à finaliser par Codex).
 - Contrôles v0.272 : régression 160/160 (267 791 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 752 contrôles de sources sur bureau caché ; 267 captures égales à celles de la v0.271.
 - Après publication (29 novembre, tests et documents seulement, jeu inchangé) : références de `visual_regression.py` renouvelées (251 captures, nouveau groupe `attackers`, graine fixe `--capture-seed=3`, tolérance de la mission 71 retirée : `design/Regression_visuelle.md`). Lecture ×2 et ×3 et unités héroïques regardées dans le jeu exporté.
-- **État des cibles mesuré sur 30 graines** (40 missions, rien de recalé) : Normal et Héroïque dans la cible en moyenne ; Horde en Héroïque trop dure aux chapitres 9 et 11 à 13 (`design/Etat_cibles_v0272.md`). Décision du porteur attendue (option A : recaler seulement l'Héroïque de la Horde et la mission 85 de l'Alliance) ; à reporter dans O-014 du GDD à la prochaine version.
-- **À corriger dans la prochaine version** : pendant la vague du boss, le panneau du boss (`main.gd`, x 340) recouvre la fin de la ligne d'affixe (34 à 474) dans dix des onze biomes ; antérieur à la v0.272.
+- **État des cibles mesuré sur 30 graines** (40 missions, rien de recalé) : Normal et Héroïque dans la cible en moyenne ; Horde en Héroïque trop dure aux chapitres 9 et 11 à 13 (`design/Etat_cibles_v0272.md`). Décision du porteur : « Horde Héroïque seule » (v0.273).
 
 ### v0.271 (publiée)
 

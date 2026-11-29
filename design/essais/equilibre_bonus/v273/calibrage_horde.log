@@ -1,0 +1,121 @@
+mesure des 200 missions : 4800 études
+100/4800
+200/4800
+300/4800
+400/4800
+500/4800
+600/4800
+700/4800
+800/4800
+900/4800
+1000/4800
+1100/4800
+1200/4800
+1300/4800
+1400/4800
+1500/4800
+1600/4800
+1700/4800
+1800/4800
+1900/4800
+2000/4800
+2100/4800
+2200/4800
+2300/4800
+2400/4800
+2500/4800
+2600/4800
+2700/4800
+2800/4800
+2900/4800
+3000/4800
+3100/4800
+3200/4800
+3300/4800
+3400/4800
+3500/4800
+3600/4800
+3700/4800
+3800/4800
+3900/4800
+4000/4800
+4100/4800
+4200/4800
+4300/4800
+4400/4800
+4500/4800
+4600/4800
+4700/4800
+4800/4800
+moyenne 48.7, bruit propre 3.4, rétrécissement 0.89, dans 40-70 : 155, au-dessus 1, sous 40 : 44 ; nettement trop dures : 41 [4, 14, 17, 48, 49, 50, 52, 58, 64, 79, 81, 85, 89, 91, 92, 96, 97, 99, 101, 102, 105, 106, 110, 111, 114, 115, 116, 117, 118, 120, 121, 122, 123, 125, 127, 128, 131, 132, 141, 183, 189]
+déjà au plancher 101
+déjà au plancher 131
+déjà au plancher 132
+déjà au plancher 141
+déjà au plancher 183
+déjà au plancher 189
+essai de 35 missions : 1050 études
+100/1050
+200/1050
+300/1050
+400/1050
+500/1050
+600/1050
+700/1050
+800/1050
+900/1050
+1000/1050
+essai de 28 missions : 840 études
+100/840
+200/840
+300/840
+400/840
+500/840
+600/840
+700/840
+800/840
+essai de 6 missions : 180 études
+100/180
+essai de 1 missions : 30 études
+mission 4 : 202 -> 194 ; moyenne 38.7 -> 56.4 ; sans gagnant 1 -> 0
+mission 14 : 202 -> 186 ; moyenne 34.2 -> 48.8 ; sans gagnant 0 -> 0
+mission 17 : 183 -> 169 ; moyenne 38.4 -> 53.6 ; sans gagnant 0 -> 0
+mission 48 : 157 -> 145 ; moyenne 38.0 -> 57.7 ; sans gagnant 2 -> 1
+mission 49 : 139 -> 133 ; moyenne 38.2 -> 60.0 ; sans gagnant 3 -> 0
+mission 50 : 157 -> 145 ; moyenne 34.5 -> 50.2 ; sans gagnant 5 -> 1
+mission 52 : 148 -> 130 ; moyenne 33.6 -> 68.8 ; sans gagnant 2 -> 0
+mission 58 : 142 -> 130 ; moyenne 34.3 -> 57.5 ; sans gagnant 3 -> 0
+mission 64 : 139 -> 127 ; moyenne 29.8 -> 63.9 ; sans gagnant 5 -> 0
+mission 79 : 133 -> 123 ; moyenne 32.7 -> 49.2 ; sans gagnant 4 -> 0
+mission 81 : 128 -> 118 ; moyenne 37.4 -> 58.8 ; sans gagnant 2 -> 0
+mission 85 : 130 -> 120 ; moyenne 31.2 -> 60.7 ; sans gagnant 9 -> 0
+mission 89 : 125 -> 115 ; moyenne 33.1 -> 53.6 ; sans gagnant 3 -> 0
+mission 91 : 149 -> 137 ; moyenne 37.4 -> 52.8 ; sans gagnant 4 -> 1
+mission 92 : 128 -> 123 ; moyenne 33.7 -> 49.1 ; sans gagnant 3 -> 1
+mission 96 : 149 -> 131 ; moyenne 32.9 -> 53.6 ; sans gagnant 7 -> 2
+mission 97 : 149 -> 143 ; moyenne 38.6 -> 49.6 ; sans gagnant 6 -> 3
+mission 99 : 120 -> 110 ; moyenne 37.0 -> 56.7 ; sans gagnant 1 -> 0
+mission 101 : 105 -> 105 ; moyenne 30.4 -> 30.4 ; sans gagnant 5 -> 5
+mission 102 : 121 -> 111 ; moyenne 29.7 -> 64.6 ; sans gagnant 3 -> 0
+mission 105 : 120 -> 110 ; moyenne 33.7 -> 61.7 ; sans gagnant 5 -> 0
+mission 106 : 119 -> 105 ; moyenne 34.1 -> 62.6 ; sans gagnant 0 -> 0
+mission 110 : 133 -> 128 ; moyenne 31.3 -> 49.9 ; sans gagnant 4 -> 1
+mission 111 : 128 -> 108 ; moyenne 28.5 -> 83.2 ; sans gagnant 8 -> 0
+mission 114 : 137 -> 127 ; moyenne 28.1 -> 53.3 ; sans gagnant 11 -> 1
+mission 115 : 145 -> 127 ; moyenne 32.1 -> 56.8 ; sans gagnant 11 -> 1
+mission 116 : 126 -> 116 ; moyenne 34.4 -> 52.7 ; sans gagnant 9 -> 2
+mission 117 : 137 -> 127 ; moyenne 40.1 -> 52.9 ; sans gagnant 6 -> 1
+mission 118 : 135 -> 125 ; moyenne 24.4 -> 51.1 ; sans gagnant 9 -> 1
+mission 120 : 126 -> 116 ; moyenne 32.2 -> 56.7 ; sans gagnant 6 -> 2
+mission 121 : 128 -> 113 ; moyenne 19.5 -> 50.3 ; sans gagnant 11 -> 3
+mission 122 : 129 -> 119 ; moyenne 35.4 -> 51.9 ; sans gagnant 5 -> 2
+mission 123 : 126 -> 121 ; moyenne 33.3 -> 68.9 ; sans gagnant 6 -> 0
+mission 125 : 126 -> 116 ; moyenne 33.4 -> 61.5 ; sans gagnant 7 -> 1
+mission 127 : 125 -> 120 ; moyenne 37.9 -> 61.0 ; sans gagnant 6 -> 1
+mission 128 : 131 -> 121 ; moyenne 40.0 -> 56.1 ; sans gagnant 6 -> 1
+mission 131 : 105 -> 105 ; moyenne 34.0 -> 34.0 ; sans gagnant 3 -> 3
+mission 132 : 105 -> 105 ; moyenne 34.8 -> 34.8 ; sans gagnant 2 -> 2
+mission 141 : 105 -> 105 ; moyenne 32.2 -> 32.2 ; sans gagnant 6 -> 6
+mission 183 : 105 -> 105 ; moyenne 26.3 -> 26.3 ; sans gagnant 7 -> 7
+mission 189 : 105 -> 105 ; moyenne 37.4 -> 37.4 ; sans gagnant 2 -> 2
+fini

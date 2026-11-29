@@ -1,6 +1,6 @@
 # État des cibles de difficulté, 30 graines (v0.272)
 
-**Statut : mesure de Claude Code, 29 novembre 2026. Rien n'est recalé ni décidé.** Aucun PV, aucune règle ni aucune note n'a changé. La suite (recaler ou non, et quoi) attend une décision du porteur (O-014).
+**Statut : mesure de Claude Code, 29 novembre 2026, état de la v0.272.** Décision du porteur le même jour : « Horde Héroïque seule », sans la mission 85 de l'Alliance. Recalage livré en v0.273 (MAJ-128, `Recalage_Horde_Heroique_v0273.md`).
 
 ## Pourquoi
 
