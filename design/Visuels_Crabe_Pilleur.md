@@ -12,4 +12,23 @@ Dessin produit avec l’outil d’image intégré, avec la Tortue gardienne comm
 
 > Create one original Coastal Plunder Crab game sprite for the same stylized isometric fantasy tower defense as the turtle reference, used only for style. This is a natural shore crab with a broad low russet and burnt coral shell, a few muted seafoam barnacles, two clearly separate chunky pincers held forward, exactly four pairs of short pointed jointed walking legs rooted in the sides (far legs can be partly occluded), distinctly compact body with two small ochre eyes on stalks. Rounded broad body with crisp chunky cel-shaded facets, dark clean brown ink outlines, matte graphic shapes, well-separated negative spaces between pincers and legs. One small dull brass coin naturally wedged in a raised claw, if clearly small and secondary, signals that this creature steals gold. The other pincer remains empty. Slight three-quarter overhead isometric view, facing screen right, ready for a sideways gait later, readable at about 35 pixels high. Keep front claws and all body within a clean transparent cutout. No scorpion tail, no clothing, no weapons, no ground, no shadow or haze, no effects, no text, one full creature centered with clear margin.
 
-La marche et l’élimination restent à animer.
+La marche est proposée ci-dessous. L’élimination reste à animer.
+
+## Marche latérale
+
+Le Crabe se déplace de côté, avec des appuis alternés en deux groupes. La pièce reste tenue dans la pince gauche du Crabe. Quatre dessins distincts assurent les angles du plateau, y compris lorsque la pince passe du premier plan à l’arrière-plan. Le passage d’une vue à l’autre se fait au changement de segment, avec la phase de foulée conservée.
+
+Quatre planches de 60 poses de 102 × 76 px. Ancre (50, 58), hauteur de cadre 64,6 px, foulée 15 px en mode distance. La description indique directions four et réutilise walk_se pour le repli walk. L’entrée walk désigne le même PNG. Pas de retournement pour les quatre diagonales. Au branchement, adapter le contrôle du profil 18 sans planche.
+
+672 captures de combat v0.270, vague 4 des missions 171 et 172, Alliance et Horde. Les quatre vues correspondent aux signes du déplacement mesuré. Aucun fragment isolé de plus d’un pixel dans 2 880 contrôles de contours. Validateur à zéro problème sur 78 dossiers et 2 779 contrôles ciblés réussis dans la copie d’essai.
+
+- [Virages côté Alliance](essais/crabe_marche_v0270/Crabe_marche_alliance.gif)
+- [Virages côté Horde](essais/crabe_marche_v0270/Crabe_marche_horde.gif)
+- [Comparaison des quatre vues et des appuis](essais/crabe_marche_v0270/poses.png)
+- [Face gauche](essais/crabe_marche_v0270/sources/source_face_gauche.png), [dos droit](essais/crabe_marche_v0270/sources/source_dos_droit.png) et [dos gauche](essais/crabe_marche_v0270/sources/source_dos_gauche.png)
+
+Les trois dessins ajoutés ont été produits avec l’outil d’image intégré à partir du Crabe approuvé. La consigne commune demandait un angle précis et rappelait la latéralité de la pièce.
+
+> Create a single turnaround pose of this exact approved game crab. Match broad low coral shell, little greenish barnacle group, clean dark outlines, two pincers, eight slender jointed walking legs (some partially occluded) and original color blocks. Keep the small brass coin gripped inside the same anatomical LEFT claw, exactly one coin and two claws. Pincers and visible toes separated, shallow overhead isometric game camera, full body with transparent margin, genuine transparent alpha with no background or shadows, no typography. The crab's original identity and proportions remain consistent.
+
+Marche proposée à la validation du porteur.

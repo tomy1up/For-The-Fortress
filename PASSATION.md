@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Crabe pilleur.** Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. 56 captures avant-après sur v0.270, missions 171 et 174 en Alliance et Horde avec et sans brume. Marche et élimination à animer. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
+**29 novembre — Crabe pilleur.** Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. 56 captures avant-après sur v0.270, missions 171 et 174 en Alliance et Horde avec et sans brume. Marche latérale proposée. Quatre vues à 60 poses, 672 captures sur v0.270 et quatre suites ciblées réussies. Élimination à animer. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
 
 **28 novembre — Taupe des galeries.** Pose en surface validée le 28 novembre 2026 (786499f8), à brancher. 80 captures avant-après sur v0.270 avec et sans passage sous terre sur les missions 131 et 134 dans les deux factions. Trois suites ciblées réussies (6 987 contrôles). Marche validée le 29 novembre 2026 (98444613), à brancher. Deux cycles de 64 poses, 512 captures retenues en combat et les quatre suites ciblées réussies. Passage sous terre validé le 29 novembre 2026 (720f1976), à brancher. Planches d’entrée, de monticule et de sortie. 544 captures v0.270, validateur et quatre suites ciblées réussis. Élimination validée le 29 novembre 2026 (2e73e8ce), à brancher. Affaissement en surface et poussière grise. 216 captures sur v0.270, validateur et quatre suites ciblées réussis. [Fiche et captures](design/Visuels_Taupe_Galeries.md).
 
