@@ -121,7 +121,7 @@ Les poses ont été produites avec l’outil d’image intégré, avec cette con
 
 ## Raccord de la frappe au sol à la garde animée
 
-Proposition à valider pour le prototype. Six nouvelles poses complètes rapprochent l’armé et le retour de la garde animée intégrée en v0.272. Les images 22 à 99 incluses reprennent à l’identique la séquence validée au centre du mouvement. La première et la dernière cellule sont la première image de la garde du jeu, pixel pour pixel. Les images intermédiaires de ce raccord sont calculées entre dessins entiers.
+Le porteur valide ce raccord pour le prototype le 29 novembre 2026 (lot 729aebcd). Six nouvelles poses complètes rapprochent l’armé et le retour de la garde animée intégrée en v0.272. Les images 22 à 99 incluses reprennent à l’identique la séquence validée au centre du mouvement. La première et la dernière cellule sont la première image de la garde du jeu, pixel pour pixel. Les images intermédiaires de ce raccord sont calculées entre dessins entiers.
 
 [GIF en combat, à taille native et agrandi ×2](essais/seigneur_raccord_v0272/Seigneur_raccord_en_combat.gif) · [Planche](essais/seigneur_raccord_v0272/attack.png) · [Dessins sources](essais/seigneur_raccord_v0272/source.png).
 
@@ -130,3 +130,14 @@ Brancher `attack.png` dans `defender.horde.warlord` avec le nom `attack`, mode `
 Contrôles en copie v0.272. 154 captures sur la mission 171 en Héroïque, E6 vers la gauche et E4 vers la droite, des deux côtés du raccord. La comparaison des contours couvre quatre seuils d’opacité pour chaque image et ne trouve aucun fragment d’au moins 8 px. Validateur à zéro problème et 313 contrôles ciblés réussis. L’essai repose sur une timeline de captures, à vérifier en lecture interactive à ×2 une fois branché.
 
 Les six dessins de raccord ont été produits avec l’outil d’image intégré. La consigne était de garder les deux pieds plantés, la carrure et les deux mains sur le même manche, puis de relever progressivement le couperet avant de le ramener devant la ceinture.
+
+
+## Raccord du cri à la garde animée
+
+Proposition en attente d’avis du porteur. Le cri reprend la hauteur du couperet de la garde intégrée en v0.272. Ses deux extrémités sont la pose zéro de cette garde, pixel pour pixel. Les six poses de souffle et de tête ont été produites avec l’outil d’image intégré, avec les deux mains sur le même manche, des appuis fixes et le visage qui s’ouvre progressivement. Les intermédiaires sont calculés entre dessins complets.
+
+[GIF à taille native et agrandi ×2](essais/seigneur_cri_raccord_v0272/Seigneur_cri_de_guerre.gif) · [Planche](essais/seigneur_cri_raccord_v0272/cri_120.png) · [Poses sources](essais/seigneur_cri_raccord_v0272/source.png)
+
+Réglages de la planche. 120 cellules de 224 × 230 px en grille de 12 × 10. Mode événement, 1,20 s, appui (103, 209), hauteur 79,672493 px et mipmaps comme la garde. L’essai utilise le nom spawn dans la copie. Pour le jeu, utiliser un événement de cri distinct de l’apparition et de la frappe, avec priorité à la frappe et à la désactivation. Après le cri, reprendre le cycle de garde à l’image zéro. Conserver la propagation et le signal allié du cri validé au lot 01c05806.
+
+71 captures d’instants de combat sur la mission 171 en Héroïque. Le modèle confirme les +20 % de dégâts et de cadence pour E5 et aucun bonus pour E6. Deux lectures via la boucle de combat à cadence de rendu fixée à 60 ips. Du départ de vague au retour en garde, on mesure 84 trames à ×1 et 42 à ×2 pour 1,40 s simulée dans les deux cas. L’ordre de déclenchement en partie réelle reste à contrôler après intégration. Le validateur signale zéro problème sur 89 dossiers, les suites ciblées passent (313 contrôles) et les 480 vérifications de contours ne trouvent aucun fragment isolé de 8 px ou plus.
