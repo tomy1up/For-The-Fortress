@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Cor d’alarme : lisibilité des boucliers dans les groupes** — Repère compact et transition selon la distance projetée, comparés en copie v0.274 dans les deux factions et en Héroïque. Attend l’avis du porteur. [Comparatif](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274).
+- [x] **Pictogramme de la Brume marine** — Nappes dorées à l’annonce et bleu pâle sous l’effet. Comparaison à taille native en Normal et en rappel Héroïque sur copie v0.274. Attend l’avis du porteur. [Comparatif](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274).
+
+- [x] **Cor d’alarme : lisibilité des boucliers dans les groupes** — Repère compact et transition selon la distance projetée, comparés en copie v0.274 dans les deux factions et en Héroïque. Validé pour le prototype le 29 novembre (66592895), à brancher. [Comparatif](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274).
 
 - [x] **Espacement des emblèmes dans les onglets de difficulté** — Proposition essayée en copie v0.274, trois emblèmes déplacés de 4 px vers la gauche pour dégager le libellé Héroïque. Validé pour le prototype le 29 novembre (60f79dff), à brancher. [Avant-après](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
 

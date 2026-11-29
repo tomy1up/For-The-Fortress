@@ -42,3 +42,13 @@ Le bandeau chevauche Entrée 1 sur 174 et 180, et effleure ou recouvre le bord d
 - [Missions 176 à 180, Alliance et Horde](essais/cotes_necropole_refonte/Missions_176_180.jpg)
 - [Avertissement, brume et dissipation](essais/cotes_necropole_refonte/Brume_marine_en_combat.jpg)
 - [Bandeau et étiquettes à taille native](essais/cotes_necropole_refonte/Verification_bandeau.jpg)
+
+## Pictogramme de la Brume marine en v0.274
+
+Proposition pour le prototype. Trois nappes horizontales identifient la Brume marine dans le bandeau. Elles sont dorées à l’annonce et bleu pâle quand la brume réduit l’or d’élimination. Les textes, la bordure et le compte à rebours reprennent la v0.274.
+
+[Avant-après à taille native](essais/bandeau_brume_v0274/Brume_bandeau_avant_apres.png) · [Littoral en combat](essais/bandeau_brume_v0274/Brume_littoral_en_combat.png) · [Rappel en Nécropole](essais/bandeau_brume_v0274/Brume_rappel_en_combat.png)
+
+Les fichiers `brume_warning_24.png` et `brume_active_24.png` sont dans le dossier d’essai. Dessiner le PNG centré sur l’ancre du pictogramme du bandeau (20, 17), uniquement si l’identifiant affiché est `seamist`. Le premier PNG sert à `warning`, le second à `active`. Le tri des bandeaux et les planches de brume du plateau reprennent la version en place.
+
+64 captures en copie v0.274. Missions 174 en Alliance et 180 en Horde, puis 187 en Alliance et 197 en Horde pour le rappel héroïque. En Héroïque, le Drain d’âmes garde sa priorité quand son effet est actif et que l’annonce de brume commence. Les changements de pixels dans le bandeau se limitent à son pictogramme. Les étiquettes d’entrée restent hors du bandeau et les états, le temps restant et l’or de combat concordent. Les tests du bandeau, de la brume et des rappels héroïques passent (7 728 contrôles).

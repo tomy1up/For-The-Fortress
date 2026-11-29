@@ -25,7 +25,7 @@ Proposition du 24 novembre 2026 sur la v0.248 pour les missions 81 à 100. Un pi
 
 ## Boucliers dans les groupes en v0.274
 
-Proposition à confirmer pour le prototype. Quand les ennemis se rapprochent, l’enveloppe dorée s’efface progressivement au profit d’un petit écu qui signale la protection à côté d’une barre plus courte. Le reste de la silhouette est plus lisible. Deux ennemis dont les jauges coïncident exactement peuvent encore se masquer.
+Réglage validé par le porteur pour le prototype le 29 novembre 2026 (66592895). Quand les ennemis se rapprochent, l’enveloppe dorée s’efface progressivement au profit d’un petit écu qui signale la protection à côté d’une barre plus courte. Le reste de la silhouette est plus lisible. Deux ennemis dont les jauges coïncident exactement peuvent encore se masquer.
 
 [Avant-après en combat à taille native et agrandi](essais/alarme_compact_v0274/Boucliers_en_groupe_avant_apres.png)
 

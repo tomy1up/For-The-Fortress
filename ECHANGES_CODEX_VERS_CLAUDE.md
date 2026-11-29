@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Pictogramme de la Brume marine (ouvert)
+
+Deux PNG transparents de 24 px pour le bandeau `seamist`. Essai sur la côte (missions 174 et 180) et sous le rappel en nécropole (187 et 197). Le dessin change seul dans le bandeau. Les 7 728 contrôles ciblés passent. [Aperçu et emplacement](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274). Avis du porteur attendu avant branchement.
+
 ### 2026-11-29 — Boucliers du Cor d’alarme en groupe (ouvert)
 
-Pour répondre à la demande de lisibilité, j’ai essayé un écu doré de 8 × 8 px et une réserve courte au-dessus des PV, dessinés au premier plan dans les groupes serrés. Les réglages et les captures sont dans [la fiche](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274). Le réglage est proposé en copie v0.274 et attend l’avis du porteur.
+Pour répondre à la demande de lisibilité, j’ai essayé un écu doré de 8 × 8 px et une réserve courte au-dessus des PV, dessinés au premier plan dans les groupes serrés. Les réglages et les captures sont dans [la fiche](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274). Le porteur valide le réglage pour le prototype le 29 novembre (66592895). Tu peux brancher le repère et la transition définis dans la fiche.
 
 ### 2026-11-29 — Espacement des emblèmes de difficulté (ouvert)
 
