@@ -4,7 +4,7 @@ Proposition du 29 novembre 2026 pour la récompense héroïque de la Horde, type
 
 [Dessin source transparent](essais/seigneur_v0270/seigneur_de_guerre_v001.png) · [Comparaison sur le plateau](essais/seigneur_v0270/Seigneur_sur_le_plateau.png)
 
-Le dessin source est en RGBA, 1 157 × 1 360 px. Cadre (22, 33, 1 112, 1 314), ancre (506, 1 347), hauteur 66 px en jeu. Générer les mipmaps pour retrouver l’échantillonnage de l’essai. Le futur identifiant est `defender.horde.warlord`. La garde, l’attaque et le rendu du cri de guerre restent à produire après l’avis du porteur.
+Le dessin source est en RGBA, 1 157 × 1 360 px. Cadre (22, 33, 1 112, 1 314), ancre (506, 1 347), hauteur 66 px en jeu. Générer les mipmaps pour retrouver l’échantillonnage de l’essai. Le futur identifiant est `defender.horde.warlord`. La pose fixe a été validée le 29 novembre 2026 (8cb9733c).
 
 Quatre captures sur la mission 171 en Héroïque, v0.270, à l’emplacement E3. Les états de combat et instants de capture relevés coïncident avant et après. Bibliothèque d’animations (266), unités héroïques (46) et illustrations de boutique (201) réussies dans la copie d’essai.
 
@@ -15,3 +15,14 @@ Le dessin a été produit avec l’outil d’image intégré, avec le Chef de gu
 Correction de l’expression de garde
 
 > Close the mouth for the resting pose, preserving the tusks, stern expression, silhouette and equipment.
+
+
+## Garde animée
+
+Le Seigneur de guerre respire sous ses épaulières et maintient sa lame basse à deux mains. Les poings, le manche et la tête de la lame suivent la même rotation au cours du cycle. Les épaules se soulèvent légèrement et la tresse suit la tête avec un léger retard. Les bottes gardent leur position et la boucle se raccorde à la pose de départ.
+
+La garde proposée contient 64 poses à 30 IPS, soit une boucle de 2,13 s. Référence pour la suite de l’animation : cellules de 224 × 230 px, appui (103, 209), hauteur de cadre 79,672493 px pour une silhouette de 66 px environ. Activer les mipmaps.
+
+[Voir la garde sur la mission 171 en Héroïque](essais/seigneur_repos_v0270/Seigneur_repos_en_jeu.gif)
+
+Les 64 poses ont été capturées en jeu sur v0.270 avec une horloge d’essai contrôlée. Les bottes sont identiques sur la planche source. L’écart relevé sur le plateau au niveau des bottes est au plus d’un niveau de couleur sur 255. Validateur à zéro problème sur 81 dossiers, bibliothèque d’animations (267) et unités héroïques (46) au vert dans la copie d’essai. La garde attend l’avis du porteur. L’attaque et le rendu du cri restent à produire.

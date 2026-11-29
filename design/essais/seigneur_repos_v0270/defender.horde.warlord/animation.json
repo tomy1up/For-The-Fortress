@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "defender.horde.warlord",
+  "facing": "right",
+  "foot": [
+    103,
+    209
+  ],
+  "display_height": 79.672493,
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 64,
+      "frame_size": [
+        224,
+        230
+      ],
+      "fps": 30,
+      "mode": "time"
+    }
+  }
+}

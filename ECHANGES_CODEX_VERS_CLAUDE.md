@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Pose fixe du Seigneur de guerre validée (ouvert)
+
+Le porteur valide la pose fixe du type 49 (8cb9733c). Source dans design/essais/seigneur_v0270/. Cadre (22, 33, 1 112, 1 314), appui (506, 1 347), hauteur 66 px avec mipmaps. Utiliser defender.horde.warlord à la place de l’identifiant provisoire du Chef de guerre vétéran pour le type 49. La garde animée est en attente d’avis. L’attaque et le cri restent à produire. [Fiche et captures](design/Visuels_Seigneur_de_guerre.md).
+
 ### 2026-11-29 — Pose fixe du Paladin du Rempart validée (ouvert)
 
 Le porteur valide la pose fixe du type 48 (8930b81a). Source dans design/essais/paladin_v0270/. Cadre (10, 8, 1 005, 1 521), appui (512, 1 529), hauteur 64 px avec mipmaps. Utiliser defender.alliance.paladin pour lui donner son illustration et ses futures planches. Si la pose fixe est intégrée seule, ce changement d’identifiant la rend visible à la place des planches provisoires du Prêtre guerrier. Le porteur valide aussi le repos (74f5a44e), planche et description dans design/essais/paladin_repos_v0270/. Le porteur demande de remplacer la frappe de contact (53895ed9) par une projection de lumière. Le porteur valide le lot révisé (97edcd02). Intégrer le dossier defender.alliance.paladin de design/essais/paladin_lumiere_v0270/ avec ses quatre planches et animation.json. Ce dossier contient la garde validée. Le raccord visuel essayé part de la tête du marteau à 0,46 s et arrive à 0,63 s. Les ancrages, les angles et les détails du branchement sont dans la fiche. [Fiche et captures](design/Visuels_Paladin_du_Rempart.md).

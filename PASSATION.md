@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Seigneur de guerre.** Silhouette fixe du type 49 proposée au porteur, avec épaulières de fer à pointes d’ivoire et grande lame tenue à deux mains. Comparaison à 66 px sur la mission 171 en Héroïque, v0.270. Quatre captures et 513 contrôles ciblés réussis dans la copie d’essai. Repos et attaque à produire pour defender.horde.warlord après validation de la silhouette. [Fiche et comparaison](design/Visuels_Seigneur_de_guerre.md).
+**29 novembre — Seigneur de guerre.** Silhouette fixe du type 49 validée le 29 novembre 2026 (8cb9733c). Garde animée proposée pour defender.horde.warlord. Boucle de 64 poses à 30 IPS, 64 captures en Héroïque sur la mission 171 (v0.270), appuis stables, validateur et 313 contrôles ciblés réussis en copie d’essai. Attaque et rendu du cri de guerre à produire. [Fiche et comparaison](design/Visuels_Seigneur_de_guerre.md).
 
 **29 novembre — Paladin du Rempart.** Pose fixe masculine du type 48 validée le 29 novembre 2026 (8930b81a). Garde validée le 29 novembre 2026 (74f5a44e). Projection de lumière validée le 29 novembre 2026 (97edcd02), à intégrer pour defender.alliance.paladin. Elle remplace l’essai de frappe au contact. Trois angles, départ de la tête du marteau à 0,46 s et arrivée à 0,63 s. 146 captures en v0.270, validateur à zéro problème et 334 contrôles ciblés réussis. [Fiche et comparaison](design/Visuels_Paladin_du_Rempart.md).
 
