@@ -21,3 +21,13 @@ Le branchement a été essayé dans une copie isolée. Repli possible sur le rep
 ## Contrôles
 
 145 captures des missions 2, 4, 11 et 20 sur les deux factions. Deux cycles de crue contrôlés, dont la transition sous le pont de la mission 11 et les virages de la mission 4. Le GIF présente la fin de l’annonce, la montée et le retrait. La partie centrale de la crue est raccourcie dans le GIF. Validateur à zéro problème sur 68 dossiers. 232 contrôles de bibliothèque d’animations et 1 160 contrôles d’affixes réussis. Première version validée par le porteur le 24 novembre 2026. Branchement à faire par Claude Code.
+
+## Pictogramme de la Crue en v0.274
+
+Une vague dorée signale l’annonce. Elle devient bleue et gagne des éclaboussures lorsque la crue accélère les ennemis. La vague unique se distingue des trois nappes horizontales de la Brume marine. Proposition pour le prototype.
+
+[Avant-après à taille native](essais/bandeau_crue_v0274/Crue_bandeau_avant_apres.png) · [Combat au Gué](essais/bandeau_crue_v0274/Crue_en_combat.png) · [Rappel sur le littoral](essais/bandeau_crue_v0274/Crue_rappel_en_combat.png)
+
+Pour `flood`, centrer le PNG de 24 × 24 px sur l’ancre du pictogramme du bandeau (20, 17). Utiliser `crue_warning_24.png` à l’annonce et `crue_active_24.png` pendant l’effet. Le texte et les réglages du combat suivent la v0.274.
+
+84 captures en copie v0.274. Missions 2 Alliance et 20 Horde, puis rappels héroïques en 115 Alliance et 176 Horde. La Crue succède à la Tempête dans le désert et à la Brume sur le littoral. L’ordre des bandeaux, les comptes à rebours et les étiquettes d’entrée concordent entre les essais. Les différences dans le bandeau se limitent au pictogramme. Les tests des bandeaux, des affixes et des rappels héroïques passent (8 873 contrôles).

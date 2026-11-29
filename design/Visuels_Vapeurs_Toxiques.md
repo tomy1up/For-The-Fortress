@@ -22,7 +22,7 @@ Utiliser le centre projeté de chaque bassin dans `map_definition.water_areas`, 
 
 ## Pictogramme des Vapeurs toxiques en v0.274
 
-Proposition pour le prototype. Des bulles ambrées montent d’un bassin à l’annonce. Elles deviennent vertes et plus nombreuses pendant la réduction des dégâts. En Héroïque, les bulles se distinguent des nappes de la Brume marine et des traînées de la Tempête de sable.
+Pictogrammes validés par le porteur pour le prototype le 30 novembre 2026 (cd60deed). Des bulles ambrées montent d’un bassin à l’annonce. Elles deviennent vertes et plus nombreuses pendant la réduction des dégâts. En Héroïque, les bulles se distinguent des nappes de la Brume marine et des traînées de la Tempête de sable.
 
 [Avant-après à taille native](essais/bandeau_vapeurs_v0274/Vapeurs_bandeau_avant_apres.png) · [Combat dans les marais](essais/bandeau_vapeurs_v0274/Vapeurs_en_combat.png) · [Rappel sur le littoral](essais/bandeau_vapeurs_v0274/Vapeurs_rappel_en_combat.png)
 

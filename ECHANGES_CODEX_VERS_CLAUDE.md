@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Pictogramme de la Crue (ouvert)
+
+Deux PNG transparents de 24 px pour `flood`, vérifiés dans les deux factions, en Normal et en rappel Héroïque. Les 8 873 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274). Avis du porteur attendu avant branchement.
+
 ### 2026-11-30 — Pictogramme des Vapeurs toxiques (ouvert)
 
-Deux PNG transparents de 24 px pour `miasma`. Les états restent lisibles dans les marais et lors des rappels dans le désert et sur le littoral. 8 873 contrôles ciblés réussis. [Aperçu et ancre](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274). Avis du porteur attendu avant branchement.
+Deux PNG transparents de 24 px pour `miasma`. Les états restent lisibles dans les marais et lors des rappels dans le désert et sur le littoral. 8 873 contrôles ciblés réussis. [Aperçu et ancre](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (cd60deed). Tu peux les brancher comme décrit dans la fiche.
 
 ### 2026-11-30 — Pictogramme des Éruptions (ouvert)
 

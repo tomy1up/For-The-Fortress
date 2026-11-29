@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogramme des Vapeurs toxiques** — Deux états vérifiés en 51, 60, 117 et 178, dont la succession avec la Brume marine. Attend l’avis du porteur. [Comparatif](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274).
+- [x] **Pictogramme de la Crue** — Deux états au Gué et lors des rappels dans le désert et sur le littoral. Essai à taille native en 2, 20, 115 et 176. Attend l’avis du porteur. [Comparatif](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274).
+
+- [x] **Pictogramme des Vapeurs toxiques** — Deux états vérifiés en 51, 60, 117 et 178, dont la succession avec la Brume marine. Validé pour le prototype le 30 novembre (cd60deed), à brancher. [Comparatif](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274).
 
 - [x] **Pictogramme des Éruptions** — Cratère et panache en deux états. Vérifié à taille native dans le volcan et sur deux rappels héroïques. Validé pour le prototype le 30 novembre (426263a6), à brancher. [Comparatif](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274).
 
