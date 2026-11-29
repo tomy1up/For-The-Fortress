@@ -1,0 +1,7 @@
+8/24
+16/24
+24/24
+code  avant  après  (défaites avant/après sur 120)
+   0    nan   33.1    -1 /  27
+  23    nan   30.2    -1 /  53
+  30    nan   32.3    -1 /  30

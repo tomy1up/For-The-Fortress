@@ -26,7 +26,7 @@ func run_checks() -> void:
 	print("ANIMATION_LIBRARY_TESTS checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)
 
-## Marches de la Tortue et de l'Ours (v0.247), puis du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre, attaquants provisoires inchangés.
+## Marches de la Tortue et de l'Ours (v0.247), puis du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.
 func verify_route_tilted_walkers() -> void:
 	var turtle: Dictionary = Library.spec_for("enemy.neutral.turtle")
 	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
@@ -59,7 +59,7 @@ func verify_route_tilted_walkers() -> void:
 	check(Library.enemy_state(bear,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(bear,{"direction":Vector2(2,1).normalized()}) == "walk","Ours : vue montante sur un trajet qui monte")
 	check(Library.enemy_state(turtle,{"direction":Vector2(2,-1).normalized()}) == "walk","Tortue : une seule vue de marche")
 	for id in ["enemy.neutral.scorpion","enemy.neutral.crab","enemy.neutral.mole"]:
-		check(not Library.has_animation(id,"walk") and not id in View.ROUTE_TILTED_WALKERS,"Silhouette provisoire sans planche ni inclinaison : %s" % id)
+		check(Library.has_animation(id,"walk") and not id in View.ROUTE_TILTED_WALKERS,"Marche de Codex (v0.272), pente dessinée sans inclinaison : %s" % id)
 	var expected: float = deg_to_rad(13.28)
 	for item in [[Vector2(2,1),1.0],[Vector2(2,-1),-1.0],[Vector2(-2,1),-1.0],[Vector2(-2,-1),1.0]]:
 		check(absf(View.route_tilt(item[0].normalized())-expected*item[1]) < 0.001,"Angle signé de 13,3° : %s" % item[0])

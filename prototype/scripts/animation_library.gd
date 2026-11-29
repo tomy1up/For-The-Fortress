@@ -13,6 +13,9 @@ const ATTACK_VARIANTS: Array[String] = ["attack_up36","attack_down36","attack_up
 const EVENT_ONLY: Array[String] = ["attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down","death","death_nw","death_ne","death_sw","death_se","hurt","spawn","buy","sell","level_up","rise"]
 const MODES: Array[String] = ["distance","time","event","progress"]
 const MAX_FRAMES := 64
+## Planche en grille (v0.272, demande de Codex) : `columns` facultatif, images lues de gauche à droite puis de haut en bas ; 120 images au plus.
+## Sans `columns`, la planche reste une bande horizontale de 64 images au plus.
+const MAX_GRID_FRAMES := 120
 const MAX_FRAME_SIDE := 1024
 ## Identifiants de défenseurs, dans l'ordre de `Model.ROSTER`.
 const DEFENDER_IDS: Array[String] = [
@@ -24,7 +27,7 @@ const DEFENDER_IDS: Array[String] = [
 	"defender.alliance.lightning","defender.alliance.doublearcher","defender.alliance.heavycrossbow","defender.alliance.sling","defender.horde.chainaxe","defender.horde.doublethrower","defender.horde.maceman","defender.horde.blowgun",
 	"defender.alliance.frostmage","defender.alliance.observer","defender.alliance.priest","defender.horde.swampshaman","defender.horde.wartotem","defender.horde.elder",
 	"defender.alliance.mercenary","defender.alliance.trapper","defender.alliance.ballista","defender.alliance.alchemist","defender.alliance.veteran","defender.horde.pillager","defender.horde.minelayer","defender.horde.warballista","defender.horde.kamikaze","defender.horde.warveteran","defender.horde.skeleton","defender.alliance.gnome",
-	"defender.alliance.priest","defender.horde.warveteran", # unités héroïques (v0.269) : planches provisoires du Prêtre guerrier et du Chef de guerre vétéran
+	"defender.alliance.paladin","defender.horde.warlord", # unités héroïques : planches de Codex (v0.272)
 ]
 
 static var _specs: Dictionary = {}
@@ -102,9 +105,11 @@ static func _animation_error(anim: Variant) -> String:
 	for key in ["file","frames","frame_size","mode"]:
 		if not anim.has(key): return "champ obligatoire absent : %s." % key
 	for key in anim:
-		if key not in ["file","frames","frame_size","mode","loop","stride","fps","duration"]: return "champ inconnu : %s." % str(key)
+		if key not in ["file","frames","frame_size","mode","loop","stride","fps","duration","columns"]: return "champ inconnu : %s." % str(key)
 	if not anim.file is String or anim.file == "" or not anim.file.ends_with(".png") or "/" in anim.file or "\\" in anim.file or anim.file.begins_with("."): return "fichier invalide (un nom de PNG du dossier de l'unité)."
-	if not _is_whole(anim.frames) or int(anim.frames) < 1 or int(anim.frames) > MAX_FRAMES: return "nombre d'images invalide (1 à %d)." % MAX_FRAMES
+	var limit: int = MAX_GRID_FRAMES if anim.has("columns") else MAX_FRAMES
+	if not _is_whole(anim.frames) or int(anim.frames) < 1 or int(anim.frames) > limit: return "nombre d'images invalide (1 à %d)." % limit
+	if anim.has("columns") and (not _is_whole(anim.columns) or int(anim.columns) < 1 or int(anim.columns) > int(anim.frames)): return "nombre de colonnes invalide (1 au nombre d'images)."
 	var size: Variant = anim.frame_size
 	if not size is Array or size.size() != 2 or not _is_whole(size[0]) or not _is_whole(size[1]) or int(size[0]) < 1 or int(size[1]) < 1 or int(size[0]) > MAX_FRAME_SIDE or int(size[1]) > MAX_FRAME_SIDE: return "taille d'image invalide."
 	if anim.mode not in MODES: return "mode invalide."
@@ -118,9 +123,14 @@ static func _animation_error(anim: Variant) -> String:
 	if anim.mode == "event" and (not anim.has("duration") or not _is_number(anim.duration) or float(anim.duration) <= 0.0 or float(anim.duration) > 10.0): return "durée absente ou invalide."
 	return ""
 
-## Une planche est une bande horizontale d'images de même taille.
+## Colonnes d'une planche : `columns` pour une grille, sinon toutes les images sur une seule ligne.
+static func columns_of(anim: Dictionary) -> int:
+	return int(anim.get("columns",anim.frames))
+
+## Une planche est une bande horizontale d'images de même taille, ou une grille si `columns` est donné.
 static func sheet_size_error(anim: Dictionary, image_size: Vector2i) -> String:
-	var expected := Vector2i(int(anim.frames)*int(anim.frame_size[0]),int(anim.frame_size[1]))
+	var columns: int = columns_of(anim)
+	var expected := Vector2i(columns*int(anim.frame_size[0]),ceili(float(anim.frames)/float(columns))*int(anim.frame_size[1]))
 	if image_size != expected: return "planche de %dx%d px au lieu de %dx%d px attendus." % [image_size.x,image_size.y,expected.x,expected.y]
 	return ""
 
@@ -142,7 +152,9 @@ static func frame_index(anim: Dictionary, phase_value: float) -> int:
 
 static func frame_region(anim: Dictionary, index: int) -> Rect2:
 	var size := Vector2(float(anim.frame_size[0]),float(anim.frame_size[1]))
-	return Rect2(Vector2(size.x*clampi(index,0,int(anim.frames)-1),0.0),size)
+	var cell: int = clampi(index,0,int(anim.frames)-1)
+	var columns: int = columns_of(anim)
+	return Rect2(Vector2(size.x*(cell%columns),size.y*(cell/columns)),size)
 
 ## Rectangle de dessin, pieds sur l'origine : l'échelle fait atteindre `display_height` à la hauteur d'une image.
 static func destination(spec: Dictionary, anim: Dictionary) -> Rect2:

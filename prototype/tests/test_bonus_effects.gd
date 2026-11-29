@@ -39,7 +39,8 @@ func run_checks() -> void:
 			check(is_equal_approx(stats_with(type,faction,[2]).range-base.range,0.5),"R-03 : portée +0,5 (%s)" % name)
 			# R-04 : +20 % aux dégâts des explosions et des rebonds ; R-05 : +0,2 au rayon.
 			var r4: Dictionary = stats_with(type,faction,[3])
-			check(is_equal_approx(ratio(r4.secondary_damage,base.secondary_damage),1.20 if family in [2,3,4] and float(base.secondary_damage) > 0.0 else 1.0) and is_equal_approx(r4.damage,base.damage),"R-04 : +20 %% aux dégâts secondaires seulement (%s)" % name)
+			var horde: bool = faction == 1 # Versions Horde (v0.271), `test_bonus_horde_v271.gd`
+			check(is_equal_approx(ratio(r4.secondary_damage,base.secondary_damage),(1.30 if horde else 1.20) if family in [2,3,4] and float(base.secondary_damage) > 0.0 else 1.0) and is_equal_approx(r4.damage,base.damage*(1.10 if horde and family in [3,4] else 1.0)),"R-04 : +20 %% aux dégâts secondaires seulement (Horde : +30 %% et impacts +10 %%) (%s)" % name)
 			check(is_equal_approx(stats_with(type,faction,[4]).radius-base.radius,0.2 if family in [2,3,4] else 0.0),"R-05 : rayon +0,2 pour les unités à zone ou rebonds (%s)" % name)
 			# R-06 : +15 % aux dégâts directs seulement.
 			var r6: Dictionary = stats_with(type,faction,[5])
@@ -48,7 +49,7 @@ func run_checks() -> void:
 			var level2: Dictionary = stats_with(type,faction,[],2)
 			check(is_equal_approx(ratio(stats_with(type,faction,[6],2).damage,level2.damage),1.15),"R-07 : +15 %% au niveau 2 (%s)" % name)
 			var level3: Dictionary = stats_with(type,faction,[],3)
-			check(is_equal_approx(ratio(stats_with(type,faction,[6],3).damage,level3.damage),1.0) and is_equal_approx(ratio(stats_with(type,faction,[7],3).damage,level3.damage),1.12) and is_equal_approx(ratio(stats_with(type,faction,[7],2).damage,level2.damage),1.0),"R-07/R-08 : bascule au niveau 3 (%s)" % name)
+			check(is_equal_approx(ratio(stats_with(type,faction,[6],3).damage,level3.damage),1.0) and is_equal_approx(ratio(stats_with(type,faction,[7],3).damage,level3.damage),1.20 if horde else 1.12) and is_equal_approx(ratio(stats_with(type,faction,[7],2).damage,level2.damage),1.20 if horde else 1.0),"R-07/R-08 : bascule au niveau 3 (Horde : Vétérans dès le niveau 2) (%s)" % name)
 	# R-09 à R-12 : forteresse, coûts, dégâts contre les gros ennemis.
 	var m = Model.new(true,Model.Maps.for_id("valley_ford"))
 	m.select_faction(0);m.gold = 50000

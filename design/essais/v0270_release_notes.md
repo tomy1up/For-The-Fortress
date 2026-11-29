@@ -1,3 +1,5 @@
+> **Correction du 29 novembre 2026.** Les mesures de l'Héroïque ci-dessous reposaient sur trois graines, soit environ trois observations. Refait sur 30 graines et 20 missions, l'écart entre le joueur avisé et celui qui prend la première carte est de 18,5 points de marge pour la Horde [12,0 ; 25,1] et de 9,4 pour l'Alliance [3,3 ; 16,1] (intervalles à 95 %). La cause indiquée (16 bonus notés sous 20) comparait des notes de niveaux différents. De plus, 24 des 30 compositions sont réellement jouées. Voir la [v0.271](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.271). Le texte d'origine est conservé.
+
 # Prototype v0.270 — Golem de magma et Braise dessinés ; l'Héroïque mesuré pour un joueur ordinaire
 
 ## Ce qui change

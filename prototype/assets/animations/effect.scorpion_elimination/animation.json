@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "effect.scorpion_elimination",
+  "foot": [
+    49,
+    47
+  ],
+  "display_height": 54,
+  "animations": {
+    "death": {
+      "file": "death.png",
+      "frames": 20,
+      "frame_size": [
+        108,
+        70
+      ],
+      "mode": "event",
+      "duration": 0.28
+    }
+  }
+}

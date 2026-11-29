@@ -105,7 +105,7 @@ func _play_sounds() -> void:
 ## (lâcher différé puis vol). Les dégâts sur la durée (brûlure, malédiction) s'affichent à leur instant. Rendu seulement : le combat ne change pas.
 static func damage_landing_delay(event: Dictionary) -> float:
 	if str(event.get("component","")) == "curse" or int(event.get("source_type",-1)) < 0: return 0.0
-	return launch_delay({"type":int(event.source_type)})+PROJECTILE_FLIGHT
+	return launch_delay({"type":int(event.source_type)})+projectile_flight(int(event.source_type))
 
 ## Types dont le projectile n'est pas dessiné en vol quand la cible est déjà derrière le point de lâcher à l'écran (à bout portant) : l'impact est alors joué au lâcher, sans attendre le vol.
 const NO_FLIGHT_TYPES: Array[int] = [16,19,21,24,26,27,28,32,38,40,41,42,43,44,45]
@@ -117,12 +117,12 @@ const OBSERVER_TYPE := 31
 static func flight_time(shot: Dictionary) -> float:
 	if int(shot.get("type",-1)) in SIGNAL_TYPES: return 0.0
 	if int(shot.get("type",-1)) in NO_FLIGHT_TYPES and (project(shot.to).x-shot_origin(shot).x)*shot_facing(shot) <= 0.0: return 0.0
-	return PROJECTILE_FLIGHT
+	return projectile_flight(int(shot.get("type",-1)))
 
 ## Vol visible du tir qui a produit un événement (retrouvé d'après son type et son instant), PROJECTILE_FLIGHT par défaut.
 func flight_for(source_type: int, time: float) -> float:
 	if source_type in SIGNAL_TYPES: return 0.0
-	if model == null or source_type not in NO_FLIGHT_TYPES: return PROJECTILE_FLIGHT
+	if model == null or source_type not in NO_FLIGHT_TYPES: return projectile_flight(source_type)
 	for shot in model.shots:
 		if int(shot.get("type",-1)) == source_type and absf(float(shot.get("time",-1.0))-time) < 0.0005: return flight_time(with_arm(shot))
 	return PROJECTILE_FLIGHT
@@ -349,8 +349,20 @@ const EMBER_TYPE := 21 # Brûleur de cendres : braise partie de la grille du bra
 const LIGHTNING_TYPE := 22 # Mage de la foudre : éclair jusqu'aux cibles touchées.
 const JAVELIN_TYPE := 17 # Lanceur de javeline troll : projectile de lance, pas de hache.
 const PROJECTILE_FLIGHT := 0.12 # Habillage du tir déjà résolu ; aucune attente de dégâts.
+## Paladin du Rempart (type 48, éclat de lumière ; lot Codex 97edcd02, validé par le porteur le 29 novembre 2026) : lâcher à 0,46 s depuis la tête du marteau (`lacher.json`),
+## vol rectiligne de 0,17 s vers la position prévue de la cible à l'arrivée. Trois vues (`attack`, `attack_up`, `attack_down`) selon l'écart vertical à l'écran. Rendu seulement.
+const PALADIN_TYPE := 48
+const PALADIN_FLIGHT := 0.17
+const PALADIN_TIPS: Dictionary = {"attack":Vector2(11.763,-38.5951),"attack_up":Vector2(10.6268,-44.4969),"attack_down":Vector2(10.0176,-30.2035)}
+## Seigneur de guerre (type 49) : garde de Codex seulement (lot 5534c567) ; sans planche de frappe, un bref élan du sprite marque le coup, en attendant le lot final.
+const GUARD_LUNGE := Vector2(5.0,-1.5)
+const GUARD_LUNGE_ANGLE := 0.07
+
+static func projectile_flight(type: int) -> float:
+	return PALADIN_FLIGHT if type == PALADIN_TYPE else PROJECTILE_FLIGHT
+
 ## Lâcher différé de certains gestes (secondes après le tir) : le projectile quitte la main à ce moment et le marqueur d'impact apparaît à son arrivée. Les dégâts restent résolus à l'instant du tir.
-const LAUNCH_DELAYS: Dictionary = {4: 0.12, 5: 0.12, 11: 0.27, 12: 0.045, 13: 0.16, 14: 0.256, 15: 0.288, 17: 0.288, 18: 0.1125, 10: 0.52, 19: 0.5, 20: 0.28, 21: 0.336, 22: 0.32, 23: 0.6, 24: 0.44, 25: 0.4, 26: 0.52, 27: 0.48, 16: 0.36, 28: 0.56, 30: 0.36, 29: 0.24, 31: 0.32, 33: 0.4, 34: 0.3, 32: 0.32, 35: 0.36, 36: 0.4, 37: 0.36, 39: 0.4, 40: 0.36, 41: 0.36, 42: 0.4, 44: 0.4, 45: 0.4, 38: 0.32, 43: 0.32} # Sapeur gobelin (v0.210) : charge tenue pendant l'armé ; chaman orc (v0.211) : éclair libéré depuis le crâne du bâton.
+const LAUNCH_DELAYS: Dictionary = {4: 0.12, 5: 0.12, 11: 0.27, 12: 0.045, 13: 0.16, 14: 0.256, 15: 0.288, 17: 0.288, 18: 0.1125, 10: 0.52, 19: 0.5, 20: 0.28, 21: 0.336, 22: 0.32, 23: 0.6, 24: 0.44, 25: 0.4, 26: 0.52, 27: 0.48, 16: 0.36, 28: 0.56, 30: 0.36, 29: 0.24, 31: 0.32, 33: 0.4, 34: 0.3, 32: 0.32, 35: 0.36, 36: 0.4, 37: 0.36, 39: 0.4, 40: 0.36, 41: 0.36, 42: 0.4, 44: 0.4, 45: 0.4, 38: 0.32, 43: 0.32, 48: 0.46} # Sapeur gobelin (v0.210) : charge tenue pendant l'armé ; chaman orc (v0.211) : éclair libéré depuis le crâne du bâton.
 
 ## Visée inclinée du Tireur d'élite elfe (décision du porteur, 15 novembre 2026) : sept planches (0°, ±8°, ±16°, ±24°) ; l'angle est choisi une fois d'après la
 ## position à l'écran de la cible vue depuis le pivot de l'arc, puis sert à la pose, à l'origine de la flèche et à sa direction de départ. Positif : vers le bas.
@@ -600,6 +612,9 @@ static func shot_origin(shot: Dictionary, pose_age: float = 0.0) -> Vector2:
 	if int(shot.get("type",-1)) == DOUBLE_THROWER_TYPE: return double_origin(shot)
 	if int(shot.get("type",-1)) == SPEARMAN_TYPE: return spear_tip(shot,spear_variant(shot))
 	if int(shot.get("type",-1)) == STONE_TYPE: return catapult_origin(shot)
+	if int(shot.get("type",-1)) == PALADIN_TYPE:
+		var hammer: Vector2 = PALADIN_TIPS[paladin_variant(shot)]
+		return project(shot.from)+Vector2(hammer.x*shot_facing(shot),hammer.y)
 	if int(shot.get("type",-1)) in TILTED_TYPES: return aimed_origin(shot)
 	if SINGLE_MUZZLES.has(int(shot.get("type",-1))):
 		var tip: Vector2 = SINGLE_MUZZLES[int(shot.type)]
@@ -616,10 +631,42 @@ static func defender_art(type: int) -> GDScript:
 static func shot_facing(shot: Dictionary) -> float:
 	return -1.0 if project(shot.to).x < project(shot.from).x else 1.0
 
+## Point visé à l'écran : l'impact du modèle, ou la position prévue de la cible (`aim`, éclat du Paladin).
+static func shot_target(shot: Dictionary) -> Vector2:
+	return (shot.aim if shot.has("aim") else project(shot.to))+Vector2(0,-12)
+
+## Vue de frappe du Paladin, d'après l'écart vertical à l'écran entre l'emplacement et la cible.
+static func paladin_variant(shot: Dictionary) -> String:
+	var gap: Vector2 = project(shot.to)-project(shot.from)
+	var limit: float = maxf(5.0,0.33*absf(gap.x))
+	return "attack_up" if gap.y < -limit else "attack_down" if gap.y > limit else "attack"
+
+## Où l'éclat du Paladin arrive : position prévue de la cible vivante à l'arrivée, sinon le point de son élimination, sinon l'impact du modèle.
+func paladin_aim(shot: Dictionary) -> Vector2:
+	var arrival: float = float(shot.get("time",0.0))+launch_delay(shot)+PALADIN_FLIGHT
+	var target: int = int(shot.get("target_id",-1))
+	if model != null and target >= 0:
+		for enemy in model.enemies:
+			if int(enemy.id) != target: continue
+			return project(model.position_at(model.distance_at(enemy,arrival),model.enemy_route_points(enemy),model.enemy_route_length(enemy)))
+		for index in range(model.elimination_events.size()-1,-1,-1):
+			if int(model.elimination_events[index].enemy_id) == target: return project(model.elimination_events[index].point)
+	return project(shot.to)
+
+## Le début du ralentissement infligé par le Paladin s'affiche à l'arrivée de l'éclat (le modèle l'applique dès le tir).
+func paladin_slow_pending(enemy: Dictionary) -> bool:
+	if model == null or not enemy.has("slow_start"): return false
+	for index in range(model.shots.size()-1,-1,-1):
+		var shot: Dictionary = model.shots[index]
+		var age: float = model.elapsed-float(shot.time)
+		if age > 1.0: break
+		if int(shot.get("type",-1)) == PALADIN_TYPE and int(shot.get("target_id",-1)) == int(enemy.id) and is_equal_approx(float(enemy.slow_start),float(shot.time)) and age >= 0.0 and age < launch_delay(shot)+PALADIN_FLIGHT: return true
+	return false
+
 static func projectile_position(shot: Dictionary, age: float) -> Vector2:
-	var progress: float = clampf(age / PROJECTILE_FLIGHT,0.0,1.0)
+	var progress: float = clampf(age / projectile_flight(int(shot.type)),0.0,1.0)
 	var origin: Vector2 = shot_origin(shot)
-	var target: Vector2 = project(shot.to)+Vector2(0,-12)
+	var target: Vector2 = shot_target(shot)
 	var point: Vector2 = origin.lerp(target,progress)
 	if int(shot.type) in CURVED_TYPES: return aimed_curve(shot,progress).point
 	if int(shot.type) == STONE_TYPE: return catapult_curve(shot,progress).point
@@ -632,15 +679,18 @@ static func projectile_position(shot: Dictionary, age: float) -> Vector2:
 	return point
 
 func _draw_projectile(shot: Dictionary, age: float, color: Color) -> void:
-	if age < 0.0 or age >= PROJECTILE_FLIGHT: return
+	if age < 0.0 or age >= projectile_flight(int(shot.type)): return
 	var point: Vector2 = projectile_position(shot,age)
 	var origin: Vector2 = shot_origin(shot)
-	var target: Vector2 = project(shot.to)+Vector2(0,-12)
+	var target: Vector2 = shot_target(shot)
 	var direction: Vector2 = (target-origin).normalized()
 	if direction.is_zero_approx(): direction = Vector2.RIGHT
 	if int(shot.type) in CURVED_TYPES: direction = aimed_curve(shot,clampf(age/PROJECTILE_FLIGHT,0.0,1.0)).direction
 	if int(shot.type) in [PIKEMAN_TYPE,SPEARMAN_TYPE]: direction = aim_direction(shot)
 	var side: Vector2 = direction.orthogonal()
+	if int(shot.type) == PALADIN_TYPE:
+		_draw_light_bolt(point,direction,side,point.distance_to(origin))
+		return
 	if int(shot.type) == JAVELIN_TYPE:
 		_draw_javelin(point,direction,side,shot_facing(shot))
 		return
@@ -764,6 +814,23 @@ func _draw_projectile(shot: Dictionary, age: float, color: Color) -> void:
 			var cross := PackedVector2Array([point+Vector2(0,-6),point+Vector2(4,0),point+Vector2(0,6),point+Vector2(-4,0)])
 			draw_colored_polygon(cross,color)
 			draw_line(point+Vector2(0,-3),point+Vector2(0,3),Color("f5def5"),1.5,true)
+
+## Éclat du Paladin : cœur blanc, bords dorés et courte traînée, en ligne droite.
+func _draw_light_bolt(point: Vector2, direction: Vector2, side: Vector2, travelled: float) -> void:
+	var tail: float = minf(16.0,travelled)
+	draw_line(point-direction*tail,point,Color(1.0,0.83,0.38,0.30),5.0,true)
+	draw_line(point-direction*tail*0.6,point,Color(1.0,0.93,0.66,0.55),2.4,true)
+	draw_colored_polygon(PackedVector2Array([point+direction*7.5,point+side*4.0,point-direction*5.5,point-side*4.0]),Color("f2bd45"))
+	draw_colored_polygon(PackedVector2Array([point+direction*4.5,point+side*2.0,point-direction*3.0,point-side*2.0]),Color("fffbe8"))
+
+## Arrivée de l'éclat : lueur dorée brève et quatre rayons courts.
+func _draw_light_impact(point: Vector2, age: float, alpha: float) -> void:
+	var t: float = clampf(age/IMPACT_DURATION,0.0,1.0)
+	draw_circle(point,5.0+7.0*t,Color(1.0,0.82,0.36,0.34*alpha),true,-1,true)
+	draw_circle(point,maxf(0.6,4.2*(1.0-t)),Color(1.0,0.98,0.88,0.95*alpha),true,-1,true)
+	for index in range(4):
+		var ray: Vector2 = Vector2.RIGHT.rotated(index*PI/2.0+PI/4.0)
+		draw_line(point+ray*(5.0+6.0*t),point+ray*(9.0+9.0*t),Color(1.0,0.86,0.45,0.85*alpha),1.8,true)
 
 ## Galet de la fronde elfe (type 25) : petite pierre grise et sillage léger.
 func _draw_pebble(point: Vector2, direction: Vector2) -> void:
@@ -1187,6 +1254,10 @@ func _draw_double_axe(point: Vector2, shot: Dictionary, age: float) -> void:
 
 ## Bras actif du Lanceur double troll pour un tir : alternance par défenseur suivie côté rendu (voir `_track_double_arms`).
 func with_arm(shot: Dictionary) -> Dictionary:
+	if int(shot.get("type",-1)) == PALADIN_TYPE:
+		var aimed: Dictionary = shot.duplicate()
+		aimed.aim = paladin_aim(shot)
+		return aimed
 	if int(shot.get("type",-1)) != DOUBLE_THROWER_TYPE: return shot
 	var key: String = "%d:%.5f" % [int(shot.get("slot",-1)),float(shot.get("time",0.0))]
 	if not _shot_arms.has(key): _track_double_arms() # tir pas encore vu par `_process` (première image d'une capture)
@@ -1325,6 +1396,9 @@ func _draw_impact_body(shot: Dictionary, age: float, flight: bool) -> void:
 	var type: int = Model.family(shot.type)
 	var color: Color = [Color("f0d796"),Color("e1e9dc"),Color("90dceb"),Color("a8ddbd"),Color("f2b269"),Color("d1a3ed")][type]
 	color.a = alpha
+	if int(shot.type) == PALADIN_TYPE:
+		_draw_light_impact(shot_target(shot),age,alpha)
+		return
 	var height := Vector2(0,-12)
 	var origin: Vector2 = shot_origin(shot)
 	var target: Vector2 = project(shot.to)+height
@@ -1734,13 +1808,16 @@ func _draw() -> void:
 			if not model.defenders[slot].is_empty():
 				actors.append({"point": project(_map_slots()[slot]), "defender": model.defenders[slot],"slot":slot,"order":actors.size()})
 		for enemy in model.enemies:
-			actors.append({"point": project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy))), "enemy": enemy,"order":actors.size()})
+			var birth: Dictionary = ember_birth(enemy)
+			if not birth.is_empty() and float(birth.age) < 0.0: continue # Braise pas encore libérée : le Golem est intact jusqu'à l'arrivée du projectile
+			actors.append({"point": project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy)))+ember_offset(enemy,birth), "enemy": enemy,"order":actors.size(),"birth":birth})
 		if not ghost.is_empty(): actors.append({"point":ghost.point,"ghost":ghost,"order":actors.size()})
 		actors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order if a.point.y == b.point.y else a.point.y < b.point.y)
 		var enemy_points: Dictionary = {}
 		for actor in actors:
 			if actor.has("enemy"): enemy_points[int(actor.enemy.id)] = actor.point
 		_update_alarm_crowd(enemy_points)
+		_draw_golem_bursts()
 		for actor in actors:
 			if actor.has("ghost"):
 				_draw_purchase_ghost(actor.ghost)
@@ -1750,10 +1827,14 @@ func _draw() -> void:
 			elif model.enemy_underground(actor.enemy):
 				_draw_burrow(actor.point,actor.enemy)
 			else:
-				if Model.enemy_is_slowed(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
+				if Model.enemy_is_slowed(actor.enemy) and not paladin_slow_pending(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
 				var feedback: Array[Dictionary] = recent_enemy_damage(actor.enemy.id)
 				_draw_champion_aura(actor.point,actor.enemy)
+				_burrow_sink = burrow_sink(actor.enemy)
 				_draw_pillager(actor.point, actor.enemy,enemy_hit_strength(feedback),enemy_reaction_pose(actor.enemy,feedback,model.elapsed))
+				if _burrow_sink > 0.0: _draw_burrow_sheet("rise",actor.point,actor.enemy,1.0-_burrow_sink)
+				_burrow_sink = 0.0
+				if actor.birth.has("age") and float(actor.birth.age) < EMBER_BIRTH_BAR: continue # jauges des deux Braises : après leur écart
 				if actor.enemy.has("boost_until"): _draw_speed_lines(actor.point,actor.enemy)
 				var ratio: float = clampf(visual_hp(actor.enemy) / actor.enemy.get("max_hp", 40.0), 0.0, 1.0)
 				var bar_position: Vector2 = actor.point + Vector2(-12, -39 * _enemy_scale(actor.enemy))
@@ -1805,19 +1886,30 @@ const GLINT_MERGE_DISTANCE := 43.0
 const GLINT_MERGE_TIME := 0.045
 const GLINT_GROWTH := 0.14
 
-static func merge_glint(glints: Array[Dictionary], point: Vector2, age: float) -> void:
+static func merge_glint(glints: Array[Dictionary], point: Vector2, age: float, distance: float = GLINT_MERGE_DISTANCE, window: float = GLINT_MERGE_TIME, side: float = 1.0) -> void:
 	for glint in glints:
-		if glint.point.distance_to(point) >= GLINT_MERGE_DISTANCE or absf(float(glint.age)-age) >= GLINT_MERGE_TIME: continue
+		if glint.point.distance_to(point) >= distance or absf(float(glint.age)-age) >= window: continue
 		glint.point = (glint.point*float(glint.count)+point)/float(glint.count+1)
 		glint.count += 1
 		return
-	glints.append({"point":point,"age":age,"count":1})
+	glints.append({"point":point,"age":age,"count":1,"side":side})
 
 ## Élimination du Bouquetin (lot Codex 9ce24ce7, validé par le porteur le 28 novembre 2026) : la silhouette garde sa dernière posture, charge comprise,
 ## et s'efface en 0,15 s ; une bouffée de poussière (planche `death`, 0,25 s, échelle 0,77) la remplace, partagée par les éliminations proches
 ## comme l'éclat de la Garnison (moins de 43 px et 45 ms, +14 % par ennemi jusqu'à trois). Particules génériques si la planche manque.
 const IBEX_DUST_ID := "effect.ibex_elimination"
 const IBEX_DUST_SCALE := 0.77
+## Éliminations de la Braise, du Scorpion et de la Taupe (lots Codex 67de7243, acac6997 et 2e73e8ce, validés par le porteur les 28 et 29 novembre 2026) : la dernière pose s'efface sur place,
+## en s'affaissant pour le Scorpion et la Taupe, et une planche au sol remplace les particules génériques. Les éliminations proches partagent un effet, agrandi de 14 % par ennemi jusqu'à trois.
+const ELIMINATION_SHEETS: Dictionary = {
+	15:{"id":"effect.ember_extinction","scale":1.0,"fade":0.07,"collapse":0.0,"distance":16.0,"time":0.065,"oriented":false},
+	16:{"id":"effect.scorpion_elimination","scale":0.78,"fade":0.13,"collapse":0.35,"distance":24.0,"time":0.065,"oriented":true},
+	17:{"id":"effect.mole_elimination","scale":0.84,"fade":0.18,"collapse":0.35,"distance":26.0,"time":0.065,"oriented":false}}
+
+static func elimination_sheet(type: int) -> Dictionary:
+	if not ELIMINATION_SHEETS.has(type): return {}
+	var spec: Dictionary = SheetAnimations.spec_for(str(ELIMINATION_SHEETS[type].id))
+	return ELIMINATION_SHEETS[type] if not spec.is_empty() and spec.animations.has("death") else {}
 
 static func glint_scale(count: int) -> float:
 	return 1.0+GLINT_GROWTH*float(clampi(count,1,3)-1)
@@ -1828,6 +1920,7 @@ func _draw_eliminations() -> void:
 	var glint_spec: Dictionary = SheetAnimations.spec_for(GARRISON_GLINT_ID)
 	var glint_duration: float = float(glint_spec.animations.death.duration) if not glint_spec.is_empty() and glint_spec.animations.has("death") and SheetAnimations.texture_for(GARRISON_GLINT_ID,glint_spec.animations.death) != null else 0.0
 	var dusts: Array[Dictionary] = []
+	var puffs: Dictionary = {}
 	var dust_spec: Dictionary = SheetAnimations.spec_for(IBEX_DUST_ID)
 	var dust_duration: float = float(dust_spec.animations.death.duration) if not dust_spec.is_empty() and dust_spec.animations.has("death") and SheetAnimations.texture_for(IBEX_DUST_ID,dust_spec.animations.death) != null else 0.0
 	for effect in recent_eliminations(maxf(BOSS_ELIMINATION_DURATION,SheetAnimations.death_window())):
@@ -1844,16 +1937,25 @@ func _draw_eliminations() -> void:
 		var state: String = SheetAnimations.death_state(spec,motion.get("direction",Vector2.ZERO))
 		if type == Model.Garrison.TYPE and glint_duration > 0.0 and age >= 0.0 and age < glint_duration: merge_glint(glints,project(event.point),age)
 		if type == Model.Attackers.IBEX and dust_duration > 0.0 and age >= 0.0 and age < dust_duration: merge_glint(dusts,project(event.point),age)
+		var sheet: Dictionary = elimination_sheet(type)
+		if not sheet.is_empty() and age >= 0.0 and age < float(SheetAnimations.spec_for(str(sheet.id)).animations.death.duration):
+			var group: Array[Dictionary] = puffs.get(type,[] as Array[Dictionary])
+			merge_glint(group,project(event.point),age,float(sheet.distance),float(sheet.time),route_facing(motion.direction) if sheet.oriented else 1.0)
+			puffs[type] = group
 		if state != "" and age >= 0.0:
 			_draw_sheet_death(id,state,event,age)
 			continue
 		var duration: float = elimination_duration(type)
+		if not sheet.is_empty(): duration = float(sheet.fade)
+		elif type == Model.Attackers.GOLEM and golem_burst_ready(): duration = GOLEM_FADE
+		if type == Model.Attackers.MOLE and burrow_ready() and model.enemy_underground(enemy): continue # éliminée sous terre (brûlure, malédiction) : l'effet au sol suffit
 		if age < 0.0:
 			# Le projectile n'est pas encore arrivé : l'ennemi reste à l'écran, intact, à l'endroit de sa chute.
 			if type not in BOSS_TYPES: _draw_fading_enemy(enemy,event,0.0,duration,false,false)
 			continue
 		if age >= duration: continue
-		if type not in BOSS_TYPES: _draw_fading_enemy(enemy,event,age,duration,type in ELITE_TYPES)
+		if type not in BOSS_TYPES: _draw_fading_enemy(enemy,event,age,duration,type in ELITE_TYPES,true,float(sheet.get("collapse",0.0)))
+		if not sheet.is_empty() or (type == Model.Attackers.GOLEM and golem_burst_ready()): continue # planche au sol à la place des particules
 		if type == Model.Garrison.TYPE and glint_duration > 0.0: continue # L'éclat remplace les particules génériques.
 		if type == Model.Attackers.IBEX and dust_duration > 0.0: continue # La poussière du Bouquetin aussi.
 		var point: Vector2 = project(event.point)
@@ -1878,12 +1980,14 @@ func _draw_eliminations() -> void:
 		var rect: Rect2 = SheetAnimations.destination(dust_spec,anim)
 		var scale: float = IBEX_DUST_SCALE*glint_scale(int(dust.count))
 		draw_texture_rect_region(SheetAnimations.texture_for(IBEX_DUST_ID,anim),Rect2(dust.point+rect.position*scale,rect.size*scale),region)
+	for type in puffs:
+		for puff in puffs[type]: _draw_ground_sheet(str(ELIMINATION_SHEETS[type].id),puff.point,float(puff.age),float(ELIMINATION_SHEETS[type].scale)*glint_scale(int(puff.count)),float(puff.side))
 
 ## Pose courante de l'ennemi éliminé, qui s'éclaircit jusqu'à disparaître ; les élites fléchissent légèrement sur place.
-func _draw_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, duration: float, flex: bool, flash: bool = true) -> void:
+func _draw_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, duration: float, flex: bool, flash: bool = true, collapse: float = 0.0) -> void:
 	var t: float = clampf(age/duration,0.0,1.0)
 	_ghost_alpha = 1.0-t
-	_ghost_squash = 1.0-0.14*sin(PI*t) if flex else 1.0
+	_ghost_squash = 1.0-0.14*sin(PI*t) if flex else 1.0-collapse*smoothstep(0.0,1.0,t)
 	_draw_pillager(project(event.point),enemy,(1.0-t)*0.5 if flash else 0.0,{})
 	_ghost_alpha = 1.0
 	_ghost_squash = 1.0
@@ -2067,6 +2171,7 @@ func defender_pose(slot: int) -> Dictionary:
 		pose.direction = shot_facing(shot)
 		if int(shot.get("type",-1)) in TILTED_TYPES: pose.attack_variant = tilted_variant(shot)
 		if int(shot.get("type",-1)) == SPEARMAN_TYPE: pose.attack_variant = spear_variant(shot)
+		if int(shot.get("type",-1)) == PALADIN_TYPE: pose.attack_variant = paladin_variant(shot)
 		if int(shot.get("type",-1)) == DOUBLE_THROWER_TYPE: pose.attack_variant = double_variant(shot)
 		if int(shot.get("type",-1)) == STONE_TYPE:
 			var view: String = catapult_view(shot.from,shot.to)
@@ -2155,7 +2260,9 @@ func _draw_sheet_defender(center: Vector2, id: String, spec: Dictionary, pose: D
 	var texture: Texture2D = SheetAnimations.texture_for(id,anim)
 	if texture == null: return
 	var side: float = float(pose.get("direction",1.0))*SheetAnimations.base_facing(spec)
-	draw_set_transform(center,0.0,Vector2(side,1.0))
+	var lunge: float = clampf(float(pose.get("pulse",0.0)),0.0,1.0) if not spec.animations.has("attack") and state == "idle" else 0.0
+	var front: float = float(pose.get("direction",1.0))
+	draw_set_transform(center+Vector2(GUARD_LUNGE.x*front,GUARD_LUNGE.y)*lunge,GUARD_LUNGE_ANGLE*front*lunge,Vector2(side,1.0))
 	var age: float = float(pose.get("attack_age" if state.begins_with("attack") else state+"_age",0.0))
 	var cycle: float = SheetAnimations.phase(anim,0.0,Time.get_ticks_msec()/1000.0,age)
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
@@ -2348,8 +2455,66 @@ static func rise_weight(age: float, hold: float, duration: float) -> float:
 	if duration <= hold or age >= duration: return 1.0
 	return smoothstep(hold,duration,age)
 
-## Distance le long de la route où l'ennemi est dessiné : celle du modèle, sauf pendant la relève du Revenant.
+## Naissance des deux Braises d'un Golem (lot Codex f70b7100, validé par le porteur le 28 novembre 2026) : elles paraissent quand le Golem éclate à l'écran, donc à l'arrivée du projectile,
+## s'écartent de 7 à 13 px avec une levée de 5 px, puis rejoignent leur position de combat en 0,38 s ; leurs jauges reviennent à 0,25 s. L'avance prise par le modèle pendant l'attente du
+## projectile est rattrapée sur la même durée. Rendu seulement : position, vitesse et instant de naissance restent ceux du modèle.
+const EMBER_BIRTH := 0.38
+const EMBER_BIRTH_BAR := 0.25
+const EMBER_SPREAD := Vector2(7.0,13.0)
+const EMBER_LIFT := 5.0
+const GOLEM_BURST_ID := "effect.magma_golem_burst"
+const GOLEM_BURST_SCALE := 0.92
+const GOLEM_FADE := 0.10
+
+## Naissance en cours : âge visuel (négatif tant que le Golem n'a pas éclaté à l'écran), retard d'affichage et repère ; vide sinon.
+func ember_birth(enemy: Dictionary) -> Dictionary:
+	if model == null or not enemy.has("birth") or model.elapsed-float(enemy.spawn_time) > 2.0: return {}
+	for index in range(model.elimination_events.size()-1,-1,-1):
+		var event: Dictionary = model.elimination_events[index]
+		if int(event.enemy_id) != int(enemy.birth.golem): continue
+		var delay: float = landing_delay(event)
+		var age: float = model.elapsed-float(event.time)-delay
+		return {"age":age,"delay":delay,"index":int(enemy.birth.index),"distance":float(enemy.birth.distance)} if age < EMBER_BIRTH else {}
+	return {}
+
+static func ember_spread(age: float) -> Vector2:
+	if age < 0.0 or age >= EMBER_BIRTH: return Vector2.ZERO
+	var t: float = age/EMBER_BIRTH
+	var back: float = 1.0-smoothstep(0.4,1.0,t)
+	return Vector2(lerpf(EMBER_SPREAD.x,EMBER_SPREAD.y,smoothstep(0.0,0.4,t))*back,-EMBER_LIFT*sin(PI*minf(1.0,t*1.6))*back)
+
+func ember_offset(enemy: Dictionary, birth: Dictionary) -> Vector2:
+	if birth.is_empty(): return Vector2.ZERO
+	var front: float = route_facing(EnemyWalkArt.path_motion(float(birth.distance),model.enemy_route_points(enemy),AXIS).direction)
+	var spread: Vector2 = ember_spread(float(birth.age))
+	return Vector2(spread.x*front*(1.0 if int(birth.index) == 0 else -1.0),spread.y)
+
+func golem_burst_ready() -> bool:
+	var spec: Dictionary = SheetAnimations.spec_for(GOLEM_BURST_ID)
+	return not spec.is_empty() and spec.animations.has("death")
+
+## Éclatement du Golem, au sol sous les unités, à l'arrivée du projectile ; remplace le disque et l'anneau génériques.
+func _draw_golem_bursts() -> void:
+	if not golem_burst_ready(): return
+	for effect in recent_eliminations(float(SheetAnimations.spec_for(GOLEM_BURST_ID).animations.death.duration)):
+		if int(effect.event.type) == Model.Attackers.GOLEM and float(effect.age) >= 0.0: _draw_ground_sheet(GOLEM_BURST_ID,project(effect.event.point),float(effect.age),GOLEM_BURST_SCALE)
+
+func _draw_ground_sheet(id: String, point: Vector2, age: float, scale: float, side: float = 1.0) -> void:
+	var spec: Dictionary = SheetAnimations.spec_for(id)
+	var anim: Dictionary = spec.animations.death
+	var texture: Texture2D = SheetAnimations.texture_for(id,anim)
+	if texture == null or age >= float(anim.duration): return
+	draw_set_transform(point,0.0,Vector2(side,1.0)*scale)
+	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,0.0,age))))
+	draw_set_transform(Vector2.ZERO)
+
+## Distance le long de la route où l'ennemi est dessiné : celle du modèle, sauf pendant la relève du Revenant et la naissance différée d'une Braise.
 func display_distance(enemy: Dictionary) -> float:
+	if enemy.has("birth"):
+		var birth: Dictionary = ember_birth(enemy)
+		if not birth.is_empty() and float(birth.delay) > 0.0:
+			var lead: float = minf(float(birth.delay)*float(enemy.speed),maxf(0.0,float(enemy.distance)-float(birth.distance)))
+			return float(enemy.distance)-lead*(1.0-smoothstep(0.0,EMBER_BIRTH,float(birth.age)))
 	if model == null or not enemy.has("risen_at") or not enemy.has("risen_distance"): return float(enemy.distance)
 	var rise: Dictionary = SheetAnimations.spec_for(enemy_art_id(enemy,model.faction)).get("animations",{}).get("rise",{})
 	var age: float = model.elapsed-float(enemy.risen_at)
@@ -2412,7 +2577,12 @@ func _draw_sheet_walker(id: String, enemy: Dictionary, motion: Dictionary, scale
 	var age: float = float(info.rise_age) if state == "rise" else float(info.hurt_age) if state == "hurt" else float(info.get("spawn_age",0.0))
 	var cycle: float = SheetAnimations.phase(anim,float(motion.get("travel",0.0))/scale,model.elapsed,age,fposmod(float(enemy.id)*0.37,1.0))
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
-	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region,_enemy_tint(hit_strength))
+	var rect: Rect2 = SheetAnimations.destination(spec,anim)
+	if _burrow_sink > 0.0:
+		var sunk: Dictionary = sunk_pose(rect,region,_burrow_sink)
+		if sunk.region.size.y <= 0.0: return
+		rect = sunk.rect;region = sunk.region
+	draw_texture_rect_region(texture,rect,region,_enemy_tint(hit_strength))
 
 ## Pièces de décor posées sur le plateau (portails, remparts, basalte…), sous les unités et l'interface.
 func _draw_decor_props(definition: Dictionary) -> void:
@@ -2796,6 +2966,7 @@ func _draw_biome_affix_events() -> void:
 			"charge":
 				draw_arc(project(event.at)+Vector2(0,2),8.0+16.0*t,0.0,TAU,24,Color(0.86,0.9,1.0,0.85*(1.0-t)),2.0,true)
 			"burst":
+				if golem_burst_ready(): continue
 				draw_circle(project(event.at)+Vector2(0,-10),6.0+18.0*t,Color(1.0,0.55,0.18,0.45*(1.0-t)),true,-1,true)
 				draw_arc(project(event.at)+Vector2(0,-10),8.0+22.0*t,0.0,TAU,24,Color(1.0,0.78,0.35,0.9*(1.0-t)),2.0,true)
 			"theft":
@@ -2822,8 +2993,59 @@ func _draw_biome_affix_events() -> void:
 
 const THEFT_EVENT_DURATION := 1.2
 
+## Passage sous terre de la Taupe (lot Codex 720f1976, validé par le porteur le 29 novembre 2026) : entrée sur 0,20 case sous terre (`warning`), monticule qui roule (`walk`, phase liée à la
+## distance à l'écran), sortie sur 0,21 case en surface (`rise`). La pose de marche s'enfonce et se rogne au ras du sol. Rendu seulement : les fenêtres où elle est ciblable ne changent pas.
+const BURROW_EFFECT_ID := "effect.mole_burrow"
+const BURROW_IN := 0.20
+const BURROW_OUT := 0.21
+var _burrow_sink: float = 0.0 # enfoncement de la pose dessinée : 0 en surface, 1 entièrement sous terre
+
+func burrow_ready() -> bool:
+	var spec: Dictionary = SheetAnimations.spec_for(BURROW_EFFECT_ID)
+	return not spec.is_empty() and spec.animations.has("warning") and spec.animations.has("walk") and spec.animations.has("rise")
+
+static func burrow_entry(distance: float) -> float:
+	return clampf((fposmod(distance,Model.Attackers.BURROW_CYCLE)-Model.Attackers.BURROW_SURFACE)/BURROW_IN,0.0,1.0)
+
+## Progression de la sortie de terre : 1 hors d'une sortie. La Taupe remonte à la fin d'un cycle, ou pour la dernière case avant la forteresse.
+static func burrow_exit(distance: float, length: float) -> float:
+	for point in [floorf(distance/Model.Attackers.BURROW_CYCLE)*Model.Attackers.BURROW_CYCLE,length-Model.Attackers.BURROW_LAST_TILE]:
+		if point > 0.0 and distance >= point and distance < point+BURROW_OUT and Model.Attackers.underground(point-0.0001,length): return (distance-point)/BURROW_OUT
+	return 1.0
+
+func burrow_sink(enemy: Dictionary) -> float:
+	if int(enemy.get("type",-1)) != Model.Attackers.MOLE or not burrow_ready(): return 0.0
+	return 1.0-burrow_exit(float(enemy.distance),model.enemy_route_length(enemy))
+
+func _draw_burrow_sheet(state: String, point: Vector2, enemy: Dictionary, progress: float) -> void:
+	var spec: Dictionary = SheetAnimations.spec_for(BURROW_EFFECT_ID)
+	var anim: Dictionary = spec.animations[state]
+	var texture: Texture2D = SheetAnimations.texture_for(BURROW_EFFECT_ID,anim)
+	if texture == null: return
+	var motion := EnemyWalkArt.path_motion(display_distance(enemy),model.enemy_route_points(enemy),AXIS)
+	var phase: float = SheetAnimations.phase(anim,float(motion.travel),0.0,0.0,fposmod(float(enemy.id)*0.37,1.0)) if state == "walk" else clampf(progress,0.0,1.0)
+	draw_set_transform(point,0.0,Vector2(route_facing(motion.direction)*SheetAnimations.base_facing(spec),1.0))
+	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,phase)))
+	draw_set_transform(Vector2.ZERO)
+
+## Pose qui s'enfonce : décalée vers le bas et rognée au ras du sol (`rect` et `region` de la pose entière).
+static func sunk_pose(rect: Rect2, region: Rect2, sink: float) -> Dictionary:
+	var ground: float = lerpf(rect.end.y,2.0,smoothstep(0.0,0.3,sink))
+	var shifted := Rect2(rect.position+Vector2(0.0,-rect.position.y*sink),rect.size)
+	var shown: float = clampf((ground-shifted.position.y)/rect.size.y,0.0,1.0)
+	return {"rect":Rect2(shifted.position,Vector2(rect.size.x,rect.size.y*shown)),"region":Rect2(region.position,Vector2(region.size.x,region.size.y*shown))}
+
 ## Taupe sous terre : un monticule qui avance, sans corps ni jauge, pour montrer qu'elle ne peut pas être visée.
 func _draw_burrow(point: Vector2, enemy: Dictionary) -> void:
+	if burrow_ready():
+		var entry: float = burrow_entry(float(enemy.distance))
+		if entry < 1.0:
+			_burrow_sink = maxf(entry,0.001)
+			_draw_pillager(point,enemy)
+			_burrow_sink = 0.0
+			_draw_burrow_sheet("warning",point,enemy,entry)
+		else: _draw_burrow_sheet("walk",point,enemy,0.0)
+		return
 	var size: float = _enemy_scale(enemy)
 	var mound := PackedVector2Array()
 	for step in range(17):

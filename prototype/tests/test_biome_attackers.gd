@@ -76,8 +76,8 @@ func verify_catalogue() -> void:
 		for faction in range(2):
 			var identity: Dictionary = Model.Enemies.for_profile(type,faction)
 			check(identity.origin == "neutral" and identity.name == definition.name and Model.Enemies.by_id(identity.id,faction) == identity,"Profil %d : attaquant neutre" % type)
-			# Profils 13 (Bouquetin des crêtes, v0.265), 14 et 15 (Golem de magma et Braise, v0.270) : silhouettes de Codex sans teinte ; les autres gardent leur silhouette provisoire teintée.
-			check(Art.TEXTURES.has(identity.id) and Art.FRAMES.has(identity.id) and (Art.placeholder_tint(identity.id) == Color.WHITE) == (type in [13,14,15]),"Profil %d : silhouette de Codex (13 à 15) ou provisoire teintée" % type)
+			# Profils 13 à 18 : silhouettes de Codex sans teinte (Bouquetin v0.265, Golem et Braise v0.270, Scorpion, Taupe et Crabe v0.272).
+			check(Art.TEXTURES.has(identity.id) and Art.FRAMES.has(identity.id) and Art.placeholder_tint(identity.id) == Color.WHITE,"Profil %d : silhouette de Codex sans teinte" % type)
 			var enemy: Dictionary = Model.make_enemy(0,type,0.0,faction,150)
 			check(near(float(enemy.hp),float(definition.hp)*1.5) and enemy.name == definition.name,"Profil %d : PV suivant le barème de la mission" % type)
 	check(Model.Enemies.for_profile(19,0).is_empty(),"Un profil inconnu reste refusé")

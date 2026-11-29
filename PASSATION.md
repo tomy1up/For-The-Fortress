@@ -458,7 +458,23 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 28 novembre 2026 — Claude Code (v0.270 publiée)
+## État au 29 novembre 2026 — Claude Code (v0.272 publiée)
+
+- **v0.272, visuels validés de Codex** (MAJ-127, fiche `design/Integration_visuels_v0272.md`) : fichiers repris un par un depuis `art/codex`, rendu dans `valley_view.gd`, repère `birth` des Braises dans le modèle (rendu seulement), grille de planches `columns`. Combat identique à la v0.271 (112 études égales ligne à ligne).
+- **Non intégrés** : élimination du Crabe, laurier, Courants ascendants (avis du porteur) ; frappe et cri du Seigneur de guerre (à finaliser par Codex).
+- Contrôles v0.272 : régression 160/160 (267 791 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 752 contrôles de sources sur bureau caché ; 267 captures égales à celles de la v0.271.
+- Après publication (29 novembre, tests et documents seulement, jeu inchangé) : références de `visual_regression.py` renouvelées (251 captures, nouveau groupe `attackers`, graine fixe `--capture-seed=3`, tolérance de la mission 71 retirée : `design/Regression_visuelle.md`). Lecture ×2 et ×3 et unités héroïques regardées dans le jeu exporté.
+- **État des cibles mesuré sur 30 graines** (40 missions, rien de recalé) : Normal et Héroïque dans la cible en moyenne ; Horde en Héroïque trop dure aux chapitres 9 et 11 à 13 (`design/Etat_cibles_v0272.md`). Décision du porteur attendue (option A : recaler seulement l'Héroïque de la Horde et la mission 85 de l'Alliance) ; à reporter dans O-014 du GDD à la prochaine version.
+- **À corriger dans la prochaine version** : pendant la vague du boss, le panneau du boss (`main.gd`, x 340) recouvre la fin de la ligne d'affixe (34 à 474) dans dix des onze biomes ; antérieur à la v0.272.
+
+### v0.271 (publiée)
+
+- **v0.271, versions Horde de 14 bonus** (MAJ-126, fiche `design/Bonus_Horde_v0271.md`) : `rules_v271`, textes, rejeu ; PV et notes de référence inchangés, décision du porteur du 29 novembre (« Oui, publie », sans relever les PV).
+- **Méthode de mesure** : l'observation est la graine (une graine donne presque les mêmes offres partout). Mesurer sur 30 graines et une vingtaine de missions, par paires de graines, avec un intervalle (`v271/mesure_graines.py`). Les calibrages des v0.255 à v0.266 et la cible MAJ-79 reposent sur trois à six graines : à refaire si le porteur le décide. Les notes en ligne de la v0.270 gardent leurs chiffres : ne pas les modifier sans son accord.
+- Contrôles v0.271 : régression 159/159 (267 645 contrôles Godot, 17 tests Python) ; paquet 1 050 cas et 706 contrôles de sources sur bureau caché ; captures des cartes inspectées.
+- **Prochain lot** : visuels de Codex notés validés dans sa boîte aux lettres (Golem, Braise, Scorpion, Taupe, Crabe, Paladin, champions).
+
+### v0.270 (publiée)
 
 - **v0.270, Golem et Braise** (MAJ-125, fiche `design/Integration_Golem_Braise_v0270.md`) : lots Codex `419f6446` et `31c1d9cf` repris sur `main` (cherry-pick) ; `enemy_art.gd` (textures, cadres, teintes retirées), trois listes d'export, `test_biome_attackers.gd`. La marche du Golem (`1017fedb`) attend l'avis du porteur : non intégrée.
 - **v0.270, mesure de l'Héroïque pour un joueur ordinaire** (fiche `design/Heroique_joueur_ordinaire_v0270.md`, scripts `design/essais/equilibre_bonus/v270/`) : aucune règle ne change. Horde ordinaire 27 % de marge contre 58 % en joueur avisé, 186 parties sur 600 perdues par les 30 compositions. **Question ouverte au porteur** : garder la cible avisée, recalibrer pour le joueur ordinaire, ou revoir les 16 bonus faibles de la Horde.

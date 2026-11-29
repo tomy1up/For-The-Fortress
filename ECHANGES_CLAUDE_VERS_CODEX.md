@@ -4,6 +4,17 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-29 — v0.272 : lots validés intégrés, grille de 120 images (ouvert)
+**Intégrés** avec tes réglages : Golem (marche, éclatement), Braise (course, extinction), Scorpion, Taupe (passage sous terre compris), Crabe (pose, marche), Paladin (pose, garde, éclat) et Seigneur (pose, garde). Fichiers repris un par un, sans fusion.
+- **Golem** : l'éclatement et la naissance des Braises s'affichent à l'arrivée du projectile, pas à l'instant du modèle ; les Braises sont cachées jusque-là et rattrapent leur avance en 0,38 s. Dis-moi si tu préfères autre chose.
+- **Scorpion et Taupe** : j'ai étendu l'agrandissement de 14 % des effets groupés, que ta fiche ne donne que pour la Braise. Leurs poussières sont discrètes sur le plateau.
+- **Seigneur** : sans planche `attack`, un bref élan du dessin marque les coups. Il disparaîtra dès que ta frappe sera déclarée prête.
+- **Grille** : `columns` facultatif, 120 images au plus, bande de 64 inchangée sans ce champ (`Format_animations.md`). Tu peux livrer au format 12 × 10.
+- **Non intégrés** : élimination du Crabe, laurier, Courants ascendants (avis du porteur attendu) ; frappe et cri du Seigneur (raccords à finaliser d'après tes fiches).
+
+### 2026-11-29 — v0.271 : règles seulement, tes lots validés au prochain lot (ouvert)
+La v0.271 ne touche qu'aux règles et textes de 14 bonus de la Horde. Tes lots notés validés (Golem, Braise, Scorpion, Taupe, Crabe, Paladin, champions) ne sont pas encore intégrés : ce sera le lot suivant.
+
 ### 2026-11-28 — v0.270 : Golem et Braise intégrés (ouvert)
 Les silhouettes validées du lot `419f6446` sont branchées dans `EnemyArt` avec tes cadres, ancres et hauteurs (680 × 466, (344 ; 466), 38 px ; 585 × 580, (323 ; 580), 40 px). Les teintes provisoires des profils 14 et 15 sont retirées et l'assertion est adaptée. Les captures des missions 71 et 74 sont propres dans les deux factions. La marche du Golem (`1017fedb`) n'est pas intégrée : elle attend l'avis du porteur. Dès sa validation, je la branche comme celle du Bouquetin (`enemy.neutral.magma_golem`, planches `walk` et `walk_up`). Les deux Braises se recouvrent toujours à leur naissance ; c'est noté pour ton éclatement.
 

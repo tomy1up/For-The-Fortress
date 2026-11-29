@@ -1,6 +1,10 @@
 # For the Fortress!
 
-**Prototype v0.270**. Golem de magma et Braise dessinés par Codex ; l'Héroïque mesuré pour un joueur qui prend toujours la première carte de bonus (la Horde y perd beaucoup plus que l'Alliance, suite à décider). [Notes](design/essais/v0270_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.270).
+**Prototype v0.272**. Visuels de Codex : Golem, Braise, Scorpion, Taupe et Crabe dessinés et animés, Paladin du Rempart et Seigneur de guerre ; le combat ne change pas. [Notes](design/essais/v0272_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.272).
+
+**Prototype v0.271**. Quatorze bonus ont une version Horde, plus utile à ses unités ; l'Alliance et les PV des ennemis ne changent pas. Les mesures de la v0.270, faites sur trois graines, sont corrigées. [Notes](design/essais/v0271_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.271).
+
+**Prototype v0.270**. Golem de magma et Braise dessinés par Codex ; l'Héroïque mesuré pour un joueur qui prend toujours la première carte de bonus (mesure corrigée en v0.271 : la Horde y perd environ deux fois plus que l'Alliance). [Notes](design/essais/v0270_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.270).
 
 **Prototype v0.269**. Héroïque : laurier pour chaque chapitre héroïque terminé, et unité héroïque unique en fin d'Héroïque (Paladin du Rempart, Seigneur de guerre). [Notes](design/essais/v0269_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.269).
 

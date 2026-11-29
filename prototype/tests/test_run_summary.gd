@@ -17,7 +17,7 @@ func run_checks() -> void:
 	for faction in range(2):
 		var scene = Main.new(); root.add_child(scene); scene.set_process(false); scene._choose_faction(faction)
 		var m = scene.model
-		m.rng.seed = 42; m.rules_v232 = false # Références historiques : tirage de douze bonus
+		m.rng.seed = 42; m.rules_v232 = false;m.rules_v271 = false # Références historiques : tirage de douze bonus
 		check(not scene.summary_button.visible and m.wave_history.is_empty(),"Aucun bilan ni relevé avant le premier combat")
 		scene._show_run_summary()
 		check(not scene.summary_open,"Bilan indisponible avant fin de partie")

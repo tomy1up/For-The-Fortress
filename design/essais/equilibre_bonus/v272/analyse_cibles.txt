@@ -1,0 +1,24 @@
+Alliance, Normal, première carte : 40 missions, moyenne 66.1 [59.2 ; 72.7], écart-type entre graines 18.8, erreur type par mission 4.1
+   moyenne dans 40-70 : 30 ; au-dessus de 70 : 10 ; sous 40 : 0 ; hors cible de façon nette : 0 au-dessus [], 0 en dessous []
+   par chapitre : 1:74 2:64 3:70 4:60 5:69 6:62 7:60 8:64 9:65 10:73 11:63 12:71 13:74 14:58 15:70 16:64 17:64 18:65 19:62 20:68
+   parties (mission x graine) qu'aucune des 24 compositions ne gagne : 22 sur 1200 (1.8 %) ; missions touchées : {105: 3}
+   chapitres hors 40-70 (moyenne) : {1: 74, 10: 73, 12: 71, 13: 74, 15: 70}
+   graines 7-8-9 (cible MAJ-79) : 56.3 ; graines 4 à 9 : 62.8
+Horde, Normal, première carte : 40 missions, moyenne 64.3 [57.7 ; 71.0], écart-type entre graines 18.2, erreur type par mission 4.4
+   moyenne dans 40-70 : 29 ; au-dessus de 70 : 11 ; sous 40 : 0 ; hors cible de façon nette : 4 au-dessus [95, 155, 158, 165], 0 en dessous []
+   par chapitre : 1:66 2:59 3:57 4:58 5:55 6:60 7:54 8:65 9:67 10:75 11:60 12:69 13:63 14:69 15:57 16:78 17:69 18:71 19:65 20:67
+   parties (mission x graine) qu'aucune des 24 compositions ne gagne : 39 sur 1200 (3.2 %) ; missions touchées : {18: 3, 35: 3, 55: 3, 68: 8, 145: 4, 178: 3}
+   chapitres hors 40-70 (moyenne) : {10: 75, 16: 78, 18: 71}
+   graines 7-8-9 (cible MAJ-79) : 66.2 ; graines 4 à 9 : 71.0
+Alliance, Héroïque, avisé : 40 missions, moyenne 53.0 [47.8 ; 58.5], écart-type entre graines 15.0, erreur type par mission 4.0
+   moyenne dans 40-70 : 36 ; au-dessus de 70 : 1 ; sous 40 : 3 ; hors cible de façon nette : 0 au-dessus [], 1 en dessous [85]
+   par chapitre : 1:54 2:46 3:54 4:53 5:55 6:45 7:45 8:54 9:43 10:49 11:55 12:65 13:62 14:51 15:56 16:53 17:62 18:59 19:48 20:52
+   parties (mission x graine) qu'aucune des 24 compositions ne gagne : 31 sur 1200 (2.6 %) ; missions touchées : {38: 3, 55: 3, 65: 3, 85: 9, 98: 4}
+   chapitres hors 40-70 (moyenne) : {}
+   graines 7-8-9 (cible MAJ-79) : 56.1 ; graines 4 à 9 : 54.6
+Horde, Héroïque, avisé : 40 missions, moyenne 48.8 [44.3 ; 53.3], écart-type entre graines 12.7, erreur type par mission 4.2
+   moyenne dans 40-70 : 31 ; au-dessus de 70 : 1 ; sous 40 : 8 ; hors cible de façon nette : 0 au-dessus [], 1 en dessous [118]
+   par chapitre : 1:46 2:56 3:50 4:51 5:47 6:37 7:47 8:52 9:36 10:46 11:41 12:28 13:37 14:62 15:62 16:63 17:46 18:56 19:63 20:49
+   parties (mission x graine) qu'aucune des 24 compositions ne gagne : 73 sur 1200 (6.1 %) ; missions touchées : {58: 3, 65: 3, 85: 9, 105: 5, 115: 11, 118: 9, 125: 7, 128: 6, 195: 3}
+   chapitres hors 40-70 (moyenne) : {6: 37, 9: 36, 12: 28, 13: 37}
+   graines 7-8-9 (cible MAJ-79) : 61.2 ; graines 4 à 9 : 54.2

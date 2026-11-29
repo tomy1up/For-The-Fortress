@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "enemy.neutral.crab",
+  "foot": [
+    50,
+    58
+  ],
+  "display_height": 64.6,
+  "facing": "right",
+  "directions": "four",
+  "animations": {
+    "walk": {
+      "file": "walk_se.png",
+      "frames": 60,
+      "frame_size": [
+        102,
+        76
+      ],
+      "mode": "distance",
+      "stride": 15.0
+    },
+    "walk_ne": {
+      "file": "walk_ne.png",
+      "frames": 60,
+      "frame_size": [
+        102,
+        76
+      ],
+      "mode": "distance",
+      "stride": 15.0
+    },
+    "walk_nw": {
+      "file": "walk_nw.png",
+      "frames": 60,
+      "frame_size": [
+        102,
+        76
+      ],
+      "mode": "distance",
+      "stride": 15.0
+    },
+    "walk_se": {
+      "file": "walk_se.png",
+      "frames": 60,
+      "frame_size": [
+        102,
+        76
+      ],
+      "mode": "distance",
+      "stride": 15.0
+    },
+    "walk_sw": {
+      "file": "walk_sw.png",
+      "frames": 60,
+      "frame_size": [
+        102,
+        76
+      ],
+      "mode": "distance",
+      "stride": 15.0
+    }
+  }
+}

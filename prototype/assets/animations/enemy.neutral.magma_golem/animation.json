@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "enemy.neutral.magma_golem",
+  "foot": [
+    72,
+    99
+  ],
+  "display_height": 60.3,
+  "facing": "right",
+  "animations": {
+    "walk": {
+      "file": "walk.png",
+      "frames": 60,
+      "frame_size": [
+        136,
+        111
+      ],
+      "mode": "distance",
+      "stride": 20.0
+    },
+    "walk_up": {
+      "file": "walk_up.png",
+      "frames": 60,
+      "frame_size": [
+        136,
+        111
+      ],
+      "mode": "distance",
+      "stride": 20.0
+    }
+  }
+}

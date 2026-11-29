@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "effect.mole_elimination",
+  "foot": [
+    48,
+    45
+  ],
+  "display_height": 41,
+  "animations": {
+    "death": {
+      "file": "death.png",
+      "frames": 24,
+      "frame_size": [
+        96,
+        66
+      ],
+      "mode": "event",
+      "duration": 0.32
+    }
+  }
+}
