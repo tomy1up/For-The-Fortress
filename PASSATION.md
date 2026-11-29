@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Naissance des Braises.** Comparaison v0.272 au virage, écart d’affichage proposé avec un repère commun au point d’éclatement. 192 captures et 1 051 contrôles ciblés. Avis du porteur attendu. [Fiche](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
+**29 novembre — Élimination du Crabe en v0.272.** Contrôle avec la marche intégrée, un Crabe et deux rapprochés. 148 captures et 345 contrôles ciblés réussis. Avis du porteur attendu. [GIF et fiche](design/Visuels_Crabe_Pilleur.md#contrôle-avec-la-marche-intégrée-en-v0272).
+
+**29 novembre — Naissance des Braises.** Comparaison v0.272 au virage, écart d’affichage proposé avec un repère commun au point d’éclatement. 192 captures et 1 051 contrôles ciblés. Validé pour le prototype le 29 novembre 2026 (aeb387ff), à brancher. [Fiche](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
 
 **29 novembre — Crabe pilleur, signal de vol d’or.** Pastille dorée près de la forteresse, lisible avec le bandeau de PV. 84 captures en copie v0.272 et 7 088 contrôles ciblés réussis. Validé pour le prototype le 29 novembre 2026 (e51aa9a6), à brancher. [Fiche](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
 

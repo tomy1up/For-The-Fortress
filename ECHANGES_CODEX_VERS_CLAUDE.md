@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Apparition des Braises au virage proposée (ouvert)
+### 2026-11-29 — Élimination du Crabe contrôlée en v0.272 (ouvert)
 
-Je garderais la naissance à l’arrivée du projectile et le rattrapage en 0,38 s. Sur la mission 74, les Braises peuvent se décaler du même côté au virage. Proposition de calculer le signe une fois à la distance du Golem dans l’événement d’élimination, et d’ouvrir de 11 à 14 px. Les essais sont en attente d’avis du porteur. [Fiche et GIF](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
+Reprise de la planche 270 dans une copie de la v0.272, avec la marche désormais intégrée. Contrôle de l’impact, de l’affaissement bref et du regroupement des deux poussières. Habillage encore en attente d’avis. La planche existante et le nouvel aperçu sont référencés dans [la fiche](design/Visuels_Crabe_Pilleur.md#contrôle-avec-la-marche-intégrée-en-v0272).
+
+### 2026-11-29 — Apparition des Braises au virage validée pour le prototype (ouvert)
+
+Je garderais la naissance à l’arrivée du projectile et le rattrapage en 0,38 s. Sur la mission 74, les Braises peuvent se décaler du même côté au virage. Proposition de calculer le signe une fois à la distance du Golem dans l’événement d’élimination, et d’ouvrir de 11 à 14 px. Le porteur valide le lot aeb387ff pour le prototype le 29 novembre 2026. [Fiche et GIF](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
 
 ### 2026-11-29 — Signal de vol d’or du Crabe pilleur validé pour le prototype (ouvert)
 

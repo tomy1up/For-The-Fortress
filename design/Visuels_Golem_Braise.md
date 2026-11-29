@@ -106,7 +106,7 @@ Extinction validée par le porteur le 28 novembre 2026 (67de7243), à brancher.
 
 ## Séparation des Braises au virage
 
-Proposition en attente d’avis du porteur, sur la v0.272. Garder l’éclatement et l’apparition à l’impact visuel du projectile. Dans le virage de la mission 74, les distances de départ des deux Braises se trouvent de part et d’autre du changement de tronçon. Leurs directions calculées séparément peuvent alors les décaler du même côté. L’essai prend une seule direction, celle du Golem à son point d’éclatement, pour décaler les deux silhouettes en sens opposés.
+Réglage validé par le porteur pour le prototype le 29 novembre 2026 (lot aeb387ff, v0.272). Garder l’éclatement et l’apparition à l’impact visuel du projectile. Dans le virage de la mission 74, les distances de départ des deux Braises se trouvent de part et d’autre du changement de tronçon. Leurs directions calculées séparément peuvent alors les décaler du même côté. L’essai prend une seule direction, celle du Golem à son point d’éclatement, pour décaler les deux silhouettes en sens opposés.
 
 [Avant-après en Horde, mission 74](essais/golem_braises_raccord_v0272/Braises_virage_horde.gif) · [Avant-après en Alliance, mission 71](essais/golem_braises_raccord_v0272/Braises_virage_alliance.gif)
 

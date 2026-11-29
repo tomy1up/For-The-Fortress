@@ -53,6 +53,15 @@ Proposition de branchement après validation. Jouer effect.crab_elimination/deat
 
 Élimination proposée à la validation du porteur.
 
+### Contrôle avec la marche intégrée en v0.272
+
+[GIF en combat, à taille native et agrandi ×2](essais/crabe_elimination_v0272/Crabe_elimination_v0272.gif)
+
+La copie v0.272 utilise la planche d’élimination déjà livrée dans crabe_elimination_v0270. L’impact garde la direction de la dernière foulée. Le Crabe s’affaisse jusqu’à 30 % en hauteur en s’effaçant sur 0,16 s. Le signal de sable dure 0,29 s. Deux éliminations proches partagent une projection légèrement agrandie selon la règle des autres effets groupés (+14 % par unité supplémentaire, limité à trois). Aucune pastille de vol d’or ne se déclenche lors de ces éliminations.
+
+148 captures comparées sur les missions 171 (un Crabe, Alliance) et 174 (deux Crabes rapprochés, Horde). Les impacts de contrôle ont été déclenchés dans le moteur, avec 0,12 s de délai de vol visuel. Le validateur signale zéro problème sur 90 dossiers et les trois suites ciblées passent (345 contrôles). Habillage en attente d’avis du porteur.
+
+
 ## Vol d’or à la forteresse
 
 Habillage validé pour le prototype par le porteur le 29 novembre 2026 (e51aa9a6). La perte d’or se lit dans une pastille ambre à côté de la forteresse, avec une pièce qui se tourne brièvement. La perte de PV conserve son propre bandeau rouge au-dessus de la forteresse. La pastille utilise le montant réellement retiré du trésor.

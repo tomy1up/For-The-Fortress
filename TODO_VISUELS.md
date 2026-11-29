@@ -12,7 +12,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Laurier des chapitres héroïques terminés** — Icône dorée de 16 à 20 px, dans la liste des chapitres (onglet Héroïque) et dans l'encart « Héroïque · chapitre N » de l'écran de campagne. Dessinée par le code dans la v0.270. Visuel validé par le porteur le 29 novembre 2026 (a5b137fc), à intégrer en 16 et 20 px. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
 
-- [ ] **Séparation des Braises au virage** — Écart d’affichage commun à l’éclatement du Golem, à valider. [Fiche et captures](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
+- [x] **Séparation des Braises au virage** — Écart d’affichage commun à l’éclatement du Golem, validé pour le prototype le 29 novembre 2026 (aeb387ff). [Fiche et captures](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
 
 - [x] **Signal de vol d’or du Crabe pilleur** — Pastille près de la forteresse, à partir du montant réel. Validé pour le prototype le 29 novembre 2026 (e51aa9a6), à brancher. [Fiche et GIF](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
 
@@ -36,7 +36,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Taupe des galeries (Mines, missions 131 à 140)** — Marche et mort, `enemy.neutral.mole`, taille 0,85, et si possible un monticule en mouvement pour ses passages sous terre (dessiné par le code pour l'instant). Pose fixe validée le 28 novembre 2026 (786499f8), à brancher. Marche validée le 29 novembre 2026 (98444613), à brancher. Enfouissement, monticule mobile et sortie validés le 29 novembre 2026 (720f1976), à brancher. Élimination validée le 29 novembre 2026 (2e73e8ce), à brancher. [Fiche et captures](design/Visuels_Taupe_Galeries.md).
 
-- [ ] **Crabe pilleur (Côtes, missions 171 à 180)** — Marche et mort, `enemy.neutral.crab`, taille 1,0. Il vole de l'or en atteignant la forteresse. Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. Démarche latérale validée le 29 novembre 2026 (841874c9). Orientation de marche révisée (entrée de face et quatre vues en virage) validée le 29 novembre 2026 (2fefd428), à brancher. Élimination dans la dernière orientation proposée à la validation. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
+- [ ] **Crabe pilleur (Côtes, missions 171 à 180)** — Marche et mort, `enemy.neutral.crab`, taille 1,0. Il vole de l'or en atteignant la forteresse. Pose fixe validée le 29 novembre 2026 (5c5be361), à brancher. Démarche latérale validée le 29 novembre 2026 (841874c9). Orientation de marche révisée (entrée de face et quatre vues en virage) validée le 29 novembre 2026 (2fefd428), à brancher. Élimination reproposée en v0.272 avec la marche intégrée, un et deux Crabes, en attente de validation. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
 
 - [x] **Affixe Crue (Gué, missions 2 à 20)** — Filets d’annonce, lame d’eau qui s’élargit et écume orientée dans les virages, sous le pont. Planches et essais livrés. Première version validée le 24 novembre 2026. À intégrer par Claude Code. [GIF et fiche](design/Visuels_Crue_Gue.md).
 
