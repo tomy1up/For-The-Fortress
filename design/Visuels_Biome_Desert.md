@@ -60,7 +60,7 @@ Le porteur a validé le lot f438dd5 le 22 novembre 2026. Pour l’activer, lever
 
 ## Pictogramme de la Tempête de sable en v0.274
 
-Proposition pour le prototype. Trois traînées obliques et quelques grains signalent la Tempête de sable. La rafale est dorée à l’annonce puis ocre avec davantage de grains pendant la réduction de portée.
+Pictogrammes validés par le porteur pour le prototype le 30 novembre 2026 (da6ffdb9). Trois traînées obliques et quelques grains signalent la Tempête de sable. La rafale est dorée à l’annonce puis ocre avec davantage de grains pendant la réduction de portée.
 
 [Avant-après à taille native](essais/bandeau_tempete_v0274/Tempete_bandeau_avant_apres.png) · [Combat dans le désert](essais/bandeau_tempete_v0274/Tempete_en_combat.png) · [Rappel sur le littoral](essais/bandeau_tempete_v0274/Tempete_rappel_en_combat.png)
 

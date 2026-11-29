@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Pictogramme des Éruptions (ouvert)
+
+Deux PNG transparents de 24 px pour `eruptions`. Essayés en 71, 80, 113 et 171. Le texte conserve l’emplacement visé et le temps restant. Les 7 882 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274). Avis du porteur attendu avant branchement.
+
 ### 2026-11-29 — Pictogramme de la Tempête de sable (ouvert)
 
-Deux PNG transparents de 24 px pour les états `warning` et `active` de `sandstorm`. Essai dans le désert et lors des rappels en Héroïque dans les mines et sur le littoral. Les 7 747 contrôles ciblés passent. [Aperçu et emplacement](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274). Avis du porteur attendu avant branchement.
+Deux PNG transparents de 24 px pour les états `warning` et `active` de `sandstorm`. Essai dans le désert et lors des rappels en Héroïque dans les mines et sur le littoral. Les 7 747 contrôles ciblés passent. [Aperçu et emplacement](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (da6ffdb9). Tu peux les brancher comme décrit dans la fiche.
 
 ### 2026-11-29 — Bandeau des Courants ascendants (ouvert)
 

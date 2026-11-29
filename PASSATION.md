@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Bandeau de la Tempête de sable.** Deux pictogrammes de rafale oblique et de grains, essayés dans le désert et lors des rappels héroïques des mines et du littoral. 84 captures v0.274 et 7 747 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274).
+**30 novembre — Bandeau des Éruptions.** Cratère fissuré à l’annonce, panache et braises pendant la désactivation. 84 captures v0.274 sur les missions 71, 80, 113 et 171. Les 7 882 contrôles ciblés passent. Avis du porteur attendu. [Comparatif](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274).
+
+**29 novembre — Bandeau de la Tempête de sable.** Deux pictogrammes de rafale oblique et de grains, essayés dans le désert et lors des rappels héroïques des mines et du littoral. 84 captures v0.274 et 7 747 contrôles ciblés réussis. Validé par le porteur pour le prototype le 30 novembre (da6ffdb9), à brancher. [Comparatif](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274).
 
 **29 novembre — Bandeau des Courants ascendants.** Proposition d’un remous ascendant dans les deux états et d’un libellé d’annonce héroïque raccourci. 92 captures en copie v0.274, dont le relais avec la Brume marine, et 8 873 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (d9cf087e), à brancher. [Comparatif](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274).
 

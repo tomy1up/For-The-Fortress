@@ -46,3 +46,13 @@ Les variantes ont été générées avec l’outil d’image intégré en prenan
 
 - **Basalte éclaté.** Sprite isométrique cartoon avec un pilier large et bas à gauche, une petite colonne brisée au milieu et un pilier hexagonal plus haut à droite, plus deux petits éclats. Empreinte compacte, pierre mauve anthracite, plans facettés, contours presque noirs, lumière en haut à gauche, lisibilité à 45 px. Sprite seul sur fond transparent, sans sol, ombre portée, lave, lueur, végétation ni texte.
 - **Ruine d’angle.** Sprite isométrique cartoon d’un angle de mur en L, avec trois rangées de pierres à droite et une seule rangée à gauche, entourée de quelques gros blocs tombés. Contours et palette de la ruine existante, lumière en haut à gauche et lecture à 32 px. Sprite seul sur fond transparent, sans sol, ombre portée, fumée, lave, braises, végétation, personnage ni texte.
+
+## Pictogramme des Éruptions en v0.274
+
+Proposition pour le prototype. Un cratère sombre et une fissure dorée signalent l’annonce. Un panache et des braises prennent le relais pendant la désactivation. Le numéro de l’emplacement reste affiché dans les deux états.
+
+[Avant-après à taille native](essais/bandeau_eruptions_v0274/Eruptions_bandeau_avant_apres.png) · [Combat dans le volcan](essais/bandeau_eruptions_v0274/Eruptions_en_combat.png) · [Rappel sur le littoral](essais/bandeau_eruptions_v0274/Eruptions_rappel_en_combat.png)
+
+Pour `eruptions`, centrer le PNG de 24 × 24 px sur l’ancre du bandeau (20, 17). Utiliser `eruption_warning_24.png` à l’annonce et `eruption_active_24.png` pendant la désactivation. Le texte, la priorité des affixes et les effets sur le plateau suivent la v0.274.
+
+84 captures en copie v0.274 sur les missions 71 Alliance et 80 Horde, puis sur les rappels héroïques 113 Alliance et 171 Horde. Sur la 113, la Tempête de sable laisse place à l’Éruption qui désactive E4. Sur la 171, l’Éruption succède à la Brume marine. Dans chaque paire, le numéro de l’emplacement, le temps de désactivation et les états du combat concordent. Les différences dans le bandeau se limitent au pictogramme. Les suites des bandeaux, des Éruptions et des rappels héroïques passent (7 882 contrôles).

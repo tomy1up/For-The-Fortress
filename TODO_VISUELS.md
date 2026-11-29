@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogramme de la Tempête de sable** — Rafale dorée à l’annonce et ocre avec davantage de grains en phase active. Vérifié en 111, 120, 137 et 173. Attend l’avis du porteur. [Comparatif](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274).
+- [x] **Pictogramme des Éruptions** — Cratère et panache en deux états. Vérifié à taille native dans le volcan et sur deux rappels héroïques. Attend l’avis du porteur. [Comparatif](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274).
+
+- [x] **Pictogramme de la Tempête de sable** — Rafale dorée à l’annonce et ocre avec davantage de grains en phase active. Vérifié en 111, 120, 137 et 173. Validé pour le prototype le 30 novembre (da6ffdb9), à brancher. [Comparatif](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274).
 
 - [x] **Pictogramme des Courants ascendants** — Remous doré à l’annonce et vert pâle à l’impulsion. Le rappel héroïque affiche la distance du bond en entier. Essai à taille native en 141, 156, 175 et 166. Validé pour le prototype le 29 novembre (d9cf087e), à brancher. [Comparatif](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274).
 
