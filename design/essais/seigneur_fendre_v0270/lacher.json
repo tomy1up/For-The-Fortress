@@ -1,0 +1,18 @@
+{
+  "release": 0.68,
+  "flight": 0.19,
+  "origins_in_game_pixels": {
+    "attack": [
+      31.6208,
+      -13.3096
+    ],
+    "attack_up": [
+      33.362,
+      -20.5817
+    ],
+    "attack_down": [
+      30.6804,
+      -11.0134
+    ]
+  }
+}

@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-29 — Pose fixe du Seigneur de guerre validée (ouvert)
 
-Le porteur valide la pose fixe du type 49 (8cb9733c). Source dans design/essais/seigneur_v0270/. Cadre (22, 33, 1 112, 1 314), appui (506, 1 347), hauteur 66 px avec mipmaps. Utiliser defender.horde.warlord à la place de l’identifiant provisoire du Chef de guerre vétéran pour le type 49. La garde animée est validée (5534c567), planche et description dans design/essais/seigneur_repos_v0270/. Le balayage avec onde de choc est proposé à la validation. Les ancrages par angle, le départ à 0,52 s et le cas à courte distance sont dans la fiche. Le rendu du cri reste à produire. [Fiche et captures](design/Visuels_Seigneur_de_guerre.md).
+Le porteur valide la pose fixe du type 49 (8cb9733c). Source dans design/essais/seigneur_v0270/. Cadre (22, 33, 1 112, 1 314), appui (506, 1 347), hauteur 66 px avec mipmaps. Utiliser defender.horde.warlord à la place de l’identifiant provisoire du Chef de guerre vétéran pour le type 49. La garde animée est validée (5534c567), planche et description dans design/essais/seigneur_repos_v0270/. Le coup de taille remplace le premier balayage (867c5f66) pour répondre au retour du porteur. Le lot seigneur_fendre_v0270 attend sa validation. Nouveaux ancrages et départ à 0,68 s, arrivée à 0,87 s quand l’onde voyage, impact direct à 0,68 s à courte distance. Détails dans la fiche. Le rendu du cri reste à produire. [Fiche et captures](design/Visuels_Seigneur_de_guerre.md).
 
 ### 2026-11-29 — Pose fixe du Paladin du Rempart validée (ouvert)
 
