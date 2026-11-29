@@ -31,17 +31,24 @@ Les trois dessins ajoutés ont été produits avec l’outil d’image intégré
 
 > Create a single turnaround pose of this exact approved game crab. Match broad low coral shell, little greenish barnacle group, clean dark outlines, two pincers, eight slender jointed walking legs (some partially occluded) and original color blocks. Keep the small brass coin gripped inside the same anatomical LEFT claw, exactly one coin and two claws. Pincers and visible toes separated, shallow overhead isometric game camera, full body with transparent margin, genuine transparent alpha with no background or shadows, no typography. The crab's original identity and proportions remain consistent.
 
-Marche validée le 29 novembre 2026 (841874c9). Copier animation.json et les quatre planches walk_ne.png, walk_nw.png, walk_se.png et walk_sw.png du lot dans assets/animations/enemy.neutral.crab/.
+La démarche latérale a été validée le 29 novembre 2026 (841874c9). Le porteur a ensuite demandé de voir le Crabe de face dès son entrée en marchant. Le lot révisé utilise le trois quarts face gauche en descente à droite (walk_se), puis le trois quarts face droit en montée à droite (walk_ne). Pour les tronçons vers la gauche, il montre le dos gauche en descente (walk_sw) et le dos droit en montée (walk_nw). Ces angles gardent le corps de travers par rapport au déplacement et la pièce dans la pince gauche anatomique. Les appuis des deux vues réaffectées (walk_se et walk_nw) ont été recalculés selon leur nouveau sens de marche. La phase de foulée suit toujours la distance, y compris au virage.
+
+450 captures de la vague 4 sur v0.270, missions 171 et 172, Alliance et Horde. Les essais couvrent l’apparition en mouvement et les quatre directions. Aucun fragment isolé de plus d’un pixel dans les 2 880 contrôles de contours. Validateur à zéro problème sur 79 dossiers et 2 784 contrôles ciblés réussis dans la copie d’essai.
+
+- [Entrée et virages côté Alliance](essais/crabe_entree_v0270/Crabe_entree_alliance.gif)
+- [Entrée et virages côté Horde](essais/crabe_entree_v0270/Crabe_entree_horde.gif)
+
+L’orientation de marche révisée attend l’avis du porteur. Au branchement, utiliser animation.json et les quatre planches de crabe_entree_v0270 dans assets/animations/enemy.neutral.crab/. Le choix des planches suit le fonctionnement existant du mode quatre directions.
 
 ## Élimination
 
-Le Crabe passe de trois quarts face au joueur à l’impact visuel, puis s’affaisse sur place en 0,16 s. Une petite projection de sable humide retombe près des pattes et s’efface en 0,29 s. La pièce reste dans la pince jusqu’à la disparition du Crabe. Le signal de vol d’or conserve son déclenchement à l’arrivée à la forteresse.
+Le Crabe garde sa dernière orientation et s’affaisse sur place en 0,16 s. Une petite projection de sable humide retombe près des pattes et s’efface en 0,29 s. La pièce reste dans la pince jusqu’à la disparition du Crabe. Le signal de vol d’or conserve son déclenchement à l’arrivée à la forteresse.
 
-Proposition de branchement après validation. Jouer effect.crab_elimination/death à l’impact visuel et remplacer les particules génériques du profil 18. La planche comporte 24 poses de 96 × 66 px, ancre (48, 45), hauteur de cadre 41 px et échelle d’effet 0,88. En cas d’arrivée visuelle différée du projectile, garder la dernière pose entière avant l’impact. À l’impact, sélectionner walk_nw si le trajet va vers la gauche de l’écran, walk_ne sinon. Réutiliser la phase de foulée à l’élimination avec le mode quatre vues et son côté anatomique. Le changement de planche se fait au début de l’affaissement et concerne ce rendu uniquement. Le montage d’essai regroupe les signaux à 26 px et 65 ms au plus.
+Proposition de branchement après validation. Jouer effect.crab_elimination/death à l’impact visuel et remplacer les particules génériques du profil 18. La planche comporte 24 poses de 96 × 66 px, ancre (48, 45), hauteur de cadre 41 px et échelle d’effet 0,88. En cas d’arrivée visuelle différée du projectile, garder la dernière pose entière avant l’impact. Le montage d’essai regroupe les signaux à 26 px et 65 ms au plus.
 
-216 nouvelles captures sur v0.270, vague 4 des missions 171 et 174, côtés Alliance et Horde. Les deux essais commencent avec le Crabe de dos. L’affaissement apparaît de face sur les deux côtés de l’écran, hors brume et dans la brume. Les trois suites de cette reprise totalisent 342 contrôles réussis dans la copie d’essai.
+216 captures sur v0.270, vague 4 des missions 171 et 174, côtés Alliance et Horde. Les séquences montrent une élimination déclenchée à la fois, avant et pendant la brume. Validateur à zéro problème sur 79 dossiers et 1 312 contrôles ciblés réussis dans la copie d’essai.
 
-- [Élimination côté Alliance](essais/crabe_elimination_face_v0270/Crabe_face_alliance.gif)
-- [Élimination côté Horde](essais/crabe_elimination_face_v0270/Crabe_face_horde.gif)
+- [Élimination côté Alliance](essais/crabe_elimination_v0270/Crabe_elimination_alliance.gif)
+- [Élimination côté Horde](essais/crabe_elimination_v0270/Crabe_elimination_horde.gif)
 
 Élimination proposée à la validation du porteur.
