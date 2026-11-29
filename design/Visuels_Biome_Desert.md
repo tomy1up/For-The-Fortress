@@ -57,3 +57,13 @@ Le porteur a validé le lot f438dd5 le 22 novembre 2026. Pour l’activer, lever
 - [Missions 115 à 117](essais/tempete_refonte/Tempete_115_117.jpg)
 - [Missions 118 à 120](essais/tempete_refonte/Tempete_118_120.jpg)
 - [Les trois phases à la Pyramide](essais/tempete_refonte/Pyramide_phases_tempete.jpg)
+
+## Pictogramme de la Tempête de sable en v0.274
+
+Proposition pour le prototype. Trois traînées obliques et quelques grains signalent la Tempête de sable. La rafale est dorée à l’annonce puis ocre avec davantage de grains pendant la réduction de portée.
+
+[Avant-après à taille native](essais/bandeau_tempete_v0274/Tempete_bandeau_avant_apres.png) · [Combat dans le désert](essais/bandeau_tempete_v0274/Tempete_en_combat.png) · [Rappel sur le littoral](essais/bandeau_tempete_v0274/Tempete_rappel_en_combat.png)
+
+Centrer les PNG de 24 × 24 px sur l’ancre du pictogramme du bandeau (20, 17). Pour `sandstorm`, utiliser `tempete_warning_24.png` à l’annonce et `tempete_active_24.png` en phase active. Le texte et la sélection du bandeau reprennent leur réglage v0.274.
+
+84 captures en copie v0.274. Missions 111 Alliance et 120 Horde en Normal, et rappels en Héroïque des missions 137 Alliance et 173 Horde. Sur la 137, la Tempête de sable succède à l’Éboulement. Sur la 173, elle succède à la Brume marine. Les deux comparaisons héroïques affichent les pictogrammes déjà approuvés de ces affixes. Les changements dans le bandeau se limitent au dessin de la Tempête et les étiquettes d’entrée restent hors du bandeau. Les trois suites des bandeaux, de la tempête et des rappels passent (7 747 contrôles).

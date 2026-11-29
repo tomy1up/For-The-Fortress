@@ -42,7 +42,7 @@ L’essai active les deux vitesses du jeu sur une copie de la v0.274 à 60 image
 
 ## Pictogramme des Courants ascendants en v0.274
 
-Un remous au sol prolongé d’une flèche vers le haut identifie l’affixe. Il est doré à l’annonce et vert pâle à l’impulsion. Sur le littoral, sa silhouette verticale se distingue des nappes horizontales de la Brume marine. Proposition à confirmer pour le prototype.
+Un remous au sol prolongé d’une flèche vers le haut identifie l’affixe. Il est doré à l’annonce et vert pâle à l’impulsion. Sur le littoral, sa silhouette verticale se distingue des nappes horizontales de la Brume marine. Pictogramme et libellé validés par le porteur pour le prototype le 29 novembre 2026 (d9cf087e).
 
 [Avant-après à taille native et relais avec la Brume](essais/bandeau_courants_v0274/Courants_bandeau_avant_apres.png) · [Îles flottantes en combat](essais/bandeau_courants_v0274/Courants_en_combat.png) · [Rappel sur le littoral](essais/bandeau_courants_v0274/Courants_rappel_en_combat.png)
 

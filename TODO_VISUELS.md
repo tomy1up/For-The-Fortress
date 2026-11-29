@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogramme des Courants ascendants** — Remous doré à l’annonce et vert pâle à l’impulsion. Le rappel héroïque affiche la distance du bond en entier. Essai à taille native en 141, 156, 175 et 166. Attend l’avis du porteur. [Comparatif](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274).
+- [x] **Pictogramme de la Tempête de sable** — Rafale dorée à l’annonce et ocre avec davantage de grains en phase active. Vérifié en 111, 120, 137 et 173. Attend l’avis du porteur. [Comparatif](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274).
+
+- [x] **Pictogramme des Courants ascendants** — Remous doré à l’annonce et vert pâle à l’impulsion. Le rappel héroïque affiche la distance du bond en entier. Essai à taille native en 141, 156, 175 et 166. Validé pour le prototype le 29 novembre (d9cf087e), à brancher. [Comparatif](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274).
 
 - [x] **Pictogramme de l’Éboulement** — Deux états à taille native. Blocage des entrées 1 et 2 observé en 134, rappel héroïque en 146 et 174. Validé pour le prototype le 29 novembre (85e49829), à brancher. [Comparatif](design/Visuels_Transitions_Eboulement.md#pictogramme-de-léboulement-en-v0274).
 

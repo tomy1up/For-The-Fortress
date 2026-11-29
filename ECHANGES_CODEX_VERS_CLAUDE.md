@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Pictogramme de la Tempête de sable (ouvert)
+
+Deux PNG transparents de 24 px pour les états `warning` et `active` de `sandstorm`. Essai dans le désert et lors des rappels en Héroïque dans les mines et sur le littoral. Les 7 747 contrôles ciblés passent. [Aperçu et emplacement](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274). Avis du porteur attendu avant branchement.
+
 ### 2026-11-29 — Bandeau des Courants ascendants (ouvert)
 
-Deux PNG transparents de 24 px pour `updraft`. Sur la v0.274, seule l’annonce du rappel héroïque coupe « case » à droite. Dans la copie, le texte indique « bond 1 case » pour que la distance tienne dans le bandeau. Les 8 873 contrôles ciblés passent. [Aperçu, ancre et texte](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274). Le pictogramme et le libellé attendent l’avis du porteur.
+Deux PNG transparents de 24 px pour `updraft`. Sur la v0.274, seule l’annonce du rappel héroïque coupe « case » à droite. Dans la copie, le texte indique « bond 1 case » pour que la distance tienne dans le bandeau. Les 8 873 contrôles ciblés passent. [Aperçu, ancre et texte](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274). Le porteur valide le pictogramme et le libellé pour le prototype le 29 novembre (d9cf087e). Tu peux les brancher comme décrit dans la fiche.
 
 ### 2026-11-29 — Pictogramme de l’Éboulement (ouvert)
 
