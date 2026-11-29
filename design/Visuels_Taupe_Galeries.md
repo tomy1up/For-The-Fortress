@@ -6,7 +6,7 @@ Pose approuvée par le porteur le 28 novembre 2026 (786499f8) pour le profil 17,
 
 Le PNG de plateau `prototype/assets/enemies/rosters/taupe_des_galeries_v001.png` fait 81 × 50 px. Cadre (0, 0, 81, 50), ancre (37, 50), hauteur 36,5 px avant l’échelle 0,85 du profil, soit environ 31 px sur le plateau. Au branchement, retirer la teinte provisoire du profil 17 et adapter l’assertion correspondante.
 
-80 captures de la vague 4 sur la v0.270 avant et après remplacement, missions 131 et 134, Alliance et Horde. Les positions, orientations et états de passage sous terre relevés sont identiques avant et après. Les pixels de quatre monticules isolés sont identiques entre les deux versions. Les trois suites ciblées totalisent 6 987 contrôles réussis dans la copie d’essai, dont le chapitre Éboulement complet pour les deux factions. La marche en surface est proposée ci-dessous. Le passage sous terre est présenté à la fin de la fiche. L’élimination reste à animer.
+80 captures de la vague 4 sur la v0.270 avant et après remplacement, missions 131 et 134, Alliance et Horde. Les positions, orientations et états de passage sous terre relevés sont identiques avant et après. Les pixels de quatre monticules isolés sont identiques entre les deux versions. Les trois suites ciblées totalisent 6 987 contrôles réussis dans la copie d’essai, dont le chapitre Éboulement complet pour les deux factions. La marche en surface est proposée ci-dessous. Le passage sous terre est présenté à la fin de la fiche. L’élimination est présentée à la fin de la fiche.
 
 Dessin produit avec l’outil d’image intégré, à partir de la Tortue gardienne comme référence de style. Consigne utilisée
 
@@ -40,3 +40,16 @@ Trois planches pour effect.mole_burrow, cellules de 116 × 72 px, ancre (58, 53)
 - [Passage sous terre côté Horde](essais/taupe_souterrain_v0270/Taupe_souterrain_horde.gif)
 
 Passage sous terre validé le 29 novembre 2026 (720f1976), à brancher.
+
+## Élimination
+
+À l’impact visuel, la Taupe s’affaisse puis s’efface au point d’appui en 0,18 s. Un souffle gris et quelques éclats de roche retombent sur place. Le signal dure 0,32 s et reste distinct du monticule brun qui avance pendant l’enfouissement.
+
+Proposition de branchement après validation. Jouer effect.mole_elimination/death en remplacement des particules génériques du profil 17. La planche contient 24 poses de 96 × 66 px, ancre (48, 45), hauteur de cadre 41 px et échelle d’effet 0,84. Garder la dernière pose de marche et le sens du trajet pour l’affaissement. En cas d’arrivée visuelle différée du projectile, garder cette pose entière jusqu’à l’impact. L’essai regroupe les effets d’élimination distants de 26 px et de 65 ms au plus.
+
+216 captures de combat sur la v0.270, missions 131 et 134, vague 4, Alliance et Horde. Chaque capture montre une seule élimination déclenchée en surface. On voit la descente de face sur la 131 et la montée de dos sur la 134. Validateur à zéro problème sur 80 dossiers et 1 309 contrôles ciblés réussis dans la copie d’essai.
+
+- [Élimination côté Alliance](essais/taupe_elimination_v0270/Taupe_elimination_alliance.gif)
+- [Élimination côté Horde](essais/taupe_elimination_v0270/Taupe_elimination_horde.gif)
+
+Élimination proposée à la validation du porteur.
