@@ -38,7 +38,7 @@ La démarche latérale a été validée le 29 novembre 2026 (841874c9). Le porte
 - [Entrée et virages côté Alliance](essais/crabe_entree_v0270/Crabe_entree_alliance.gif)
 - [Entrée et virages côté Horde](essais/crabe_entree_v0270/Crabe_entree_horde.gif)
 
-L’orientation de marche révisée attend l’avis du porteur. Au branchement, utiliser animation.json et les quatre planches de crabe_entree_v0270 dans assets/animations/enemy.neutral.crab/. Le choix des planches suit le fonctionnement existant du mode quatre directions.
+L’orientation de marche révisée est validée par le porteur le 29 novembre 2026 (2fefd428). Au branchement, utiliser animation.json et les quatre planches de crabe_entree_v0270 dans assets/animations/enemy.neutral.crab/. Le choix des planches suit le fonctionnement existant du mode quatre directions.
 
 ## Élimination
 
