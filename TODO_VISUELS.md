@@ -12,7 +12,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Laurier des chapitres héroïques terminés** — Icône dorée de 16 à 20 px, dans la liste des chapitres (onglet Héroïque) et dans l'encart « Héroïque · chapitre N » de l'écran de campagne. Dessinée par le code dans la v0.270. Visuel validé par le porteur le 29 novembre 2026 (a5b137fc), à intégrer en 16 et 20 px. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
 
-- [ ] **Habillage de l’encart Héroïque** — Traits, compteur de bonus et nouveautés regroupés. Comparaison v0.272 en attente d’avis du porteur. [Fiche et comparaison](design/Visuels_Encart_Heroique.md).
+- [ ] **Habillage de la fiche Héroïque** — Colonnes distinctes pour les traits et les bonus, nouveautés surlignées. Proposition v0.272 en attente d’avis. [Fiche et captures](design/Visuels_Fiche_Heroique.md).
+
+- [x] **Habillage de l’encart Héroïque** — Traits, compteur de bonus et nouveautés regroupés. Validé pour le prototype le 29 novembre 2026 (66db8930), à intégrer. [Fiche et comparaison](design/Visuels_Encart_Heroique.md).
 
 - [x] **Cadre des cartes de bonus héroïques** — Cadre ambre testé sur les offres v0.272 en Alliance et Horde. Validé pour le prototype le 29 novembre 2026 (fe3b26f3), à intégrer. [Fiche et comparaison](design/Visuels_Carte_Bonus_Heroique.md).
 

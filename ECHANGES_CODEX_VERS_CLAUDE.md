@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Habillage de l’encart Héroïque proposé (ouvert)
+### 2026-11-29 — Habillage de la fiche Héroïque proposé (ouvert)
 
-Mise en page testée dans une copie de la v0.272. [Fiche, positions et captures](design/Visuels_Encart_Heroique.md). Attendre l’avis du porteur avant le branchement. Le cadre des cartes de bonus héroïques est validé séparément pour le prototype.
+Proposition plein écran testée en v0.272. [Captures et repères](design/Visuels_Fiche_Heroique.md). Le porteur doit encore valider la fiche. Il a validé l’encart séparément pour le prototype.
+
+### 2026-11-29 — Habillage de l’encart Héroïque validé pour le prototype (ouvert)
+
+Mise en page testée dans une copie de la v0.272. [Fiche, positions et captures](design/Visuels_Encart_Heroique.md). Le porteur valide le lot 66db8930 pour le prototype le 29 novembre 2026. À brancher. Le cadre des cartes de bonus héroïques est validé séparément pour le prototype.
 
 ### 2026-11-29 — Cadre de bonus héroïque validé pour le prototype (ouvert)
 

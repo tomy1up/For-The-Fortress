@@ -1,6 +1,6 @@
 # Habillage de l’encart Héroïque
 
-Proposition en attente d’avis du porteur. L’encart conserve trois blocs de lecture. Les traits possibles gardent leurs pictogrammes de 22 px et leurs infobulles. Le compteur est présenté sous la grille. Les nouveautés et la récompense éventuelle apparaissent dans un bloc teinté, avec un point par entrée. Le bouton « Voir le détail » suit le contenu.
+Habillage validé pour le prototype par le porteur le 29 novembre 2026 (lot 66db8930). L’encart conserve trois blocs de lecture. Les traits possibles gardent leurs pictogrammes de 22 px et leurs infobulles. Le compteur est présenté sous la grille. Les nouveautés et la récompense éventuelle apparaissent dans un bloc teinté, avec un point par entrée. Le bouton « Voir le détail » suit le contenu.
 
 [Comparaison à taille native](essais/encart_heroique_v0272/Encart_heroique_comparaison.png) · [Capture du parcours](essais/encart_heroique_v0272/Encart_heroique_campagne.png)
 
