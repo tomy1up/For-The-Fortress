@@ -21,6 +21,8 @@ Choix de technique à arbitrer par le porteur, pilote à l'appui :
 
 ## 2. Contraintes communes
 
+- **Décision du porteur, 29 novembre 2026.** Produire les nouvelles animations par sprites dessinés image par image, à raison de 120 images par animation. La reprise du Seigneur de guerre pilote la méthode. Le jeu accepte actuellement des bandes de 64 images au plus. La prise en charge d’une grille est à coordonner avec Claude Code.
+
 - **Référence de qualité validée le 15 novembre 2026** : le [lancer retravaillé du Sapeur](design/Visuels_Sapeur_Lancer.md#lancer-retravaillé-après-retour-du-15-novembre). Pour une attaque, dessiner une préparation, un geste qui mobilise les appuis et le corps, puis un accompagnement adapté à l’arme. Garder l’objet en main jusqu’au lâcher et aligner le projectile, le contact ou la libération du sort avec la pose correspondante. Pour la marche, retrouver la même implication du corps en calant le transfert de poids sur les appuis et le déplacement. Contrôler la lecture à taille native, à ×1 et ×2.
 
 - Commencer chaque nouvelle unité par sa mécanique d’attaque, sa pose de garde et sa pose de contact ou de lâcher. Reprendre les unités déjà illustrées à partir de la [revue des gestes](design/Visuels_Gestes_Combat.md), qui relie les sprites des types 0 à 24 à leurs attaques et aux raccords visuels à produire.
