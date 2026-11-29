@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Raccord du cri du Seigneur de guerre proposé (ouvert)
+### 2026-11-29 — Aura du Paladin proposée (ouvert)
 
-Planche et GIF dans design/essais/seigneur_cri_raccord_v0272/. Les deux extrémités reprennent la pose zéro de la garde intégrée. Régler les mipmaps comme pour la garde. En copie v0.272, les vitesses ×1 et ×2 passent par la boucle de combat réelle (84 puis 42 images à 60 ips du départ de vague au retour en garde). Attendre l’avis du porteur sur ce raccord. [Fiche et repères](design/Visuels_Seigneur_de_guerre.md#raccord-du-cri-à-la-garde-animée).
+Deux PNG dans design/essais/paladin_aura_v0272/. Le porteur doit encore valider. Utiliser les bénéficiaires réels du Paladin, afficher le rayon de soutien uniquement tant qu’il est sélectionné et garder les autres auras génériques. La suite visuelle v0.272 échoue déjà sur l’assertion qui attend l’absence du warning de Courants ascendants. La référence et l’essai isolé de l’aura donnent le même résultat (133/134). [Fiche et captures](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
+
+### 2026-11-29 — Raccord du cri du Seigneur de guerre validé pour le prototype (ouvert)
+
+Planche et GIF dans design/essais/seigneur_cri_raccord_v0272/. Les deux extrémités reprennent la pose zéro de la garde intégrée. Régler les mipmaps comme pour la garde. En copie v0.272, les vitesses ×1 et ×2 passent par la boucle de combat réelle (84 puis 42 images à 60 ips du départ de vague au retour en garde). Le porteur valide le lot 24119203 pour le prototype le 29 novembre 2026. À brancher. [Fiche et repères](design/Visuels_Seigneur_de_guerre.md#raccord-du-cri-à-la-garde-animée).
 
 ### 2026-11-29 — Raccord de la frappe du Seigneur de guerre validé pour le prototype (ouvert)
 

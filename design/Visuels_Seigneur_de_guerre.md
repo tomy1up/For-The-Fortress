@@ -134,7 +134,7 @@ Les six dessins de raccord ont été produits avec l’outil d’image intégré
 
 ## Raccord du cri à la garde animée
 
-Proposition en attente d’avis du porteur. Le cri reprend la hauteur du couperet de la garde intégrée en v0.272. Ses deux extrémités sont la pose zéro de cette garde, pixel pour pixel. Les six poses de souffle et de tête ont été produites avec l’outil d’image intégré, avec les deux mains sur le même manche, des appuis fixes et le visage qui s’ouvre progressivement. Les intermédiaires sont calculés entre dessins complets.
+Raccord validé pour le prototype par le porteur le 29 novembre 2026 (24119203). Le cri reprend la hauteur du couperet de la garde intégrée en v0.272. Ses deux extrémités sont la pose zéro de cette garde, pixel pour pixel. Les six poses de souffle et de tête ont été produites avec l’outil d’image intégré, avec les deux mains sur le même manche, des appuis fixes et le visage qui s’ouvre progressivement. Les intermédiaires sont calculés entre dessins complets.
 
 [GIF à taille native et agrandi ×2](essais/seigneur_cri_raccord_v0272/Seigneur_cri_de_guerre.gif) · [Planche](essais/seigneur_cri_raccord_v0272/cri_120.png) · [Poses sources](essais/seigneur_cri_raccord_v0272/source.png)
 
