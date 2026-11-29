@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "defender.alliance.paladin",
+  "facing": "right",
+  "foot": [
+    88,
+    221
+  ],
+  "display_height": 72.046505,
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 64,
+      "frame_size": [
+        176,
+        238
+      ],
+      "fps": 30,
+      "mode": "time"
+    }
+  }
+}
