@@ -6,7 +6,7 @@ Pose approuvée par le porteur le 28 novembre 2026 (786499f8) pour le profil 17,
 
 Le PNG de plateau `prototype/assets/enemies/rosters/taupe_des_galeries_v001.png` fait 81 × 50 px. Cadre (0, 0, 81, 50), ancre (37, 50), hauteur 36,5 px avant l’échelle 0,85 du profil, soit environ 31 px sur le plateau. Au branchement, retirer la teinte provisoire du profil 17 et adapter l’assertion correspondante.
 
-80 captures de la vague 4 sur la v0.270 avant et après remplacement, missions 131 et 134, Alliance et Horde. Les positions, orientations et états de passage sous terre relevés sont identiques avant et après. Les pixels de quatre monticules isolés sont identiques entre les deux versions. Les trois suites ciblées totalisent 6 987 contrôles réussis dans la copie d’essai, dont le chapitre Éboulement complet pour les deux factions. La marche en surface est proposée ci-dessous. Le passage sous terre et l’élimination restent à animer.
+80 captures de la vague 4 sur la v0.270 avant et après remplacement, missions 131 et 134, Alliance et Horde. Les positions, orientations et états de passage sous terre relevés sont identiques avant et après. Les pixels de quatre monticules isolés sont identiques entre les deux versions. Les trois suites ciblées totalisent 6 987 contrôles réussis dans la copie d’essai, dont le chapitre Éboulement complet pour les deux factions. La marche en surface est proposée ci-dessous. Le passage sous terre est présenté à la fin de la fiche. L’élimination reste à animer.
 
 Dessin produit avec l’outil d’image intégré, à partir de la Tortue gardienne comme référence de style. Consigne utilisée
 
@@ -27,3 +27,16 @@ Dessin de dos produit avec l’outil d’image intégré à partir de la Taupe a
 > Draw a matching rear three-quarter view of this exact approved game mole for the same isometric 2D game. The mole crawls away toward upper right. Camera sees its back and rump near lower left, the top of its body and the near broad forepaw at upper right, not a frontal face. Keep anatomy very close to the reference: low wide dark violet furry body, two large cream-clawed splayed forepaws attached at the shoulders, two smaller cream-clawed hind feet under the rump, short unexceptional tail if visible, pink nose hidden or only a sliver in profile. Four feet total with distinct toe endpoints and natural partial occlusion. Slight top-down 3/4 isometric camera. Broad graphic angular fur planes, bold charcoal outline, consistent purple/slate palette, shape legible at 31px high. One complete mole, actual transparent cutout, no ground or shadows, no visible haze, no spotlight, no text.
 
 Marche validée le 29 novembre 2026 (98444613). Copier animation.json, walk.png et walk_up.png de ce lot dans assets/animations/enemy.neutral.mole/.
+
+## Passage sous terre
+
+Un bourrelet de terre se forme quand la Taupe s’enfonce. Le monticule roule sur la route en rejetant quelques cailloux vers l’arrière, puis s’affaisse à la remontée. La marche conserve sa phase et reprend dès la réapparition. Le prototype conserve les positions de combat, les fenêtres où la Taupe est ciblable et la règle de la dernière case. Le monticule reste l’indicateur pendant la phase souterraine.
+
+Trois planches pour effect.mole_burrow, cellules de 116 × 72 px, ancre (58, 53), hauteur de cadre 43 px. warning joue les 24 poses d’entrée en progress sur les 0,20 premières cases sous terre. walk joue les 48 poses du monticule en mode distance (foulée de 16 px projetés). rise joue les 24 poses de sortie sur les 0,21 premières cases en surface, en convertissant cette progression en âge de planche. La pose courante de la marche est décalée puis rognée au ras du sol à l’entrée et à la sortie. Orienter les projections de terre d’après le sens à l’écran, en gardant le montage purement visuel.
+
+544 captures de la vague 4 sur la v0.270, missions 131 et 134, Alliance et Horde. L’enfouissement, le déplacement souterrain et la remontée sont visibles dans les quatre séquences. La mission 134 montre la remontée sur une pente. Le validateur signale zéro problème sur 79 dossiers. Les quatre suites ciblées totalisent 4 561 contrôles réussis dans la copie d’essai.
+
+- [Passage sous terre côté Alliance](essais/taupe_souterrain_v0270/Taupe_souterrain_alliance.gif)
+- [Passage sous terre côté Horde](essais/taupe_souterrain_v0270/Taupe_souterrain_horde.gif)
+
+Passage sous terre proposé à la validation du porteur.
