@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogramme de la Brume marine** — Nappes dorées à l’annonce et bleu pâle sous l’effet. Comparaison à taille native en Normal et en rappel Héroïque sur copie v0.274. Attend l’avis du porteur. [Comparatif](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274).
+- [x] **Pictogramme du Drain d’âmes** — Feu follet doré à l’annonce, violet sous l’effet. Vérifié à taille native dans les deux factions, dont la succession avec la Brume marine en Héroïque. Attend l’avis du porteur. [Comparatif](design/Visuels_Drain_Ames.md#pictogramme-du-drain-dâmes-en-v0274).
+
+- [x] **Pictogramme de la Brume marine** — Nappes dorées à l’annonce et bleu pâle sous l’effet. Comparaison à taille native en Normal et en rappel Héroïque sur copie v0.274. Validé pour le prototype le 29 novembre (bdd0bb32), à brancher. [Comparatif](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274).
 
 - [x] **Cor d’alarme : lisibilité des boucliers dans les groupes** — Repère compact et transition selon la distance projetée, comparés en copie v0.274 dans les deux factions et en Héroïque. Validé pour le prototype le 29 novembre (66592895), à brancher. [Comparatif](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274).
 

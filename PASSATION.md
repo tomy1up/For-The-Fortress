@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Pictogrammes de la Brume marine.** Deux états du bandeau proposés, vérifiés en 174 et 180 et sur les rappels héroïques des missions 187 et 197. 64 captures v0.274, 7 728 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274).
+**29 novembre — Pictogrammes du Drain d’âmes.** Un feu follet doré à l’annonce et violet sous l’effet. 72 captures v0.274 sur les missions 181, 194, 187 et 197, dont le relais avec la Brume marine, et 8 873 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Drain_Ames.md#pictogramme-du-drain-dâmes-en-v0274).
+
+**29 novembre — Pictogrammes de la Brume marine.** Deux états du bandeau proposés, vérifiés en 174 et 180 et sur les rappels héroïques des missions 187 et 197. 64 captures v0.274, 7 728 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (bdd0bb32), à brancher. [Comparatif](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274).
 
 **29 novembre — Boucliers du Cor d’alarme dans les groupes.** Proposition d’un petit écu et d’une jauge dorée au premier plan quand les ennemis se serrent. 126 captures v0.274, validateur à zéro problème et 3 864 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (66592895), à brancher. [Comparatif](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274).
 

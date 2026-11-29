@@ -26,3 +26,13 @@ Le branchement est essayé dans une copie du jeu. Chaque événement `soul` y tr
 ## Contrôles
 
 95 captures sur une copie v0.247. Les missions 181 Alliance et 191 Horde couvrent respectivement un et trois bénéficiaires dans une mise en scène contrôlée. L’élimination passe par le moteur du jeu et les bénéficiaires passent de 55 % à 65 % de leurs PV dans les deux mises en scène. Un soin déclenché par les défenseurs a également été observé à 12,572 s sur la mission 191 Alliance. Les tests de la bibliothèque d’animations, des affixes de biome et du chapitre de la Nécropole totalisent 7 753 contrôles réussis. Le validateur des planches signale zéro problème sur 67 dossiers. Habillage validé par le porteur le 24 novembre 2026. Le branchement reste à intégrer par Claude Code.
+
+## Pictogramme du Drain d’âmes en v0.274
+
+Un feu follet s’élève au-dessus d’un anneau court. Il prend la couleur dorée de l’annonce et devient violet pendant les soins, comme les âmes du plateau. En Héroïque, sa silhouette verticale se distingue des nappes horizontales de la Brume marine approuvée. Proposition pour le prototype.
+
+[Avant-après et succession des affixes à taille native](essais/bandeau_drain_v0274/Drain_bandeau_avant_apres.png) · [Combat normal](essais/bandeau_drain_v0274/Drain_en_combat.png) · [Combat héroïque](essais/bandeau_drain_v0274/Drain_heroique_en_combat.png)
+
+Les fichiers `drain_warning_24.png` et `drain_active_24.png` sont dans le dossier d’essai. Centrer le PNG de 24 × 24 px sur l’ancre du pictogramme (20, 17) lorsque le bandeau affiche `souldrain`. Le premier PNG sert à `warning`, le second à `active`. L’ordre d’affichage et le traitement des soins suivent la v0.274.
+
+72 captures en copie v0.274. Missions 181 en Alliance et 194 en Horde en Normal, puis 187 en Alliance et 197 en Horde en Héroïque. La comparaison héroïque affiche le pictogramme approuvé de la Brume des deux côtés. À 27,5 s, le Drain actif reste prioritaire. À 28,1 s, le bandeau laisse place à l’annonce de Brume, puis il affiche la Brume active à 30 s. Les pixels modifiés dans le bandeau se limitent au pictogramme du Drain. Les suites du bandeau, des affixes de biome et des rappels héroïques passent (8 873 contrôles).

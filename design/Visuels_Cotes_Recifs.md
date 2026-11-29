@@ -45,7 +45,7 @@ Le bandeau chevauche Entrée 1 sur 174 et 180, et effleure ou recouvre le bord d
 
 ## Pictogramme de la Brume marine en v0.274
 
-Proposition pour le prototype. Trois nappes horizontales identifient la Brume marine dans le bandeau. Elles sont dorées à l’annonce et bleu pâle quand la brume réduit l’or d’élimination. Les textes, la bordure et le compte à rebours reprennent la v0.274.
+Pictogrammes validés par le porteur pour le prototype le 29 novembre 2026 (bdd0bb32). Trois nappes horizontales identifient la Brume marine dans le bandeau. Elles sont dorées à l’annonce et bleu pâle quand la brume réduit l’or d’élimination. Les textes, la bordure et le compte à rebours reprennent la v0.274.
 
 [Avant-après à taille native](essais/bandeau_brume_v0274/Brume_bandeau_avant_apres.png) · [Littoral en combat](essais/bandeau_brume_v0274/Brume_littoral_en_combat.png) · [Rappel en Nécropole](essais/bandeau_brume_v0274/Brume_rappel_en_combat.png)
 
