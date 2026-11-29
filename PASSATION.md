@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Pictogrammes de l’Éboulement.** Pierre en chute à l’annonce et amas pendant le blocage. Contrôle sur deux cartes des mines et deux rappels héroïques. 84 captures v0.274, 9 721 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Transitions_Eboulement.md#pictogramme-de-léboulement-en-v0274).
+**29 novembre — Bandeau des Courants ascendants.** Proposition d’un remous ascendant dans les deux états et d’un libellé d’annonce héroïque raccourci. 92 captures en copie v0.274, dont le relais avec la Brume marine, et 8 873 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274).
+
+**29 novembre — Pictogrammes de l’Éboulement.** Pierre en chute à l’annonce et amas pendant le blocage. Contrôle sur deux cartes des mines et deux rappels héroïques. 84 captures v0.274, 9 721 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (85e49829), à brancher. [Comparatif](design/Visuels_Transitions_Eboulement.md#pictogramme-de-léboulement-en-v0274).
 
 **29 novembre — Pictogrammes du Drain d’âmes.** Un feu follet doré à l’annonce et violet sous l’effet. 72 captures v0.274 sur les missions 181, 194, 187 et 197, dont le relais avec la Brume marine, et 8 873 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (9d65a560), à brancher. [Comparatif](design/Visuels_Drain_Ames.md#pictogramme-du-drain-dâmes-en-v0274).
 

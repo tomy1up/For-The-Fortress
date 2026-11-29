@@ -23,7 +23,7 @@ Dans l’essai, `valley_view.gd::_draw_rockfall` sélectionne ces états avec l�
 
 ## Pictogramme de l’Éboulement en v0.274
 
-Proposition pour le prototype. Des pierres et des traits de chute signalent l’annonce. Un amas de trois blocs indique le blocage en cours. Le texte continue de donner le temps restant et l’entrée concernée.
+Pictogrammes validés par le porteur pour le prototype le 29 novembre 2026 (85e49829). Des pierres et des traits de chute signalent l’annonce. Un amas de trois blocs indique le blocage en cours. Le texte continue de donner le temps restant et l’entrée concernée.
 
 [Avant-après à taille native](essais/bandeau_eboulement_v0274/Eboulement_bandeau_avant_apres.png) · [Mission 134 en combat](essais/bandeau_eboulement_v0274/Eboulement_en_combat.png) · [Rappel sur le littoral](essais/bandeau_eboulement_v0274/Eboulement_rappel_en_combat.png)
 

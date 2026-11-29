@@ -39,3 +39,13 @@ Pour le branchement, regrouper séparément les remous de départ et d’arrivé
 L’essai active les deux vitesses du jeu sur une copie de la v0.274 à 60 images par seconde. Sur les sept ennemis de la mission 141, la levée est visible pendant 20 images à ×1 et 10 à ×2. L’ombre reste au sol et les appuis visuels reviennent sur la position du modèle à la fin du bond, après 0,34 s de combat. Le rappel de la mission 166 en Horde Héroïque affiche aussi son impulsion à ×2 sur cinq ennemis, pendant dix images.
 
 165 captures réparties entre ces trois lectures. Les suites des affixes et des rappels héroïques passent (3 598 contrôles). Le porteur a validé l’habillage et le regroupement pour le prototype le 29 novembre. Le branchement par Claude Code reste à faire.
+
+## Pictogramme des Courants ascendants en v0.274
+
+Un remous au sol prolongé d’une flèche vers le haut identifie l’affixe. Il est doré à l’annonce et vert pâle à l’impulsion. Sur le littoral, sa silhouette verticale se distingue des nappes horizontales de la Brume marine. Proposition à confirmer pour le prototype.
+
+[Avant-après à taille native et relais avec la Brume](essais/bandeau_courants_v0274/Courants_bandeau_avant_apres.png) · [Îles flottantes en combat](essais/bandeau_courants_v0274/Courants_en_combat.png) · [Rappel sur le littoral](essais/bandeau_courants_v0274/Courants_rappel_en_combat.png)
+
+Centrer le PNG de 24 × 24 px sur l’ancre du pictogramme du bandeau (20, 17). Avec l’identifiant `updraft`, utiliser `courants_warning_24.png` pour `warning` et `courants_active_24.png` pour `active`. L’annonce héroïque utilise « bond 1 case » dans l’essai, car « bond d’une case » est tronqué quand le préfixe « Rappel » est présent. La valeur et le pluriel viennent du nombre de cases de l’affixe. Seule l’annonce du rappel est raccourcie.
+
+92 captures en copie v0.274. Missions 141 Alliance et 156 Horde, puis rappels des missions 175 Alliance et 166 Horde. Sur la 175, les Courants sont actifs à 9,1 s, puis la Brume s’affiche en annonce à 11,5 s et en activité à 14,5 s. Les états, temps restants, étiquettes d’entrée et valeurs d’or concordent dans les comparaisons. Les différences dans le bandeau se limitent au pictogramme et au texte raccourci. Les suites des bandeaux, des affixes et des rappels héroïques passent (8 873 contrôles).

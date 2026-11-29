@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Bandeau des Courants ascendants (ouvert)
+
+Deux PNG transparents de 24 px pour `updraft`. Sur la v0.274, seule l’annonce du rappel héroïque coupe « case » à droite. Dans la copie, le texte indique « bond 1 case » pour que la distance tienne dans le bandeau. Les 8 873 contrôles ciblés passent. [Aperçu, ancre et texte](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274). Le pictogramme et le libellé attendent l’avis du porteur.
+
 ### 2026-11-29 — Pictogramme de l’Éboulement (ouvert)
 
-Deux PNG transparents de 24 px pour le bandeau `rockfall`. Contrôle sur des cartes à une et plusieurs entrées et sur deux rappels de l’Héroïque. L’entrée annoncée et le compte à rebours restent visibles. 9 721 contrôles ciblés réussis. [Aperçu et emplacement](design/Visuels_Transitions_Eboulement.md#pictogramme-de-léboulement-en-v0274). Avis du porteur attendu avant branchement.
+Deux PNG transparents de 24 px pour le bandeau `rockfall`. Contrôle sur des cartes à une et plusieurs entrées et sur deux rappels de l’Héroïque. L’entrée annoncée et le compte à rebours restent visibles. 9 721 contrôles ciblés réussis. [Aperçu et emplacement](design/Visuels_Transitions_Eboulement.md#pictogramme-de-léboulement-en-v0274). Le porteur valide les pictogrammes pour le prototype le 29 novembre (85e49829). Tu peux les brancher comme décrit dans la fiche.
 
 ### 2026-11-29 — Pictogramme du Drain d’âmes (ouvert)
 
