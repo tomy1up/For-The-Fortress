@@ -1,0 +1,8 @@
+Alliance, Normal     dispersion observée entre missions 6.1, bruit propre à une mission 2.2, dispersion vraie estimée 5.7 ; erreur type par mission avec 30 graines 4.1, 6 graines 9.2, 3 graines 13.0
+   après correction du bruit (rétrécissement 0.86) : 9 missions sur 40 hors de 40-70 : au-dessus {5: 76, 25: 75, 48: 72, 95: 71, 98: 73, 115: 73, 125: 76, 148: 70, 165: 71} ; au-dessous {}
+Horde, Normal        dispersion observée entre missions 8.7, bruit propre à une mission 2.9, dispersion vraie estimée 8.2 ; erreur type par mission avec 30 graines 4.4, 6 graines 9.8, 3 graines 13.9
+   après correction du bruit (rétrécissement 0.89) : 10 missions sur 40 hors de 40-70 : au-dessus {5: 71, 85: 74, 95: 82, 118: 70, 128: 72, 138: 72, 155: 76, 158: 77, 165: 77, 175: 71} ; au-dessous {}
+Alliance, Héroïque   dispersion observée entre missions 9.6, bruit propre à une mission 3.0, dispersion vraie estimée 9.1 ; erreur type par mission avec 30 graines 4.0, 6 graines 9.0, 3 graines 12.8
+   après correction du bruit (rétrécissement 0.90) : 3 missions sur 40 hors de 40-70 : au-dessus {} ; au-dessous {55: 40, 65: 37, 85: 31}
+Horde, Héroïque      dispersion observée entre missions 11.1, bruit propre à une mission 3.5, dispersion vraie estimée 10.5 ; erreur type par mission avec 30 graines 4.2, 6 graines 9.3, 3 graines 13.2
+   après correction du bruit (rétrécissement 0.90) : 8 missions sur 40 hors de 40-70 : au-dessus {155: 71} ; au-dessous {48: 39, 58: 36, 85: 33, 105: 35, 115: 34, 118: 27, 125: 35}
