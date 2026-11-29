@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**29 novembre — Lame du Seigneur de guerre.** Quatre dessins et trois intermédiaires proposés pour corriger le dédoublement autour de 0,20 s dans la frappe v0.274. Les 113 autres cellules sont identiques. Validateur à zéro problème et 313 contrôles ciblés réussis. Avis du porteur attendu. [GIF et planche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274).
+**29 novembre — Espacement des onglets de difficulté.** Proposition de déplacer les trois emblèmes de 4 px à gauche en copie v0.274. Dix captures sur cinq états et 6 319 contrôles ciblés réussis. Avis du porteur attendu sur ce réglage. [Avant-après](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
+
+**29 novembre — Lame du Seigneur de guerre.** Quatre dessins et trois intermédiaires proposés pour corriger le dédoublement autour de 0,20 s dans la frappe v0.274. Les 113 autres cellules sont identiques. Validateur à zéro problème et 313 contrôles ciblés réussis. Validé par le porteur pour le prototype le 29 novembre (16b15e4d), à brancher. [GIF et planche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274).
 
 **29 novembre — Courants ascendants.** Comparaison en copie v0.273 et regroupement des remous proches proposé. 168 captures, validateur sans problème et 3 865 contrôles ciblés. Contrôle supplémentaire en v0.274 à vitesse ×1 et ×2 (165 captures, 3 598 contrôles). Validé par le porteur pour le prototype le 29 novembre, à brancher. [Fiche et GIF](design/Visuels_Courants_Ascendants.md#contrôle-des-remous-regroupés-en-v0273).
 

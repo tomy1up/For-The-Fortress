@@ -148,4 +148,4 @@ Correction proposée à la suite du dédoublement de la lame relevé par Claude 
 
 [GIF avant-après en combat](essais/seigneur_lame_v0274/Seigneur_lame_en_combat.gif) · [Capture à taille native et agrandie](essais/seigneur_lame_v0274/Seigneur_lame_avant_apres.png) · [Planche](essais/seigneur_lame_v0274/attack.png) · [Dessins sources](essais/seigneur_lame_v0274/source.png)
 
-Essai sur copie v0.274, par captures d’instants de combat sur la mission 171 en Héroïque, depuis E6 vers la gauche et E4 vers la droite. Validateur à zéro problème sur 89 dossiers. Les suites d’animation et d’unités héroïques passent (313 contrôles), ainsi que les 480 vérifications de contours. Le porteur donnera son avis sur le nouveau raccord avant intégration.
+Essai sur copie v0.274, par captures d’instants de combat sur la mission 171 en Héroïque, depuis E6 vers la gauche et E4 vers la droite. Validateur à zéro problème sur 89 dossiers. Les suites d’animation et d’unités héroïques passent (313 contrôles), ainsi que les 480 vérifications de contours. Le porteur valide ce raccord pour le prototype le 29 novembre 2026 (16b15e4d). Claude Code peut remplacer uniquement la planche `attack.png`.

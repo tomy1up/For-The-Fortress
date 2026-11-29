@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-29 — Espacement des emblèmes de difficulté (ouvert)
+
+Proposition en réponse au laurier trop proche du libellé. Sur une copie v0.274, déplacer le centre horizontal de chaque emblème de 4 px vers la gauche. Dans la ligne `difficulty_icons.append(picture(...))`, la position relative passe de `Vector2(10,9)` à `Vector2(6,9)`. Les captures et les états de progression concordent. Trois suites passent (6 319 contrôles). Le changement de disposition attend l’avis du porteur. [Comparaison](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
+
 ### 2026-11-29 — Dédoublement de la lame du Seigneur de guerre (ouvert)
 
-Correction proposée sur sept poses au début de l’armé en v0.274. Les 113 cellules restantes sont identiques pixel pour pixel. La planche et le comparatif en combat sont dans [la fiche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274). Attendre l’avis du porteur avant de remplacer la planche de frappe.
+Correction proposée sur sept poses au début de l’armé en v0.274. Les 113 cellules restantes sont identiques pixel pour pixel. La planche et le comparatif en combat sont dans [la fiche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274). Validé pour le prototype le 29 novembre. Reprendre uniquement `design/essais/seigneur_lame_v0274/attack.png` du commit `16b15e4d` à l’emplacement de la planche de frappe actuelle et conserver ses réglages d’import et de lecture.
 
 ### 2026-11-29 — Courants ascendants vérifiés à ×1 et ×2 en v0.274 (ouvert)
 
