@@ -109,7 +109,7 @@ Produits avec l’outil d’image intégré.
 
 ## Cri de guerre et alliés renforcés
 
-Proposition en attente de validation du porteur. Le Seigneur garde les deux mains sur son arme et lève la tête pour rugir. Deux ondulations cuivrées au sol indiquent l’origine et la portée. Deux petits chevrons montent aux côtés des alliés renforcés. Sur la mission 171 en Héroïque, le Seigneur en E3 renforce le troll en E5 (2 cases). Le gobelin en E6 (4,47 cases) reste hors du rayon de 4,2 cases. Le modèle confirme +20 % en dégâts et cadence sur E5 et zéro sur E6.
+Visuel approuvé par le porteur le 29 novembre 2026 (lot 01c05806). Le Seigneur garde les deux mains sur son arme et lève la tête pour rugir. Deux ondulations cuivrées au sol indiquent l’origine et la portée. Deux petits chevrons montent aux côtés des alliés renforcés. Sur la mission 171 en Héroïque, le Seigneur en E3 renforce le troll en E5 (2 cases). Le gobelin en E6 (4,47 cases) reste hors du rayon de 4,2 cases. Le modèle confirme +20 % en dégâts et cadence sur E5 et zéro sur E6.
 
 [GIF à taille native et agrandi ×2](essais/seigneur_cri_v0270/Seigneur_cri_de_guerre.gif) · [Planche de 120 cellules](essais/seigneur_cri_v0270/cri_120.png) · [Six poses sources](essais/seigneur_cri_v0270/source.png).
 
