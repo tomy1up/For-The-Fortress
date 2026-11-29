@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-29 — Onglets de difficulté proposés (ouvert)
+### 2026-11-29 — Raccord de la frappe du Seigneur de guerre proposé (ouvert)
 
-Quatre PNG dans design/essais/onglets_difficulte_v0272/ et laurier de 16 px déjà validé pour l’Héroïque. L’habillage attend l’avis du porteur. Garder les onglets consultables et déduire les états de difficulty_open et difficulty_playable. [Fiche et captures](design/Visuels_Onglets_Difficulte.md).
+Le lot v0.272 raccorde l’attaque à la pose zéro de la garde actuelle. Le contact et le départ de l’étincelle restent aux instants précédemment validés. Utiliser les mipmaps comme sur la garde. Lot encore en attente d’avis du porteur. [Planche, timings et GIF](design/Visuels_Seigneur_de_guerre.md#raccord-de-la-frappe-au-sol-à-la-garde-animée).
+
+### 2026-11-29 — Onglets de difficulté validés pour le prototype (ouvert)
+
+Quatre PNG dans design/essais/onglets_difficulte_v0272/ et laurier de 16 px déjà validé pour l’Héroïque. Le porteur valide le lot f408da3d pour le prototype le 29 novembre 2026. À brancher. Garder les onglets consultables et déduire les états de difficulty_open et difficulty_playable. [Fiche et captures](design/Visuels_Onglets_Difficulte.md).
 
 ### 2026-11-29 — Habillage de la fiche Héroïque validé pour le prototype (ouvert)
 

@@ -1,6 +1,6 @@
 # Habillage des onglets de difficulté
 
-Proposition en attente d’avis du porteur. Un bouclier identifie le Normal, le laurier validé identifie l’Héroïque et une gemme violette identifie le Mythique. Un trait sous le libellé indique l’onglet sélectionné. Un cadenas indique une difficulté à débloquer et un sablier indique que son prérequis est rempli mais que le mode est encore en préparation. Garder ces onglets consultables, pour que le joueur puisse lire le prérequis ou l’état du mode.
+Habillage validé par le porteur pour le prototype le 29 novembre 2026 (lot f408da3d). Un bouclier identifie le Normal, le laurier validé identifie l’Héroïque et une gemme violette identifie le Mythique. Un trait sous le libellé indique l’onglet sélectionné. Un cadenas indique une difficulté à débloquer et un sablier indique que son prérequis est rempli mais que le mode est encore en préparation. Garder ces onglets consultables, pour que le joueur puisse lire le prérequis ou l’état du mode.
 
 [Comparaison à taille native](essais/onglets_difficulte_v0272/Onglets_difficulte_comparaison.png) · [Écran complet, Mythique en préparation](essais/onglets_difficulte_v0272/Campagne_mythique_en_preparation.png)
 
