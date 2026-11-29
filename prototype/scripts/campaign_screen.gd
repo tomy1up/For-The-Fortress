@@ -77,23 +77,23 @@ class TerrainPreview extends Control:
 	func _background() -> StyleBoxFlat:
 		var box := StyleBoxFlat.new();box.bg_color = Color("0c1d17");box.set_corner_radius_all(6);return box
 
-## Laurier d'un chapitre héroïque terminé (v0.269, choix du porteur du 28 novembre 2026) : deux branches dorées, dessinées par le code en attendant l'icône de Codex.
-class LaurelBadge extends Control:
-	func _draw() -> void:
-		var gold := Color("e5c779")
-		var center: Vector2 = size/2.0+Vector2(0,1)
-		var radius: float = minf(size.x,size.y)*0.40
-		draw_arc(center,radius,PI*0.62,PI*1.38,12,gold,1.4,true)
-		draw_arc(center,radius,-PI*0.38,PI*0.38,12,gold,1.4,true)
-		for step in range(4):
-			var t: float = 0.70+0.22*step
-			for angle in [PI*t,PI*(1.0-t)]:
-				var point: Vector2 = center+Vector2(cos(angle),sin(angle))*radius
-				var outward: Vector2 = (point-center).normalized()
-				var tangent: Vector2 = Vector2(-outward.y,outward.x)*(1.0 if angle > PI*0.5 and angle < PI*1.5 else -1.0)
-				var tip: Vector2 = point+outward*2.2-tangent*2.6
-				draw_colored_polygon(PackedVector2Array([point-tangent*1.2,tip,point+outward*0.6+tangent*1.0]),gold)
-		draw_circle(center+Vector2(0,radius),1.6,gold,true,-1,true)
+## Laurier d'un chapitre héroïque terminé (v0.269, choix du porteur du 28 novembre 2026) : dessin de Codex (lot a5b137fc, validé par le porteur le 29 novembre 2026), à sa taille native.
+const LAUREL_16 := preload("res://assets/ui/campaign/laurier_heroique_16.png")
+const LAUREL_20 := preload("res://assets/ui/campaign/laurier_heroique_20.png")
+## Onglets de difficulté (lot Codex f408da3d, validé par le porteur le 29 novembre 2026) : emblème, trait de l'onglet actif, cadenas (à débloquer) ou sablier (ouvert, en préparation).
+const DIFFICULTY_ICONS: Array[Texture2D] = [preload("res://assets/ui/campaign/normal_16.png"),LAUREL_16,preload("res://assets/ui/campaign/mythique_16.png")]
+const LOCK_ICON := preload("res://assets/ui/campaign/cadenas_12.png")
+const HOURGLASS_ICON := preload("res://assets/ui/campaign/sablier_12.png")
+const DIFFICULTY_ACCENTS: Array[Color] = [Color("b8cca3"),Color("f4bf7e"),Color("c8addd")]
+const DIFFICULTY_FILLS: Array[Color] = [Color("263e31"),Color("383021"),Color("30283a")]
+
+static func picture(parent: Control, texture: Texture2D, place: Vector2) -> TextureRect:
+	var icon := TextureRect.new();icon.texture = texture;icon.position = place;icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR;parent.add_child(icon);return icon
+
+static func stripe(parent: Control, area: Rect2, tone: Color) -> ColorRect:
+	var band := ColorRect.new();band.color = tone;band.position = area.position;band.size = area.size
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE;parent.add_child(band);return band
 
 class PathDrawing extends Control:
 	var points: Array[Vector2] = []
@@ -126,6 +126,7 @@ class MissionNode extends Button:
 
 var scout: ColorRect
 ## Encart « Héroïque · chapitre N » (v0.267, choix du porteur du 28 novembre 2026) : à droite du chemin des missions, dans l'onglet Héroïque seulement.
+## Habillage de Codex (lot 66db8930, validé par le porteur le 29 novembre 2026) : la hauteur suit le contenu du chapitre.
 var heroic_box: Panel
 var heroic_title: Label
 var heroic_laurel: Control # laurier de l'encart quand le chapitre héroïque est terminé (v0.269)
@@ -134,6 +135,9 @@ var heroic_traits_label: Label
 var heroic_icons: Array[TextureRect] = []
 var heroic_bonus_label: Label
 var heroic_news: Label
+var heroic_separator: ColorRect
+var heroic_news_back: ColorRect
+var heroic_news_heading: Label
 var heroic_button: Button
 var overview: ColorRect
 var scout_button: Button
@@ -148,6 +152,9 @@ var status: Dictionary = {}
 var difficulty: int = 0
 var statuses: Array = []
 var difficulty_buttons: Array[Button] = []
+var difficulty_icons: Array[TextureRect] = []
+var difficulty_states: Array[TextureRect] = [] # cadenas ou sablier
+var difficulty_marks: Array[ColorRect] = [] # trait de l'onglet affiché
 var overlay_blocked: bool = false
 var heading: Label
 var progress_label: Label
@@ -204,7 +211,11 @@ func _ready() -> void:
 	color = Color("080f0c");set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	heading = label_at(self,"Campagne",Rect2(32,20,830,40),28)
 	for index in range(Catalogue.DIFFICULTY_NAMES.size()):
-		difficulty_buttons.append(button_at(Catalogue.DIFFICULTY_NAMES[index],Rect2(470+index*112,24,104,32),_difficulty.bind(index)))
+		var tab: Button = button_at(Catalogue.DIFFICULTY_NAMES[index],Rect2(454+index*123,24,116,34),_difficulty.bind(index))
+		tab.add_theme_font_size_override("font_size",14);difficulty_buttons.append(tab)
+		difficulty_icons.append(picture(tab,DIFFICULTY_ICONS[index],Vector2(10,9)))
+		difficulty_states.append(picture(tab,LOCK_ICON,Vector2(96,10)))
+		difficulty_marks.append(stripe(tab,Rect2(10,30,96,2),DIFFICULTY_ACCENTS[index]))
 	progress_label = label_at(self,"",Rect2(32,68,830,28),16,Color("aabeb0"))
 	balance = label_at(self,"",Rect2(900,28,348,28),16,Color("e5c779"))
 	points_label = label_at(self,"",Rect2(900,68,348,28),14,Color("aabeb0"))
@@ -217,8 +228,7 @@ func _ready() -> void:
 		var button := Button.new();button.custom_minimum_size = Vector2(172,34);button.add_theme_font_size_override("font_size",14)
 		style(button,Color("142f24"),Color("394e40"));button.pressed.connect(_chapter.bind(number))
 		list.add_child(button);chapter_buttons.append(button)
-		var laurel := LaurelBadge.new();laurel.position = Vector2(153,9);laurel.size = Vector2(16,16);laurel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		laurel.visible = false;button.add_child(laurel);chapter_laurels.append(laurel)
+		var laurel: TextureRect = picture(button,LAUREL_16,Vector2(153,9));laurel.visible = false;chapter_laurels.append(laurel)
 	chapter_label = label_at(self,"",Rect2(292,132,508,32),22)
 	label_at(self,"✓ Réussie · Cadenas : verrouillée · Pointillés : à venir",Rect2(292,170,508,22),12,Color("aabeb0"))
 	path_drawing = PathDrawing.new();path_drawing.position = Vector2(292,200);path_drawing.size = Vector2(508,478)
@@ -246,17 +256,21 @@ func _ready() -> void:
 	scout_button = button_at("Voir les ennemis",Rect2(1080,134,148,30),_scout)
 	scout = Scout.new();add_child(scout);scout.closed.connect(_scout_closed)
 	heroic_box = Panel.new();heroic_box.position = Vector2(616,204);heroic_box.size = Vector2(200,300);heroic_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var heroic_style := StyleBoxFlat.new();heroic_style.bg_color = Color("142f24");heroic_style.border_color = Color("6b5a35");heroic_style.set_border_width_all(1);heroic_style.set_corner_radius_all(8)
+	var heroic_style := StyleBoxFlat.new();heroic_style.bg_color = Color("132820");heroic_style.border_color = Color("78613d");heroic_style.set_border_width_all(1);heroic_style.border_width_top = 2;heroic_style.set_corner_radius_all(8)
 	heroic_box.add_theme_stylebox_override("panel",heroic_style);add_child(heroic_box)
-	heroic_title = label_at(self,"",Rect2(628,212,180,22),15,Color("f2a65a"))
-	heroic_laurel = LaurelBadge.new();heroic_laurel.position = Vector2(792,211);heroic_laurel.size = Vector2(20,20);heroic_laurel.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(heroic_laurel)
-	heroic_traits_label = label_at(self,"Champions possibles",Rect2(628,238,180,18),12,Color("aabeb0"))
+	heroic_title = label_at(self,"",Rect2(628,219,180,22),15,Color("f8cb88"))
+	heroic_laurel = picture(self,LAUREL_20,Vector2(792,219))
+	heroic_traits_label = label_at(self,"Champions possibles",Rect2(628,248,180,18),12,Color("e1e6d4"))
 	for index in range(Champions.TRAITS.size()):
-		var icon := TextureRect.new();icon.position = Vector2(628+(index%6)*28,258+(index/6)*28);icon.size = Vector2(22,22)
+		var icon := TextureRect.new();icon.position = Vector2(628+(index%6)*28,272+(index/6)*27);icon.size = Vector2(22,22)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE;icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST;add_child(icon);heroic_icons.append(icon)
+	heroic_separator = stripe(self,Rect2(628,300,176,1),Color("574d34"))
 	heroic_bonus_label = label_at(self,"",Rect2(628,316,180,18),12,Color("aabeb0"))
-	heroic_news = label_at(self,"",Rect2(628,338,180,120),12,Color("e5c779"))
+	heroic_news_back = stripe(self,Rect2(628,338,176,80),Color("242c22"))
+	heroic_news_heading = label_at(self,"Nouveautés du chapitre",Rect2(636,344,160,19),13,Color("fad28f"))
+	heroic_news = label_at(self,"",Rect2(636,366,160,1),12,Color("f1ead4"))
 	heroic_button = button_at("Voir le détail",Rect2(628,462,176,30),_heroic_detail);heroic_button.add_theme_font_size_override("font_size",14)
+	move_child(scout,-1) # au-dessus de l'encart Héroïque, créé après lui (l'encart cachait la liste des ennemis)
 	overview = Overview.new();add_child(overview);overview.closed.connect(_overview_closed)
 	hide()
 
@@ -348,9 +362,15 @@ func refresh() -> void:
 	heading.text = "Campagne · "+camp
 	for index in range(difficulty_buttons.size()):
 		var open: bool = not statuses.is_empty() and Catalogue.difficulty_open(index,statuses)
-		style(difficulty_buttons[index],Color("254434") if index == difficulty else Color("142f24") if open else Color("101a15"),Color("d8c481") if index == difficulty else Color("394e40"))
-		difficulty_buttons[index].add_theme_color_override("font_color",Color("e0dbbf") if open else Color("7d8c80"))
-		difficulty_buttons[index].tooltip_text = "Ouvert" if open else "Réussir les 100 premières missions en %s" % Catalogue.DIFFICULTY_NAMES[index-1]
+		var active: bool = index == difficulty
+		var ready: bool = open and Catalogue.difficulty_playable(index)
+		style(difficulty_buttons[index],DIFFICULTY_FILLS[index] if active else Color("172b23") if ready else Color("141e19"),DIFFICULTY_ACCENTS[index] if active else Color("41564a"))
+		difficulty_buttons[index].add_theme_color_override("font_color",Color("ede7d3") if ready or active else Color("a8b4a8"))
+		difficulty_icons[index].modulate = Color.WHITE if ready or active else Color(0.74,0.76,0.71)
+		difficulty_marks[index].visible = active
+		difficulty_states[index].visible = not ready and not status.is_empty()
+		difficulty_states[index].texture = HOURGLASS_ICON if open else LOCK_ICON
+		difficulty_buttons[index].tooltip_text = "Progression indisponible" if status.is_empty() else "Ouvert" if ready else "En préparation" if open else "Réussir les 100 premières missions en %s" % Catalogue.DIFFICULTY_NAMES[index-1]
 	if status.is_empty():
 		progress_label.text = "Progression à vérifier";balance.text = "PO et XP : indisponibles";points_label.text = ""
 		infinite_label.text = "Progression indisponible."
@@ -543,7 +563,7 @@ func heroic_chapters_done() -> int:
 ## Encart de l'onglet Héroïque : pictogrammes des traits possibles, nombre de bonus héroïques débloqués, nouveautés du chapitre.
 func _refresh_heroic_box() -> void:
 	var heroic: bool = difficulty == Catalogue.HEROIC
-	for control in [heroic_box,heroic_title,heroic_traits_label,heroic_bonus_label,heroic_news,heroic_button]: control.visible = heroic
+	for control in [heroic_box,heroic_title,heroic_traits_label,heroic_bonus_label,heroic_news,heroic_button,heroic_separator,heroic_news_back,heroic_news_heading]: control.visible = heroic
 	heroic_laurel.visible = heroic and heroic_chapter_done(chapter)
 	var traits: Array[String] = Champions.traits_for(chapter)
 	for index in range(heroic_icons.size()):
@@ -554,7 +574,7 @@ func _refresh_heroic_box() -> void:
 	if not heroic: return
 	heroic_title.text = "Héroïque · chapitre %d" % chapter
 	var unlocked: int = Campaign.heroic_bonuses_for(chapter).size()
-	heroic_bonus_label.text = "Bonus héroïques : %d sur %d" % [unlocked,Campaign.HEROIC_COUNT]
+	heroic_bonus_label.text = "%d/%d bonus héroïques" % [unlocked,Campaign.HEROIC_COUNT]
 	var lines: Array[String] = []
 	if heroic_chapter_done(chapter): lines.append("Chapitre terminé : laurier obtenu.")
 	for id in Overview.new_traits(chapter): lines.append("Nouveau trait : %s" % Champions.NAMES[id])
@@ -563,7 +583,23 @@ func _refresh_heroic_box() -> void:
 	if chapter == Catalogue.CHAPTER_COUNT: # récompense de fin d'Héroïque (v0.269)
 		var hero: Dictionary = ShopCatalogue.heroic_unit_for(faction)
 		lines.append(("Unité héroïque débloquée : %s." if profile != null and profile.heroic_unit_unlocked(faction) else "Les 20 chapitres débloquent l'unité héroïque : %s.") % hero.get("name",""))
-	heroic_news.text = "\n".join(lines) if not lines.is_empty() else "Pas de nouveauté dans ce chapitre."
+	heroic_news.text = "\n".join(lines.map(func(line: String) -> String: return "• "+line)) if not lines.is_empty() else "Aucune nouveauté."
+	_layout_heroic_box(traits.size())
+
+## Hauteurs de l'encart : séparateur et compteur sous la dernière rangée de traits, bloc des nouveautés ajusté à son texte, bouton puis pied à 12 px.
+func _layout_heroic_box(trait_count: int) -> void:
+	var line: float = 272.0+27.0*ceili(trait_count/6.0)+1.0
+	heroic_separator.position.y = line
+	heroic_bonus_label.position.y = line+7.0
+	var top: float = line+36.0
+	heroic_news_back.position.y = top
+	heroic_news_heading.position.y = top+6.0
+	heroic_news.position.y = top+28.0
+	heroic_news.size = Vector2(160,1)
+	var bottom: float = heroic_news.position.y+heroic_news.get_minimum_size().y+8.0
+	heroic_news_back.size.y = bottom-top
+	heroic_button.position.y = bottom+12.0
+	heroic_box.size.y = heroic_button.position.y+heroic_button.size.y+12.0-heroic_box.position.y
 
 func _heroic_detail() -> void:
 	if overlay_blocked or not visible or difficulty != Catalogue.HEROIC: return

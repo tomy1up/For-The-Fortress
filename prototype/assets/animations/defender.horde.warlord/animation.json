@@ -17,6 +17,28 @@
       ],
       "fps": 30,
       "mode": "time"
+    },
+    "attack": {
+      "file": "attack.png",
+      "frames": 120,
+      "columns": 12,
+      "frame_size": [
+        224,
+        230
+      ],
+      "mode": "event",
+      "duration": 1.32
+    },
+    "cry": {
+      "file": "cry.png",
+      "frames": 120,
+      "columns": 12,
+      "frame_size": [
+        224,
+        230
+      ],
+      "mode": "event",
+      "duration": 1.2
     }
   }
 }

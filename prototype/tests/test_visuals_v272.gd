@@ -118,12 +118,12 @@ func verify_golem_birth() -> void:
 		if delay > 0.0: check(absf(view.display_distance(embers[0])-fall) < 0.001,"Avant l'éclatement visible, la Braise reste au point de chute du Golem")
 		m.advance(delay+0.10)
 		var offsets: Array = embers.map(func(e): return view.ember_offset(e,view.ember_birth(e)))
-		check(offsets[0].x*offsets[1].x < 0.0 and absf(offsets[0].x) >= 7.0 and absf(offsets[0].x) <= 13.0 and offsets[0].y <= 0.0 and offsets[0].y >= -5.0,"Les deux Braises s'écartent en sens opposés, de 7 à 13 px")
+		check(offsets[0].x*offsets[1].x < 0.0 and absf(offsets[0].x) >= 11.0 and absf(offsets[0].x) <= 14.0 and offsets[0].y <= 0.0 and offsets[0].y >= -5.0,"Les deux Braises s'écartent en sens opposés, de 11 à 14 px (v0.274)")
 		check(view.display_distance(embers[0]) <= float(embers[0].distance)+0.001 and view.display_distance(embers[0]) >= fall-0.001,"Affichage entre le point de chute et la position du modèle")
 		m.advance(0.40)
 		check(view.ember_birth(embers[0]).is_empty() and view.ember_offset(embers[0],{}) == Vector2.ZERO and is_equal_approx(view.display_distance(embers[0]),float(embers[0].distance)),"Après 0,38 s, la Braise est à sa position de combat")
 		view.free()
-	check(View.ember_spread(-0.01) == Vector2.ZERO and View.ember_spread(0.38) == Vector2.ZERO and is_equal_approx(View.ember_spread(0.0).x,7.0) and View.ember_spread(0.379).length() < 0.2,"Écart continu, nul à la fin")
+	check(View.ember_spread(-0.01) == Vector2.ZERO and View.ember_spread(0.38) == Vector2.ZERO and is_equal_approx(View.ember_spread(0.0).x,11.0) and View.ember_spread(0.379).length() < 0.2,"Écart continu, nul à la fin")
 	var plain := Model.make_enemy(3,15,0.0,0,100)
 	var idle := View.new();idle.model = Model.new();check(idle.ember_birth(plain).is_empty() and idle.display_distance(plain) == float(plain.distance),"Une Braise sans Golem n'est pas décalée");idle.free()
 	# Rendu seulement : même combat avec ou sans le repère de naissance.
@@ -141,7 +141,7 @@ func verify_eliminations() -> void:
 	check(View.GOLEM_FADE == 0.10 and View.GOLEM_BURST_SCALE == 0.92,"Golem : effacement en 0,10 s, éclatement à 0,92")
 
 func verify_paladin() -> void:
-	check(is_equal_approx(float(View.LAUNCH_DELAYS[48]),0.46) and View.projectile_flight(48) == 0.17 and View.projectile_flight(0) == View.PROJECTILE_FLIGHT and View.projectile_flight(49) == View.PROJECTILE_FLIGHT,"Éclat : lâcher à 0,46 s, vol de 0,17 s ; autres vols inchangés")
+	check(is_equal_approx(float(View.LAUNCH_DELAYS[48]),0.46) and View.projectile_flight(48) == 0.17 and View.projectile_flight(0) == View.PROJECTILE_FLIGHT and View.projectile_flight(45) == View.PROJECTILE_FLIGHT,"Éclat : lâcher à 0,46 s, vol de 0,17 s ; autres vols inchangés")
 	check(is_equal_approx(View.damage_landing_delay({"source_type":48,"component":"direct"}),0.63),"Dégâts affichés à 0,63 s")
 	var spec: Dictionary = Library.spec_for("defender.alliance.paladin")
 	check(not spec.is_empty() and spec.animations.has("idle") and is_equal_approx(float(spec.animations.attack.duration),1.08) and int(spec.animations.attack.frames) == 64,"Paladin : garde et trois vues de 64 images sur 1,08 s")
@@ -155,19 +155,17 @@ func verify_paladin() -> void:
 	var m := arena(14);m.advance(3.0);var view := View.new();view.model = m
 	var shot := {"type":48,"from":from,"to":m.enemy_position(m.enemies[0]),"slot":0,"time":m.elapsed,"target_id":m.enemies[0].id}
 	var expected: Vector2 = View.project(m.position_at(m.distance_at(m.enemies[0],m.elapsed+0.63),m.enemy_route_points(m.enemies[0]),m.enemy_route_length(m.enemies[0])))
-	check(view.paladin_aim(shot).is_equal_approx(expected) and view.with_arm(shot).aim.is_equal_approx(expected) and not shot.has("aim"),"Cible vivante : position prévue à l'arrivée, sans toucher au tir du modèle")
+	check(view.arrival_point(shot).is_equal_approx(expected) and view.with_arm(shot).aim.is_equal_approx(expected) and not shot.has("aim"),"Cible vivante : position prévue à l'arrivée, sans toucher au tir du modèle")
 	m.enemies[0].slow_start = m.elapsed;m.enemies[0].slow_until = m.elapsed+1.5;m.shots.append(shot)
 	check(view.paladin_slow_pending(m.enemies[0]),"Ralentissement affiché seulement à l'arrivée")
 	m.enemies[0].slow_start = m.elapsed-0.5
 	check(not view.paladin_slow_pending(m.enemies[0]),"Un ralentissement déjà en cours reste affiché")
 	var fallen: int = m.enemies[0].id;var point: Vector2 = View.project(m.enemy_position(m.enemies[0]))
 	m._apply_damage({fallen:99999.0})
-	check(view.paladin_aim(shot).is_equal_approx(point),"Cible éliminée : l'éclat vise le point de sa chute")
-	check(view.paladin_aim({"type":48,"from":from,"to":Vector2(3,3),"time":0.0,"target_id":-7}).is_equal_approx(View.project(Vector2(3,3))),"Cible inconnue : impact du modèle")
+	check(view.arrival_point(shot).is_equal_approx(point),"Cible éliminée : l'éclat vise le point de sa chute")
+	check(view.arrival_point({"type":48,"from":from,"to":Vector2(3,3),"time":0.0,"target_id":-7}).is_equal_approx(View.project(Vector2(3,3))),"Cible inconnue : impact du modèle")
 	view.free()
-	var guard: Dictionary = Library.spec_for("defender.horde.warlord")
-	check(not guard.is_empty() and guard.animations.has("idle") and not guard.animations.has("attack"),"Seigneur de guerre : garde seule, frappe et cri pas encore prêts")
-	check(Library.defender_state(guard,{"attack_age":0.1,"pulse":0.8}) == "idle","Sans planche de frappe, la garde reste jouée")
+	check(Library.has_animation("defender.horde.warlord","idle"),"Seigneur de guerre : garde (frappe et cri en v0.274, test_visuals_v274.gd)")
 
 func verify_drawing() -> void:
 	for type in [14,16,17,18]:

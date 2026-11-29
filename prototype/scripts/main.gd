@@ -159,6 +159,10 @@ var bonus_names: Array[Label] = []
 var bonus_descriptions: Array[Label] = []
 var bonus_buttons: Array[Button] = []
 var bonus_cards: Array[Panel] = []
+## Cadre ambre des cartes héroïques (lot Codex fe3b26f3, validé par le porteur le 29 novembre 2026) ; la fiche de détails et les autres raretés gardent leur fond.
+const HEROIC_CARD_FRAME := preload("res://assets/ui/campaign/cadre_bonus_heroique.png")
+var bonus_card_style: StyleBox
+var heroic_card_style: StyleBoxTexture
 var bonus_rarity_labels: Array[Label] = [] # Rareté des bonus rares et épiques (règles v0.233)
 var bonus_reroll: Button # Relance gratuite des trois offres, une par partie (règles v0.233)
 var bonus_effects: Array[Label] = []
@@ -3089,9 +3093,11 @@ func _build_bonus_selector(screen: Control) -> void:
 	bonus_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# Huit emplacements : trois offres au choix, jusqu'à sept bonus acquis (quatre choix par partie depuis la v0.232, plus deux choix héroïques en Héroïque depuis la v0.261,
 	# trois à partir du chapitre 11 depuis la v0.264).
+	heroic_card_style = StyleBoxTexture.new();heroic_card_style.texture = HEROIC_CARD_FRAME;heroic_card_style.set_texture_margin_all(24.0)
 	for index in range(BONUS_SLOTS):
 		var x: int = 28+index*348
 		bonus_cards.append(_panel(panel,Rect2(x,126,328,464)))
+		if index == 0: bonus_card_style = bonus_cards[0].get_theme_stylebox("panel")
 		bonus_names.append(_label(panel,"",Vector2(x,148),Vector2(328,54),18,Color("e0dbbf")))
 		bonus_rarity_labels.append(_label(panel,"",Vector2(x+210,130),Vector2(100,18),13,Color("8fb8e8")))
 		bonus_rarity_labels[-1].horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -3165,6 +3171,21 @@ func _choose_bonus(index: int) -> void:
 	_update_interface()
 	map_view.queue_redraw()
 
+var _bonus_label_sizes: Dictionary = {}
+
+## Plus grande taille de police, jusqu'à `base`, pour que le texte de la carte tienne dans `height` (v0.274 : un effet de trois lignes recouvrait les bénéficiaires).
+func _fit_bonus_label(label: Label, base: int, height: int) -> void:
+	var key: String = "%s|%d|%d|%d" % [label.text,base,int(label.size.x),height]
+	if _bonus_label_sizes.has(key):
+		label.add_theme_font_size_override("font_size",_bonus_label_sizes[key])
+		return
+	var size: int = base
+	label.add_theme_font_size_override("font_size",size)
+	while size > 12 and label.get_line_count()*label.get_line_height() > height:
+		size -= 1
+		label.add_theme_font_size_override("font_size",size)
+	_bonus_label_sizes[key] = size
+
 func _update_bonus_panel() -> void:
 	var choosing: bool = model.phase == "bonus"
 	bonus_panel.visible = choosing or overview_open
@@ -3207,6 +3228,8 @@ func _update_bonus_panel() -> void:
 		bonus_names[index].size = Vector2(inner,56)
 		bonus_names[index].add_theme_font_size_override("font_size",17 if four_columns else 20) # cartes étroites : un nom long tient sur une ligne
 		var rarity: String = Model.Campaign.bonus_rarity(entries[index]) if index < entries.size() else ""
+		var card_style: StyleBox = heroic_card_style if rarity == "heroic" else bonus_card_style
+		if bonus_cards[index].get_theme_stylebox("panel") != card_style: bonus_cards[index].add_theme_stylebox_override("panel",card_style)
 		bonus_names[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
 		bonus_rarity_labels[index].visible = listed and rarity in ["rare","epic","heroic"]
 		bonus_rarity_labels[index].text = {"rare":"Rare","epic":"Épique","heroic":"Héroïque"}.get(rarity,"")
@@ -3215,7 +3238,6 @@ func _update_bonus_panel() -> void:
 		bonus_effects[index].visible = listed
 		bonus_effects[index].position = Vector2(x+18,(218 if choosing else 200 if two_rows else 206)+dy)
 		bonus_effects[index].size = Vector2(inner,78 if choosing else 60)
-		bonus_effects[index].add_theme_font_size_override("font_size",25 if choosing else 17 if four_columns else 19)
 		bonus_scopes[index].visible = listed
 		bonus_scopes[index].position = Vector2(x+18,(310 if choosing else 264 if two_rows else 274)+dy)
 		bonus_scopes[index].size = Vector2(inner,60 if choosing else 48)
@@ -3243,6 +3265,7 @@ func _update_bonus_panel() -> void:
 			var card: Dictionary = _bonus_card_content(entries[index])
 			bonus_names[index].text = data.name
 			bonus_effects[index].text = card.effect
+			_fit_bonus_label(bonus_effects[index],25 if choosing else 17 if four_columns else 19,78 if choosing else 60)
 			bonus_scopes[index].text = card.scope
 			bonus_notes[index].text = _bonus_audience_text(entries[index])+"\n"+card.note
 			bonus_descriptions[index].text = Model.Campaign.bonus_description(entries[index],model.faction)

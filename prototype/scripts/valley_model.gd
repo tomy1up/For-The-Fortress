@@ -286,6 +286,7 @@ var enemies: Array[Dictionary] = []
 var defenders: Array[Dictionary] = []
 var shots: Array[Dictionary] = []
 var damage_events: Array[Dictionary] = [] # Observation des pertes réelles, réservée au rendu.
+const WARLORD_TYPE := 49
 var elimination_events: Array[Dictionary] = [] # Observation visuelle, sans effet de jeu.
 var bought_waves: Dictionary = {} # Vague d'achat de chaque défenseur (instance_id), pour l'unité-pivot ; hors de l'état comparé des rapports.
 var event_log: Array[String] = []
@@ -2214,6 +2215,7 @@ func _settle_enemy(enemy: Dictionary, survivors: Array[Dictionary], blasts: Arra
 	if enemy.hp <= 0.0:
 		var origin_of_death: Dictionary = _damage_sources.get(enemy.id,{})
 		elimination_events.append({"time":elapsed,"enemy_id":enemy.id,"type":enemy.get("type",1),"point":enemy_position(enemy),"distance":enemy.distance,"route_id":str(enemy.get("route_id","")),"source_type":int(origin_of_death.get("source_type",-1)),"component":str(origin_of_death.get("component",""))})
+		if int(origin_of_death.get("source_type",-1)) == WARLORD_TYPE: elimination_events[-1].walk = enemy.duplicate() # marche affichée jusqu'à l'arrivée de l'étincelle (v0.274, rendu seulement)
 		if int(enemy.get("type",1)) == Attackers.IBEX and enemy.get("charged",false) and enemy.has("boost_until"): # posture de charge figée à l'élimination (v0.265, rendu seulement)
 			for key in ["charged","boost_start","boost_until","boost_rate"]: elimination_events[-1][key] = enemy[key]
 		killed += 1
