@@ -1,6 +1,6 @@
 # Emblèmes du bilan de partie
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (ab74d253), à brancher.
 
 ![Comparaison à taille de jeu](essais/bilan_resultat_v0275/Bilan_avant_apres.png)
 

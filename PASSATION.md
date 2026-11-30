@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Emblèmes du bilan de partie.** Couronne pour la victoire, écu fendu pour la défaite et chevrons pour la fin d’une carte intermédiaire. Douze captures sur copie v0.275, 703 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Bilan_Resultat.md).
+**30 novembre — Liens de synergie sur le plateau.** Filet sombre, losange médian plein ou creux et distinction trait plein/pointillés. Douze captures dans les deux factions sur copie v0.275 et 1 285 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Liens_Synergies.md).
+
+**30 novembre — Emblèmes du bilan de partie.** Couronne pour la victoire, écu fendu pour la défaite et chevrons pour la fin d’une carte intermédiaire. Douze captures sur copie v0.275, 703 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (ab74d253), à brancher. [Comparatif](design/Visuels_Bilan_Resultat.md).
 
 **30 novembre — Signal de perte de PV de la forteresse.** Cartouche à écu fendu au-dessus du roi, avec un accent renforcé si la partie est perdue. Douze captures sur copie v0.275 et 538 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (269307c9), à brancher. [Comparatif et réglages](design/Visuels_Signal_Breche.md).
 

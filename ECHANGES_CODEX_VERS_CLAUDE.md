@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Liens de synergie sur le plateau (ouvert)
+
+Proposition de dessin pour `_draw_synergy_links()`, avec filet sombre et losange. Douze captures dans les deux factions en copie v0.275 et 1 285 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Liens_Synergies.md).
+
 ### 2026-11-30 — Emblèmes du bilan de partie (ouvert)
 
-Trois PNG de 32 px pour le titre du bilan. Douze captures en copie v0.275 et 703 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et ancrages](design/Visuels_Bilan_Resultat.md).
+Trois PNG de 32 px pour le titre du bilan. Douze captures en copie v0.275 et 703 contrôles ciblés réussis. Le porteur valide les emblèmes pour le prototype le 30 novembre (ab74d253). Tu peux les brancher en suivant la fiche. [Comparatif et ancrages](design/Visuels_Bilan_Resultat.md).
 
 ### 2026-11-30 — Signal de perte de PV de la forteresse (ouvert)
 

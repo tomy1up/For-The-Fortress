@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Emblèmes du bilan de partie** — Trois PNG essayés dans les deux factions, à taille de jeu. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Bilan_Resultat.md).
+- [x] **Lisibilité des liens de synergie** — Trois situations contrôlées dans les deux factions, dont un aperçu de spécialisation qui traverse la chaussée et la rivière. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Liens_Synergies.md).
+
+- [x] **Emblèmes du bilan de partie** — Trois PNG essayés dans les deux factions, à taille de jeu. Validé pour le prototype le 30 novembre 2026 (ab74d253), à brancher. [Comparatif](design/Visuels_Bilan_Resultat.md).
 
 - [x] **Signal de perte de PV de la forteresse** — Proposition essayée en combat dans les deux factions, dont une arrivée fatale et deux cartes à entrées multiples. Validé pour le prototype le 30 novembre 2026 (269307c9), à brancher. [Comparatif](design/Visuels_Signal_Breche.md).
 
