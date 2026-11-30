@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogrammes des annonces de vague** — Trois signes pour le compte à rebours, le départ et la finale. Vérifiés à taille de jeu dans les deux factions, avec le panneau du boss visible au départ final. Attend l’avis du porteur. [Comparatif](design/Visuels_Annonces_Vague.md).
+- [x] **Signal de perte de PV de la forteresse** — Proposition essayée en combat dans les deux factions, dont une arrivée fatale et deux cartes à entrées multiples. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Signal_Breche.md).
+
+- [x] **Pictogrammes des annonces de vague** — Trois signes pour le compte à rebours, le départ et la finale. Vérifiés à taille de jeu dans les deux factions, avec le panneau du boss visible au départ final. Validé pour le prototype le 30 novembre (91a179c5), à brancher. [Comparatif](design/Visuels_Annonces_Vague.md).
 
 - [x] **Repères d’entrée dans la prévision de vague** — Puces colorées avec numéro et effectif. Le cinquième groupe apparaît en 197 Héroïque. Validé pour le prototype le 30 novembre (4a177bca), à brancher. [Comparatif](design/Visuels_Previsions_Entrees.md).
 

@@ -1,6 +1,6 @@
 # Annonces de vague · pictogrammes
 
-Proposition pour le prototype. Le sablier accompagne le compte à rebours ordinaire, les chevrons signalent le départ, et un crâne corail marque l’annonce et le départ de la finale.
+Validé pour le prototype par le porteur le 30 novembre 2026 (91a179c5). Le sablier accompagne le compte à rebours ordinaire, les chevrons signalent le départ, et un crâne corail marque l’annonce et le départ de la finale.
 
 [Avant-après à taille de jeu](essais/annonces_vague_v0275/Annonces_vague_avant_apres.png) · [Annonce finale avec le panneau du boss approuvé](essais/annonces_vague_v0275/Annonce_et_panneau_boss.png)
 

@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Annonces de vague.** Sablier, chevrons de départ et crâne pour la finale, essayés avec le panneau du boss approuvé sur une copie v0.275. Seize captures comparées et 5 525 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Annonces_Vague.md).
+**30 novembre — Signal de perte de PV de la forteresse.** Cartouche à écu fendu au-dessus du roi, avec un accent renforcé si la partie est perdue. Douze captures sur copie v0.275 et 538 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Signal_Breche.md).
+
+**30 novembre — Annonces de vague.** Sablier, chevrons de départ et crâne pour la finale, essayés avec le panneau du boss approuvé sur une copie v0.275. Seize captures comparées et 5 525 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (91a179c5), à brancher. [Comparatif](design/Visuels_Annonces_Vague.md).
 
 **30 novembre — Prévision de vague par entrée.** Repères aux couleurs de la carte et affichage du cinquième groupe. Dix captures et 2 780 contrôles ciblés en copie v0.275. Les 8 000 prévisions de la campagne montrent au plus cinq groupes et trois entrées par groupe. Validé pour le prototype le 30 novembre 2026 (4a177bca), à brancher. [Comparatif](design/Visuels_Previsions_Entrees.md).
 

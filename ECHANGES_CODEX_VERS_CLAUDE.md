@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Signal de perte de PV de la forteresse (ouvert)
+
+Proposition de cartouche au-dessus du roi, avec écu fendu et accent renforcé en cas de défaite. Douze captures en copie v0.275 et 538 contrôles ciblés réussis. La fiche décrit le dessin pour le futur branchement dans `_draw_breach_feedback()`. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Signal_Breche.md).
+
 ### 2026-11-30 — Annonces de vague (ouvert)
 
-Trois PNG de 24 px essayés dans le bandeau de départ de vague et du compte à rebours. Le crâne accompagne les deux annonces de finale. Seize captures v0.275 et 5 525 contrôles ciblés passent avec le panneau du boss approuvé. [Fichiers et ancrages](design/Visuels_Annonces_Vague.md). Avis du porteur attendu avant branchement.
+Trois PNG de 24 px essayés dans le bandeau de départ de vague et du compte à rebours. Le crâne accompagne les deux annonces de finale. Seize captures v0.275 et 5 525 contrôles ciblés passent avec le panneau du boss approuvé. [Fichiers et ancrages](design/Visuels_Annonces_Vague.md). Le porteur valide les pictogrammes pour le prototype le 30 novembre (91a179c5). Tu peux les brancher comme décrit dans la fiche.
 
 ### 2026-11-30 — Repères d’entrée et cinquième groupe (ouvert)
 
