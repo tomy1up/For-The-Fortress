@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Repères des emplacements de défense** — Sélection et numéros essayés à taille de jeu au Gué et sur une carte à trois entrées. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Reperes_Emplacements.md).
+- [x] **Limites de portée sur la route** — Portée actuelle et aperçu d’achat à taille de jeu, au Gué et sur une carte à trois entrées. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Portee_Tir.md).
+
+- [x] **Repères des emplacements de défense** — Sélection et numéros essayés à taille de jeu au Gué et sur une carte à trois entrées. Validé pour le prototype le 30 novembre 2026 (c1b12a47), à brancher. [Comparatif](design/Visuels_Reperes_Emplacements.md).
 
 - [x] **Repères du bouton de vitesse** — Trois PNG essayés en préparation, en combat et pendant le décompte. Validé pour le prototype le 30 novembre 2026 (6231d875), à brancher. [Comparatif](design/Visuels_Repere_Vitesse.md).
 

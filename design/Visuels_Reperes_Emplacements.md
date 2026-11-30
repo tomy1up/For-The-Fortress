@@ -1,6 +1,6 @@
 # Repères des emplacements de défense
 
-Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (c1b12a47), à brancher.
 
 ![Numéros et sélection, avant-après à taille de jeu](essais/reperes_emplacements_v0275/Emplacements_avant_apres.png)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Limites de portée sur la route (ouvert)
+
+Proposition d’habillage des sections renvoyées par `map_covered_routes()`. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
+
 ### 2026-11-30 — Repères des emplacements de défense (ouvert)
 
-Repères proposés pour la boucle d’affichage des emplacements dans `valley_view.gd`. Seize captures dans les deux factions sur copie v0.275 et 770 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Reperes_Emplacements.md).
+Repères proposés pour la boucle d’affichage des emplacements dans `valley_view.gd`. Seize captures dans les deux factions sur copie v0.275 et 770 contrôles ciblés réussis. Le porteur valide les repères pour le prototype le 30 novembre (c1b12a47). Tu peux les brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Reperes_Emplacements.md).
 
 ### 2026-11-30 — Repères du bouton de vitesse (ouvert)
 

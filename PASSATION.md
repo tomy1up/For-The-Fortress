@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Repères des emplacements de défense.** Pointes dorées sur la sélection et cartouche du numéro sous un défenseur ou son aperçu. Seize captures dans les deux factions sur copie v0.275 et 770 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Reperes_Emplacements.md).
+**30 novembre — Portée de tir sur la route.** Ligne contrastée et marques transversales aux limites des tronçons couverts. Douze captures dans les deux factions sur copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Portee_Tir.md).
+
+**30 novembre — Repères des emplacements de défense.** Pointes dorées sur la sélection et cartouche du numéro sous un défenseur ou son aperçu. Seize captures dans les deux factions sur copie v0.275 et 770 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (c1b12a47), à brancher. [Comparatif](design/Visuels_Reperes_Emplacements.md).
 
 **30 novembre — Repères du bouton de vitesse.** Trois pictogrammes pour ×1, ×2 et ×10 debug. Seize captures dans les deux factions sur copie v0.275 et 166 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (6231d875), à brancher. [Comparatif](design/Visuels_Repere_Vitesse.md).
 
