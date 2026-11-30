@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Habillage du panneau du boss** — Portrait de l’attaquant et cadre distinct si son arrivée entraîne la défaite. Essai dans les deux factions, avec et sans survol. Attend l’avis du porteur. [Comparatif](design/Visuels_Panneau_Boss.md).
+- [x] **Repères d’entrée dans la prévision de vague** — Puces colorées avec numéro et effectif. Le cinquième groupe apparaît en 197 Héroïque. Attend l’avis du porteur. [Comparatif](design/Visuels_Previsions_Entrees.md).
+
+- [x] **Habillage du panneau du boss** — Portrait de l’attaquant et cadre distinct si son arrivée entraîne la défaite. Essai dans les deux factions, avec et sans survol. Validé pour le prototype le 30 novembre (eeae4992), à brancher. [Comparatif](design/Visuels_Panneau_Boss.md).
 
 - [x] **Bonus des Vétérans dans la fiche de combat** — Repère des vagues tenues pour les types 40 et 45, testé jusqu’au plafond et après revente et rachat. Validé pour le prototype le 30 novembre (24d517d2), à brancher. [Aperçu](design/Visuels_Fiche_Veterans.md).
 

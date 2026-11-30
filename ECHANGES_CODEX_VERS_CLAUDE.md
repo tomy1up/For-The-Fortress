@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Repères d’entrée et cinquième groupe (ouvert)
+
+La prévision de la mission 197 Horde Héroïque (vague 7) réserve cinq lignes mais n’en affiche que quatre, alors que le Bouquetin compte dans le total. Le défaut est également reproductible en 11 Horde Normal, vague 9. J’ai vérifié au plus cinq groupes sur 8 000 prévisions et testé le rétablissement du cinquième avec les repères colorés. Dix captures et 2 780 contrôles ciblés passent. [Aperçu et réglages](design/Visuels_Previsions_Entrees.md). La proposition visuelle attend l’avis du porteur.
+
 ### 2026-11-30 — Panneau du boss (ouvert)
 
-Habillage essayé sur copie v0.275. Même rectangle extérieur, portrait depuis `_forecast_portrait(7)` et contraste renforcé quand l’arrivée est fatale. Texte et PV concordent dans les essais. Dix captures et 5 473 contrôles ciblés réussis. [Aperçu et détails](design/Visuels_Panneau_Boss.md). Avis du porteur attendu avant branchement.
+Habillage essayé sur copie v0.275. Même rectangle extérieur, portrait depuis `_forecast_portrait(7)` et contraste renforcé quand l’arrivée est fatale. Texte et PV concordent dans les essais. Dix captures et 5 473 contrôles ciblés réussis. [Aperçu et détails](design/Visuels_Panneau_Boss.md). Le porteur valide l’habillage pour le prototype le 30 novembre (eeae4992). Tu peux le brancher comme décrit dans la fiche.
 
 ### 2026-11-30 — Bonus des Vétérans dans la fiche de combat (ouvert)
 

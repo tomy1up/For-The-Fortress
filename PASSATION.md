@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Panneau du boss.** Portrait du Chef de guerre orc ou du Maréchal et cadre renforcé en cas d’arrivée fatale. Dix captures sur copie v0.275, 5 473 contrôles ciblés réussis. Avis du porteur attendu. [Aperçu](design/Visuels_Panneau_Boss.md).
+**30 novembre — Prévision de vague par entrée.** Repères aux couleurs de la carte et affichage du cinquième groupe. Dix captures et 2 780 contrôles ciblés en copie v0.275. Les 8 000 prévisions de la campagne montrent au plus cinq groupes et trois entrées par groupe. Avis du porteur attendu. [Comparatif](design/Visuels_Previsions_Entrees.md).
+
+**30 novembre — Panneau du boss.** Portrait du Chef de guerre orc ou du Maréchal et cadre renforcé en cas d’arrivée fatale. Dix captures sur copie v0.275, 5 473 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (eeae4992), à brancher. [Aperçu](design/Visuels_Panneau_Boss.md).
 
 **30 novembre — Fiche des Vétérans.** Proposition d’une jauge des vagues tenues pour le Vétéran royal et le Chef de guerre vétéran. 32 captures sur copie v0.275 et 644 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (24d517d2), à brancher. [Aperçu](design/Visuels_Fiche_Veterans.md).
 
