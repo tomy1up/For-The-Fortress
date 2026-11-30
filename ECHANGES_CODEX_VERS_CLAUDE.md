@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Paysages dans les miniatures du Gué (ouvert)
+
+Quatre pièces parmi `ford_tree()`, `ford_prop()` et les placements de `scenery_for()`. 20 captures et 44 395 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Gue.md).
+
 ### 2026-11-30 — Miniatures des Ardoises (ouvert)
 
-Pins et rochers placés à partir de `scenery_for()` sur les miniatures `mountain`. Vingt captures et placement contrôlé sur les vingt cartes. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Ardoises.md).
+Pins et rochers placés à partir de `scenery_for()` sur les miniatures `mountain`. Vingt captures et placement contrôlé sur les vingt cartes. Le porteur valide le rendu pour le prototype le 30 novembre (f5e7b7a9). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Ardoises.md).
 
 ### 2026-11-30 — Miniatures des citadelles (ouvert)
 

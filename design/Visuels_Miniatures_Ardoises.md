@@ -1,6 +1,6 @@
 # Pins et rochers dans les miniatures des Ardoises
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Validé pour le prototype le 30 novembre 2026 (f5e7b7a9), à brancher.
 
 ![Avant-après à taille de jeu](essais/miniatures_ardoises_v0275/Miniatures_ardoises_avant_apres.png)
 
