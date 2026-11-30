@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Décor dans les miniatures du Gué** — Pins, rochers et végétaux du plateau, quatre par carte des missions 1 à 20. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Decors_Gue.md).
+- [x] **Bassins et végétation dans les miniatures des marais** — Calques de combat, roseaux, saules et ruines. Les tronçons inondés se lisent toujours en cyan. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Decors_Marais.md).
+
+- [x] **Décor dans les miniatures du Gué** — Pins, rochers et végétaux du plateau, quatre par carte des missions 1 à 20. Validé pour le prototype le 30 novembre 2026 (7b2af900), à brancher. [Comparatif](design/Visuels_Miniatures_Decors_Gue.md).
 
 - [x] **Pins et rochers dans les miniatures des Ardoises** — Jusqu’à trois pièces par carte des missions 21 à 40. Validé pour le prototype le 30 novembre 2026 (f5e7b7a9), à brancher. [Comparatif](design/Visuels_Miniatures_Ardoises.md).
 

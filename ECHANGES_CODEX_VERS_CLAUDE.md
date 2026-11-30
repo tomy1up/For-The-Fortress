@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Bassins et végétation dans les miniatures des marais (ouvert)
+
+Maquette à partir de `MarshArt.pool_layer()` et de deux ou trois pièces du décor par carte. Vingt captures et 44 395 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Marais.md).
+
 ### 2026-11-30 — Paysages dans les miniatures du Gué (ouvert)
 
-Quatre pièces parmi `ford_tree()`, `ford_prop()` et les placements de `scenery_for()`. 20 captures et 44 395 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Gue.md).
+Quatre pièces parmi `ford_tree()`, `ford_prop()` et les placements de `scenery_for()`. 20 captures et 44 395 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (7b2af900). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Gue.md).
 
 ### 2026-11-30 — Miniatures des Ardoises (ouvert)
 
