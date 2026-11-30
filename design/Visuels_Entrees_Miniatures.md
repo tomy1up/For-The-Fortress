@@ -1,6 +1,6 @@
 # Entrées numérotées dans les miniatures de campagne
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (23a9e06b), à brancher.
 
 ![Comparatif des entrées à taille de jeu](essais/miniatures_entrees_v0275/Miniatures_entrees_avant_apres.png)
 

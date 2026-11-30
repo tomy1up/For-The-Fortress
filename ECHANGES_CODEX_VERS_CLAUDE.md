@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Forteresses dans les miniatures (ouvert)
+
+Maquette de forteresse Alliance ou Horde à la sortie du tracé. 16 captures et 400 positions vérifiées dans les deux factions, 1 448 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Forteresses_Miniatures.md).
+
 ### 2026-11-30 — Entrées numérotées dans les miniatures (ouvert)
 
-Repères compacts à la couleur de la prévision de vague, essayés avec les miniatures du marais et du Gué approuvées. 20 captures et 3 234 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Entrees_Miniatures.md).
+Repères compacts à la couleur de la prévision de vague, essayés avec les miniatures du marais et du Gué approuvées. 20 captures et 3 234 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (23a9e06b). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Entrees_Miniatures.md).
 
 ### 2026-11-30 — Miniature de la Vallée du Gué (ouvert)
 
