@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Contrôle commun des bandeaux d’affixe** — Série approuvée vérifiée sur copie v0.275 avec le Cor d’alarme existant. Guide de branchement et planche des dix bandeaux. [Guide](design/Visuels_Bandeaux_Affixes.md).
+- [x] **Bonus des Vétérans dans la fiche de combat** — Repère des vagues tenues pour les types 40 et 45, testé jusqu’au plafond et après revente et rachat. Attend l’avis du porteur. [Aperçu](design/Visuels_Fiche_Veterans.md).
+
+- [x] **Contrôle commun des bandeaux d’affixe** — Série approuvée vérifiée sur copie v0.275 avec le Cor d’alarme existant. Guide de branchement et planche des dix bandeaux, validés par le porteur le 30 novembre 2026 (d8a3fe7f). [Guide](design/Visuels_Bandeaux_Affixes.md).
 
 - [x] **Pictogramme des Vents contraires** — Fanion bleu-gris pour l’affixe permanent. Comparaison dans les deux factions, dans les Ardoises et lors des rappels héroïques. Validé pour le prototype le 30 novembre (735aa814), à brancher. [Comparatif](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274).
 

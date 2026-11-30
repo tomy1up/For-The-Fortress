@@ -1,6 +1,6 @@
 # Bandeaux d’affixe · essai commun en v0.275
 
-Les neuf lots d’icônes sont approuvés pour le prototype. Ils ont été essayés ensemble avec les planches animées du Cor d’alarme déjà présentes. Le panneau ci-dessous reprend les bandeaux à taille de jeu, en annonce puis en activité pour les affixes temporaires.
+Le porteur confirme le lot commun pour le prototype le 30 novembre 2026 (d8a3fe7f). Les neuf lots d’icônes sont approuvés. Ils ont été essayés ensemble avec les planches animées du Cor d’alarme déjà présentes. Le panneau ci-dessous reprend les bandeaux à taille de jeu, en annonce puis en activité pour les affixes temporaires.
 
 [Les dix bandeaux en combat](essais/bandeaux_ensemble_v0275/Dix_bandeaux_en_combat.png)
 

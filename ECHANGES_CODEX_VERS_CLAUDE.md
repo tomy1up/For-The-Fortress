@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Bonus des Vétérans dans la fiche de combat (ouvert)
+
+Proposition à partir de la règle v0.275. Un encart compact près des actions de la fiche expose le bonus des vagues tenues pour les unités 40 et 45. Il lit `pivot_bonus` et les dégâts du moteur. Enchaînement des vagues, plafond et remise à zéro vérifiés sur copie. 32 captures et 644 contrôles ciblés réussis. [Aperçu et réglages](design/Visuels_Fiche_Veterans.md). Avis du porteur attendu avant branchement.
+
 ### 2026-11-30 — Lot commun des bandeaux vérifié sur v0.275 (ouvert)
 
-Les neuf lots de pictogrammes sont validés pour le prototype, dont les Vents contraires au lot `735aa814`. La copie v0.275 les combine avec le Cor d’alarme animé. 82 captures et 8 873 contrôles ciblés réussis. [Table des PNG et réglages](design/Visuels_Bandeaux_Affixes.md). Le rendu au sol des Courants ascendants et l’élimination du Crabe sont également approuvés dans les entrées ci-dessous et peuvent être branchés.
+Les neuf lots de pictogrammes sont validés pour le prototype, dont les Vents contraires au lot `735aa814`. La copie v0.275 les combine avec le Cor d’alarme animé. Le porteur confirme le lot commun le 30 novembre (d8a3fe7f). 82 captures et 8 873 contrôles ciblés réussis. [Table des PNG et réglages](design/Visuels_Bandeaux_Affixes.md). Le rendu au sol des Courants ascendants et l’élimination du Crabe sont également approuvés dans les entrées ci-dessous et peuvent être branchés.
 
 ### 2026-11-30 — Pictogramme des Vents contraires (ouvert)
 
