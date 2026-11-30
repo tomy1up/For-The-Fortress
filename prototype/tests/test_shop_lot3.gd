@@ -121,11 +121,11 @@ func verify_replays() -> void:
 		model.configure_auxiliary(card.type)
 		model.rng.seed = 7;model.select_faction(card.faction)
 		model.buy(3,card.type);model.buy(4,card.faction*3)
-		for wave in range(1,6):
+		for wave in range(1,11): # jusqu'à la fin : les unités relevées en v0.276 tiennent plus de cinq vagues
 			model.start();model.advance(10000)
-			if model.phase == "defeat": break
+			if model.phase in ["victory","defeat"]: break
 			if model.phase == "bonus": model.choose_bonus(model.bonus_offer[0])
-			if wave < 5: model.prepare_next_wave()
+			if wave < 10: model.prepare_next_wave()
 		var report: Dictionary = JSON.parse_string(JSON.stringify(Report.build(model)))
 		var replay: Dictionary = Replay.verify(report)
 		check(replay.ok,"%s : rapport rejouable (%s)" % [id,str(replay.get("error",""))])

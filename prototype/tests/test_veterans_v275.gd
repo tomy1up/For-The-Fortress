@@ -112,7 +112,7 @@ func verify_replay(faction: int) -> void:
 	check(not Replay.rules_v275_for("0.274") and Replay.rules_v275_for("0.275") and Replay.rules_v275_for("0.300") and not Replay.rules_v275_for("0.196"),"Bonus conservé à partir de la v0.275 seulement")
 	for current in [true,false]:
 		var m := Model.new(true)
-		m.configure_auxiliary(TYPES[faction]);m.select_faction(faction);m.rng.seed = 11;m.rules_v275 = current
+		m.configure_auxiliary(TYPES[faction]);m.select_faction(faction);m.rng.seed = 11;m.rules_v275 = current;m.rules_v276 = false # rapports 0.274 et 0.275 : dégâts de boutique d'avant la v0.276
 		m.buy(SLOT,TYPES[faction]);m.buy(4,faction*3)
 		for wave in range(1,11):
 			if wave >= 2 and m.defenders[2].is_empty(): m.buy(2,faction*3+1)

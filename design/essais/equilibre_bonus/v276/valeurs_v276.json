@@ -1,0 +1,150 @@
+[
+ [
+  "Sentinelle elfe",
+  10,
+  {
+   "damage": 6.5
+  },
+  {
+   "damage": 11.0
+  }
+ ],
+ [
+  "Bombardier nain",
+  13,
+  {
+   "damage": 26.0,
+   "secondary_damage": 18.0
+  },
+  {
+   "damage": 37.0,
+   "secondary_damage": 25.5
+  }
+ ],
+ [
+  "Pyromancien humain",
+  15,
+  {
+   "damage": 17.0,
+   "curse_damage": 22.0
+  },
+  {
+   "damage": 9.0,
+   "curse_damage": 8.0
+  }
+ ],
+ [
+  "Veilleur des cendres",
+  16,
+  {
+   "damage": 6.0
+  },
+  {
+   "damage": 7.9
+  }
+ ],
+ [
+  "Brûleur de cendres",
+  21,
+  {
+   "damage": 5.0,
+   "curse_damage": 7.2
+  },
+  {
+   "damage": 7.6,
+   "curse_damage": 11.0
+  }
+ ],
+ [
+  "Mage de la foudre humain",
+  22,
+  {
+   "damage": 13.0,
+   "secondary_damage": 7.0
+  },
+  {
+   "damage": 16.0,
+   "secondary_damage": 8.7
+  }
+ ],
+ [
+  "Mage de givre",
+  30,
+  {
+   "damage": 12.0
+  },
+  {
+   "damage": 19.5
+  }
+ ],
+ [
+  "Éclaireur-observateur",
+  31,
+  {
+   "damage": 3.0
+  },
+  {
+   "damage": 7.8
+  }
+ ],
+ [
+  "Prêtre guerrier",
+  32,
+  {
+   "damage": 9.0
+  },
+  {
+   "damage": 26.0
+  }
+ ],
+ [
+  "Ancien des tribus",
+  35,
+  {
+   "damage": 9.0
+  },
+  {
+   "damage": 16.0
+  }
+ ],
+ [
+  "Marchand mercenaire",
+  36,
+  {
+   "damage": 8.0
+  },
+  {
+   "damage": 11.5
+  }
+ ],
+ [
+  "Alchimiste",
+  39,
+  {
+   "damage": 6.0
+  },
+  {
+   "damage": 17.5
+  }
+ ],
+ [
+  "Vétéran royal",
+  40,
+  {
+   "damage": 12.0
+  },
+  {
+   "damage": 13.5
+  }
+ ],
+ [
+  "Pillard gobelin",
+  41,
+  {
+   "damage": 7.0
+  },
+  {
+   "damage": 10.5
+  }
+ ]
+]

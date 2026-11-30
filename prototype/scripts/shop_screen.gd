@@ -2,6 +2,7 @@ extends ColorRect
 const Shop = preload("res://scripts/shop_catalogue.gd")
 const Art = preload("res://scripts/shop_art.gd")
 const Model = preload("res://scripts/valley_model.gd")
+const MapView = preload("res://scripts/valley_view.gd")
 signal closed
 var profile: RefCounted
 var faction: int = 0
@@ -69,7 +70,7 @@ func _ready() -> void:
 	notice = label_at(self,"",Rect2(32,686,1216,44),16)
 	none_button = button_at("Sans unité supplémentaire",Rect2(32,744,350,38),_none)
 	previous_button = button_at("◀ Précédentes",Rect2(400,744,150,38),_turn_page.bind(-1))
-	page_label = label_at(self,"",Rect2(560,750,150,30),16);page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	page_label = label_at(self,"",Rect2(552,752,166,30),14);page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	next_button = button_at("Suivantes ▶",Rect2(720,744,150,38),_turn_page.bind(1))
 	back_button = button_at("Retour au parcours · Échap",Rect2(898,744,350,38),close)
 	_build_comparison()
@@ -83,7 +84,7 @@ func _build_comparison() -> void:
 	comparison_title=label_at(comparison_panel,"",Rect2(24,18,892,40),25)
 	label_at(comparison_panel,"Niveau 1 · Sans talents, bonus ou synergies",Rect2(24,65,892,28),16)
 	for column in range(3): comparison_headers.append(label_at(comparison_panel,"",Rect2(24+column*300,110,285,30),17))
-	for row in range(7):
+	for row in range(8):
 		var labels: Array=[]
 		for column in range(3): labels.append(label_at(comparison_panel,"",Rect2(24+column*300,154+row*42,285,36),16))
 		comparison_rows.append(labels)
@@ -91,6 +92,16 @@ func _build_comparison() -> void:
 	comparison_close=button_at("Retour à la boutique · Échap",Rect2(560,536,356,38),_close_comparison,comparison_panel)
 	comparison_overlay.hide()
 static func _number(value: float) -> String: return str(value).trim_suffix(".0").replace(".",",")
+## Dégâts sur la durée (v0.278), nommés comme dans le panneau de mission : brûlure des unités de feu, malédiction des autres.
+static func _curse_label(type: int) -> String: return "Brûlure" if type in MapView.FIRE_CURSE_TYPES else "Malédiction"
+static func _curse_cell(stats: Dictionary,type: int) -> String:
+	var value: float = float(stats.get("curse_damage",0.0))
+	return "%s + %s (%s)" % [_number(value),_number(value),_curse_label(type).to_lower()] if value > 0.0 else "Aucun"
+## Explosion ou rebond (v0.279) : dégâts, autres ennemis touchés, rayon. L'explosion de la réaction en chaîne (Alchimiste, Gobelin des braises) n'a lieu qu'à la mort de la cible, sans limite de nombre.
+static func _area_cells(stats: Dictionary) -> Array[String]:
+	if float(stats.get("secondary_damage",0.0)) > 0.0: return [_number(stats.secondary_damage),"%d maximum"%stats.secondary_cap,_number(stats.radius)]
+	if float(stats.get("volatile_damage",0.0)) > 0.0: return ["%s (à la mort de la cible)"%_number(stats.volatile_damage),"Tous dans le rayon",_number(stats.volatile_radius)]
+	return ["Aucun","Aucun","—"]
 func _compare(index: int) -> void:
 	if not visible or comparison_overlay.visible or index<0 or index>=cards.size(): return
 	comparison_index=index
@@ -103,16 +114,17 @@ func _compare(index: int) -> void:
 		["Dégâts du tir principal",_number(base.damage),_number(alternative.damage)],
 		["Temps entre deux tirs",_number(base.interval)+" s",_number(alternative.interval)+" s"],
 		["Portée sur la carte",_number(base.range),_number(alternative.range)]]
-	if alternative.has("secondary_damage"):
-		rows.append(["Dégâts du rebond" if card.family==3 else "Dégâts sur chaque voisin",_number(base.secondary_damage),_number(alternative.secondary_damage)])
-		rows.append(["Autres ennemis touchés","%d maximum"%base.secondary_cap,"%d maximum"%alternative.secondary_cap])
-		rows.append(["Distance du rebond" if card.family==3 else "Rayon de l’explosion",_number(base.radius),_number(alternative.radius)])
+	if base.has("secondary_damage") or alternative.has("secondary_damage"):
+		var titles: Array[String]=["Dégâts du rebond" if card.family==3 else "Dégâts sur chaque voisin","Autres ennemis touchés","Distance du rebond" if card.family==3 else "Rayon de l’explosion"]
+		var base_cells: Array[String]=_area_cells(base);var alternative_cells: Array[String]=_area_cells(alternative)
+		for row in range(3): rows.append([titles[row],base_cells[row],alternative_cells[row]])
+	if float(alternative.get("curse_damage",0.0)) > 0.0: rows.append(["Dégâts après 1 s, puis après 2 s",_curse_cell(base,card.family),_curse_cell(alternative,card.type)])
 	for row in range(comparison_rows.size()):
 		for column in range(3):
 			comparison_rows[row][column].visible=row<rows.size()
 			comparison_rows[row][column].text=rows[row][column] if row<rows.size() else ""
 	comparison_note.text="Le déblocage coûte %d PO une seule fois. Chaque recrue coûte ensuite %d or de combat.\nLes talents de cette famille s’appliquent aux deux unités."%[card.po,alternative.price]
-	# A short table stays compact; Horde secondary effects use three extra rows.
+	# Le tableau reste compact : trois lignes de plus si l'une des deux unités a une explosion ou un rebond, une de plus pour les dégâts sur la durée.
 	var footer: float=154+rows.size()*42+12
 	comparison_note.position.y=footer;comparison_close.position.y=footer+70
 	comparison_panel.size.y=footer+124;comparison_panel.position.y=(800-comparison_panel.size.y)/2
@@ -151,6 +163,8 @@ func refresh() -> void:
 		panel.get_node("Stats").text = "Recrutement : %d or de combat\n%s dégâts par tir · Un tir toutes les %s s" % [card.stats.price,_number(card.stats.damage),_number(card.stats.interval)]
 		if card.stats.has("secondary_damage"):
 			panel.get_node("Stats").text += "\n%s : %s dégâts · %d autre%s maximum" % ["Rebond" if card.family == 3 else "Explosion",str(card.stats.secondary_damage).replace(".",","),card.stats.secondary_cap," ennemi" if card.stats.secondary_cap == 1 else "s ennemis"]
+		if float(card.stats.get("curse_damage",0.0)) > 0.0:
+			panel.get_node("Stats").text += "\n%s : %s dégâts après 1 s, puis %s après 2 s, même hors portée" % [_curse_label(card.type),_number(card.stats.curse_damage),_number(card.stats.curse_damage)]
 		panel.get_node("Talents").text = "Talents communs : "+Shop.family_label(card.type)+"."
 		var owned: bool = bank.shop_owned.has(card.id)
 		var selected: bool = bank.shop_selected == card.id

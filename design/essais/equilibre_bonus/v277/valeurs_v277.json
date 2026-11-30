@@ -1,0 +1,44 @@
+[
+ [
+  "Sentinelle elfe",
+  10,
+  {
+   "damage": 11.0
+  },
+  {
+   "damage": 10.0
+  }
+ ],
+ [
+  "Mage de la foudre humain",
+  22,
+  {
+   "damage": 16.0,
+   "secondary_damage": 8.7
+  },
+  {
+   "damage": 17.0,
+   "secondary_damage": 9.2
+  }
+ ],
+ [
+  "Éclaireur-observateur",
+  31,
+  {
+   "damage": 7.8
+  },
+  {
+   "damage": 6.2
+  }
+ ],
+ [
+  "Marchand mercenaire",
+  36,
+  {
+   "damage": 11.5
+  },
+  {
+   "damage": 11.0
+  }
+ ]
+]

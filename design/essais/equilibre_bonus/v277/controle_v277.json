@@ -1,0 +1,187 @@
+{
+ "10": {
+  "nom": "Sentinelle elfe",
+  "degats": 10.0,
+  "eclats": null,
+  "calibrage60": -6.7,
+  "calibrage60_ic": [
+   -8.6,
+   -4.7
+  ],
+  "trois": {
+   "missions": 19,
+   "ecart": -8.8,
+   "bas": -10.8,
+   "haut": -6.5,
+   "parfaites": 8.6,
+   "par_mission": {
+    "15": 14,
+    "25": 11,
+    "35": -12,
+    "45": 13,
+    "55": -54,
+    "65": -46,
+    "75": -8,
+    "85": -60,
+    "95": 21,
+    "105": -35,
+    "115": 12,
+    "125": -19,
+    "135": -32,
+    "145": -6,
+    "155": 38,
+    "165": -10,
+    "175": 34,
+    "185": 2,
+    "195": -29
+   },
+   "cible": true,
+   "niveau": "au niveau"
+  },
+  "six": {
+   "missions": 4,
+   "ecart": -4.3,
+   "bas": -6.7,
+   "haut": -1.9,
+   "parfaites": 28.3,
+   "par_mission": {
+    "55": -47,
+    "115": 15,
+    "175": 27,
+    "195": -12
+   },
+   "cible": true,
+   "niveau": "au niveau"
+  }
+ },
+ "22": {
+  "nom": "Mage de la foudre humain",
+  "degats": 17.0,
+  "eclats": 9.2,
+  "calibrage60": -6.3,
+  "calibrage60_ic": [
+   -8.7,
+   -3.7
+  ],
+  "trois": {
+   "missions": 13,
+   "ecart": -8.9,
+   "bas": -12.9,
+   "haut": -4.6,
+   "parfaites": 4.9,
+   "par_mission": {
+    "75": 12,
+    "85": -46,
+    "95": 16,
+    "105": -39,
+    "115": -37,
+    "125": 4,
+    "135": 4,
+    "145": -19,
+    "155": 4,
+    "165": 26,
+    "175": 5,
+    "185": -38,
+    "195": -6
+   },
+   "cible": true,
+   "niveau": "au niveau"
+  },
+  "six": {
+   "missions": 3,
+   "ecart": -14.9,
+   "bas": -20.6,
+   "haut": -10.0,
+   "parfaites": 2.2,
+   "par_mission": {
+    "115": -24,
+    "175": -12,
+    "195": -9
+   },
+   "cible": false,
+   "niveau": "au niveau"
+  }
+ },
+ "31": {
+  "nom": "Éclaireur-observateur",
+  "degats": 6.2,
+  "eclats": null,
+  "calibrage60": -5.8,
+  "calibrage60_ic": [
+   -8.0,
+   -3.6
+  ],
+  "trois": {
+   "missions": 8,
+   "ecart": -8.1,
+   "bas": -11.3,
+   "haut": -4.8,
+   "parfaites": 3.3,
+   "par_mission": {
+    "125": -38,
+    "135": -24,
+    "145": 26,
+    "155": -23,
+    "165": -18,
+    "175": 5,
+    "185": 0,
+    "195": 7
+   },
+   "cible": true,
+   "niveau": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "ecart": -4.1,
+   "bas": -8.8,
+   "haut": 0.1,
+   "parfaites": 1.7,
+   "par_mission": {
+    "175": -16,
+    "195": 8
+   },
+   "cible": true,
+   "niveau": "au niveau"
+  }
+ },
+ "36": {
+  "nom": "Marchand mercenaire",
+  "degats": 11.0,
+  "eclats": null,
+  "calibrage60": -6.7,
+  "calibrage60_ic": [
+   -10.5,
+   -2.8
+  ],
+  "trois": {
+   "missions": 6,
+   "ecart": -7.7,
+   "bas": -12.1,
+   "haut": -2.6,
+   "parfaites": 2.2,
+   "par_mission": {
+    "145": 8,
+    "155": 0,
+    "165": -12,
+    "175": -1,
+    "185": 12,
+    "195": -54
+   },
+   "cible": true,
+   "niveau": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "ecart": -17.1,
+   "bas": -21.1,
+   "haut": -12.3,
+   "parfaites": 3.3,
+   "par_mission": {
+    "175": -15,
+    "195": -19
+   },
+   "cible": false,
+   "niveau": "au niveau"
+  }
+ }
+}

@@ -4,6 +4,18 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-30 — v0.279 : comparatif de boutique complété, aucun visuel touché (ouvert)
+Décision du porteur (« Oui, montre-le »). Trois lignes de texte de plus dans dix-huit comparatifs. Rien à faire de ton côté.
+
+### 2026-11-30 — v0.278 : brûlure affichée dans la boutique, aucun visuel touché (ouvert)
+Décision du porteur (« Oui, affiche-la »). Une ligne de texte de plus sur trois cartes et dans le comparatif ; le numéro de page passe à 14 px. Rien à faire de ton côté.
+
+### 2026-11-30 — v0.277 : seconde passe de la boutique, aucun visuel touché (ouvert)
+Décision du porteur (« Oui, seconde passe »). Sentinelle, Éclaireur, Marchand et Mage de la foudre changent de dégâts seulement. Rien à faire de ton côté ; tes lots validés attendent toujours la demande d'intégration du porteur.
+
+### 2026-11-30 — v0.276 : dégâts de boutique rééquilibrés, aucun visuel touché (ouvert)
+Décision du porteur (« Option 2 »). Quatorze unités changent de dégâts seulement ; cadences, portées, projectiles et effets sont inchangés : tes planches et tes instants de lâcher restent valables. Tes lots notés validés le 30 novembre (pictogrammes, Courants ascendants, frappe retouchée, emblèmes, boucliers du Cor d'alarme) et tes miniatures de campagne attendent la demande d'intégration du porteur.
+
 ### 2026-11-29 — v0.275 : règle des Vétérans corrigée, aucun visuel touché (ouvert)
 Le bonus de +16 % par vague survivée du Vétéran royal et du Chef de guerre vétéran s'applique enfin. Aucun dessin ni effet ne change. Rien à faire de ton côté. Tes deux lots en attente (élimination du Crabe, Courants ascendants) attendent toujours l'avis du porteur.
 

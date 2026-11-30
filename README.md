@@ -1,5 +1,13 @@
 # For the Fortress!
 
+**Prototype v0.279**. « Comparer les chiffres » montre l'explosion ou le rebond de l'unité de base même quand l'unité de boutique n'en a pas (18 unités) ; aucune règle ni valeur ne change. [Notes](design/essais/v0279_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.279).
+
+**Prototype v0.278**. La boutique affiche la brûlure du Pyromancien et du Brûleur, et la malédiction du Chaman des marais, sur leur carte et dans « Comparer les chiffres » ; aucune règle ni valeur ne change. [Notes](design/essais/v0278_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.278).
+
+**Prototype v0.277**. Boutique, seconde passe : dégâts de la Sentinelle, de l'Éclaireur, du Marchand et du Mage de la foudre réglés sur toutes leurs missions et contrôlés sur 30 tirages neufs ; les anciens rapports gardent leur résultat. [Notes](design/essais/v0277_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.277).
+
+**Prototype v0.276**. Boutique rééquilibrée : le Pyromancien est affaibli et treize unités trop faibles sont relevées (dégâts seulement), réglées puis contrôlées sur 30 tirages de bonus chacun (dix unités dans la cible, quatre à revoir) ; les anciens rapports gardent leur résultat. [Notes](design/essais/v0276_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.276).
+
 **Prototype v0.275**. Le bonus du Vétéran royal et du Chef de guerre vétéran (+16 % de dégâts par vague survivée) s'applique enfin en partie réelle ; aucune valeur ne change et les anciens rapports gardent leur résultat. [Notes](design/essais/v0275_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.275).
 
 **Prototype v0.274**. Visuels de Codex : frappe et cri du Seigneur de guerre, aura du Paladin, vol d'or du Crabe, Braises au virage, et habillage de l'Héroïque (laurier, onglets, encart, fiche, cartes de bonus) ; le combat ne change pas. [Notes](design/essais/v0274_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.274).
