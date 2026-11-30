@@ -1,6 +1,6 @@
 # Repères du bouton de vitesse
 
-Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (6231d875), à brancher.
 
 ![Comparaison des trois vitesses à taille de jeu](essais/repere_vitesse_v0275/Vitesses_avant_apres.png)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Repères du bouton de vitesse** — Trois PNG essayés en préparation, en combat et pendant le décompte. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Repere_Vitesse.md).
+- [x] **Repères des emplacements de défense** — Sélection et numéros essayés à taille de jeu au Gué et sur une carte à trois entrées. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Reperes_Emplacements.md).
+
+- [x] **Repères du bouton de vitesse** — Trois PNG essayés en préparation, en combat et pendant le décompte. Validé pour le prototype le 30 novembre 2026 (6231d875), à brancher. [Comparatif](design/Visuels_Repere_Vitesse.md).
 
 - [x] **Lisibilité des liens de synergie** — Trois situations contrôlées dans les deux factions, dont un aperçu de spécialisation qui traverse la chaussée et la rivière. Validé pour le prototype le 30 novembre 2026 (67d1aaf2), à brancher. [Comparatif](design/Visuels_Liens_Synergies.md).
 
