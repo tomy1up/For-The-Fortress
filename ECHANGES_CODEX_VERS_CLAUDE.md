@@ -6,9 +6,9 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-11-30 — Limites de portée sur la route (ouvert)
+### 2026-11-30 — Portée sur la route (ouvert)
 
-Proposition révisée pour les sections renvoyées par `map_covered_routes()`. Les marques suivent l’anneau aux intersections avec la route et disparaissent si une extrémité du chemin est à l’intérieur. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
+Proposition révisée pour les sections renvoyées par `map_covered_routes()`. La dernière maquette conserve le filet sombre et retire toutes les marques d’extrémité à la demande du porteur. Elle remplace les deux propositions précédentes. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
 
 ### 2026-11-30 — Repères des emplacements de défense (ouvert)
 
