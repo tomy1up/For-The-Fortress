@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures des Ardoises (ouvert)
+
+Pins et rochers placés à partir de `scenery_for()` sur les miniatures `mountain`. Vingt captures et placement contrôlé sur les vingt cartes. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Ardoises.md).
+
 ### 2026-11-30 — Miniatures des citadelles (ouvert)
 
-Habillage des aperçus `citadel` avec les pièces adverses renvoyées par `DecorArt.props()`. Seize captures et 40 253 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Citadelles.md).
+Habillage des aperçus `citadel` avec les pièces adverses renvoyées par `DecorArt.props()`. Seize captures et 40 253 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (f61811e7). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Citadelles.md).
 
 ### 2026-11-30 — Miniatures des mines (ouvert)
 

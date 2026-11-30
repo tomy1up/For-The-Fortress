@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Miniatures des citadelles adverses.** Trois pièces de la faction adverse, forteresse de la faction jouée. Seize captures, vingt cartes vérifiées dans les deux factions et 40 253 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Citadelles.md).
+**30 novembre — Miniatures des Ardoises.** Pins et rochers à partir des placements du plateau. Vingt captures dans les deux factions et vingt cartes vérifiées sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Ardoises.md).
+
+**30 novembre — Miniatures des citadelles adverses.** Trois pièces de la faction adverse, forteresse de la faction jouée. Seize captures, vingt cartes vérifiées dans les deux factions et 40 253 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (f61811e7), à brancher. [Comparatif](design/Visuels_Miniatures_Citadelles.md).
 
 **30 novembre — Miniatures des mines.** Strates, cristaux et pièces du plateau dans l’aperçu des missions 121 à 140. Vingt captures et 42 099 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (4cd35b24), à brancher. [Comparatif](design/Visuels_Miniatures_Mines.md).
 

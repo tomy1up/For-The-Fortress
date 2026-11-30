@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Décor adverse dans les miniatures des citadelles** — Trois pièces par carte des missions 81 à 100. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Citadelles.md).
+- [x] **Pins et rochers dans les miniatures des Ardoises** — Jusqu’à trois pièces par carte des missions 21 à 40. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Ardoises.md).
+
+- [x] **Décor adverse dans les miniatures des citadelles** — Trois pièces par carte des missions 81 à 100. Validé pour le prototype le 30 novembre 2026 (f61811e7), à brancher. [Comparatif](design/Visuels_Miniatures_Citadelles.md).
 
 - [x] **Strates et décor dans les miniatures des mines** — Calque du plateau et trois pièces par carte des missions 121 à 140. Validé pour le prototype le 30 novembre 2026 (4cd35b24), à brancher. [Comparatif](design/Visuels_Miniatures_Mines.md).
 
