@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures des îles flottantes (ouvert)
+
+Proposition de falaises et nuages dans l’aperçu des cartes `sky`. 20 captures et 45 627 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Iles.md).
+
 ### 2026-11-30 — Forteresses dans les miniatures (ouvert)
 
-Maquette de forteresse Alliance ou Horde à la sortie du tracé. 16 captures et 400 positions vérifiées dans les deux factions, 1 448 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Forteresses_Miniatures.md).
+Maquette de forteresse Alliance ou Horde à la sortie du tracé. 16 captures et 400 positions vérifiées dans les deux factions, 1 448 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (cf3b540c). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Forteresses_Miniatures.md).
 
 ### 2026-11-30 — Entrées numérotées dans les miniatures (ouvert)
 

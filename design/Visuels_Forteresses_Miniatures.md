@@ -1,6 +1,6 @@
 # Forteresses par faction dans les miniatures de campagne
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (cf3b540c), à brancher.
 
 ![Avant-après des forteresses à taille de jeu](essais/miniatures_forteresses_v0275/Miniatures_forteresses_avant_apres.png)
 

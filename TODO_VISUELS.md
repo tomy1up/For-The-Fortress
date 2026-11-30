@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Forteresses par faction dans les miniatures** — Les bâtiments du jeu sont réduits à 24 px et reliés à la fin de la chaussée. Avis du porteur attendu. [Comparatif](design/Visuels_Forteresses_Miniatures.md).
+- [x] **Miniatures des îles flottantes, missions 141 à 160** — Falaises suspendues et nuages au-dessous de la surface. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Iles.md).
+
+- [x] **Forteresses par faction dans les miniatures** — Les bâtiments du jeu sont réduits à 24 px et reliés à la fin de la chaussée. Validé pour le prototype le 30 novembre 2026 (cf3b540c), à brancher. [Comparatif](design/Visuels_Forteresses_Miniatures.md).
 
 - [x] **Entrées numérotées dans les miniatures de campagne** — Repères de la même couleur que ceux de la prévision de vague, contrôlés sur les 114 cartes à plusieurs entrées. Validé pour le prototype le 30 novembre 2026 (23a9e06b), à brancher. [Comparatif](design/Visuels_Entrees_Miniatures.md).
 
