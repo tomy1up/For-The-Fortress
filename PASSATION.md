@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Miniatures des îles flottantes.** Falaises et nuages sous les cartes des chapitres 15 et 16. 20 captures et 45 627 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Iles.md).
+**30 novembre — Miniatures de la nécropole.** Trois éléments du décor de combat par carte, placés hors de la chaussée et des repères. 20 captures et 40 203 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Necropole.md).
+
+**30 novembre — Miniatures des îles flottantes.** Falaises et nuages sous les cartes des chapitres 15 et 16. 20 captures et 45 627 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (2e72cdaf), à brancher. [Comparatif](design/Visuels_Miniatures_Iles.md).
 
 **30 novembre — Forteresses dans les miniatures.** Silhouette de la faction jouée reliée à la fin de la chaussée. 16 captures, 400 positions vérifiées et 1 448 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (cf3b540c), à brancher. [Comparatif](design/Visuels_Forteresses_Miniatures.md).
 

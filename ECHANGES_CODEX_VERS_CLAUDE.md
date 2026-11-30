@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Décor dans les miniatures de la nécropole (ouvert)
+
+Trois éléments de décor de combat par miniature `necro`, retenus selon la place disponible. 20 captures en copie v0.275 et 40 203 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Necropole.md).
+
 ### 2026-11-30 — Miniatures des îles flottantes (ouvert)
 
-Proposition de falaises et nuages dans l’aperçu des cartes `sky`. 20 captures et 45 627 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Iles.md).
+Proposition de falaises et nuages dans l’aperçu des cartes `sky`. 20 captures et 45 627 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (2e72cdaf). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Iles.md).
 
 ### 2026-11-30 — Forteresses dans les miniatures (ouvert)
 

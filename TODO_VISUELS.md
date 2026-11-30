@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Miniatures des îles flottantes, missions 141 à 160** — Falaises suspendues et nuages au-dessous de la surface. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Iles.md).
+- [x] **Décor dans les miniatures de la nécropole** — Trois pièces par carte des missions 181 à 200. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Necropole.md).
+
+- [x] **Miniatures des îles flottantes, missions 141 à 160** — Falaises suspendues et nuages au-dessous de la surface. Validé pour le prototype le 30 novembre 2026 (2e72cdaf), à brancher. [Comparatif](design/Visuels_Miniatures_Iles.md).
 
 - [x] **Forteresses par faction dans les miniatures** — Les bâtiments du jeu sont réduits à 24 px et reliés à la fin de la chaussée. Validé pour le prototype le 30 novembre 2026 (cf3b540c), à brancher. [Comparatif](design/Visuels_Forteresses_Miniatures.md).
 
