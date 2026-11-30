@@ -1,6 +1,6 @@
 # Filtrage des animations du Bombardier et de la Catapulte
 
-Essai du 1er décembre 2026 sur copie v0.279 au Seuil des Cendres. Avis du porteur attendu.
+Essai du 1er décembre 2026 sur copie v0.279 au Seuil des Cendres. Validé pour le prototype le 1er décembre 2026 (f9806529). Les huit réglages d’import sont livrés.
 
 La génération des mipmaps réduit le crénelage de la bouche du canon, des bords de la cuillère et des traverses. Les petits détails de l’armure et du châssis deviennent aussi plus doux. Les poses, les déplacements du bras et la sortie des projectiles utilisent les mêmes planches et les mêmes instants.
 
@@ -11,7 +11,7 @@ La génération des mipmaps réduit le crénelage de la bouche du canon, des bor
 
 ## Réglage essayé
 
-Générer les mipmaps à l’import des deux PNG de `defender.alliance.bombard` et des six PNG de `defender.horde.catapult`. L’essai couvre les huit textures réimportées sur les deux dossiers et une trajectoire en jeu par unité, à E2 sur le sol volcanique. Les réglages de ces deux unités sont à intégrer après avis du porteur.
+Générer les mipmaps à l’import des deux PNG de `defender.alliance.bombard` et des six PNG de `defender.horde.catapult`. L’essai couvre les huit textures réimportées sur les deux dossiers et une trajectoire en jeu par unité, à E2 sur le sol volcanique. Les réglages de ces deux unités sont livrés sur la branche artistique.
 
 ## Vérification
 

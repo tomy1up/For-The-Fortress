@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Filtrage des deux balistes (ouvert)
+
+Quatre planches réimportées avec mipmaps sur copie v0.279. Essai sur le plateau volcanique, 160 captures et 335 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
+
 ### 2026-12-01 — Filtrage du Bombardier et de la Catapulte (ouvert)
 
-Les huit planches ont été réimportées avec mipmaps sur copie v0.279. Essai en combat au Seuil des Cendres, 160 captures et 335 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
+Les huit planches ont été réimportées avec mipmaps sur copie v0.279. Essai en combat au Seuil des Cendres, 160 captures et 335 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (f9806529). Les huit réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
 
 ### 2026-12-01 — Silhouettes de siège et contours du Sapeur (ouvert)
 

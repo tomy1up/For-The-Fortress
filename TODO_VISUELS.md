@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Filtrage du Bombardier nain et de la Catapulte gobeline** — Comparaison sur sol volcanique en garde et pendant le geste complet. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
+- [ ] **Filtrage de la Balliste royale et de la Baliste de guerre** — Essai sur les quatre planches au Seuil des Cendres. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
+
+- [x] **Filtrage du Bombardier nain et de la Catapulte gobeline** — Comparaison sur sol volcanique en garde et pendant le geste complet. Validé pour le prototype le 1er décembre 2026 (f9806529). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
 
 - [x] **Contours du Sapeur au lancer** — Essai de filtrage de sa planche d’attaque, vérifié au Seuil des Cendres. Validé le 1er décembre 2026 (6e2f72f2), réglage livré. [GIF et planches](design/Visuels_Silhouettes_Siege.md).
 
