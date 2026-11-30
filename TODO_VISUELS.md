@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Entrée de l’ennemi survolé** — Étiquette et point de départ mis en évidence sur les cartes à plusieurs entrées. Avis du porteur attendu. [Comparatif](design/Visuels_Entree_Ennemi.md).
+- [x] **Contrôle commun de l’inspection des ennemis** — Les quatre repères approuvés ont été essayés ensemble sur copie v0.279, dans les deux factions. À brancher. [Comparatif et guide](design/Visuels_Inspection_Ennemis.md).
+
+- [x] **Entrée de l’ennemi survolé** — Étiquette et point de départ mis en évidence sur les cartes à plusieurs entrées. Validé pour le prototype le 30 novembre 2026 (6a99724e), à brancher. [Comparatif](design/Visuels_Entree_Ennemi.md).
 
 - [x] **Portrait de l’ennemi inspecté** — Portrait repris de la prévision de vague, dans la fiche de survol. Validé pour le prototype le 30 novembre 2026 (ed5aac92), à brancher. [Comparatif](design/Visuels_Portrait_Ennemi.md).
 

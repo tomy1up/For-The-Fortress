@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Entrée de l’ennemi survolé.** L’étiquette et le point de départ prennent la couleur de la fiche en combat. Vingt captures et 1 955 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Entree_Ennemi.md).
+**30 novembre — Contrôle commun de l’inspection des ennemis.** Chevron, bouclier, portrait et repère d’entrée approuvés pour le prototype. Ensemble essayé sur copie v0.279, 32 captures et 2 809 contrôles ciblés. À brancher. [Comparatif et guide](design/Visuels_Inspection_Ennemis.md).
+
+**30 novembre — Entrée de l’ennemi survolé.** L’étiquette et le point de départ prennent la couleur de la fiche en combat. Vingt captures et 1 955 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (6a99724e), à brancher. [Comparatif](design/Visuels_Entree_Ennemi.md).
 
 **30 novembre — Portrait de l’ennemi inspecté.** Les visuels de prévision sont repris dans la fiche de survol. Vingt captures et 1 205 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (ed5aac92), à brancher. [Comparatif](design/Visuels_Portrait_Ennemi.md).
 

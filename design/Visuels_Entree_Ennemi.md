@@ -1,6 +1,6 @@
 # Entrée de l’ennemi survolé
 
-Maquette du 30 novembre 2026 sur copie de la v0.275. Avis du porteur attendu.
+Maquette du 30 novembre 2026 sur copie de la v0.275. Validé pour le prototype le 30 novembre 2026 (6a99724e), à brancher.
 
 Quand on inspecte un ennemi sur une carte à plusieurs entrées, son étiquette d’entrée prend la même couleur que la mention « Vient de l’entrée » dans la fiche. Un anneau rappelle où la route commence. Le chevron doré identifie toujours l’ennemi.
 
@@ -14,4 +14,4 @@ En combat seulement, trouver la route dont l’identifiant correspond au `route_
 
 ## Vérifications
 
-Vingt captures avant et après dans les deux factions. Contrôles sur une carte à deux entrées, une carte à trois entrées avec un ennemi de test sur la troisième, une carte à entrée unique, la préparation avec prévision survolée et le combat sans ennemi inspecté. Les captures vérifient que seule l’étiquette correspondant à la fiche change et que la fiche reste identique. Les trois suites ciblées totalisent 1 955 contrôles réussis. Branchement à faire par Claude Code après validation du porteur.
+Vingt captures avant et après dans les deux factions. Contrôles sur une carte à deux entrées, une carte à trois entrées avec un ennemi de test sur la troisième, une carte à entrée unique, la préparation avec prévision survolée et le combat sans ennemi inspecté. Les captures vérifient que seule l’étiquette correspondant à la fiche change et que la fiche reste identique. Les trois suites ciblées totalisent 1 955 contrôles réussis. Branchement à faire par Claude Code.
