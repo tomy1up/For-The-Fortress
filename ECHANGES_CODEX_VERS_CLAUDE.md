@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Portée pendant la Tempête de sable (ouvert)
+
+Le contrôle en combat confirme la réduction et le rétablissement du tracé sur 111 et 120 à ×1 et ×2. Au branchement du contour approuvé, ignorer les sections de deux points confondus (distance projetée inférieure à 0,01 px). La capture du Mirage montre l’éclat que cela retire. [Captures et étapes](design/Visuels_Portee_Tir_Tempete.md).
+
 ### 2026-11-30 — Portée sur la route (ouvert)
 
-Proposition révisée pour les sections renvoyées par `map_covered_routes()`. La dernière maquette découpe le filet sombre suivant l’anneau de portée à chaque intersection avec la route. Le fond reste fermé au bord et le trait coloré est légèrement rentré. Elle remplace les propositions précédentes. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
+Proposition révisée pour les sections renvoyées par `map_covered_routes()`. La dernière maquette découpe le filet sombre suivant l’anneau de portée à chaque intersection avec la route. Le fond reste fermé au bord et le trait coloré est légèrement rentré. Elle remplace les propositions précédentes. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Le porteur valide le dessin pour le prototype le 30 novembre (6d290cb7). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
 
 ### 2026-11-30 — Repères des emplacements de défense (ouvert)
 

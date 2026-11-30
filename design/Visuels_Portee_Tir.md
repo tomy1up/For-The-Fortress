@@ -1,6 +1,6 @@
 # Portée de tir sur la route
 
-Proposition révisée le 30 novembre 2026 à la demande du porteur. Essai sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition révisée le 30 novembre 2026 à la demande du porteur. Essai sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (6d290cb7), à brancher.
 
 ![Avant-après à taille de jeu](essais/portee_tir_ellipse_v0275/Portee_avant_apres.png)
 
@@ -21,4 +21,4 @@ Aucune texture supplémentaire. Ignorer les sections de moins de deux points. L�
 
 Douze captures natives dans les deux factions, pour la portée actuelle au Gué, l’aperçu d’achat au Gué et celui de la carte à trois entrées. Les rayons et les coordonnées des tronçons concordent avant et après. Les quatorze intersections distinctes et le zoom ×5 ont été vérifiés.
 
-630 contrôles ciblés réussis pour la géométrie des routes (36), l’aperçu d’achat (516) et les règles de la Tempête de sable (78). Le rendu pendant la tempête reste à vérifier visuellement lors du branchement.
+630 contrôles ciblés réussis pour la géométrie des routes (36), l’aperçu d’achat (516) et les règles de la Tempête de sable (78). Le rendu pendant la tempête a été contrôlé sur les missions 111 et 120. [Captures et cas de tangence](Visuels_Portee_Tir_Tempete.md).

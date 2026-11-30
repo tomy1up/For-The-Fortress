@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Portée de tir sur la route.** Filet sombre dont le bord extérieur épouse l’anneau aux intersections avec les routes, à la demande du porteur. Douze captures dans les deux factions sur copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Portee_Tir.md).
+**30 novembre — Portée de tir pendant la Tempête de sable.** 32 captures sur les missions 111 et 120, Alliance et Horde à ×1 et ×2. Un éclat à la tangence a été retiré en ignorant les sections réduites à un point. [Captures et réglages](design/Visuels_Portee_Tir_Tempete.md).
+
+**30 novembre — Portée de tir sur la route.** Filet sombre dont le bord extérieur épouse l’anneau aux intersections avec les routes, à la demande du porteur. Douze captures dans les deux factions sur copie v0.275 et 630 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (6d290cb7), à brancher. [Comparatif](design/Visuels_Portee_Tir.md).
 
 **30 novembre — Repères des emplacements de défense.** Pointes dorées sur la sélection et cartouche du numéro sous un défenseur ou son aperçu. Seize captures dans les deux factions sur copie v0.275 et 770 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (c1b12a47), à brancher. [Comparatif](design/Visuels_Reperes_Emplacements.md).
 

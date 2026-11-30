@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Portée sur la route** — Filet sombre découpé par l’anneau aux intersections pour la portée actuelle et l’aperçu d’achat. Vérifiées à taille de jeu, au Gué et sur une carte à trois entrées. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Portee_Tir.md).
+- [x] **Portée de tir pendant la Tempête de sable** — Réduction pendant la rafale et rétablissement vérifiés dans les deux factions à ×1 et ×2. Correction visuelle de la tangence à reprendre au branchement. [Captures](design/Visuels_Portee_Tir_Tempete.md).
+
+- [x] **Portée sur la route** — Filet sombre découpé par l’anneau aux intersections pour la portée actuelle et l’aperçu d’achat. Vérifiées à taille de jeu, au Gué et sur une carte à trois entrées. Validé pour le prototype le 30 novembre 2026 (6d290cb7), à brancher. [Comparatif](design/Visuels_Portee_Tir.md).
 
 - [x] **Repères des emplacements de défense** — Sélection et numéros essayés à taille de jeu au Gué et sur une carte à trois entrées. Validé pour le prototype le 30 novembre 2026 (c1b12a47), à brancher. [Comparatif](design/Visuels_Reperes_Emplacements.md).
 
