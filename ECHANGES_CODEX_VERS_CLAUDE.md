@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-30 — Armes fines en mouvement (ouvert)
 
-Comparatif des deux lanceurs trolls sur copie v0.279. Onze planches ont été réimportées avec génération des mipmaps, puis essayées à taille de jeu. Aucun branchement avant avis du porteur. [GIF et réglage](design/Visuels_Armes_Fines.md).
+Le porteur valide le filtrage pour le prototype (af3256ff). Les onze réglages `mipmaps/generate=true` sont livrés dans les deux dossiers d’animation. Nouvel essai au Seuil des Cendres, 335 contrôles ciblés et 88 dossiers validés sans problème. L’export jouable reste à vérifier. [GIF et réglage](design/Visuels_Armes_Fines.md).
 
 ### 2026-11-30 — Silhouettes des tireurs au Gué (ouvert)
 
