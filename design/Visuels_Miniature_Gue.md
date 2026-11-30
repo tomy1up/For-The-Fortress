@@ -1,6 +1,6 @@
 # Rivière et pont dans la miniature de la Vallée du Gué
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (7d089fe2), à brancher.
 
 ![Avant-après à taille de jeu dans les deux factions](essais/miniature_gue_v0275/Miniature_gue_avant_apres.png)
 

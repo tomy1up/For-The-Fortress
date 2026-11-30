@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Entrées numérotées dans les miniatures (ouvert)
+
+Repères compacts à la couleur de la prévision de vague, essayés avec les miniatures du marais et du Gué approuvées. 20 captures et 3 234 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Entrees_Miniatures.md).
+
 ### 2026-11-30 — Miniature de la Vallée du Gué (ouvert)
 
-La maquette réemploie les calques de rivière et de pont de `valley_ford` avec les coordonnées de la miniature. Seize captures dans les deux factions et 40 203 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif et projection](design/Visuels_Miniature_Gue.md).
+La maquette réemploie les calques de rivière et de pont de `valley_ford` avec les coordonnées de la miniature. Seize captures dans les deux factions et 40 203 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (7d089fe2). Tu peux le brancher en suivant la fiche. [Comparatif et projection](design/Visuels_Miniature_Gue.md).
 
 ### 2026-11-30 — Miniatures des marais (ouvert)
 

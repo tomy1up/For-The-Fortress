@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Miniature de la Vallée du Gué.** Réemploi de la rivière et du pont du plateau dans la mission 1. Seize captures dans les deux factions et 40 203 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniature_Gue.md).
+**30 novembre — Entrées numérotées dans les miniatures.** Repères 1 à 3 alignés sur la prévision de vague. 20 captures, 277 repères contrôlés sur 114 cartes et 3 234 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Entrees_Miniatures.md).
+
+**30 novembre — Miniature de la Vallée du Gué.** Réemploi de la rivière et du pont du plateau dans la mission 1. Seize captures dans les deux factions et 40 203 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (7d089fe2), à brancher. [Comparatif](design/Visuels_Miniature_Gue.md).
 
 **30 novembre — Miniatures des marais.** Tronçons inondés colorés dans l’aperçu de campagne, avec légende. 20 captures et 6 216 contrôles ciblés réussis, complétés par le contrôle des 22 intervalles. Validé pour le prototype le 30 novembre 2026 (d370a41b), à brancher. [Comparatif](design/Visuels_Miniatures_Marais.md).
 

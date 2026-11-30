@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Rivière et pont dans la miniature de la mission 1** — Calques existants réemployés et contrôlés avec trois missions témoins. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniature_Gue.md).
+- [x] **Entrées numérotées dans les miniatures de campagne** — Repères de la même couleur que ceux de la prévision de vague, contrôlés sur les 114 cartes à plusieurs entrées. Avis du porteur attendu. [Comparatif](design/Visuels_Entrees_Miniatures.md).
+
+- [x] **Rivière et pont dans la miniature de la mission 1** — Calques existants réemployés et contrôlés avec trois missions témoins. Validé pour le prototype le 30 novembre 2026 (7d089fe2), à brancher. [Comparatif](design/Visuels_Miniature_Gue.md).
 
 - [x] **Tronçons inondés dans les miniatures des missions 51 à 60** — Traits bleu-vert et légende dans l’aperçu de la campagne. Géométrie vérifiée sur les dix cartes. Validé pour le prototype le 30 novembre 2026 (d370a41b), à brancher. [Comparatif](design/Visuels_Miniatures_Marais.md).
 
