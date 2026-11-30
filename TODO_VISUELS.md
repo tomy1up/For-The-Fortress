@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Repère de la Tortue gardienne** — Bouclier à côté de sa barre lorsque l’ennemi inspecté lui transfère une partie des dégâts. Avis du porteur attendu. [Comparatif](design/Visuels_Gardienne_Survol.md).
+- [ ] **Portrait de l’ennemi inspecté** — Portrait repris de la prévision de vague, dans la fiche de survol. Avis du porteur attendu. [Comparatif](design/Visuels_Portrait_Ennemi.md).
+
+- [x] **Repère de la Tortue gardienne** — Bouclier à côté de sa barre lorsque l’ennemi inspecté lui transfère une partie des dégâts. Validé pour le prototype le 30 novembre 2026 (4e1aa720), à brancher. [Comparatif](design/Visuels_Gardienne_Survol.md).
 
 - [x] **Repère de l’ennemi survolé** — Chevron au-dessus de la barre de PV lorsque les ennemis se superposent. Validé pour le prototype le 30 novembre 2026 (b14765dc), à brancher. [Comparatif](design/Visuels_Ennemi_Survole.md).
 

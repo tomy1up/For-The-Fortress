@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Portrait de l’ennemi inspecté (ouvert)
+
+Maquette sur copie v0.275. Portrait de la prévision de vague réemployé dans la fiche de survol. Vingt captures et 1 205 contrôles ciblés. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Portrait_Ennemi.md).
+
 ### 2026-11-30 — Repère de la Tortue gardienne (ouvert)
 
-Petit bouclier bleu à côté de la barre de sa gardienne quand l’ennemi inspecté lui transfère une partie des dégâts. Vingt captures et 36 contrôles ciblés. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Gardienne_Survol.md).
+Petit bouclier bleu à côté de la barre de sa gardienne quand l’ennemi inspecté lui transfère une partie des dégâts. Vingt captures et 36 contrôles ciblés. Validé pour le prototype le 30 novembre 2026 (4e1aa720), à brancher. [Comparatif et réglages](design/Visuels_Gardienne_Survol.md).
 
 ### 2026-11-30 — Repère de l’ennemi survolé (ouvert)
 

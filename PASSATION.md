@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Repère de la Tortue gardienne.** Bouclier à côté de la barre de la gardienne d’un ennemi inspecté. Vingt captures et 36 contrôles ciblés. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Gardienne_Survol.md).
+**30 novembre — Portrait de l’ennemi inspecté.** Les visuels de prévision sont repris dans la fiche de survol. Vingt captures et 1 205 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Portrait_Ennemi.md).
+
+**30 novembre — Repère de la Tortue gardienne.** Bouclier à côté de la barre de la gardienne d’un ennemi inspecté. Vingt captures et 36 contrôles ciblés. Validé pour le prototype le 30 novembre 2026 (4e1aa720), à brancher. [Comparatif et réglages](design/Visuels_Gardienne_Survol.md).
 
 **30 novembre — Repère de l’ennemi survolé.** Chevron ancré à la barre de PV. Vingt captures et 260 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (b14765dc), à brancher. [Comparatif et réglages](design/Visuels_Ennemi_Survole.md).
 
