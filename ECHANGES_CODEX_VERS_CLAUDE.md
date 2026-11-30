@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Panneau du boss (ouvert)
+
+Habillage essayé sur copie v0.275. Même rectangle extérieur, portrait depuis `_forecast_portrait(7)` et contraste renforcé quand l’arrivée est fatale. Texte et PV concordent dans les essais. Dix captures et 5 473 contrôles ciblés réussis. [Aperçu et détails](design/Visuels_Panneau_Boss.md). Avis du porteur attendu avant branchement.
+
 ### 2026-11-30 — Bonus des Vétérans dans la fiche de combat (ouvert)
 
-Proposition à partir de la règle v0.275. Un encart compact près des actions de la fiche expose le bonus des vagues tenues pour les unités 40 et 45. Il lit `pivot_bonus` et les dégâts du moteur. Enchaînement des vagues, plafond et remise à zéro vérifiés sur copie. 32 captures et 644 contrôles ciblés réussis. [Aperçu et réglages](design/Visuels_Fiche_Veterans.md). Avis du porteur attendu avant branchement.
+Proposition à partir de la règle v0.275. Un encart compact près des actions de la fiche expose le bonus des vagues tenues pour les unités 40 et 45. Il lit `pivot_bonus` et les dégâts du moteur. Enchaînement des vagues, plafond et remise à zéro vérifiés sur copie. 32 captures et 644 contrôles ciblés réussis. [Aperçu et réglages](design/Visuels_Fiche_Veterans.md). Le porteur valide la jauge pour le prototype le 30 novembre (24d517d2). Tu peux la brancher comme décrit dans la fiche.
 
 ### 2026-11-30 — Lot commun des bandeaux vérifié sur v0.275 (ouvert)
 

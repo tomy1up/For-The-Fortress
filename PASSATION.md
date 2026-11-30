@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Fiche des Vétérans.** Proposition d’une jauge des vagues tenues pour le Vétéran royal et le Chef de guerre vétéran. 32 captures sur copie v0.275 et 644 contrôles ciblés réussis. Avis du porteur attendu. [Aperçu](design/Visuels_Fiche_Veterans.md).
+**30 novembre — Panneau du boss.** Portrait du Chef de guerre orc ou du Maréchal et cadre renforcé en cas d’arrivée fatale. Dix captures sur copie v0.275, 5 473 contrôles ciblés réussis. Avis du porteur attendu. [Aperçu](design/Visuels_Panneau_Boss.md).
+
+**30 novembre — Fiche des Vétérans.** Proposition d’une jauge des vagues tenues pour le Vétéran royal et le Chef de guerre vétéran. 32 captures sur copie v0.275 et 644 contrôles ciblés réussis. Validé pour le prototype le 30 novembre 2026 (24d517d2), à brancher. [Aperçu](design/Visuels_Fiche_Veterans.md).
 
 **30 novembre — Contrôle commun des bandeaux d’affixe.** Neuf lots approuvés essayés ensemble avec le Cor existant sur une copie v0.275, 82 captures et 8 873 contrôles ciblés réussis. Le porteur confirme le lot commun le 30 novembre 2026 (d8a3fe7f), à brancher. Les Courants au sol et l’élimination du Crabe ont eux aussi l’accord du porteur, consigné dans la boîte aux lettres. [Guide et planche](design/Visuels_Bandeaux_Affixes.md).
 
