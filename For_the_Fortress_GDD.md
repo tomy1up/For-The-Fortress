@@ -1,6 +1,8 @@
 # For the Fortress!
 
-Game Design Document — Version 1.17 — 30 novembre 2026
+Game Design Document — Version 1.18 — 30 novembre 2026
+
+Version 0.279 du jeu (30 novembre 2026) : **le comparatif de boutique montre l'effet de zone de l'unité de base** (MAJ-134). Aucune règle ni valeur ne change.
 
 Version 0.278 du jeu (30 novembre 2026) : **brûlure et malédiction affichées dans la boutique** (MAJ-133). Aucune règle ni valeur ne change.
 
@@ -1857,6 +1859,7 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-134 | **Effet de zone de l'unité de base dans « Comparer les chiffres »** : dégâts, autres ennemis touchés et rayon de l'explosion ou du rebond sont montrés même quand l'unité de boutique n'en a pas (18 unités : 4 de l'Alliance, 14 de la Horde), avec « Aucun » en face ; pour l'Alchimiste et le Gobelin des braises, « 80 (à la mort de la cible) » et « Tous dans le rayon ». Remplace l'affichage de la v0.111. Aucune règle ni valeur ne change — V (affichage) ; formulations — H (à confirmer) | Décision du porteur, 30 novembre 2026 (« Oui, montre-le ») ; `design/Comparatif_effet_zone_v0279.md` |
 | MAJ-133 | **Dégâts sur la durée affichés dans la boutique** : une ligne sur la carte (« Brûlure : 8 dégâts après 1 s, puis 8 après 2 s, même hors portée ») et une dans « Comparer les chiffres » (« 8 + 8 (brûlure) ») pour le Pyromancien humain, le Brûleur de cendres et le Chaman des marais (malédiction) ; valeurs et noms du panneau de mission. Numéro de page remis sur une ligne. Aucune règle ni valeur ne change — V (affichage) ; formulations — H (à confirmer) | Décision du porteur, 30 novembre 2026 (« Oui, affiche-la ») ; `design/Brulure_boutique_v0278.md` |
 | MAJ-132 | **Boutique, seconde passe** : quatre unités de l'Alliance changent de dégâts propres seulement (impact / éclats) : Sentinelle elfe 11 → 10 ; Mage de la foudre humain 16 / 8,7 → 17 / 9,2 ; Éclaireur-observateur 7,8 → 6,2 ; Marchand mercenaire 11,5 → 11 ; spécialisations dans les mêmes proportions ; aucune autre unité, règle, portée, cadence ni aucun prix ne change. Réglage sur toutes les missions mesurées de chaque unité et 60 tirages, contrôle sur 30 tirages neufs. À trois défenseurs, les quatre unités sont dans la cible (entre −10 et 0) sur 30 tirages neufs : de −7,7 à −8,9. Aucune ne dépasse plus l'armée de base. À six défenseurs, la Sentinelle (−4,3) et l'Éclaireur (−4,1) sont revenus dans la cible. Le Mage de la foudre (−14,9, trois missions) et le Marchand (−17,1, deux missions) restent faibles ; le Marchand a reculé (+0,1 en v0.276). Le Brûleur, le Vétéran royal et le Mage de givre, non touchés, restent faibles à six. L'écart varie beaucoup d'une carte à l'autre : il décrit une moyenne, pas une mission. Rapports de la v0.276 rejoués avec ses dégâts (`rules_v277`) — V (périmètre et cible) ; valeurs — H (à confirmer en jeu) | Décision du porteur, 30 novembre 2026 (« Oui, seconde passe ») ; `design/Reequilibrage_boutique_v0277.md` |
 | MAJ-131 | **Boutique rééquilibrée** : Pyromancien humain à 9 d'impact et 8 de brûlure (au lieu de 17 et 22) ; treize unités trop faibles relevées par leurs dégâts propres seulement, spécialisations dans les mêmes proportions, pour un écart visé entre −10 et 0 avec l'armée sans boutique ; ni règle, ni portée, ni cadence, ni prix ne change. Nouveaux dégâts (impact/éclats ou brûlure) : Sentinelle elfe 11 ; Bombardier nain 37/25,5 ; Mage de la foudre humain 16/8,7 ; Mage de givre 19,5 ; Éclaireur-observateur 7,8 ; Prêtre guerrier 26 ; Marchand mercenaire 11,5 ; Alchimiste 17,5 ; Vétéran royal 13,5 ; Veilleur des cendres 7,9 ; Brûleur de cendres 7,6/11 ; Ancien des tribus 16 ; Pillard gobelin 10,5. Calibrage sur 30 tirages, contrôle sur 30 autres à trois et six défenseurs. Dix unités sur quatorze sont dans la cible (entre −10 et 0) à trois défenseurs, Pyromancien compris. Quatre la manquent : Sentinelle (+8,6), Éclaireur (+8,6) et Marchand (+6,4) au-dessus ; Mage de la foudre (−13,4) au-dessous. Le calibrage portait sur six missions par unité ; l'écart vient surtout des autres. À six défenseurs, Brûleur (−24,9), Vétéran royal (−22,5, une seule mission) et Mage de givre (−20,8) restent trop faibles ; l'Éclaireur (+20,9, deux missions) est nettement au-dessus. Rien n'a été retouché après le contrôle : une seconde passe est à décider. Rapports d'avant la v0.276 rejoués avec les anciens dégâts (`rules_v276`) — V (périmètre et cible) ; valeurs et sept textes de carte — H (à confirmer en jeu) | Décision du porteur, 30 novembre 2026 (« Option 2 »), réponse à O-031 ; `design/Mesure_boutique_v0275.md`, `design/Reequilibrage_boutique_v0276.md` |
@@ -2214,6 +2217,8 @@ Version 1.16 — 30 novembre 2026 : jeu 0.277. **Boutique, seconde passe** (MAJ-
 
 Version 1.17 — 30 novembre 2026 : jeu 0.278. **Brûlure et malédiction affichées dans la boutique** (MAJ-133).
 
+Version 1.18 — 30 novembre 2026 : jeu 0.279. **Le comparatif de boutique montre l'effet de zone de l'unité de base** (MAJ-134).
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2506,7 +2511,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 30 novembre 2026 (GDD 1.17, jeu 0.278)
+### État au 30 novembre 2026 (GDD 1.18, jeu 0.279)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2528,7 +2533,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.17, jeu 0.278 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.18, jeu 0.279 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -2997,5 +3002,6 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.276 | Boutique rééquilibrée : Pyromancien affaibli, treize unités relevées ; GDD 1.15 |
 | 0.277 | Boutique, seconde passe : quatre unités de l'Alliance reprises ; GDD 1.16 |
 | 0.278 | Brûlure et malédiction affichées dans la boutique ; GDD 1.17 |
+| 0.279 | Comparatif de boutique : effet de zone de l'unité de base ; GDD 1.18 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

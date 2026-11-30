@@ -84,7 +84,7 @@ func _build_comparison() -> void:
 	comparison_title=label_at(comparison_panel,"",Rect2(24,18,892,40),25)
 	label_at(comparison_panel,"Niveau 1 · Sans talents, bonus ou synergies",Rect2(24,65,892,28),16)
 	for column in range(3): comparison_headers.append(label_at(comparison_panel,"",Rect2(24+column*300,110,285,30),17))
-	for row in range(7):
+	for row in range(8):
 		var labels: Array=[]
 		for column in range(3): labels.append(label_at(comparison_panel,"",Rect2(24+column*300,154+row*42,285,36),16))
 		comparison_rows.append(labels)
@@ -97,6 +97,11 @@ static func _curse_label(type: int) -> String: return "Brûlure" if type in MapV
 static func _curse_cell(stats: Dictionary,type: int) -> String:
 	var value: float = float(stats.get("curse_damage",0.0))
 	return "%s + %s (%s)" % [_number(value),_number(value),_curse_label(type).to_lower()] if value > 0.0 else "Aucun"
+## Explosion ou rebond (v0.279) : dégâts, autres ennemis touchés, rayon. L'explosion de la réaction en chaîne (Alchimiste, Gobelin des braises) n'a lieu qu'à la mort de la cible, sans limite de nombre.
+static func _area_cells(stats: Dictionary) -> Array[String]:
+	if float(stats.get("secondary_damage",0.0)) > 0.0: return [_number(stats.secondary_damage),"%d maximum"%stats.secondary_cap,_number(stats.radius)]
+	if float(stats.get("volatile_damage",0.0)) > 0.0: return ["%s (à la mort de la cible)"%_number(stats.volatile_damage),"Tous dans le rayon",_number(stats.volatile_radius)]
+	return ["Aucun","Aucun","—"]
 func _compare(index: int) -> void:
 	if not visible or comparison_overlay.visible or index<0 or index>=cards.size(): return
 	comparison_index=index
@@ -109,17 +114,17 @@ func _compare(index: int) -> void:
 		["Dégâts du tir principal",_number(base.damage),_number(alternative.damage)],
 		["Temps entre deux tirs",_number(base.interval)+" s",_number(alternative.interval)+" s"],
 		["Portée sur la carte",_number(base.range),_number(alternative.range)]]
-	if alternative.has("secondary_damage"):
-		rows.append(["Dégâts du rebond" if card.family==3 else "Dégâts sur chaque voisin",_number(base.secondary_damage),_number(alternative.secondary_damage)])
-		rows.append(["Autres ennemis touchés","%d maximum"%base.secondary_cap,"%d maximum"%alternative.secondary_cap])
-		rows.append(["Distance du rebond" if card.family==3 else "Rayon de l’explosion",_number(base.radius),_number(alternative.radius)])
+	if base.has("secondary_damage") or alternative.has("secondary_damage"):
+		var titles: Array[String]=["Dégâts du rebond" if card.family==3 else "Dégâts sur chaque voisin","Autres ennemis touchés","Distance du rebond" if card.family==3 else "Rayon de l’explosion"]
+		var base_cells: Array[String]=_area_cells(base);var alternative_cells: Array[String]=_area_cells(alternative)
+		for row in range(3): rows.append([titles[row],base_cells[row],alternative_cells[row]])
 	if float(alternative.get("curse_damage",0.0)) > 0.0: rows.append(["Dégâts après 1 s, puis après 2 s",_curse_cell(base,card.family),_curse_cell(alternative,card.type)])
 	for row in range(comparison_rows.size()):
 		for column in range(3):
 			comparison_rows[row][column].visible=row<rows.size()
 			comparison_rows[row][column].text=rows[row][column] if row<rows.size() else ""
 	comparison_note.text="Le déblocage coûte %d PO une seule fois. Chaque recrue coûte ensuite %d or de combat.\nLes talents de cette famille s’appliquent aux deux unités."%[card.po,alternative.price]
-	# A short table stays compact; Horde secondary effects use three extra rows.
+	# Le tableau reste compact : trois lignes de plus si l'une des deux unités a une explosion ou un rebond, une de plus pour les dégâts sur la durée.
 	var footer: float=154+rows.size()*42+12
 	comparison_note.position.y=footer;comparison_close.position.y=footer+70
 	comparison_panel.size.y=footer+124;comparison_panel.position.y=(800-comparison_panel.size.y)/2

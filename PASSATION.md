@@ -446,7 +446,12 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 30 novembre 2026 — Claude Code (v0.278 publiée)
+## État au 30 novembre 2026 — Claude Code (v0.279 publiée)
+
+- **v0.279, effet de zone de l'unité de base dans le comparatif** (MAJ-134, « Oui, montre-le », fiche `design/Comparatif_effet_zone_v0279.md`) : `shop_screen.gd` seulement (`_area_cells`, huit lignes au plus). Aucune règle ni valeur. Test : `test_shop_area_v279.gd`.
+- Contrôles v0.279 : régression 166/166 (278 051 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; comparaison visuelle 159/159 identiques.
+
+### v0.278 (publiée)
 
 - **v0.278, brûlure affichée dans la boutique** (MAJ-133, « Oui, affiche-la », fiche `design/Brulure_boutique_v0278.md`) : `shop_screen.gd` seulement (carte, comparatif, numéro de page). Aucune règle ni valeur. Test : `test_shop_burn_v278.gd`.
 - Contrôles v0.278 : régression 165/165 (276 869 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; comparaison visuelle 161/163 identiques, 2 références renouvelées (numéro de page).

@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-30 — v0.279 : comparatif de boutique complété, aucun visuel touché (ouvert)
+Décision du porteur (« Oui, montre-le »). Trois lignes de texte de plus dans dix-huit comparatifs. Rien à faire de ton côté.
+
 ### 2026-11-30 — v0.278 : brûlure affichée dans la boutique, aucun visuel touché (ouvert)
 Décision du porteur (« Oui, affiche-la »). Une ligne de texte de plus sur trois cartes et dans le comparatif ; le numéro de page passe à 14 px. Rien à faire de ton côté.
 

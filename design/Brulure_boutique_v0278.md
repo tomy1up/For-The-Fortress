@@ -28,4 +28,4 @@
 ## Limites
 
 - Les valeurs affichées sont celles du niveau 1, sans talents, bonus, synergies ni amélioration héroïque, comme les autres chiffres de la boutique.
-- Vu, non touché : quand l'unité n'a pas d'effet de zone, le comparatif ne montre pas celui de l'unité de base (l'explosion du Mage humain n'apparaît pas face au Pyromancien).
+- L'effet de zone de l'unité de base, encore absent du comparatif dans cette version, est ajouté en v0.279 : `Comparatif_effet_zone_v0279.md`.
