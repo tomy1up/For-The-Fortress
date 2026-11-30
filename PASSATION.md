@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Mages de foudre et de givre.** Essai de filtrage au Ravin des Ardoises, 160 captures et 335 contrôles ciblés. Chaîne d’éclairs et ralentissement contrôlés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Foudre_Givre.md).
+**1er décembre — Prêtre guerrier et Chaman des marais.** Essai de filtrage au Ravin des Ardoises, 160 captures et 335 contrôles ciblés. Aura, malédiction et ralentissement contrôlés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Soutien.md).
+
+**1er décembre — Mages de foudre et de givre.** Essai de filtrage au Ravin des Ardoises, 160 captures et 335 contrôles ciblés. Chaîne d’éclairs et ralentissement contrôlés. Validé pour le prototype le 1er décembre 2026 (c5b9e46e). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Foudre_Givre.md).
 
 **1er décembre — Pyromancien et Brûleur de cendres.** Essai de filtrage sur les huit planches, au Ravin des Ardoises. 160 captures, brûlure contrôlée et 1 341 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (742e1950). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
 

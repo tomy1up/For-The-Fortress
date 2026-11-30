@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Filtrage des mages de foudre et de givre** — Essai au Ravin des Ardoises, avec chaîne et ralentissement. Avis du porteur attendu. [GIF et réglage](design/Visuels_Foudre_Givre.md).
+- [ ] **Filtrage du Prêtre guerrier et du Chaman des marais** — Essai à taille native au Ravin des Ardoises. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Soutien.md).
+
+- [x] **Filtrage des mages de foudre et de givre** — Essai au Ravin des Ardoises, avec chaîne et ralentissement. Validé pour le prototype le 1er décembre 2026 (c5b9e46e). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Foudre_Givre.md).
 
 - [x] **Filtrage du Pyromancien et du Brûleur de cendres** — Essai en combat au Ravin des Ardoises. Validé pour le prototype le 1er décembre 2026 (742e1950). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
 

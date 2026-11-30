@@ -1,6 +1,6 @@
 # Filtrage des mages de foudre et de givre
 
-Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Avis du porteur attendu.
+Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Validé pour le prototype le 1er décembre 2026 (c5b9e46e). Les huit réglages d’import sont livrés.
 
 La cape violette et le geste de projection du Mage de la foudre se distinguent du manteau clair et de la main tendue du Mage de givre. Le filtrage adoucit les contours des capes et des manches. Les éclairs reliant les ennemis et le repère du ralentissement restent distincts en combat.
 

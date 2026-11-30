@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Prêtre guerrier et Chaman des marais (ouvert)
+
+Filtrage de six planches en copie v0.279, 160 captures et 335 contrôles ciblés. Aura du Prêtre sur E3 et effets du Chaman contrôlés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Soutien.md).
+
 ### 2026-12-01 — Mages de foudre et de givre (ouvert)
 
-Filtrage de huit planches en copie v0.279, 160 captures et 335 contrôles ciblés. Les séquences montrent une chaîne et un ralentissement réels. Avis du porteur attendu. [GIF et réglage](design/Visuels_Foudre_Givre.md).
+Filtrage de huit planches en copie v0.279, 160 captures et 335 contrôles ciblés. Les séquences montrent une chaîne et un ralentissement réels. Validé pour le prototype le 1er décembre 2026 (c5b9e46e). Les huit réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Foudre_Givre.md).
 
 ### 2026-12-01 — Pyromancien et Brûleur de cendres (ouvert)
 
