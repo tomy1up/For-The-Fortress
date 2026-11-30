@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures des citadelles (ouvert)
+
+Habillage des aperçus `citadel` avec les pièces adverses renvoyées par `DecorArt.props()`. Seize captures et 40 253 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Citadelles.md).
+
 ### 2026-11-30 — Miniatures des mines (ouvert)
 
-Le calque de strates de `mine` et trois pièces du plateau sont repris dans l’aperçu. Vingt captures et 42 099 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Mines.md).
+Le calque de strates de `mine` et trois pièces du plateau sont repris dans l’aperçu. Vingt captures et 42 099 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (4cd35b24). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Mines.md).
 
 ### 2026-11-30 — Miniatures du désert (ouvert)
 

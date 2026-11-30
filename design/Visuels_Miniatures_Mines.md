@@ -1,6 +1,6 @@
 # Strates et repères dans les miniatures des mines
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Validé pour le prototype le 30 novembre 2026 (4cd35b24), à brancher.
 
 ![Avant-après à taille de jeu](essais/miniatures_mines_v0275/Miniatures_mines_avant_apres.png)
 

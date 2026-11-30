@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Miniatures des mines.** Strates, cristaux et pièces du plateau dans l’aperçu des missions 121 à 140. Vingt captures et 42 099 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Mines.md).
+**30 novembre — Miniatures des citadelles adverses.** Trois pièces de la faction adverse, forteresse de la faction jouée. Seize captures, vingt cartes vérifiées dans les deux factions et 40 253 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Citadelles.md).
+
+**30 novembre — Miniatures des mines.** Strates, cristaux et pièces du plateau dans l’aperçu des missions 121 à 140. Vingt captures et 42 099 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (4cd35b24), à brancher. [Comparatif](design/Visuels_Miniatures_Mines.md).
 
 **30 novembre — Miniatures du désert.** Rides de sable et trois éléments du décor par carte. Vingt captures dans les deux factions et 40 125 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (3c6a8f88), à brancher. [Comparatif](design/Visuels_Miniatures_Desert.md).
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Strates et décor dans les miniatures des mines** — Calque du plateau et trois pièces par carte des missions 121 à 140. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Mines.md).
+- [x] **Décor adverse dans les miniatures des citadelles** — Trois pièces par carte des missions 81 à 100. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Citadelles.md).
+
+- [x] **Strates et décor dans les miniatures des mines** — Calque du plateau et trois pièces par carte des missions 121 à 140. Validé pour le prototype le 30 novembre 2026 (4cd35b24), à brancher. [Comparatif](design/Visuels_Miniatures_Mines.md).
 
 - [x] **Dunes et ruines dans les miniatures du désert** — Calque de sable et trois éléments du décor par carte des missions 101 à 120. Validé pour le prototype le 30 novembre 2026 (3c6a8f88), à brancher. [Comparatif](design/Visuels_Miniatures_Desert.md).
 
