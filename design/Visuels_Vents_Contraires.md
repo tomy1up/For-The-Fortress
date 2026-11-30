@@ -20,7 +20,7 @@ Le bandeau de Vents contraires surplombe la chaussée et des ennemis pendant la 
 
 ## Pictogramme des Vents contraires en v0.274
 
-Un fanion bleu-gris tendu vers la gauche reprend le sens des rafales sur les Ardoises. Le bandeau conserve la bordure bleue et l’indication −10 % de cadence de l’affixe permanent. Proposition pour le prototype.
+Un fanion bleu-gris tendu vers la gauche reprend le sens des rafales sur les Ardoises. Le bandeau conserve la bordure bleue et l’indication −10 % de cadence de l’affixe permanent. Pictogramme validé par le porteur pour le prototype le 30 novembre 2026 (735aa814).
 
 [Avant-après à taille native](essais/bandeau_vents_v0274/Vents_bandeau_avant_apres.png) · [Combat dans les Ardoises](essais/bandeau_vents_v0274/Vents_en_combat.png) · [Rappel sur le littoral](essais/bandeau_vents_v0274/Vents_rappel_en_combat.png)
 

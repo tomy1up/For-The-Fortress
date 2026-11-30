@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogramme des Vents contraires** — Fanion bleu-gris pour l’affixe permanent. Comparaison dans les deux factions, dans les Ardoises et lors des rappels héroïques. Attend l’avis du porteur. [Comparatif](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274).
+- [x] **Contrôle commun des bandeaux d’affixe** — Série approuvée vérifiée sur copie v0.275 avec le Cor d’alarme existant. Guide de branchement et planche des dix bandeaux. [Guide](design/Visuels_Bandeaux_Affixes.md).
+
+- [x] **Pictogramme des Vents contraires** — Fanion bleu-gris pour l’affixe permanent. Comparaison dans les deux factions, dans les Ardoises et lors des rappels héroïques. Validé pour le prototype le 30 novembre (735aa814), à brancher. [Comparatif](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274).
 
 - [x] **Pictogramme de la Crue** — Deux états au Gué et lors des rappels dans le désert et sur le littoral. Essai à taille native en 2, 20, 115 et 176. Validé pour le prototype le 30 novembre (c96cb032), à brancher. [Comparatif](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274).
 

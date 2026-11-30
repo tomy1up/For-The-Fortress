@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Bandeau des Vents contraires.** Fanion bleu-gris à taille de jeu sur 36, 39, 116 et 177. 84 captures en copie v0.274 et 10 378 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274).
+**30 novembre — Contrôle commun des bandeaux d’affixe.** Neuf lots approuvés essayés ensemble avec le Cor existant sur une copie v0.275, 82 captures et 8 873 contrôles ciblés réussis. Le branchement sur main reste à faire. Les Courants au sol et l’élimination du Crabe ont eux aussi l’accord du porteur, consigné dans la boîte aux lettres. [Guide et planche](design/Visuels_Bandeaux_Affixes.md).
+
+**30 novembre — Bandeau des Vents contraires.** Fanion bleu-gris à taille de jeu sur 36, 39, 116 et 177. 84 captures en copie v0.274 et 10 378 contrôles ciblés réussis. Validé par le porteur pour le prototype le 30 novembre (735aa814), à brancher. [Comparatif](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274).
 
 **30 novembre — Bandeau de la Crue.** Vague dorée à l’annonce et bleue avec des éclaboussures en phase active. 84 captures en copie v0.274, dont le relais avec la Brume marine. Les 8 873 contrôles ciblés passent. Validé par le porteur pour le prototype le 30 novembre (c96cb032), à brancher. [Comparatif](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274).
 

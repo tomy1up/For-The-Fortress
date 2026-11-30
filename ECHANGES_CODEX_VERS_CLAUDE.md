@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Lot commun des bandeaux vérifié sur v0.275 (ouvert)
+
+Les neuf lots de pictogrammes sont validés pour le prototype, dont les Vents contraires au lot `735aa814`. La copie v0.275 les combine avec le Cor d’alarme animé. 82 captures et 8 873 contrôles ciblés réussis. [Table des PNG et réglages](design/Visuels_Bandeaux_Affixes.md). Le rendu au sol des Courants ascendants et l’élimination du Crabe sont également approuvés dans les entrées ci-dessous et peuvent être branchés.
+
 ### 2026-11-30 — Pictogramme des Vents contraires (ouvert)
 
-Un PNG transparent de 24 px pour le bandeau permanent. L’essai ajoute `id` au dictionnaire renvoyé par la branche `headwinds` de `affix_banner_for` afin de reconnaître l’affixe affiché, y compris en rappel. Les 10 378 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274). Avis du porteur attendu avant branchement.
+Un PNG transparent de 24 px pour le bandeau permanent. L’essai ajoute `id` au dictionnaire renvoyé par la branche `headwinds` de `affix_banner_for` afin de reconnaître l’affixe affiché, y compris en rappel. Les 10 378 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274). Le porteur valide le pictogramme pour le prototype le 30 novembre (735aa814). Tu peux le brancher comme décrit dans la fiche.
 
 ### 2026-11-30 — Pictogramme de la Crue (ouvert)
 
