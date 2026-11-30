@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Bassins et végétation dans les miniatures des marais.** Calques du plateau et deux ou trois pièces par carte des missions 41 à 60. 20 captures et 44 395 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Decors_Marais.md).
+**30 novembre — Contrôle commun des miniatures de campagne.** Les quatorze propositions approuvées ont été essayées ensemble. 800 captures des 200 missions, 400 paires avant-après et 40 961 contrôles ciblés. À brancher. [Planches et guide](design/Visuels_Miniatures_Campagne.md).
+
+**30 novembre — Bassins et végétation dans les miniatures des marais.** Calques du plateau et deux ou trois pièces par carte des missions 41 à 60. 20 captures et 44 395 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (5f183bd2), à brancher. [Comparatif](design/Visuels_Miniatures_Decors_Marais.md).
 
 **30 novembre — Paysages dans les miniatures du Gué.** Quatre éléments de décor par carte des missions 1 à 20. 20 captures et 44 395 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (7b2af900), à brancher. [Comparatif](design/Visuels_Miniatures_Decors_Gue.md).
 

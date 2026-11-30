@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Bassins et végétation dans les miniatures des marais** — Calques de combat, roseaux, saules et ruines. Les tronçons inondés se lisent toujours en cyan. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Decors_Marais.md).
+- [x] **Contrôle commun des miniatures de campagne** — 400 comparaisons avant-après dans les deux factions et deux planches d’exemples. Les visuels approuvés sont prêts au branchement. [Planches et guide](design/Visuels_Miniatures_Campagne.md).
+
+- [x] **Bassins et végétation dans les miniatures des marais** — Calques de combat, roseaux, saules et ruines. Les tronçons inondés se lisent toujours en cyan. Validé pour le prototype le 30 novembre 2026 (5f183bd2), à brancher. [Comparatif](design/Visuels_Miniatures_Decors_Marais.md).
 
 - [x] **Décor dans les miniatures du Gué** — Pins, rochers et végétaux du plateau, quatre par carte des missions 1 à 20. Validé pour le prototype le 30 novembre 2026 (7b2af900), à brancher. [Comparatif](design/Visuels_Miniatures_Decors_Gue.md).
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Contrôle commun des miniatures de campagne (ouvert)
+
+Les quatorze propositions sont approuvées individuellement et ont été essayées ensemble sur copie v0.275. 400 paires de captures et 40 961 contrôles ciblés réussis. Le guide regroupe l’ordre de dessin et les quatorze fiches pour le branchement. [Planches et guide](design/Visuels_Miniatures_Campagne.md).
+
 ### 2026-11-30 — Bassins et végétation dans les miniatures des marais (ouvert)
 
-Maquette à partir de `MarshArt.pool_layer()` et de deux ou trois pièces du décor par carte. Vingt captures et 44 395 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Marais.md).
+Maquette à partir de `MarshArt.pool_layer()` et de deux ou trois pièces du décor par carte. Vingt captures et 44 395 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (5f183bd2). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Marais.md).
 
 ### 2026-11-30 — Paysages dans les miniatures du Gué (ouvert)
 
