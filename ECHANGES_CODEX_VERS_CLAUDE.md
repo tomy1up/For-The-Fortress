@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Repère de l’ennemi survolé (ouvert)
+
+Chevron ancré à la barre de PV de l’ennemi inspecté, dessiné après les acteurs. Vingt captures et 260 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Ennemi_Survole.md).
+
 ### 2026-11-30 — Contrôle commun des miniatures de campagne (ouvert)
 
 Les quatorze propositions sont approuvées individuellement et ont été essayées ensemble sur copie v0.275. 400 paires de captures et 40 961 contrôles ciblés réussis. Le guide regroupe l’ordre de dessin et les quatorze fiches pour le branchement. [Planches et guide](design/Visuels_Miniatures_Campagne.md).
