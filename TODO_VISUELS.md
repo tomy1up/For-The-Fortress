@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Traînée du Seigneur quand la cible dépasse la lame** — Maquette en combat à la Mine et vol témoin au Gué. Avis du porteur attendu. [GIF et réglage](design/Visuels_Heros_Deux_Sens.md).
+
 - [x] **Départs de tir des héros au Gué** — Éclat du Paladin et départ au sol du Seigneur contrôlés sur copie v0.279. Correction de la lame livrée. [Comparatif](design/Visuels_Departs_Heros.md).
 
 - [x] **Filtrage des deux vétérans** — Essai sur deux fonds et dans les deux factions. Validé pour le prototype le 1er décembre 2026 (bedf98bc). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Veterans.md).

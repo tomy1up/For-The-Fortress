@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**1er décembre — Départs des héros dans les deux sens.** Un vol à contresens est visible sur le Seigneur quand la cible dépasse la lame. Maquette sans traînée dans ce cas, 456 captures et 115 contrôles ciblés. Avis du porteur attendu. [Comparatif](design/Visuels_Heros_Deux_Sens.md).
+
 **1er décembre — Départs de tir des héros.** Vérification du Paladin et de la frappe du Seigneur au Gué. La correction de lame déjà validée est vérifiée sur copie v0.279 et livrée dans le dossier d’animation. 304 captures et 312 contrôles ciblés. [Captures](design/Visuels_Departs_Heros.md).
 
 **1er décembre — Vétéran royal et Chef de guerre vétéran.** Essai de filtrage au Gué et au Glacis de la Citadelle, 320 captures et 736 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (bedf98bc). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Veterans.md).

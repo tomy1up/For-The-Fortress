@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Départs des héros dans les deux sens (ouvert)
+
+Vol à contresens du Seigneur reproduit en E2 à L’Entrée de la Mine. L’essai masque uniquement le vol si l’arrivée prédite est derrière ou trop proche de l’origine, avec contact et impact aux instants existants. Vol témoin inchangé au Gué. Avis du porteur attendu avant branchement. [Comparatif et réglage](design/Visuels_Heros_Deux_Sens.md).
+
 ### 2026-12-01 — Départs de tir des héros (ouvert)
 
 Le remplacement de la planche du Seigneur validé le 29 novembre est livré directement dans le dossier d’animation. Sept cellules modifiées. L’armé corrigé et le départ au sol ont été comparés sur copie v0.279, avec une séquence du Paladin. 304 captures et 312 contrôles ciblés. [Détails](design/Visuels_Departs_Heros.md).
