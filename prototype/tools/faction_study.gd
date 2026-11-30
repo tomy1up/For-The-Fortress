@@ -69,6 +69,7 @@ func play(mission: int, faction: int, tree: int, types: Array, auxiliary: int = 
 	if OS.get_environment("V232") == "1": m.rules_v233 = false # règles de la v0.232 : 36 bonus tirés uniformément, sans rareté ni relance
 	if OS.get_environment("V252") == "1": m.rules_v253 = false # offres d'avant la v0.253 : tous les bonus non pris, même sans effet sur l'armée
 	if OS.get_environment("V270") == "1": m.rules_v271 = false # bonus d'avant la v0.271 : mêmes versions pour les deux factions
+	if OS.get_environment("V274") == "1": m.rules_v275 = false # bonus des Vétérans effacé à chaque vague, comme avant la v0.275
 	var slots := [3,4,2]
 	types = types.duplicate()
 	types.sort_custom(func(x, y): return m.purchase_cost(x) < m.purchase_cost(y)) # les deux moins chères à l'ouverture, la plus chère à la vague 2
@@ -86,7 +87,10 @@ static func _reinforcements_from_env() -> Array:
 
 ## Suite de la partie à partir de la vague `first` (achats et améliorations fixes). `look` : choix de bonus guidé par simulation (voir `_look_pick`).
 func _play_waves(m, first: int, slots: Array, types: Array, look: bool) -> void:
+	var six: bool = OS.get_environment("SIX") == "1"
+	if six: slots = slots.duplicate()
 	for wave in range(first,11):
+		if six and wave in [3,5,7]: _reinforce(m,slots,types)
 		if wave == 2: m.upgrade(slots[0])
 		if wave >= 2 and m.defenders[slots[2]].is_empty(): m.buy(slots[2],types[2])
 		if wave >= 5:
@@ -102,6 +106,16 @@ func _play_waves(m, first: int, slots: Array, types: Array, look: bool) -> void:
 			elif OS.get_environment("POLICY") == "refwise": Reference.choose_bonus(m) # v0.255 : choix avisé de l'armée de référence des suites
 			else: m.choose_bonus(_pick(m))
 		if wave < 10: m.prepare_next_wave()
+
+## SIX=1 (v0.275) : jusqu'à six défenseurs. Aux vagues 3, 5 et 7, une unité de plus de la composition, la moins chère permise, sur le premier emplacement libre ; elle est améliorée comme les autres.
+func _reinforce(m, slots: Array, types: Array) -> void:
+	for slot in range(m.slots.size()):
+		if slot in slots or not m.defenders[slot].is_empty(): continue
+		for type in types:
+			if m.buy(slot,type):
+				slots.append(slot)
+				return
+		return
 
 ## POLICY=look (v0.236) : à chaque choix, chaque offre est essayée sur une copie de la partie, jouée jusqu'au bout avec la première offre aux choix suivants ;
 ## si la relance est disponible, les trois offres relancées sont essayées aussi. L'offre retenue est celle qui finit avec le plus de PV de forteresse (à défaut, la vague la plus avancée).
@@ -181,6 +195,7 @@ func run_auxiliary(missions: Array, factions: Array) -> void:
 			var base: int = 0 if faction == 0 else 3
 			for card in Shop.for_faction(faction):
 				if int(card.get("unlock_missions",0)) > mission-1: continue
+				if OS.get_environment("AUXTYPES") != "" and str(int(card.type)) not in OS.get_environment("AUXTYPES").split(","): continue # v0.275 : limite aux types demandés
 				for tree in range(3):
 					for a in range(4):
 						for b in range(a,4):

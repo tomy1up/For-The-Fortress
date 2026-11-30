@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.275**. Le bonus du Vétéran royal et du Chef de guerre vétéran (+16 % de dégâts par vague survivée) s'applique enfin en partie réelle ; aucune valeur ne change et les anciens rapports gardent leur résultat. [Notes](design/essais/v0275_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.275).
+
 **Prototype v0.274**. Visuels de Codex : frappe et cri du Seigneur de guerre, aura du Paladin, vol d'or du Crabe, Braises au virage, et habillage de l'Héroïque (laurier, onglets, encart, fiche, cartes de bonus) ; le combat ne change pas. [Notes](design/essais/v0274_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.274).
 
 **Prototype v0.273**. Horde en Héroïque : 35 missions trop dures baissées, réglées sur 30 tirages de bonus et contrôlées sur 30 autres ; le Normal et l'Alliance ne changent pas. La ligne d'affixe reste lisible pendant la vague du boss. [Notes](design/essais/v0273_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.273).
