@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Filtrage des deux vétérans** — Essai sur deux fonds et dans les deux factions. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Veterans.md).
+- [x] **Départs de tir des héros au Gué** — Éclat du Paladin et départ au sol du Seigneur contrôlés sur copie v0.279. Correction de la lame livrée. [Comparatif](design/Visuels_Departs_Heros.md).
+
+- [x] **Filtrage des deux vétérans** — Essai sur deux fonds et dans les deux factions. Validé pour le prototype le 1er décembre 2026 (bedf98bc). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Veterans.md).
 
 - [x] **Filtrage du Piégeur nain et du Poseur de mines** — Essai à deux emplacements de la Mine. Validé pour le prototype le 1er décembre 2026 (32e8f630). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
 

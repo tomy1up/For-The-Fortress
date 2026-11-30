@@ -1,6 +1,6 @@
 # Filtrage du Vétéran royal et du Chef de guerre vétéran
 
-Essai du 1er décembre 2026 sur copie v0.279, au Gué et au Glacis de la Citadelle. Avis du porteur attendu.
+Essai du 1er décembre 2026 sur copie v0.279, au Gué et au Glacis de la Citadelle. Validé pour le prototype le 1er décembre 2026 (bedf98bc). Les quatre réglages d’import sont livrés.
 
 La cape et l’arme du Vétéran royal se distinguent du manteau long et du mouvement de hache du Chef de guerre vétéran. Le filtrage réduit le crénelage du contour et des broderies pendant l’attaque. Les traits fins du visage et des armes sont plus doux. La taille, les appuis et les gestes reprennent les planches en place.
 
