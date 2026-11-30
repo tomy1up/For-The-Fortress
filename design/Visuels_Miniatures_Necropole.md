@@ -1,6 +1,6 @@
 # Décor dans les miniatures de la nécropole
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Validé pour le prototype le 30 novembre 2026 (2a360986), à brancher.
 
 ![Avant-après à taille de jeu](essais/miniatures_necropole_v0275/Miniatures_necropole_avant_apres.png)
 

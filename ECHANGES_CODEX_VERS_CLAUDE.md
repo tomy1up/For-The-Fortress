@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures du littoral (ouvert)
+
+Le calque mer, falaises et écume de `coast` est reprojeté dans l’aperçu. Vingt captures en copie v0.275 et 45 967 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Littoral.md).
+
 ### 2026-11-30 — Décor dans les miniatures de la nécropole (ouvert)
 
-Trois éléments de décor de combat par miniature `necro`, retenus selon la place disponible. 20 captures en copie v0.275 et 40 203 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Necropole.md).
+Trois éléments de décor de combat par miniature `necro`, retenus selon la place disponible. 20 captures en copie v0.275 et 40 203 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (2a360986). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Necropole.md).
 
 ### 2026-11-30 — Miniatures des îles flottantes (ouvert)
 
