@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Éclat du Paladin dans un virage (ouvert)
+
+Vol rectiligne et ralentissement visible à l’impact pour une cible vivante au Gué. 152 captures et 115 contrôles ciblés. Captures et note de vérification. [Comparatif](design/Visuels_Paladin_Virage.md).
+
 ### 2026-12-01 — Départs des héros dans les deux sens (ouvert)
 
-Vol à contresens du Seigneur reproduit en E2 à L’Entrée de la Mine. L’essai masque uniquement le vol si l’arrivée prédite est derrière ou trop proche de l’origine, avec contact et impact aux instants existants. Vol témoin inchangé au Gué. Avis du porteur attendu avant branchement. [Comparatif et réglage](design/Visuels_Heros_Deux_Sens.md).
+Vol à contresens du Seigneur reproduit en E2 à L’Entrée de la Mine. L’essai masque uniquement le vol si l’arrivée prédite est derrière ou trop proche de l’origine, avec contact et impact aux instants existants. Vol témoin inchangé au Gué. Validé pour le prototype le 1er décembre 2026 (cd44387f), à brancher. [Comparatif et réglage](design/Visuels_Heros_Deux_Sens.md).
 
 ### 2026-12-01 — Départs de tir des héros (ouvert)
 

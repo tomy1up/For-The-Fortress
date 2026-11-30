@@ -12,7 +12,7 @@ Maquette du 1er décembre 2026 sur copie v0.279. Les deux héros tirent depuis E
 
 À la Mine, le Seigneur frappe à gauche. À l’instant prévu pour l’impact, l’ennemi a progressé d’environ 25 px sur l’écran au-delà de l’origine de l’étincelle, dans la direction opposée à la frappe. Le rendu existant dessine donc la traînée vers la droite.
 
-L’essai conserve l’éclat au point de contact et l’impact au même instant sur la cible. Pendant la durée du vol, il conserve une lueur au sol si `(arrival_point(shot).x - shot_origin(shot).x) * shot_facing(shot) <= WARLORD_NEAR`. La condition réutilise le seuil de proximité existant. Les dégâts et la synchronisation avec les indicateurs du modèle restent identiques. Ce réglage d’affichage attend l’avis du porteur.
+L’essai conserve l’éclat au point de contact et l’impact au même instant sur la cible. Pendant la durée du vol, il conserve une lueur au sol si `(arrival_point(shot).x - shot_origin(shot).x) * shot_facing(shot) <= WARLORD_NEAR`. La condition réutilise le seuil de proximité existant. Les dégâts et la synchronisation avec les indicateurs du modèle restent identiques. Validé pour le prototype le 1er décembre 2026 (cd44387f), à brancher.
 
 ## Vérification
 

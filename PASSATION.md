@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Départs des héros dans les deux sens.** Un vol à contresens est visible sur le Seigneur quand la cible dépasse la lame. Maquette sans traînée dans ce cas, 456 captures et 115 contrôles ciblés. Avis du porteur attendu. [Comparatif](design/Visuels_Heros_Deux_Sens.md).
+**1er décembre — Paladin, cible au virage.** Le vol reste rectiligne et le repère du ralentissement apparaît à l’impact dans l’essai sur une cible vivante. 152 captures et 115 contrôles ciblés. [Comparatif](design/Visuels_Paladin_Virage.md).
+
+**1er décembre — Départs des héros dans les deux sens.** Un vol à contresens est visible sur le Seigneur quand la cible dépasse la lame. Maquette sans traînée dans ce cas, 456 captures et 115 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (cd44387f), à brancher. [Comparatif](design/Visuels_Heros_Deux_Sens.md).
 
 **1er décembre — Départs de tir des héros.** Vérification du Paladin et de la frappe du Seigneur au Gué. La correction de lame déjà validée est vérifiée sur copie v0.279 et livrée dans le dossier d’animation. 304 captures et 312 contrôles ciblés. [Captures](design/Visuels_Departs_Heros.md).
 

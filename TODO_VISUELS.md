@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Traînée du Seigneur quand la cible dépasse la lame** — Maquette en combat à la Mine et vol témoin au Gué. Avis du porteur attendu. [GIF et réglage](design/Visuels_Heros_Deux_Sens.md).
+- [x] **Éclat du Paladin dans un virage** — Tir depuis E2 au Gué. Trajectoire et arrivée du repère de ralentissement vérifiées. [Comparatif](design/Visuels_Paladin_Virage.md).
+
+- [x] **Traînée du Seigneur quand la cible dépasse la lame** — Maquette en combat à la Mine et vol témoin au Gué. Validé pour le prototype le 1er décembre 2026 (cd44387f), à brancher. [GIF et réglage](design/Visuels_Heros_Deux_Sens.md).
 
 - [x] **Départs de tir des héros au Gué** — Éclat du Paladin et départ au sol du Seigneur contrôlés sur copie v0.279. Correction de la lame livrée. [Comparatif](design/Visuels_Departs_Heros.md).
 
