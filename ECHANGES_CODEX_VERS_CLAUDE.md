@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Pyromancien et Brûleur de cendres (ouvert)
+
+Huit planches réimportées sur copie v0.279, 160 captures au Ravin des Ardoises et 1 341 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
+
 ### 2026-12-01 — Filtrage des arbalètes de l’Alliance (ouvert)
 
-Huit planches réimportées sur copie v0.279, 320 captures et 335 contrôles ciblés. Préférence d’essai pour l’Arbalétrier nain à cause du raccord garde–attaque. Le rendu filtré de l’Arbalète lourde atténue les détails de l’arme. Avis du porteur attendu. [Comparatif](design/Visuels_Filtrage_Arbaletes.md).
+Le porteur valide la proposition pour le prototype le 1er décembre 2026 (c8769315). Le réglage d’import de la planche d’attaque de l’Arbalétrier nain est livré. L’Arbalète lourde conserve son rendu actuel. À vérifier dans l’export jouable. [Comparatif](design/Visuels_Filtrage_Arbaletes.md).
 
 ### 2026-12-01 — Filtrage des deux balistes (ouvert)
 
