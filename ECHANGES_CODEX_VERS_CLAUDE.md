@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Filtrage du Bombardier et de la Catapulte (ouvert)
+
+Les huit planches ont été réimportées avec mipmaps sur copie v0.279. Essai en combat au Seuil des Cendres, 160 captures et 335 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
+
 ### 2026-12-01 — Silhouettes de siège et contours du Sapeur (ouvert)
 
-Comparatif des dix unités à taille native. Essai de mipmaps sur la seule planche d’attaque du Sapeur pour rapprocher ses contours de sa garde. Proposition en attente de l’avis du porteur. [GIF et planches](design/Visuels_Silhouettes_Siege.md).
+Le porteur valide le filtrage du Sapeur le 1er décembre (6e2f72f2). Le réglage d’import de la planche d’attaque est livré. À vérifier lors du prochain export. [GIF et planches](design/Visuels_Silhouettes_Siege.md).
 
 ### 2026-11-30 — Armes fines en mouvement (ouvert)
 
