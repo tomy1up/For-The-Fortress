@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Mer et falaises dans les miniatures du littoral** — Calque de combat réemployé, avec fondu de la mer vers le fond de l’aperçu. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Littoral.md).
+- [x] **Cendres et décor dans les miniatures volcaniques** — Calque du plateau et trois pièces par carte des missions 61 à 80. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Volcan.md).
+
+- [x] **Mer et falaises dans les miniatures du littoral** — Calque de combat réemployé, avec fondu de la mer vers le fond de l’aperçu. Validé pour le prototype le 30 novembre 2026 (f052440c), à brancher. [Comparatif](design/Visuels_Miniatures_Littoral.md).
 
 - [x] **Décor dans les miniatures de la nécropole** — Trois pièces par carte des missions 181 à 200. Validé pour le prototype le 30 novembre 2026 (2a360986), à brancher. [Comparatif](design/Visuels_Miniatures_Necropole.md).
 

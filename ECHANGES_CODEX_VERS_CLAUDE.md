@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures volcaniques (ouvert)
+
+Calque de cendres et trois pièces par miniature `volcanic`, sur le modèle des maquettes du littoral et de la nécropole. Vingt captures et 40 260 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Volcan.md).
+
 ### 2026-11-30 — Miniatures du littoral (ouvert)
 
-Le calque mer, falaises et écume de `coast` est reprojeté dans l’aperçu. Vingt captures en copie v0.275 et 45 967 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Littoral.md).
+Le calque mer, falaises et écume de `coast` est reprojeté dans l’aperçu. Vingt captures en copie v0.275 et 45 967 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (f052440c). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Littoral.md).
 
 ### 2026-11-30 — Décor dans les miniatures de la nécropole (ouvert)
 

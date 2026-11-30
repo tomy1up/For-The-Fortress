@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Miniatures du littoral.** Mer, falaises et écume du plateau réemployées dans l’aperçu des missions 161 à 180. 20 captures et 45 967 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Littoral.md).
+**30 novembre — Miniatures volcaniques.** Cendres et trois pièces du décor de combat par carte. Vingt captures et 40 260 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Volcan.md).
+
+**30 novembre — Miniatures du littoral.** Mer, falaises et écume du plateau réemployées dans l’aperçu des missions 161 à 180. 20 captures et 45 967 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (f052440c), à brancher. [Comparatif](design/Visuels_Miniatures_Littoral.md).
 
 **30 novembre — Miniatures de la nécropole.** Trois éléments du décor de combat par carte, placés hors de la chaussée et des repères. 20 captures et 40 203 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (2a360986), à brancher. [Comparatif](design/Visuels_Miniatures_Necropole.md).
 
