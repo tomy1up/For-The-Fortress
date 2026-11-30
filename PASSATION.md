@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Filtrage des deux balistes.** Quatre planches essayées sur sol volcanique, 160 captures et 335 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
+**1er décembre — Filtrage des arbalètes de l’Alliance.** Essai au Gué et au Seuil des Cendres, 320 captures et 335 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Arbaletes.md).
+
+**1er décembre — Filtrage des deux balistes.** Quatre planches essayées sur sol volcanique, 160 captures et 335 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (012c9b2c). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
 
 **1er décembre — Filtrage du Bombardier et de la Catapulte.** Essai de huit planches en garde et au tir, 160 captures et 335 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (f9806529). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
 

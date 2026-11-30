@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Filtrage des arbalètes de l’Alliance (ouvert)
+
+Huit planches réimportées sur copie v0.279, 320 captures et 335 contrôles ciblés. Préférence d’essai pour l’Arbalétrier nain à cause du raccord garde–attaque. Le rendu filtré de l’Arbalète lourde atténue les détails de l’arme. Avis du porteur attendu. [Comparatif](design/Visuels_Filtrage_Arbaletes.md).
+
 ### 2026-12-01 — Filtrage des deux balistes (ouvert)
 
-Quatre planches réimportées avec mipmaps sur copie v0.279. Essai sur le plateau volcanique, 160 captures et 335 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
+Quatre planches réimportées avec mipmaps sur copie v0.279. Essai sur le plateau volcanique, 160 captures et 335 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (012c9b2c). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
 
 ### 2026-12-01 — Filtrage du Bombardier et de la Catapulte (ouvert)
 

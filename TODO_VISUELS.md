@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Filtrage de la Balliste royale et de la Baliste de guerre** — Essai sur les quatre planches au Seuil des Cendres. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
+- [ ] **Filtrage des arbalètes de l’Alliance** — Comparaison sur deux fonds et pendant la recharge. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Arbaletes.md).
+
+- [x] **Filtrage de la Balliste royale et de la Baliste de guerre** — Essai sur les quatre planches au Seuil des Cendres. Validé pour le prototype le 1er décembre 2026 (012c9b2c). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
 
 - [x] **Filtrage du Bombardier nain et de la Catapulte gobeline** — Comparaison sur sol volcanique en garde et pendant le geste complet. Validé pour le prototype le 1er décembre 2026 (f9806529). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
 

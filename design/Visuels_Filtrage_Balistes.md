@@ -1,6 +1,6 @@
 # Filtrage de la Balliste royale et de la Baliste de guerre
 
-Essai du 1er décembre 2026 sur copie v0.279 au Seuil des Cendres. Avis du porteur attendu.
+Essai du 1er décembre 2026 sur copie v0.279 au Seuil des Cendres. Validé pour le prototype le 1er décembre 2026 (012c9b2c). Les quatre réglages d’import sont livrés.
 
 À taille de jeu, le filtrage rend l’arc et les traverses du châssis moins crénelés. Les petits détails et la corde de la Baliste de guerre perdent un peu de contraste sur le sol sombre. Les GIF permettent de juger ce compromis pendant le tir et le réarmement.
 
@@ -11,4 +11,4 @@ Essai du 1er décembre 2026 sur copie v0.279 au Seuil des Cendres. Avis du porte
 
 ## Essai et vérification
 
-Quatre planches PNG réimportées avec `mipmaps/generate=true`, deux par unité. 160 captures appariées, 40 par unité et version. Instants de combat et effectifs ennemis identiques. Même emplacement E2 et même pose de tir pour les deux versions de chaque unité. Deux suites ciblées totalisent 335 contrôles réussis. Vérification du ZIP jouable à faire par Claude Code si le réglage est approuvé.
+Quatre planches PNG réimportées avec `mipmaps/generate=true`, deux par unité. 160 captures appariées, 40 par unité et version. Instants de combat et effectifs ennemis identiques. Même emplacement E2 et même pose de tir pour les deux versions de chaque unité. Deux suites ciblées totalisent 335 contrôles réussis. Vérification du ZIP jouable à faire par Claude Code lors de l’intégration.
