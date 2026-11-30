@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-11-30 — Portée sur la route (ouvert)
 
-Proposition révisée pour les sections renvoyées par `map_covered_routes()`. La dernière maquette referme le filet sombre aux deux extrémités, avec un dépassement de 1,75 px sous le trait coloré. Elle remplace les propositions précédentes. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
+Proposition révisée pour les sections renvoyées par `map_covered_routes()`. La dernière maquette découpe le filet sombre suivant l’anneau de portée à chaque intersection avec la route. Le fond reste fermé au bord et le trait coloré est légèrement rentré. Elle remplace les propositions précédentes. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
 
 ### 2026-11-30 — Repères des emplacements de défense (ouvert)
 
