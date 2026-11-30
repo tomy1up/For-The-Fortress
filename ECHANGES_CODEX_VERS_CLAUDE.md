@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Mages de foudre et de givre (ouvert)
+
+Filtrage de huit planches en copie v0.279, 160 captures et 335 contrôles ciblés. Les séquences montrent une chaîne et un ralentissement réels. Avis du porteur attendu. [GIF et réglage](design/Visuels_Foudre_Givre.md).
+
 ### 2026-12-01 — Pyromancien et Brûleur de cendres (ouvert)
 
-Huit planches réimportées sur copie v0.279, 160 captures au Ravin des Ardoises et 1 341 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
+Huit planches réimportées sur copie v0.279, 160 captures au Ravin des Ardoises et 1 341 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (742e1950). Les huit réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
 
 ### 2026-12-01 — Filtrage des arbalètes de l’Alliance (ouvert)
 

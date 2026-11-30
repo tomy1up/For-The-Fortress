@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Filtrage du Pyromancien et du Brûleur de cendres** — Essai en combat au Ravin des Ardoises. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
+- [ ] **Filtrage des mages de foudre et de givre** — Essai au Ravin des Ardoises, avec chaîne et ralentissement. Avis du porteur attendu. [GIF et réglage](design/Visuels_Foudre_Givre.md).
+
+- [x] **Filtrage du Pyromancien et du Brûleur de cendres** — Essai en combat au Ravin des Ardoises. Validé pour le prototype le 1er décembre 2026 (742e1950). Les huit réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
 
 - [x] **Filtrage des arbalètes de l’Alliance** — Comparaison sur deux fonds et pendant la recharge. Validé pour le prototype le 1er décembre 2026 (c8769315). Le réglage de l’Arbalétrier nain est livré. L’Arbalète lourde conserve son rendu actuel. [GIF et réglage](design/Visuels_Filtrage_Arbaletes.md).
 
