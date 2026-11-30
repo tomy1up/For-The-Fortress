@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Contours du Sapeur au lancer** — Essai de filtrage de sa planche d’attaque, vérifié au Seuil des Cendres. Avis du porteur attendu. [GIF et planches](design/Visuels_Silhouettes_Siege.md).
+
 - [x] **Filtrage des armes fines des deux lanceurs trolls** — Essai sur les planches de garde et de lancer, GIF à taille native. Validé pour le prototype le 30 novembre 2026 (af3256ff). Onze réglages d’import livrés, contrôle complémentaire au Seuil des Cendres. [Comparatif](design/Visuels_Armes_Fines.md).
 
 - [x] **Comparatif des silhouettes des tireurs au Gué** — Douze défenseurs des deux factions, en repos et pendant le tir. Revue à taille de jeu sur v0.279. [Planches](design/Visuels_Silhouettes_Tir.md).

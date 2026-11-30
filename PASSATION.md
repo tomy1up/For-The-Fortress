@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**1er décembre — Silhouettes des armes lourdes et des explosifs.** Dix unités comparées à taille de jeu au Seuil des Cendres. Essai de filtrage du lancer du Sapeur en GIF, avis du porteur attendu. [Planches](design/Visuels_Silhouettes_Siege.md).
+
 **30 novembre — Filtrage des deux lanceurs trolls.** Validé par le porteur (af3256ff). Onze réglages d’import livrés. Vérifié au Gué et au Seuil des Cendres, 156 nouvelles captures, 335 contrôles ciblés et 88 dossiers d’animations sans problème. [GIF et réglage](design/Visuels_Armes_Fines.md).
 
 **30 novembre — Silhouettes des tireurs au Gué.** Douze défenseurs, repos et tir au même emplacement et à taille native. Vingt-quatre captures et 536 contrôles ciblés sur copie v0.279. Le rendu des contours des armes fines reste à comparer en mouvement. [Planches](design/Visuels_Silhouettes_Tir.md).

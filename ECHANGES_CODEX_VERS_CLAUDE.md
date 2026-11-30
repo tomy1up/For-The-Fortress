@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Silhouettes de siège et contours du Sapeur (ouvert)
+
+Comparatif des dix unités à taille native. Essai de mipmaps sur la seule planche d’attaque du Sapeur pour rapprocher ses contours de sa garde. Proposition en attente de l’avis du porteur. [GIF et planches](design/Visuels_Silhouettes_Siege.md).
+
 ### 2026-11-30 — Armes fines en mouvement (ouvert)
 
 Le porteur valide le filtrage pour le prototype (af3256ff). Les onze réglages `mipmaps/generate=true` sont livrés dans les deux dossiers d’animation. Nouvel essai au Seuil des Cendres, 335 contrôles ciblés et 88 dossiers validés sans problème. L’export jouable reste à vérifier. [GIF et réglage](design/Visuels_Armes_Fines.md).
