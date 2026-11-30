@@ -1,0 +1,13 @@
+Pyromancien humain, missions 65 à 195, Normal, première carte, 30 graines ; sans boutique : 66.7 [59.5 ; 73.7]
+  impact 17, brûlure 22 (×2 échéances, total 61 par tir) : marge  99.6 % ; écart  +32.9 [ +26.1 ;  +40.1] ; parfait  95 % ; sans gagnant  0 % ; trop forte
+      par mission :  +35  +41  +37  +28  +38  +26  +23  +39  +30  +41  +28  +32  +29  +33
+  impact 17, brûlure  0 (×2 échéances, total 17 par tir) : marge  27.5 % ; écart  -39.2 [ -43.1 ;  -35.4] ; parfait   3 % ; sans gagnant 44 % ; trop faible
+      par mission :  -28  -10  -61   -7  -55  -51  -60  -30  -41  -34  -19  -38  -54  -63
+  impact 17, brûlure  4 (×2 échéances, total 25 par tir) : marge  59.9 % ; écart   -6.8 [ -10.5 ;   -2.5] ; parfait   9 % ; sans gagnant  6 % ; au niveau
+      par mission :  -11  +10  -48   +3  -17   +5   -9  -11   -5   -7  +18   -2   -6  -15
+  impact 17, brûlure  8 (×2 échéances, total 33 par tir) : marge  85.9 % ; écart  +19.2 [ +13.8 ;  +25.2] ; parfait  40 % ; sans gagnant  0 % ; au niveau
+      par mission :   +4  +24   -2  +18  +30  +25  +20  +12  +27  +13  +28  +14  +27  +30
+  impact  9, brûlure  8 (×2 échéances, total 25 par tir) : marge  59.3 % ; écart   -7.4 [ -12.0 ;   -2.0] ; parfait   9 % ; sans gagnant  7 % ; au niveau
+      par mission :  -18  +13  -53   +5  -13   +6  -11  -17   -7   -8  +17   -2   -4  -10
+  impact  9, brûlure 12 (×2 échéances, total 33 par tir) : marge  85.3 % ; écart  +18.6 [ +13.2 ;  +24.5] ; parfait  40 % ; sans gagnant  0 % ; au niveau
+      par mission :   -1  +28   -3  +17  +30  +25  +19  +11  +25  +10  +28  +15  +26  +30
