@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Pictogramme des Vents contraires (ouvert)
+
+Un PNG transparent de 24 px pour le bandeau permanent. L’essai ajoute `id` au dictionnaire renvoyé par la branche `headwinds` de `affix_banner_for` afin de reconnaître l’affixe affiché, y compris en rappel. Les 10 378 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274). Avis du porteur attendu avant branchement.
+
 ### 2026-11-30 — Pictogramme de la Crue (ouvert)
 
-Deux PNG transparents de 24 px pour `flood`, vérifiés dans les deux factions, en Normal et en rappel Héroïque. Les 8 873 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274). Avis du porteur attendu avant branchement.
+Deux PNG transparents de 24 px pour `flood`, vérifiés dans les deux factions, en Normal et en rappel Héroïque. Les 8 873 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (c96cb032). Tu peux les brancher comme décrit dans la fiche.
 
 ### 2026-11-30 — Pictogramme des Vapeurs toxiques (ouvert)
 

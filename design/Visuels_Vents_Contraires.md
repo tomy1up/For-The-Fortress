@@ -17,3 +17,13 @@ Le bandeau de Vents contraires surplombe la chaussée et des ennemis pendant la 
 - [Rendu comparé sur trois cartes](essais/vents_contraires/Vents_contraires_comparatif.jpg)
 - [Bandeau au-dessus du trajet sur 36 et 39](essais/vents_contraires/Bandeau_sur_la_route_36_39.jpg)
 - [Vérification de la correction aux missions 174 et 180](essais/vents_contraires/Brume_marine_bandeau_v0240.jpg)
+
+## Pictogramme des Vents contraires en v0.274
+
+Un fanion bleu-gris tendu vers la gauche reprend le sens des rafales sur les Ardoises. Le bandeau conserve la bordure bleue et l’indication −10 % de cadence de l’affixe permanent. Proposition pour le prototype.
+
+[Avant-après à taille native](essais/bandeau_vents_v0274/Vents_bandeau_avant_apres.png) · [Combat dans les Ardoises](essais/bandeau_vents_v0274/Vents_en_combat.png) · [Rappel sur le littoral](essais/bandeau_vents_v0274/Vents_rappel_en_combat.png)
+
+Ajouter le champ `id` de l’affixe à la réponse `headwinds` de `affix_banner_for`, comme pour les autres affixes. Quand le bandeau choisi porte cet identifiant, centrer `vents_permanent_24.png` sur l’ancre du pictogramme (20, 17). La sélection des bandeaux et les effets de combat suivent la v0.274.
+
+84 captures en copie v0.274. Missions 36 Alliance et 39 Horde, puis rappels héroïques en 116 Alliance et 177 Horde. Dans le désert, les Vents reprennent l’affichage après la Tempête. Sur le littoral, ils reviennent entre deux passages de la Brume marine. Les différences dans le bandeau se limitent au pictogramme. Les étiquettes d’entrée et les états concordent entre les essais. Les tests des bandeaux, des Vents contraires et des rappels héroïques passent (10 378 contrôles).

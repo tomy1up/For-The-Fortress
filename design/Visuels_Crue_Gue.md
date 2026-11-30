@@ -24,7 +24,7 @@ Le branchement a été essayé dans une copie isolée. Repli possible sur le rep
 
 ## Pictogramme de la Crue en v0.274
 
-Une vague dorée signale l’annonce. Elle devient bleue et gagne des éclaboussures lorsque la crue accélère les ennemis. La vague unique se distingue des trois nappes horizontales de la Brume marine. Proposition pour le prototype.
+Une vague dorée signale l’annonce. Elle devient bleue et gagne des éclaboussures lorsque la crue accélère les ennemis. La vague unique se distingue des trois nappes horizontales de la Brume marine. Pictogrammes validés par le porteur pour le prototype le 30 novembre 2026 (c96cb032).
 
 [Avant-après à taille native](essais/bandeau_crue_v0274/Crue_bandeau_avant_apres.png) · [Combat au Gué](essais/bandeau_crue_v0274/Crue_en_combat.png) · [Rappel sur le littoral](essais/bandeau_crue_v0274/Crue_rappel_en_combat.png)
 

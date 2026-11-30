@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Bandeau de la Crue.** Vague dorée à l’annonce et bleue avec des éclaboussures en phase active. 84 captures en copie v0.274, dont le relais avec la Brume marine. Les 8 873 contrôles ciblés passent. Avis du porteur attendu. [Comparatif](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274).
+**30 novembre — Bandeau des Vents contraires.** Fanion bleu-gris à taille de jeu sur 36, 39, 116 et 177. 84 captures en copie v0.274 et 10 378 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274).
+
+**30 novembre — Bandeau de la Crue.** Vague dorée à l’annonce et bleue avec des éclaboussures en phase active. 84 captures en copie v0.274, dont le relais avec la Brume marine. Les 8 873 contrôles ciblés passent. Validé par le porteur pour le prototype le 30 novembre (c96cb032), à brancher. [Comparatif](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274).
 
 **30 novembre — Bandeau des Vapeurs toxiques.** Bulles ambrées à l’annonce et vertes pendant la réduction des dégâts. 84 captures v0.274 et 8 873 contrôles ciblés réussis. Validé par le porteur pour le prototype le 30 novembre (cd60deed), à brancher. [Comparatif](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274).
 
