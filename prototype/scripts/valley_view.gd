@@ -1541,6 +1541,7 @@ func synergy_links(candidate: Dictionary = {}) -> Array[Dictionary]:
 			links.append({"code":rule.code,"partner":partner,"specialised":rule.has("branches")})
 	return links
 
+const SYNERGY_INK := Color("122021")
 func _draw_synergy_links(candidate: Dictionary = {}) -> void:
 	var planned: bool = not candidate.is_empty()
 	for link in synergy_links(candidate):
@@ -1548,20 +1549,101 @@ func _draw_synergy_links(candidate: Dictionary = {}) -> void:
 		var start: Vector2 = project(_map_slots()[selected]) + offset
 		var finish: Vector2 = project(_map_slots()[link.partner]) + offset
 		var color := Color("8bd5e6") if planned else Color("8cbde0") if link.specialised else Color("e1bb70")
-		if planned:
-			var length: float = start.distance_to(finish)
-			var direction: Vector2 = (finish-start).normalized()
-			for step in range(0,int(ceil(length)),12):
-				draw_line(start+direction*step,start+direction*minf(step+7,length),color,2,true)
-		else:
-			draw_line(start,finish,Color(color,0.65),2,true)
-		draw_circle(finish,7 if planned else 5,color,false,2,true)
+		_draw_synergy_link(start,finish,color,planned)
+
+## Lien de synergie (v0.280, dessin de Codex validé) : filet sombre sous un trait plein (actif) ou en tirets (prévu), losange au milieu, disque cerclé chez le partenaire.
+func _draw_synergy_link(start: Vector2, finish: Vector2, color: Color, planned: bool) -> void:
+	var length: float = start.distance_to(finish)
+	var direction: Vector2 = (finish-start).normalized()
+	var strokes: Array[Vector2] = [Vector2(0.0,length)]
+	if planned:
+		strokes.clear()
+		for step in range(0,int(ceil(length)),14): strokes.append(Vector2(step,minf(step+8,length)))
+	for stroke in strokes:
+		draw_line(start+direction*stroke.x,start+direction*stroke.y,SYNERGY_INK,5,true)
+		draw_line(start+direction*stroke.x,start+direction*stroke.y,color,2,true)
+	var middle: Vector2 = (start+finish)*0.5
+	var diamond := PackedVector2Array([middle+Vector2(0,-6),middle+Vector2(7,0),middle+Vector2(0,6),middle+Vector2(-7,0)])
+	draw_colored_polygon(diamond,SYNERGY_INK if planned else color)
+	diamond.append(diamond[0])
+	draw_polyline(diamond,color if planned else SYNERGY_INK,1.5,true)
+	draw_circle(finish,7,SYNERGY_INK,true,-1,true)
+	draw_circle(finish,5.5,color,false,1.5,true)
 
 func polygon(points: Array[Vector2], color: Color) -> void:
 	var projected := PackedVector2Array()
 	for point in points:
 		projected.append(project(point))
 	draw_colored_polygon(projected, color)
+
+## Repère d'emplacement (v0.280, dessin de Codex validé) : pointes dorées si sélectionné ; numéro centré dans le losange, ou dans un cartouche sous le défenseur et l'aperçu d'achat.
+const SLOT_INK := Color("132625")
+const SLOT_ACCENTS: Array[Color] = [Color("83a796"),Color("f4d28c")]
+static var _slot_boxes: Array[StyleBoxFlat] = []
+func _draw_slot_marker(center: Vector2, index: int, occupied: bool) -> void:
+	var chosen: bool = selected == index
+	var accent: Color = SLOT_ACCENTS[int(chosen)]
+	if chosen:
+		for side in [-1,1]:
+			var tip := center+Vector2(side*26,0)
+			var corner := PackedVector2Array([tip+Vector2(-side*9,-4.5),tip,tip+Vector2(-side*9,4.5)])
+			draw_polyline(corner,SLOT_INK,5.5,true)
+			draw_polyline(corner,accent,2.75,true)
+	var caption := "E%d" % (index+1)
+	var width: float = ceilf(font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
+	if occupied:
+		if _slot_boxes.is_empty():
+			for border in SLOT_ACCENTS:
+				var box := StyleBoxFlat.new()
+				box.bg_color = SLOT_INK;box.border_color = border
+				box.set_border_width_all(1);box.set_corner_radius_all(4)
+				_slot_boxes.append(box)
+		draw_style_box(_slot_boxes[int(chosen)],Rect2(center+Vector2(-width*0.5-5,14),Vector2(width+10,18)))
+	draw_string(font,center+Vector2(-width*0.5,27 if occupied else 5),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("ffe5a8") if chosen else INK)
+
+## Portée sur la route (v0.280, dessin de Codex validé) : filet sombre de 7 px et trait coloré de 3,5 px, découpés par l'anneau de portée là où la route le traverse.
+const RANGE_ROAD_INK := Color("233734")
+const RANGE_ROAD_ACCENTS: Array[Color] = [Color("efd197"),Color("9fdfed")] # portée actuelle, aperçu
+var _range_road: Dictionary = {} # dernier calcul, refait quand la sélection, la portée ou la route couverte change
+func _draw_covered_routes(center: Vector2, radius: float, preview: bool) -> void:
+	var sections: Array[PackedVector2Array] = map_covered_routes(center,radius)
+	if _range_road.is_empty() or _range_road.center != center or _range_road.radius != radius or _range_road.sections != sections:
+		_range_road = covered_route_bands(sections,center,radius)
+		_range_road.merge({"center":center,"radius":radius,"sections":sections})
+	for band in [[_range_road.ink,RANGE_ROAD_INK],[_range_road.accent,RANGE_ROAD_ACCENTS[int(preview)]]]:
+		for patch in band[0]:
+			draw_colored_polygon(patch,band[1])
+			draw_polyline(patch,band[1],1.0,true)
+
+## Bandes de route couverte, déjà découpées et fermées : {ink, accent}. Une section réduite à un point (route tangente à l'anneau) ne dessine rien.
+static func covered_route_bands(sections: Array[PackedVector2Array], center: Vector2, radius: float) -> Dictionary:
+	var result: Dictionary = {"ink":[],"accent":[]}
+	var ellipse: PackedVector2Array = range_outline(center,radius)
+	ellipse.remove_at(ellipse.size()-1) # le point qui ferme l'anneau gêne les opérations sur les polygones
+	var insets: Array[PackedVector2Array] = Geometry2D.offset_polygon(ellipse,-1.75,Geometry2D.JOIN_MITER)
+	for section in sections:
+		if section.size() < 2 or (section.size() == 2 and section[0].distance_squared_to(section[1]) < 0.0001): continue
+		var outline: PackedVector2Array = section.duplicate()
+		var fill: PackedVector2Array = section.duplicate()
+		for end in [0,section.size()-1]:
+			var toward_end: Vector2 = (section[end]-section[1 if end == 0 else end-1]).normalized()
+			var flat: Vector2 = (section[end]-project(center))/AXIS
+			if absf((Vector2(flat.y+flat.x,flat.y-flat.x)*0.5).length()-radius) <= 0.01: # bout sur l'anneau : prolongé, puis arrêté par la découpe
+				outline[end] += toward_end*(2.0*radius*AXIS.length()+7.0)
+				fill[end] += toward_end*(2.0*radius*AXIS.length()+7.0)
+			else: outline[end] += toward_end*1.75 # entrée ou sortie de carte à l'intérieur de l'anneau
+		result.ink.append_array(_clipped_band(outline,3.5,ellipse))
+		for inset in insets: result.accent.append_array(_clipped_band(fill,1.75,inset))
+	return result
+
+static func _clipped_band(points: PackedVector2Array, half_width: float, fence: PackedVector2Array) -> Array[PackedVector2Array]:
+	var patches: Array[PackedVector2Array] = []
+	for stroke in Geometry2D.offset_polyline(points,half_width,Geometry2D.JOIN_MITER,Geometry2D.END_BUTT):
+		for patch in Geometry2D.intersect_polygons(stroke,fence):
+			if patch.size() < 3 or Geometry2D.triangulate_polygon(patch).is_empty(): continue
+			patch.append(patch[0])
+			patches.append(patch)
+	return patches
 
 func _map_slots() -> Array[Vector2]:
 	return model.slots if model != null else Model.SLOTS
@@ -1786,8 +1868,7 @@ func _draw() -> void:
 		var preview_ring := range_outline(_map_slots()[selected], preview.range)
 		draw_colored_polygon(preview_ring, Color(0.35, 0.8, 0.95, 0.12))
 		draw_polyline(preview_ring, Color("8bd5e6"), 2.5, true)
-		for section in map_covered_routes(_map_slots()[selected],preview.range):
-			draw_polyline(section, Color("8bd5e6"), 6, true)
+		_draw_covered_routes(_map_slots()[selected],float(preview.range),true)
 		if not preview_synergy_unit.is_empty(): _draw_synergy_links(preview_synergy_unit)
 	if model != null and selected >= 0 and not model.defenders[selected].is_empty():
 		var stats: Dictionary = model.get_stats(selected)
@@ -1796,9 +1877,7 @@ func _draw() -> void:
 		var ring := range_outline(_map_slots()[selected], shown_range)
 		draw_colored_polygon(ring, Color(0.8, 0.85, 0.5, 0.05))
 		draw_polyline(ring, Color(0.8, 0.85, 0.5, 0.35), 1.5, true)
-		if preview.is_empty():
-			for section in map_covered_routes(_map_slots()[selected],shown_range):
-				draw_polyline(section,Color(0.9,0.77,0.48,0.65),4,true)
+		if preview.is_empty(): _draw_covered_routes(_map_slots()[selected],shown_range,false)
 		if preview.is_empty(): _draw_synergy_links()
 	for index in range(_map_slots().size()):
 		var center: Vector2 = project(_map_slots()[index])
@@ -1807,7 +1886,7 @@ func _draw() -> void:
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
 		var occupied: bool = model != null and not model.defenders[index].is_empty()
 		occupied = occupied or (not ghost.is_empty() and ghost.slot == index)
-		draw_string(font, center + Vector2(-9, 22 if occupied else 5), "E%d" % (index + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, INK)
+		_draw_slot_marker(center,index,occupied)
 	_draw_fortress(project(_map_path()[-1]))
 	for index in range(screen_routes.size()):
 		var entrance: Vector2 = screen_routes[index][0]
@@ -1825,7 +1904,11 @@ func _draw() -> void:
 			var center: Vector2 = model.enemy_position(enemy)
 			for step in range(49): ring.append(project(center+Vector2.from_angle(TAU*step/48)*Model.Banks.RADIUS))
 			draw_polyline(ring,Color(0.62,0.79,0.43,0.42),1.4,true)
+		var inspected_bar := Vector2.INF # milieu du haut de la barre de l'ennemi inspecté
+		var guardian_bar := Vector2.INF # et de celle de la Tortue gardienne qui encaisse une partie de ses dégâts
+		var inspected_guardian_id: int = -1
 		for link in inspected_protection_links():
+			if int(link.enemy_id) == inspected_enemy_id: inspected_guardian_id = int(link.guardian_id)
 			draw_line(project(link.from)+Vector2(0,-12),project(link.to)+Vector2(0,-12),Color(0.72,0.89,0.56,0.65),1.5,true)
 			draw_arc(project(link.from)+Vector2(0,3),12,0,TAU,32,Color("b8d889"),1.5,true)
 		_draw_eruption_warning()
@@ -1874,6 +1957,8 @@ func _draw() -> void:
 				if actor.enemy.has("boost_until"): _draw_speed_lines(actor.point,actor.enemy)
 				var ratio: float = clampf(visual_hp(actor.enemy) / actor.enemy.get("max_hp", 40.0), 0.0, 1.0)
 				var bar_position: Vector2 = actor.point + Vector2(-12, -39 * _enemy_scale(actor.enemy))
+				if int(actor.enemy.id) == inspected_enemy_id: inspected_bar = bar_position+Vector2(12,0)
+				if int(actor.enemy.id) == inspected_guardian_id: guardian_bar = bar_position+Vector2(12,0)
 				draw_rect(Rect2(bar_position, Vector2(24, 4)), Color("472f2a"))
 				draw_rect(Rect2(bar_position, Vector2(24 * ratio, 4)), Color("edcc80") if actor.enemy.id == inspected_enemy_id else Color("a1ba75"))
 				_draw_enemy_badges(actor.enemy,bar_position)
@@ -1886,6 +1971,7 @@ func _draw() -> void:
 					var span: Vector2 = damage_span(event,actor.enemy.get("max_hp",40.0))
 					if span.y > span.x:
 						draw_rect(Rect2(bar_position+Vector2(24*span.x,0),Vector2(24*(span.y-span.x),4)),Color(Color("f3dfba"),damage_opacity(event_age(event))))
+		_draw_inspection_marks(inspected_bar,guardian_bar)
 		_draw_volatile_bursts()
 		_draw_biome_affix_events()
 		_draw_eruption()
@@ -2097,14 +2183,41 @@ static func breach_text(count: int, damage: int) -> String:
 func _draw_breach_feedback() -> void:
 	var area: Rect2 = fortress_bounds(project(_map_path()[-1]))
 	var center: Vector2 = fortress_center(project(_map_path()[-1]))
-	var warning := Color("ef9b89")
-	draw_rect(area.grow(3),Color(warning,0.75),false,2)
+	# Cartouche à l'écu fendu (v0.280, dessin de Codex validé) : pointe vers la forteresse, teintes renforcées quand l'arrivée est fatale.
+	var fatal: bool = model.fortress_hp <= 0
 	var text: String = breach_text(breach_feedback.count,breach_feedback.damage)
-	var width: float = font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+24
-	var box := Rect2(Vector2(center.x-width/2.0,area.position.y-36),Vector2(width,30))
-	draw_rect(box,Color("35241f"))
-	draw_rect(box,warning,false,1)
-	draw_string(font,box.position+Vector2(12,21),text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,warning)
+	var width: float = ceilf(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)+48.0
+	var box := Rect2(Vector2(clampf(center.x-width/2.0,330.0,1256.0-width),area.position.y-36),Vector2(width,30))
+	var accent := Color("ed8b77") if fatal else Color("dda18f")
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("34201f") if fatal else Color("28241f")
+	style.border_color = accent
+	style.set_border_width_all(1);style.set_corner_radius_all(6)
+	var tip := Vector2(clampf(center.x,box.position.x+12.0,box.end.x-12.0),box.end.y-1.0)
+	draw_colored_polygon(PackedVector2Array([tip+Vector2(-6,0),tip+Vector2(6,0),tip+Vector2(0,6)]),accent)
+	draw_colored_polygon(PackedVector2Array([tip+Vector2(-4,0),tip+Vector2(4,0),tip+Vector2(0,4)]),style.bg_color)
+	draw_style_box(style,box)
+	var icon: Vector2 = box.position+Vector2(15,15)
+	draw_colored_polygon(PackedVector2Array([icon+Vector2(-7,-7),icon+Vector2(7,-7),icon+Vector2(7,2),icon+Vector2(0,8),icon+Vector2(-7,2)]),accent)
+	draw_polyline(PackedVector2Array([icon+Vector2(2,-6),icon+Vector2(-2,-1),icon+Vector2(1,0),icon+Vector2(-1,5)]),style.bg_color,1.75,true)
+	draw_line(box.position+Vector2(28,6),box.position+Vector2(28,24),Color(accent,0.32),1.0,true)
+	draw_string(font,box.position+Vector2(36,21),text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("f6dbcd"))
+
+## Repères de l'ennemi inspecté (v0.280, dessins de Codex validés), par-dessus les acteurs : chevron doré sur sa barre, bouclier bleu à côté de la barre de la Tortue gardienne qui le protège.
+const GUARDIAN_SHIELD: Array[Vector2] = [Vector2(-5,-15),Vector2(0,-17),Vector2(5,-15),Vector2(4,-10),Vector2(0,-6),Vector2(-4,-10)]
+func _draw_inspection_marks(inspected_bar: Vector2, guardian_bar: Vector2) -> void:
+	if guardian_bar.is_finite():
+		var anchor: Vector2 = guardian_bar+Vector2(20,14)
+		var shield := PackedVector2Array()
+		for point in GUARDIAN_SHIELD: shield.append(anchor+point)
+		draw_colored_polygon(shield,Color("bde4e9"))
+		shield.append(shield[0])
+		draw_polyline(shield,Color("172b33"),2.0,true)
+		draw_line(anchor+Vector2(0,-14),anchor+Vector2(0,-9),Color("467482"),1.5,true)
+	if inspected_bar.is_finite():
+		var chevron := PackedVector2Array([inspected_bar+Vector2(-5,-8),inspected_bar+Vector2(0,-3),inspected_bar+Vector2(5,-8)])
+		draw_polyline(chevron,Color("172320"),4.0,true)
+		draw_polyline(chevron,Color("f3d98f"),2.0,true)
 
 const UNIT_INK := Color("192a2b")
 const ATTACK_POSE_DURATION := 0.26
@@ -3472,7 +3585,7 @@ static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -
 	var id: String = str(affix.get("id",""))
 	var prefix: String = "Rappel · " if recalled else ""
 	if id == "headwinds":
-		return {"text":prefix+"Vents contraires · cadence −%d %%" % (100-int(affix.cadence_percent)),"state":"permanent","fraction":1.0}
+		return {"id":id,"text":prefix+"Vents contraires · cadence −%d %%" % (100-int(affix.cadence_percent)),"state":"permanent","fraction":1.0}
 	var status: Dictionary = {}
 	var name: String = ""
 	var effect: String = ""
@@ -3499,6 +3612,8 @@ static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -
 	var phase_length: float = float(affix.warning) if warning else float(affix.get("duration",Model.BIOME_PULSE_DISPLAY))
 	var text: String = ("%s dans %d s" % [name,int(ceil(remaining))]) if warning else ("%s · encore %d s" % [name,int(ceil(remaining))])
 	if not warning and not affix.has("duration"): text = name # Impulsion instantanée : pas de durée à afficher.
+	if id == "updraft" and recalled and warning: # forme courte : l'annonce du rappel, plus longue, coupait « case » à droite (v0.280)
+		effect = "bond %d case%s" % [int(affix.get("tiles",1)),"s" if int(affix.get("tiles",1)) > 1 else ""]
 	if not effect.is_empty(): text += " · " + effect
 	return {"text":prefix+text,"state":str(status.state),"fraction":clampf(remaining/phase_length,0.0,1.0) if phase_length > 0.0 else 0.0,"id":id}
 
@@ -3518,6 +3633,22 @@ static func affix_banner_area() -> Rect2:
 func affix_banner_shown() -> bool:
 	return not top_notice_visible and not affix_banner(model).is_empty()
 
+## Pictogrammes du bandeau (v0.280, dessins de Codex validés) : annonce puis activité, ou une seule image pour un affixe permanent. Le Cor d'alarme garde son cor animé.
+const AFFIX_ICONS: Dictionary = {
+	"flood":[preload("res://assets/ui/combat/affixes/crue_warning_24.png"),preload("res://assets/ui/combat/affixes/crue_active_24.png")],
+	"headwinds":[preload("res://assets/ui/combat/affixes/vents_permanent_24.png")],
+	"miasma":[preload("res://assets/ui/combat/affixes/vapeurs_warning_24.png"),preload("res://assets/ui/combat/affixes/vapeurs_active_24.png")],
+	"eruptions":[preload("res://assets/ui/combat/affixes/eruption_warning_24.png"),preload("res://assets/ui/combat/affixes/eruption_active_24.png")],
+	"sandstorm":[preload("res://assets/ui/combat/affixes/tempete_warning_24.png"),preload("res://assets/ui/combat/affixes/tempete_active_24.png")],
+	"rockfall":[preload("res://assets/ui/combat/affixes/eboulement_warning_24.png"),preload("res://assets/ui/combat/affixes/eboulement_active_24.png")],
+	"updraft":[preload("res://assets/ui/combat/affixes/courants_warning_24.png"),preload("res://assets/ui/combat/affixes/courants_active_24.png")],
+	"seamist":[preload("res://assets/ui/combat/affixes/brume_warning_24.png"),preload("res://assets/ui/combat/affixes/brume_active_24.png")],
+	"souldrain":[preload("res://assets/ui/combat/affixes/drain_warning_24.png"),preload("res://assets/ui/combat/affixes/drain_active_24.png")]
+}
+static func affix_icon(banner: Dictionary) -> Texture2D:
+	var icons: Array = AFFIX_ICONS.get(str(banner.get("id","")),[])
+	return null if icons.is_empty() else icons[0 if icons.size() == 1 or banner.state == "warning" else 1]
+
 func _draw_affix_banner() -> void:
 	if not affix_banner_shown(): return
 	var banner: Dictionary = affix_banner(model)
@@ -3535,7 +3666,9 @@ func _draw_affix_banner() -> void:
 	draw_style_box(box,area)
 	# Pictogramme : triangle d'alerte (annonce), disque plein (en cours), vague (permanent).
 	var icon: Vector2 = area.position+Vector2(20,17)
-	if _draw_alarm_banner_horn(banner,icon): pass
+	var picture: Texture2D = affix_icon(banner)
+	if picture != null: draw_texture(picture,icon-Vector2(12,12))
+	elif _draw_alarm_banner_horn(banner,icon): pass
 	elif banner.state == "permanent":
 		draw_arc(icon,7.0,0.0,TAU,16,accent,2.0,true)
 	else:

@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.280**. Visuels de Codex en combat : ennemi survolé, Tortue gardienne, emplacements, portée sur la route, synergies, perte de PV, annonces et prévision de vague, boss, Vétérans, bilan, vitesse et pictogrammes d'affixe ; la prévision montre enfin le cinquième groupe. Les règles ne changent pas. [Notes](design/essais/v0280_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.280).
+
 **Prototype v0.279**. « Comparer les chiffres » montre l'explosion ou le rebond de l'unité de base même quand l'unité de boutique n'en a pas (18 unités) ; aucune règle ni valeur ne change. [Notes](design/essais/v0279_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.279).
 
 **Prototype v0.278**. La boutique affiche la brûlure du Pyromancien et du Brûleur, et la malédiction du Chaman des marais, sur leur carte et dans « Comparer les chiffres » ; aucune règle ni valeur ne change. [Notes](design/essais/v0278_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.278).
