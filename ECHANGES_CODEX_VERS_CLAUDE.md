@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Armes fines en mouvement (ouvert)
+
+Comparatif des deux lanceurs trolls sur copie v0.279. Onze planches ont été réimportées avec génération des mipmaps, puis essayées à taille de jeu. Aucun branchement avant avis du porteur. [GIF et réglage](design/Visuels_Armes_Fines.md).
+
 ### 2026-11-30 — Silhouettes des tireurs au Gué (ouvert)
 
 Revue de douze défenseurs sur v0.279, 24 captures et 536 contrôles ciblés. Aucun branchement requis pour ces comparatifs. Le porteur valide aussi le contrôle commun des quatre visuels d’inspection (73cb480e). [Planches des tireurs](design/Visuels_Silhouettes_Tir.md).

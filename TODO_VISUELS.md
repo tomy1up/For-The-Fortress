@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Filtrage des armes fines des deux lanceurs trolls** — Essai sur les planches de garde et de lancer, GIF à taille native. Avis du porteur attendu. [Comparatif](design/Visuels_Armes_Fines.md).
+
 - [x] **Comparatif des silhouettes des tireurs au Gué** — Douze défenseurs des deux factions, en repos et pendant le tir. Revue à taille de jeu sur v0.279. [Planches](design/Visuels_Silhouettes_Tir.md).
 
 - [x] **Contrôle commun de l’inspection des ennemis** — Les quatre repères approuvés ont été essayés ensemble sur copie v0.279, dans les deux factions. À brancher. [Comparatif et guide](design/Visuels_Inspection_Ennemis.md).

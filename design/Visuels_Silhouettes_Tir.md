@@ -1,6 +1,6 @@
 # Silhouettes des tireurs au Gué
 
-Revue du 30 novembre 2026 sur copie de la v0.279. Six défenseurs de l’Alliance et six de la Horde, chacun capturé au repos et pendant un tir depuis E2. Les planches sont recadrées à taille de jeu.
+Revue du 30 novembre 2026 sur copie de la v0.279. Six défenseurs de l’Alliance et six de la Horde, chacun capturé au repos et pendant un tir depuis E2. Les planches sont recadrées à taille de jeu. Le porteur accepte ce premier comparatif le 30 novembre 2026 (4e6f66e2). Voir le [contrôle en mouvement des deux lanceurs](Visuels_Armes_Fines.md).
 
 ![Alliance, repos et tir](essais/silhouettes_tir_v0279/Silhouettes_Alliance.png)
 
