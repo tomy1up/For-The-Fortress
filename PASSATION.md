@@ -448,6 +448,8 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 ## État au 29 novembre 2026 — Claude Code (v0.275 publiée)
 
+- **En cours (30 novembre, « Oui, mesure »)** : mesure de toute la boutique, `design/essais/equilibre_bonus/v276/`. Règles de lecture dans `mesure_boutique.py`, analyse déjà écrite (`analyse_boutique.py`). Reprise : `python mesure_boutique.py C:/Projet/.tools/copie276/prototype 16`, puis la même commande avec `six` à la fin ; les résultats faits sont gardés (`mesure_boutique.json`, non versionné tant que la mesure n'est pas finie). Si la copie figée manque, la refaire avec `prototype/scripts`, `prototype/tools`, `prototype/project.godot` et `prototype/tests/reference_army.gd` du commit courant. Rien n'est changé dans le jeu ; la suite (rééquilibrer ou non) revient au porteur (O-031).
+- **Codex** : nouveaux lots notés validés le 30 novembre (pictogrammes du bandeau d'affixes, Courants ascendants, frappe du Seigneur retouchée, emblèmes des onglets), à intégrer à la demande du porteur.
 - **v0.275, bonus des Vétérans** (MAJ-130, O-030 tranchée, fiche `design/Bonus_Veterans_v0275.md`) : `prepare_next_wave()` ne vide plus `bought_waves` ; `rules_v275` pour les anciens rapports ; `test_veterans_v275.gd` enchaîne vraiment les vagues. `faction_study.gd` : `V274=1` (ancien comportement) et `AUXTYPES=40,45` (types de boutique à jouer).
 - **À décider par le porteur (O-031)** : unités de boutique très inégales (Pyromancien 100 %, Lance-épieu 98 %, Sentinelle 4 %, missions 188 et 198). Rien n'est changé.
 - **Toujours à décider** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance ; avis sur l'élimination du Crabe et les Courants ascendants.

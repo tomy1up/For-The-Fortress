@@ -87,7 +87,10 @@ static func _reinforcements_from_env() -> Array:
 
 ## Suite de la partie à partir de la vague `first` (achats et améliorations fixes). `look` : choix de bonus guidé par simulation (voir `_look_pick`).
 func _play_waves(m, first: int, slots: Array, types: Array, look: bool) -> void:
+	var six: bool = OS.get_environment("SIX") == "1"
+	if six: slots = slots.duplicate()
 	for wave in range(first,11):
+		if six and wave in [3,5,7]: _reinforce(m,slots,types)
 		if wave == 2: m.upgrade(slots[0])
 		if wave >= 2 and m.defenders[slots[2]].is_empty(): m.buy(slots[2],types[2])
 		if wave >= 5:
@@ -103,6 +106,16 @@ func _play_waves(m, first: int, slots: Array, types: Array, look: bool) -> void:
 			elif OS.get_environment("POLICY") == "refwise": Reference.choose_bonus(m) # v0.255 : choix avisé de l'armée de référence des suites
 			else: m.choose_bonus(_pick(m))
 		if wave < 10: m.prepare_next_wave()
+
+## SIX=1 (v0.275) : jusqu'à six défenseurs. Aux vagues 3, 5 et 7, une unité de plus de la composition, la moins chère permise, sur le premier emplacement libre ; elle est améliorée comme les autres.
+func _reinforce(m, slots: Array, types: Array) -> void:
+	for slot in range(m.slots.size()):
+		if slot in slots or not m.defenders[slot].is_empty(): continue
+		for type in types:
+			if m.buy(slot,type):
+				slots.append(slot)
+				return
+		return
 
 ## POLICY=look (v0.236) : à chaque choix, chaque offre est essayée sur une copie de la partie, jouée jusqu'au bout avec la première offre aux choix suivants ;
 ## si la relance est disponible, les trois offres relancées sont essayées aussi. L'offre retenue est celle qui finit avec le plus de PV de forteresse (à défaut, la vague la plus avancée).
