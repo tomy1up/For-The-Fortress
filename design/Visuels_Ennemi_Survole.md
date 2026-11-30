@@ -1,6 +1,6 @@
 # Repère de l’ennemi survolé
 
-Maquette du 30 novembre 2026 sur copie de la v0.275. Avis du porteur attendu.
+Maquette du 30 novembre 2026 sur copie de la v0.275. Validé pour le prototype par le porteur le 30 novembre 2026 (b14765dc), à brancher.
 
 Quand plusieurs ennemis se superposent, le chevron doré indique la barre de PV de celui dont la fiche est affichée.
 
@@ -16,4 +16,4 @@ Ancrer le V au milieu du bord supérieur de la barre de PV correspondant à `ins
 
 Vingt captures avant et après dans les deux factions. Cinq cas par faction : ennemi courant, Tortue gardienne, ennemi protégé, boss et vague du boss sans survol. Les captures contrôlent la présence du chevron près de la barre, son absence sans survol et la stabilité des PV, de la fiche et des liens de protection. Les 260 contrôles ciblés existants sont passés sur la copie.
 
-Cette livraison fournit les comparatifs et les réglages pour le branchement par Claude Code après validation du porteur.
+Cette livraison fournit les comparatifs et les réglages pour le branchement par Claude Code sur la version jouable.

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Repère de la Tortue gardienne (ouvert)
+
+Petit bouclier bleu à côté de la barre de sa gardienne quand l’ennemi inspecté lui transfère une partie des dégâts. Vingt captures et 36 contrôles ciblés. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Gardienne_Survol.md).
+
 ### 2026-11-30 — Repère de l’ennemi survolé (ouvert)
 
-Chevron ancré à la barre de PV de l’ennemi inspecté, dessiné après les acteurs. Vingt captures et 260 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Ennemi_Survole.md).
+Chevron ancré à la barre de PV de l’ennemi inspecté, dessiné après les acteurs. Vingt captures et 260 contrôles ciblés réussis sur copie v0.275. Le porteur valide pour le prototype le 30 novembre 2026 (b14765dc). Tu peux le brancher. [Comparatif et réglages](design/Visuels_Ennemi_Survole.md).
 
 ### 2026-11-30 — Contrôle commun des miniatures de campagne (ouvert)
 

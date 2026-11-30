@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Repère de l’ennemi survolé.** Chevron ancré à la barre de PV. Vingt captures et 260 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Ennemi_Survole.md).
+**30 novembre — Repère de la Tortue gardienne.** Bouclier à côté de la barre de la gardienne d’un ennemi inspecté. Vingt captures et 36 contrôles ciblés. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Gardienne_Survol.md).
+
+**30 novembre — Repère de l’ennemi survolé.** Chevron ancré à la barre de PV. Vingt captures et 260 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (b14765dc), à brancher. [Comparatif et réglages](design/Visuels_Ennemi_Survole.md).
 
 **30 novembre — Contrôle commun des miniatures de campagne.** Les quatorze propositions approuvées ont été essayées ensemble. 800 captures des 200 missions, 400 paires avant-après et 40 961 contrôles ciblés. À brancher. [Planches et guide](design/Visuels_Miniatures_Campagne.md).
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Repère de l’ennemi survolé** — Chevron au-dessus de la barre de PV lorsque les ennemis se superposent. Maquette livrée, avis du porteur attendu. [Comparatif](design/Visuels_Ennemi_Survole.md).
+- [ ] **Repère de la Tortue gardienne** — Bouclier à côté de sa barre lorsque l’ennemi inspecté lui transfère une partie des dégâts. Avis du porteur attendu. [Comparatif](design/Visuels_Gardienne_Survol.md).
+
+- [x] **Repère de l’ennemi survolé** — Chevron au-dessus de la barre de PV lorsque les ennemis se superposent. Validé pour le prototype le 30 novembre 2026 (b14765dc), à brancher. [Comparatif](design/Visuels_Ennemi_Survole.md).
 
 - [x] **Contrôle commun des miniatures de campagne** — 400 comparaisons avant-après dans les deux factions et deux planches d’exemples. Les visuels approuvés sont prêts au branchement. [Planches et guide](design/Visuels_Miniatures_Campagne.md).
 
