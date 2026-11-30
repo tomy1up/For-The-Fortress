@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures des marais (ouvert)
+
+Proposition de trait bleu-vert et de légende pour les tronçons inondés des missions 51 à 60. Vingt captures dans les deux factions et 6 216 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Miniatures_Marais.md).
+
 ### 2026-11-30 — Portée pendant la Tempête de sable (ouvert)
 
-Le contrôle en combat confirme la réduction et le rétablissement du tracé sur 111 et 120 à ×1 et ×2. Au branchement du contour approuvé, ignorer les sections de deux points confondus (distance projetée inférieure à 0,01 px). La capture du Mirage montre l’éclat que cela retire. [Captures et étapes](design/Visuels_Portee_Tir_Tempete.md).
+Le contrôle en combat confirme la réduction et le rétablissement du tracé sur 111 et 120 à ×1 et ×2. Au branchement du contour approuvé, ignorer les sections de deux points confondus (distance projetée inférieure à 0,01 px). La capture du Mirage montre l’éclat que cela retire. Le porteur valide cet essai pour le prototype le 30 novembre (262a6447). [Captures et étapes](design/Visuels_Portee_Tir_Tempete.md).
 
 ### 2026-11-30 — Portée sur la route (ouvert)
 

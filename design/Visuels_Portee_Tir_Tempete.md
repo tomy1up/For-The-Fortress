@@ -1,6 +1,6 @@
 # Portée de tir pendant la Tempête de sable
 
-Contrôle visuel du 30 novembre 2026 sur une copie de la v0.275. Le contour de portée au bord de l’anneau a été validé pour le prototype (6d290cb7) et attend son branchement.
+Contrôle visuel du 30 novembre 2026 sur une copie de la v0.275. Le contour de portée au bord de l’anneau a été validé pour le prototype (6d290cb7) et attend son branchement. Le contrôle en tempête et la correction de tangence ont aussi reçu l’accord du porteur le 30 novembre (262a6447).
 
 ![Le contour avant, pendant et après la rafale](essais/portee_tempete_v0275/Portee_avant_pendant_apres.png)
 
