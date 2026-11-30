@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Emblèmes du bilan de partie (ouvert)
+
+Trois PNG de 32 px pour le titre du bilan. Douze captures en copie v0.275 et 703 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et ancrages](design/Visuels_Bilan_Resultat.md).
+
 ### 2026-11-30 — Signal de perte de PV de la forteresse (ouvert)
 
-Proposition de cartouche au-dessus du roi, avec écu fendu et accent renforcé en cas de défaite. Douze captures en copie v0.275 et 538 contrôles ciblés réussis. La fiche décrit le dessin pour le futur branchement dans `_draw_breach_feedback()`. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Signal_Breche.md).
+Proposition de cartouche au-dessus du roi, avec écu fendu et accent renforcé en cas de défaite. Douze captures en copie v0.275 et 538 contrôles ciblés réussis. La fiche décrit le dessin pour le futur branchement dans `_draw_breach_feedback()`. Le porteur valide le visuel pour le prototype le 30 novembre (269307c9). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Signal_Breche.md).
 
 ### 2026-11-30 — Annonces de vague (ouvert)
 

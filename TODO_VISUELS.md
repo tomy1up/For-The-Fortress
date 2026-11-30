@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Signal de perte de PV de la forteresse** — Proposition essayée en combat dans les deux factions, dont une arrivée fatale et deux cartes à entrées multiples. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Signal_Breche.md).
+- [x] **Emblèmes du bilan de partie** — Trois PNG essayés dans les deux factions, à taille de jeu. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Bilan_Resultat.md).
+
+- [x] **Signal de perte de PV de la forteresse** — Proposition essayée en combat dans les deux factions, dont une arrivée fatale et deux cartes à entrées multiples. Validé pour le prototype le 30 novembre 2026 (269307c9), à brancher. [Comparatif](design/Visuels_Signal_Breche.md).
 
 - [x] **Pictogrammes des annonces de vague** — Trois signes pour le compte à rebours, le départ et la finale. Vérifiés à taille de jeu dans les deux factions, avec le panneau du boss visible au départ final. Validé pour le prototype le 30 novembre (91a179c5), à brancher. [Comparatif](design/Visuels_Annonces_Vague.md).
 
