@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Cendres et décor dans les miniatures volcaniques** — Calque du plateau et trois pièces par carte des missions 61 à 80. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Volcan.md).
+- [x] **Dunes et ruines dans les miniatures du désert** — Calque de sable et trois éléments du décor par carte des missions 101 à 120. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Desert.md).
+
+- [x] **Cendres et décor dans les miniatures volcaniques** — Calque du plateau et trois pièces par carte des missions 61 à 80. Validé pour le prototype le 30 novembre 2026 (7d1b55d6), à brancher. [Comparatif](design/Visuels_Miniatures_Volcan.md).
 
 - [x] **Mer et falaises dans les miniatures du littoral** — Calque de combat réemployé, avec fondu de la mer vers le fond de l’aperçu. Validé pour le prototype le 30 novembre 2026 (f052440c), à brancher. [Comparatif](design/Visuels_Miniatures_Littoral.md).
 

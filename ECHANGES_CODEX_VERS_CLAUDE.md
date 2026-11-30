@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures du désert (ouvert)
+
+Calque de sable et trois éléments par miniature `desert`, avec priorité au sphinx et à la pyramide sur leurs cartes. Vingt captures et 40 125 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Desert.md).
+
 ### 2026-11-30 — Miniatures volcaniques (ouvert)
 
-Calque de cendres et trois pièces par miniature `volcanic`, sur le modèle des maquettes du littoral et de la nécropole. Vingt captures et 40 260 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Volcan.md).
+Calque de cendres et trois pièces par miniature `volcanic`, sur le modèle des maquettes du littoral et de la nécropole. Vingt captures et 40 260 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (7d1b55d6). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Volcan.md).
 
 ### 2026-11-30 — Miniatures du littoral (ouvert)
 

@@ -1,6 +1,6 @@
 # Cendres et décor dans les miniatures volcaniques
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Validé pour le prototype le 30 novembre 2026 (7d1b55d6), à brancher.
 
 ![Avant-après des miniatures à taille de jeu](essais/miniatures_volcan_v0275/Miniatures_volcan_avant_apres.png)
 
