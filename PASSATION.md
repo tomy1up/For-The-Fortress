@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**30 novembre — Miniatures du désert.** Rides de sable et trois éléments du décor par carte. Vingt captures dans les deux factions et 40 125 contrôles ciblés réussis sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Desert.md).
+**30 novembre — Miniatures des mines.** Strates, cristaux et pièces du plateau dans l’aperçu des missions 121 à 140. Vingt captures et 42 099 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif](design/Visuels_Miniatures_Mines.md).
+
+**30 novembre — Miniatures du désert.** Rides de sable et trois éléments du décor par carte. Vingt captures dans les deux factions et 40 125 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (3c6a8f88), à brancher. [Comparatif](design/Visuels_Miniatures_Desert.md).
 
 **30 novembre — Miniatures volcaniques.** Cendres et trois pièces du décor de combat par carte. Vingt captures et 40 260 contrôles ciblés réussis sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (7d1b55d6), à brancher. [Comparatif](design/Visuels_Miniatures_Volcan.md).
 

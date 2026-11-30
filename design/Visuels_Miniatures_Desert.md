@@ -1,6 +1,6 @@
 # Dunes et ruines dans les miniatures du désert
 
-Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Avis du porteur attendu.
+Proposition du 30 novembre 2026 essayée sur une copie de la v0.275. Validé pour le prototype le 30 novembre 2026 (3c6a8f88), à brancher.
 
 ![Avant-après à taille de jeu](essais/miniatures_desert_v0275/Miniatures_desert_avant_apres.png)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniatures des mines (ouvert)
+
+Le calque de strates de `mine` et trois pièces du plateau sont repris dans l’aperçu. Vingt captures et 42 099 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Mines.md).
+
 ### 2026-11-30 — Miniatures du désert (ouvert)
 
-Calque de sable et trois éléments par miniature `desert`, avec priorité au sphinx et à la pyramide sur leurs cartes. Vingt captures et 40 125 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Miniatures_Desert.md).
+Calque de sable et trois éléments par miniature `desert`, avec priorité au sphinx et à la pyramide sur leurs cartes. Vingt captures et 40 125 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (3c6a8f88). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Desert.md).
 
 ### 2026-11-30 — Miniatures volcaniques (ouvert)
 
