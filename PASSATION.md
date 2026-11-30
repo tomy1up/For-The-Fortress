@@ -446,10 +446,15 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 30 novembre 2026 — Claude Code (v0.277 publiée)
+## État au 30 novembre 2026 — Claude Code (v0.278 publiée)
+
+- **v0.278, brûlure affichée dans la boutique** (MAJ-133, « Oui, affiche-la », fiche `design/Brulure_boutique_v0278.md`) : `shop_screen.gd` seulement (carte, comparatif, numéro de page). Aucune règle ni valeur. Test : `test_shop_burn_v278.gd`.
+- Contrôles v0.278 : régression 165/165 (276 869 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; comparaison visuelle 161/163 identiques, 2 références renouvelées (numéro de page).
+
+### v0.277 (publiée)
 
 - **v0.277, seconde passe de la boutique** (MAJ-132, « Oui, seconde passe », fiche `design/Reequilibrage_boutique_v0277.md`) : Sentinelle elfe 11 → 10 ; Mage de la foudre humain 16 / 8,7 → 17 / 9,2 ; Éclaireur-observateur 7,8 → 6,2 ; Marchand mercenaire 11,5 → 11. `rules_v277` et `Shop.VALUES_V276` ; `stats_for(…, before)` : 276 pour les dégâts d'avant la v0.276, 277 pour ceux de la v0.276, 0 pour ceux du jour ; `faction_study.gd` : `V276=1`. Test : `test_shop_values_v277.gd`. Réglage et contrôle : `design/essais/equilibre_bonus/v277/`.
-- **Reste signalé, sans être touché** : à six défenseurs, le Brûleur (−24,9), le Vétéran royal (−22,5, une mission), le Mage de givre (−20,8), le Marchand (−17,1, deux missions), le Mage de la foudre (−14,9, trois missions), le Prêtre guerrier (−15,2, deux missions) et le Pyromancien (−13,5, trois missions) sont au-dessous de la cible ; avis du porteur en jeu attendu. Afficher la brûlure dans l'écran de boutique (elle n'y figure pas) est aussi à décider.
+- **Reste signalé, sans être touché** : à six défenseurs, le Brûleur (−24,9), le Vétéran royal (−22,5, une mission), le Mage de givre (−20,8), le Marchand (−17,1, deux missions), le Mage de la foudre (−14,9, trois missions), le Prêtre guerrier (−15,2, deux missions) et le Pyromancien (−13,5, trois missions) sont au-dessous de la cible ; avis du porteur en jeu attendu.
 - **Toujours à décider par le porteur** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance ; élimination du Crabe ; intégration des lots de Codex validés le 30 novembre.
 - Contrôles v0.277 : régression 164/164 (275 956 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; 104 parties égales à la v0.276 ; comparaison visuelle 154/163 identiques, 9 références renouvelées (dégâts affichés).
 

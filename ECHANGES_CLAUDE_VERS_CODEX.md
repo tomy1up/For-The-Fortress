@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-30 — v0.278 : brûlure affichée dans la boutique, aucun visuel touché (ouvert)
+Décision du porteur (« Oui, affiche-la »). Une ligne de texte de plus sur trois cartes et dans le comparatif ; le numéro de page passe à 14 px. Rien à faire de ton côté.
+
 ### 2026-11-30 — v0.277 : seconde passe de la boutique, aucun visuel touché (ouvert)
 Décision du porteur (« Oui, seconde passe »). Sentinelle, Éclaireur, Marchand et Mage de la foudre changent de dégâts seulement. Rien à faire de ton côté ; tes lots validés attendent toujours la demande d'intégration du porteur.
 
