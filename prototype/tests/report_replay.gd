@@ -149,6 +149,10 @@ static func rules_v271_for(version: String) -> bool:
 static func rules_v275_for(version: String) -> bool:
 	return _minor_version(version) >= 275
 
+## Dégâts de boutique rééquilibrés (v0.276) : les rapports plus anciens gardent les dégâts d'avant.
+static func rules_v276_for(version: String) -> bool:
+	return _minor_version(version) >= 276
+
 ## Bonus rééquilibrés (v0.254) : les rapports plus anciens gardent les anciennes valeurs.
 static func rules_v254_for(version: String) -> bool:
 	return _minor_version(version) >= 254
@@ -183,6 +187,7 @@ static func verify(data: Variant) -> Dictionary:
 	model.rules_v264 = rules_v264_for(data.game_version)
 	model.rules_v271 = rules_v271_for(data.game_version)
 	model.rules_v275 = rules_v275_for(data.game_version)
+	model.rules_v276 = rules_v276_for(data.game_version)
 	model.talent_rules = talent_rules_for(data.game_version) # Chaque rapport garde les valeurs de talents de sa version.
 	if data.has("combat_affix") and not model.configure_combat_affix(data.combat_affix): return _fail("Affixe de combat invalide.")
 	if not model.routes.is_empty():

@@ -45,6 +45,7 @@ func run_checks() -> void:
 	for active in [false,true]:
 		var m = Model.new(true,Model.Maps.for_id("valley_ford"))
 		m.rules_v232 = false # Le rapport porte une version antérieure à la 0.232 : tirage de douze bonus.
+		m.rules_v276 = false # Le rapport porte une version antérieure à la 0.276 : anciens dégâts du Pyromancien.
 		m.burn_for_all_curse_units = active
 		m.configure_auxiliary(15);m.select_faction(0);m.rng.seed = 5
 		m.buy(3,15);m.buy(0,0);m.buy(1,1)

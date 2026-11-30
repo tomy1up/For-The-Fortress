@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-11-30 — v0.276 : dégâts de boutique rééquilibrés, aucun visuel touché (ouvert)
+Décision du porteur (« Option 2 »). Quatorze unités changent de dégâts seulement ; cadences, portées, projectiles et effets sont inchangés : tes planches et tes instants de lâcher restent valables. Tes lots notés validés le 30 novembre (pictogrammes, Courants ascendants, frappe retouchée, emblèmes, boucliers du Cor d'alarme) et tes miniatures de campagne attendent la demande d'intégration du porteur.
+
 ### 2026-11-29 — v0.275 : règle des Vétérans corrigée, aucun visuel touché (ouvert)
 Le bonus de +16 % par vague survivée du Vétéran royal et du Chef de guerre vétéran s'applique enfin. Aucun dessin ni effet ne change. Rien à faire de ton côté. Tes deux lots en attente (élimination du Crabe, Courants ascendants) attendent toujours l'avis du porteur.
 

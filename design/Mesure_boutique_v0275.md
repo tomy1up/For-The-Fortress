@@ -1,6 +1,6 @@
 # Mesure de toute la boutique (v0.275)
 
-**Statut.** Mesure demandée par le porteur le 30 novembre 2026 (« Oui, mesure », O-031). **Rien ne change dans le jeu.** Les options de la fin sont des propositions : aucune n'est décidée.
+**Statut.** Mesure demandée par le porteur le 30 novembre 2026 (« Oui, mesure », O-031). **Option 2 retenue par le porteur le même jour** (« Option 2 »), appliquée en v0.276 : `Reequilibrage_boutique_v0276.md`.
 
 ## Méthode, fixée avant les mesures
 

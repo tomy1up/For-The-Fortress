@@ -52,8 +52,8 @@ Archétypes 11 à 13, avec leurs règles nouvelles (validées le 13 novembre 202
 
 | Faction | Unité | Famille (talents) | Recrutement | Déblocage | Missions requises | Principe |
 | --- | --- | --- | --- | --- | --- | --- |
-| Alliance | Mage de givre | Mage humain | 85 or | 900 PO | 110 missions | Ralentit de 40 % pendant 3 s, dégâts très faibles |
-| Alliance | Éclaireur-observateur | Archer elfe | 60 or | 960 PO | 120 missions | Marque une cible 4 s : +55 % des autres défenseurs, il ne blesse presque pas |
+| Alliance | Mage de givre | Mage humain | 85 or | 900 PO | 110 missions | Ralentit de 40 % pendant 3 s, une seule cible |
+| Alliance | Éclaireur-observateur | Archer elfe | 60 or | 960 PO | 120 missions | Marque une cible 4 s : +55 % des autres défenseurs, il blesse peu |
 | Alliance | Prêtre guerrier | Mage humain | 80 or | 1020 PO | 130 missions | +40 % de dégâts aux défenseurs à moins de 3,6 cases |
 | Horde | Chaman des marais | Chaman orc | 90 or | 900 PO | 110 missions | Ralentit de 40 % pendant 3 s et maudit, dégâts très faibles |
 | Horde | Totem de guerre | Lanceur de haches troll | 60 or | 960 PO | 120 missions | Marque une cible 4 s : +55 % des autres défenseurs, il ne blesse presque pas |
@@ -144,6 +144,8 @@ Avant réglage, les quarante alternatives (vingt par faction, dont les quatre d'
 | Traqueur troll | 1,05 | 1,00 | 1,13 |
 | Veilleur des cendres | 0,95 | 0,83 | 0,99 |
 
+**Depuis la v0.276 (MAJ-131), les dégâts de quatorze unités ont changé : `Reequilibrage_boutique_v0276.md` fait foi.** Les rapports ci-dessus datent de la v0.197.
+
 Réglages principaux : dégâts propres relevés pour le mage de givre, le pyromancien (17 de dégâts, brûlure 22, relevé en v0.198 après une passe dédiée : 0,86 → 0,94), le marchand, le pillard, les observateurs, les prêtres, les vétérans, les bombardes ; effets de règle renforcés (marque +55 %, aura +40 %, pillage +120 %, explosion 80, pivot +16 % par vague, tir croisé +85 % pour le lanceur double de la Horde) ; prix de recrutement revus pour 21 unités (de 60 à 100 or). Les libellés des cartes, les tests de lots 3 et 4 et ce document reprennent les nouvelles valeurs.
 
 Limites : cinq cartes seulement, sans talents ni événements d'affixe ; les règles de position (piégeur, balliste) dépendent du tracé et sont donc mesurées sur cinq tracés seulement ; les cartes des chapitres tardifs (îles flottantes, nécropole) ne sont pas mesurées. À rejouer quand le porteur aura confirmé ou modifié des valeurs.
@@ -204,12 +206,12 @@ Les six premiers archétypes à règles existantes (guetteur, tireur d'élite, m
 | Alliance | Arquebusière naine | Archer elfe | 85 or | 420 PO | 30 missions | Rafale : un tir toutes les 0,3 s, 3,2 dégâts |
 | Alliance | Bombardier nain | Mage humain | 100 or | 480 PO | 40 missions | Explosion très large (5 voisins, rayon 1,6), lente |
 | Alliance | Piquier humain | Archer elfe | 55 or | 540 PO | 50 missions | Bon marché, portée courte (2,2) |
-| Alliance | Pyromancien humain | Mage humain | 85 or | 600 PO | 60 missions | Brûlure prolongée (22 par palier), impact faible |
+| Alliance | Pyromancien humain | Mage humain | 85 or | 600 PO | 60 missions | Brûlure prolongée (8 par palier, 22 avant la v0.276), impact faible |
 | Horde | Veilleur des cendres | Lanceur de haches troll | 70 or | 300 PO | 10 missions | Longue vue : portée 7, tirs faibles et espacés |
 | Horde | Lanceur de javeline troll | Lanceur de haches troll | 105 or | 360 PO | 20 missions | Un coup décisif (56), recharge de 4,5 s |
 | Horde | Lance-éclats gobelin | Lanceur de haches troll | 85 or | 420 PO | 30 missions | Rafale : un tir toutes les 0,35 s, 3,5 dégâts |
 | Horde | Catapulte gobeline | Sapeur gobelin | 100 or | 480 PO | 40 missions | Explosion très large (5 voisins, rayon 1,7), lente |
 | Horde | Lance-épieu orc | Lanceur de haches troll | 55 or | 540 PO | 50 missions | Bon marché, portée courte (2,2) |
-| Horde | Brûleur de cendres | Chaman orc | 105 or | 600 PO | 60 missions | Brûlure prolongée (7,2 par palier), impact faible |
+| Horde | Brûleur de cendres | Chaman orc | 105 or | 600 PO | 60 missions | Brûlure prolongée (11 par palier, 7,2 avant la v0.276), impact faible |
 
 La boutique affiche huit unités par faction, deux par page. Les douze unités passent un test d'identité (ni strictement meilleures ni strictement pires que l'unité de départ de leur famille) et un test de combat avec rapport rejouable (`tests/test_shop_lot1.gd`). Limite connue : les libellés de bonus (`Campaign.bonus_description`) ne citent que les quatre alternatives d'origine.

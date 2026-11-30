@@ -446,13 +446,19 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 29 novembre 2026 — Claude Code (v0.275 publiée)
+## État au 30 novembre 2026 — Claude Code (v0.276 publiée)
 
-- **Boutique mesurée (30 novembre, « Oui, mesure », O-031)** : fiche `design/Mesure_boutique_v0275.md`, données `design/essais/equilibre_bonus/v276/`. Trop forte : Pyromancien (+33 ; cause : brûlure 22 réglée en v0.198 quand le modèle ne l'appliquait pas). Trop faibles : sept unités de l'Alliance, quatre de la Horde. **Aucun changement de jeu ; quatre options au choix du porteur** (recommandée : 2). À son accord : calibrer sur les graines 1 à 30, contrôler sur 31 à 60 et à six défenseurs, règles datées (`rules_v276`, `Replay`) car les valeurs changent les anciens rapports, GDD 1.15 (MAJ-131, O-031). La copie figée `C:/Projet/.tools/copie276` est supprimée ; la refaire avec les scripts, `tools`, `project.godot` et `tests/reference_army.gd`.
+- **v0.276, boutique rééquilibrée** (MAJ-131, O-031 tranchée : « Option 2 », fiche `design/Reequilibrage_boutique_v0276.md`) : Pyromancien 9/8, treize unités relevées par leurs dégâts. `rules_v276` et `Shop.VALUES_V275` pour les anciens rapports (`stats_for(…, old_values)`) ; `faction_study.gd` : `V275=1`. Test : `test_shop_values_v276.gd`. Calibrage et contrôle : `design/essais/equilibre_bonus/v276/`.
+- **Ne pas repasser `tune_shop.py`** sans regarder : il réécrirait le rayon d'aura 4,2 du modèle avec le 3,6 des cartes.
+- **À décider par le porteur** : seconde passe sur les unités hors cible au contrôle (à trois défenseurs : Sentinelle +8,6, Éclaireur +8,6, Marchand +6,4, Mage de la foudre −13,4 ; à six : Éclaireur +20,9, Brûleur −24,9, Vétéran −22,5, Mage de givre −20,8). Rien n'a été retouché après le contrôle. Si oui : calibrer sur **toutes** les missions de l'unité, pas six, puis contrôler sur des graines neuves (61 à 90). Afficher la brûlure dans l'écran de boutique (elle n'y figure pas) est aussi à décider.
+- **Toujours à décider par le porteur** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance ; élimination du Crabe ; intégration des lots de Codex validés le 30 novembre.
+- Contrôles v0.276 : régression 163/163 (275 090 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; 94 parties égales à la v0.275 ; comparaison visuelle 154/183 identiques, 29 références renouvelées (dégâts affichés).
+
+### v0.275 (publiée)
+
+- **Boutique mesurée (30 novembre, « Oui, mesure », O-031)** : fiche `design/Mesure_boutique_v0275.md`, données `design/essais/equilibre_bonus/v276/`. Trop forte : Pyromancien (+33 ; cause : brûlure 22 réglée en v0.198 quand le modèle ne l'appliquait pas). Trop faibles : sept unités de l'Alliance, quatre de la Horde. **Option 2 décidée et appliquée en v0.276.**
 - **Codex** : nouveaux lots notés validés le 30 novembre (pictogrammes du bandeau d'affixes, Courants ascendants, frappe du Seigneur retouchée, emblèmes des onglets), à intégrer à la demande du porteur.
 - **v0.275, bonus des Vétérans** (MAJ-130, O-030 tranchée, fiche `design/Bonus_Veterans_v0275.md`) : `prepare_next_wave()` ne vide plus `bought_waves` ; `rules_v275` pour les anciens rapports ; `test_veterans_v275.gd` enchaîne vraiment les vagues. `faction_study.gd` : `V274=1` (ancien comportement) et `AUXTYPES=40,45` (types de boutique à jouer).
-- **À décider par le porteur (O-031)** : unités de boutique très inégales (Pyromancien 100 %, Lance-épieu 98 %, Sentinelle 4 %, missions 188 et 198). Rien n'est changé.
-- **Toujours à décider** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance ; avis sur l'élimination du Crabe et les Courants ascendants.
 - Contrôles v0.275 : régression 162/162 (273 628 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; 28 parties sans Vétéran égales à la v0.274.
 
 ### v0.274 (publiée)

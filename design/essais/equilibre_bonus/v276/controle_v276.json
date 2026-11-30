@@ -1,0 +1,352 @@
+{
+ "Sentinelle elfe": {
+  "type": 10,
+  "faction": 0,
+  "k": 1.7146,
+  "trois": {
+   "missions": 19,
+   "marge": 67.7,
+   "sans": 59.1,
+   "ecart": 8.6,
+   "bas": 4.9,
+   "haut": 12.5,
+   "parfaites": 18.2,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 4,
+   "marge": 74.8,
+   "sans": 64.5,
+   "ecart": 10.4,
+   "bas": 5.4,
+   "haut": 15.8,
+   "parfaites": 38.3,
+   "lecture": "au niveau"
+  }
+ },
+ "Bombardier nain": {
+  "type": 13,
+  "faction": 0,
+  "k": 1.4255,
+  "trois": {
+   "missions": 16,
+   "marge": 49.6,
+   "sans": 58.6,
+   "ecart": -8.9,
+   "bas": -12.7,
+   "haut": -4.8,
+   "parfaites": 8.3,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 4,
+   "marge": 55.1,
+   "sans": 64.5,
+   "ecart": -9.4,
+   "bas": -12.6,
+   "haut": -5.8,
+   "parfaites": 7.5,
+   "lecture": "au niveau"
+  }
+ },
+ "Pyromancien humain": {
+  "type": 15,
+  "faction": 0,
+  "k": null,
+  "trois": {
+   "missions": 14,
+   "marge": 52.6,
+   "sans": 58.6,
+   "ecart": -6.0,
+   "bas": -10.5,
+   "haut": -1.0,
+   "parfaites": 5.0,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 3,
+   "marge": 51.6,
+   "sans": 65.1,
+   "ecart": -13.5,
+   "bas": -17.4,
+   "haut": -9.6,
+   "parfaites": 10.0,
+   "lecture": "au niveau"
+  }
+ },
+ "Mage de la foudre humain": {
+  "type": 22,
+  "faction": 0,
+  "k": 1.237,
+  "trois": {
+   "missions": 13,
+   "marge": 45.3,
+   "sans": 58.7,
+   "ecart": -13.4,
+   "bas": -17.1,
+   "haut": -9.3,
+   "parfaites": 5.9,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 3,
+   "marge": 48.7,
+   "sans": 65.1,
+   "ecart": -16.4,
+   "bas": -20.5,
+   "haut": -12.5,
+   "parfaites": 10.0,
+   "lecture": "au niveau"
+  }
+ },
+ "Mage de givre": {
+  "type": 30,
+  "faction": 0,
+  "k": 1.6288,
+  "trois": {
+   "missions": 9,
+   "marge": 58.3,
+   "sans": 60.4,
+   "ecart": -2.1,
+   "bas": -5.3,
+   "haut": 1.5,
+   "parfaites": 5.9,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 3,
+   "marge": 44.4,
+   "sans": 65.1,
+   "ecart": -20.8,
+   "bas": -25.2,
+   "haut": -16.5,
+   "parfaites": 7.8,
+   "lecture": "trop faible"
+  }
+ },
+ "Éclaireur-observateur": {
+  "type": 31,
+  "faction": 0,
+  "k": 2.5963,
+  "trois": {
+   "missions": 8,
+   "marge": 68.3,
+   "sans": 59.7,
+   "ecart": 8.6,
+   "bas": 4.9,
+   "haut": 12.4,
+   "parfaites": 10.8,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "marge": 80.5,
+   "sans": 59.6,
+   "ecart": 20.9,
+   "bas": 13.5,
+   "haut": 28.8,
+   "parfaites": 6.7,
+   "lecture": "au niveau"
+  }
+ },
+ "Prêtre guerrier": {
+  "type": 32,
+  "faction": 0,
+  "k": 2.8985,
+  "trois": {
+   "missions": 7,
+   "marge": 56.0,
+   "sans": 58.4,
+   "ecart": -2.4,
+   "bas": -4.9,
+   "haut": 0.3,
+   "parfaites": 9.0,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "marge": 44.3,
+   "sans": 59.6,
+   "ecart": -15.2,
+   "bas": -19.9,
+   "haut": -10.6,
+   "parfaites": 11.7,
+   "lecture": "au niveau"
+  }
+ },
+ "Marchand mercenaire": {
+  "type": 36,
+  "faction": 0,
+  "k": 1.4072,
+  "trois": {
+   "missions": 6,
+   "marge": 64.7,
+   "sans": 58.2,
+   "ecart": 6.4,
+   "bas": 0.9,
+   "haut": 12.6,
+   "parfaites": 3.3,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "marge": 59.6,
+   "sans": 59.6,
+   "ecart": 0.1,
+   "bas": -5.0,
+   "haut": 5.9,
+   "parfaites": 3.3,
+   "lecture": "au niveau"
+  }
+ },
+ "Alchimiste": {
+  "type": 39,
+  "faction": 0,
+  "k": 2.8917,
+  "trois": {
+   "missions": 10,
+   "marge": 55.6,
+   "sans": 56.5,
+   "ecart": -0.9,
+   "bas": -4.1,
+   "haut": 2.8,
+   "parfaites": 12.7,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "marge": 65.7,
+   "sans": 59.6,
+   "ecart": 6.1,
+   "bas": 0.3,
+   "haut": 12.3,
+   "parfaites": 11.7,
+   "lecture": "au niveau"
+  }
+ },
+ "Vétéran royal": {
+  "type": 40,
+  "faction": 0,
+  "k": 1.1363,
+  "trois": {
+   "missions": 10,
+   "marge": 46.9,
+   "sans": 55.3,
+   "ecart": -8.3,
+   "bas": -11.8,
+   "haut": -4.7,
+   "parfaites": 3.7,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 1,
+   "marge": 35.2,
+   "sans": 57.7,
+   "ecart": -22.5,
+   "bas": -28.8,
+   "haut": -16.1,
+   "parfaites": 3.3,
+   "lecture": "trop faible"
+  }
+ },
+ "Veilleur des cendres": {
+  "type": 16,
+  "faction": 1,
+  "k": 1.3172,
+  "trois": {
+   "missions": 19,
+   "marge": 52.4,
+   "sans": 61.2,
+   "ecart": -8.8,
+   "bas": -12.4,
+   "haut": -5.3,
+   "parfaites": 5.8,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 4,
+   "marge": 66.3,
+   "sans": 62.0,
+   "ecart": 4.2,
+   "bas": -1.2,
+   "haut": 8.8,
+   "parfaites": 10.0,
+   "lecture": "au niveau"
+  }
+ },
+ "Brûleur de cendres": {
+  "type": 21,
+  "faction": 1,
+  "k": 1.5215,
+  "trois": {
+   "missions": 14,
+   "marge": 55.0,
+   "sans": 62.8,
+   "ecart": -7.8,
+   "bas": -10.8,
+   "haut": -5.0,
+   "parfaites": 8.1,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 3,
+   "marge": 35.7,
+   "sans": 60.6,
+   "ecart": -24.9,
+   "bas": -31.2,
+   "haut": -18.7,
+   "parfaites": 5.6,
+   "lecture": "trop faible"
+  }
+ },
+ "Ancien des tribus": {
+  "type": 35,
+  "faction": 1,
+  "k": 1.796,
+  "trois": {
+   "missions": 7,
+   "marge": 62.0,
+   "sans": 62.1,
+   "ecart": -0.1,
+   "bas": -3.4,
+   "haut": 3.1,
+   "parfaites": 8.6,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "marge": 50.5,
+   "sans": 59.4,
+   "ecart": -8.9,
+   "bas": -14.9,
+   "haut": -2.9,
+   "parfaites": 10.0,
+   "lecture": "au niveau"
+  }
+ },
+ "Pillard gobelin": {
+  "type": 41,
+  "faction": 1,
+  "k": 1.5153,
+  "trois": {
+   "missions": 6,
+   "marge": 56.7,
+   "sans": 61.9,
+   "ecart": -5.2,
+   "bas": -10.2,
+   "haut": -0.8,
+   "parfaites": 5.0,
+   "lecture": "au niveau"
+  },
+  "six": {
+   "missions": 2,
+   "marge": 67.0,
+   "sans": 59.4,
+   "ecart": 7.6,
+   "bas": 3.3,
+   "haut": 12.2,
+   "parfaites": 6.7,
+   "lecture": "au niveau"
+  }
+ }
+}
