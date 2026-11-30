@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Portrait de l’ennemi inspecté** — Portrait repris de la prévision de vague, dans la fiche de survol. Avis du porteur attendu. [Comparatif](design/Visuels_Portrait_Ennemi.md).
+- [ ] **Entrée de l’ennemi survolé** — Étiquette et point de départ mis en évidence sur les cartes à plusieurs entrées. Avis du porteur attendu. [Comparatif](design/Visuels_Entree_Ennemi.md).
+
+- [x] **Portrait de l’ennemi inspecté** — Portrait repris de la prévision de vague, dans la fiche de survol. Validé pour le prototype le 30 novembre 2026 (ed5aac92), à brancher. [Comparatif](design/Visuels_Portrait_Ennemi.md).
 
 - [x] **Repère de la Tortue gardienne** — Bouclier à côté de sa barre lorsque l’ennemi inspecté lui transfère une partie des dégâts. Validé pour le prototype le 30 novembre 2026 (4e1aa720), à brancher. [Comparatif](design/Visuels_Gardienne_Survol.md).
 

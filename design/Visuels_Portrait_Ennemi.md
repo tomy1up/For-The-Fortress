@@ -1,6 +1,6 @@
 # Portrait de l’ennemi inspecté
 
-Maquette du 30 novembre 2026 sur copie de la v0.275. Avis du porteur attendu.
+Maquette du 30 novembre 2026 sur copie de la v0.275. Validé pour le prototype le 30 novembre 2026 (ed5aac92), à brancher.
 
 L’illustration de la prévision de vague est reprise dans la fiche de l’ennemi survolé. Elle permet de reconnaître sa silhouette et sa faction, même dans une file d’ennemis.
 
@@ -14,4 +14,4 @@ Le texte de menace et la récompense ont 220 px de large. Le nom, les PV, la bar
 
 ## Contrôles
 
-Vingt captures dans les deux factions, avec ennemi ordinaire, ennemi protégé, boss, ennemi arrivé par l’entrée 2 et vague de boss sans survol. En dehors du cadre, les textes et les pixels de la fiche sont identiques dans les comparaisons. Les quatre suites ciblées totalisent 1 205 contrôles réussis. La proposition et les captures sont livrées pour avis avant branchement par Claude Code.
+Vingt captures dans les deux factions, avec ennemi ordinaire, ennemi protégé, boss, ennemi arrivé par l’entrée 2 et vague de boss sans survol. En dehors du cadre, les textes et les pixels de la fiche sont identiques dans les comparaisons. Les quatre suites ciblées totalisent 1 205 contrôles réussis. Le branchement reste à faire par Claude Code.

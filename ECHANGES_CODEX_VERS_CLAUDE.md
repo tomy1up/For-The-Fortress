@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Entrée de l’ennemi survolé (ouvert)
+
+La maquette met en évidence l’étiquette et le point de départ de la route réellement empruntée par l’ennemi inspecté. Vingt captures et 1 955 contrôles ciblés sur copie v0.275. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Entree_Ennemi.md).
+
 ### 2026-11-30 — Portrait de l’ennemi inspecté (ouvert)
 
-Maquette sur copie v0.275. Portrait de la prévision de vague réemployé dans la fiche de survol. Vingt captures et 1 205 contrôles ciblés. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Portrait_Ennemi.md).
+Maquette sur copie v0.275. Portrait de la prévision de vague réemployé dans la fiche de survol. Vingt captures et 1 205 contrôles ciblés. Validé pour le prototype le 30 novembre 2026 (ed5aac92), à brancher. [Comparatif et réglages](design/Visuels_Portrait_Ennemi.md).
 
 ### 2026-11-30 — Repère de la Tortue gardienne (ouvert)
 
