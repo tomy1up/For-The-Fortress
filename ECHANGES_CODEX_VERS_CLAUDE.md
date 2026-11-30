@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Repères du bouton de vitesse (ouvert)
+
+Trois PNG de 24 px pour `speed_button`. Seize captures dans les deux factions sur copie v0.275 et 166 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et ancrages](design/Visuels_Repere_Vitesse.md).
+
 ### 2026-11-30 — Liens de synergie sur le plateau (ouvert)
 
-Proposition de dessin pour `_draw_synergy_links()`, avec filet sombre et losange. Douze captures dans les deux factions en copie v0.275 et 1 285 contrôles ciblés réussis. Avis du porteur attendu avant branchement. [Comparatif et réglages](design/Visuels_Liens_Synergies.md).
+Proposition de dessin pour `_draw_synergy_links()`, avec filet sombre et losange. Douze captures dans les deux factions en copie v0.275 et 1 285 contrôles ciblés réussis. Le porteur valide le dessin pour le prototype le 30 novembre (67d1aaf2). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Liens_Synergies.md).
 
 ### 2026-11-30 — Emblèmes du bilan de partie (ouvert)
 

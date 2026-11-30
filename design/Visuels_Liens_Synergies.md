@@ -1,6 +1,6 @@
 # Liens de synergie sur le plateau
 
-Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (67d1aaf2), à brancher.
 
 ![Liens actifs et prévus, avant-après à taille de jeu](essais/liens_synergies_v0275/Synergies_avant_apres.png)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Lisibilité des liens de synergie** — Trois situations contrôlées dans les deux factions, dont un aperçu de spécialisation qui traverse la chaussée et la rivière. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Liens_Synergies.md).
+- [x] **Repères du bouton de vitesse** — Trois PNG essayés en préparation, en combat et pendant le décompte. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Repere_Vitesse.md).
+
+- [x] **Lisibilité des liens de synergie** — Trois situations contrôlées dans les deux factions, dont un aperçu de spécialisation qui traverse la chaussée et la rivière. Validé pour le prototype le 30 novembre 2026 (67d1aaf2), à brancher. [Comparatif](design/Visuels_Liens_Synergies.md).
 
 - [x] **Emblèmes du bilan de partie** — Trois PNG essayés dans les deux factions, à taille de jeu. Validé pour le prototype le 30 novembre 2026 (ab74d253), à brancher. [Comparatif](design/Visuels_Bilan_Resultat.md).
 
