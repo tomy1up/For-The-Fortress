@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.277**. Boutique, seconde passe : dégâts de la Sentinelle, de l'Éclaireur, du Marchand et du Mage de la foudre réglés sur toutes leurs missions et contrôlés sur 30 tirages neufs ; les anciens rapports gardent leur résultat. [Notes](design/essais/v0277_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.277).
+
 **Prototype v0.276**. Boutique rééquilibrée : le Pyromancien est affaibli et treize unités trop faibles sont relevées (dégâts seulement), réglées puis contrôlées sur 30 tirages de bonus chacun (dix unités dans la cible, quatre à revoir) ; les anciens rapports gardent leur résultat. [Notes](design/essais/v0276_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.276).
 
 **Prototype v0.275**. Le bonus du Vétéran royal et du Chef de guerre vétéran (+16 % de dégâts par vague survivée) s'applique enfin en partie réelle ; aucune valeur ne change et les anciens rapports gardent leur résultat. [Notes](design/essais/v0275_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.275).

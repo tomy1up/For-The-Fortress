@@ -144,7 +144,7 @@ Avant réglage, les quarante alternatives (vingt par faction, dont les quatre d'
 | Traqueur troll | 1,05 | 1,00 | 1,13 |
 | Veilleur des cendres | 0,95 | 0,83 | 0,99 |
 
-**Depuis la v0.276 (MAJ-131), les dégâts de quatorze unités ont changé : `Reequilibrage_boutique_v0276.md` fait foi.** Les rapports ci-dessus datent de la v0.197.
+**Depuis la v0.276 (MAJ-131), les dégâts de quatorze unités ont changé : `Reequilibrage_boutique_v0276.md` fait foi, complété par `Reequilibrage_boutique_v0277.md` pour quatre d'entre elles.** Les rapports ci-dessus datent de la v0.197.
 
 Réglages principaux : dégâts propres relevés pour le mage de givre, le pyromancien (17 de dégâts, brûlure 22, relevé en v0.198 après une passe dédiée : 0,86 → 0,94), le marchand, le pillard, les observateurs, les prêtres, les vétérans, les bombardes ; effets de règle renforcés (marque +55 %, aura +40 %, pillage +120 %, explosion 80, pivot +16 % par vague, tir croisé +85 % pour le lanceur double de la Horde) ; prix de recrutement revus pour 21 unités (de 60 à 100 or). Les libellés des cartes, les tests de lots 3 et 4 et ce document reprennent les nouvelles valeurs.
 

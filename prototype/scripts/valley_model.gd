@@ -76,7 +76,7 @@ const ROSTER: Array[Dictionary] = [
 	{"name":"Mousquetaire nain","price":90,"damage":38.0,"interval":4.0,"range":6.0},
 	{"name":"Traqueur troll","price":65,"damage":10.0,"interval":1.25,"range":4.0,"secondary_damage":4.0,"secondary_cap":1,"radius":1.0},
 	{"name":"Grenadier gobelin","price":75,"damage":18.0,"interval":2.0,"range":2.7,"secondary_damage":6.0,"secondary_cap":4,"radius":1.15},
-	{"name":"Sentinelle elfe","price":60,"damage":11.0,"interval":1.6,"range":7.0},
+	{"name":"Sentinelle elfe","price":60,"damage":10.0,"interval":1.6,"range":7.0},
 	{"name":"Tireur d’élite elfe","price":95,"damage":64.0,"interval":5.0,"range":6.0},
 	{"name":"Arquebusière naine","price":85,"damage":3.2,"interval":0.3,"range":3.0},
 	{"name":"Bombardier nain","price":100,"damage":37.0,"interval":4.0,"range":4.0,"secondary_damage":25.5,"secondary_cap":5,"radius":1.6},
@@ -88,7 +88,7 @@ const ROSTER: Array[Dictionary] = [
 	{"name":"Catapulte gobeline","price":100,"damage":23.0,"interval":4.2,"range":4.2,"secondary_damage":16.0,"secondary_cap":5,"radius":1.7},
 	{"name":"Lance-épieu orc","price":55,"damage":15.0,"interval":1.3,"range":2.2},
 	{"name":"Brûleur de cendres","price":105,"damage":7.6,"interval":2.0,"range":4.2,"curse_damage":11.0},
-	{"name":"Mage de la foudre humain","price":85,"damage":16.0,"interval":1.8,"range":3.8,"secondary_damage":8.7,"secondary_cap":3,"radius":1.3},
+	{"name":"Mage de la foudre humain","price":85,"damage":17.0,"interval":1.8,"range":3.8,"secondary_damage":9.2,"secondary_cap":3,"radius":1.3},
 	{"name":"Archer double","price":80,"damage":6.5,"interval":1.1,"range":4.0,"wounded_bonus":0.9},
 	{"name":"Arbalète lourde","price":90,"damage":32.0,"interval":3.0,"range":4.5,"heavy_mult":1.8,"small_mult":0.5},
 	{"name":"Fronde elfe","price":75,"damage":9.0,"interval":0.9,"range":4.5,"fast_mult":1.8,"heavy_mult":0.5},
@@ -97,12 +97,12 @@ const ROSTER: Array[Dictionary] = [
 	{"name":"Lanceur de masse orc","price":100,"damage":32.0,"interval":3.2,"range":3.8,"heavy_mult":1.8,"small_mult":0.5},
 	{"name":"Sarbacane gobeline","price":75,"damage":8.5,"interval":0.9,"range":4.5,"heavy_mult":0.5,"fast_mult":1.8},
 	{"name":"Mage de givre","price":85,"damage":19.5,"interval":1.6,"range":4.2,"slow_seconds":3.0},
-	{"name":"Éclaireur-observateur","price":60,"damage":7.8,"interval":1.5,"range":5.0,"mark_seconds":4.0,"mark_bonus":0.55},
+	{"name":"Éclaireur-observateur","price":60,"damage":6.2,"interval":1.5,"range":5.0,"mark_seconds":4.0,"mark_bonus":0.55},
 	{"name":"Prêtre guerrier","price":80,"damage":26.0,"interval":2.0,"range":3.5,"aura_radius":4.2,"aura_bonus":0.4},
 	{"name":"Chaman des marais","price":90,"damage":5.0,"interval":1.8,"range":4.2,"curse_damage":4.0,"slow_seconds":3.0},
 	{"name":"Totem de guerre","price":60,"damage":3.0,"interval":1.5,"range":5.0,"mark_seconds":4.0,"mark_bonus":0.55},
 	{"name":"Ancien des tribus","price":80,"damage":16.0,"interval":2.0,"range":3.5,"aura_radius":4.2,"aura_bonus":0.4},
-	{"name":"Marchand mercenaire","price":70,"damage":11.5,"interval":1.8,"range":3.5,"loot_seconds":4.0,"loot_bonus":1.2},
+	{"name":"Marchand mercenaire","price":70,"damage":11.0,"interval":1.8,"range":3.5,"loot_seconds":4.0,"loot_bonus":1.2},
 	{"name":"Piégeur nain","price":80,"damage":22.0,"interval":2.4,"range":3.8,"entrance_mult":1.8,"exit_mult":0.4},
 	{"name":"Balliste royale","price":95,"damage":36.0,"interval":3.5,"range":5.5,"entrance_mult":0.4,"exit_mult":1.8},
 	{"name":"Alchimiste","price":90,"damage":17.5,"interval":2.0,"range":4.0,"volatile_seconds":4.0,"volatile_damage":80.0,"volatile_radius":1.4},
@@ -256,6 +256,9 @@ var rules_v275: bool = true
 ## v0.276 : dégâts de boutique rééquilibrés (O-031, décision du porteur du 30 novembre 2026 : « Option 2 »). Réglages de prototype à confirmer.
 ## Faux pour rejouer un rapport plus ancien : les unités changées reprennent leurs dégâts de `Shop.VALUES_V275`.
 var rules_v276: bool = true
+## v0.277 : seconde passe sur quatre unités de boutique (O-031, décision du porteur du 30 novembre 2026 : « Oui, seconde passe »). Réglages de prototype à confirmer.
+## Faux pour rejouer un rapport de la v0.276 : ces unités reprennent leurs dégâts de `Shop.VALUES_V276`. Sans effet si `rules_v276` est faux.
+var rules_v277: bool = true
 ## Vagues imposées aux choix héroïques, pour les études de renfort des bonus (`HEROIC_WAVES` dans `tools/faction_study.gd`) ; vide en jeu : règle du chapitre.
 var heroic_offer_waves: Array[int] = []
 
@@ -1060,10 +1063,10 @@ func buy(slot: int, type: int) -> bool:
 	_record_action("buy",{"slot":slot,"type":type,"instance_id":defenders[slot].instance_id,"cost":defenders[slot].paid})
 	return true
 
-## `old_values` : dégâts de boutique d'avant la v0.276 (voir `rules_v276`).
-static func stats_for(type: int, level: int = 1, branch: int = -1, old_values: bool = false) -> Dictionary:
+## `before` : 276 pour les dégâts de boutique d'avant la v0.276, 277 pour ceux de la v0.276, 0 pour ceux du jour (voir `rules_v276` et `rules_v277`).
+static func stats_for(type: int, level: int = 1, branch: int = -1, before: int = 0) -> Dictionary:
 	var stats: Dictionary = ROSTER[type].duplicate(true)
-	var old: Dictionary = Shop.VALUES_V275.get(type,{}) if old_values else {}
+	var old: Dictionary = Shop.VALUES_V275.get(type,{}) if before == 276 else Shop.VALUES_V276.get(type,{}) if before == 277 else {}
 	if not old.is_empty(): stats.merge(old.stats,true)
 	var multiplier: float = Progression.DAMAGE_MULTIPLIERS[level - 1]
 	stats.damage *= multiplier
@@ -1134,7 +1137,7 @@ func _stats_with_bonuses(slot: int, branch_override: int, candidate: Dictionary,
 	var defender: Dictionary = defenders[slot] if candidate.is_empty() else candidate
 	if defender.is_empty(): return {}
 	var level: int = 4 if branch_override >= 0 else defender.get("level",1)
-	var stats: Dictionary = stats_for(defender.type,level,branch_override if branch_override >= 0 else defender.get("branch",-1),not rules_v276)
+	var stats: Dictionary = stats_for(defender.type,level,branch_override if branch_override >= 0 else defender.get("branch",-1),276 if not rules_v276 else 0 if rules_v277 else 277)
 	stats.price = base_recruit_cost(defender.type)
 	var synergy: Dictionary = synergy_effects(slot,branch_override,candidate)
 	var meta: Dictionary = MetaTalents.effects(faction,meta_ranks,defender.type,talent_rules)

@@ -69,6 +69,7 @@ func play(mission: int, faction: int, tree: int, types: Array, auxiliary: int = 
 	if OS.get_environment("V232") == "1": m.rules_v233 = false # règles de la v0.232 : 36 bonus tirés uniformément, sans rareté ni relance
 	if OS.get_environment("V252") == "1": m.rules_v253 = false # offres d'avant la v0.253 : tous les bonus non pris, même sans effet sur l'armée
 	if OS.get_environment("V270") == "1": m.rules_v271 = false # bonus d'avant la v0.271 : mêmes versions pour les deux factions
+	if OS.get_environment("V276") == "1": m.rules_v277 = false # dégâts de boutique de la v0.276
 	if OS.get_environment("V275") == "1": m.rules_v276 = false # dégâts de boutique d'avant la v0.276
 	if OS.get_environment("V274") == "1": m.rules_v275 = false # bonus des Vétérans effacé à chaque vague, comme avant la v0.275
 	var slots := [3,4,2]

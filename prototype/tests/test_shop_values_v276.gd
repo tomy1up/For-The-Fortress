@@ -53,15 +53,16 @@ func verify_tables() -> void:
 		var old: Dictionary = EXPECTED[type][0];var new: Dictionary = EXPECTED[type][1]
 		var card: Dictionary = Shop.for_type(type)
 		check(not card.is_empty() and Shop.VALUES_V275.has(type),"Type %d : unité de boutique avec ses anciennes valeurs" % type)
-		var legacy: Dictionary = Shop.VALUES_V275[type]
+		var legacy: Dictionary = Shop.VALUES_V275[type];var later: Dictionary = Shop.VALUES_V276.get(type,{}) # unités reprises en v0.277
+		var roster: Dictionary = Model.ROSTER[type] if later.is_empty() else later.stats;var stats: Dictionary = card.stats if later.is_empty() else later.stats
 		check(legacy.stats.size() == old.size() and legacy.branches.size() == 2,"%s : anciennes valeurs complètes" % card.name)
 		for field in FIELDS:
 			check(Model.ROSTER[type].has(field) == new.has(field) and card.stats.has(field) == new.has(field) and legacy.stats.has(field) == old.has(field),"%s : mêmes champs (%s)" % [card.name,field])
 			if not new.has(field): continue
-			check(is_equal_approx(Model.ROSTER[type][field],new[field]) and is_equal_approx(card.stats[field],new[field]),"%s : %s = %s dans la fiche et la carte" % [card.name,field,new[field]])
+			check(is_equal_approx(roster[field],new[field]) and is_equal_approx(stats[field],new[field]),"%s : %s = %s dans la fiche et la carte" % [card.name,field,new[field]])
 			check(is_equal_approx(legacy.stats[field],old[field]) and not is_equal_approx(old[field],new[field]),"%s : ancienne valeur %s" % [card.name,old[field]])
 			for branch in range(2):
-				check(absf(float(Shop.BRANCHES[type][branch][field])-new[field]*RECIPE[field][branch]) < 0.001,"%s : spécialisation %d (%s) aux proportions habituelles" % [card.name,branch,field])
+				check(absf(float((Shop.BRANCHES[type] if later.is_empty() else later.branches)[branch][field])-new[field]*RECIPE[field][branch]) < 0.001,"%s : spécialisation %d (%s) aux proportions habituelles" % [card.name,branch,field])
 				check(absf(float(legacy.branches[branch][field])-old[field]*RECIPE[field][branch]) < 0.001,"%s : ancienne spécialisation %d (%s)" % [card.name,branch,field])
 		for branch in range(2):
 			for key in legacy.branches[branch]: check(key in FIELDS and Shop.BRANCHES[type][branch].has(key),"%s : seules les valeurs de dégâts sont conservées à part" % card.name)
@@ -71,14 +72,14 @@ func verify_levels() -> void:
 	for type in EXPECTED:
 		for level in range(1,5):
 			for branch in ([0,1] if level == 4 else [-1]):
-				var now: Dictionary = Model.stats_for(type,level,branch);var before: Dictionary = Model.stats_for(type,level,branch,true)
+				var now: Dictionary = Model.stats_for(type,level,branch,277);var before: Dictionary = Model.stats_for(type,level,branch,276)
 				check(now.size() == before.size(),"Type %d : mêmes champs au niveau %d" % [type,level])
 				for field in now:
 					if field in FIELDS and EXPECTED[type][0].has(field): check(is_equal_approx(now[field]/before[field],EXPECTED[type][1][field]/EXPECTED[type][0][field]) or absf(now[field]/before[field]-EXPECTED[type][1][field]/EXPECTED[type][0][field]) < 0.001,"Type %d, niveau %d : rapport de %s" % [type,level,field])
 					else: check(now[field] == before[field],"Type %d, niveau %d : %s inchangé" % [type,level,field])
 		var faction: int = int(Shop.for_type(type).faction)
 		for current in [true,false]:
-			var m := Model.new(true);m.configure_auxiliary(type);m.select_faction(faction);m.rules_v276 = current
+			var m := Model.new(true);m.configure_auxiliary(type);m.select_faction(faction);m.rules_v276 = current;m.rules_v277 = false
 			check(m.buy(3,type),"Type %d acheté" % type)
 			var expected: Dictionary = EXPECTED[type][1 if current else 0];var stats: Dictionary = m.get_stats(3)
 			for field in expected: check(is_equal_approx(stats["reference_"+{"damage":"damage","secondary_damage":"secondary","curse_damage":"curse"}[field]],expected[field]),"Type %d en jeu : %s" % [type,field])
@@ -89,7 +90,7 @@ func verify_others() -> void:
 	for type in range(Model.ROSTER.size()):
 		if EXPECTED.has(type): continue
 		for level in range(1,5):
-			for branch in ([0,1] if level == 4 else [-1]): check(Model.stats_for(type,level,branch) == Model.stats_for(type,level,branch,true),"%s inchangé au niveau %d" % [Model.ROSTER[type].name,level])
+			for branch in ([0,1] if level == 4 else [-1]): check(Model.stats_for(type,level,branch) == Model.stats_for(type,level,branch,276),"%s inchangé au niveau %d" % [Model.ROSTER[type].name,level])
 
 func verify_versions() -> void:
 	check(not Replay.rules_v276_for("0.275") and Replay.rules_v276_for("0.276") and Replay.rules_v276_for("0.300") and not Replay.rules_v276_for("0.99.1") and not Replay.rules_v276_for("0.197"),"Nouveaux dégâts à partir de la v0.276 seulement")
@@ -100,7 +101,7 @@ func verify_replay(type: int) -> void:
 	var faction: int = int(Shop.for_type(type).faction)
 	for current in [true,false]:
 		var m := Model.new(true)
-		m.configure_auxiliary(type);m.select_faction(faction);m.rng.seed = 11;m.rules_v276 = current
+		m.configure_auxiliary(type);m.select_faction(faction);m.rng.seed = 11;m.rules_v276 = current;m.rules_v277 = false
 		m.buy(3,type);m.buy(4,faction*3)
 		for wave in range(1,11):
 			if wave >= 2 and m.defenders[2].is_empty(): m.buy(2,faction*3+1)
