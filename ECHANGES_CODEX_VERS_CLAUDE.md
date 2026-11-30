@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Totem de guerre et Ancien des tribus (ouvert)
+
+Filtrage de quatre planches sur copie v0.279. 160 captures et 307 contrôles ciblés. Marque d’ennemi et aura sur E3 contrôlées. Avis du porteur attendu. [GIF et réglage](design/Visuels_Totem_Ancien.md).
+
 ### 2026-12-01 — Prêtre guerrier et Chaman des marais (ouvert)
 
-Filtrage de six planches en copie v0.279, 160 captures et 335 contrôles ciblés. Aura du Prêtre sur E3 et effets du Chaman contrôlés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Soutien.md).
+Filtrage de six planches en copie v0.279, 160 captures et 335 contrôles ciblés. Aura du Prêtre sur E3 et effets du Chaman contrôlés. Validé pour le prototype le 1er décembre 2026 (cf0a1911). Les six réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Soutien.md).
 
 ### 2026-12-01 — Mages de foudre et de givre (ouvert)
 

@@ -1,6 +1,6 @@
 # Filtrage du Prêtre guerrier et du Chaman des marais
 
-Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Avis du porteur attendu.
+Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Validé pour le prototype le 1er décembre 2026 (cf0a1911). Les six réglages d’import sont livrés.
 
 Le filtrage adoucit les bords de la cape et du livre du Prêtre ainsi que les feuilles du manteau du Chaman. Le manteau perd un peu de contraste sur ses pointes fines. Les deux gestes restent lisibles à taille de jeu.
 
