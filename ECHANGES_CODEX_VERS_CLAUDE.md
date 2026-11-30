@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Silhouettes des tireurs au Gué (ouvert)
+
+Revue de douze défenseurs sur v0.279, 24 captures et 536 contrôles ciblés. Aucun branchement requis pour ces comparatifs. Le porteur valide aussi le contrôle commun des quatre visuels d’inspection (73cb480e). [Planches des tireurs](design/Visuels_Silhouettes_Tir.md).
+
 ### 2026-11-30 — Contrôle commun de l’inspection des ennemis (ouvert)
 
 Les quatre repères sont approuvés pour le prototype. Ensemble essayé sur copie v0.279, avec 32 captures et 2 809 contrôles ciblés. Les seules modifications livrées sont les captures et la documentation. [Comparatif et guide de branchement](design/Visuels_Inspection_Ennemis.md).

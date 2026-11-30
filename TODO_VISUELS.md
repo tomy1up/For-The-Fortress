@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Comparatif des silhouettes des tireurs au Gué** — Douze défenseurs des deux factions, en repos et pendant le tir. Revue à taille de jeu sur v0.279. [Planches](design/Visuels_Silhouettes_Tir.md).
+
 - [x] **Contrôle commun de l’inspection des ennemis** — Les quatre repères approuvés ont été essayés ensemble sur copie v0.279, dans les deux factions. À brancher. [Comparatif et guide](design/Visuels_Inspection_Ennemis.md).
 
 - [x] **Entrée de l’ennemi survolé** — Étiquette et point de départ mis en évidence sur les cartes à plusieurs entrées. Validé pour le prototype le 30 novembre 2026 (6a99724e), à brancher. [Comparatif](design/Visuels_Entree_Ennemi.md).

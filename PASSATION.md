@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**30 novembre — Silhouettes des tireurs au Gué.** Douze défenseurs, repos et tir au même emplacement et à taille native. Vingt-quatre captures et 536 contrôles ciblés sur copie v0.279. Le rendu des contours des armes fines reste à comparer en mouvement. [Planches](design/Visuels_Silhouettes_Tir.md).
+
 **30 novembre — Contrôle commun de l’inspection des ennemis.** Chevron, bouclier, portrait et repère d’entrée approuvés pour le prototype. Ensemble essayé sur copie v0.279, 32 captures et 2 809 contrôles ciblés. À brancher. [Comparatif et guide](design/Visuels_Inspection_Ennemis.md).
 
 **30 novembre — Entrée de l’ennemi survolé.** L’étiquette et le point de départ prennent la couleur de la fiche en combat. Vingt captures et 1 955 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (6a99724e), à brancher. [Comparatif](design/Visuels_Entree_Ennemi.md).

@@ -1,6 +1,6 @@
 # Contrôle commun de l’inspection des ennemis
 
-Quatre repères approuvés par le porteur pour le prototype, essayés ensemble le 30 novembre 2026 sur copie de la v0.279. Branchement à faire par Claude Code.
+Quatre repères approuvés par le porteur pour le prototype, essayés ensemble sur copie de la v0.279. Le porteur valide le résultat du contrôle commun le 30 novembre 2026 (73cb480e). Branchement à faire par Claude Code.
 
 ![Avant-après en combat, à taille de jeu](essais/inspection_complete_v0279/Inspection_complete_avant_apres.png)
 
