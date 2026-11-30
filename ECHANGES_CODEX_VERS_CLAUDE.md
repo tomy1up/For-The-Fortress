@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Vétéran royal et Chef de guerre vétéran (ouvert)
+
+Quatre planches testées avec mipmaps, 320 captures au Gué et à la Citadelle et 736 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Veterans.md).
+
 ### 2026-12-01 — Piégeur nain et Poseur de mines (ouvert)
 
-Filtrage de quatre planches sur copie v0.279, 320 captures et 315 contrôles ciblés. Essai sur deux tronçons de L’Entrée de la Mine. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
+Filtrage de quatre planches sur copie v0.279, 320 captures et 315 contrôles ciblés. Essai sur deux tronçons de L’Entrée de la Mine. Validé pour le prototype le 1er décembre 2026 (32e8f630). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
 
 ### 2026-12-01 — Marchand mercenaire et Pillard gobelin (ouvert)
 

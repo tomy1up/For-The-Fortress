@@ -1,6 +1,6 @@
 # Filtrage du Piégeur nain et du Poseur de mines
 
-Essai du 1er décembre 2026 sur copie v0.279 à L’Entrée de la Mine. Avis du porteur attendu.
+Essai du 1er décembre 2026 sur copie v0.279 à L’Entrée de la Mine. Validé pour le prototype le 1er décembre 2026 (32e8f630). Les quatre réglages d’import sont livrés.
 
 Le filtrage adoucit les bords du casque et de la barbe du Piégeur, ainsi que l’oreille et la caisse du Poseur. Les petites pièces de leurs équipements s’adoucissent aussi. Les gestes de lancer, les projectiles et leurs effets au sol utilisent les mêmes instants dans les deux versions.
 

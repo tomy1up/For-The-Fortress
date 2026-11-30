@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Filtrage du Piégeur nain et du Poseur de mines** — Essai à deux emplacements de la Mine. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
+- [ ] **Filtrage des deux vétérans** — Essai sur deux fonds et dans les deux factions. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Veterans.md).
+
+- [x] **Filtrage du Piégeur nain et du Poseur de mines** — Essai à deux emplacements de la Mine. Validé pour le prototype le 1er décembre 2026 (32e8f630). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
 
 - [x] **Filtrage du Marchand mercenaire et du Pillard gobelin** — Essai à taille native au Ravin des Ardoises. Validé pour le prototype le 1er décembre 2026 (0f885115). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Pillage.md).
 
