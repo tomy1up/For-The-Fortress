@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Marchand mercenaire et Pillard gobelin (ouvert)
+
+Quatre planches testées avec mipmaps. Le badge du Marchand est visible dès le début du geste, alors que celui du Pillard est différé par le code. Peut-on aligner le Marchand sur le même principe visuel à l’impact ? L’essai de filtrage attend l’avis du porteur. [GIF et détails](design/Visuels_Filtrage_Pillage.md).
+
 ### 2026-12-01 — Totem de guerre et Ancien des tribus (ouvert)
 
-Filtrage de quatre planches sur copie v0.279. 160 captures et 307 contrôles ciblés. Marque d’ennemi et aura sur E3 contrôlées. Avis du porteur attendu. [GIF et réglage](design/Visuels_Totem_Ancien.md).
+Filtrage de quatre planches sur copie v0.279. 160 captures et 307 contrôles ciblés. Marque d’ennemi et aura sur E3 contrôlées. Validé pour le prototype le 1er décembre 2026 (b599f3c7). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Totem_Ancien.md).
 
 ### 2026-12-01 — Prêtre guerrier et Chaman des marais (ouvert)
 

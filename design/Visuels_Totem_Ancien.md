@@ -1,6 +1,6 @@
 # Filtrage du Totem de guerre et de l’Ancien des tribus
 
-Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Avis du porteur attendu.
+Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Validé pour le prototype le 1er décembre 2026 (b599f3c7). Les quatre réglages d’import sont livrés.
 
 La colonne sculptée du Totem se distingue de la silhouette large de l’Ancien. Le filtrage adoucit les bords du bois et de la fourrure. Une partie des gravures fines du Totem se lit moins nettement. La marque du Totem sur la cible et l’aura reçue par le Troll allié ont été vérifiées dans les séquences.
 

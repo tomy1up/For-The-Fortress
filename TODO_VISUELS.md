@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Filtrage du Totem de guerre et de l’Ancien des tribus** — Essai à taille native au Ravin des Ardoises. Avis du porteur attendu. [GIF et réglage](design/Visuels_Totem_Ancien.md).
+- [ ] **Filtrage du Marchand mercenaire et du Pillard gobelin** — Essai à taille native au Ravin des Ardoises. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Pillage.md).
+
+- [x] **Filtrage du Totem de guerre et de l’Ancien des tribus** — Essai à taille native au Ravin des Ardoises. Validé pour le prototype le 1er décembre 2026 (b599f3c7). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Totem_Ancien.md).
 
 - [x] **Filtrage du Prêtre guerrier et du Chaman des marais** — Essai à taille native au Ravin des Ardoises. Validé pour le prototype le 1er décembre 2026 (cf0a1911). Les six réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Soutien.md).
 
