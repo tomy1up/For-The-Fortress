@@ -1,0 +1,135 @@
+== Alliance (missions 5 à 195, Normal, première carte, 30 graines)
+  sans boutique, moyenne : 67.1 [59.9 ; 74.0]
+  unité                         PO débl   n    marge     sans        écart [IC 95 %] 1 exempl.  parfait sans gagn  lecture
+  Pyromancien humain           600   60  14    99.6%    66.7%   +32.9 [ +25.9 ;  +39.9]    +32.1      95%        0%  trop forte
+  Piquier humain               540   50  15    76.0%    66.3%    +9.7 [  +6.9 ;  +12.6]     +6.9      24%        6%  au niveau
+  Piégeur nain                1140  150   5    75.0%    67.2%    +7.8 [  +5.6 ;  +10.0]     +3.4      27%        1%  au niveau
+  Fronde elfe                  840  100  10    73.0%    68.0%    +5.0 [  +2.3 ;   +8.1]     +2.0      22%        2%  au niveau
+  Archer double                720   80  12    69.1%    67.9%    +1.3 [  -0.8 ;   +3.2]     -3.8      23%        7%  au niveau
+  Arbalète lourde              780   90  11    62.8%    68.4%    -5.6 [  -7.6 ;   -3.5]     -5.6      17%        8%  au niveau
+  Tireur d'élite elfe          360   20  18    60.3%    66.5%    -6.2 [  -8.4 ;   -4.0]     -6.5      16%        6%  au niveau
+  Rôdeur elfe                  180    0  20    57.4%    67.1%    -9.7 [ -11.7 ;   -7.7]    -14.8      12%        9%  au niveau
+  Mousquetaire nain            240    0  20    55.8%    67.1%   -11.3 [ -13.3 ;   -9.3]    -11.5      16%       10%  au niveau
+  Balliste royale             1200  160   4    55.1%    69.3%   -14.2 [ -17.3 ;  -10.9]    -15.7      22%       14%  (indicatif) au niveau
+  Arquebusière naine           420   30  17    49.7%    65.9%   -16.2 [ -18.2 ;  -14.2]    -16.3      11%       19%  au niveau
+  Vétéran royal               1300  180   2    40.6%    68.7%   -28.2 [ -33.3 ;  -23.0]    -28.2       7%       17%  (indicatif) trop faible
+  Bombardier nain              480   40  16    32.8%    66.2%   -33.4 [ -36.8 ;  -29.9]    -33.6       5%       38%  trop faible
+  Éclaireur-observateur        960  120   8    34.1%    68.0%   -33.9 [ -38.0 ;  -29.5]    -33.9       5%       32%  trop faible
+  Mage de la foudre humain     660   70  13    32.3%    67.2%   -34.9 [ -38.2 ;  -31.6]    -35.1       4%       40%  trop faible
+  Marchand mercenaire         1080  140   6    21.6%    67.6%   -46.0 [ -50.4 ;  -41.6]    -46.0       3%       49%  trop faible
+  Sentinelle elfe              300   10  19    18.2%    66.6%   -48.3 [ -53.0 ;  -43.9]    -48.3       1%       59%  trop faible
+  Mage de givre                900  110   9    20.1%    68.7%   -48.6 [ -53.1 ;  -44.0]    -48.6       2%       55%  trop faible
+  Prêtre guerrier             1020  130   7    12.8%    66.6%   -53.8 [ -59.1 ;  -48.7]    -53.8       0%       69%  trop faible
+  Alchimiste                  1250  170   3     7.0%    68.4%   -61.4 [ -67.6 ;  -55.0]    -61.4       0%       82%  (indicatif) trop faible
+  jugées : 17 ; trop fortes 1, au niveau 9, trop faibles 7 ; corrélation prix-écart -0.17 ; écart moyen -17.1 ; écart-type 24.3
+  écart par chapitre (unités débloquées au chapitre, moyenne des graines) :
+    Rôdeur elfe                  -8  -11   +1  -13  -12  -27  -11   -3  -13  -41  -16   -6   -3  -26  +16   +4  -17   +9   -0  -17
+    Mousquetaire nain           -21  -25   -1   -4  -12  -27  -28   -3  -32  +18  -34  +14  -13  -21  -15   +7  +19  -10  -11  -26
+    Sentinelle elfe               .  -54  -25  -48  -53  -57  -58  -47  -63  -61  -56  -24  -57  -54  -42  -29  -63  -24  -39  -66
+    Tireur d'élite elfe           .    .   +2   -4  -13  -27  -24   -1  -31  +19  -20  +16   +5  -14   -6  +15   +8  -25   -0  -14
+    Arquebusière naine            .    .    .   -7  -49   -2  -17   +4  -53   +8  -31  -16  -21  -13   -5  -16  +10  -12  -32  -25
+    Bombardier nain               .    .    .    .  -23  -50  -24  -14  -61   +3  -58  -53  -33  -35  -37  -10   -5  -32  -57  -44
+    Piquier humain                .    .    .    .    .  +22  +18  +34  +33   -6  -37  +17   +5  +21  +17  +20   +8   -0  +11  -16
+    Pyromancien humain            .    .    .    .    .    .  +35  +41  +37  +28  +38  +26  +23  +39  +30  +41  +28  +32  +29  +33
+    Mage de la foudre humain      .    .    .    .    .    .    .   -8  -61   -4  -56  -50  -41  -28  -34  -19   -7  -30  -61  -55
+    Archer double                 .    .    .    .    .    .    .    .  -18  +11  -13   -7   +2   +7   +9  +15  +18   -6   -6   +4
+    Arbalète lourde               .    .    .    .    .    .    .    .    .   +6  -22   -7  -18  -32   +9   +8  +13  -14   -0   -4
+    Fronde elfe                   .    .    .    .    .    .    .    .    .    .   +6   +9   +1   +8   -0  +10  +16  +29  -20   -8
+    Mage de givre                 .    .    .    .    .    .    .    .    .    .    .  -54  -62  -29  -59  -35  -20  -50  -62  -65
+    Éclaireur-observateur         .    .    .    .    .    .    .    .    .    .    .    .  -66  -34   +1  -35  -41  -29  -35  -31
+    Prêtre guerrier               .    .    .    .    .    .    .    .    .    .    .    .    .  -22  -54  -52  -54  -60  -69  -66
+    Marchand mercenaire           .    .    .    .    .    .    .    .    .    .    .    .    .    .  -38  -33  -29  -52  -61  -64
+    Piégeur nain                  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .  +16  +22   +7  -17  +11
+    Balliste royale               .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .  +10  -24   +3  -45
+    Alchimiste                    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .  -55  -70  -60
+    Vétéran royal                 .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .  -19  -37
+== Horde (missions 5 à 195, Normal, première carte, 30 graines)
+  sans boutique, moyenne : 66.7 [60.2 ; 73.1]
+  unité                         PO débl   n    marge     sans        écart [IC 95 %] 1 exempl.  parfait sans gagn  lecture
+  Traqueur troll               180    0  20    84.2%    66.7%   +17.5 [ +13.6 ;  +21.5]    +13.5      36%        0%  au niveau
+  Lance-épieu orc              540   50  15    85.2%    68.0%   +17.2 [ +13.2 ;  +21.6]    +11.6      39%        1%  au niveau
+  Poseur de mines             1140  150   5    86.9%    71.6%   +15.3 [ +11.5 ;  +19.2]    +15.3      23%        0%  au niveau
+  Sarbacane gobeline           840  100  10    79.3%    66.9%   +12.4 [  +9.5 ;  +15.5]    +10.9      20%        0%  au niveau
+  Lanceur double troll         720   80  12    80.3%    69.1%   +11.3 [  +9.0 ;  +13.5]    +10.6      21%        1%  au niveau
+  Grenadier gobelin            240    0  20    74.8%    66.7%    +8.1 [  +5.8 ;  +10.5]     +6.8      19%        5%  au niveau
+  Chaman des marais            900  110   9    74.4%    67.0%    +7.3 [  +4.4 ;  +10.3]     +7.3      13%        0%  au niveau
+  Catapulte gobeline           480   40  16    71.5%    67.3%    +4.1 [  +1.9 ;   +6.7]     +4.1      17%        5%  au niveau
+  Lanceur de javeline troll    360   20  18    70.3%    66.4%    +4.0 [  +2.0 ;   +6.0]     +4.0      16%        4%  au niveau
+  Hache en chaîne              660   70  13    71.9%    68.7%    +3.2 [  +2.0 ;   +4.5]     +3.2      15%        3%  au niveau
+  Lance-éclats gobelin         420   30  17    69.1%    66.8%    +2.2 [  +0.4 ;   +4.2]     +2.2      13%        3%  au niveau
+  Gobelin des braises         1250  170   3    69.2%    67.5%    +1.7 [  -1.3 ;   +4.7]     +1.7      10%        1%  (indicatif) au niveau
+  Chef de guerre vétéran      1300  180   2    63.8%    65.5%    -1.7 [  -6.4 ;   +3.3]     -1.7       8%        3%  (indicatif) au niveau
+  Lanceur de masse orc         780   90  11    63.8%    68.5%    -4.7 [  -6.7 ;   -2.7]     -4.7      12%        6%  au niveau
+  Totem de guerre              960  120   8    61.9%    67.0%    -5.1 [  -8.9 ;   -1.4]     -5.1      12%        7%  au niveau
+  Baliste de guerre           1200  160   4    60.7%    70.2%    -9.5 [ -13.5 ;   -5.8]     -9.5       9%        8%  (indicatif) au niveau
+  Ancien des tribus           1020  130   7    42.4%    68.8%   -26.4 [ -29.8 ;  -22.9]    -26.4       5%       21%  trop faible
+  Brûleur de cendres           600   60  14    41.2%    68.5%   -27.4 [ -31.4 ;  -23.1]    -27.4       5%       21%  trop faible
+  Veilleur des cendres         300   10  19    38.6%    66.5%   -27.8 [ -31.2 ;  -24.1]    -27.8       4%       29%  trop faible
+  Pillard gobelin             1080  140   6    38.9%    69.3%   -30.4 [ -35.9 ;  -25.5]    -30.4       6%       26%  trop faible
+  jugées : 17 ; trop fortes 0, au niveau 13, trop faibles 4 ; corrélation prix-écart -0.21 ; écart moyen -1.1 ; écart-type 16.2
+  écart par chapitre (unités débloquées au chapitre, moyenne des graines) :
+    Traqueur troll              +24  +28  +32  +33  +40  +20  +14   +6  +21   +7  +32  +16  +12   -1   +3   +8  +19  +11  +16  +10
+    Grenadier gobelin           -14  -17   -8  -11  -18   -9  +17  +19   +7   +6   +4  +19  +27  +24  +27  +19  +18   +8  +23  +20
+    Veilleur des cendres          .  -20  -28  -11  -11  -37  -50  -27  -15   -3   -7  -14  -41  -47  -53  -31  -22  -30  -44  -38
+    Lanceur de javeline troll     .    .  -16  -19  +10  +13   +6   +4  +20   +7  +26  +14   +8   -4   -0   +7   +3  -15   +9   -1
+    Lance-éclats gobelin          .    .    .  +15  -21  +14   -1   +7  +14   +5  +23   -2   -3  -12   +1   -3   +7   -6   -4   +5
+    Catapulte gobeline            .    .    .    .  +13  -45  +16   +8  -14   +3  -10   -8  +14  +26   +9  +18   +6   -1  +17  +14
+    Lance-épieu orc               .    .    .    .    .  +19   +3  +34  +11   +9  +21  +28   +3   -6  +37  +15   +5  +28  +23  +28
+    Brûleur de cendres            .    .    .    .    .    .  -29  -16  -46  -16  -25  -39  -32  -20  -25  -15  -33  -37  -31  -19
+    Hache en chaîne               .    .    .    .    .    .    .   +6  +15   +6  +22  -11   +1   -2  -11  +12   +3   -4   -6  +11
+    Lanceur double troll          .    .    .    .    .    .    .    .  +19   +6  +29   +8  +10   +9   +8   +2  +14   +4  +12  +12
+    Lanceur de masse orc          .    .    .    .    .    .    .    .    .   +1  +22  -17   +1  -16  -12   +4  -10  -31   +6   -0
+    Sarbacane gobeline            .    .    .    .    .    .    .    .    .    .  +28  +18  +11   +8  +10   +7   +9  +24   +4   +5
+    Chaman des marais             .    .    .    .    .    .    .    .    .    .    .   -4  +14  +13  +20   +6   +6   +7   -0   +4
+    Totem de guerre               .    .    .    .    .    .    .    .    .    .    .    .  -30  -18   -3  -26  +17  +20   -2   +1
+    Ancien des tribus             .    .    .    .    .    .    .    .    .    .    .    .    .   +1   -7  -38  -30  -47  -39  -24
+    Pillard gobelin               .    .    .    .    .    .    .    .    .    .    .    .    .    .  -33  -48   -6  -43  -30  -22
+    Poseur de mines               .    .    .    .    .    .    .    .    .    .    .    .    .    .    .  +18  +14   +8  +16  +20
+    Baliste de guerre             .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .  -15  -31  +13   -5
+    Gobelin des braises           .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .   -2   -6  +13
+    Chef de guerre vétéran        .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .   +5   -9
+== Contrôle à six défenseurs, missions 55, 115, 175, 195 : écart avec l'unité - sans boutique ; corrélation de rang avec la mesure à trois sur les mêmes missions
+  Alliance, sans boutique à six : 74.0 %
+    Rôdeur elfe                à trois  -10.2 ; à six   -5.2 ; marge à six  68.8 %
+    Mousquetaire nain          à trois  -12.4 ; à six  -11.3 ; marge à six  62.6 %
+    Sentinelle elfe            à trois  -42.5 ; à six  -34.1 ; marge à six  39.9 %
+    Tireur d'élite elfe        à trois  -12.5 ; à six   -8.6 ; marge à six  65.4 %
+    Arquebusière naine         à trois  -13.8 ; à six  -11.0 ; marge à six  63.0 %
+    Bombardier nain            à trois  -45.0 ; à six  -24.3 ; marge à six  49.7 %
+    Piquier humain             à trois   +5.7 ; à six  +12.2 ; marge à six  86.2 %
+    Pyromancien humain         à trois  +30.4 ; à six  +24.3 ; marge à six  98.9 %
+    Mage de la foudre humain   à trois  -45.0 ; à six  -24.8 ; marge à six  49.9 %
+    Archer double              à trois   -3.2 ; à six   -1.4 ; marge à six  73.2 %
+    Arbalète lourde            à trois   -8.2 ; à six  -10.5 ; marge à six  64.1 %
+    Fronde elfe                à trois  +10.2 ; à six   +9.4 ; marge à six  84.0 %
+    Mage de givre              à trois  -56.5 ; à six  -30.8 ; marge à six  43.9 %
+    Éclaireur-observateur      à trois  -30.0 ; à six  -39.5 ; marge à six  29.4 %
+    Prêtre guerrier            à trois  -63.0 ; à six  -35.9 ; marge à six  33.0 %
+    Marchand mercenaire        à trois  -57.7 ; à six  -50.3 ; marge à six  18.6 %
+    Piégeur nain               à trois   +8.9 ; à six   +6.4 ; marge à six  75.3 %
+    Balliste royale            à trois  -34.5 ; à six  -17.4 ; marge à six  51.5 %
+    Alchimiste                 à trois  -57.2 ; à six  -29.4 ; marge à six  39.5 %
+    Vétéran royal              à trois  -37.0 ; à six  -38.1 ; marge à six  31.3 %
+  corrélation de rang : 0.88
+  Horde, sans boutique à six : 67.3 %
+    Traqueur troll             à trois  +14.6 ; à six  +23.4 ; marge à six  90.7 %
+    Grenadier gobelin          à trois   +9.5 ; à six  +12.0 ; marge à six  79.3 %
+    Veilleur des cendres       à trois  -29.8 ; à six  -20.1 ; marge à six  47.2 %
+    Lanceur de javeline troll  à trois   +2.6 ; à six   -1.3 ; marge à six  66.1 %
+    Lance-éclats gobelin       à trois   +2.9 ; à six   +6.1 ; marge à six  73.4 %
+    Catapulte gobeline         à trois  -10.0 ; à six   -9.9 ; marge à six  57.4 %
+    Lance-épieu orc            à trois  +25.9 ; à six  +28.4 ; marge à six  95.7 %
+    Brûleur de cendres         à trois  -31.8 ; à six  -44.3 ; marge à six  23.3 %
+    Hache en chaîne            à trois   -1.2 ; à six   -0.7 ; marge à six  67.0 %
+    Lanceur double troll       à trois   +8.0 ; à six  +13.0 ; marge à six  80.6 %
+    Lanceur de masse orc       à trois  -16.1 ; à six  -20.2 ; marge à six  47.5 %
+    Sarbacane gobeline         à trois  +15.8 ; à six  +19.2 ; marge à six  86.8 %
+    Chaman des marais          à trois   +2.2 ; à six   +0.2 ; marge à six  67.8 %
+    Totem de guerre            à trois  +10.5 ; à six   +0.3 ; marge à six  68.2 %
+    Ancien des tribus          à trois  -35.5 ; à six  -35.0 ; marge à six  33.0 %
+    Pillard gobelin            à trois  -32.9 ; à six  -36.8 ; marge à six  31.1 %
+    Poseur de mines            à trois  +14.3 ; à six  +14.3 ; marge à six  82.2 %
+    Baliste de guerre          à trois  -17.8 ; à six  -13.9 ; marge à six  54.0 %
+    Gobelin des braises        à trois   +5.8 ; à six   -1.0 ; marge à six  66.9 %
+    Chef de guerre vétéran     à trois   -8.6 ; à six  -10.2 ; marge à six  55.2 %
+  corrélation de rang : 0.96
