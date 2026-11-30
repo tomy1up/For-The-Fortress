@@ -1,6 +1,6 @@
 # Tronçons inondés dans les miniatures des marais
 
-Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Avis du porteur attendu.
+Proposition du 30 novembre 2026, essayée sur une copie de la v0.275 (49a1f83b). Validé pour le prototype le 30 novembre 2026 (d370a41b), à brancher.
 
 ![Avant-après des miniatures à taille de jeu](essais/miniatures_marais_v0275/Miniatures_marais_avant_apres.png)
 

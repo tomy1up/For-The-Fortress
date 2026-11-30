@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Tronçons inondés dans les miniatures des missions 51 à 60** — Traits bleu-vert et légende dans l’aperçu de la campagne. Géométrie vérifiée sur les dix cartes. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniatures_Marais.md).
+- [x] **Rivière et pont dans la miniature de la mission 1** — Calques existants réemployés et contrôlés avec trois missions témoins. Avis du porteur attendu avant branchement. [Comparatif](design/Visuels_Miniature_Gue.md).
+
+- [x] **Tronçons inondés dans les miniatures des missions 51 à 60** — Traits bleu-vert et légende dans l’aperçu de la campagne. Géométrie vérifiée sur les dix cartes. Validé pour le prototype le 30 novembre 2026 (d370a41b), à brancher. [Comparatif](design/Visuels_Miniatures_Marais.md).
 
 - [x] **Portée de tir pendant la Tempête de sable** — Réduction pendant la rafale et rétablissement vérifiés dans les deux factions à ×1 et ×2. Correction visuelle de la tangence validée pour le prototype le 30 novembre (262a6447), à reprendre au branchement. [Captures](design/Visuels_Portee_Tir_Tempete.md).
 

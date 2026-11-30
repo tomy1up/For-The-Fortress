@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-11-30 — Miniature de la Vallée du Gué (ouvert)
+
+La maquette réemploie les calques de rivière et de pont de `valley_ford` avec les coordonnées de la miniature. Seize captures dans les deux factions et 40 203 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif et projection](design/Visuels_Miniature_Gue.md).
+
 ### 2026-11-30 — Miniatures des marais (ouvert)
 
-Proposition de trait bleu-vert et de légende pour les tronçons inondés des missions 51 à 60. Vingt captures dans les deux factions et 6 216 contrôles ciblés réussis. Avis du porteur attendu. [Comparatif et réglages](design/Visuels_Miniatures_Marais.md).
+Proposition de trait bleu-vert et de légende pour les tronçons inondés des missions 51 à 60. Vingt captures dans les deux factions et 6 216 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (d370a41b). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Marais.md).
 
 ### 2026-11-30 — Portée pendant la Tempête de sable (ouvert)
 
