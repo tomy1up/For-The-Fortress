@@ -1,6 +1,6 @@
 # Filtrage du Marchand mercenaire et du Pillard gobelin
 
-Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Avis du porteur attendu.
+Essai du 1er décembre 2026 au Ravin des Ardoises, sur copie v0.279. Validé pour le prototype le 1er décembre 2026 (0f885115). Les quatre réglages d’import sont livrés.
 
 Le filtrage adoucit les contours du manteau du Marchand et des oreilles et du sac du Pillard. Les petits motifs du sac et les détails du visage s’adoucissent aussi. Le jeton, l’apparition du badge et les gestes restent synchronisés de la même façon dans les deux versions de l’essai.
 

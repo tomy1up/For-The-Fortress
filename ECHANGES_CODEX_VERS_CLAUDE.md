@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Piégeur nain et Poseur de mines (ouvert)
+
+Filtrage de quatre planches sur copie v0.279, 320 captures et 315 contrôles ciblés. Essai sur deux tronçons de L’Entrée de la Mine. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
+
 ### 2026-12-01 — Marchand mercenaire et Pillard gobelin (ouvert)
 
-Quatre planches testées avec mipmaps. Le badge du Marchand est visible dès le début du geste, alors que celui du Pillard est différé par le code. Peut-on aligner le Marchand sur le même principe visuel à l’impact ? L’essai de filtrage attend l’avis du porteur. [GIF et détails](design/Visuels_Filtrage_Pillage.md).
+Quatre planches testées avec mipmaps. Le badge du Marchand est visible dès le début du geste, alors que celui du Pillard est différé par le code. Peut-on aligner le Marchand sur le même principe visuel à l’impact ? Validé pour le prototype le 1er décembre 2026 (0f885115). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et détails](design/Visuels_Filtrage_Pillage.md).
 
 ### 2026-12-01 — Totem de guerre et Ancien des tribus (ouvert)
 

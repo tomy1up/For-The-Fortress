@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Marchand mercenaire et Pillard gobelin.** Essai de filtrage, 160 captures et 315 contrôles ciblés. Le badge du Marchand précède le lancer sur la v0.279, à discuter avec Claude. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Pillage.md).
+**1er décembre — Piégeur nain et Poseur de mines.** Essai de filtrage à deux emplacements de la Mine, 320 captures et 315 contrôles ciblés. Avis du porteur attendu. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
+
+**1er décembre — Marchand mercenaire et Pillard gobelin.** Essai de filtrage, 160 captures et 315 contrôles ciblés. Le badge du Marchand précède le lancer sur la v0.279, à discuter avec Claude. Validé pour le prototype le 1er décembre 2026 (0f885115). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Filtrage_Pillage.md).
 
 **1er décembre — Totem de guerre et Ancien des tribus.** Essai de filtrage en combat, 160 captures et 307 contrôles ciblés. Marque et aura vérifiées. Validé pour le prototype le 1er décembre 2026 (b599f3c7). Les quatre réglages d’import sont livrés. [GIF et réglage](design/Visuels_Totem_Ancien.md).
 
