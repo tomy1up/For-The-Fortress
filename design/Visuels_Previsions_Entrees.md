@@ -1,6 +1,6 @@
 # Repères d’entrée dans la prévision de vague
 
-Proposition pour le prototype sur une copie v0.275. Chaque groupe affiche le numéro d’entrée et son effectif dans un repère aux couleurs de la carte. Par exemple, « Entrée 2 · 1 » annonce un ennemi de ce groupe par l’entrée 2. Le survol continue d’indiquer les horaires et de surligner les trajets concernés.
+Validé pour le prototype par le porteur le 30 novembre 2026 (4a177bca), après essai sur une copie v0.275. Chaque groupe affiche le numéro d’entrée et son effectif dans un repère aux couleurs de la carte. Par exemple, « Entrée 2 · 1 » annonce un ennemi de ce groupe par l’entrée 2. Le survol continue d’indiquer les horaires et de surligner les trajets concernés.
 
 [Avant-après à taille de jeu](essais/prevision_entrees_v0275/Entrees_prevision_avant_apres.png) · [Survol sur la mission 197](essais/prevision_entrees_v0275/Entrees_prevision_survol.png)
 
