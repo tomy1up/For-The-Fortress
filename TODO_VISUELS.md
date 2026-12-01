@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Cartouche E2 dans la mission 121** — Comparatif sur copie v0.282, défenseur posé et aperçu d’achat. Avis du porteur attendu. [Comparatif](design/Visuels_Cartouches_Mine.md).
+
 - [x] **Éclat du Paladin dans un virage** — Tir depuis E2 au Gué. Trajectoire et arrivée du repère de ralentissement vérifiées. [Comparatif](design/Visuels_Paladin_Virage.md).
 
 - [x] **Traînée du Seigneur quand la cible dépasse la lame** — Maquette en combat à la Mine et vol témoin au Gué. Validé pour le prototype le 1er décembre 2026 (cd44387f), à brancher. [GIF et réglage](design/Visuels_Heros_Deux_Sens.md).

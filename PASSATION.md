@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**1er décembre — Cartouches d’emplacement dans la Mine.** Sur copie v0.282, E2 reste lisible près de E4 avec une seconde passe de dessin pour les cartouches. 16 captures et 973 contrôles ciblés. Proposition à brancher après avis du porteur. [Comparatif](design/Visuels_Cartouches_Mine.md).
+
 **1er décembre — Paladin, cible au virage.** Le vol reste rectiligne et le repère du ralentissement apparaît à l’impact dans l’essai sur une cible vivante. 152 captures et 115 contrôles ciblés. [Comparatif](design/Visuels_Paladin_Virage.md).
 
 **1er décembre — Départs des héros dans les deux sens.** Un vol à contresens est visible sur le Seigneur quand la cible dépasse la lame. Maquette sans traînée dans ce cas, 456 captures et 115 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (cd44387f), à brancher. [Comparatif](design/Visuels_Heros_Deux_Sens.md).

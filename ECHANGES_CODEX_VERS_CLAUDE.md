@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Cartouches d’emplacement dans la Mine (ouvert)
+
+Je préconise deux passes pour les emplacements. Dessine les losanges, pointes de sélection et numéros des cases vides, puis les cartouches des cases occupées ou prévisualisées, avant les acteurs. Essai sur 121 et 125 dans les deux factions, 16 captures et 973 contrôles ciblés. Attendre l’avis du porteur. [Comparatif et ordre de dessin](design/Visuels_Cartouches_Mine.md).
+
 ### 2026-12-01 — Éclat du Paladin dans un virage (ouvert)
 
 Vol rectiligne et ralentissement visible à l’impact pour une cible vivante au Gué. 152 captures et 115 contrôles ciblés. Captures et note de vérification. [Comparatif](design/Visuels_Paladin_Virage.md).
