@@ -8,7 +8,11 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-01 — Lisibilité dans tout le jeu et repère des Éruptions (ouvert)
 
-Décision du porteur à reprendre au GDD. Dans tout le jeu, privilégier un repère visuel clair et placé sur l’élément concerné. Garder le texte qui apporte une information nécessaire. La règle figure dans AGENTS.md. Pour les Éruptions, la maquette avec le nom est remplacée par un pictogramme au-dessus du défenseur ciblé, orange pendant l’annonce puis rouge pendant l’arrêt. Le bandeau garde le compte à rebours et le préfixe du rappel. Les captures et les réglages sont prêts. L’intégration du repère attend l’avis du porteur. [Comparatif](design/Avertissement_Eruptions.md#repère-sur-le-défenseur-et-bandeau-allégé)
+Décision du porteur à reprendre au GDD. Dans tout le jeu, privilégier un repère visuel clair et placé sur l’élément concerné. Garder le texte qui apporte une information nécessaire. La règle figure dans AGENTS.md. Pour les Éruptions, la maquette avec le nom est remplacée par un pictogramme au-dessus du défenseur ciblé, orange pendant l’annonce puis rouge pendant l’arrêt. Le bandeau garde le compte à rebours et le préfixe du rappel. Les captures et les réglages sont prêts. Le porteur a accepté le repère sur l’unité pour le prototype le 1er décembre. Le lot ffe021e3 peut être intégré sur v0.287. [Comparatif](design/Avertissement_Eruptions.md#repère-sur-le-défenseur-et-bandeau-allégé)
+
+### 2026-12-01 — Cases de recrutement compatibles avec une synergie (ouvert)
+
+Maquette v0.287 avec un maillon cyan à plat sur les cases libres compatibles. Les liens actifs et prévus continuent de montrer les partenaires déjà présents. Dans l’infobulle, les emplacements et partenaires déjà représentés sur le plateau peuvent être retirés. Les captures et les réglages sont prêts. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Liens_Synergies.md#cases-où-recruter-un-partenaire)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 

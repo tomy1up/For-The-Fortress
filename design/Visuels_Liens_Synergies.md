@@ -22,3 +22,17 @@ Le dessin est antialiasé et suit l’ordre d’affichage actuel des unités, de
 ## Contrôles
 
 Douze captures avant-après au Gué, pour les deux factions et trois cas (lien actif de proximité entre E1 et E2, aperçu d’achat entre ces mêmes emplacements, aperçu de spécialisation entre E1 et E6). Le partenaire, le type de lien, les textes, les défenseurs et l’or concordent avant et après. Les suites ciblées des synergies passent avec 123 contrôles du retour visuel et 1 162 contrôles des aperçus. La maquette a été essayée sur une copie locale.
+
+## Cases où recruter un partenaire
+
+Maquette du 1er décembre 2026 sur copie v0.287. En préparation, sélectionner un défenseur fait apparaître un maillon cyan au centre des cases libres assez proches pour compléter une synergie de proximité. Une synergie déjà formée se lit sur son lien plein. Au survol d’une recrue, le trait pointillé montre son futur lien avec un partenaire présent. La ligne courte donne le type de partenaire à recruter. L’infobulle conserve les règles, les conditions de spécialisation et les bonus.
+
+![Comparatif des maillons à taille de jeu](essais/synergies_cases_v0287/Cases_et_liens.png)
+
+[Alliance en plein écran](essais/synergies_cases_v0287/Alliance_preparation.png) · [Horde en plein écran](essais/synergies_cases_v0287/Horde_preparation.png)
+
+Calculer les familles de proximité dont le défenseur sélectionné attend encore un partenaire, à partir de `synergy_partners`. Afficher le repère uniquement lorsque les achats sont ouverts et que le plateau présente la portée réelle de la sélection. Retenir les emplacements vides à 5 cases de distance ou moins selon la mesure du modèle. La maquette indique la compatibilité de l’emplacement. Le prix, les limites de recrutement et les erreurs d’achat restent indiqués au moment du choix d’une recrue. Les branches de spécialisation gardent leurs propres liens.
+
+Tracer le repère juste après le losange de la case, sous les volumes. Il associe deux cercles de rayon 4 px à fond sombre #122021 avec un filet cyan #8BD5E6 de 1,2 px. Leurs centres sont décalés de (−3,5, +1) et (+3,5, −1) px par rapport au centre de la case. Les repères s’effacent pendant les aperçus et le combat.
+
+Seize captures au Gué dans les deux factions couvrent le partenaire manquant, l’aperçu d’achat, les deux liens formés et le combat. La comparaison vérifie que les pixels du repère changent seulement au centre de la case éligible. Les liens, les unités et l’or concordent entre les deux rendus. Les deux suites ciblées totalisent 1 285 contrôles réussis avec la maquette désactivée. Le branchement attend l’avis du porteur.
