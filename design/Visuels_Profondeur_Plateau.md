@@ -95,3 +95,15 @@ L’amas est dessiné à la profondeur de l’entrée bloquée. Les rochers masq
 ![Éboulement et passage d’unités sur les missions 134 et 140](essais/profondeur_amas_v0287/Amas_et_unites.png)
 
 80 captures de vague 1 sur deux cartes de la mine, dans les deux factions, en comparant la v0.286 et la copie de travail v0.287. Les dix instants couvrent l’annonce, l’assemblage, l’amas stable et la réouverture. Pour éprouver les recouvrements, les deux prises à 13,04 et 13,20 s placent l’appui d’un ennemi derrière puis devant l’amas. Les états du combat et la route touchée concordent. Les trois suites ciblées totalisent 31 118 contrôles réussis. L’export Windows reste à vérifier.
+
+## Givre et ombres sous les silhouettes sur la copie v0.287
+
+Deux unités sont rapprochées pour contrôler le recouvrement des pieds. Le moteur ralentit celle du premier plan pendant deux secondes. Le givre reste sous les deux silhouettes. L’écart par rapport à la v0.286 est discret dans ces scènes, au plus 11 pixels de plus de 18 niveaux par canal dans le cadre contrôlé.
+
+![Givre au pied de deux ennemis rapprochés](essais/profondeur_marques_sol_v0287/Givre_et_ombres.png)
+
+Lors d’un bond naturel des Courants ascendants en 141, la silhouette s’élève de 20 px au pic. L’ombre suit la route sous l’unité, puis se rapproche visuellement à l’atterrissage.
+
+![Ombre avant, pendant et après un bond des Courants](essais/profondeur_marques_sol_v0287/Ombre_pendant_le_bond.png)
+
+40 captures de ralentissement mis en scène sur les missions 2 et 54 dans les deux factions. Dix captures supplémentaires en combat sur 141, avant, pendant et après le bond dans les deux factions. Les suites du ralentissement, des affixes et des repères de combat totalisent 24 638 contrôles réussis. L’export Windows reste à vérifier.

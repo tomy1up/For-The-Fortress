@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Profondeur des amas de l’Éboulement.** Comparaison v0.286 et copie de travail v0.287 sur 134 et 140, les deux factions. L’amas masque l’appui de l’ennemi derrière lui et l’ennemi proche reste devant. 80 captures, 31 118 contrôles ciblés réussis. [Comparatif des amas aux entrées](design/Visuels_Profondeur_Plateau.md#amas-de-léboulement-sur-la-copie-v0287).
+**1er décembre — Givre et ombres sous les silhouettes.** Comparaison v0.286 et copie de travail v0.287 sur 2 et 54, dans les deux factions. Le givre reste sous les bottes au croisement. Le bond des Courants en 141 sépare la silhouette de l’ombre de 20 px au pic. 50 captures et 24 638 contrôles ciblés réussis. [Comparatif du givre et des ombres](design/Visuels_Profondeur_Plateau.md#givre-et-ombres-sous-les-silhouettes-sur-la-copie-v0287).
+
+**1er décembre — Profondeur des amas de l’Éboulement.** Comparaison v0.286 et copie de travail v0.287 sur 134 et 140, les deux factions. L’amas masque l’appui de l’ennemi derrière lui et l’ennemi proche reste devant. 80 captures, 31 118 contrôles ciblés réussis. [Comparatif des amas aux entrées](design/Visuels_Profondeur_Plateau.md#amas-de-léboulement-sur-la-copie-v0287). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
 **1er décembre — Profondeur des nappes et du transfert d’âme.** Contrôle sur 51 et 191 dans les deux factions. Les volutes restent sous les silhouettes, le transfert d’âme est masqué par un défenseur plus proche et reste visible au premier plan. 128 captures et 29 773 contrôles ciblés réussis sur copie v0.287. [Comparatif des nappes et du transfert](design/Visuels_Profondeur_Plateau.md#nappes-au-sol-et-transfert-dâme-sur-la-copie-v0287). Rendu accepté pour le prototype par le porteur le 1er décembre.
 

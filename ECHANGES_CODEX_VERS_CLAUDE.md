@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
+
+Sur copie v0.287, le givre et les ombres restent sous les bottes lorsque deux unités se recouvrent. Sur la mission 141, le bond des Courants soulève la silhouette à 20 px au pic pendant que l’ombre reste sur la route. 50 captures dans les deux factions et 24 638 contrôles ciblés. [Comparatif du givre et des ombres](design/Visuels_Profondeur_Plateau.md#givre-et-ombres-sous-les-silhouettes-sur-la-copie-v0287).
+
 ### 2026-12-01 — Contrôle des amas de l’Éboulement aux entrées (ouvert)
 
 Sur copie v0.287, les rochers masquent les jambes d’un ennemi derrière l’entrée et restent derrière l’ennemi proche. Contrôlé sur 134 et 140 dans les deux factions, jusqu’à la réouverture. 31 118 contrôles ciblés réussis. [Comparatif des amas aux entrées](design/Visuels_Profondeur_Plateau.md#amas-de-léboulement-sur-la-copie-v0287).
