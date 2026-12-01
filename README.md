@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.287**. Profondeur du plateau : forteresse, décors, ennemis qui tombent, tirs et effets au sol sont dessinés du plus lointain au plus proche ; rendu seulement. [Notes](design/essais/v0287_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.287).
+
 **Prototype v0.286**. Les étiquettes E1 à E6 sont retirées du plateau ; les losanges, les pointes dorées, les touches 1 à 6 et le numéro de la fiche restent. [Notes](design/essais/v0286_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.286).
 
 **Prototype v0.285**. Le givre au sol du Mage de givre et du Chaman des marais apparaît à l'impact de leur projectile, comme celui du Paladin ; rendu seulement. [Notes](design/essais/v0285_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.285).

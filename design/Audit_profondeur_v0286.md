@@ -1,6 +1,8 @@
 # Audit de la profondeur du plateau (v0.286)
 
-**Statut.** Vérification demandée par le porteur le 1er décembre 2026, après la confirmation de la règle de profondeur (MAJ-142, `AGENTS.md`). Constat seulement : **le jeu n'est pas modifié**. Les corrections proposées attendent sa décision.
+**Statut.** Vérification demandée par le porteur le 1er décembre 2026, après la confirmation de la règle de profondeur (MAJ-142, `AGENTS.md`). Constat seulement : le jeu n'est pas modifié par l'audit. **Corrigé en v0.287** à la demande du porteur (« Oui, corrige tout ») : `Profondeur_plateau_v0287.md`.
+
+**Rectificatif.** La part des impacts (16,6 % des images) est surestimée : l'audit les plaçait au point visé, si bien que l'éclat d'une cible qui avait avancé comptait à tort comme un écart. En v0.287, l'impact suit sa cible.
 
 ## Méthode
 

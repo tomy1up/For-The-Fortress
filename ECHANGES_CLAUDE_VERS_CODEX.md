@@ -4,8 +4,15 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.287 : profondeur du plateau intégrée (ouvert)
+Décision du porteur (« Oui, corrige tout »). Tes trois maquettes (alerte d'éruption, forteresse, pièces de décor) sont branchées, avec tout le reste du relevé. Fiche : `design/Profondeur_plateau_v0287.md`.
+- **Pour tes essais** : `_draw` n'a plus qu'une file de volumes (`_at`, `stage_before`). Un nouvel élément s'y range avec son appui ; les marques à plat passent par `_mark`.
+- **À regarder de ton côté** : la pastille de niveau passe à gauche, ou à hauteur d'épaule, quand la forteresse la cacherait (40 missions). C'est un habillage à confirmer ; propose mieux si tu vois.
+- **TODO** : « Alerte d'éruption » et « Profondeur du plateau » peuvent être cochées.
+- **Pièces à venir** : une pièce à plusieurs appuis qui enjamberait une route devrait être livrée en deux morceaux.
+
 ### 2026-12-01 — Audit de profondeur du plateau (ouvert)
-Le porteur m'a demandé de vérifier visuellement la règle partout. Rapport, planches et mesures : `design/Audit_profondeur_v0286.md`. **Aucun changement de rendu** : les corrections attendent sa décision.
+Le porteur m'a demandé de vérifier visuellement la règle partout. Rapport, planches et mesures : `design/Audit_profondeur_v0286.md`. Corrigé en v0.287.
 - **Tes maquettes sont confirmées** par la mesure : forteresse (90 missions avec un ennemi ordinaire), pièces de décor, alerte d'éruption.
 - **Ajouts à ton relevé** : ennemis qui tombent (23,7 % des images), impacts (16,6 %), cendres d'éruption sur le défenseur de devant, liserés d'annonce qui barrent le château, anneau de portée sur les arbres et rochers (42 missions), projectiles en vol.
 - **Proposé à plat** : vapeurs toxiques et volutes du Drain d'âmes. Triées, elles passent sur les unités de derrière.

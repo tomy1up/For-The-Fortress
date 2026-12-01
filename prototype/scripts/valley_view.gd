@@ -1250,14 +1250,14 @@ func _draw_enemy_badges(enemy: Dictionary, bar_position: Vector2) -> void:
 		draw_texture_rect_region(texture,Rect2(center-Vector2.ONE*size*0.5,Vector2.ONE*size),source)
 
 ## Explosions de réaction en chaîne : anneau bref et éclats, à la position de l'ennemi mort.
-func _draw_volatile_bursts() -> void:
+func _stage_volatile_bursts() -> void:
 	for event in model.explosion_events:
 		var age: float = model.elapsed-float(event.time)
 		if age < 0.0 or age >= FX_BURST_DURATION: continue
 		var scale: float = (0.7+age/FX_BURST_DURATION*0.5)*clampf(float(event.radius)/1.4,0.8,1.6)
 		var size := Vector2(41,27)*scale
 		var center: Vector2 = project(event.position)+Vector2(0,-6)
-		draw_texture_rect(FX_BURST,Rect2(center-size*0.5,size),false,Color(1,1,1,1.0-age/FX_BURST_DURATION))
+		_at(project(event.position).y,STAGE_ABOVE,"volatile",draw_texture_rect.bind(FX_BURST,Rect2(center-size*0.5,size),false,Color(1,1,1,1.0-age/FX_BURST_DURATION)))
 
 ## Hache en chaîne : la texture du lot de Codex, partie de l'angle de la planche puis en rotation comme la hache ordinaire ; retournée une seule fois selon le côté du tir.
 func _draw_chain_axe(point: Vector2, shot: Dictionary, age: float) -> void:
@@ -1362,23 +1362,55 @@ func _draw_hit_marker(point: Vector2, alpha: float, primary: bool, type: int, ag
 static func launch_delay(shot: Dictionary) -> float:
 	return float(LAUNCH_DELAYS.get(int(shot.get("type",-1)),0.0))
 
-func _draw_impact(shot: Dictionary, age: float) -> void:
+## Profondeur d'un tir (v0.287) : le projectile passe du tireur à la cible ; l'impact suit sa cible, même si elle a avancé depuis le tir.
+const SHOT_MUZZLE_REACH := 30.0 # px : près de son point de départ, le projectile reste devant son tireur
+const CONTACT_TYPES: Array[int] = [SWORD_TYPE,PIKEMAN_TYPE,SPEARMAN_TYPE,LIGHTNING_TYPE] # coups et éclairs qui relient le tireur à la cible
+
+## Appui de l'ennemi touché au point donné : le plus proche de ceux que ce tir a blessés, sinon le point lui-même.
+func hit_depth(point: Vector2, time: float, enemy_id: int = -1) -> float:
+	if _feet.has(enemy_id): return maxf(point.y,_feet[enemy_id].y)
+	var best: float = point.y
+	var gap: float = 60.0
+	for index in range(model.damage_events.size()-1,-1,-1):
+		var event: Dictionary = model.damage_events[index]
+		if float(event.time) < time-0.0005: break
+		if absf(float(event.time)-time) > 0.0005 or not _feet.has(int(event.enemy_id)): continue
+		var foot: Vector2 = _feet[int(event.enemy_id)]
+		if foot.distance_to(point) < gap:
+			gap = foot.distance_to(point)
+			best = maxf(point.y,foot.y)
+	return best
+
+func shot_depth(shot: Dictionary) -> float:
+	return hit_depth(project(shot.to),float(shot.get("time",0.0)),int(shot.get("target_id",-1)))
+
+## Profondeur d'un trait qui relie le tireur à la cible : le plus proche des deux.
+func link_depth(shot: Dictionary) -> float:
+	return maxf(project(shot.from).y,shot_depth(shot))
+
+func flight_depth(shot: Dictionary, age: float) -> float:
+	var from: float = project(shot.from).y
+	if int(shot.get("type",-1)) in CONTACT_TYPES: return link_depth(shot)
+	var depth: float = lerpf(from,shot_depth(shot),clampf(age/projectile_flight(int(shot.type)),0.0,1.0))
+	return maxf(from,depth) if projectile_position(shot,age).distance_to(shot_origin(shot)) < SHOT_MUZZLE_REACH else depth
+
+func _stage_impact(shot: Dictionary, age: float) -> void:
 	if int(shot.get("type",-1)) == WARLORD_TYPE:
-		_draw_warlord_strike(shot,age)
+		_stage_warlord_strike(shot,age)
 		return
 	if int(shot.get("type",-1)) in SIGNAL_TYPES: return # ni flèche héritée de la famille, ni impact : le losange suffit
 	var delay: float = launch_delay(shot)
 	if delay <= 0.0:
-		_draw_impact_body(shot,age,true)
+		_stage_impact_body(shot,age,true)
 		return
 	if age < delay: return
 	var flight: float = flight_time(shot)
 	if age < delay+flight:
 		var flight_color: Color = _impact_color(Model.family(shot.type))
-		if Model.family(shot.type) == 5 and int(shot.type) not in [EMBER_TYPE,WISP_TYPE]: _draw_cast_bolt(shot,age,flight_color,1.0) # pas d'éclair de famille avec le feu follet
-		_draw_projectile(shot,age-delay,flight_color)
+		if Model.family(shot.type) == 5 and int(shot.type) not in [EMBER_TYPE,WISP_TYPE]: _at(link_depth(shot),STAGE_ABOVE,"bolt",_draw_cast_bolt.bind(shot,age,flight_color,1.0)) # pas d'éclair de famille avec le feu follet
+		_at(flight_depth(shot,age-delay),STAGE_ABOVE,"projectile",_draw_projectile.bind(shot,age-delay,flight_color))
 		return
-	_draw_impact_body(shot,age-delay-flight,false)
+	_stage_impact_body(shot,age-delay-flight,false)
 
 ## Éclair du chaman : tracé brisé de la main (ou du crâne du bâton) jusqu'à la cible.
 func _draw_cast_bolt(shot: Dictionary, age: float, color: Color, alpha: float) -> void:
@@ -1441,54 +1473,56 @@ func curse_ring_visible(curse: Dictionary) -> bool:
 static func _impact_color(type: int) -> Color:
 	return [Color("f0d796"),Color("e1e9dc"),Color("90dceb"),Color("a8ddbd"),Color("f2b269"),Color("d1a3ed")][type]
 
-func _draw_impact_body(shot: Dictionary, age: float, flight: bool) -> void:
+func _stage_impact_body(shot: Dictionary, age: float, flight: bool) -> void:
 	var alpha: float = impact_opacity(age)
 	if alpha <= 0.0 or not shot.has("type"): return
 	var type: int = Model.family(shot.type)
 	var color: Color = [Color("f0d796"),Color("e1e9dc"),Color("90dceb"),Color("a8ddbd"),Color("f2b269"),Color("d1a3ed")][type]
 	color.a = alpha
+	var depth: float = shot_depth(shot)
 	if int(shot.type) == PALADIN_TYPE:
-		_draw_light_impact(shot_target(shot),age,alpha)
+		_at(depth,STAGE_ABOVE,"impact",_draw_light_impact.bind(shot_target(shot),age,alpha))
 		return
 	var height := Vector2(0,-12)
 	var origin: Vector2 = shot_origin(shot)
 	var target: Vector2 = project(shot.to)+height
 	# L'impact est visible dès le tir : le déplacement bref ne retarde aucun dégât.
-	_draw_hit_marker(target,alpha,true,type,age)
+	_at(depth,STAGE_ABOVE,"impact",_draw_hit_marker.bind(target,alpha,true,type,age))
 	if type == 5 and flight and int(shot.type) not in [EMBER_TYPE,WISP_TYPE]:
-		_draw_cast_bolt(shot,age,color,alpha)
+		_at(link_depth(shot),STAGE_ABOVE,"bolt",_draw_cast_bolt.bind(shot,age,color,alpha))
 	elif type in [0,1,2]:
-		draw_line(origin,target,Color(color,alpha*0.22),1 if type != 1 else 1.5,true)
+		_at(link_depth(shot),STAGE_ABOVE,"trail",draw_line.bind(origin,target,Color(color,alpha*0.22),1.0 if type != 1 else 1.5,true))
 	elif flight:
 		var trail := PackedVector2Array()
 		for index in range(9): trail.append(projectile_position(shot,PROJECTILE_FLIGHT*index/8.0))
-		draw_polyline(trail,Color(color,alpha*0.18),1,true)
-	if flight: _draw_projectile(shot,age,color)
-	if type in [2,4] and int(shot.type) != LIGHTNING_TYPE:
-		var radius: float = shot.get("radius",1.0)
-		var ring := range_outline(shot.to,radius)
-		# Rayon exact, remplissage discret ; seules les victimes réelles sont marquées.
-		draw_colored_polygon(ring,Color(color,alpha*0.045))
-		draw_polyline(ring,Color(color,alpha*0.6),1.5,true)
-		var inner := range_outline(shot.to,radius*(0.25+0.75*minf(age/0.18,1.0)))
-		draw_polyline(inner,Color(color,alpha*0.4),1,true)
+		_at(link_depth(shot),STAGE_ABOVE,"trail",draw_polyline.bind(trail,Color(color,alpha*0.18),1.0,true))
+	if flight: _at(flight_depth(shot,age),STAGE_ABOVE,"projectile",_draw_projectile.bind(shot,age,color))
+	if type in [2,4] and int(shot.type) != LIGHTNING_TYPE: _mark(project(shot.to).y,_draw_area_ring.bind(shot,age,color,alpha))
 	var segments := secondary_segments(shot)
 	var bounce_duration := CHAIN_AXE_BOUNCE if int(shot.type) == CHAIN_AXE_TYPE else (IMPACT_DURATION-PROJECTILE_FLIGHT)/maxi(1,segments.size())
-	var axe_position := Vector2.INF
+	var before: float = depth
 	for index in range(segments.size()):
 		var segment := segments[index]
 		var secondary: Vector2 = segment[1]+height
+		var after: float = hit_depth(segment[1],float(shot.get("time",0.0)))
 		if type == 3:
 			var start: Vector2 = segment[0]+height
 			var progress := (age if int(shot.type) == CHAIN_AXE_TYPE else age-PROJECTILE_FLIGHT)/bounce_duration-index
-			draw_line(start,secondary,Color(color,alpha*0.65),1.8,true)
+			_at(maxf(before,after),STAGE_ABOVE,"trail",draw_line.bind(start,secondary,Color(color,alpha*0.65),1.8,true))
 			if progress >= 0.0 and progress < 1.0:
-				axe_position = start.lerp(secondary,progress)-Vector2(0.0,sin(PI*progress)*(3.0 if int(shot.type) == CHAIN_AXE_TYPE else 4.0))
-		if int(shot.type) != CHAIN_AXE_TYPE or age >= float(index+1)*bounce_duration: _draw_hit_marker(secondary,alpha,false,type,age)
-	if axe_position.is_finite():
-		if int(shot.type) == CHAIN_AXE_TYPE: _draw_chain_axe(axe_position,shot,PROJECTILE_FLIGHT+age)
-		else: _draw_spinning_axe(axe_position,age)
+				var axe: Vector2 = start.lerp(secondary,progress)-Vector2(0.0,sin(PI*progress)*(3.0 if int(shot.type) == CHAIN_AXE_TYPE else 4.0))
+				_at(lerpf(before,after,progress),STAGE_ABOVE,"projectile",_draw_chain_axe.bind(axe,shot,PROJECTILE_FLIGHT+age) if int(shot.type) == CHAIN_AXE_TYPE else _draw_spinning_axe.bind(axe,age))
+			before = after
+		if int(shot.type) != CHAIN_AXE_TYPE or age >= float(index+1)*bounce_duration: _at(after,STAGE_ABOVE,"impact",_draw_hit_marker.bind(secondary,alpha,false,type,age))
 
+## Cercle d'un effet de zone, à plat sur le sol. Rayon exact, remplissage discret ; seules les victimes réelles sont marquées.
+func _draw_area_ring(shot: Dictionary, age: float, color: Color, alpha: float) -> void:
+	var radius: float = shot.get("radius",1.0)
+	var ring := range_outline(shot.to,radius)
+	draw_colored_polygon(ring,Color(color,alpha*0.045))
+	draw_polyline(ring,Color(color,alpha*0.6),1.5,true)
+	var inner := range_outline(shot.to,radius*(0.25+0.75*minf(age/0.18,1.0)))
+	draw_polyline(inner,Color(color,alpha*0.4),1,true)
 
 static func enemy_art_id(enemy: Dictionary, defending_faction: int = -1) -> String:
 	if defending_faction in [0,1]: return Model.Enemies.for_profile(int(enemy.get("type",1)),defending_faction).id
@@ -1794,7 +1828,34 @@ func _draw_terrain_detail(item: Dictionary) -> void:
 			draw_circle(center+Vector2(-4,-6),1.5,Color("d6be78"))
 			draw_circle(center+Vector2(6,-8),1.5,Color("d6be78"))
 
+## Profondeur du plateau (v0.287, décision du porteur du 1er décembre 2026 : « Oui, corrige tout » ; règle dans `AGENTS.md`). Tout ce qui occupe l'espace du monde est rangé
+## dans `_stage` avec la hauteur à l'écran de son appui au sol, puis dessiné du plus lointain au plus proche. À égalité d'appui : les volumes fixes et ce qui est posé au sol
+## (STAGE_BEHIND), les unités (STAGE_UNIT), puis les effets attachés (STAGE_ABOVE). Les marques à plat des unités (ombre, aura, givre, anneau) passent sous tous les volumes.
+const STAGE_BEHIND := -1
+const STAGE_UNIT := 0
+const STAGE_ABOVE := 1
+var _stage: Array[Dictionary] = []
+var _flat_marks: Array[Dictionary] = []
+var _feet: Dictionary = {} # ennemi affiché (vivant ou qui tombe) -> appui à l'écran
+var _compact_shields: Array[Dictionary] = []
+var _inspected_bar := Vector2.INF # milieu du haut de la barre de l'ennemi inspecté
+var _guardian_bar := Vector2.INF # et de celle de la Tortue gardienne qui encaisse une partie de ses dégâts
+var _inspected_guardian_id: int = -1
+
+func _at(depth: float, rank: int, kind: String, drawing: Callable) -> void:
+	_stage.append({"depth":depth,"rank":rank,"order":_stage.size(),"kind":kind,"draw":drawing})
+
+## Marque à plat d'une unité : sous tous les volumes, la plus proche par-dessus la plus lointaine.
+func _mark(depth: float, drawing: Callable) -> void:
+	_flat_marks.append({"depth":depth,"rank":STAGE_UNIT,"order":_flat_marks.size(),"draw":drawing})
+
+static func stage_before(a: Dictionary, b: Dictionary) -> bool:
+	if a.depth != b.depth: return a.depth < b.depth
+	return a.rank < b.rank if a.rank != b.rank else a.order < b.order
+
 func _draw() -> void:
+	_stage.clear()
+	_flat_marks.clear()
 	walking_meshes.begin_frame()
 	var definition: Dictionary = model.map_definition if model != null else Model.Maps.valley()
 	var mountain: bool = definition.decoration == "mountain"
@@ -1869,11 +1930,6 @@ func _draw() -> void:
 		var bridge: Dictionary = DecorArt.ford_overlay(str(definition.get("id","")),"pont_du_gue")
 		if bridge.is_empty(): _draw_valley_bridge()
 		else: draw_texture_rect(bridge.texture,bridge.rect,false) # Pont dessiné par Codex, au-dessus de la chaussée, avant les unités.
-	for index in range(definition.trees.size()):
-		var pine: Dictionary = DecorArt.ford_tree(str(definition.get("id","")),index)
-		if pine.is_empty(): _draw_tree(project(definition.trees[index]))
-		else: _draw_scaled_piece(project(definition.trees[index]),pine)
-	for item in terrain_details: _draw_terrain_detail(item)
 	var preview: Dictionary = purchase_preview if not purchase_preview.is_empty() else upgrade_preview
 	if model != null and selected >= 0 and not preview.is_empty():
 		var preview_ring := range_outline(_map_slots()[selected], preview.range)
@@ -1896,7 +1952,7 @@ func _draw() -> void:
 		draw_colored_polygon(diamond, SLOT_FILL)
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
 		if selected == index: _draw_slot_selection(center)
-	_draw_fortress(project(_map_path()[-1]))
+	_draw_fortress_yard(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()
 	for index in range(screen_routes.size()):
 		var entrance: Vector2 = screen_routes[index][0]
@@ -1917,93 +1973,31 @@ func _draw() -> void:
 			var center: Vector2 = model.enemy_position(enemy)
 			for step in range(49): ring.append(project(center+Vector2.from_angle(TAU*step/48)*Model.Banks.RADIUS))
 			draw_polyline(ring,Color(0.62,0.79,0.43,0.42),1.4,true)
-		var inspected_bar := Vector2.INF # milieu du haut de la barre de l'ennemi inspecté
-		var guardian_bar := Vector2.INF # et de celle de la Tortue gardienne qui encaisse une partie de ses dégâts
-		var inspected_guardian_id: int = -1
+		_inspected_guardian_id = -1
 		for link in inspected_protection_links():
-			if int(link.enemy_id) == inspected_enemy_id: inspected_guardian_id = int(link.guardian_id)
+			if int(link.enemy_id) == inspected_enemy_id: _inspected_guardian_id = int(link.guardian_id)
 			draw_line(project(link.from)+Vector2(0,-12),project(link.to)+Vector2(0,-12),Color(0.72,0.89,0.56,0.65),1.5,true)
 			draw_arc(project(link.from)+Vector2(0,3),12,0,TAU,32,Color("b8d889"),1.5,true)
-		_draw_eruption_warning()
 		_draw_sandstorm()
-		_draw_rockfall()
 		_draw_seamist()
 		_draw_biome_affix()
 		_draw_headwinds_sheet()
-		_draw_decor_props(model.map_definition)
-		var actors: Array[Dictionary] = []
-		for slot in range(model.defenders.size()):
-			if not model.defenders[slot].is_empty():
-				actors.append({"point": project(_map_slots()[slot]), "defender": model.defenders[slot],"slot":slot,"order":actors.size()})
-		for enemy in model.enemies:
-			var birth: Dictionary = ember_birth(enemy)
-			if not birth.is_empty() and float(birth.age) < 0.0: continue # Braise pas encore libérée : le Golem est intact jusqu'à l'arrivée du projectile
-			actors.append({"point": project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy)))+ember_offset(enemy,birth), "enemy": enemy,"order":actors.size(),"birth":birth})
-		if not ghost.is_empty(): actors.append({"point":ghost.point,"ghost":ghost,"order":actors.size()})
-		actors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.order < b.order if a.point.y == b.point.y else a.point.y < b.point.y)
-		var enemy_points: Dictionary = {}
-		for actor in actors:
-			if actor.has("enemy"): enemy_points[int(actor.enemy.id)] = actor.point
-		_update_alarm_crowd(enemy_points)
-		_draw_golem_bursts()
-		_draw_warlord_cries()
-		var compact_shields: Array[Dictionary] = []
-		for actor in actors:
-			if actor.has("ghost"):
-				_draw_purchase_ghost(actor.ghost)
-			elif actor.has("defender"):
-				if int(actor.defender.type) == PALADIN_TYPE: draw_texture(PALADIN_AURA_SOURCE,actor.point+PALADIN_AURA_SOURCE_AT)
-				if paladin_reaches(actor.slot): draw_texture(PALADIN_AURA_ALLY,actor.point+PALADIN_AURA_ALLY_AT)
-				elif model.guardian_aura(actor.slot) > 0.0: draw_texture_rect(FX_AURA,Rect2(actor.point+Vector2(-13.0,-3.0),Vector2(26,17)),false)
-				_draw_warlord_rally(actor.slot)
-				_draw_defender(actor.point, actor.defender.type, actor.defender.get("level", 1), actor.defender.get("branch", -1), defender_pose(actor.slot))
-			elif model.enemy_underground(actor.enemy):
-				_draw_burrow(actor.point,actor.enemy)
-			else:
-				if Model.enemy_is_slowed(actor.enemy) and not slow_display_pending(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
-				var feedback: Array[Dictionary] = recent_enemy_damage(actor.enemy.id)
-				_draw_champion_aura(actor.point,actor.enemy)
-				_burrow_sink = burrow_sink(actor.enemy)
-				_draw_pillager(actor.point, actor.enemy,enemy_hit_strength(feedback),enemy_reaction_pose(actor.enemy,feedback,model.elapsed))
-				if _burrow_sink > 0.0: _draw_burrow_sheet("rise",actor.point,actor.enemy,1.0-_burrow_sink)
-				_burrow_sink = 0.0
-				if actor.birth.has("age") and float(actor.birth.age) < EMBER_BIRTH_BAR: continue # jauges des deux Braises : après leur écart
-				if actor.enemy.has("boost_until"): _draw_speed_lines(actor.point,actor.enemy)
-				var ratio: float = clampf(visual_hp(actor.enemy) / actor.enemy.get("max_hp", 40.0), 0.0, 1.0)
-				var bar_position: Vector2 = actor.point + Vector2(-12, -39 * _enemy_scale(actor.enemy)) - Vector2(0,updraft_lift(actor.enemy))
-				if int(actor.enemy.id) == inspected_enemy_id: inspected_bar = bar_position+Vector2(12,0)
-				if int(actor.enemy.id) == inspected_guardian_id: guardian_bar = bar_position+Vector2(12,0)
-				draw_rect(Rect2(bar_position, Vector2(24, 4)), Color("472f2a"))
-				draw_rect(Rect2(bar_position, Vector2(24 * ratio, 4)), Color("edcc80") if actor.enemy.id == inspected_enemy_id else Color("a1ba75"))
-				_draw_enemy_badges(actor.enemy,bar_position)
-				var compact: float = alarm_compact(int(actor.enemy.id))
-				_draw_enemy_shield(actor.point,actor.enemy,bar_position,compact)
-				if compact > 0.0 and float(actor.enemy.get("shield",0.0)) > 0.0: compact_shields.append({"at":bar_position,"enemy":actor.enemy,"fade":compact})
-				_draw_champion_glyphs(actor.enemy,bar_position)
-				for event in feedback:
-					if str(event.get("component","")) == "curse" and int(event.get("source_type",-1)) in FIRE_CURSE_TYPES:
-						_draw_burn_tick(actor.point,actor.enemy,float(event.hp_before)-float(event.hp_after),event_age(event))
-				for event in feedback:
-					var span: Vector2 = damage_span(event,actor.enemy.get("max_hp",40.0))
-					if span.y > span.x:
-						draw_rect(Rect2(bar_position+Vector2(24*span.x,0),Vector2(24*(span.y-span.x),4)),Color(Color("f3dfba"),damage_opacity(event_age(event))))
-		for badge in compact_shields: _draw_compact_shield(badge.at,badge.enemy,float(badge.fade))
-		_draw_inspection_marks(inspected_bar,guardian_bar)
-		_draw_volatile_bursts()
-		_draw_biome_affix_events()
-		_draw_eruption()
+		_stage_actors(ghost)
+		_stage_effects(protection_positions)
+	_stage_board(definition)
+	_flat_marks.sort_custom(stage_before)
+	for mark in _flat_marks: mark.draw.call()
+	if model != null: _draw_warlord_cries()
+	_stage.sort_custom(stage_before)
+	_compact_shields.clear()
+	_inspected_bar = Vector2.INF
+	_guardian_bar = Vector2.INF
+	for item in _stage: item.draw.call()
+	if model != null:
+		for badge in _compact_shields: _draw_compact_shield(badge.at,badge.enemy,float(badge.fade))
+		_draw_inspection_marks(_inspected_bar,_guardian_bar)
+		_draw_thefts()
 		_draw_headwinds()
-		if model.active:
-			for event in model.protection_events:
-				var age: float = model.elapsed-event.time
-				if age < 0.0 or age >= 0.4: continue
-				var from: Vector2 = protection_positions.get(event.get("protected_id", -1),event.from)
-				var to: Vector2 = protection_positions.get(event.get("guardian_id", -1),event.to)
-				draw_line(project(from)+Vector2(0,-12),project(to)+Vector2(0,-12),Color(0.83,0.96,0.52,(1.0-age/0.4)*0.85),2,true)
-			for shot in model.shots:
-				_draw_impact(with_arm(shot), model.elapsed - shot.time)
-		_draw_eliminations()
-		_draw_sold_defenders()
 	_draw_affix_banner()
 	var entry_labels: Array[Dictionary] = entry_label_layouts()
 	for index in range(entry_labels.size()):
@@ -2016,6 +2010,128 @@ func _draw() -> void:
 		if not entry.detail.is_empty(): draw_string(font,entry.area.position+Vector2(8,35),entry.detail,HORIZONTAL_ALIGNMENT_LEFT,-1,12,INK)
 	if not breach_feedback.is_empty(): _draw_breach_feedback()
 	walking_meshes.end_frame()
+
+## Volumes fixes de la carte : arbres, décors, pièces et forteresse, chacun à son appui.
+func _stage_board(definition: Dictionary) -> void:
+	for index in range(definition.trees.size()): _at(project(definition.trees[index]).y,STAGE_BEHIND,"tree",_draw_fixed_tree.bind(definition,index))
+	for item in terrain_details: _at(project(item.point).y,STAGE_BEHIND,"detail",_draw_terrain_detail.bind(item))
+	if model != null: _stage_decor_props(definition)
+	var anchor: Vector2 = project(_map_path()[-1])
+	_at(fortress_center(anchor).y,STAGE_BEHIND,"fortress",_draw_fortress.bind(anchor))
+
+func _stage_decor_props(definition: Dictionary) -> void:
+	for prop in DecorArt.props(str(definition.id),str(definition.decoration),model.faction): _at(project(prop.point).y,STAGE_BEHIND,"prop",_draw_decor_prop.bind(prop))
+
+## Unités : l'appui au sol donne la profondeur, jamais la hauteur du dessin (saut, vol, levée de naissance d'une Braise).
+func _stage_actors(ghost: Dictionary) -> void:
+	_feet.clear()
+	for slot in range(model.defenders.size()):
+		if model.defenders[slot].is_empty(): continue
+		var point: Vector2 = project(_map_slots()[slot])
+		_mark(point.y,_draw_defender_marks.bind(slot,point))
+		_at(point.y,STAGE_UNIT,"defender",_draw_defender_actor.bind(slot,point))
+	var points: Dictionary = {}
+	for enemy in model.enemies:
+		var birth: Dictionary = ember_birth(enemy)
+		if not birth.is_empty() and float(birth.age) < 0.0: continue # Braise pas encore libérée : le Golem est intact jusqu'à l'arrivée du projectile
+		var offset: Vector2 = ember_offset(enemy,birth)
+		var point: Vector2 = project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy)))+offset
+		points[int(enemy.id)] = point
+		_feet[int(enemy.id)] = point-Vector2(0,offset.y)
+		_mark(point.y-offset.y,_draw_enemy_marks.bind(enemy,point))
+		_at(point.y-offset.y,STAGE_UNIT,"enemy",_draw_enemy_actor.bind(enemy,point,birth))
+	if not ghost.is_empty():
+		_mark(ghost.point.y,_draw_purchase_ring.bind(ghost))
+		_at(ghost.point.y,STAGE_UNIT,"ghost",_draw_purchase_ghost.bind(ghost))
+	_update_alarm_crowd(points)
+
+## Effets ancrés au sol ou attachés à une unité. Les vapeurs toxiques et les volutes du Drain d'âmes restent des nappes à plat, sous les silhouettes.
+func _stage_effects(protection_positions: Dictionary) -> void:
+	_stage_eruption()
+	var rocks: Vector2 = rockfall_origin()
+	if rocks.is_finite(): _at(rocks.y,STAGE_BEHIND,"rockfall",_draw_rockfall)
+	var falls: Array[Dictionary] = recent_eliminations(maxf(BOSS_ELIMINATION_DURATION,SheetAnimations.death_window()))
+	for fall in falls: _feet[int(fall.event.enemy_id)] = project(fall.event.point) # l'impact suit aussi un ennemi qui tombe
+	_stage_golem_bursts()
+	_stage_volatile_bursts()
+	_stage_biome_affix_events()
+	if model.active:
+		for event in model.protection_events:
+			var age: float = model.elapsed-event.time
+			if age < 0.0 or age >= 0.4: continue
+			var from: Vector2 = project(protection_positions.get(event.get("protected_id", -1),event.from))
+			var to: Vector2 = project(protection_positions.get(event.get("guardian_id", -1),event.to))
+			_at(maxf(from.y,to.y),STAGE_ABOVE,"protection",draw_line.bind(from+Vector2(0,-12),to+Vector2(0,-12),Color(0.83,0.96,0.52,(1.0-age/0.4)*0.85),2.0,true))
+		for shot in model.shots: _stage_impact(with_arm(shot),model.elapsed-shot.time)
+	_stage_eliminations(falls)
+	_stage_sold_defenders()
+
+## Marques à plat d'un défenseur : aura, puis ombre.
+func _draw_defender_marks(slot: int, point: Vector2) -> void:
+	var type: int = int(model.defenders[slot].type)
+	if type == PALADIN_TYPE: draw_texture(PALADIN_AURA_SOURCE,point+PALADIN_AURA_SOURCE_AT)
+	if paladin_reaches(slot): draw_texture(PALADIN_AURA_ALLY,point+PALADIN_AURA_ALLY_AT)
+	elif model.guardian_aura(slot) > 0.0: draw_texture_rect(FX_AURA,Rect2(point+Vector2(-13.0,-3.0),Vector2(26,17)),false)
+	if not defender_art(type).TEXTURES.has(type): return
+	draw_set_transform(point+Vector2(0,2),0,Vector2(1,0.45))
+	draw_circle(Vector2.ZERO,12,Color(0,0,0,0.25),true,-1,true)
+	draw_set_transform(Vector2.ZERO)
+
+func _draw_defender_actor(slot: int, point: Vector2) -> void:
+	var defender: Dictionary = model.defenders[slot]
+	_draw_warlord_rally(slot)
+	_draw_defender(point,defender.type,defender.get("level",1),defender.get("branch",-1),defender_pose(slot))
+
+## Marques à plat d'un ennemi : givre, aura de champion, anneau d'inspection et ombre. Sous terre, il ne reste que l'ombre de la pose qui s'enfonce.
+func _draw_enemy_marks(enemy: Dictionary, point: Vector2) -> void:
+	if model.enemy_underground(enemy):
+		if burrow_ready() and burrow_entry(float(enemy.distance)) < 1.0: _draw_enemy_shadow(point,enemy,1.0)
+		return
+	if Model.enemy_is_slowed(enemy) and not slow_display_pending(enemy): draw_texture_rect(FX_SLOW,Rect2(point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
+	_draw_champion_aura(point,enemy)
+	_draw_enemy_shadow(point,enemy,1.0)
+
+## Ombre d'un ennemi, et anneau doré si c'est l'ennemi inspecté (jamais sur une silhouette qui s'efface).
+func _draw_enemy_shadow(point: Vector2, enemy: Dictionary, alpha: float) -> void:
+	var scale: float = _enemy_scale(enemy)
+	var center: Vector2 = point
+	if wolf_turn_preview.is_valid() and EnemyWalkArt.supports(enemy_art_id(enemy,model.faction)):
+		center = wolf_turn_preview.call(enemy.distance,model.enemy_route_points(enemy),enemy.id,scale).get("center",point)
+	draw_set_transform(center,0.0,Vector2.ONE*scale)
+	if enemy.id == inspected_enemy_id and alpha >= 1.0: draw_arc(Vector2(0,3),14,0,TAU,32,Color("edcc80"),2,true)
+	draw_circle(Vector2(0,3),10,Color(0,0,0,0.25*alpha),true,-1,true)
+	draw_set_transform(Vector2.ZERO)
+
+## Ennemi et ce qui est attaché à son corps : barre de vie, badges, bouclier, traits, brûlure.
+func _draw_enemy_actor(enemy: Dictionary, point: Vector2, birth: Dictionary) -> void:
+	if model.enemy_underground(enemy):
+		_draw_burrow(point,enemy)
+		return
+	var feedback: Array[Dictionary] = recent_enemy_damage(enemy.id)
+	_burrow_sink = burrow_sink(enemy)
+	_draw_pillager(point,enemy,enemy_hit_strength(feedback),enemy_reaction_pose(enemy,feedback,model.elapsed))
+	if _burrow_sink > 0.0: _draw_burrow_sheet("rise",point,enemy,1.0-_burrow_sink)
+	_burrow_sink = 0.0
+	if birth.has("age") and float(birth.age) < EMBER_BIRTH_BAR: return # jauges des deux Braises : après leur écart
+	if enemy.has("boost_until"): _draw_speed_lines(point,enemy)
+	var ratio: float = clampf(visual_hp(enemy) / enemy.get("max_hp", 40.0), 0.0, 1.0)
+	var bar_position: Vector2 = point + Vector2(-12, -39 * _enemy_scale(enemy)) - Vector2(0,updraft_lift(enemy))
+	if int(enemy.id) == inspected_enemy_id: _inspected_bar = bar_position+Vector2(12,0)
+	if int(enemy.id) == _inspected_guardian_id: _guardian_bar = bar_position+Vector2(12,0)
+	draw_rect(Rect2(bar_position, Vector2(24, 4)), Color("472f2a"))
+	draw_rect(Rect2(bar_position, Vector2(24 * ratio, 4)), Color("edcc80") if enemy.id == inspected_enemy_id else Color("a1ba75"))
+	_draw_enemy_badges(enemy,bar_position)
+	var compact: float = alarm_compact(int(enemy.id))
+	_draw_enemy_shield(point,enemy,bar_position,compact)
+	if compact > 0.0 and float(enemy.get("shield",0.0)) > 0.0: _compact_shields.append({"at":bar_position,"enemy":enemy,"fade":compact})
+	_draw_champion_glyphs(enemy,bar_position)
+	for event in feedback:
+		if str(event.get("component","")) == "curse" and int(event.get("source_type",-1)) in FIRE_CURSE_TYPES:
+			_draw_burn_tick(point,enemy,float(event.hp_before)-float(event.hp_after),event_age(event))
+	for event in feedback:
+		var span: Vector2 = damage_span(event,enemy.get("max_hp",40.0))
+		if span.y > span.x:
+			draw_rect(Rect2(bar_position+Vector2(24*span.x,0),Vector2(24*(span.y-span.x),4)),Color(Color("f3dfba"),damage_opacity(event_age(event))))
 
 ## Éliminations récentes : planche de mort quand l'ennemi en a une pour sa direction, sinon fondu de sa pose courante (orientation et équipement conservés)
 ## et bref éclat, regroupé quand plusieurs ennemis ordinaires tombent au même endroit au même moment.
@@ -2057,7 +2173,7 @@ static func elimination_sheet(type: int) -> Dictionary:
 static func glint_scale(count: int) -> float:
 	return 1.0+GLINT_GROWTH*float(clampi(count,1,3)-1)
 
-func _draw_eliminations() -> void:
+func _stage_eliminations(falls: Array[Dictionary]) -> void:
 	var bursts: Array[Dictionary] = []
 	var glints: Array[Dictionary] = []
 	var glint_spec: Dictionary = SheetAnimations.spec_for(GARRISON_GLINT_ID)
@@ -2066,11 +2182,12 @@ func _draw_eliminations() -> void:
 	var puffs: Dictionary = {}
 	var dust_spec: Dictionary = SheetAnimations.spec_for(IBEX_DUST_ID)
 	var dust_duration: float = float(dust_spec.animations.death.duration) if not dust_spec.is_empty() and dust_spec.animations.has("death") and SheetAnimations.texture_for(IBEX_DUST_ID,dust_spec.animations.death) != null else 0.0
-	for effect in recent_eliminations(maxf(BOSS_ELIMINATION_DURATION,SheetAnimations.death_window())):
+	for effect in falls:
 		var event: Dictionary = effect.event
 		var age: float = effect.age
 		var type: int = int(event.type)
 		var id: String = enemy_art_id({"type":type},model.faction)
+		var foot: Vector2 = project(event.point)
 		var spec: Dictionary = SheetAnimations.spec_for(id)
 		var enemy := {"id":event.enemy_id,"type":type,"distance":float(event.get("distance",0.0)),"route_id":event.get("route_id",""),"hp":0.0}
 		for key in ["charged","boost_start","boost_until","boost_rate"]:
@@ -2086,7 +2203,7 @@ func _draw_eliminations() -> void:
 			merge_glint(group,project(event.point),age,float(sheet.distance),float(sheet.time),route_facing(motion.direction) if sheet.oriented else 1.0)
 			puffs[type] = group
 		if state != "" and age >= 0.0:
-			_draw_sheet_death(id,state,event,age)
+			_at(foot.y,STAGE_BEHIND,"death",_draw_sheet_death.bind(id,state,event,age))
 			continue
 		var duration: float = elimination_duration(type)
 		if not sheet.is_empty(): duration = float(sheet.fade)
@@ -2094,10 +2211,10 @@ func _draw_eliminations() -> void:
 		if type == Model.Attackers.MOLE and burrow_ready() and model.enemy_underground(enemy): continue # éliminée sous terre (brûlure, malédiction) : l'effet au sol suffit
 		if age < 0.0:
 			# Le projectile n'est pas encore arrivé : l'ennemi reste à l'écran, intact, à l'endroit de sa chute.
-			if type not in BOSS_TYPES: _draw_fading_enemy(enemy,event,0.0,duration,false,false)
+			if type not in BOSS_TYPES: _stage_fading_enemy(enemy,event,0.0,duration,false,false)
 			continue
 		if age >= duration: continue
-		if type not in BOSS_TYPES: _draw_fading_enemy(enemy,event,age,duration,type in ELITE_TYPES,true,float(sheet.get("collapse",0.0)))
+		if type not in BOSS_TYPES: _stage_fading_enemy(enemy,event,age,duration,type in ELITE_TYPES,true,float(sheet.get("collapse",0.0)))
 		if not sheet.is_empty() or (type == Model.Attackers.GOLEM and golem_burst_ready()): continue # planche au sol à la place des particules
 		if type == Model.Garrison.TYPE and glint_duration > 0.0: continue # L'éclat remplace les particules génériques.
 		if type == Model.Attackers.IBEX and dust_duration > 0.0: continue # La poussière du Bouquetin aussi.
@@ -2110,21 +2227,26 @@ func _draw_eliminations() -> void:
 		if not merged: bursts.append({"event":event,"age":age,"point":point,"crowd":1})
 	for burst in bursts:
 		for particle in elimination_particles(burst.event,burst.age,burst.crowd):
-			draw_circle(particle.point,particle.radius,Color(Color("d6c7a6"),particle.alpha))
+			_at(burst.point.y,STAGE_ABOVE,"death_effect",draw_circle.bind(particle.point,particle.radius,Color(Color("d6c7a6"),particle.alpha)))
 	for glint in glints:
 		var anim: Dictionary = glint_spec.animations.death
 		var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,0.0,float(glint.age))))
 		var rect: Rect2 = SheetAnimations.destination(glint_spec,anim)
 		var scale: float = glint_scale(int(glint.count))
-		draw_texture_rect_region(SheetAnimations.texture_for(GARRISON_GLINT_ID,anim),Rect2(glint.point+rect.position*scale,rect.size*scale),region)
+		_at(glint.point.y,STAGE_ABOVE,"death_effect",draw_texture_rect_region.bind(SheetAnimations.texture_for(GARRISON_GLINT_ID,anim),Rect2(glint.point+rect.position*scale,rect.size*scale),region))
 	for dust in dusts:
 		var anim: Dictionary = dust_spec.animations.death
 		var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,SheetAnimations.phase(anim,0.0,0.0,float(dust.age))))
 		var rect: Rect2 = SheetAnimations.destination(dust_spec,anim)
 		var scale: float = IBEX_DUST_SCALE*glint_scale(int(dust.count))
-		draw_texture_rect_region(SheetAnimations.texture_for(IBEX_DUST_ID,anim),Rect2(dust.point+rect.position*scale,rect.size*scale),region)
+		_at(dust.point.y,STAGE_ABOVE,"death_effect",draw_texture_rect_region.bind(SheetAnimations.texture_for(IBEX_DUST_ID,anim),Rect2(dust.point+rect.position*scale,rect.size*scale),region))
 	for type in puffs:
-		for puff in puffs[type]: _draw_ground_sheet(str(ELIMINATION_SHEETS[type].id),puff.point,float(puff.age),float(ELIMINATION_SHEETS[type].scale)*glint_scale(int(puff.count)),float(puff.side))
+		for puff in puffs[type]: _at(puff.point.y,STAGE_ABOVE,"death_effect",_draw_ground_sheet.bind(str(ELIMINATION_SHEETS[type].id),puff.point,float(puff.age),float(ELIMINATION_SHEETS[type].scale)*glint_scale(int(puff.count)),float(puff.side)))
+
+func _stage_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, duration: float, flex: bool, flash: bool = true, collapse: float = 0.0) -> void:
+	var foot: Vector2 = project(event.point)
+	_mark(foot.y,_draw_enemy_shadow.bind(foot,enemy,1.0-clampf(age/duration,0.0,1.0)))
+	_at(foot.y,STAGE_BEHIND,"death",_draw_fading_enemy.bind(enemy,event,age,duration,flex,flash,collapse))
 
 ## Pose courante de l'ennemi éliminé, qui s'éclaircit jusqu'à disparaître ; les élites fléchissent légèrement sur place.
 func _draw_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, duration: float, flex: bool, flash: bool = true, collapse: float = 0.0) -> void:
@@ -2397,12 +2519,20 @@ func _unit_face(skin: Color, wide: float, y: float, tusks: bool = false) -> void
 		for side in [-1,1]:
 			_unit_shape([Vector2(side*4,y+5),Vector2(side*5,y),Vector2(side*2,y+4)],Color("fff0c9"),0.8)
 
+static func ghost_alpha(ghost: Dictionary) -> float:
+	return 0.52 if ghost.available else 0.34
+
+## Anneau de l'aperçu d'achat, à plat.
+func _draw_purchase_ring(ghost: Dictionary) -> void:
+	if not defender_art(ghost.type).TEXTURES.has(ghost.type): return
+	draw_set_transform(ghost.point+Vector2(0,2),0,Vector2(1,0.45))
+	draw_arc(Vector2.ZERO,13,0,TAU,32,Color(Color("8bd5e6"),ghost_alpha(ghost)),1.5,true)
+	draw_set_transform(Vector2.ZERO)
+
 func _draw_purchase_ghost(ghost: Dictionary) -> void:
 	var art = defender_art(ghost.type)
 	if not art.TEXTURES.has(ghost.type): return
-	var alpha: float = 0.52 if ghost.available else 0.34
-	draw_set_transform(ghost.point+Vector2(0,2),0,Vector2(1,0.45))
-	draw_arc(Vector2.ZERO,13,0,TAU,32,Color(Color("8bd5e6"),alpha),1.5,true)
+	var alpha: float = ghost_alpha(ghost)
 	draw_set_transform(ghost.point)
 	draw_texture_rect_region(art.TEXTURES[ghost.type],art.destination(ghost.type),art.FRAMES[ghost.type].source,Color(0.76,0.97,1.0,alpha))
 	draw_set_transform(Vector2.ZERO)
@@ -2414,8 +2544,6 @@ func _draw_defender(center: Vector2, type: int, level: int = 1, branch: int = -1
 	_draw_level_badge(center,level,branch)
 
 func _draw_illustrated_defender(center: Vector2, type: int, pose: Dictionary, art: GDScript) -> void:
-	draw_set_transform(center+Vector2(0,2),0,Vector2(1,0.45))
-	draw_circle(Vector2.ZERO,12,Color(0,0,0,0.25),true,-1,true)
 	var sheet_id: String = SheetAnimations.defender_id(type)
 	var sheet: Dictionary = SheetAnimations.spec_for(sheet_id)
 	if not sheet.is_empty() and SheetAnimations.defender_state(sheet,pose) != "":
@@ -2489,13 +2617,40 @@ func _sheet_animation_running() -> bool:
 		if not defender.is_empty() and not SheetAnimations.spec_for(SheetAnimations.defender_id(int(defender.type))).is_empty(): return true
 	return false
 
+## Pastille de niveau : à droite des pieds, sauf si la forteresse, plus proche, la cache ; elle passe alors à gauche, ou à hauteur d'épaule (v0.287, habillage de prototype à confirmer).
+const BADGE_SPOTS: Array[Vector2] = [Vector2(16,6),Vector2(-16,6),Vector2(-20,-14)]
+## Silhouette simplifiée de la forteresse (tour de gauche, donjon, souverain), autour de son centre : commune aux deux factions.
+const FORTRESS_OUTLINE: Array = [
+	[Vector2(-50,-42),Vector2(-43,-52),Vector2(-38,-61),Vector2(-34,-58),Vector2(-24,-50),Vector2(-24,20),Vector2(-50,20)],
+	[Vector2(-27,-55),Vector2(-20,-66),Vector2(20,-66),Vector2(32,-58),Vector2(54,-40),Vector2(54,23),Vector2(-27,23)],
+	[Vector2(-10,-62),Vector2(-10,-84),Vector2(0,-90),Vector2(10,-84),Vector2(10,-62)]]
+
+static func behind_fortress(point: Vector2) -> bool:
+	for sample in [Vector2.ZERO,Vector2(6,0),Vector2(-6,0),Vector2(0,6),Vector2(0,-6)]:
+		for shape in FORTRESS_OUTLINE:
+			if Geometry2D.is_point_in_polygon(point+sample,PackedVector2Array(shape)): return true
+	return false
+
+static func level_badge_spot(center: Vector2, anchor: Vector2) -> Vector2:
+	var castle: Vector2 = fortress_center(anchor)
+	if center.y >= castle.y: return BADGE_SPOTS[0]
+	for spot in BADGE_SPOTS:
+		if not behind_fortress(center+spot-castle): return spot
+	return BADGE_SPOTS[0]
+
 func _draw_level_badge(center: Vector2, level: int, branch: int) -> void:
 	if level > 1:
-		var badge: Vector2 = center + Vector2(16,6)
+		var badge: Vector2 = center + level_badge_spot(center,project(_map_path()[-1]))
 		_unit_disk(badge,11 if level == 4 else 9,Color("7b6c41") if level == 4 else Color("304d42"))
 		var badge_text: String = str(level) + ("A" if branch == 0 else "B") if level == 4 else str(level)
 		draw_string(font,badge+Vector2(-7 if level == 4 else -3,4),badge_text,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("efe0b8"))
 
+
+## Arbre fixe de la carte : pièce dessinée du Gué, ou dessin vectoriel.
+func _draw_fixed_tree(definition: Dictionary, index: int) -> void:
+	var pine: Dictionary = DecorArt.ford_tree(str(definition.get("id","")),index)
+	if pine.is_empty(): _draw_tree(project(definition.trees[index]))
+	else: _draw_scaled_piece(project(definition.trees[index]),pine)
 
 func _draw_tree(center: Vector2) -> void:
 	draw_circle(center + Vector2(0, 3), 10, Color(0, 0, 0, 0.1))
@@ -2527,6 +2682,16 @@ static func fortress_condition(hp: int, maximum: int) -> int:
 static func fortress_caption(condition: int) -> String:
 	return ["FORTERESSE","FORTERESSE · ENDOMMAGÉE","FORTERESSE · EN DANGER","FORTERESSE DÉTRUITE"][clampi(condition,0,3)]
 
+## Cour et libellé de la forteresse : à plat, sous les volumes.
+func _draw_fortress_yard(anchor: Vector2) -> void:
+	var center: Vector2 = fortress_center(anchor)
+	var condition: int = fortress_condition(model.fortress_hp,model.max_hp) if model != null else 0
+	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
+	var caption: String = fortress_caption(condition)
+	var width: float = font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+	draw_string(font,center+Vector2(-width/2,34),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("ed9989") if condition >= 2 else Color("d7bd83") if condition == 1 else INK)
+
+## Bâtiment, dégâts, souverain et drapeau, à l'appui du bâtiment (`fortress_center`).
 func _draw_fortress(anchor: Vector2) -> void:
 	var center: Vector2 = fortress_center(anchor)
 	var faction: int = FortressArt.side(model.faction if model != null else 0)
@@ -2535,7 +2700,6 @@ func _draw_fortress(anchor: Vector2) -> void:
 	var offset: Vector2 = FortressArt.shake(royal_hurt_age)
 	var body: Rect2 = FortressArt.building_rect(faction)
 	body.position += center+offset
-	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
 	var brightness: float = 1.0-condition*0.13
 	if royal_hurt_age < 0.15: brightness += 0.22*(1.0-royal_hurt_age/0.15)
 	draw_texture_rect_region(FortressArt.BUILDINGS[faction],body,FortressArt.SOURCES[faction],Color(brightness,brightness,brightness,1))
@@ -2558,9 +2722,6 @@ func _draw_fortress(anchor: Vector2) -> void:
 	draw_line(center+Vector2(34,-10 if condition == 3 else -45),pole,style.trim,1.8,true)
 	var flutter: float = sin(flag_phase)*1.5
 	draw_colored_polygon(PackedVector2Array([pole+Vector2(1,0),pole+Vector2(19,3+flutter),pole+Vector2(17,13+flutter),pole+Vector2(1,11)]),style.flag)
-	var caption: String = fortress_caption(condition)
-	var width: float = font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
-	draw_string(font,center+Vector2(-width/2,34),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("ed9989") if condition >= 2 else Color("d7bd83") if condition == 1 else INK)
 
 static func _enemy_scale(enemy: Dictionary) -> float:
 	var scale: float = [0.7, 1.0, 0.85, 1.2, 1.0, 1.5, 1.3, 1.7, 1.4, 1.1, 1.6, 0.8, 1.1, 1.05, 1.45, 0.55, 1.0, 0.85, 1.0][enemy.get("type", 1)]
@@ -2586,8 +2747,6 @@ func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.
 		preview = wolf_turn_preview.call(enemy.distance, route_points, enemy.id, scale)
 	center = preview.get("center", center)
 	draw_set_transform(center,0.0,Vector2.ONE*scale)
-	if enemy.id == inspected_enemy_id and _ghost_alpha >= 1.0:
-		draw_arc(Vector2(0,3),14,0,TAU,32,Color("edcc80"),2,true)
 	for curse in model.curses:
 		if curse.enemy_id != enemy.id or not curse_ring_visible(curse): continue
 		if curse_source_type(curse) in FIRE_CURSE_TYPES:
@@ -2597,7 +2756,6 @@ func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.
 		var mark := Vector2(0,-45)
 		draw_colored_polygon(PackedVector2Array([mark+Vector2(0,-5),mark+Vector2(4,0),mark+Vector2(0,5),mark+Vector2(-4,0)]),Color("d6a1ef"))
 		break
-	draw_circle(Vector2(0,3),10,Color(0,0,0,0.25*_ghost_alpha),true,-1,true)
 	if _ghost_alpha >= 1.0: _draw_regeneration_swirl(enemy)
 	var body: Transform2D = enemy_body_transform(enemy,facing,pose,model.elapsed,model.active and not walking and not sheet_walk, motion.get("direction", Vector2.ZERO))
 	if _ghost_squash != 1.0: body = body.scaled_local(Vector2(1.0,_ghost_squash))
@@ -2681,10 +2839,10 @@ func golem_burst_ready() -> bool:
 	return not spec.is_empty() and spec.animations.has("death")
 
 ## Éclatement du Golem, au sol sous les unités, à l'arrivée du projectile ; remplace le disque et l'anneau génériques.
-func _draw_golem_bursts() -> void:
+func _stage_golem_bursts() -> void:
 	if not golem_burst_ready(): return
 	for effect in recent_eliminations(float(SheetAnimations.spec_for(GOLEM_BURST_ID).animations.death.duration)):
-		if int(effect.event.type) == Model.Attackers.GOLEM and float(effect.age) >= 0.0: _draw_ground_sheet(GOLEM_BURST_ID,project(effect.event.point),float(effect.age),GOLEM_BURST_SCALE)
+		if int(effect.event.type) == Model.Attackers.GOLEM and float(effect.age) >= 0.0: _at(project(effect.event.point).y,STAGE_BEHIND,"golem_burst",_draw_ground_sheet.bind(GOLEM_BURST_ID,project(effect.event.point),float(effect.age),GOLEM_BURST_SCALE))
 
 func _draw_ground_sheet(id: String, point: Vector2, age: float, scale: float, side: float = 1.0) -> void:
 	var spec: Dictionary = SheetAnimations.spec_for(id)
@@ -2774,10 +2932,9 @@ func _draw_sheet_walker(id: String, enemy: Dictionary, motion: Dictionary, scale
 	draw_texture_rect_region(texture,rect,region,_enemy_tint(hit_strength))
 
 ## Pièces de décor posées sur le plateau (portails, remparts, basalte…), sous les unités et l'interface.
-func _draw_decor_props(definition: Dictionary) -> void:
-	for prop in DecorArt.props(str(definition.id),str(definition.decoration),model.faction):
-		draw_set_transform(project(prop.point),0.0,Vector2.ONE)
-		draw_texture_rect(prop.texture,prop.destination,false)
+func _draw_decor_prop(prop: Dictionary) -> void:
+	draw_set_transform(project(prop.point),0.0,Vector2.ONE)
+	draw_texture_rect(prop.texture,prop.destination,false)
 	draw_set_transform(Vector2.ZERO)
 
 ## Repère fonctionnel provisoire de l'affixe Tempête de sable (chapitre 12) : voile de sable sur le plateau pendant la rafale,
@@ -2840,18 +2997,19 @@ static func rockfall_sheet(spec: Dictionary, status: Dictionary, duration: float
 
 ## Repère fonctionnel provisoire de l'affixe Éboulement (chapitre 14) : anneau qui pulse à l'entrée touchée pendant l'avertissement,
 ## éboulis gris pendant le blocage. L'habillage revient à Codex (TODO_VISUELS.md). Le mouvement suit le temps de combat.
-func _draw_rockfall() -> void:
-	if model == null or not model.rockfall_enabled(): return
+## Appui de l'amas (entrée visée), ou Vector2.INF s'il n'y a rien à dessiner.
+func rockfall_origin() -> Vector2:
+	if model == null or not model.rockfall_enabled(): return Vector2.INF
 	var status: Dictionary = model.rockfall_status()
-	if status.is_empty(): return
-	var origin := Vector2.ZERO
-	var found := false
+	if status.is_empty(): return Vector2.INF
 	for route in model.routes:
-		if route.id == status.route_id and not route.path_points.is_empty():
-			origin = project(route.path_points[0]);found = true;break
-	if not found and model.routes.size() < 2 and not model.path_points.is_empty():
-		origin = project(model.path_points[0]);found = true # Carte à une seule entrée.
-	if not found: return
+		if route.id == status.route_id and not route.path_points.is_empty(): return project(route.path_points[0])
+	return project(model.path_points[0]) if model.routes.size() < 2 and not model.path_points.is_empty() else Vector2.INF # Carte à une seule entrée.
+
+func _draw_rockfall() -> void:
+	var origin: Vector2 = rockfall_origin()
+	if not origin.is_finite(): return
+	var status: Dictionary = model.rockfall_status()
 	# Habillage de Codex : planches de l'effet `effect.rockfall` posées au sol sur l'entrée visée (avertissement en progression, blocage en boucle).
 	var spec: Dictionary = SheetAnimations.spec_for(ROCKFALL_EFFECT_ID)
 	var sheet: Dictionary = rockfall_sheet(spec,status,float(model.affix_of("rockfall").duration),float(model.affix_of("rockfall").warning),model.elapsed)
@@ -2941,7 +3099,7 @@ func updraft_spots() -> Array[Vector2]:
 func _draw_updraft_warning(status: Dictionary, affix: Dictionary) -> bool:
 	if not updraft_ready(): return false
 	if status.state != "warning": return true
-	for spot in updraft_spots(): _draw_updraft_frame("warning",spot,clampf(1.0-float(status.remaining)/float(affix.warning),0.0,1.0),0.82,0.88)
+	for spot in updraft_spots(): _at(spot.y,STAGE_BEHIND,"wind",_draw_updraft_frame.bind("warning",spot,clampf(1.0-float(status.remaining)/float(affix.warning),0.0,1.0),0.82,0.88))
 	return true
 
 ## Remous de départ et de retour au sol, regroupés séparément.
@@ -2956,14 +3114,14 @@ func updraft_groups() -> Dictionary:
 		if age >= UPDRAFT_LAND and age < UPDRAFT_LAND+landing_time: merge_glint(landings,project(event.to),age-UPDRAFT_LAND,UPDRAFT_MERGE_DISTANCE,UPDRAFT_MERGE_TIME)
 	return {"launches":launches,"landings":landings}
 
-func _draw_updraft_groups() -> void:
+func _stage_updraft_groups() -> void:
 	if not model.affix_events.any(func(event): return str(event.kind) == "updraft") or not updraft_ready(): return
 	var groups: Dictionary = updraft_groups()
-	for launch in groups.launches: _draw_updraft_frame("spawn",launch.point,float(launch.age),0.85*(1.0+UPDRAFT_GROWTH*float(mini(3,int(launch.count))-1)),0.86)
-	for landing in groups.landings: _draw_updraft_frame("death",landing.point,float(landing.age),0.82*(1.0+UPDRAFT_GROWTH*float(mini(3,int(landing.count))-1)),0.82)
+	for launch in groups.launches: _at(launch.point.y,STAGE_ABOVE,"wind",_draw_updraft_frame.bind("spawn",launch.point,float(launch.age),0.85*(1.0+UPDRAFT_GROWTH*float(mini(3,int(launch.count))-1)),0.86))
+	for landing in groups.landings: _at(landing.point.y,STAGE_ABOVE,"wind",_draw_updraft_frame.bind("death",landing.point,float(landing.age),0.82*(1.0+UPDRAFT_GROWTH*float(mini(3,int(landing.count))-1)),0.82))
 
 ## Filet de vent sous les pieds de l'ennemi qui bondit, orienté selon la route.
-func _draw_updraft_wake(event: Dictionary, age: float) -> bool:
+func _stage_updraft_wake(event: Dictionary, age: float) -> bool:
 	if not updraft_ready(): return false
 	if age >= UPDRAFT_HOP: return true
 	var feet: Vector2 = project(event.from).lerp(project(event.to),smoothstep(0.0,UPDRAFT_HOP,age))
@@ -2977,7 +3135,7 @@ func _draw_updraft_wake(event: Dictionary, age: float) -> bool:
 		height = updraft_lift(enemy)
 		angle = EnemyWalkArt.path_motion(distance,path,AXIS).direction.angle()
 		break
-	_draw_updraft_frame("hurt",feet-Vector2(0,height*0.74),age,0.83,0.92,angle)
+	_at(feet.y,STAGE_ABOVE,"wind",_draw_updraft_frame.bind("hurt",feet-Vector2(0,height*0.74),age,0.83,0.92,angle))
 	return true
 
 func _draw_biome_affix() -> void:
@@ -3212,7 +3370,7 @@ func _draw_soul_frame(spec: Dictionary, sheet_name: String, point: Vector2, cycl
 	draw_set_transform(Vector2.ZERO)
 
 ## Faux si les planches manquent : le repère provisoire reste alors dessiné. `bursts` retient les éclats de départ déjà posés pour cet événement.
-func _draw_soul_sheet(event: Dictionary, age: float, color: Color, bursts: Dictionary) -> bool:
+func _stage_soul_sheet(event: Dictionary, age: float, color: Color, bursts: Dictionary) -> bool:
 	var spec: Dictionary = SheetAnimations.spec_for(SOULDRAIN_EFFECT_ID)
 	if spec.is_empty(): return false
 	for sheet_name in ["spawn","idle","death"]:
@@ -3223,57 +3381,69 @@ func _draw_soul_sheet(event: Dictionary, age: float, color: Color, bursts: Dicti
 	var burst_time: float = float(spec.animations.spawn.duration)
 	if age < burst_time and not bursts.has(burst_key):
 		bursts[burst_key] = true
-		_draw_soul_frame(spec,"spawn",source,age/burst_time)
+		_at(source.y+SOUL_SOURCE_LIFT,STAGE_ABOVE,"soul",_draw_soul_frame.bind(spec,"spawn",source,age/burst_time))
 	if age >= SOUL_FLIGHT_START and age < SOUL_FLIGHT_END:
 		var t: float = (age-SOUL_FLIGHT_START)/(SOUL_FLIGHT_END-SOUL_FLIGHT_START)
-		var head: Vector2 = soul_point(source,target,t)
-		for step in range(SOUL_TRAIL_SEGMENTS):
-			var near: float = maxf(0.0,t-0.035*step)
-			var far: float = maxf(0.0,t-0.035*(step+1))
-			draw_line(soul_point(source,target,near),soul_point(source,target,far),Color(color.lightened(0.25),0.55*(1.0-float(step)/SOUL_TRAIL_SEGMENTS)),1.2,true)
-		var ahead: Vector2 = soul_point(source,target,minf(1.0,t+0.04))-head
-		var heading: float = ahead.angle() if ahead.length_squared() > 0.0001 else (target-source).angle()
-		_draw_soul_frame(spec,"idle",head,SheetAnimations.phase(spec.animations.idle,0.0,age,0.0),heading,soul_size(source.distance_to(target)))
+		_at(lerpf(source.y+SOUL_SOURCE_LIFT,target.y+SOUL_TARGET_LIFT,t),STAGE_ABOVE,"soul",_draw_soul_flight.bind(spec,source,target,t,age,color))
 	var absorb: Dictionary = spec.animations.death
 	if age >= SOUL_ABSORB_START and age < SOUL_ABSORB_START+float(absorb.duration):
-		_draw_soul_frame(spec,"death",target,(age-SOUL_ABSORB_START)/float(absorb.duration))
+		_at(target.y+SOUL_TARGET_LIFT,STAGE_ABOVE,"soul",_draw_soul_frame.bind(spec,"death",target,(age-SOUL_ABSORB_START)/float(absorb.duration)))
 	return true
 
-func _draw_biome_affix_events() -> void:
+## Âme en vol : traînée et tête orientée.
+func _draw_soul_flight(spec: Dictionary, source: Vector2, target: Vector2, t: float, age: float, color: Color) -> void:
+	var head: Vector2 = soul_point(source,target,t)
+	for step in range(SOUL_TRAIL_SEGMENTS):
+		var near: float = maxf(0.0,t-0.035*step)
+		var far: float = maxf(0.0,t-0.035*(step+1))
+		draw_line(soul_point(source,target,near),soul_point(source,target,far),Color(color.lightened(0.25),0.55*(1.0-float(step)/SOUL_TRAIL_SEGMENTS)),1.2,true)
+	var ahead: Vector2 = soul_point(source,target,minf(1.0,t+0.04))-head
+	var heading: float = ahead.angle() if ahead.length_squared() > 0.0001 else (target-source).angle()
+	_draw_soul_frame(spec,"idle",head,SheetAnimations.phase(spec.animations.idle,0.0,age,0.0),heading,soul_size(source.distance_to(target)))
+
+func _stage_biome_affix_events() -> void:
 	if model == null or model.affix_events.is_empty(): return
 	var default_color: Color = BIOME_AFFIX_COLORS.get(str(model.combat_affix.get("id","")),Color.WHITE)
 	var soul_bursts: Dictionary = {}
-	_draw_thefts()
-	_draw_updraft_groups()
+	_stage_updraft_groups()
 	for event in model.affix_events:
 		var color: Color = BIOME_AFFIX_COLORS.get({"alarm":"alarm","updraft":"updraft","soul":"souldrain"}.get(str(event.kind),""),default_color)
 		var age: float = model.elapsed-float(event.time)
 		if age < 0.0 or age >= BIOME_EVENT_DURATION: continue
-		var t: float = age/BIOME_EVENT_DURATION
 		match str(event.kind):
-			"charge":
-				draw_arc(project(event.at)+Vector2(0,2),8.0+16.0*t,0.0,TAU,24,Color(0.86,0.9,1.0,0.85*(1.0-t)),2.0,true)
+			"charge": _at(project(event.at).y,STAGE_BEHIND,"charge",_draw_biome_affix_event.bind(event,age,color))
 			"burst":
-				if golem_burst_ready(): continue
-				draw_circle(project(event.at)+Vector2(0,-10),6.0+18.0*t,Color(1.0,0.55,0.18,0.45*(1.0-t)),true,-1,true)
-				draw_arc(project(event.at)+Vector2(0,-10),8.0+22.0*t,0.0,TAU,24,Color(1.0,0.78,0.35,0.9*(1.0-t)),2.0,true)
+				if not golem_burst_ready(): _at(project(event.at).y,STAGE_ABOVE,"burst",_draw_biome_affix_event.bind(event,age,color))
 			"alarm":
-				if _draw_alarm_event("level_up",event,age): continue
-				draw_arc(project(event.at)+Vector2(0,-14),10.0+14.0*t,0.0,TAU,24,Color(color,0.85*(1.0-t)),2.0,true)
+				if not _stage_alarm_event("level_up",event,age): _at(project(event.at).y,STAGE_ABOVE,"alarm",_draw_biome_affix_event.bind(event,age,color))
 			"shield_break":
-				_draw_alarm_event("death",event,age)
+				_stage_alarm_event("death",event,age)
 			"updraft":
-				if _draw_updraft_wake(event,age): continue
-				var from: Vector2 = project(event.from)
-				var to: Vector2 = project(event.to)
-				draw_line(from+Vector2(0,-6),to+Vector2(0,-6),Color(color,0.8*(1.0-t)),3.0,true)
-				draw_circle(to+Vector2(0,-6),4.0*(1.0-t)+1.0,Color(color,0.8*(1.0-t)),true,-1,true)
+				if not _stage_updraft_wake(event,age): _at(project(event.to).y,STAGE_ABOVE,"wind",_draw_biome_affix_event.bind(event,age,color))
 			"soul":
-				if _draw_soul_sheet(event,age,color,soul_bursts): continue
-				var source: Vector2 = project(event.from)+Vector2(0,-12)
-				var target: Vector2 = project(event.to)+Vector2(0,-12)
-				draw_line(source,source.lerp(target,minf(1.0,t*2.0)),Color(color,0.8*(1.0-t)),2.0,true)
-				draw_circle(source.lerp(target,minf(1.0,t*2.0)),3.0,Color(color.lightened(0.3),0.9*(1.0-t)),true,-1,true)
+				if not _stage_soul_sheet(event,age,color,soul_bursts): _at(maxf(project(event.from).y,project(event.to).y),STAGE_ABOVE,"soul",_draw_biome_affix_event.bind(event,age,color))
+
+## Anneau de la charge du Bouquetin, et repères provisoires des affixes dont les planches manquent.
+func _draw_biome_affix_event(event: Dictionary, age: float, color: Color) -> void:
+	var t: float = age/BIOME_EVENT_DURATION
+	match str(event.kind):
+		"charge":
+			draw_arc(project(event.at)+Vector2(0,2),8.0+16.0*t,0.0,TAU,24,Color(0.86,0.9,1.0,0.85*(1.0-t)),2.0,true)
+		"burst":
+			draw_circle(project(event.at)+Vector2(0,-10),6.0+18.0*t,Color(1.0,0.55,0.18,0.45*(1.0-t)),true,-1,true)
+			draw_arc(project(event.at)+Vector2(0,-10),8.0+22.0*t,0.0,TAU,24,Color(1.0,0.78,0.35,0.9*(1.0-t)),2.0,true)
+		"alarm":
+			draw_arc(project(event.at)+Vector2(0,-14),10.0+14.0*t,0.0,TAU,24,Color(color,0.85*(1.0-t)),2.0,true)
+		"updraft":
+			var from: Vector2 = project(event.from)
+			var to: Vector2 = project(event.to)
+			draw_line(from+Vector2(0,-6),to+Vector2(0,-6),Color(color,0.8*(1.0-t)),3.0,true)
+			draw_circle(to+Vector2(0,-6),4.0*(1.0-t)+1.0,Color(color,0.8*(1.0-t)),true,-1,true)
+		"soul":
+			var source: Vector2 = project(event.from)+Vector2(0,-12)
+			var target: Vector2 = project(event.to)+Vector2(0,-12)
+			draw_line(source,source.lerp(target,minf(1.0,t*2.0)),Color(color,0.8*(1.0-t)),2.0,true)
+			draw_circle(source.lerp(target,minf(1.0,t*2.0)),3.0,Color(color.lightened(0.3),0.9*(1.0-t)),true,-1,true)
 
 ## Vol d'or du Crabe pilleur (lot Codex e51aa9a6, validé par le porteur le 29 novembre 2026) : pastille ambre à droite de la forteresse (à gauche si elle déborde), avec une pièce qui tourne
 ## une fois. Les vols rapprochés (0,12 s et 48 px au plus) s'additionnent ; rien sans vol effectif. La perte de PV garde son bandeau rouge.
@@ -3544,14 +3714,15 @@ func _ambient_clock() -> float:
 	return 0.0 if frozen_ambient else Time.get_ticks_msec()/1000.0
 
 ## Défenseurs revendus : l'animation `sell` joue à leur ancien emplacement.
-func _draw_sold_defenders() -> void:
+func _stage_sold_defenders() -> void:
 	var now: float = Time.get_ticks_msec()/1000.0
 	for ghost in _sold_ghosts:
 		var id: String = SheetAnimations.defender_id(int(ghost.type))
 		var spec: Dictionary = SheetAnimations.spec_for(id)
 		var age: float = now-float(ghost.start)
 		if spec.is_empty() or SheetAnimations.defender_state(spec,{"sell_age":age}) != "sell": continue
-		_draw_sheet_defender(project(_map_slots()[int(ghost.slot)]),id,spec,{"sell_age":age})
+		var point: Vector2 = project(_map_slots()[int(ghost.slot)])
+		_at(point.y,STAGE_ABOVE,"sold",_draw_sheet_defender.bind(point,id,spec,{"sell_age":age}))
 
 ## Rafales au sol des Vents contraires (lot 208a6aa de Codex, validé par le porteur le 22 novembre 2026) : la planche
 ## `effect.headwinds/idle` (60 images, 24 par seconde, boucle de 2,5 s) est étirée sur le rectangle des quatre coins projetés
@@ -3597,6 +3768,15 @@ func _eruption_warning_sheet() -> bool:
 
 ## Avertissement des Éruptions par planche (effet « effect.eruption ») : au sol, sous les unités, pendant l'état `warning`.
 ## La progression 0 → 1 vient du jeu (`1 - remaining / warning`), donc suit la vitesse et la pause.
+## Éruption : l'alerte au bord du socle juste avant son défenseur, les cendres juste après.
+func _stage_eruption() -> void:
+	if not model.eruption_enabled(): return
+	var status: Dictionary = model.eruption_status()
+	if status.is_empty(): return
+	var depth: float = project(_map_slots()[status.slot]).y
+	_at(depth,STAGE_BEHIND,"eruption_warning",_draw_eruption_warning)
+	_at(depth,STAGE_ABOVE,"eruption",_draw_eruption)
+
 func _draw_eruption_warning() -> void:
 	if model == null or not model.eruption_enabled() or not _eruption_warning_sheet(): return
 	var status: Dictionary = model.eruption_status()
@@ -3694,7 +3874,7 @@ func _draw_alarm_frame(sheet_name: String, point: Vector2, cycle: float, size: f
 	return true
 
 ## Éclat d'application (`level_up`) ou de rupture (`death`) suivi sur l'ennemi par son identifiant, position de l'événement en repli.
-func _draw_alarm_event(sheet_name: String, event: Dictionary, age: float) -> bool:
+func _stage_alarm_event(sheet_name: String, event: Dictionary, age: float) -> bool:
 	if not alarm_sheets_ready(): return false
 	var duration: float = float(_alarm_spec().animations[sheet_name].duration)
 	if age >= duration: return true
@@ -3705,7 +3885,8 @@ func _draw_alarm_event(sheet_name: String, event: Dictionary, age: float) -> boo
 		if int(enemy.id) == id:
 			point = project(model.position_at(display_distance(enemy),model.enemy_route_points(enemy),model.enemy_route_length(enemy)))
 			size = _enemy_scale(enemy)
-	return _draw_alarm_frame(sheet_name,point,age/duration,size,alarm_crowding(id))
+	_at(point.y,STAGE_ABOVE,"alarm",_draw_alarm_frame.bind(sheet_name,point,age/duration,size,alarm_crowding(id)))
+	return true
 
 ## Cor dans le bandeau : annonce en progression, puis ondes de l'impulsion et dernière pose tenue jusqu'à la fin du bandeau.
 func _draw_alarm_banner_horn(banner: Dictionary, icon: Vector2) -> bool:
@@ -3903,21 +4084,37 @@ func _draw_warlord_rally(slot: int) -> void:
 			draw_polyline(PackedVector2Array([tip+Vector2(-3,3),tip,tip+Vector2(3,3)]),Color(1.0,0.82,0.49,alpha),1.5,true)
 
 ## Frappe du Seigneur : éclat au contact de la lame, étincelle retenue au sol, vol rectiligne puis impact.
+func _stage_warlord_strike(shot: Dictionary, age: float) -> void:
+	var contact: float = age-WARLORD_CONTACT
+	var time: float = age-launch_delay(shot)
+	var flight: float = flight_time(shot)
+	if contact < 0.0 or time > flight+0.18: return
+	var from: float = project(shot.from).y
+	if contact < 0.16: _at(from,STAGE_ABOVE,"impact",_draw_warlord_contact.bind(shot_origin(shot),contact/0.16))
+	var depth: float = from
+	if time >= flight: depth = hit_depth(arrival_point(shot),float(shot.get("time",0.0)),int(shot.get("target_id",-1)))
+	elif time >= 0.0:
+		var start: Vector2 = shot_origin(shot)
+		var end: Vector2 = arrival_point(shot)+Vector2(0,-9)
+		depth = lerpf(from,arrival_point(shot).y,time/flight)
+		if start.distance_to(start.lerp(end,time/flight)) < SHOT_MUZZLE_REACH or (end.x-start.x)*shot_facing(shot) <= WARLORD_NEAR: depth = maxf(depth,from)
+	_at(depth,STAGE_ABOVE,"projectile" if time < flight else "impact",_draw_warlord_strike.bind(shot,age))
+
+func _draw_warlord_contact(start: Vector2, burst: float) -> void:
+	draw_set_transform(start,0.0,Vector2(1.0,0.44))
+	draw_arc(Vector2.ZERO,3.0+7.0*burst,0.0,TAU,18,Color(0.90,0.56,0.30,(1.0-burst)*0.65),1.4,true)
+	draw_set_transform(Vector2.ZERO)
+	for index in range(5):
+		var ray: Vector2 = Vector2.from_angle(-PI*(0.15+0.7*float(index)/4.0))
+		var tip: Vector2 = start+ray*(1.0+10.0*burst)
+		draw_line(tip,tip+ray*(4.5-1.5*burst),Color(1.0,0.67,0.25,1.0-burst),1.4,true)
+
 func _draw_warlord_strike(shot: Dictionary, age: float) -> void:
 	var contact: float = age-WARLORD_CONTACT
 	var time: float = age-launch_delay(shot)
 	var flight: float = flight_time(shot)
 	if contact < 0.0 or time > flight+0.18: return
 	var start: Vector2 = shot_origin(shot)
-	if contact < 0.16:
-		var burst: float = contact/0.16
-		draw_set_transform(start,0.0,Vector2(1.0,0.44))
-		draw_arc(Vector2.ZERO,3.0+7.0*burst,0.0,TAU,18,Color(0.90,0.56,0.30,(1.0-burst)*0.65),1.4,true)
-		draw_set_transform(Vector2.ZERO)
-		for index in range(5):
-			var ray: Vector2 = Vector2.from_angle(-PI*(0.15+0.7*float(index)/4.0))
-			var tip: Vector2 = start+ray*(1.0+10.0*burst)
-			draw_line(tip,tip+ray*(4.5-1.5*burst),Color(1.0,0.67,0.25,1.0-burst),1.4,true)
 	if time < 0.0:
 		draw_circle(start,3.0,Color(1.0,0.61,0.24,0.85),true,-1,true)
 		draw_circle(start,1.6,Color(1.0,0.93,0.65),true,-1,true)
