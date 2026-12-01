@@ -24,3 +24,15 @@ La v0.182 affiche la planche pendant l’état `active`. Le rendu intégré a é
 
 - [Les quatre étapes à ×2](essais/eruption_cendres/Eruptions_etapes_x2.jpg)
 - [Sapeur gobelin en combat, ×1](essais/eruption_cendres/Eruption_en_combat.gif)
+
+## Bandeau d’alerte sans numéro d’emplacement
+
+Proposition sur copie v0.287. Le bandeau peut indiquer « Éruption dans 1 s · Arbalétrier nain » puis « Éruption · 4 s d’arrêt · Arbalétrier nain ». Le repère au sol et les chevrons déjà essayés identifient le socle pendant l’annonce, puis les cendres marquent ce même défenseur. Sur une carte avec deux exemplaires de la même unité, le nom indique le type et le repère au sol indique l’exemplaire.
+
+![Bandeau et socles dans les deux factions et en rappel héroïque](essais/bandeau_eruptions_v0287/Alerte_par_nom.png)
+
+[Mission 77 à taille de jeu](essais/bandeau_eruptions_v0287/Mission_77_taille_native.png).
+
+Utiliser le nom de la fiche du défenseur à l’emplacement reçu par l’alerte. Mesurer la chaîne complète avec le préfixe du rappel, la police du bandeau et la largeur disponible de 382 px. Si elle dépasse, substituer « défenseur signalé » au nom. Conserver le pictogramme, le compteur, les couleurs du bandeau et la règle de priorité des affixes.
+
+60 captures en vague 4 des missions 77 et 80 en Normal et 101 en Héroïque, dans les deux factions, avec deux exemplaires de la même unité. Les instants, la cible et la priorité des bandeaux concordent entre l’actuel et la maquette. Les 672 mesures couvrent 48 noms, les deux phases, les durées affichées et le rappel. 19 libellés nécessitent le texte de repli. Trois suites ciblées ont donné 28 808 contrôles réussis avec la maquette désactivée. Le contrôle de largeur et les captures vérifient la proposition activée. L’intégration et l’export restent à faire après validation.

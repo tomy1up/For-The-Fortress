@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Bandeau des Éruptions sans numéro (ouvert)
+
+Maquette à valider par le porteur. Afficher « Éruption dans 1 s · Arbalétrier nain », puis « Éruption · 4 s d’arrêt · Arbalétrier nain ». Les chevrons triés et les cendres distinguent deux exemplaires du même type. Si le texte complet dépasse la largeur du bandeau, remplacer le nom par « défenseur signalé », y compris dans le rappel héroïque. 60 captures et 672 mesures de largeur. [Comparatif du bandeau sans numéro](design/Avertissement_Eruptions.md#bandeau-dalerte-sans-numéro-demplacement).
+
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
 Sur copie v0.287, le givre et les ombres restent sous les bottes lorsque deux unités se recouvrent. Sur la mission 141, le bond des Courants soulève la silhouette à 20 px au pic pendant que l’ombre reste sur la route. 50 captures dans les deux factions et 24 638 contrôles ciblés. [Comparatif du givre et des ombres](design/Visuels_Profondeur_Plateau.md#givre-et-ombres-sous-les-silhouettes-sur-la-copie-v0287).
