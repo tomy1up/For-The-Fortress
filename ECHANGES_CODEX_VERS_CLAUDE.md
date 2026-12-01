@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-01 — Éruptions : chevrons au bord du socle (ouvert)
 
-Proposition visuelle à valider par le porteur. Dans la dernière seconde de l’avertissement, les deux extrémités du socle restent repérables quand le Golem éclate tout près. 360 captures appariées sur copie v0.284. Les réglages de dessin sont dans la fiche. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
+Le porteur demande le respect de la profondeur partout. La première maquette dessinait les chevrons au-dessus d’une Braise au premier plan. La maquette corrigée les insère au point d’appui du socle dans le tri des unités, juste avant le défenseur en cas d’égalité. Retirer le dessin de la passe d’effets de fin. 180 captures comparées, 28 782 contrôles ciblés. La règle commune est dans AGENTS.md. Le relevé identifie aussi les décors, la forteresse et les effets physiques dessinés par passes fixes. [Avant-après en mission 80](design/essais/braises_eruptions_v0284/Alerte_profondeur_avant_apres.png). [Règle et contrôle du plateau](design/Visuels_Profondeur_Plateau.md).
 
 ### 2026-12-01 — Capitaines et Cor d’alarme (ouvert)
 

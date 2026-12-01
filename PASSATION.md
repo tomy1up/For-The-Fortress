@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Alerte d’éruption et naissance des Braises.** Maquette sur copie v0.284. Deux chevrons orange aux extrémités du socle pendant la dernière seconde de l’avertissement. 360 captures appariées en 71, 77 et 80, les deux factions. Quatre suites ciblées, 10 256 contrôles réussis. Proposition soumise au porteur. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
+**1er décembre — Profondeur du plateau.** Décision du porteur inscrite dans AGENTS.md. Maquette des chevrons corrigée sur copie v0.284. Leur ordre vient de l’appui du socle et la Braise au premier plan les masque. 180 captures appariées avec la première maquette, 28 782 contrôles ciblés. Intégration par Claude Code et généralisation du tri aux autres éléments du monde encore à effectuer. [Règle et contrôle du plateau](design/Visuels_Profondeur_Plateau.md).
+
+**1er décembre — Alerte d’éruption et naissance des Braises.** Maquette sur copie v0.284. Deux chevrons orange aux extrémités du socle pendant la dernière seconde de l’avertissement. 360 captures appariées en 71, 77 et 80, les deux factions. Quatre suites ciblées, 10 256 contrôles réussis. Premier essai remplacé par la version corrigée en profondeur. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
 
 **1er décembre — Capitaines de garnison sous le Cor d’alarme.** 96 captures de vague finale sur 94, 97 et 100 dans les deux factions, en copie v0.284. Les deux capitaines restent reconnaissables sous les protections. En 94, un capitaine et le boss se masquent partiellement quand leurs appuis coïncident à quelques pixels près. Trois suites ciblées, 5 884 contrôles réussis. [Comparatif en combat](design/Visuels_Cor_Alarme.md#la-garnison-sous-le-cor-en-v0284). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
