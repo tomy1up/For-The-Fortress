@@ -6,9 +6,9 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-01 — Bandeau des Éruptions sans numéro (ouvert)
+### 2026-12-01 — Lisibilité dans tout le jeu et repère des Éruptions (ouvert)
 
-Maquette à valider par le porteur. Afficher « Éruption dans 1 s · Arbalétrier nain », puis « Éruption · 4 s d’arrêt · Arbalétrier nain ». Les chevrons triés et les cendres distinguent deux exemplaires du même type. Si le texte complet dépasse la largeur du bandeau, remplacer le nom par « défenseur signalé », y compris dans le rappel héroïque. 60 captures et 672 mesures de largeur. [Comparatif du bandeau sans numéro](design/Avertissement_Eruptions.md#bandeau-dalerte-sans-numéro-demplacement).
+Décision du porteur à reprendre au GDD. Dans tout le jeu, privilégier un repère visuel clair et placé sur l’élément concerné. Garder le texte qui apporte une information nécessaire. La règle figure dans AGENTS.md. Pour les Éruptions, la maquette avec le nom est remplacée par un pictogramme au-dessus du défenseur ciblé, orange pendant l’annonce puis rouge pendant l’arrêt. Le bandeau garde le compte à rebours et le préfixe du rappel. Les captures et les réglages sont prêts. L’intégration du repère attend l’avis du porteur. [Comparatif](design/Avertissement_Eruptions.md#repère-sur-le-défenseur-et-bandeau-allégé)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 

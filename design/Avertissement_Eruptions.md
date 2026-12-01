@@ -27,6 +27,8 @@ La v0.182 affiche la planche pendant l’état `active`. Le rendu intégré a é
 
 ## Bandeau d’alerte sans numéro d’emplacement
 
+Cet essai avec le nom du défenseur a été remplacé le 1er décembre 2026 par le repère sur l’unité.
+
 Proposition sur copie v0.287. Le bandeau peut indiquer « Éruption dans 1 s · Arbalétrier nain » puis « Éruption · 4 s d’arrêt · Arbalétrier nain ». Le repère au sol et les chevrons déjà essayés identifient le socle pendant l’annonce, puis les cendres marquent ce même défenseur. Sur une carte avec deux exemplaires de la même unité, le nom indique le type et le repère au sol indique l’exemplaire.
 
 ![Bandeau et socles dans les deux factions et en rappel héroïque](essais/bandeau_eruptions_v0287/Alerte_par_nom.png)
@@ -36,3 +38,15 @@ Proposition sur copie v0.287. Le bandeau peut indiquer « Éruption dans 1 s · 
 Utiliser le nom de la fiche du défenseur à l’emplacement reçu par l’alerte. Mesurer la chaîne complète avec le préfixe du rappel, la police du bandeau et la largeur disponible de 382 px. Si elle dépasse, substituer « défenseur signalé » au nom. Conserver le pictogramme, le compteur, les couleurs du bandeau et la règle de priorité des affixes.
 
 60 captures en vague 4 des missions 77 et 80 en Normal et 101 en Héroïque, dans les deux factions, avec deux exemplaires de la même unité. Les instants, la cible et la priorité des bandeaux concordent entre l’actuel et la maquette. Les 672 mesures couvrent 48 noms, les deux phases, les durées affichées et le rappel. 19 libellés nécessitent le texte de repli. Trois suites ciblées ont donné 28 808 contrôles réussis avec la maquette désactivée. Le contrôle de largeur et les captures vérifient la proposition activée. L’intégration et l’export restent à faire après validation.
+
+## Repère sur le défenseur et bandeau allégé
+
+Maquette sur copie v0.287, le 1er décembre 2026. Le bandeau affiche « Éruption dans 1 s » pendant l’annonce puis « Éruption · 4 s d’arrêt » pendant la désactivation. Le préfixe « Rappel · » reste visible en Héroïque. Le pictogramme au-dessus du défenseur indique quel exemplaire est concerné, y compris au milieu d’unités identiques.
+
+![Comparatif en combat dans les deux factions](essais/icone_eruptions_v0287/Alerte_sur_unite.png)
+
+[Mission 77 à taille de jeu](essais/icone_eruptions_v0287/Mission_77_taille_native.png) · [Rappel héroïque à taille de jeu](essais/icone_eruptions_v0287/Rappel_heroique_taille_native.png).
+
+Réutiliser le pictogramme Éruptions de chaque phase, en 18 px dans un médaillon de 22 px, avec une petite pointe orientée vers le défenseur. Bordure orange pendant l’annonce et rouge pendant l’arrêt. Centrer le médaillon 14 px au-dessus du haut de la pose fixe pour stabiliser sa hauteur. Utiliser la profondeur du point d’appui du défenseur et dessiner le médaillon après son sprite et ses cendres dans la même file. Conserver l’effet au sol et les cendres existants. Retirer le médaillon à la fin de l’arrêt.
+
+Les 60 captures de combat couvrent les missions 77 et 80 en Normal et 101 en Héroïque dans les deux factions. Entre les deux rendus, les temps, les cibles et la priorité du bandeau concordent. Les trois suites ciblées totalisent 28 808 contrôles réussis avec la maquette désactivée. Le contrôle par capture couvre l’état de la proposition, son texte et sa largeur. Le branchement dans le jeu attend la validation du porteur.

@@ -15,6 +15,10 @@ Tower defense 2D isométrique, deux factions (Alliance des Royaumes, Horde des C
 - `README.md` : une ligne d'annonce par version, la plus récente en haut.
 - `dist/` : exports Windows et journaux de vérification, hors Git.
 
+## Lisibilité dans tout le jeu
+
+Décision du porteur, 1er décembre 2026. Pour chaque écran et chaque phase de jeu, privilégier les repères visuels que le joueur peut comprendre d’un coup d’œil. Placer l’information sur l’unité, l’objet ou l’action concernée quand c’est possible. Réserver le texte aux informations que le visuel seul ne transmet pas clairement, comme un compte à rebours, une consigne ou la description d’une règle. Éviter les doublons entre texte et image. Vérifier la lisibilité à taille de jeu et en situation, notamment quand plusieurs informations se présentent en même temps.
+
 ## Profondeur du plateau
 
 Décision du porteur, 1er décembre 2026. Sur tout le plateau, les éléments qui occupent l’espace du monde respectent la perspective isométrique. Dessiner d’abord les éléments les plus éloignés, en utilisant la coordonnée verticale de l’appui projeté au sol. Appliquer le même ordre aux unités, à la forteresse, aux pièces de décor et aux effets ancrés au sol. Le point d’appui au sol fixe la profondeur pendant les sauts, les vols et les animations. Une unité au premier plan masque la partie qu’elle recouvre d’un élément plus éloigné.

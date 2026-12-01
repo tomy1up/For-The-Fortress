@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Bandeau des Éruptions sans numéro.** Maquette v0.287 avec le nom du défenseur ciblé et les chevrons triés au socle. Le bandeau indique le temps d’arrêt en phase active. 60 captures sur 77, 80 et 101 dans les deux factions. 672 mesures de largeur sur les 48 noms et trois suites ciblées réussies. Proposition soumise au porteur. [Comparatif du bandeau sans numéro](design/Avertissement_Eruptions.md#bandeau-dalerte-sans-numéro-demplacement).
+**1er décembre — Éruptions et lisibilité.** Le porteur demande de réduire la lecture dans tout le jeu dès qu’un repère visuel suffit. La règle est inscrite dans AGENTS.md. Sur la maquette v0.287, un pictogramme indique le défenseur concerné et le bandeau garde l’état et le temps. 60 captures en combat et 28 808 contrôles ciblés sur le rendu de référence. Proposition en attente de validation. [Captures et réglages](design/Avertissement_Eruptions.md#repère-sur-le-défenseur-et-bandeau-allégé)
 
 **1er décembre — Givre et ombres sous les silhouettes.** Comparaison v0.286 et copie de travail v0.287 sur 2 et 54, dans les deux factions. Le givre reste sous les bottes au croisement. Le bond des Courants en 141 sépare la silhouette de l’ombre de 20 px au pic. 50 captures et 24 638 contrôles ciblés réussis. [Comparatif du givre et des ombres](design/Visuels_Profondeur_Plateau.md#givre-et-ombres-sous-les-silhouettes-sur-la-copie-v0287). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
