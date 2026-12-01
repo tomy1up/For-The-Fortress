@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**1er décembre — Profondeur des cendres d’éruption.** Maquette v0.284 avec les cendres dessinées juste après le défenseur touché, dans son plan de profondeur. Le Golem au premier plan masque les cendres derrière lui. Vérifié sur 77 et 80 dans les deux factions, 40 captures mises en scène et 28 782 contrôles ciblés réussis. À intégrer par Claude Code. [Comparatif des cendres](design/Visuels_Profondeur_Plateau.md#cendres-dune-éruption-active).
+
 **1er décembre — Profondeur de la forteresse et des décors.** Maquette v0.284 avec les deux forteresses et les décors déclarés par carte dans le tri du plateau. 36 captures mises en scène et 36 en combat sur 2, 100 et 162. Les volumes masquent l’ennemi qui passe derrière, l’ennemi reste visible au premier plan. La forteresse passe au-dessus du voile au sol en 162. Quatre suites ciblées totalisent 39 716 contrôles réussis. À intégrer par Claude Code après avis du porteur. [Comparatif forteresse et phare](design/Visuels_Profondeur_Plateau.md#forteresse-et-décors-en-volume).
 
 **1er décembre — Profondeur du plateau.** Décision du porteur inscrite dans AGENTS.md. Maquette des chevrons corrigée sur copie v0.284. Leur ordre vient de l’appui du socle et la Braise au premier plan les masque. 180 captures appariées avec la première maquette, 28 782 contrôles ciblés. Intégration par Claude Code et généralisation du tri aux autres éléments du monde encore à effectuer. [Règle et contrôle du plateau](design/Visuels_Profondeur_Plateau.md).

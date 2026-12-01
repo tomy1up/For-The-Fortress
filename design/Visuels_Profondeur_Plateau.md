@@ -33,3 +33,11 @@ Maquette sur copie v0.284. La forteresse rejoint la file de dessin des unités �
 36 captures en scène contrôlée et 36 captures en combat ordinaire sur les missions 2, 100 et 162 dans les deux factions. Pour les scènes contrôlées, le rendu place un ennemi à 12 px de part et d’autre de l’appui du volume. Les comparaisons de la mission 100 et du phare de la 162 confirment par les pixels que le volume masque l’ennemi arrière dans les deux factions. Le rendu local au premier plan correspond à la passe fixe utilisée comme témoin. En combat ordinaire, les états enregistrés concordent. La forteresse est dessinée au-dessus du voile au sol en 162, comme les unités, ce qui laisse ses murs plus nets. Quelques poses d’attaque du défenseur diffèrent entre les captures.
 
 Quatre suites ciblées totalisent 39 716 contrôles réussis sur la copie. Le paquet Windows reste à vérifier. Les pins et autres décors hérités, les gros ouvrages à plusieurs appuis et les effets ancrés sont à couvrir dans la suite du branchement.
+
+## Cendres d’une éruption active
+
+Dans la maquette v0.284, les cendres sont dessinées immédiatement après le défenseur désactivé, dans la même passe triée. Quand le Golem passe devant, sa silhouette masque le panache à l’endroit du recouvrement. Quand le Golem est derrière, le défenseur et les cendres restent au premier plan. La maquette conserve la durée, l’emplacement, les planches et le déclenchement de l’éruption.
+
+![Golem devant et derrière les cendres](essais/profondeur_cendres_v0284/Cendres_et_golem.png)
+
+40 captures en scène contrôlée de combat sur 77 et 80 dans les deux factions. Le Golem témoin est dessiné à 13 px de part et d’autre de l’appui du défenseur. À profondeur arrière, le résultat au point de recouvrement correspond à la passe fixe. À profondeur avant, la silhouette redevient visible. Les trois suites Éruptions, effets de combat et visuels v0.274 totalisent 28 782 contrôles réussis sur la copie. Le branchement et l’export Windows restent à faire.

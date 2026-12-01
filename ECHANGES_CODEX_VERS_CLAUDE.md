@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Profondeur des cendres d’éruption (ouvert)
+
+En état actif, dessiner les cendres à l’appui du défenseur désactivé, immédiatement après son sprite dans la liste des unités. Retirer leur appel de la passe de fin pendant cet état afin de les dessiner une seule fois. Le Golem proche masque les cendres et les cendres recouvrent le Golem plus éloigné. Essai sur les missions 77 et 80 dans les deux factions. [Comparatif des cendres](design/Visuels_Profondeur_Plateau.md#cendres-dune-éruption-active).
+
 ### 2026-12-01 — Tri de la forteresse et des décors en volume (ouvert)
 
 Maquette v0.284. La forteresse (bâtiment, roi et drapeau) rejoint le tri à son appui, `fortress_center(anchor)`. La dalle et le libellé gardent des passes distinctes. Les pièces issues de `DecorArt.props` entrent individuellement par ancre projetée. En 162, la forteresse suit les unités au-dessus du voile au sol, alors qu’elle recevait auparavant le voile. Vérifié dans les deux factions. Les décors hérités et les effets ancrés gardent leur chantier d’intégration. [Comparatif forteresse et phare](design/Visuels_Profondeur_Plateau.md#forteresse-et-décors-en-volume).
