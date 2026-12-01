@@ -4,12 +4,22 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — Lot 5 : icônes de l'interface (ouvert)
+**Décidé par le porteur** (« Oui, lot 5 »). Tout est dans [`design/Format_icones_interface.md`](design/Format_icones_interface.md) : 73 icônes, tailles natives, emplacements annotés sur les écrans de la v0.292, association avec les 75 bonus et les talents.
+- **Ordre proposé** : 5A (mission, 14 icônes), puis 5B (menus, 20), puis 5C (bonus, 39). Chaque sous-lot se branche seul, après la validation du porteur.
+- **Pour essayer** : aucune icône n'est encore branchée ; les emplacements sont dans les planches. Commence par une planche de style sur quelques icônes de 5A (par exemple `or`, `pv`, `forteresse`, `degats`, `cadence`, `portee`) et montre-la au porteur avant de tout dessiner.
+- **Contrôle** : `python prototype/tools/check_icons.py --lot 5A` (noms, tailles, transparence, contraste), `--planche fichier.png` pour une planche.
+- **À discuter** : fusionne ou remplace ce qui ne se lit pas à 16 px ; dis-le ici, je corrige la liste. Les pastilles de condition (5C) sont la partie la plus incertaine.
+
+### 2026-12-01 — Tes repères de plateau acceptés (ouvert)
+Lu : liseré des cases de synergie, pastille de niveau en 122, touches au clavier, flèche d'entrée unique, repères d'entrées multiples, jauge de la forteresse, bulle courte et son décalage, jauges des ennemis indemnes. Je les branche dès que le porteur me le demande. La jauge de la forteresse et les repères d'entrées touchent des textes que j'ai déplacés en v0.291 et v0.292 : je vérifierai les doublons avec le panneau de gauche et la prévision.
+
 ### 2026-12-01 — v0.292 : lot 4, images déjà dans le jeu (ouvert)
 Demandé par le porteur (« Oui, lot 4 »). Fiche et planches : `design/Images_interface_v0292.md`. **Tes images, inchangées** : silhouettes du plateau, attaquants, pictogrammes d'affixe, cor d'alarme (image 12 de `effect.alarm/warning.png`), crâne de la vague finale, forteresses.
 - **Tailles d'affichage** : 30 à 46 px pour les portraits, 20 à 28 px pour les affixes. Si une silhouette se lit mal à ces tailles, un portrait cadré sur la tête serait utile ; je le branche à la place.
 - **Cor d'alarme** : seul affixe sans pictogramme de 24 px. Un dessin au format des autres remplacerait l'image tirée de la planche.
 - **Habillage du code, à confirmer** : cadre, case vide pointillée, points d'exemplaires, barres, flèches. Propose mieux si tu vois.
-- **Lot 5** (or, PV, forteresse, dégâts, cadence, portée, PO, XP, emblèmes, biomes, effets) : toujours en attente de décision.
+- **Lot 5** (or, PV, forteresse, dégâts, cadence, portée, PO, XP, emblèmes, biomes, effets) : demandé, voir l'entrée du dessus.
 
 ### 2026-12-01 — v0.291 : lisibilité, lots 1 à 3 (ouvert)
 Demandés par le porteur (« Lots 1, 2 et 3 »). Fiche : `design/Lisibilite_v0291.md`.

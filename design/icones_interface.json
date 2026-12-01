@@ -1,0 +1,1978 @@
+{
+ "dossier": "prototype/assets/ui/icons",
+ "nom": "<id>_<taille>.png",
+ "icones": {
+  "or": {
+   "tailles": [
+    16,
+    24
+   ],
+   "sens": "or de combat : prix, gain, trésor de la partie",
+   "lot": "5A"
+  },
+  "pv": {
+   "tailles": [
+    16,
+    24
+   ],
+   "sens": "points de vie d'un ennemi",
+   "lot": "5A"
+  },
+  "forteresse": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "points de vie de la forteresse, et dégâts qu'elle subit",
+   "lot": "5A"
+  },
+  "ennemis": {
+   "tailles": [
+    16,
+    24
+   ],
+   "sens": "nombre d'ennemis",
+   "lot": "5A"
+  },
+  "degats": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "dégâts d'une attaque",
+   "lot": "5A"
+  },
+  "cadence": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "temps entre deux attaques",
+   "lot": "5A"
+  },
+  "portee": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "portée",
+   "lot": "5A"
+  },
+  "explosion": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "dégâts d'explosion",
+   "lot": "5A"
+  },
+  "rebond": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "dégâts de rebond",
+   "lot": "5A"
+  },
+  "malediction": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "dégâts sur la durée, magie noire",
+   "lot": "5A"
+  },
+  "brulure": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "dégâts sur la durée, feu",
+   "lot": "5A"
+  },
+  "cibles": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "autres ennemis touchés",
+   "lot": "5A"
+  },
+  "rayon": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "rayon d'explosion ou distance de rebond",
+   "lot": "5A"
+  },
+  "niveau": {
+   "tailles": [
+    16,
+    24,
+    32
+   ],
+   "sens": "niveau d'un défenseur, amélioration",
+   "lot": "5A"
+  },
+  "po": {
+   "tailles": [
+    16,
+    24
+   ],
+   "sens": "pièces d'or de la faction, gardées d'une partie à l'autre : à ne pas confondre avec « or »",
+   "lot": "5B"
+  },
+  "xp": {
+   "tailles": [
+    16,
+    24
+   ],
+   "sens": "expérience de la faction",
+   "lot": "5B"
+  },
+  "talent": {
+   "tailles": [
+    16,
+    24
+   ],
+   "sens": "points de talent",
+   "lot": "5B"
+  },
+  "possedee": {
+   "tailles": [
+    24
+   ],
+   "sens": "unité de boutique débloquée",
+   "lot": "5B"
+  },
+  "choisie": {
+   "tailles": [
+    24
+   ],
+   "sens": "unité de boutique choisie pour la mission",
+   "lot": "5B"
+  },
+  "heroique": {
+   "tailles": [
+    16,
+    24
+   ],
+   "sens": "amélioration héroïque d'une unité de boutique (+30 % de dégâts)",
+   "lot": "5B"
+  },
+  "cor_warning": {
+   "tailles": [
+    24
+   ],
+   "sens": "Cor d'alarme annoncé (le seul affixe sans pictogramme), avec les autres dans assets/ui/combat/affixes",
+   "lot": "5B"
+  },
+  "cor_active": {
+   "tailles": [
+    24
+   ],
+   "sens": "Cor d'alarme en cours",
+   "lot": "5B"
+  },
+  "alliance": {
+   "tailles": [
+    24,
+    48
+   ],
+   "sens": "emblème de l'Alliance des Royaumes",
+   "lot": "5B"
+  },
+  "horde": {
+   "tailles": [
+    24,
+    48
+   ],
+   "sens": "emblème de la Horde des Cendres",
+   "lot": "5B"
+  },
+  "biome_gue": {
+   "tailles": [
+    24
+   ],
+   "sens": "Gué, chapitres 1 et 2",
+   "lot": "5B"
+  },
+  "biome_ardoises": {
+   "tailles": [
+    24
+   ],
+   "sens": "Ardoises, chapitres 3 et 4",
+   "lot": "5B"
+  },
+  "biome_marais": {
+   "tailles": [
+    24
+   ],
+   "sens": "Marais, chapitres 5 et 6",
+   "lot": "5B"
+  },
+  "biome_volcan": {
+   "tailles": [
+    24
+   ],
+   "sens": "Terres volcaniques, chapitres 7 et 8",
+   "lot": "5B"
+  },
+  "biome_citadelle": {
+   "tailles": [
+    24
+   ],
+   "sens": "Citadelle, chapitres 9 et 10",
+   "lot": "5B"
+  },
+  "biome_desert": {
+   "tailles": [
+    24
+   ],
+   "sens": "Désert, chapitres 11 et 12",
+   "lot": "5B"
+  },
+  "biome_mines": {
+   "tailles": [
+    24
+   ],
+   "sens": "Mines, chapitres 13 et 14",
+   "lot": "5B"
+  },
+  "biome_iles": {
+   "tailles": [
+    24
+   ],
+   "sens": "Îles flottantes, chapitres 15 et 16",
+   "lot": "5B"
+  },
+  "biome_cotes": {
+   "tailles": [
+    24
+   ],
+   "sens": "Côtes, chapitres 17 et 18",
+   "lot": "5B"
+  },
+  "biome_necropole": {
+   "tailles": [
+    24
+   ],
+   "sens": "Nécropole, chapitres 19 et 20",
+   "lot": "5B"
+  },
+  "soin": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "PV rendus à la forteresse",
+   "lot": "5C"
+  },
+  "butin": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "or gagné par élimination",
+   "lot": "5C"
+  },
+  "prix_recrue": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "recrues moins chères",
+   "lot": "5C"
+  },
+  "prix_amelioration": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "améliorations moins chères",
+   "lot": "5C"
+  },
+  "ralentissement": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "ennemis ralentis",
+   "lot": "5C"
+  },
+  "marque": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "ennemi marqué, qui subit plus de dégâts",
+   "lot": "5C"
+  },
+  "execution": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "ennemi achevé sous un seuil de PV",
+   "lot": "5C"
+  },
+  "soutien": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "effets des unités de soutien",
+   "lot": "5C"
+  },
+  "herse": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "passage bloqué, sans dégâts pour la forteresse",
+   "lot": "5C"
+  },
+  "dernier_souffle": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "défaite évitée une fois",
+   "lot": "5C"
+  },
+  "explosion_mort": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "ennemi qui explose en mourant",
+   "lot": "5C"
+  },
+  "sceau": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "affixe rappelé annulé",
+   "lot": "5C"
+  },
+  "perce_armure": {
+   "tailles": [
+    24,
+    32
+   ],
+   "sens": "boucliers et blindages ignorés",
+   "lot": "5C"
+  },
+  "si_tir_direct": {
+   "tailles": [
+    16
+   ],
+   "sens": "tirs directs seulement",
+   "lot": "5C"
+  },
+  "si_tir_rapide": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs à tir rapide",
+   "lot": "5C"
+  },
+  "si_tir_lent": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs à tir lent",
+   "lot": "5C"
+  },
+  "si_longue_portee": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs à longue portée",
+   "lot": "5C"
+  },
+  "si_courte_portee": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs à courte portée",
+   "lot": "5C"
+  },
+  "si_niveau_bas": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs de niveau 1 ou 2",
+   "lot": "5C"
+  },
+  "si_niveau_haut": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs de niveau 3 ou 4",
+   "lot": "5C"
+  },
+  "si_groupes": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs groupés",
+   "lot": "5C"
+  },
+  "si_isoles": {
+   "tailles": [
+    16
+   ],
+   "sens": "défenseurs isolés",
+   "lot": "5C"
+  },
+  "si_varies": {
+   "tailles": [
+    16
+   ],
+   "sens": "selon le nombre de types",
+   "lot": "5C"
+  },
+  "si_famille_unique": {
+   "tailles": [
+    16
+   ],
+   "sens": "une seule famille",
+   "lot": "5C"
+  },
+  "si_nombre": {
+   "tailles": [
+    16
+   ],
+   "sens": "selon le nombre de défenseurs",
+   "lot": "5C"
+  },
+  "si_heros": {
+   "tailles": [
+    16
+   ],
+   "sens": "le défenseur le plus avancé",
+   "lot": "5C"
+  },
+  "si_pres_forteresse": {
+   "tailles": [
+    16
+   ],
+   "sens": "ennemis près de la forteresse",
+   "lot": "5C"
+  },
+  "si_pres_entree": {
+   "tailles": [
+    16
+   ],
+   "sens": "ennemis près de l'entrée",
+   "lot": "5C"
+  },
+  "si_indemnes": {
+   "tailles": [
+    16
+   ],
+   "sens": "ennemis indemnes",
+   "lot": "5C"
+  },
+  "si_blesses": {
+   "tailles": [
+    16
+   ],
+   "sens": "ennemis blessés",
+   "lot": "5C"
+  },
+  "si_lourds": {
+   "tailles": [
+    16
+   ],
+   "sens": "ennemis lourds et boss",
+   "lot": "5C"
+  },
+  "si_rapides": {
+   "tailles": [
+    16
+   ],
+   "sens": "ennemis rapides",
+   "lot": "5C"
+  },
+  "si_petits": {
+   "tailles": [
+    16
+   ],
+   "sens": "petits ennemis",
+   "lot": "5C"
+  },
+  "si_champions": {
+   "tailles": [
+    16
+   ],
+   "sens": "champions et boss",
+   "lot": "5C"
+  },
+  "si_premier_tir": {
+   "tailles": [
+    16
+   ],
+   "sens": "premier tir reçu",
+   "lot": "5C"
+  },
+  "si_par_vague": {
+   "tailles": [
+    16
+   ],
+   "sens": "à chaque vague",
+   "lot": "5C"
+  },
+  "si_par_elimination": {
+   "tailles": [
+    16
+   ],
+   "sens": "à chaque élimination",
+   "lot": "5C"
+  },
+  "si_pv_perdus": {
+   "tailles": [
+    16
+   ],
+   "sens": "selon les PV perdus par la forteresse",
+   "lot": "5C"
+  },
+  "si_malus": {
+   "tailles": [
+    16
+   ],
+   "sens": "contrepartie : ce que le bonus coûte (posée sur l'icône de ce qui baisse)",
+   "lot": "5C"
+  }
+ },
+ "exceptions": {
+  "cor_warning": "prototype/assets/ui/combat/affixes",
+  "cor_active": "prototype/assets/ui/combat/affixes"
+ },
+ "bonus": [
+  {
+   "code": "R-01",
+   "name": "Armes affûtées",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-02",
+   "name": "Exercice de tir",
+   "alliance": {
+    "icons": [
+     "cadence"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "cadence"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-03",
+   "name": "Postes d’observation",
+   "alliance": {
+    "icons": [
+     "portee"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "portee"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-04",
+   "name": "Éclats meurtriers",
+   "alliance": {
+    "icons": [
+     "explosion"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "rebond"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-05",
+   "name": "Propagation",
+   "alliance": {
+    "icons": [
+     "rayon"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "rayon"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-06",
+   "name": "Impacts appuyés",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "tir_direct"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "tir_direct"
+   }
+  },
+  {
+   "code": "R-07",
+   "name": "Recrues aguerries",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "niveau_bas"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "niveau_bas"
+   }
+  },
+  {
+   "code": "R-08",
+   "name": "Vétérans",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "niveau_haut"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "niveau_haut"
+   }
+  },
+  {
+   "code": "R-09",
+   "name": "Maçonnerie renforcée",
+   "alliance": {
+    "icons": [
+     "forteresse"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "forteresse"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-10",
+   "name": "Ateliers efficaces",
+   "alliance": {
+    "icons": [
+     "prix_amelioration"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "prix_amelioration"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-11",
+   "name": "Recrutement organisé",
+   "alliance": {
+    "icons": [
+     "prix_recrue"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "prix_recrue"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-12",
+   "name": "Chasse aux colosses",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "lourds"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "lourds"
+   }
+  },
+  {
+   "code": "R-13",
+   "name": "Salves rapprochées",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "tir_rapide"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "tir_rapide"
+   }
+  },
+  {
+   "code": "R-14",
+   "name": "Coups de maître",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "tir_lent"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "tir_lent"
+   }
+  },
+  {
+   "code": "R-15",
+   "name": "Tir de barrage",
+   "alliance": {
+    "icons": [
+     "cibles"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "cibles"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-16",
+   "name": "Sortilèges durables",
+   "alliance": {
+    "icons": [
+     "brulure"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "malediction"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-17",
+   "name": "Vue dégagée",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "longue_portee"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "longue_portee"
+   }
+  },
+  {
+   "code": "R-18",
+   "name": "Mêlée acharnée",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "courte_portee"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "courte_portee"
+   }
+  },
+  {
+   "code": "R-19",
+   "name": "Soutien efficace",
+   "alliance": {
+    "icons": [
+     "soutien"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "soutien"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-20",
+   "name": "Pari risqué",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [
+     "forteresse"
+    ],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [
+     "forteresse"
+    ],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-21",
+   "name": "Cadence effrénée",
+   "alliance": {
+    "icons": [
+     "cadence"
+    ],
+    "malus": [
+     "portee"
+    ],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "cadence"
+    ],
+    "malus": [
+     "portee"
+    ],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-22",
+   "name": "Tir tendu",
+   "alliance": {
+    "icons": [
+     "portee"
+    ],
+    "malus": [
+     "degats"
+    ],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "portee"
+    ],
+    "malus": [
+     "degats"
+    ],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-23",
+   "name": "Marché noir",
+   "alliance": {
+    "icons": [
+     "prix_recrue"
+    ],
+    "malus": [
+     "prix_amelioration"
+    ],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "prix_recrue"
+    ],
+    "malus": [
+     "prix_amelioration"
+    ],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-24",
+   "name": "Forteresse blindée",
+   "alliance": {
+    "icons": [
+     "forteresse"
+    ],
+    "malus": [
+     "degats"
+    ],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "forteresse"
+    ],
+    "malus": [
+     "degats"
+    ],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-25",
+   "name": "Élite sacrifiée",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [
+     "degats"
+    ],
+    "condition": "niveau_haut"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [
+     "degats"
+    ],
+    "condition": "niveau_haut"
+   }
+  },
+  {
+   "code": "R-26",
+   "name": "Formation serrée",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "groupes"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "groupes"
+   }
+  },
+  {
+   "code": "R-27",
+   "name": "Francs-tireurs",
+   "alliance": {
+    "icons": [
+     "degats",
+     "portee"
+    ],
+    "malus": [],
+    "condition": "isoles"
+   },
+   "horde": {
+    "icons": [
+     "degats",
+     "portee"
+    ],
+    "malus": [],
+    "condition": "isoles"
+   }
+  },
+  {
+   "code": "R-28",
+   "name": "Armée variée",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "varies"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "varies"
+   }
+  },
+  {
+   "code": "R-29",
+   "name": "Dernier rempart",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pres_forteresse"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pres_forteresse"
+   }
+  },
+  {
+   "code": "R-30",
+   "name": "Embuscade",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pres_entree"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pres_entree"
+   }
+  },
+  {
+   "code": "R-31",
+   "name": "Premier sang",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "indemnes"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "indemnes"
+   }
+  },
+  {
+   "code": "R-32",
+   "name": "Coup de grâce",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "blesses"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "blesses"
+   }
+  },
+  {
+   "code": "R-33",
+   "name": "Moral montant",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   }
+  },
+  {
+   "code": "R-34",
+   "name": "Chasseurs de rapides",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "rapides"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "rapides"
+   }
+  },
+  {
+   "code": "R-35",
+   "name": "Briseurs de hordes",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "petits"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "petits"
+   }
+  },
+  {
+   "code": "R-36",
+   "name": "Prime de butin",
+   "alliance": {
+    "icons": [
+     "butin"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "butin"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-37",
+   "name": "Lames runiques",
+   "alliance": {
+    "icons": [
+     "degats",
+     "cadence"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "degats",
+     "cadence"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-38",
+   "name": "Écho des ricochets",
+   "alliance": {
+    "icons": [
+     "cibles",
+     "explosion"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "cibles",
+     "rebond"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-39",
+   "name": "Malédiction tenace",
+   "alliance": {
+    "icons": [
+     "brulure"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "malediction"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-40",
+   "name": "Chausse-trappes",
+   "alliance": {
+    "icons": [
+     "ralentissement"
+    ],
+    "malus": [],
+    "condition": "premier_tir"
+   },
+   "horde": {
+    "icons": [
+     "ralentissement"
+    ],
+    "malus": [],
+    "condition": "premier_tir"
+   }
+  },
+  {
+   "code": "R-41",
+   "name": "Réparations",
+   "alliance": {
+    "icons": [
+     "soin"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   },
+   "horde": {
+    "icons": [
+     "soin"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   }
+  },
+  {
+   "code": "R-42",
+   "name": "Trésor de guerre",
+   "alliance": {
+    "icons": [
+     "or"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "or"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-43",
+   "name": "Intérêts",
+   "alliance": {
+    "icons": [
+     "or"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   },
+   "horde": {
+    "icons": [
+     "or"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   }
+  },
+  {
+   "code": "R-44",
+   "name": "Promotion",
+   "alliance": {
+    "icons": [
+     "niveau"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "niveau"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-45",
+   "name": "Exécution",
+   "alliance": {
+    "icons": [
+     "execution"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "execution"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-46",
+   "name": "Tueur de géants",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "lourds"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "lourds"
+   }
+  },
+  {
+   "code": "R-47",
+   "name": "Herse",
+   "alliance": {
+    "icons": [
+     "herse"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "herse"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-48",
+   "name": "Tir de couverture",
+   "alliance": {
+    "icons": [
+     "portee",
+     "degats"
+    ],
+    "malus": [],
+    "condition": "longue_portee"
+   },
+   "horde": {
+    "icons": [
+     "portee",
+     "degats"
+    ],
+    "malus": [],
+    "condition": "longue_portee"
+   }
+  },
+  {
+   "code": "R-49",
+   "name": "Rage du désespoir",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pv_perdus"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pv_perdus"
+   }
+  },
+  {
+   "code": "R-50",
+   "name": "Levée en masse",
+   "alliance": {
+    "icons": [
+     "prix_recrue",
+     "prix_amelioration"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "prix_recrue",
+     "prix_amelioration"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-51",
+   "name": "Marque du chasseur",
+   "alliance": {
+    "icons": [
+     "marque"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "marque"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-52",
+   "name": "Prime de guerre",
+   "alliance": {
+    "icons": [
+     "butin"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "butin"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-53",
+   "name": "Dernier souffle",
+   "alliance": {
+    "icons": [
+     "dernier_souffle"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "dernier_souffle"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-54",
+   "name": "Armée d’élite",
+   "alliance": {
+    "icons": [
+     "degats",
+     "cadence"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "degats",
+     "cadence"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-55",
+   "name": "Ascension",
+   "alliance": {
+    "icons": [
+     "niveau"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "niveau"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-56",
+   "name": "Frénésie sanguinaire",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "par_elimination"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "par_elimination"
+   }
+  },
+  {
+   "code": "R-57",
+   "name": "Forteresse imprenable",
+   "alliance": {
+    "icons": [
+     "forteresse",
+     "soin"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "forteresse",
+     "soin"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-58",
+   "name": "Pluie de feu",
+   "alliance": {
+    "icons": [
+     "cibles",
+     "rayon",
+     "explosion"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "cibles",
+     "rayon",
+     "explosion"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-59",
+   "name": "Fortune royale",
+   "alliance": {
+    "icons": [
+     "or",
+     "prix_recrue"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "or",
+     "prix_recrue"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "R-60",
+   "name": "Temps suspendu",
+   "alliance": {
+    "icons": [
+     "ralentissement"
+    ],
+    "malus": [],
+    "condition": "premier_tir"
+   },
+   "horde": {
+    "icons": [
+     "ralentissement"
+    ],
+    "malus": [],
+    "condition": "premier_tir"
+   }
+  },
+  {
+   "code": "H-01",
+   "name": "Chasseur de champions",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "champions"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "champions"
+   }
+  },
+  {
+   "code": "H-02",
+   "name": "Prime des champions",
+   "alliance": {
+    "icons": [
+     "butin"
+    ],
+    "malus": [],
+    "condition": "champions"
+   },
+   "horde": {
+    "icons": [
+     "butin"
+    ],
+    "malus": [],
+    "condition": "champions"
+   }
+  },
+  {
+   "code": "H-03",
+   "name": "Forge ardente",
+   "alliance": {
+    "icons": [
+     "niveau"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   },
+   "horde": {
+    "icons": [
+     "niveau"
+    ],
+    "malus": [],
+    "condition": "par_vague"
+   }
+  },
+  {
+   "code": "H-04",
+   "name": "Sceau des anciens",
+   "alliance": {
+    "icons": [
+     "sceau",
+     "degats"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "sceau",
+     "degats"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "H-05",
+   "name": "Hiver éternel",
+   "alliance": {
+    "icons": [
+     "ralentissement"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "ralentissement"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "H-06",
+   "name": "Charges en chaîne",
+   "alliance": {
+    "icons": [
+     "explosion_mort"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "explosion_mort"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "H-07",
+   "name": "Héros du rempart",
+   "alliance": {
+    "icons": [
+     "degats",
+     "portee"
+    ],
+    "malus": [],
+    "condition": "heros"
+   },
+   "horde": {
+    "icons": [
+     "degats",
+     "portee"
+    ],
+    "malus": [],
+    "condition": "heros"
+   }
+  },
+  {
+   "code": "H-08",
+   "name": "Doctrine unique",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "famille_unique"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "famille_unique"
+   }
+  },
+  {
+   "code": "H-09",
+   "name": "Supériorité numérique",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "nombre"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "nombre"
+   }
+  },
+  {
+   "code": "H-10",
+   "name": "Perce-armures",
+   "alliance": {
+    "icons": [
+     "perce_armure",
+     "degats"
+    ],
+    "malus": [],
+    "condition": "lourds"
+   },
+   "horde": {
+    "icons": [
+     "perce_armure",
+     "degats"
+    ],
+    "malus": [],
+    "condition": "lourds"
+   }
+  },
+  {
+   "code": "H-11",
+   "name": "Muraille vivante",
+   "alliance": {
+    "icons": [
+     "herse"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "herse"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "H-12",
+   "name": "Pacte de sang",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [
+     "forteresse"
+    ],
+    "condition": "par_vague"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [
+     "forteresse"
+    ],
+    "condition": "par_vague"
+   }
+  },
+  {
+   "code": "H-13",
+   "name": "Arsenal royal",
+   "alliance": {
+    "icons": [
+     "prix_amelioration"
+    ],
+    "malus": [],
+    "condition": ""
+   },
+   "horde": {
+    "icons": [
+     "prix_amelioration"
+    ],
+    "malus": [],
+    "condition": ""
+   }
+  },
+  {
+   "code": "H-14",
+   "name": "Fléau",
+   "alliance": {
+    "icons": [
+     "malediction"
+    ],
+    "malus": [],
+    "condition": "par_elimination"
+   },
+   "horde": {
+    "icons": [
+     "malediction"
+    ],
+    "malus": [],
+    "condition": "par_elimination"
+   }
+  },
+  {
+   "code": "H-15",
+   "name": "Dernier carré",
+   "alliance": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pres_forteresse"
+   },
+   "horde": {
+    "icons": [
+     "degats"
+    ],
+    "malus": [],
+    "condition": "pres_forteresse"
+   }
+  }
+ ],
+ "talents": {
+  "hp": "forteresse",
+  "direct": "degats",
+  "secondary": "explosion (rebond pour les haches)",
+  "curse": "malediction (brulure pour l'Alliance)",
+  "range": "portee"
+ }
+}
