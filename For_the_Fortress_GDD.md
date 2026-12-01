@@ -1,6 +1,12 @@
 # For the Fortress!
 
-Game Design Document — Version 1.23 — 1er décembre 2026
+Game Design Document — Version 1.26 — 1er décembre 2026
+
+Règle de profondeur du plateau (1er décembre 2026, MAJ-142) : tout ce qui occupe l'espace du plateau se dessine du plus lointain au plus proche. La règle est confirmée ; son application au jeu (éruptions, forteresse, décors, effets au sol) reste à intégrer. Le jeu reste en 0.286.
+
+Version 0.286 du jeu (1er décembre 2026) : **étiquettes E1 à E6 retirées du plateau** (MAJ-141).
+
+Version 0.285 du jeu (1er décembre 2026) : **ralentissement du Mage de givre et du Chaman des marais affiché à l'impact** (MAJ-140), rendu seulement.
 
 Version 0.284 du jeu (1er décembre 2026) : **badge de volatilité de l'Alchimiste affiché à l'impact de sa fiole** (MAJ-139), rendu seulement.
 
@@ -1869,6 +1875,9 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-142 | **Profondeur du plateau** : les éléments qui occupent l'espace du monde (unités, forteresse, pièces de décor, effets ancrés au sol) se dessinent du plus lointain au plus proche, d'après la coordonnée verticale de leur appui projeté au sol ; l'appui fixe la profondeur pendant les sauts, les vols et les animations ; les effets attachés à une unité suivent sa profondeur ; les calques à plat et l'interface gardent leur couche. Règle d'affichage, sans effet sur le combat — V (règle). Application : unités, défenseurs et aperçu d'achat déjà triés ; éruptions, forteresse, décors et effets au sol à intégrer — H | Décision du porteur, 1er décembre 2026 (écrite par Codex, confirmée à Claude Code : « Oui, reprends-la ») ; `AGENTS.md`, `design/Visuels_Profondeur_Plateau.md` |
+| MAJ-141 | **Plateau sans étiquettes E1 à E6** : numéros et cartouches d'emplacement retirés du plateau ; losanges, pointes dorées de la sélection, touches 1 à 6, numéro de la fiche, aide clavier, entrées ennemies et bilans conservés. Remplace les numéros de MAJ-135 — V | Décision du porteur, 1er décembre 2026 (notée par Codex ; « Oui, retire-les ») ; `design/Plateau_sans_etiquettes_v0286.md`, `design/Visuels_Plateau_Sans_Numeros.md` |
+| MAJ-140 | **Repère de ralentissement à l'impact** pour le Mage de givre (0,48 s après le tir) et le Chaman des marais (0,52 s), comme pour le Paladin ; repère déjà visible conservé au renouvellement ; ralentissement d'un piège ou d'une entrée de carte affiché aussitôt. L'ennemi est toujours ralenti dès le tir — V | Décision du porteur, 1er décembre 2026 (« Oui, aligne-les ») ; `design/Ralentissement_impact_v0285.md` |
 | MAJ-139 | **Badge de volatilité de l'Alchimiste à l'impact** de sa fiole (0,52 s après le tir : départ à 0,40 s et vol de 0,12 s), comme celui du Gobelin des braises (MAJ-75) ; badge déjà visible conservé au renouvellement ; explosion et fenêtre de 4 s inchangées, comptées dès le tir — V | Décision du porteur, 1er décembre 2026 (« Oui, aligne-le ») ; `design/Badge_Alchimiste_v0284.md` |
 | MAJ-138 | **Badge de pillage du Marchand mercenaire à l'impact** de sa pièce (0,52 s après le tir : départ à 0,40 s et vol de 0,12 s), comme celui du Pillard gobelin (MAJ-74) ; badge déjà visible conservé au renouvellement ; bonus de +120 % et fenêtre de 4 s inchangés, comptés dès le tir — V | Décision du porteur, 1er décembre 2026 (« Oui, aligne-le »), question de Codex ; `design/Badge_Marchand_v0283.md` |
 | MAJ-137 | **Visuels de Codex validés du 29 novembre au 1er décembre** : Courants ascendants au sol (annonce, saut, retour au sol, remous partagés), élimination du Crabe, boucliers du Cor d'alarme compacts dans les groupes serrés, lame du Seigneur de guerre et cas de la cible qui l'a dépassée, emblèmes de difficulté écartés de 4 px, portrait et entrée de l'ennemi inspecté, contours adoucis (mipmaps) sur 63 planches de 22 unités. Le bond reste immédiat dans le combat ; les règles ne changent pas — V (dessins validés par le porteur, intégration demandée le 1er décembre 2026 : « Oui, intègre-les ») | Fiches `Visuels_*.md` de Codex ; `design/Integration_visuels_v0282.md` |
@@ -2244,6 +2253,12 @@ Version 1.22 — 1er décembre 2026 : jeu 0.283. **Badge de butin du Marchand à
 
 Version 1.23 — 1er décembre 2026 : jeu 0.284. **Badge de volatilité de l'Alchimiste à l'impact** (MAJ-139).
 
+Version 1.24 — 1er décembre 2026 : jeu 0.285. **Ralentissement affiché à l'impact** (MAJ-140).
+
+Version 1.25 — 1er décembre 2026 : jeu 0.286. **Étiquettes E1 à E6 retirées du plateau** (MAJ-141).
+
+Version 1.26 — 1er décembre 2026 : jeu 0.286, inchangé. **Règle de profondeur du plateau** confirmée (MAJ-142), à appliquer.
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2536,7 +2551,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 1er décembre 2026 (GDD 1.23, jeu 0.284)
+### État au 1er décembre 2026 (GDD 1.26, jeu 0.286)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2558,7 +2573,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.23, jeu 0.284 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.26, jeu 0.286 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -3033,5 +3048,7 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.282 | Courants ascendants au sol, Crabe, boucliers, inspection et filtrage ; GDD 1.21 |
 | 0.283 | Badge de butin du Marchand à l'impact ; GDD 1.22 |
 | 0.284 | Badge de volatilité de l'Alchimiste à l'impact ; GDD 1.23 |
+| 0.285 | Ralentissement affiché à l'impact ; GDD 1.24 |
+| 0.286 | Étiquettes E1 à E6 retirées du plateau ; GDD 1.25 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

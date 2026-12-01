@@ -690,15 +690,24 @@ func arrival_point(shot: Dictionary) -> Vector2:
 			if int(model.elimination_events[index].enemy_id) == target: return project(displayed_fall(model.elimination_events[index],arrival-float(model.elimination_events[index].time)).point)
 	return project(shot.to)
 
-## Le début du ralentissement infligé par le Paladin s'affiche à l'arrivée de l'éclat (le modèle l'applique dès le tir).
-func paladin_slow_pending(enemy: Dictionary) -> bool:
+## Le début du ralentissement s'affiche à l'arrivée du projectile qui l'inflige (le modèle l'applique dès le tir) : Paladin (v0.272), puis Mage de givre et Chaman des marais
+## (v0.285, décision du porteur du 1er décembre 2026 : « Oui, aligne-les »). La première arrivée visible d'un de ces tirs sur la cible affiche le repère. Un ralentissement déjà
+## en cours le reste ; celui d'un piège (Chausse-trappes, entrée de carte) n'attend rien.
+const SLOW_DISPLAY_TYPES: Array[int] = [FROST_TYPE,WISP_TYPE,PALADIN_TYPE]
+func slow_display_pending(enemy: Dictionary) -> bool:
 	if model == null or not enemy.has("slow_start"): return false
+	var start: float = float(enemy.slow_start)
+	if model.elapsed-start >= LONGEST_LANDING: return false
+	var started: bool = false # le ralentissement vient bien d'un de ces tirs
+	var shown: float = INF
 	for index in range(model.shots.size()-1,-1,-1):
 		var shot: Dictionary = model.shots[index]
-		var age: float = model.elapsed-float(shot.time)
-		if age > 1.0: break
-		if int(shot.get("type",-1)) == PALADIN_TYPE and int(shot.get("target_id",-1)) == int(enemy.id) and is_equal_approx(float(enemy.slow_start),float(shot.time)) and age >= 0.0 and age < launch_delay(shot)+PALADIN_FLIGHT: return true
-	return false
+		var time: float = float(shot.time)
+		if time < start-0.0005: break
+		if int(shot.get("type",-1)) not in SLOW_DISPLAY_TYPES or int(shot.get("target_id",-1)) != int(enemy.id): continue
+		started = started or is_equal_approx(time,start)
+		shown = minf(shown,time+launch_delay(shot)+flight_time(shot))
+	return started and model.elapsed < shown
 
 static func projectile_position(shot: Dictionary, age: float) -> Vector2:
 	var progress: float = clampf(age / projectile_flight(int(shot.type)),0.0,1.0)
@@ -1587,30 +1596,21 @@ func polygon(points: Array[Vector2], color: Color) -> void:
 		projected.append(project(point))
 	draw_colored_polygon(projected, color)
 
-## Repère d'emplacement (v0.280, dessin de Codex validé) : pointes dorées si sélectionné ; numéro centré dans le losange, ou dans un cartouche sous le défenseur et l'aperçu d'achat.
+## Emplacement sélectionné (v0.280, dessin de Codex validé) : pointes dorées aux deux bouts du losange. Les étiquettes E1 à E6 sont retirées du plateau depuis la v0.286
+## (décision du porteur du 1er décembre 2026) ; la fiche, l'aide clavier et les bilans gardent le numéro de l'emplacement.
 const SLOT_INK := Color("132625")
-const SLOT_ACCENTS: Array[Color] = [Color("83a796"),Color("f4d28c")]
-static var _slot_boxes: Array[StyleBoxFlat] = []
-func _draw_slot_marker(center: Vector2, index: int, occupied: bool) -> void:
-	var chosen: bool = selected == index
-	var accent: Color = SLOT_ACCENTS[int(chosen)]
-	if chosen:
-		for side in [-1,1]:
-			var tip := center+Vector2(side*26,0)
-			var corner := PackedVector2Array([tip+Vector2(-side*9,-4.5),tip,tip+Vector2(-side*9,4.5)])
-			draw_polyline(corner,SLOT_INK,5.5,true)
-			draw_polyline(corner,accent,2.75,true)
-	var caption := "E%d" % (index+1)
-	var width: float = ceilf(font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
-	if occupied:
-		if _slot_boxes.is_empty():
-			for border in SLOT_ACCENTS:
-				var box := StyleBoxFlat.new()
-				box.bg_color = SLOT_INK;box.border_color = border
-				box.set_border_width_all(1);box.set_corner_radius_all(4)
-				_slot_boxes.append(box)
-		draw_style_box(_slot_boxes[int(chosen)],Rect2(center+Vector2(-width*0.5-5,14),Vector2(width+10,18)))
-	draw_string(font,center+Vector2(-width*0.5,27 if occupied else 5),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("ffe5a8") if chosen else INK)
+const SLOT_ACCENT := Color("f4d28c")
+static func slot_corners(center: Vector2) -> Array[PackedVector2Array]:
+	var corners: Array[PackedVector2Array] = []
+	for side in [-1,1]:
+		var tip := center+Vector2(side*26,0)
+		corners.append(PackedVector2Array([tip+Vector2(-side*9,-4.5),tip,tip+Vector2(-side*9,4.5)]))
+	return corners
+
+func _draw_slot_selection(center: Vector2) -> void:
+	for corner in slot_corners(center):
+		draw_polyline(corner,SLOT_INK,5.5,true)
+		draw_polyline(corner,SLOT_ACCENT,2.75,true)
 
 ## Portée sur la route (v0.280, dessin de Codex validé) : filet sombre de 7 px et trait coloré de 3,5 px, découpés par l'anneau de portée là où la route le traverse.
 const RANGE_ROAD_INK := Color("233734")
@@ -1895,9 +1895,7 @@ func _draw() -> void:
 		var diamond := PackedVector2Array([center + Vector2(-26, 0), center + Vector2(0, -13), center + Vector2(26, 0), center + Vector2(0, 13)])
 		draw_colored_polygon(diamond, SLOT_FILL)
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
-		var occupied: bool = model != null and not model.defenders[index].is_empty()
-		occupied = occupied or (not ghost.is_empty() and ghost.slot == index)
-		_draw_slot_marker(center,index,occupied)
+		if selected == index: _draw_slot_selection(center)
 	_draw_fortress(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()
 	for index in range(screen_routes.size()):
@@ -1962,7 +1960,7 @@ func _draw() -> void:
 			elif model.enemy_underground(actor.enemy):
 				_draw_burrow(actor.point,actor.enemy)
 			else:
-				if Model.enemy_is_slowed(actor.enemy) and not paladin_slow_pending(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
+				if Model.enemy_is_slowed(actor.enemy) and not slow_display_pending(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
 				var feedback: Array[Dictionary] = recent_enemy_damage(actor.enemy.id)
 				_draw_champion_aura(actor.point,actor.enemy)
 				_burrow_sink = burrow_sink(actor.enemy)

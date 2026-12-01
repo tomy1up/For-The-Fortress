@@ -23,4 +23,4 @@
 
 ## Constaté, non touché
 
-- Le repère de ralentissement au sol du Mage de givre et du Chaman des marais apparaît encore dès le tir, dans les deux factions ; celui du Paladin attend l'impact.
+- Le repère de ralentissement au sol du Mage de givre et du Chaman des marais apparaît encore dès le tir, dans les deux factions ; celui du Paladin attend l'impact. Aligné en v0.285 (`Ralentissement_impact_v0285.md`).

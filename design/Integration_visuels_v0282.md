@@ -21,7 +21,7 @@
 - **Non repris** : le badge de butin du Marchand différé à l'impact, proposé par Codex (question au porteur).
 - **Fichiers** : repris un par un depuis `art/codex`, sans fusion. Les 63 réglages d'import ne changent que `mipmaps/generate`. La planche du Seigneur est celle du lot validé (même empreinte que l'essai).
 - **Courants** : un ennemi sous terre garde son rendu ; le repère provisoire reste en secours si les planches manquent.
-- **À regarder** : sur les cartes où deux emplacements se touchent (mission 121, E2 et E4), le losange du second recouvre en partie le cartouche du premier, depuis les repères de la v0.280.
+- **À regarder** : sur les cartes où deux emplacements se touchent (mission 121, E2 et E4), le losange du second recouvre en partie le cartouche du premier, depuis les repères de la v0.280. Réglé en v0.286 : les étiquettes sont retirées (`Plateau_sans_etiquettes_v0286.md`).
 
 ## Contrôles
 

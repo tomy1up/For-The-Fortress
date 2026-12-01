@@ -620,10 +620,20 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.284 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.286 publiée)
+
+- **v0.286, plateau sans étiquettes E1 à E6** (MAJ-141, « Oui, retire-les », fiche `design/Plateau_sans_etiquettes_v0286.md`) : `_draw_slot_selection` dans `valley_view.gd`. Test : `test_board_labels_v286.gd`.
+- **À décider par le porteur** : textes qui nomment encore E1 à E6 (bandeau des Éruptions, synergies à former, bilan) ; application de la règle de profondeur au jeu. La règle est confirmée et reprise dans `AGENTS.md` (MAJ-142) ; l'audit visuel demandé par le porteur est fait (`design/Audit_profondeur_v0286.md`, aucun changement de rendu) : forteresse, ennemis qui tombent, impacts et cendres d'éruption sont les principaux écarts. Maquettes de Codex (éruptions, forteresse, décors) confirmées par la mesure.
+- Contrôles v0.286 : régression 171/171 (325 377 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.285 ; 239 références visuelles renouvelées (étiquettes retirées) puis 251/251 au recontrôle.
+
+### v0.285 (publiée)
+
+- **v0.285, ralentissement affiché à l'impact** (MAJ-140, « Oui, aligne-les », fiche `design/Ralentissement_impact_v0285.md`) : `slow_display_pending` dans `valley_view.gd`. Rendu seulement. Test : `test_slow_display_v285.gd`.
+- Contrôles v0.285 : régression 170/170 (316 735 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.284 ; deux références visuelles renouvelées (Chaman des marais), 249/251 conformes.
+
+### v0.284 (publiée)
 
 - **v0.284, badge de l'Alchimiste à l'impact** (MAJ-139, « Oui, aligne-le », fiche `design/Badge_Alchimiste_v0284.md`) : `VOLATILE_DISPLAY_TYPES` dans `valley_view.gd`. Rendu seulement.
-- **À décider par le porteur** : repère de ralentissement du Mage de givre et du Chaman des marais, affiché dès le tir alors que celui du Paladin attend l'impact.
 - Contrôles v0.284 : régression 169/169 (316 621 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.283 ; captures 251/251 (la série `hero_alliance_coast171play` dépasse parfois le seuil quand le PC est chargé : respiration du Paladin au temps réel, la rejouer seule).
 
 ### v0.283 (publiée)
@@ -635,7 +645,6 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 - **v0.282, lots de Codex du 29 novembre et de la nuit** (MAJ-137, « Oui, intègre-les », fiche `design/Integration_visuels_v0282.md`). `valley_model.gd` : informations d'affichage sur l'événement `updraft`, sans effet. Test : `test_visuals_v282.gd`.
 - **À décider par le porteur** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance.
-- **À regarder** : cartouche d'emplacement recouvert quand deux emplacements se touchent (mission 121, E2 et E4).
 - Contrôles v0.282 : régression 169/169 (316 614 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 140 parties égales à la v0.281 ; 69 références visuelles renouvelées puis 251/251 au recontrôle.
 
 ### v0.281 (publiée)
