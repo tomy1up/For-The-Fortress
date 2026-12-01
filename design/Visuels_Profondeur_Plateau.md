@@ -107,3 +107,15 @@ Lors d’un bond naturel des Courants ascendants en 141, la silhouette s’élè
 ![Ombre avant, pendant et après un bond des Courants](essais/profondeur_marques_sol_v0287/Ombre_pendant_le_bond.png)
 
 40 captures de ralentissement mis en scène sur les missions 2 et 54 dans les deux factions. Dix captures supplémentaires en combat sur 141, avant, pendant et après le bond dans les deux factions. Les suites du ralentissement, des affixes et des repères de combat totalisent 24 638 contrôles réussis. L’export Windows reste à vérifier.
+
+## Pastille de niveau près de la forteresse
+
+Maquette du 1er décembre 2026 sur la v0.287. En mission 122, la forteresse et sa hampe recouvrent encore une partie de la pastille près du défenseur. La proposition la pose à hauteur du socle sur son flanc droit, dans un espace dégagé. L’ordre de profondeur suit toujours l’appui du défenseur.
+
+![Pastille 4B dans les deux factions, avant et après](essais/pastilles_niveau_v0287/Pastille_mission_122.png)
+
+[Mission 122 en plein écran](essais/pastilles_niveau_v0287/Mission_122_taille_native.png)
+
+Après les trois positions actuelles de `level_badge_spot`, essayer (+35, 0) px lorsque la position retenue recoupe encore la silhouette de la forteresse. Vérifier la marge de 12 px autour de ce centre avant de le retenir. La mesure d’occlusion au rayon de 12 px porte sur la silhouette simplifiée. Le rendu en mission 122 vérifie aussi la séparation réelle avec la hampe et la bannière. Garder la position choisie d’un niveau à l’autre.
+
+Sur les 1 200 emplacements des 200 missions, la maquette déplace uniquement celui de la mission 122. Vingt-quatre captures dans les deux factions couvrent les niveaux 2 et 4B de la 122 et deux positions de contrôle aux missions 123 et 136. Le rendu de la pastille décalée est identique au pixel près à un rendu témoin sans recouvrement, dans sa zone de 27 × 27 px. Les positions et pixels des deux témoins concordent. La suite actuelle du tri passe ses 17 126 contrôles avec la maquette désactivée. Le branchement attend l’avis du porteur.

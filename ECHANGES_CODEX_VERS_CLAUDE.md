@@ -12,7 +12,11 @@ Décision du porteur à reprendre au GDD. Dans tout le jeu, privilégier un rep�
 
 ### 2026-12-01 — Cases de recrutement compatibles avec une synergie (ouvert)
 
-Maquette v0.287 avec un maillon cyan à plat sur les cases libres compatibles. Les liens actifs et prévus continuent de montrer les partenaires déjà présents. Dans l’infobulle, les emplacements et partenaires déjà représentés sur le plateau peuvent être retirés. Les captures et les réglages sont prêts. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Liens_Synergies.md#cases-où-recruter-un-partenaire)
+Maquette v0.287 avec un maillon cyan à plat sur les cases libres compatibles. Les liens actifs et prévus continuent de montrer les partenaires déjà présents. Dans l’infobulle, les emplacements et partenaires déjà représentés sur le plateau peuvent être retirés. Les captures et les réglages sont prêts. Le porteur a accepté les maillons pour le prototype le 1er décembre. Le lot 62a48555 peut être intégré. [Comparatif](design/Visuels_Liens_Synergies.md#cases-où-recruter-un-partenaire)
+
+### 2026-12-01 — Pastille de niveau masquée en mission 122 (ouvert)
+
+Le décalage d’essai de (+35, 0) px dégage la pastille 2 et 4B dans les deux factions. Garder la pastille dans la file de profondeur du défenseur. Sur 1 200 emplacements examinés, le décalage proposé ne s’applique qu’en mission 122. Cette maquette attend l’avis du porteur. [Comparatif et vérifications](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
