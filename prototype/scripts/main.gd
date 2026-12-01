@@ -46,6 +46,11 @@ var wave_notice_wave: int = -1
 var wave_notice: Panel
 var wave_notice_title: Label
 var wave_notice_detail: Label
+## Pictogramme de l'annonce de vague (v0.280, dessins de Codex validés) : sablier du compte à rebours, chevrons du départ, crâne de la finale.
+const WAVE_ICONS: Dictionary = {"countdown":preload("res://assets/ui/combat/waves/vague_compte_24.png"),"start":preload("res://assets/ui/combat/waves/vague_depart_24.png"),"finale":preload("res://assets/ui/combat/waves/vague_finale_24.png")}
+var wave_notice_frame: Panel
+var wave_notice_icon: TextureRect
+var wave_notice_styles: Array[StyleBoxFlat] = [] # ordinaire, finale
 const MetaScreen = preload("res://scripts/meta_screen.gd")
 var meta_profile: RefCounted
 var meta_menu = MetaScreen.new()
@@ -112,6 +117,10 @@ var combat_numbers_visible: bool = false
 var fortress_bar: ProgressBar
 var fortress_fill: StyleBoxFlat
 var details_label: Label
+## Bonus des Vétérans (v0.280, dessin de Codex validé) : vagues tenues et gain de dégâts de l'unité sélectionnée (types 40 et 45).
+var veteran_panel: Panel
+var veteran_value: Label
+var veteran_ticks: Array[ColorRect] = []
 var inspection_numbers_button: Button
 var inspection_numbers_visible: bool = false
 var title_label: Label
@@ -121,6 +130,8 @@ var start_button: Button
 var countdown_bar: ProgressBar
 var countdown_fill: StyleBoxFlat
 var speed_button: Button
+const SPEED_ICONS: Dictionary = {1:preload("res://assets/ui/combat/speed/x1.png"),2:preload("res://assets/ui/combat/speed/x2.png"),10:preload("res://assets/ui/combat/speed/x10.png")}
+var speed_icon: TextureRect
 var reset_button: Button
 var upgrade_button: Button
 var specialisation_panel: ColorRect
@@ -190,6 +201,7 @@ var enemy_health: Label
 var enemy_health_bar: ProgressBar
 var enemy_threat: Label
 var enemy_reward: Label
+var enemy_portrait: TextureRect # portrait de la prévision de vague, dans la fiche de l'ennemi inspecté (v0.282, dessin de Codex validé)
 var enemy_status: Label
 var enemy_entry: Label
 var enemy_prompt: Label
@@ -197,6 +209,8 @@ var summary_open: bool = false
 var summary_button: Button
 var summary_panel: ColorRect
 var summary_title: Label
+const SUMMARY_ICONS: Dictionary = {"victory":preload("res://assets/ui/combat/summary/victory.png"),"defeat":preload("res://assets/ui/combat/summary/defeat.png"),"continue":preload("res://assets/ui/combat/summary/continue.png")}
+var summary_icon: TextureRect
 var summary_subtitle: Label
 var summary_totals: Label
 var summary_rows: Array[Button] = []
@@ -245,6 +259,8 @@ var boss_name: Label
 var boss_health: Label
 var boss_bar: ProgressBar
 var boss_threat: Label
+var boss_portrait: TextureRect
+var boss_styles: Array[StyleBoxFlat] = [] # arrivée ordinaire, arrivée fatale (v0.280, habillage de Codex validé)
 var keyboard_focus_context: String = ""
 var syncing_keyboard_focus: bool = false
 
@@ -1206,8 +1222,15 @@ func _build_interface() -> void:
 	affix_label = _label(screen,"",Vector2(34,96),Vector2(440,20),13,Color("e5c777"))
 	affix_label.tooltip_text = "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme. Réglage d’essai."
 	wave_notice = _panel(screen,Rect2(350,24,520,54))
-	wave_notice_title = _label(wave_notice,"",Vector2(14,4),Vector2(492,24),18,Color("e5ca88"))
-	wave_notice_detail = _label(wave_notice,"",Vector2(14,30),Vector2(492,18),12,Color("bbcbbf"))
+	wave_notice_title = _label(wave_notice,"",Vector2(60,4),Vector2(446,24),18,Color("e5ca88"))
+	wave_notice_detail = _label(wave_notice,"",Vector2(60,30),Vector2(446,18),12,Color("bbcbbf"))
+	wave_notice_frame = _panel(wave_notice,Rect2(12,9,36,36))
+	for colors in [["243427","806b44"],["342524","935d52"]]:
+		var frame_style := StyleBoxFlat.new()
+		frame_style.bg_color = Color(colors[0]);frame_style.border_color = Color(colors[1])
+		frame_style.set_border_width_all(1);frame_style.set_corner_radius_all(5)
+		wave_notice_styles.append(frame_style)
+	wave_notice_icon = _picture(wave_notice_frame,Rect2(6,6,24,24))
 	wave_notice.visible = false
 	faction_label = _label(screen, "CHOIX DE FACTION", Vector2(898, 33), Vector2(350, 25), 13, Color("cdb47e"))
 	loadout_label = _label(screen,"",Vector2(948,64),Vector2(300,26),12,Color("b6c3b7"))
@@ -1263,6 +1286,7 @@ Cette lecture ne suspend pas le combat ni le départ automatique."
 	side.add_child(countdown_bar)
 	countdown_bar.size = Vector2(234,4)
 	speed_button = _button(side, "Vitesse ×1", Rect2(22, 482, 234, 40), _toggle_speed)
+	speed_icon = _picture(speed_button,Rect2(13,8,24,24))
 	reset_button = _button(side, "Nouvel essai", Rect2(22, 532, 234, 40), _reset)
 	summary_button = _button(side,"Bilan",Rect2(144,532,112,40),_show_run_summary)
 	summary_button.tooltip_text = "Voir le résultat de chaque vague et les améliorations de cette partie."
@@ -1275,6 +1299,7 @@ Cette lecture ne suspend pas le combat ni le départ automatique."
 	inspection_numbers_button.add_theme_font_size_override("font_size",13)
 	inspection_numbers_button.tooltip_text = "Alterner les fiches et aides simplifiées ou chiffrées.\nPour comparer une recrue, survolez ensuite son bouton."
 	details_label = _label(info, "", Vector2(24, 41), Vector2(876, 44), 14, Color("bbcbbf"))
+	_build_veteran_panel(info)
 	for type in range(5): # trois types, l'option de boutique et l'unité héroïque (v0.269)
 		var button: Button = _button(info, "", Rect2(24 + type * 294, 96, 278, 40), _buy.bind(type))
 		button.add_theme_font_size_override("font_size", 14)
@@ -1315,11 +1340,18 @@ Cette lecture ne suspend pas le combat ni le départ automatique."
 func _build_boss_status(screen: Control) -> void:
 	# Commence après la plus longue ligne d'affixe (34 à 445, v0.273) : le panneau en cachait la fin.
 	boss_panel = _panel(screen,Rect2(460,82,460,72))
-	boss_name = _label(boss_panel,"",Vector2(16,6),Vector2(256,24),18,Color("e3c58c"))
-	boss_health = _label(boss_panel,"",Vector2(276,8),Vector2(168,22),14,Color("e0e7db"))
+	for colors in [["192a25","596b55"],["2b201e","a56354"]]:
+		var card := StyleBoxFlat.new()
+		card.bg_color = Color(colors[0]);card.border_color = Color(colors[1])
+		card.set_border_width_all(1);card.set_corner_radius_all(8)
+		boss_styles.append(card)
+	var boss_frame: Panel = _panel(boss_panel,Rect2(9,9,36,54))
+	boss_portrait = _picture(boss_frame,Rect2(3,3,30,48))
+	boss_name = _label(boss_panel,"",Vector2(51,6),Vector2(249,24),18,Color("e3c58c"))
+	boss_health = _label(boss_panel,"",Vector2(302,8),Vector2(146,22),14,Color("e0e7db"))
 	boss_health.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	boss_bar = ProgressBar.new()
-	boss_bar.position = Vector2(16,34)
+	boss_bar.position = Vector2(51,34)
 	boss_bar.show_percentage = false
 	boss_bar.step = 0.0
 	boss_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1329,9 +1361,39 @@ func _build_boss_status(screen: Control) -> void:
 		style.set_corner_radius_all(3)
 		boss_bar.add_theme_stylebox_override(key,style)
 	boss_panel.add_child(boss_bar)
-	boss_bar.size = Vector2(428,8)
-	boss_threat = _label(boss_panel,"",Vector2(16,48),Vector2(428,18),13,Color("e0dbbf"))
+	boss_bar.size = Vector2(397,8)
+	boss_threat = _label(boss_panel,"",Vector2(51,48),Vector2(397,18),13,Color("e0dbbf"))
 	boss_panel.visible = false
+
+const VETERAN_TYPES: Array[int] = [40,45]
+const VETERAN_CAP: float = 0.90 # plafond de `pivot_bonus`
+func _build_veteran_panel(info: Control) -> void:
+	veteran_panel = _panel(info,Rect2(620,96,282,40))
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("1e332b");style.border_color = Color("4d6250")
+	style.set_border_width_all(1);style.set_corner_radius_all(5)
+	veteran_panel.add_theme_stylebox_override("panel",style)
+	_label(veteran_panel,"Vagues tenues",Vector2(11,3),Vector2(145,21),13,Color("cedacb"))
+	veteran_value = _label(veteran_panel,"",Vector2(153,3),Vector2(117,21),13,Color("f0ce84"))
+	veteran_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	for index in range(6):
+		var tick := ColorRect.new()
+		tick.position = Vector2(11+44*index,27);tick.size = Vector2(40,4)
+		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		veteran_panel.add_child(tick)
+		veteran_ticks.append(tick)
+	veteran_panel.hide()
+
+func _update_veteran_panel(occupied: bool) -> void:
+	veteran_panel.visible = occupied and int(model.defenders[selected].type) in VETERAN_TYPES
+	if not veteran_panel.visible: return
+	var gain: float = model.pivot_bonus(model.defenders[selected])
+	var capped: bool = gain >= VETERAN_CAP-0.001
+	veteran_value.text = "+%d %% de dégâts" % roundi(gain*100.0)
+	veteran_value.add_theme_color_override("font_color",Color("f7e1a2") if capped else Color("e3c88d"))
+	var filled: int = veteran_ticks.size() if capped else roundi(gain/float(Model.ROSTER[model.defenders[selected].type].pivot_bonus))
+	for index in range(veteran_ticks.size()):
+		veteran_ticks[index].color = Color("45584e") if index >= filled else Color("f2d385") if capped else Color("b89453")
 
 func _update_boss_status() -> void:
 	boss_panel.visible = false
@@ -1344,15 +1406,51 @@ func _update_boss_status() -> void:
 		boss_bar.max_value = enemy.max_hp
 		boss_bar.value = enemy.hp
 		var fatal: bool = enemy.fortress_damage >= model.fortress_hp
+		boss_portrait.texture = _forecast_portrait(7)
+		boss_panel.add_theme_stylebox_override("panel",boss_styles[int(fatal)])
 		boss_threat.text = "S’il atteint la forteresse, elle perd %d PV%s" % [enemy.fortress_damage," · Défaite" if fatal else ""]
 		boss_threat.add_theme_color_override("font_color",Color("ed9989") if fatal else Color("e0dbbf"))
 		return
+
+## Groupes affichés au plus : la campagne en compte cinq au maximum (contrôle de Codex sur les 8 000 prévisions) ; quatre lignes cachaient le cinquième avant la v0.280.
+const FORECAST_GROUPS: int = 6
+const FORECAST_CHIPS: int = 3
+## Repères d'entrée d'une ligne de prévision (v0.280, dessin de Codex validé) : numéro et effectif aux couleurs de la carte.
+var forecast_chips: Array[Array] = []
+
+func _build_forecast_chips(row: Control) -> void:
+	var chips: Array = []
+	for index in range(FORECAST_CHIPS):
+		var chip: Panel = _panel(row,Rect2(50+77*index,39,73,15))
+		var style := StyleBoxFlat.new()
+		style.set_border_width_all(1);style.set_corner_radius_all(3)
+		chip.add_theme_stylebox_override("panel",style)
+		var text: Label = _label(chip,"",Vector2(1,-1),Vector2(71,16),10,Color.WHITE)
+		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		chip.hide()
+		chips.append({"panel":chip,"style":style,"text":text})
+	forecast_chips.append(chips)
+
+## Remplace la ligne de texte par des repères quand ils tiennent tous ; sinon le texte reste affiché.
+func _show_forecast_chips(index: int, entries: Array) -> void:
+	for chip in forecast_chips[index]: chip.panel.hide()
+	var shown: bool = not entries.is_empty() and entries.size() <= FORECAST_CHIPS
+	forecast_routes[index].modulate.a = 0.0 if shown else 1.0
+	if not shown: return
+	for rank in range(entries.size()):
+		var chip: Dictionary = forecast_chips[index][rank]
+		var accent: Color = MapView.entry_color(int(entries[rank].number)-1)
+		chip.style.bg_color = Color("13241f").lerp(accent,0.10)
+		chip.style.border_color = Color("13241f").lerp(accent,0.62)
+		chip.text.add_theme_color_override("font_color",accent.lerp(Color.WHITE,0.26))
+		chip.text.text = "Entrée %d · %d" % [entries[rank].number,entries[rank].count]
+		chip.panel.show()
 
 func _build_wave_forecast(screen: Control) -> void:
 	forecast_panel = _panel(screen,Rect2(946,96,310,156))
 	forecast_title = _label(forecast_panel,"",Vector2(14,10),Vector2(282,24),16,Color("e0dbbf"))
 	forecast_timing = _label(forecast_panel,"",Vector2(14,34),Vector2(282,18),12,Color("aabbb0"))
-	for index in range(4):
+	for index in range(FORECAST_GROUPS):
 		var row := Control.new()
 		row.position = Vector2(14,58+44*index)
 		row.size = Vector2(282,40)
@@ -1377,6 +1475,7 @@ func _build_wave_forecast(screen: Control) -> void:
 		forecast_names.append(_label(row,"",Vector2(50,0),Vector2(232,20),14,Color("e0dbbf")))
 		forecast_details.append(_label(row,"",Vector2(50,22),Vector2(232,18),12,Color("bbcbbf")))
 		forecast_routes.append(_label(row,"",Vector2(50,39),Vector2(232,16),11,Color("cdb47e")))
+		_build_forecast_chips(row)
 	forecast_reward = _label(forecast_panel,"",Vector2(14,106),Vector2(282,22),13,Color("cdb47e"))
 	forecast_note = _label(forecast_panel,"Survolez les groupes pour les détails.",Vector2(14,128),Vector2(282,18),11,Color("aabbb0"))
 	forecast_panel.visible = false
@@ -1417,6 +1516,7 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_rows[index].size.y = row_step-4
 		forecast_routes[index].visible = split_routes
 		forecast_rows[index].visible = index < forecast_data.groups.size()
+		_show_forecast_chips(index,[])
 		if index >= forecast_data.groups.size():
 			forecast_portraits[index].texture = null
 			continue
@@ -1444,6 +1544,7 @@ Gueule-de-Vase : régénère %d %% de ses PV maximum par seconde tant qu’il tr
 			routes_text.append("Entrée %d · %d"%[entry.number,entry.count])
 			forecast_rows[index].tooltip_text += "\nEntrée %d : %d ennemi%s · de %s à %s s après le départ."%[entry.number,entry.count,"" if entry.count==1 else "s",_number(entry.first_at),_number(entry.last_at)]
 		forecast_routes[index].text = " / ".join(routes_text)
+		if split_routes: _show_forecast_chips(index,group.get("entries",[]))
 		forecast_rows[index].tooltip_text += "\nHoraires et intervalles à vitesse ×1 ; divisés par 2 en ×2 et par 10 en ×10 debug."
 	var footer: int = 62+forecast_data.groups.size()*row_step
 	forecast_reward.position.y = footer
@@ -1466,7 +1567,8 @@ func _build_run_summary(screen: Control) -> void:
 	summary_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	screen.add_child(summary_panel)
 	var panel: Panel = _panel(summary_panel,Rect2(154,70,972,660))
-	summary_title = _label(panel,"",Vector2(24,18),Vector2(376,36),26,Color("e0dbbf"))
+	summary_icon = _picture(panel,Rect2(24,20,32,32))
+	summary_title = _label(panel,"",Vector2(67,18),Vector2(333,36),26,Color("e0dbbf"))
 	summary_subtitle = _label(panel,"",Vector2(24,64),Vector2(924,48),14,Color("bbcbbf"))
 	for index in range(4): summary_tabs.append(_button(panel,["Vagues","Défenseurs","Essentiel","Talents"][index],Rect2(420+132*[1,2,0,3][index],22,120,30),_set_summary_tab.bind(index)))
 	summary_wave_content = Control.new()
@@ -1787,6 +1889,7 @@ func _populate_run_summary() -> void:
 	summary_final_button.disabled = true
 	summary_army_heading.text = "Défense finale";summary_bonus_heading.text = "Bonus choisis"
 	summary_wave_arrivals.text = ""
+	summary_icon.texture = SUMMARY_ICONS["defeat" if model.phase == "defeat" else "victory" if _run_finished() else "continue"]
 	summary_title.text = ("Carte terminée" if model.phase == "victory" and not _run_finished() else "Victoire" if model.phase == "victory" else "Défaite") + " · " + ("Alliance" if model.faction == 0 else "Horde")
 	summary_subtitle.text = "Forteresse : %d/%d PV · %d or restants · Survolez une ligne pour les unités et bonus de la vague.\nCombat cumulé : %s s simulées, hors préparation et choix ; la vitesse réduit le temps réel." % [model.fortress_hp,model.max_hp,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",",")]
 	var lost: int = 0
@@ -1851,8 +1954,14 @@ func _build_enemy_inspector(screen: Control) -> void:
 		enemy_health_bar.add_theme_stylebox_override(key,style)
 	enemy_inspector.add_child(enemy_health_bar)
 	enemy_health_bar.size = Vector2(282,8) # Redimensionner après application des styles, sans la hauteur du thème par défaut.
-	enemy_threat = _label(enemy_inspector,"",Vector2(14,84),Vector2(282,44),14,Color("e0dbbf"))
-	enemy_reward = _label(enemy_inspector,"",Vector2(14,132),Vector2(282,22),14,Color("cdb47e"))
+	enemy_threat = _label(enemy_inspector,"",Vector2(14,84),Vector2(220,44),14,Color("e0dbbf"))
+	enemy_reward = _label(enemy_inspector,"",Vector2(14,132),Vector2(220,22),14,Color("cdb47e"))
+	var portrait_frame: Panel = _panel(enemy_inspector,Rect2(241,84,55,70))
+	var portrait_style := StyleBoxFlat.new()
+	portrait_style.bg_color = Color("102721");portrait_style.border_color = Color("425d4f")
+	portrait_style.set_border_width_all(1);portrait_style.set_corner_radius_all(6)
+	portrait_frame.add_theme_stylebox_override("panel",portrait_style)
+	enemy_portrait = _picture(portrait_frame,Rect2(4,4,47,62))
 	enemy_status = _label(enemy_inspector,"",Vector2(14,160),Vector2(282,18),12,Color("aabbb0"))
 	enemy_entry = _label(enemy_inspector,"",Vector2(14,160),Vector2(282,18),12,Color("cdb47e"))
 	enemy_entry.visible = false
@@ -1873,6 +1982,8 @@ func _update_enemy_inspector() -> void:
 		enemy_inspector.visible = true
 		enemy_prompt.visible = false
 		enemy_name.text = Model.Enemies.for_profile(enemy.type,model.faction).name + (" · BOSS" if enemy.type == 7 else " · CHAMPION" if enemy.get("champion",false) else "")
+		enemy_portrait.texture = _forecast_portrait(enemy.type)
+		enemy_portrait.modulate = MapView.EnemyArt.placeholder_tint(Model.Enemies.for_profile(enemy.type,model.faction).id)
 		enemy_health.text = _enemy_health_text(enemy)
 		enemy_health_bar.max_value = enemy.max_hp
 		enemy_health_bar.value = enemy.hp
@@ -2500,6 +2611,19 @@ func _panel(parent: Control, rectangle: Rect2) -> Panel:
 	parent.add_child(panel)
 	return panel
 
+## Image posée dans un panneau : ajustée à son cadre, sans capter la souris.
+func _picture(parent: Control, area: Rect2) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.position = area.position
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.focus_mode = Control.FOCUS_NONE
+	parent.add_child(picture)
+	picture.size = area.size
+	return picture
+
 func _label(parent: Control, text: String, point: Vector2, extent: Vector2, font_size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.text = text
@@ -2543,9 +2667,14 @@ func _start() -> void:
 		map_view.breach_feedback = {}
 	_update_interface()
 
+func _show_wave_icon(kind: String, finale: bool) -> void:
+	wave_notice_icon.texture = WAVE_ICONS["finale" if finale else kind]
+	wave_notice_frame.add_theme_stylebox_override("panel",wave_notice_styles[int(finale)])
+
 func _announce_wave() -> void:
 	if not model.active or choosing_faction: return
 	wave_notice_remaining = WAVE_NOTICE_SECONDS;wave_notice_wave = model.wave
+	_show_wave_icon("start",model.wave == 10)
 	wave_notice_title.text = "VAGUE FINALE" if model.wave == 10 else "VAGUE %d / 10" % model.wave
 	wave_notice_detail.text = "Boss : %s · %d ennemis" % [Model.Enemies.for_profile(7,model.faction).name,model.spawn_schedule.size()] if model.wave == 10 else "%d ennemis · Défendez la forteresse." % model.spawn_schedule.size()
 	var style: StyleBoxFlat = wave_notice.get_theme_stylebox("panel").duplicate()
@@ -2556,6 +2685,7 @@ func _update_wave_notice() -> void:
 	var permitted: bool = not choosing_faction and not meta_menu.visible and not overview_open and not summary_open and pending_slot < 0
 	if permitted and autoplay_started and model.phase == "finished" and model.wave < 10 and countdown_remaining > 0.0 and countdown_remaining <= WAVE_COUNTDOWN_NOTICE_SECONDS and not _countdown_paused():
 		wave_notice.visible = true;wave_notice.modulate.a = 1.0
+		_show_wave_icon("countdown",model.wave == 9)
 		var warning_style: StyleBoxFlat = wave_notice.get_theme_stylebox("panel")
 		if warning_style.border_color != Color("b99b59"):
 			warning_style = warning_style.duplicate();warning_style.border_color = Color("b99b59");wave_notice.add_theme_stylebox_override("panel",warning_style)
@@ -2839,6 +2969,8 @@ func _update_interface() -> void:
 		start_button.tooltip_text += "\nDépart automatique après le décompte. Cliquez pour lancer maintenant."
 	speed_button.text = "Vitesse ×%d%s" % [int(speed)," · debug" if speed == 10.0 else ""]
 	speed_button.disabled = modal
+	speed_icon.texture = SPEED_ICONS[int(speed)]
+	speed_icon.modulate.a = 0.42 if modal else 1.0
 	speed_button.tooltip_text = "Alterner entre ×1, ×2 et ×10 (débogage temporaire).\nSeul le combat accélère ; les 30 secondes de préparation restent inchangées."
 	reset_button.disabled = not _run_finished() or modal
 	reset_button.visible = _run_finished()
@@ -2861,6 +2993,7 @@ func _update_interface() -> void:
 	time_label.text = ("Combat simulé : %.1f s" % (model.completed_time+model.elapsed)).replace(".", ",")
 	hint_label.text = "Sélectionnez E1 à E6 (clic ou touches 1–6) pour construire ou inspecter."
 	var occupied: bool = selected >= 0 and not model.defenders[selected].is_empty()
+	_update_veteran_panel(occupied)
 	inspection_numbers_button.visible = selected >= 0
 	inspection_numbers_button.disabled = modal
 	inspection_numbers_button.text = "Vue simplifiée" if inspection_numbers_visible else "Voir les chiffres"

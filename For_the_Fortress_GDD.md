@@ -1,6 +1,12 @@
 # For the Fortress!
 
-Game Design Document — Version 1.18 — 30 novembre 2026
+Game Design Document — Version 1.21 — 1er décembre 2026
+
+Version 0.282 du jeu (1er décembre 2026) : **Courants ascendants au sol, élimination du Crabe, boucliers du Cor d'alarme, inspection et filtrage des planches** (MAJ-137, visuels de Codex). Les règles ne changent pas.
+
+Version 0.281 du jeu (1er décembre 2026) : **miniatures de campagne de Codex** (MAJ-136) sur les 200 missions. Les règles ne changent pas.
+
+Version 0.280 du jeu (1er décembre 2026) : **repères et panneaux de combat de Codex** (MAJ-135) ; la prévision de vague montre le cinquième groupe. Les règles ne changent pas.
 
 Version 0.279 du jeu (30 novembre 2026) : **le comparatif de boutique montre l'effet de zone de l'unité de base** (MAJ-134). Aucune règle ni valeur ne change.
 
@@ -1859,6 +1865,9 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-137 | **Visuels de Codex validés du 29 novembre au 1er décembre** : Courants ascendants au sol (annonce, saut, retour au sol, remous partagés), élimination du Crabe, boucliers du Cor d'alarme compacts dans les groupes serrés, lame du Seigneur de guerre et cas de la cible qui l'a dépassée, emblèmes de difficulté écartés de 4 px, portrait et entrée de l'ennemi inspecté, contours adoucis (mipmaps) sur 63 planches de 22 unités. Le bond reste immédiat dans le combat ; les règles ne changent pas — V (dessins validés par le porteur, intégration demandée le 1er décembre 2026 : « Oui, intègre-les ») | Fiches `Visuels_*.md` de Codex ; `design/Integration_visuels_v0282.md` |
+| MAJ-136 | **Miniatures de campagne** (dessins de Codex, quatorze lots) : décor du plateau réduit par biome, rivière et pont de la mission 1, tronçons inondés des missions 51 à 60 avec leur légende, îles suspendues, mer du littoral, entrées numérotées aux couleurs de la prévision, forteresse de la faction jouée (la citadelle reste celle du camp adverse). Aucune image nouvelle. Les règles ne changent pas — V (dessins validés par le porteur le 30 novembre 2026, intégration demandée le même jour : « Oui, intègre-les ») | `Visuels_Miniatures_Campagne.md` ; `design/Integration_miniatures_v0281.md` |
+| MAJ-135 | **Repères et panneaux de combat** (dessins de Codex) : chevron de l'ennemi inspecté, bouclier de la Tortue gardienne, emplacements numérotés, portée sur la route (y compris en Tempête de sable), liens de synergie, perte de PV de la forteresse, annonces de vague, entrées dans la prévision, panneau du boss, bonus des Vétérans, bilan, bouton de vitesse, neuf pictogrammes d'affixe. La prévision affiche jusqu'à six groupes (quatre avant, le cinquième était caché). Annonce courte « bond 1 case » pour les Courants ascendants rappelés. Les règles ne changent pas — V (dessins validés par le porteur le 30 novembre 2026, intégration demandée le même jour : « Oui, intègre-les ») | Fiches `Visuels_*.md` de Codex ; `design/Integration_visuels_v0280.md` |
 | MAJ-134 | **Effet de zone de l'unité de base dans « Comparer les chiffres »** : dégâts, autres ennemis touchés et rayon de l'explosion ou du rebond sont montrés même quand l'unité de boutique n'en a pas (18 unités : 4 de l'Alliance, 14 de la Horde), avec « Aucun » en face ; pour l'Alchimiste et le Gobelin des braises, « 80 (à la mort de la cible) » et « Tous dans le rayon ». Remplace l'affichage de la v0.111. Aucune règle ni valeur ne change — V (affichage) ; formulations — H (à confirmer) | Décision du porteur, 30 novembre 2026 (« Oui, montre-le ») ; `design/Comparatif_effet_zone_v0279.md` |
 | MAJ-133 | **Dégâts sur la durée affichés dans la boutique** : une ligne sur la carte (« Brûlure : 8 dégâts après 1 s, puis 8 après 2 s, même hors portée ») et une dans « Comparer les chiffres » (« 8 + 8 (brûlure) ») pour le Pyromancien humain, le Brûleur de cendres et le Chaman des marais (malédiction) ; valeurs et noms du panneau de mission. Numéro de page remis sur une ligne. Aucune règle ni valeur ne change — V (affichage) ; formulations — H (à confirmer) | Décision du porteur, 30 novembre 2026 (« Oui, affiche-la ») ; `design/Brulure_boutique_v0278.md` |
 | MAJ-132 | **Boutique, seconde passe** : quatre unités de l'Alliance changent de dégâts propres seulement (impact / éclats) : Sentinelle elfe 11 → 10 ; Mage de la foudre humain 16 / 8,7 → 17 / 9,2 ; Éclaireur-observateur 7,8 → 6,2 ; Marchand mercenaire 11,5 → 11 ; spécialisations dans les mêmes proportions ; aucune autre unité, règle, portée, cadence ni aucun prix ne change. Réglage sur toutes les missions mesurées de chaque unité et 60 tirages, contrôle sur 30 tirages neufs. À trois défenseurs, les quatre unités sont dans la cible (entre −10 et 0) sur 30 tirages neufs : de −7,7 à −8,9. Aucune ne dépasse plus l'armée de base. À six défenseurs, la Sentinelle (−4,3) et l'Éclaireur (−4,1) sont revenus dans la cible. Le Mage de la foudre (−14,9, trois missions) et le Marchand (−17,1, deux missions) restent faibles ; le Marchand a reculé (+0,1 en v0.276). Le Brûleur, le Vétéran royal et le Mage de givre, non touchés, restent faibles à six. L'écart varie beaucoup d'une carte à l'autre : il décrit une moyenne, pas une mission. Rapports de la v0.276 rejoués avec ses dégâts (`rules_v277`) — V (périmètre et cible) ; valeurs — H (à confirmer en jeu) | Décision du porteur, 30 novembre 2026 (« Oui, seconde passe ») ; `design/Reequilibrage_boutique_v0277.md` |
@@ -2219,6 +2228,12 @@ Version 1.17 — 30 novembre 2026 : jeu 0.278. **Brûlure et malédiction affich
 
 Version 1.18 — 30 novembre 2026 : jeu 0.279. **Le comparatif de boutique montre l'effet de zone de l'unité de base** (MAJ-134).
 
+Version 1.19 — 1er décembre 2026 : jeu 0.280. **Repères et panneaux de combat de Codex** (MAJ-135).
+
+Version 1.20 — 1er décembre 2026 : jeu 0.281. **Miniatures de campagne de Codex** (MAJ-136).
+
+Version 1.21 — 1er décembre 2026 : jeu 0.282. **Courants ascendants au sol, Crabe, boucliers, inspection et filtrage** (MAJ-137).
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2511,7 +2526,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 30 novembre 2026 (GDD 1.18, jeu 0.279)
+### État au 1er décembre 2026 (GDD 1.21, jeu 0.282)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2533,7 +2548,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.18, jeu 0.279 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.21, jeu 0.282 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -3003,5 +3018,8 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.277 | Boutique, seconde passe : quatre unités de l'Alliance reprises ; GDD 1.16 |
 | 0.278 | Brûlure et malédiction affichées dans la boutique ; GDD 1.17 |
 | 0.279 | Comparatif de boutique : effet de zone de l'unité de base ; GDD 1.18 |
+| 0.280 | Repères et panneaux de combat de Codex ; GDD 1.19 |
+| 0.281 | Miniatures de campagne de Codex ; GDD 1.20 |
+| 0.282 | Courants ascendants au sol, Crabe, boucliers, inspection et filtrage ; GDD 1.21 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

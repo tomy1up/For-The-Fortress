@@ -687,9 +687,10 @@ func _biome_pulses_for(id: String) -> void:
 				var hop: float = minf(float(affix.tiles),maxf(0.0,enemy_route_length(enemy)-float(enemy.distance)-UPDRAFT_MARGIN))
 				if hop <= 0.0: continue
 				var from: Vector2 = enemy_position(enemy)
+				var from_distance: float = float(enemy.distance)
 				enemy.delay = float(enemy.get("delay",0.0))-hop/float(enemy.speed)
 				enemy.distance = distance_at(enemy,elapsed)
-				_affix_event({"kind":"updraft","from":from,"to":enemy_position(enemy)})
+				_affix_event({"kind":"updraft","from":from,"to":enemy_position(enemy),"enemy_id":enemy.id,"from_distance":from_distance,"hop":hop}) # v0.282 : de quoi dessiner le bond, rien de plus
 		event_log.append("%.9f %s %d" % [elapsed,"cor" if id == "alarm" else "courant",_pulse_count(id)+1])
 		_advance_pulse(id)
 

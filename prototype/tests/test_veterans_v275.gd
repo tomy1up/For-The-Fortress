@@ -133,7 +133,7 @@ func verify_replay(faction: int) -> void:
 func verify_panel(faction: int) -> void:
 	var game := Main.new();root.add_child(game);game.set_process(false);game._choose_faction(faction)
 	var m = game.model
-	m.auxiliary_type = TYPES[faction];m.gold = 100000;m.max_hp = 1000000;m.fortress_hp = 1000000
+	m.auxiliary_type = TYPES[faction];m.rng.seed = 11;m.gold = 100000;m.max_hp = 1000000;m.fortress_hp = 1000000
 	check(m.buy(SLOT,TYPES[faction]),"Vétéran acheté dans la partie")
 	game.selected = SLOT;game.map_view.selected = SLOT;game._update_interface()
 	var first: float = m.get_stats(SLOT).damage

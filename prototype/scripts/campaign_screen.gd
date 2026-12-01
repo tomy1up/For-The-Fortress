@@ -1,10 +1,8 @@
 extends ColorRect
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
-const DecorArt = preload("res://scripts/decor_art.gd")
 const Scout = preload("res://scripts/mission_scout.gd")
 const Overview = preload("res://scripts/heroic_overview.gd")
 const Maps = preload("res://scripts/map_definition.gd")
-const MarshArt = preload("res://scripts/marsh_art.gd")
 const Drowned = preload("res://scripts/drowned_encounters.gd")
 const Campaign = preload("res://scripts/campaign_data.gd")
 const Attackers = preload("res://scripts/biome_attackers.gd")
@@ -15,67 +13,8 @@ signal talents_requested(faction: int)
 signal shop_requested(faction: int)
 signal closed
 
-class TerrainPreview extends Control:
-	var definition: Dictionary = {}
-	var faction: int = 0 # Faction jouée : la citadelle affichée est celle du camp adverse.
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-	func show_map(id: String) -> void:
-		definition = Maps.for_id(id) if not id.is_empty() else {}
-		queue_redraw()
-	static func project(point: Vector2) -> Vector2:
-		return Vector2((point.x-point.y)*2,point.x+point.y)
-	func geometry() -> Dictionary:
-		if definition.is_empty() or size.x < 32 or size.y < 48: return {}
-		var dimensions: Vector2 = Vector2(definition.size)
-		var logical_board: Array[Vector2] = [Vector2.ZERO,Vector2(dimensions.x,0),dimensions,Vector2(0,dimensions.y)]
-		var minimum: Vector2 = project(logical_board[0]);var maximum: Vector2 = minimum
-		for point in logical_board:
-			minimum = minimum.min(project(point));maximum = maximum.max(project(point))
-		var extent: Vector2 = maximum-minimum
-		var available: Vector2 = size-Vector2(24,38)
-		var factor: float = minf(available.x/extent.x,available.y/extent.y)
-		var origin: Vector2 = Vector2(12,6)+(available-extent*factor)/2-minimum*factor
-		var board := PackedVector2Array();var paths: Array[PackedVector2Array] = [];var slots := PackedVector2Array()
-		for point in logical_board: board.append(origin+project(point)*factor)
-		for route in definition.get("routes",[definition]):
-			var path := PackedVector2Array()
-			for point in route.path_points: path.append(origin+project(point)*factor)
-			paths.append(path)
-		for point in definition.slots: slots.append(origin+project(point)*factor)
-		return {"id":definition.id,"board":board,"paths":paths,"slots":slots}
-	func _draw() -> void:
-		var font: Font = ThemeDB.fallback_font
-		draw_style_box(_background(),Rect2(Vector2.ZERO,size))
-		var layout: Dictionary = geometry()
-		if layout.is_empty():
-			var message: String = "Carte à venir"
-			draw_string(font,Vector2((size.x-font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)/2,size.y/2+5),message,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("91a799"))
-			return
-		var marsh: bool = definition.decoration=="marsh"
-		var palette: Dictionary = DecorArt.palette(str(definition.decoration),faction)
-		draw_colored_polygon(layout.board,palette.ground if not palette.is_empty() else MarshArt.GROUND if marsh else Color("3d3837") if definition.decoration == "volcanic" else Color("55555d") if definition.decoration == "citadel" else Color("405256") if definition.decoration == "mountain" else Color("294536"))
-		if marsh:
-			var factor: float = (layout.board[1].x-layout.board[0].x)/(definition.size.x*2.0)
-			MarshArt.draw_ground(self,func(point: Vector2):return layout.board[0]+project(point)*factor,true,definition.get("water_areas",MarshArt.POOLS))
-		var outline: PackedVector2Array = layout.board.duplicate();outline.append(outline[0])
-		draw_polyline(outline,Color("48634e"),1,true)
-		for path in layout.paths: draw_polyline(path,Color("645b3b"),9,true)
-		for path in layout.paths: draw_polyline(path,MarshArt.ROAD if marsh else Color("d6c18a"),5,true)
-		for point in layout.slots:
-			var diamond := PackedVector2Array([point+Vector2(0,-4),point+Vector2(7,0),point+Vector2(0,4),point+Vector2(-7,0)])
-			draw_colored_polygon(diamond,Color("142d28"));diamond.append(diamond[0]);draw_polyline(diamond,Color("bdd0c3"),1.5,true)
-		var fortress: Vector2 = layout.paths[0][-1]
-		for index in range(layout.paths.size()):
-			draw_circle(layout.paths[index][0],4,[Color("e9c46a"),Color("83c4c6"),Color("c8a6e3")][index%3])
-		draw_rect(Rect2(fortress-Vector2(5,7),Vector2(10,10)),Color("a5c8c1"))
-		draw_line(fortress+Vector2(0,-7),fortress+Vector2(0,-16),Color("d9e4d7"),1.5,true)
-		draw_colored_polygon(PackedVector2Array([fortress+Vector2(0,-16),fortress+Vector2(8,-13),fortress+Vector2(0,-10)]),Color("e9c46a"))
-		var entrances := "Entrée" if layout.paths.size() == 1 else "%d entrées" % layout.paths.size()
-		var legend: String = "%s → Forteresse · %d emplacements" % [entrances,layout.slots.size()]
-		draw_string(font,Vector2((size.x-font.get_string_size(legend,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x)/2,size.y-8),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("bbcbbf"))
-	func _background() -> StyleBoxFlat:
-		var box := StyleBoxFlat.new();box.bg_color = Color("0c1d17");box.set_corner_radius_all(6);return box
+## Miniature de la carte (v0.281) : un script à part.
+const TerrainPreview = preload("res://scripts/campaign_miniature.gd")
 
 ## Laurier d'un chapitre héroïque terminé (v0.269, choix du porteur du 28 novembre 2026) : dessin de Codex (lot a5b137fc, validé par le porteur le 29 novembre 2026), à sa taille native.
 const LAUREL_16 := preload("res://assets/ui/campaign/laurier_heroique_16.png")
@@ -213,7 +152,7 @@ func _ready() -> void:
 	for index in range(Catalogue.DIFFICULTY_NAMES.size()):
 		var tab: Button = button_at(Catalogue.DIFFICULTY_NAMES[index],Rect2(454+index*123,24,116,34),_difficulty.bind(index))
 		tab.add_theme_font_size_override("font_size",14);difficulty_buttons.append(tab)
-		difficulty_icons.append(picture(tab,DIFFICULTY_ICONS[index],Vector2(10,9)))
+		difficulty_icons.append(picture(tab,DIFFICULTY_ICONS[index],Vector2(6,9))) # 4 px à gauche (v0.282, lot Codex 60f79dff) : le laurier frôlait le libellé
 		difficulty_states.append(picture(tab,LOCK_ICON,Vector2(96,10)))
 		difficulty_marks.append(stripe(tab,Rect2(10,30,96,2),DIFFICULTY_ACCENTS[index]))
 	progress_label = label_at(self,"",Rect2(32,68,830,28),16,Color("aabeb0"))
