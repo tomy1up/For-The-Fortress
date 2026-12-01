@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Contrôle des projectiles de part et d’autre d’un défenseur (ouvert)
+
+Sur copie v0.287, le carreau et la hache sont masqués derrière le défenseur, réapparaissent sur le côté et restent visibles devant. Les 88 captures de 2 et 94, dans les deux factions, alternent deux plans à 9 px de l’appui du défenseur. 4 493 contrôles ciblés passent. [Comparatif des tirs en vol](design/Visuels_Profondeur_Plateau.md#projectiles-en-vol-sur-la-copie-v0287).
+
 ### 2026-12-01 — Contrôle des premiers décors avec le tri commun (ouvert)
 
 Vérifié sur une copie de ton rendu v0.287. Le losange reste sous le pin (3). La portée reste sous le rocher (17) et la ruine (41) dans les captures Alliance. Les croisements mis en scène en 3 et 41 montrent bien l’occultation dans les deux sens et dans les deux factions. Les suites décor, prévisions et aperçu d’achat passent. [Comparatif des décors des premières cartes](design/Visuels_Profondeur_Plateau.md#arbres-rochers-et-ruines-sur-la-copie-v0287).

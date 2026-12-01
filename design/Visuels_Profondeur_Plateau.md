@@ -53,3 +53,11 @@ Dans les captures de la mission 3, le sommet du pin masque le bord du losange. S
 ![Une unité passe derrière et devant le pin et la ruine](essais/profondeur_vegetation_v0287/Passage_devant_derriere.png)
 
 Les huit captures mises en scène de la vague 1 placent une unité à 11 px de part et d’autre de l’appui du pin ou de la ruine, pour les deux factions. Les douze autres captures montrent les cartes en préparation avant et après le tri. Les trois suites ciblées totalisent 41 175 contrôles réussis. L’essai utilise le rendu de la copie de travail v0.287, identifié par l’empreinte Git `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d` de `valley_view.gd`. Le jeu exporté reste à vérifier.
+
+## Projectiles en vol sur la copie v0.287
+
+Les captures mettent en scène un carreau et une hache sur deux plans, à 9 px de part et d’autre de l’appui du défenseur. Le moteur dessine les projectiles habituels du jeu. Lorsque le projectile est derrière le défenseur, sa silhouette le masque puis le libère à la sortie. Devant le défenseur, le projectile reste visible.
+
+![Carreau et hache derrière et devant leur obstacle](essais/profondeur_tirs_v0287/Carreau_et_hache.png)
+
+88 captures de la vague 1 sur les missions 2 et 94, dans les deux factions, en comparant la v0.286 à la copie de travail v0.287. Les captures incluent un témoin sans tir et cinq échantillons de chaque trajet. Le projectile disparaît entièrement sur au moins une des images à l’arrière dans chacun des quatre cas. Au premier plan, le relevé de pixels dans le cadre du projectile est identique à la v0.286. Les trois suites ciblées totalisent 4 493 contrôles réussis. L’empreinte du rendu essayé est `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.

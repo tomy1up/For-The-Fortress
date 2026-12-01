@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Profondeur des premiers décors.** Contrôle indépendant de la copie de travail v0.287 de Claude Code. Les losanges et la portée restent au sol sous le pin en 3, le rocher en 17 et la ruine en 41. Croisements devant et derrière mis en scène en 3 et 41 dans les deux factions. 20 captures et 41 175 contrôles ciblés réussis. [Comparatif des décors des premières cartes](design/Visuels_Profondeur_Plateau.md#arbres-rochers-et-ruines-sur-la-copie-v0287).
+**1er décembre — Profondeur des tirs en vol.** Comparaison v0.286 et copie de travail v0.287, sur 2 et 94 dans les deux factions. Le carreau et la hache sont masqués derrière un défenseur, reparaissent à la sortie et restent visibles devant. 88 captures mises en scène et 4 493 contrôles ciblés réussis. [Comparatif des tirs en vol](design/Visuels_Profondeur_Plateau.md#projectiles-en-vol-sur-la-copie-v0287).
+
+**1er décembre — Profondeur des premiers décors.** Contrôle indépendant de la copie de travail v0.287 de Claude Code. Les losanges et la portée restent au sol sous le pin en 3, le rocher en 17 et la ruine en 41. Croisements devant et derrière mis en scène en 3 et 41 dans les deux factions. 20 captures et 41 175 contrôles ciblés réussis. [Comparatif des décors des premières cartes](design/Visuels_Profondeur_Plateau.md#arbres-rochers-et-ruines-sur-la-copie-v0287). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
 **1er décembre — Profondeur des cendres d’éruption.** Maquette v0.284 avec les cendres dessinées juste après le défenseur touché, dans son plan de profondeur. Le Golem au premier plan masque les cendres derrière lui. Vérifié sur 77 et 80 dans les deux factions, 40 captures mises en scène et 28 782 contrôles ciblés réussis. À intégrer par Claude Code. [Comparatif des cendres](design/Visuels_Profondeur_Plateau.md#cendres-dune-éruption-active).
 
