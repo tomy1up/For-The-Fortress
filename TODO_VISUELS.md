@@ -154,7 +154,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Flèche sur les cartes à entrée unique** — Maquette v0.291 à taille de jeu. Contrôle sur trois cartes à entrée unique et une carte à deux entrées. Accepté pour le prototype par le porteur le 1er décembre (17714000), à intégrer. [Comparatif](design/Visuels_Fleche_Entree_Unique.md)
 
-- [x] **Repères compacts sur les cartes à plusieurs entrées** — Maquette v0.291 à taille de jeu. Contrôle du survol et de l’inspection dans les deux factions. En attente de l’avis du porteur. [Comparatif](design/Visuels_Reperes_Entrees_Multiples.md)
+- [x] **Repères compacts sur les cartes à plusieurs entrées** — Maquette v0.291 à taille de jeu. Contrôle du survol et de l’inspection dans les deux factions. Accepté pour le prototype par le porteur le 1er décembre (99264595), à intégrer. [Comparatif](design/Visuels_Reperes_Entrees_Multiples.md)
+
+- [x] **Jauge au pied de la forteresse** — Maquette v0.291 en préparation et après des dégâts réels. En attente de l’avis du porteur. [Comparatif](design/Visuels_Jauge_Forteresse.md)
 
 - [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, corrigée pour respecter le plan du socle, à brancher par Claude Code après validation. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
 

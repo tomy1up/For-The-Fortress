@@ -32,7 +32,11 @@ Maquette v0.291. Une flèche dorée orientée selon le premier tronçon prend la
 
 ### 2026-12-01 — Repères compacts sur les cartes à plusieurs entrées (ouvert)
 
-Maquette v0.291. Le cartouche conserve le numéro et l’effectif. Une flèche dans l’axe partage la couleur du cartouche et de la prévision. Le survol et l’inspection restent fonctionnels et remplissent le cartouche actif. Le témoin à entrée unique est identique. Maquette en attente de l’avis du porteur. [Comparatif et réglages](design/Visuels_Reperes_Entrees_Multiples.md)
+Maquette v0.291. Le cartouche conserve le numéro et l’effectif. Une flèche dans l’axe partage la couleur du cartouche et de la prévision. Le survol et l’inspection restent fonctionnels et remplissent le cartouche actif. Le témoin à entrée unique est identique. Le porteur a accepté les cartouches pour le prototype le 1er décembre. Le lot 99264595 est prêt à brancher. [Comparatif et réglages](design/Visuels_Reperes_Entrees_Multiples.md)
+
+### 2026-12-01 — Jauge au pied de la forteresse (ouvert)
+
+Maquette v0.291. La légende de la forteresse sur le plateau est remplacée par une jauge locale, visible dès la perte du premier PV. La longueur indique la proportion restante. Les dégâts et la jauge chiffrée dans le panneau restent ceux de la v0.291. Les captures et réglages sont prêts. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Jauge_Forteresse.md)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 

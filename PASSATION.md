@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Repères compacts sur les cartes à plusieurs entrées.** Maquette v0.291 avec numéro, effectif et une flèche de la couleur du trajet. 24 captures dans les deux factions avec survol, inspection et témoin à entrée unique. 257 892 contrôles ciblés réussis. En attente de l’avis du porteur. [Comparatif](design/Visuels_Reperes_Entrees_Multiples.md)
+**1er décembre — Jauge au pied de la forteresse.** Maquette v0.291, affichée à partir du premier PV perdu. 40 captures en préparation et en combat, dont une première vague jouée dans les deux factions. 17 189 contrôles ciblés réussis. En attente de l’avis du porteur. [Comparatif](design/Visuels_Jauge_Forteresse.md)
+
+**1er décembre — Repères compacts sur les cartes à plusieurs entrées.** Maquette v0.291 avec numéro, effectif et une flèche de la couleur du trajet. 24 captures dans les deux factions avec survol, inspection et témoin à entrée unique. 257 892 contrôles ciblés réussis. Accepté pour le prototype par le porteur le 1er décembre (99264595), à intégrer. [Comparatif](design/Visuels_Reperes_Entrees_Multiples.md)
 
 **1er décembre — Flèche d’entrée sur les cartes à une route.** Maquette v0.291. Une flèche dorée indique le sens d’arrivée. 20 captures sur quatre missions et 8 872 contrôles ciblés du comportement actuel. Accepté pour le prototype par le porteur le 1er décembre (17714000), à intégrer. [Comparatif](design/Visuels_Fleche_Entree_Unique.md)
 
