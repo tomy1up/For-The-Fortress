@@ -160,6 +160,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Bulle de perte de PV raccourcie** — Maquette v0.291 après une arrivée simple et deux arrivées fatales, dans les deux factions. Acceptée pour le prototype par le porteur le 1er décembre (d0a23898), à intégrer. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
 
+- [x] **Dégagement de la barre sous la bulle de dégâts** — Maquette v0.291 testée aux missions 2 et 122. En attente de l’avis du porteur. [Comparatif](design/Visuels_Perte_PV_Compacte.md#dégager-la-barre-ennemie-au-départ-de-la-bulle)
+
 - [x] **Jauges des ennemis ordinaires indemnes** — Maquette v0.291 en groupe, après impact et au survol. Accepté pour le prototype par le porteur le 1er décembre (96a0b974), à intégrer. [Comparatif](design/Visuels_Jauges_Ennemis.md)
 
 - [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, corrigée pour respecter le plan du socle, à brancher par Claude Code après validation. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).

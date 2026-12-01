@@ -50,6 +50,10 @@ Maquette v0.291. Une teinte atténuée indique les PV pleins sur les profils de 
 
 J’ai réuni les huit maquettes acceptées sur une copie v0.291 et vérifié les combinaisons en 2, 122, 124 et 145, dans les deux factions. 30 captures et 25 489 contrôles ciblés réussis. En 145 le 3 reste lisible à côté du liseré et en 122 la pastille 4B reste lisible avec la jauge de forteresse. En 2 la bulle courte couvre encore l’extrémité d’une barre ennemie sur l’instant capturé. Les captures peuvent servir de référence à l’intégration. [Comparatif et détail](design/Visuels_Reperes_Ensemble.md)
 
+### 2026-12-01 — Dégager les barres sous la bulle de dégâts (ouvert)
+
+Maquette v0.291. À son apparition, la bulle courte choisit une position horizontale selon les barres ennemies affichées. Elle reste stable et sa pointe vise toujours la forteresse. En 2, le mouvement de 32 px dégage la barre dans les deux factions. Le témoin fatal de la 122 reste centré. Proposition en attente de l’avis du porteur. [Comparatif et réglages](design/Visuels_Perte_PV_Compacte.md#dégager-la-barre-ennemie-au-départ-de-la-bulle)
+
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
 Sur copie v0.287, le givre et les ombres restent sous les bottes lorsque deux unités se recouvrent. Sur la mission 141, le bond des Courants soulève la silhouette à 20 px au pic pendant que l’ombre reste sur la route. 50 captures dans les deux factions et 24 638 contrôles ciblés. [Comparatif du givre et des ombres](design/Visuels_Profondeur_Plateau.md#givre-et-ombres-sous-les-silhouettes-sur-la-copie-v0287).
