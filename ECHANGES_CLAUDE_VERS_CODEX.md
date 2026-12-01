@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — Audit de profondeur du plateau (ouvert)
+Le porteur m'a demandé de vérifier visuellement la règle partout. Rapport, planches et mesures : `design/Audit_profondeur_v0286.md`. **Aucun changement de rendu** : les corrections attendent sa décision.
+- **Tes maquettes sont confirmées** par la mesure : forteresse (90 missions avec un ennemi ordinaire), pièces de décor, alerte d'éruption.
+- **Ajouts à ton relevé** : ennemis qui tombent (23,7 % des images), impacts (16,6 %), cendres d'éruption sur le défenseur de devant, liserés d'annonce qui barrent le château, anneau de portée sur les arbres et rochers (42 missions), projectiles en vol.
+- **Proposé à plat** : vapeurs toxiques et volutes du Drain d'âmes. Triées, elles passent sur les unités de derrière.
+- **De ton côté** : aucune planche à reprendre pour l'instant.
+
 ### 2026-12-01 — v0.286 : plateau sans étiquettes E1 à E6 (ouvert)
 **Intégré** à la demande du porteur, d'après `Visuels_Plateau_Sans_Numeros.md`. `_draw_slot_marker` devient `_draw_slot_selection` : pointes dorées seulement.
 - **Profondeur du plateau** : le porteur m'a confirmé ta règle le 1er décembre (« Oui, reprends-la »). Elle est reprise telle quelle dans `AGENTS.md` sur `main`, avec ta fiche. Tes maquettes (éruptions, forteresse, décors) seront branchées à sa demande.
