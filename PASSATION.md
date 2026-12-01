@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Flèche d’entrée sur les cartes à une route.** Maquette v0.291. Une flèche dorée indique le sens d’arrivée. 20 captures sur quatre missions et 8 872 contrôles ciblés du comportement actuel. En attente de l’avis du porteur. [Comparatif](design/Visuels_Fleche_Entree_Unique.md)
+**1er décembre — Repères compacts sur les cartes à plusieurs entrées.** Maquette v0.291 avec numéro, effectif et une flèche de la couleur du trajet. 24 captures dans les deux factions avec survol, inspection et témoin à entrée unique. 257 892 contrôles ciblés réussis. En attente de l’avis du porteur. [Comparatif](design/Visuels_Reperes_Entrees_Multiples.md)
+
+**1er décembre — Flèche d’entrée sur les cartes à une route.** Maquette v0.291. Une flèche dorée indique le sens d’arrivée. 20 captures sur quatre missions et 8 872 contrôles ciblés du comportement actuel. Accepté pour le prototype par le porteur le 1er décembre (17714000), à intégrer. [Comparatif](design/Visuels_Fleche_Entree_Unique.md)
 
 **1er décembre — Repères de case au clavier.** Maquette v0.291, numéro dans un cartouche en forme de touche relié au losange. Un coin latéral libère le repère quand la position basse rencontre une silhouette. 16 captures sur les missions 2, 122 et 145, les deux factions, avec et après l’affichage. 249 088 contrôles ciblés du comportement actuel. Accepté pour le prototype par le porteur le 1er décembre (1fe19d92), à intégrer. [Comparatif](design/Visuels_Numeros_Clavier.md)
 

@@ -28,7 +28,11 @@ Maquette v0.291. Le cartouche façon touche est relié au losange. Il passe à u
 
 ### 2026-12-01 — Flèche sur les cartes à entrée unique (ouvert)
 
-Maquette v0.291. Une flèche dorée orientée selon le premier tronçon prend la place du libellé ENTRÉE sur les cartes à une seule route. Le dessin se fait à la hauteur du chemin, avec le point de départ. Le témoin à deux entrées est identique. Maquette en attente de l’avis du porteur. [Comparatif et réglages](design/Visuels_Fleche_Entree_Unique.md)
+Maquette v0.291. Une flèche dorée orientée selon le premier tronçon prend la place du libellé ENTRÉE sur les cartes à une seule route. Le dessin se fait à la hauteur du chemin, avec le point de départ. Le témoin à deux entrées est identique. Le porteur a accepté la flèche pour le prototype le 1er décembre. Le lot 17714000 est prêt à brancher. [Comparatif et réglages](design/Visuels_Fleche_Entree_Unique.md)
+
+### 2026-12-01 — Repères compacts sur les cartes à plusieurs entrées (ouvert)
+
+Maquette v0.291. Le cartouche conserve le numéro et l’effectif. Une flèche dans l’axe partage la couleur du cartouche et de la prévision. Le survol et l’inspection restent fonctionnels et remplissent le cartouche actif. Le témoin à entrée unique est identique. Maquette en attente de l’avis du porteur. [Comparatif et réglages](design/Visuels_Reperes_Entrees_Multiples.md)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
