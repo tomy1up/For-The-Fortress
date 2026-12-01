@@ -69,3 +69,11 @@ Deux scènes d’essai comparent la chute d’un guerrier sur 2 avec celle d’u
 ![Chutes derrière et devant un défenseur](essais/profondeur_chutes_v0287/Chutes_devant_derriere.png)
 
 112 captures entre les deux versions, les deux missions et les deux factions. Sept instants par situation, d’avant l’élimination jusqu’à l’extinction. La comparaison de pixels autour du défenseur confirme le recouvrement à l’arrière et retrouve le même rendu local au premier plan sur les deux scènes de la planche. Les événements et états enregistrés concordent. Les trois suites Éliminations, Signal et Garnison donnent 283 contrôles réussis. Empreinte du rendu essayé `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.
+
+## Impacts et cercles de zone sur la copie v0.287
+
+Deux scènes d’essai placent un impact derrière puis devant un défenseur immobile. En v0.287, le défenseur masque l’éclat d’un carreau ou celui du Sapeur quand le point d’impact est derrière. L’éclat redevient visible si le point est devant. Le cercle de zone du Sapeur reste à plat sur le sol et passe sous le défenseur dans les deux cas.
+
+![Impacts et cercles de zone derrière et devant un défenseur](essais/profondeur_impacts_v0287/Impacts_devant_derriere.png)
+
+88 captures de la vague 1 sur les missions 2 et 94, dans les deux factions, en comparant la v0.286 et la copie de travail v0.287. Les captures incluent un témoin sans impact et cinq échantillons de chaque effet. Le point d’impact est posé 11 px derrière ou 8 px devant l’appui du défenseur. Au premier plan, le relevé de pixels du carreau concorde avec le témoin v0.286. L’écart d’affichage de l’explosion au premier plan vient du cercle de zone qui passe sous les silhouettes. Les trois suites ciblées totalisent 28 638 contrôles réussis. Empreinte du rendu essayé `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.

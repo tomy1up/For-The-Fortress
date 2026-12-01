@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Contrôle des impacts et de leurs cercles de zone (ouvert)
+
+Sur copie v0.287, l’impact d’un carreau et celui du Sapeur suivent le plan touché. Le cercle de zone passe sous le défenseur même quand le centre de l’impact est au premier plan. Les scènes en 2 et 94 couvrent les deux factions. 28 638 contrôles ciblés passent. [Comparatif des impacts et cercles de zone](design/Visuels_Profondeur_Plateau.md#impacts-et-cercles-de-zone-sur-la-copie-v0287).
+
 ### 2026-12-01 — Contrôle des éliminations derrière un défenseur (ouvert)
 
 Contrôle indépendant de la copie v0.287. Les guerriers de la 2 et les capitaines de la 94 gardent leur plan pendant la chute. Les effets au premier plan restent visibles jusqu’à extinction. 112 captures dans les deux factions et 283 contrôles ciblés. [Comparatif des éliminations](design/Visuels_Profondeur_Plateau.md#éliminations-sur-la-copie-v0287).
