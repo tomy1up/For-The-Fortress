@@ -158,7 +158,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Jauge au pied de la forteresse** — Maquette v0.291 en préparation et après des dégâts réels. Acceptée pour le prototype par le porteur le 1er décembre (151a309b), à intégrer. [Comparatif](design/Visuels_Jauge_Forteresse.md)
 
-- [x] **Bulle de perte de PV raccourcie** — Maquette v0.291 après une arrivée simple et deux arrivées fatales, dans les deux factions. En attente de l’avis du porteur. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
+- [x] **Bulle de perte de PV raccourcie** — Maquette v0.291 après une arrivée simple et deux arrivées fatales, dans les deux factions. Acceptée pour le prototype par le porteur le 1er décembre (d0a23898), à intégrer. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
+
+- [x] **Jauges des ennemis ordinaires indemnes** — Maquette v0.291 en groupe, après impact et au survol. En attente de l’avis du porteur. [Comparatif](design/Visuels_Jauges_Ennemis.md)
 
 - [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, corrigée pour respecter le plan du socle, à brancher par Claude Code après validation. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
 

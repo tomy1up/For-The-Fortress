@@ -40,7 +40,11 @@ Maquette v0.291. La légende de la forteresse sur le plateau est remplacée par 
 
 ### 2026-12-01 — Bulle de perte de PV raccourcie (ouvert)
 
-Maquette v0.291 avec la jauge locale active dans les deux variantes. La bulle montre « −1 PV » pour un seul ennemi et « −3 PV · 2 passés » dans la capture fatale de groupe. L’écu fendu reste. Effacement au bout de 2,5 s vérifié. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
+Maquette v0.291 avec la jauge locale active dans les deux variantes. La bulle montre « −1 PV » pour un seul ennemi et « −3 PV · 2 passés » dans la capture fatale de groupe. L’écu fendu reste. Effacement au bout de 2,5 s vérifié. Le porteur a accepté la bulle courte pour le prototype le 1er décembre. Le lot d0a23898 est prêt à brancher. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
+
+### 2026-12-01 — Jauges des ennemis indemnes (ouvert)
+
+Maquette v0.291. Une teinte atténuée indique les PV pleins sur les profils de base 0 à 5. Blessés, inspectés, champions, porteurs de bouclier et profils particuliers gardent leur teinte actuelle. Les captures mesurent uniquement le changement de vert dans les jauges admissibles. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Jauges_Ennemis.md)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 

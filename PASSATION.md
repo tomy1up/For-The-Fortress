@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Bulle de perte de PV raccourcie.** Maquette v0.291 avec l’écu fendu et une ligne centrée sur la perte réelle. 24 captures dans deux missions, deux factions, jusqu’à l’expiration. 23 361 contrôles ciblés réussis. En attente de l’avis du porteur. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
+**1er décembre — Jauges des ennemis indemnes.** Maquette v0.291, vert atténué à pleine vie pour les ennemis ordinaires, vert habituel après impact et or au survol. 24 captures dans trois missions et 260 contrôles ciblés réussis. En attente de l’avis du porteur. [Comparatif](design/Visuels_Jauges_Ennemis.md)
+
+**1er décembre — Bulle de perte de PV raccourcie.** Maquette v0.291 avec l’écu fendu et une ligne centrée sur la perte réelle. 24 captures dans deux missions, deux factions, jusqu’à l’expiration. 23 361 contrôles ciblés réussis. Acceptée pour le prototype par le porteur le 1er décembre (d0a23898), à intégrer. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
 
 **1er décembre — Jauge au pied de la forteresse.** Maquette v0.291, affichée à partir du premier PV perdu. 40 captures en préparation et en combat, dont une première vague jouée dans les deux factions. 17 189 contrôles ciblés réussis. Acceptée pour le prototype par le porteur le 1er décembre (151a309b), à intégrer. [Comparatif](design/Visuels_Jauge_Forteresse.md)
 
