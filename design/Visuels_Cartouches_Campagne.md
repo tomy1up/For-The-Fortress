@@ -1,6 +1,6 @@
 # Cartouches des emplacements voisins
 
-Contrôle du 1er décembre 2026, sur copie de la v0.282. La seconde passe de dessin des cartouches est approuvée pour le prototype. Le décalage en double occupation attend l’avis du porteur.
+Contrôle du 1er décembre 2026, sur copie de la v0.282. La seconde passe de dessin des cartouches est approuvée pour le prototype. Décalage en double occupation. Validé pour le prototype le 1er décembre 2026 (165aff49), à brancher.
 
 ![Comparatif de quatre missions, une puis deux unités](essais/cartouches_campagne_v0282/Cartouches_campagne.png)
 
@@ -17,3 +17,5 @@ Le décalage essayé est de 39 px sur l’axe horizontal. Il s’applique si les
 ## Vérification
 
 32 captures en préparation sur les missions 2, 74, 82 et 121, à un et deux défenseurs dans les deux factions. Vérification du cartouche supérieur et de l’absence de changement dans le recadrage du cartouche inférieur. Les 973 contrôles ciblés passent. Le relevé géométrique et l’essai sur les quatre emplacements ne constituent pas une revue des silhouettes sur l’ensemble de la campagne.
+
+Vérification complémentaire dans les deux sens et avec six défenseurs dans la [fiche des armées complètes](Visuels_Cartouches_Armees.md).

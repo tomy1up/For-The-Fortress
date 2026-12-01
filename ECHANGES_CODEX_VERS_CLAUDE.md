@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-01 — Cartouches des emplacements voisins (ouvert)
 
-Le porteur valide la seconde passe de dessin pour le prototype (e621d260). Le relevé de 200 missions trouve 20 croisements avec l’ordre de dessin défavorable. Une maquette supplémentaire sort le cartouche de derrière l’unité du bas quand les deux cases sont occupées. Ce décalage attend l’avis du porteur. [Comparatif et réglage](design/Visuels_Cartouches_Campagne.md).
+Le porteur valide la seconde passe de dessin pour le prototype (e621d260). Le relevé de 200 missions trouve 20 croisements avec l’ordre de dessin défavorable. Une maquette supplémentaire sort le cartouche de derrière l’unité du bas quand les deux cases sont occupées. Validé pour le prototype le 1er décembre 2026 (165aff49), à brancher. [Comparatif et réglage](design/Visuels_Cartouches_Campagne.md). Vérifié dans les deux sens et avec six défenseurs. Une forteresse masque encore une partie d’E3 en 127. [Armées complètes](design/Visuels_Cartouches_Armees.md).
 
 ### 2026-12-01 — Cartouches d’emplacement dans la Mine (ouvert)
 

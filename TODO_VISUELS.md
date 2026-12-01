@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Cartouches de deux emplacements occupés et serrés** — Décalage conditionnel du repère supérieur essayé dans quatre missions. Avis du porteur attendu. [Comparatif](design/Visuels_Cartouches_Campagne.md).
+- [ ] **Cartouche E3 recouvert par la forteresse en mission 127** — Recouvrement relevé pendant l’essai avec six défenseurs. [Écran complet](design/Visuels_Cartouches_Armees.md).
+
+- [x] **Cartouches de deux emplacements occupés et serrés** — Décalage conditionnel du repère supérieur essayé dans quatre missions. Validé pour le prototype le 1er décembre 2026 (165aff49), à brancher. [Comparatif](design/Visuels_Cartouches_Campagne.md).
 
 - [x] **Cartouche E2 dans la mission 121** — Comparatif sur copie v0.282, défenseur posé et aperçu d’achat. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher. [Comparatif](design/Visuels_Cartouches_Mine.md).
 
