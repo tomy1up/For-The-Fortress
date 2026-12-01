@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Revenant sous le Drain d’âmes.** Sur copie v0.283, la relève et le soin restent distincts lorsqu’ils ont lieu ensemble, y compris si le Revenant reçoit le soin pendant sa relève. 66 captures de combat et 40 captures en scène contrôlée dans les deux factions. Trois suites ciblées, 7 810 contrôles réussis. [Comparatif de la relève et du soin](design/Visuels_Necropole.md#relève-du-revenant-sous-le-drain-dâmes-en-v0283).
+**1er décembre — Aigles des cimes et Courants ascendants.** Contrôle sur copie v0.283 en 151, 154 et 160, dans les deux factions. 156 captures et 30 310 contrôles ciblés. Les Aigles montent de 9,4 px au pic, contre 20 px pour les ennemis au sol. Sur 151, des silhouettes et des filets se recouvrent brièvement au virage. [GIF à taille de jeu](design/Visuels_Iles_Flottantes.md#aigles-sous-les-courants-ascendants-en-v0283).
+
+**1er décembre — Revenant sous le Drain d’âmes.** Sur copie v0.283, la relève et le soin restent distincts lorsqu’ils ont lieu ensemble, y compris si le Revenant reçoit le soin pendant sa relève. 66 captures de combat et 40 captures en scène contrôlée dans les deux factions. Trois suites ciblées, 7 810 contrôles réussis. [Comparatif de la relève et du soin](design/Visuels_Necropole.md#relève-du-revenant-sous-le-drain-dâmes-en-v0283). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
 **1er décembre — Brume marine sur les tracés du littoral.** Contrôle sur la v0.283. Quarante captures en combat dans les deux factions, sur 173, 174, 177, 178 et 180. Les étiquettes d’entrée restent dégagées en avertissement et sous la brume. Quatre suites ciblées totalisent 51 286 contrôles réussis sur la copie d’essai. [Comparatif](design/Visuels_Cotes_Recifs.md#contrôle-de-la-brume-marine-en-v0283). Rendu accepté pour le prototype par le porteur le 1er décembre.
 

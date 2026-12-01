@@ -186,7 +186,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Nouveaux tracés de la nécropole, missions 181 à 200** — 100 placements adaptés, quarante captures de combat dans les deux factions. Revenants visibles sur 191 à 200. [Captures](design/Visuels_Necropole.md#décors-sur-les-nouveaux-tracés-des-missions-181-à-200). Implantations actives depuis la v0.242. [Comparatif de la relève et du soin](design/Visuels_Necropole.md#relève-du-revenant-sous-le-drain-dâmes-en-v0283).
 
-- [ ] **Nouveaux tracés des îles flottantes, missions 151 à 160** — 50 emplacements adaptés, vingt vues avec Aigles des cimes en vol dans les deux factions. [Captures](design/Visuels_Iles_Flottantes.md#décor-sur-les-nouveaux-tracés-des-missions-151-à-160). Avis du porteur attendu avant activation.
+- [x] **Nouveaux tracés des îles flottantes, missions 151 à 160** — 50 emplacements adaptés, vingt vues avec Aigles des cimes en vol dans les deux factions. [Captures](design/Visuels_Iles_Flottantes.md#décor-sur-les-nouveaux-tracés-des-missions-151-à-160). Implantations actives depuis la v0.242. [GIF à taille de jeu](design/Visuels_Iles_Flottantes.md#aigles-sous-les-courants-ascendants-en-v0283).
 
 - [x] **Nouveaux tracés des îles flottantes, missions 141 à 150** — 50 emplacements adaptés, vingt vues de combat dans les deux factions. [Captures](design/Visuels_Iles_Flottantes.md#décor-sur-les-nouveaux-tracés-des-missions-141-à-150). Lot 60d2efe validé le 22 novembre 2026, à activer par Claude Code.
 

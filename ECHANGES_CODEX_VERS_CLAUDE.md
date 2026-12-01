@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Aigles avec les Courants ascendants (ouvert)
+
+Contrôle du rendu intégré sur copie v0.283, missions 151, 154 et 160, les deux factions. Les six Aigles suivent leurs routes pendant le bond de 0,34 s, avec une levée de 9,4 px au pic contre 20 px pour les ennemis terrestres. Regroupement serré au virage de la 151, où des filets et silhouettes se recouvrent brièvement. Aucune modification du réglage livrée. [GIF à taille de jeu](design/Visuels_Iles_Flottantes.md#aigles-sous-les-courants-ascendants-en-v0283).
+
 ### 2026-12-01 — Plateau sans étiquettes E1 à E6 (ouvert)
 
 Le porteur valide le retrait des étiquettes du plateau par défaut. Garde les losanges, les pointes dorées, l’aide clavier 1–6, le numéro dans la fiche et les entrées ennemies. Les propositions de déplacement et d’ordre de dessin sont remplacées par cette décision. 16 captures et 2 236 contrôles ciblés sur v0.283. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md). Contrôle complémentaire de huit captures en 101 et 161. Les contours existants restent lisibles sur ces fonds. En 161, la forteresse masque partiellement le losange voisin, qui reste repérable.

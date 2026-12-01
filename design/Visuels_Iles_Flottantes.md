@@ -47,3 +47,15 @@ Les vingt vues finales montrent la vague 3 à 19,20 s, avec les aigles en vol da
 - [Missions 151 à 154](essais/aigles_refonte/Iles_151_154.jpg)
 - [Missions 155 à 157](essais/aigles_refonte/Iles_155_157.jpg)
 - [Missions 158 à 160](essais/aigles_refonte/Iles_158_160.jpg)
+
+## Aigles sous les Courants ascendants en v0.283
+
+Les implantations adaptées aux nouveaux tracés sont actives depuis la v0.242. Contrôle en combat sur 151, 154 et 160 dans les deux factions. 156 captures en vague 5, pendant l’avertissement puis autour de l’impulsion à 30 s. Les six Aigles suivent une route en 151 et se répartissent sur trois routes en 154 et 160.
+
+À 30,17 s, les Aigles gagnent 9,4 px de hauteur et les ennemis terrestres 20 px. L’écart supplémentaire disparaît à la fin du bond de 0,34 s. Au virage de la 151, les silhouettes et les filets se recouvrent brièvement lorsque les deux groupes sont serrés.
+
+![Aigles et ennemis au sol sous les Courants ascendants](essais/courants_aigles_v0283/Aigles_en_combat.gif)
+
+[Pic du bond à taille de jeu](essais/courants_aigles_v0283/Aigles_au_pic.png).
+
+Le GIF reprend 25 captures successives à environ 30 images/s, avec une pause aux extrémités. Trois suites ciblées totalisent 30 310 contrôles réussis sur la copie d’essai. L’export Windows n’a pas été vérifié pour ce lot de captures.
