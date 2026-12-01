@@ -149,3 +149,13 @@ Correction proposée à la suite du dédoublement de la lame relevé par Claude 
 [GIF avant-après en combat](essais/seigneur_lame_v0274/Seigneur_lame_en_combat.gif) · [Capture à taille native et agrandie](essais/seigneur_lame_v0274/Seigneur_lame_avant_apres.png) · [Planche](essais/seigneur_lame_v0274/attack.png) · [Dessins sources](essais/seigneur_lame_v0274/source.png)
 
 Essai sur copie v0.274, par captures d’instants de combat sur la mission 171 en Héroïque, depuis E6 vers la gauche et E4 vers la droite. Validateur à zéro problème sur 89 dossiers. Les suites d’animation et d’unités héroïques passent (313 contrôles), ainsi que les 480 vérifications de contours. Le porteur valide ce raccord pour le prototype le 29 novembre 2026 (16b15e4d). Claude Code peut remplacer uniquement la planche `attack.png`.
+
+## Contrôle de la frappe intégrée en v0.291
+
+Contrôle du 1er décembre 2026. La planche de frappe intégrée est identique au pixel près au lot 16b15e4d validé pour corriger le dédoublement de lame. À taille de jeu, la lame se lit seule pendant l’armé autour de 0,20 s. Le Seigneur frappe depuis l’emplacement 6 vers la gauche et depuis l’emplacement 4 vers la droite en mission 171 Héroïque.
+
+![Quatre instants de la frappe dans les deux sens](essais/seigneur_armé_v0291/Armé_et_frappe.png)
+
+[Vidéo en boucle à ×1](essais/seigneur_armé_v0291/Seigneur_x1.gif) · [Vidéo en boucle à ×2](essais/seigneur_armé_v0291/Seigneur_x2.gif)
+
+Dans les captures, la cible de gauche est atteinte à courte distance, avec un effet au sol et un vol nul. À droite, l’éclat part à 0,808 s et vole pendant 0,20 s. Les deux séquences reviennent à l’état de garde après l’événement de 1,32 s. Le combat avance à pas fixes avec les vitesses du jeu, puis une image sur deux est capturée à l’équivalent de 30 images/s. Le contrôle réunit 130 images, dont 43 par sens à ×1 et 22 par sens à ×2. Les deux suites ciblées totalisent 314 contrôles réussis et le validateur signale zéro problème sur 90 dossiers. La planche et les réglages de jeu sont ceux de la v0.291.

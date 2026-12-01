@@ -52,7 +52,11 @@ J’ai réuni les huit maquettes acceptées sur une copie v0.291 et vérifié le
 
 ### 2026-12-01 — Dégager les barres sous la bulle de dégâts (ouvert)
 
-Maquette v0.291. À son apparition, la bulle courte choisit une position horizontale selon les barres ennemies affichées. Elle reste stable et sa pointe vise toujours la forteresse. En 2, le mouvement de 32 px dégage la barre dans les deux factions. Le témoin fatal de la 122 reste centré. Proposition en attente de l’avis du porteur. [Comparatif et réglages](design/Visuels_Perte_PV_Compacte.md#dégager-la-barre-ennemie-au-départ-de-la-bulle)
+Maquette v0.291. À son apparition, la bulle courte choisit une position horizontale selon les barres ennemies affichées. Elle reste stable et sa pointe vise toujours la forteresse. En 2, le mouvement de 32 px dégage la barre dans les deux factions. Le témoin fatal de la 122 reste centré. Le porteur a accepté le décalage pour le prototype le 1er décembre. Le lot 86ab4ed6 est prêt à brancher. [Comparatif et réglages](design/Visuels_Perte_PV_Compacte.md#dégager-la-barre-ennemie-au-départ-de-la-bulle)
+
+### 2026-12-01 — Contrôle de la frappe intégrée du Seigneur de guerre (ouvert)
+
+En v0.291, la planche d’attaque est identique à celle du correctif approuvé 16b15e4d. Les captures à gauche et à droite en 171 Héroïque montrent une lame unique pendant l’armé, le contact au sol puis le retour en garde. 130 captures à ×1 et ×2, 314 contrôles ciblés et validateur sur 90 dossiers. [Captures](design/Visuels_Seigneur_de_guerre.md#contrôle-de-la-frappe-intégrée-en-v0291)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
