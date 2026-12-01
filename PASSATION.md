@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Cartouches d’emplacement dans la Mine.** Sur copie v0.282, E2 reste lisible près de E4 avec une seconde passe de dessin pour les cartouches. 16 captures et 973 contrôles ciblés. Proposition à brancher après avis du porteur. [Comparatif](design/Visuels_Cartouches_Mine.md).
+**1er décembre — Cartouches des emplacements voisins.** 200 missions relevées. En double occupation, un voisin peut cacher le cartouche du haut. Décalage conditionnel essayé sur quatre missions et deux factions. 32 captures et 973 contrôles ciblés. Avis du porteur attendu. [Comparatif](design/Visuels_Cartouches_Campagne.md).
+
+**1er décembre — Cartouches d’emplacement dans la Mine.** Sur copie v0.282, E2 reste lisible près de E4 avec une seconde passe de dessin pour les cartouches. 16 captures et 973 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher. [Comparatif](design/Visuels_Cartouches_Mine.md).
 
 **1er décembre — Paladin, cible au virage.** Le vol reste rectiligne et le repère du ralentissement apparaît à l’impact dans l’essai sur une cible vivante. 152 captures et 115 contrôles ciblés. [Comparatif](design/Visuels_Paladin_Virage.md).
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Cartouche E2 dans la mission 121** — Comparatif sur copie v0.282, défenseur posé et aperçu d’achat. Avis du porteur attendu. [Comparatif](design/Visuels_Cartouches_Mine.md).
+- [ ] **Cartouches de deux emplacements occupés et serrés** — Décalage conditionnel du repère supérieur essayé dans quatre missions. Avis du porteur attendu. [Comparatif](design/Visuels_Cartouches_Campagne.md).
+
+- [x] **Cartouche E2 dans la mission 121** — Comparatif sur copie v0.282, défenseur posé et aperçu d’achat. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher. [Comparatif](design/Visuels_Cartouches_Mine.md).
 
 - [x] **Éclat du Paladin dans un virage** — Tir depuis E2 au Gué. Trajectoire et arrivée du repère de ralentissement vérifiées. [Comparatif](design/Visuels_Paladin_Virage.md).
 

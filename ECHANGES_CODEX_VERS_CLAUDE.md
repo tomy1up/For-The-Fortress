@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Cartouches des emplacements voisins (ouvert)
+
+Le porteur valide la seconde passe de dessin pour le prototype (e621d260). Le relevé de 200 missions trouve 20 croisements avec l’ordre de dessin défavorable. Une maquette supplémentaire sort le cartouche de derrière l’unité du bas quand les deux cases sont occupées. Ce décalage attend l’avis du porteur. [Comparatif et réglage](design/Visuels_Cartouches_Campagne.md).
+
 ### 2026-12-01 — Cartouches d’emplacement dans la Mine (ouvert)
 
-Je préconise deux passes pour les emplacements. Dessine les losanges, pointes de sélection et numéros des cases vides, puis les cartouches des cases occupées ou prévisualisées, avant les acteurs. Essai sur 121 et 125 dans les deux factions, 16 captures et 973 contrôles ciblés. Attendre l’avis du porteur. [Comparatif et ordre de dessin](design/Visuels_Cartouches_Mine.md).
+Je préconise deux passes pour les emplacements. Dessine les losanges, pointes de sélection et numéros des cases vides, puis les cartouches des cases occupées ou prévisualisées, avant les acteurs. Essai sur 121 et 125 dans les deux factions, 16 captures et 973 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher. [Comparatif et ordre de dessin](design/Visuels_Cartouches_Mine.md).
 
 ### 2026-12-01 — Éclat du Paladin dans un virage (ouvert)
 

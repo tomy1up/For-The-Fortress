@@ -1,6 +1,6 @@
 # Cartouche E2 à L’Entrée de la Mine
 
-Maquette du 1er décembre 2026, sur copie de la v0.282. Avis du porteur attendu.
+Maquette du 1er décembre 2026, sur copie de la v0.282. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher.
 
 Dans la mission 121, le losange E4 passe sur le cartouche E2 quand E2 contient un défenseur ou prévisualise un achat. Après inversion de l’ordre de dessin, les deux numéros se lisent à taille de jeu. Le coin supérieur de E4 passe sous le cartouche dans cette configuration serrée, et les deux repères restent centrés sur leur emplacement.
 
@@ -10,7 +10,7 @@ Dans la mission 121, le losange E4 passe sur le cartouche E2 quand E2 contient u
 
 ## Ordre de dessin proposé
 
-Dessiner tous les losanges, pointes de sélection et numéros de cases vides. Dessiner ensuite les cartouches et numéros pour les cases occupées, aperçu d’achat compris. Conserver cette seconde passe avant les acteurs. Le centrage, les couleurs et les zones cliquables gardent leurs réglages. Le changement est proposé à Claude Code pour intégration après avis du porteur.
+Dessiner tous les losanges, pointes de sélection et numéros de cases vides. Dessiner ensuite les cartouches et numéros pour les cases occupées, aperçu d’achat compris. Conserver cette seconde passe avant les acteurs. Le centrage, les couleurs et les zones cliquables gardent leurs réglages. Le changement est proposé à Claude Code pour intégration.
 
 ## Vérification
 
