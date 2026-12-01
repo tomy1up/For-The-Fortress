@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Capitaines de garnison sous le Cor d’alarme.** 96 captures de vague finale sur 94, 97 et 100 dans les deux factions, en copie v0.284. Les deux capitaines restent reconnaissables sous les protections. En 94, un capitaine et le boss se masquent partiellement quand leurs appuis coïncident à quelques pixels près. Trois suites ciblées, 5 884 contrôles réussis. [Comparatif en combat](design/Visuels_Cor_Alarme.md#la-garnison-sous-le-cor-en-v0284).
+**1er décembre — Alerte d’éruption et naissance des Braises.** Maquette sur copie v0.284. Deux chevrons orange aux extrémités du socle pendant la dernière seconde de l’avertissement. 360 captures appariées en 71, 77 et 80, les deux factions. Quatre suites ciblées, 10 256 contrôles réussis. Proposition soumise au porteur. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
+
+**1er décembre — Capitaines de garnison sous le Cor d’alarme.** 96 captures de vague finale sur 94, 97 et 100 dans les deux factions, en copie v0.284. Les deux capitaines restent reconnaissables sous les protections. En 94, un capitaine et le boss se masquent partiellement quand leurs appuis coïncident à quelques pixels près. Trois suites ciblées, 5 884 contrôles réussis. [Comparatif en combat](design/Visuels_Cor_Alarme.md#la-garnison-sous-le-cor-en-v0284). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
 **1er décembre — Aigles des cimes et Courants ascendants.** Contrôle sur copie v0.283 en 151, 154 et 160, dans les deux factions. 156 captures et 30 310 contrôles ciblés. Les Aigles montent de 9,4 px au pic, contre 20 px pour les ennemis au sol. Sur 151, des silhouettes et des filets se recouvrent brièvement au virage. [GIF à taille de jeu](design/Visuels_Iles_Flottantes.md#aigles-sous-les-courants-ascendants-en-v0283). Rendu accepté pour le prototype par le porteur le 1er décembre.
 

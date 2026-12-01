@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Éruptions : chevrons au bord du socle (ouvert)
+
+Proposition visuelle à valider par le porteur. Dans la dernière seconde de l’avertissement, les deux extrémités du socle restent repérables quand le Golem éclate tout près. 360 captures appariées sur copie v0.284. Les réglages de dessin sont dans la fiche. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
+
 ### 2026-12-01 — Capitaines et Cor d’alarme (ouvert)
 
 Contrôle en copie v0.284 des capitaines orc et humain pendant la vague finale de 94, 97 et 100. Le bouclier dessiné et l’écu de l’affixe restent distincts du bouclier rouge de l’orc. Sur 94, un capitaine croise le boss à moins de 4 px entre les appuis juste après la deuxième impulsion. Les deux silhouettes se masquent brièvement. Rendu actuel conservé. [Comparatif en combat](design/Visuels_Cor_Alarme.md#la-garnison-sous-le-cor-en-v0284).

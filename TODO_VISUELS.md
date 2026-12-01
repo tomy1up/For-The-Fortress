@@ -140,6 +140,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Laurier des chapitres héroïques terminés** — Icône dorée de 16 à 20 px, dans la liste des chapitres (onglet Héroïque) et dans l'encart « Héroïque · chapitre N » de l'écran de campagne. Dessinée par le code dans la v0.270. Visuel validé par le porteur le 29 novembre 2026 (a5b137fc), à intégrer en 16 et 20 px. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
 
+- [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, présentée pour avis. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
+
 - [x] **Séparation des Braises au virage** — Écart d’affichage commun à l’éclatement du Golem, validé pour le prototype le 29 novembre 2026 (aeb387ff). [Fiche et captures](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
 
 - [x] **Signal de vol d’or du Crabe pilleur** — Pastille près de la forteresse, à partir du montant réel. Validé pour le prototype le 29 novembre 2026 (e51aa9a6), à brancher. [Fiche et GIF](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).

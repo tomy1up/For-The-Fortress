@@ -113,3 +113,15 @@ Réglage validé par le porteur pour le prototype le 29 novembre 2026 (lot aeb38
 Pour le branchement, conserver la distance de chaque Braise pour la marche et le rattrapage. Calculer le signe d’ouverture des deux Braises sur la route du Golem, à la distance de son événement d’élimination. Utiliser un écart horizontal d’affichage par Braise de 11 à 14 px sur 0,12 s, plateau jusqu’à 0,24 s et retour à zéro avec smoothstep de 0,24 à 0,38 s. La levée et le retour des jauges conservent leurs réglages. L’effet ne touche ni aux positions du modèle ni au ciblage.
 
 Comparaison sur 192 captures en copie v0.272. Un impact de contrôle a été déclenché sur deux virages et une ligne droite des missions 71 et 74, dans les deux factions. Les Braises restent cachées pendant les 0,12 s de vol visuel des tirs d’essai. Sur la mission 74, l’écart entre appuis à 0,06 s après l’impact passe de 4,1 à 25,6 px, puis atteint 36,3 px. À partir de 0,38 s, le réglage rend la main aux positions habituelles. Quand les deux Braises poursuivent leur course très groupées, leurs silhouettes peuvent se recouvrir à nouveau. Les trois suites ciblées des attaquants de biome et des éliminations passent (1 051 contrôles).
+
+## Alerte d’éruption et naissance des Braises en v0.284
+
+Le contour au sol peut se confondre avec l’éclatement du Golem quand il survient à proximité du défenseur ciblé. Dans la maquette, deux chevrons orange soulignent les côtés du socle pendant la dernière seconde de l’avertissement. Ils s’effacent au passage aux cendres. Sur la mission 80, une Braise passe brièvement sur le chevron le plus proche de la route. L’autre côté continue d’indiquer le socle.
+
+![Avant-après à taille de jeu sur les missions 77 et 80](essais/braises_eruptions_v0284/Alerte_chevrons_avant_apres.png)
+
+[Les quatre étapes de la scène témoin à taille de jeu](essais/braises_eruptions_v0284/Braises_et_eruptions.png) · [Capture complète de la mission 77](essais/braises_eruptions_v0284/Mission_77_taille_native.png).
+
+Réglage essayé en copie locale. Ajouter les chevrons à la passe d’effets au-dessus des unités pendant l’état `warning` si le temps restant est inférieur ou égal à 1 s. Relativement au centre projeté de l’emplacement, le chevron droit relie les points (29, −4), (37, 0), (29, 4). Miroir horizontal pour le gauche. Tracer un fond brun `#3c2219` de 5 px puis un trait `#ffa658` de 2 px. La planche d’avertissement et les cendres gardent leur fonctionnement actuel.
+
+Vague 4 des missions 71, 77 et 80, les deux factions. Dans une scène contrôlée, le Golem est placé sur la route près du défenseur annoncé. Le moteur déclenche son éclatement à 11,85 s, puis l’éruption à 12 s. Les 360 captures appariées couvrent l’avertissement, la naissance de deux Braises, les cendres et le retour à l’état normal. Les états des deux Braises et de l’éruption concordent entre les prises. Quelques poses d’attaque du défenseur varient entre captures, donc le contrôle visuel se concentre sur le socle. Quatre suites ciblées totalisent 10 256 contrôles réussis sur la copie d’essai. Proposition en attente d’avis. L’export Windows reste à vérifier.
