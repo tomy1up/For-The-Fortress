@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.292**. Portraits et pictogrammes du jeu dans les recrues, les bonus, le bilan, la campagne, la boutique et les talents ; fiches des chapitres 13 et 17 corrigées. [Notes](design/essais/v0292_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.292).
+
 **Prototype v0.291**. Bilan des pertes corrigé, textes inutiles ou répétés retirés de tous les écrans, numéros des emplacements montrés seulement après une touche 1 à 6. [Notes](design/essais/v0291_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.291).
 
 **Prototype v0.290**. Un maillon marque les cases libres où recruter un partenaire de synergie ; les infobulles ne citent plus les emplacements. [Notes](design/essais/v0290_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.290).

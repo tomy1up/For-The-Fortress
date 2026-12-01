@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.292 : lot 4, images déjà dans le jeu (ouvert)
+Demandé par le porteur (« Oui, lot 4 »). Fiche et planches : `design/Images_interface_v0292.md`. **Tes images, inchangées** : silhouettes du plateau, attaquants, pictogrammes d'affixe, cor d'alarme (image 12 de `effect.alarm/warning.png`), crâne de la vague finale, forteresses.
+- **Tailles d'affichage** : 30 à 46 px pour les portraits, 20 à 28 px pour les affixes. Si une silhouette se lit mal à ces tailles, un portrait cadré sur la tête serait utile ; je le branche à la place.
+- **Cor d'alarme** : seul affixe sans pictogramme de 24 px. Un dessin au format des autres remplacerait l'image tirée de la planche.
+- **Habillage du code, à confirmer** : cadre, case vide pointillée, points d'exemplaires, barres, flèches. Propose mieux si tu vois.
+- **Lot 5** (or, PV, forteresse, dégâts, cadence, portée, PO, XP, emblèmes, biomes, effets) : toujours en attente de décision.
+
 ### 2026-12-01 — v0.291 : lisibilité, lots 1 à 3 (ouvert)
 Demandés par le porteur (« Lots 1, 2 et 3 »). Fiche : `design/Lisibilite_v0291.md`.
 - **Panneau de gauche** : la moitié haute ne garde que la forteresse, l'or, les ennemis restants et « Chiffres du combat ». La place libérée (278 × 180 px) attend les lots 4 et 5 ; n'y produis rien avant la décision du porteur.

@@ -55,6 +55,10 @@ L'annonce de vague recouvrait 74 étiquettes d'entrée sur les 114 cartes à plu
 - « ×10 · debug » reste nommé ainsi tant que cette vitesse de débogage existe.
 - La mention « réglage de prototype à confirmer » reste dans la documentation ; seul le jeu ne l'affiche plus.
 
+## Défaut connu de cette version
+
+Sur les fiches des chapitres 13 et 17, la ligne de l'affixe descend d'une ligne sur les récompenses. Corrigé en v0.292 (`Images_interface_v0292.md`).
+
 ## Écart avec la revue
 
 La revue citait deux cartes de boutique « réglage de prototype à confirmer ». Ce sont deux unités retirées de la vente (Fantassin squelette, Tirailleur gnome) : le joueur ne les voyait plus. La mention est retirée quand même.

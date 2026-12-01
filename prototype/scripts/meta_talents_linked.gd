@@ -89,6 +89,10 @@ static func node(faction: int, index: int) -> Dictionary:
 	definition.parent = parent_index(index)
 	return definition
 
+## Effet d'un talent (familles, composantes, PV), pour l'encart de lecture.
+static func node_effect(faction: int, index: int) -> Dictionary:
+	return Base.effect_for(faction,index)
+
 static func effects(faction: int, ranks: Array, type: int, rules: int = Base.RULES_CURRENT) -> Dictionary:
 	type = Shop.family(type)
 	var result: Dictionary = {"direct":0.0,"secondary":0.0,"curse":0.0,"range":0.0}

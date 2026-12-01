@@ -123,6 +123,6 @@ func verify_purchase_panel() -> void:
 	game.selected = 0;game.map_view.selected = 0
 	game._update_interface()
 	var shown: Array = game.buy_buttons.filter(func(button): return button.visible)
-	check(shown.size() == 5 and game.buy_buttons[4].text.begins_with("Paladin du Rempart") and game.buy_buttons[4].text.ends_with("0/1"),"Cinq achats possibles : trois types, l'option de boutique et le Paladin (0/1)")
+	check(shown.size() == 5 and game.buy_buttons[4].text.begins_with("Paladin du Rempart") and game.buy_copies[4].limit == 1 and game.buy_copies[4].owned == 0,"Cinq achats possibles : trois types, l'option de boutique et le Paladin (0/1)")
 	check(game.buy_buttons[4].position.x+game.buy_buttons[4].size.x <= 930 and game.buy_buttons[3].position.x+game.buy_buttons[3].size.x < game.buy_buttons[4].position.x,"Cinq boutons côte à côte dans le panneau")
 	game.free()

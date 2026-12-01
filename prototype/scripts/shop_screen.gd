@@ -3,6 +3,7 @@ const Shop = preload("res://scripts/shop_catalogue.gd")
 const Art = preload("res://scripts/shop_art.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const MapView = preload("res://scripts/valley_view.gd")
+const Portraits = preload("res://scripts/portraits.gd")
 signal closed
 var profile: RefCounted
 var faction: int = 0
@@ -30,6 +31,8 @@ var comparison_panel: Panel
 var comparison_title: Label
 var comparison_headers: Array[Label] = []
 var comparison_rows: Array[Array] = []
+var comparison_trends: Array[Control] = [] # flèches de la troisième colonne (v0.292)
+var comparison_portraits: Array[Control] = []
 var comparison_note: Label
 var comparison_close: Button
 var comparison_index: int = -1
@@ -82,12 +85,15 @@ func _build_comparison() -> void:
 	var style:=StyleBoxFlat.new();style.bg_color=Color("122a21");style.border_color=Color("41604b");style.set_border_width_all(1);style.set_corner_radius_all(9)
 	comparison_panel.add_theme_stylebox_override("panel",style);comparison_overlay.add_child(comparison_panel)
 	comparison_title=label_at(comparison_panel,"",Rect2(24,18,892,40),25)
-	label_at(comparison_panel,"Niveau 1 · Sans talents, bonus ou synergies",Rect2(24,65,892,28),16)
+	label_at(comparison_panel,"Sans talents, bonus ou synergies",Rect2(24,72,290,28),15)
 	for column in range(3): comparison_headers.append(label_at(comparison_panel,"",Rect2(24+column*300,110,285,30),17))
 	for row in range(8):
 		var labels: Array=[]
 		for column in range(3): labels.append(label_at(comparison_panel,"",Rect2(24+column*300,154+row*42,285,36),16))
 		comparison_rows.append(labels)
+		var trend := Portraits.Trend.new(Vector2(24+2*300-20,160+row*42));comparison_panel.add_child(trend);comparison_trends.append(trend)
+	for index in range(2):
+		var portrait := Portraits.Portrait.new(Rect2(24+(index+1)*300,56,46,50),false);comparison_panel.add_child(portrait);comparison_portraits.append(portrait)
 	comparison_note=label_at(comparison_panel,"",Rect2(24,466,892,54),15)
 	comparison_close=button_at("Retour à la boutique · Échap",Rect2(560,536,356,38),_close_comparison,comparison_panel)
 	comparison_overlay.hide()
@@ -119,6 +125,14 @@ func _compare(index: int) -> void:
 		var base_cells: Array[String]=_area_cells(base);var alternative_cells: Array[String]=_area_cells(alternative)
 		for row in range(3): rows.append([titles[row],base_cells[row],alternative_cells[row]])
 	if float(alternative.get("curse_damage",0.0)) > 0.0: rows.append(["Dégâts après 1 s, puis après 2 s",_curse_cell(base,card.family),_curse_cell(alternative,card.type)])
+	# Sens de chaque écart : vert si l'unité de boutique y gagne (prix et délai plus bas, le reste plus haut).
+	var pairs: Array = [[base.price,alternative.price,false],[base.damage,alternative.damage,true],[base.interval,alternative.interval,false],[base.range,alternative.range,true]]
+	if base.has("secondary_damage") and alternative.has("secondary_damage"):
+		for field in ["secondary_damage","secondary_cap","radius"]: pairs.append([base[field],alternative[field],true])
+	for row in range(comparison_trends.size()):
+		if row < pairs.size() and float(pairs[row][0]) != 0.0 and float(pairs[row][1]) != 0.0: comparison_trends[row].show_change(float(pairs[row][0]),float(pairs[row][1]),pairs[row][2])
+		else: comparison_trends[row].clear()
+	Portraits.show_unit(comparison_portraits[0],card.family);Portraits.show_unit(comparison_portraits[1],card.type)
 	for row in range(comparison_rows.size()):
 		for column in range(3):
 			comparison_rows[row][column].visible=row<rows.size()
