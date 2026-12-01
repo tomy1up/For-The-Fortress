@@ -3064,7 +3064,9 @@ func _update_interface() -> void:
 			hint_label.text = "Limite de recrutement atteinte pour chaque type."
 	if occupied:
 		var effects: Dictionary = model.get_stats(selected)
-		hint_label.text = "Synergies actives : %d · Partenaires reliés sur la carte · Survolez pour les détails" % effects.synergies.size() if not effects.synergies.is_empty() else "Aucune synergie active · Survolez pour voir les associations possibles"
+		var missing: Dictionary = MapView.missing_proximity(model,selected) # cases marquées d'un maillon sur le plateau (v0.290)
+		if not missing.is_empty(): hint_label.text = "Partenaire à recruter · " + " ou ".join(missing.families.map(func(family: int) -> String: return Model.ROSTER[family].name))
+		else: hint_label.text = "Synergies actives : %d · Partenaires reliés sur la carte · Survolez pour les détails" % effects.synergies.size() if not effects.synergies.is_empty() else "Aucune synergie active · Survolez pour voir les associations possibles"
 		hint_label.tooltip_text = _synergy_tooltip(selected)
 		hint_label.tooltip_text += "\nChemin doré : portions à portée du défenseur sélectionné."
 	else:
@@ -3154,7 +3156,9 @@ func _preview_synergy_tooltip(slot: int, candidate: Dictionary) -> String:
 		if partners.is_empty(): continue
 		count += 1
 		var names: Array[String] = []
-		for partner in partners: names.append("E%d · %s" % [partner+1,Model.ROSTER[model.defenders[partner].type].name])
+		for partner in partners: # sans numéro d'emplacement : les liens pointillés montrent lesquels (v0.290)
+			var partner_label: String = Model.ROSTER[model.defenders[partner].type].name
+			if partner_label not in names: names.append(partner_label)
 		lines.append("\n%s avec %s" % ["Spécialisation" if rule.has("branches") else "Proximité"," ; ".join(names)])
 		lines.append("Pour cette unité : " + _synergy_gain_text(type,rule,side))
 	if count == 0: lines.append("\nAucune synergie avec votre défense actuelle pour ce choix.")
@@ -3178,18 +3182,13 @@ func _synergy_tooltip(slot: int) -> String:
 		var partner_type: int = rule.types[1-side]
 		var partner_name: String = _family_partner_name(partner_type,rule.branches[1-side] if specialised else -1)
 		var partners: Array[int] = model.synergy_partners(slot, rule)
-		var places: Array[String] = []
-		for other_slot in partners: places.append("E%d" % (other_slot+1))
-		var status: String = "Active avec " + partner_name + " (" + ", ".join(places) + ")" if not partners.is_empty() else "Inactive · Partenaire requis : " + partner_name
+		var status: String = "Active avec " + partner_name if not partners.is_empty() else "Inactive · Partenaire requis : " + partner_name
 		descriptions.append("\n" + ("Spécialisation · " if specialised else "Proximité · ") + status)
 		descriptions.append("Pour cette unité : " + _synergy_gain_text(type,rule,side))
 		if specialised:
 			descriptions.append("Votre spécialisation requise : " + Model.stats_for(type, 4, rule.branches[side]).branch_name + ".\nAucune limite de distance.")
 		else:
-			var compatible: Array[String] = []
-			for other_slot in range(model.slots.size()):
-				if other_slot != slot and model.slots[slot].distance_squared_to(model.slots[other_slot]) <= 25.0: compatible.append("E%d" % (other_slot+1))
-			descriptions.append("Emplacements du partenaire à proximité : " + ", ".join(compatible) + ".")
+			descriptions.append("Partenaire à 5 cases au plus." + ("" if not partners.is_empty() else " Entre les vagues, un maillon marque les cases libres possibles."))
 	descriptions.append("\nUn même bonus ne se cumule pas avec plusieurs partenaires.\nLes statistiques affichées incluent déjà les synergies actives.")
 	return "\n".join(descriptions)
 

@@ -446,10 +446,15 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.289 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.290 publiée)
+
+- **v0.290, maillon des cases compatibles** (MAJ-147, « Oui, intègre-le », fiche `design/Maillon_synergies_v0290.md`) : `missing_proximity` dans `valley_view.gd`, ligne courte et infobulles dans `main.gd`. Test : `test_synergy_slots_v290.gd`. Limite : maillon caché par le défenseur sélectionné dans 2 % des cas.
+- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; place de la pastille de niveau près de la forteresse ; revue des écrans d'après la règle de lisibilité (le bilan nomme encore E1 à E6).
+- Contrôles v0.290 : régression 174/174 (384 526 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; captures 251/251 sans écart.
+
+### v0.289 (publiée)
 
 - **v0.289, médaillon des Éruptions** (MAJ-146, « Oui, intègre-le », fiche `design/Medaillon_Eruptions_v0289.md`) : `_draw_eruption_badge` dans `valley_view.gd`, bandeau sans numéro. Test : `test_eruption_badge_v289.gd`. Respiration des défenseurs figée dans les captures.
-- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; maillon des cases compatibles avec une synergie (maquette de Codex) ; place de la pastille de niveau près de la forteresse ; revue des écrans d'après la règle de lisibilité (autres textes qui nomment E1 à E6 : synergies à former, bilan).
 - Contrôles v0.289 : régression 173/173 (376 622 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 18 références renouvelées, 251/251 au recontrôle ; la capture du Paladin ne varie plus.
 
 ### v0.288 (publiée)

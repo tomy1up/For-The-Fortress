@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.290**. Un maillon marque les cases libres où recruter un partenaire de synergie ; les infobulles ne citent plus les emplacements. [Notes](design/essais/v0290_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.290).
+
 **Prototype v0.289**. Éruptions : un médaillon désigne le défenseur visé, orange à l'annonce et rouge pendant l'arrêt ; le bandeau ne donne plus que le compte à rebours. [Notes](design/essais/v0289_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.289).
 
 **Prototype v0.288**. « ENTRÉE » et « FORTERESSE » sont écrits au-dessus des unités ; rendu seulement. [Notes](design/essais/v0288_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.288).

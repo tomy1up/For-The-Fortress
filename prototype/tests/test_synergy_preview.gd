@@ -62,7 +62,8 @@ func run_checks() -> void:
 		check(scene.map_view.preview_synergy_unit.type == faction*3 and scene.map_view.synergy_links(scene.map_view.preview_synergy_unit).size() == 2,"Deux partenaires visibles pour la recrue survolée")
 		check(scene.hint_label.text.contains("Synergies prévues : 1"),"Un bonus unique malgré deux partenaires")
 		scene.inspection_numbers_button.pressed.emit() # Détails de partenaires consultés dans la vue complète.
-		check(scene.buy_buttons[0].tooltip_text.contains("E2") and scene.buy_buttons[0].tooltip_text.contains("E3"),"Détail consultable sur le bouton sans quitter le survol")
+		check(scene.buy_buttons[0].tooltip_text.contains("Proximité avec "+Model.ROSTER[faction*3+1].name+"
+") and not scene.buy_buttons[0].tooltip_text.contains("E2"),"Détail consultable sur le bouton sans quitter le survol : deux partenaires identiques nommés une fois, sans numéro")
 		check(scene.buy_buttons[0].tooltip_text.contains("+8 % aux dégâts directs" if faction == 0 else "+8 % aux dégâts des rebonds"),"Gain de la recrue propre à sa faction")
 		check(not scene.buy_buttons[0].tooltip_text.contains("chaman" if faction == 0 else "mage"),"Aucun texte étranger à la faction")
 		check(signature(scene.model) == before,"Survol complet de l’interface sans effet sur la partie")
@@ -83,7 +84,7 @@ func run_checks() -> void:
 		before = signature(scene.model)
 		scene.specialisation_buttons[0].mouse_entered.emit()
 		check(scene.map_view.preview_synergy_unit.branch == 0 and scene.map_view.synergy_links(scene.map_view.preview_synergy_unit).size() == 1,"Dialogue : bonne branche et partenaire prévus")
-		check(scene.specialisation_buttons[0].tooltip_text.contains("E6") and scene.specialisation_buttons[1].tooltip_text.contains("Aucune synergie"),"Chaque bouton décrit ses associations propres")
+		check(scene.specialisation_buttons[0].tooltip_text.contains("Spécialisation avec "+Model.ROSTER[1 if faction == 0 else 5].name) and scene.specialisation_buttons[1].tooltip_text.contains("Aucune synergie"),"Chaque bouton décrit ses associations propres")
 		scene.specialisation_buttons[1].mouse_entered.emit(); scene.specialisation_buttons[0].mouse_exited.emit()
 		check(scene.map_view.preview_synergy_unit.branch == 1 and scene.map_view.synergy_links(scene.map_view.preview_synergy_unit).is_empty(),"Passage entre branches sans lien périmé")
 		check(signature(scene.model) == before,"Comparer ne paie pas et ne spécialise pas")

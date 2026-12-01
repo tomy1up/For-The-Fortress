@@ -1605,6 +1605,33 @@ func _draw_synergy_links(candidate: Dictionary = {}) -> void:
 		var color := Color("8bd5e6") if planned else Color("8cbde0") if link.specialised else Color("e1bb70")
 		_draw_synergy_link(start,finish,color,planned)
 
+## Cases où recruter un partenaire de proximité (v0.290, maquette 62a48555 de Codex, intégration demandée par le porteur le 1er décembre 2026 : « Oui, intègre-le ») : familles que le
+## défenseur sélectionné attend encore et cases libres à cinq cases au plus, selon la mesure du modèle. Vide hors des achats, pendant un aperçu, ou s'il ne manque rien. Le prix et les limites
+## de recrutement restent indiqués au moment du choix d'une recrue.
+static func missing_proximity(model, slot: int) -> Dictionary:
+	if model == null or not model.synergies_enabled or not model.can_build() or slot < 0 or slot >= model.defenders.size(): return {}
+	var unit: Dictionary = model.defenders[slot]
+	if unit.is_empty(): return {}
+	var families: Array[int] = []
+	for rule in Model.Campaign.PROXIMITY:
+		var side: int = rule.types.find(Model.family(unit.type))
+		if side >= 0 and model.synergy_partners(slot,rule).is_empty(): families.append(int(rule.types[1-side]))
+	var places: Array[int] = []
+	for other in range(model.slots.size()):
+		if model.defenders[other].is_empty() and model.slots[slot].distance_squared_to(model.slots[other]) <= 25.0: places.append(other)
+	return {} if families.is_empty() or places.is_empty() else {"families":families,"slots":places}
+
+func open_synergy_slots() -> Array:
+	if not preview_synergy_unit.is_empty() or not purchase_preview.is_empty() or not upgrade_preview.is_empty(): return []
+	return missing_proximity(model,selected).get("slots",[])
+
+## Maillon cyan à plat sur la case : deux anneaux de 4 px de rayon, décalés.
+const OPEN_SLOT_COLOR := Color("8bd5e6")
+func _draw_open_synergy_slot(center: Vector2) -> void:
+	for offset in [Vector2(-3.5,1.0),Vector2(3.5,-1.0)]:
+		draw_circle(center+offset,4.0,SYNERGY_INK,true,-1,true)
+		draw_circle(center+offset,4.0,OPEN_SLOT_COLOR,false,1.2,true)
+
 ## Lien de synergie (v0.280, dessin de Codex validé) : filet sombre sous un trait plein (actif) ou en tirets (prévu), losange au milieu, disque cerclé chez le partenaire.
 func _draw_synergy_link(start: Vector2, finish: Vector2, color: Color, planned: bool) -> void:
 	var length: float = start.distance_to(finish)
@@ -1946,11 +1973,13 @@ func _draw() -> void:
 		draw_polyline(ring, Color(0.8, 0.85, 0.5, 0.35), 1.5, true)
 		if preview.is_empty(): _draw_covered_routes(_map_slots()[selected],shown_range,false)
 		if preview.is_empty(): _draw_synergy_links()
+	var open_slots: Array = open_synergy_slots()
 	for index in range(_map_slots().size()):
 		var center: Vector2 = project(_map_slots()[index])
 		var diamond := PackedVector2Array([center + Vector2(-26, 0), center + Vector2(0, -13), center + Vector2(26, 0), center + Vector2(0, 13)])
 		draw_colored_polygon(diamond, SLOT_FILL)
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
+		if index in open_slots: _draw_open_synergy_slot(center)
 		if selected == index: _draw_slot_selection(center)
 	_draw_fortress_yard(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()
