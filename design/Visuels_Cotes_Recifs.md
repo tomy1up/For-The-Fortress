@@ -52,3 +52,13 @@ Pictogrammes validés par le porteur pour le prototype le 29 novembre 2026 (bdd0
 Les fichiers `brume_warning_24.png` et `brume_active_24.png` sont dans le dossier d’essai. Dessiner le PNG centré sur l’ancre du pictogramme du bandeau (20, 17), uniquement si l’identifiant affiché est `seamist`. Le premier PNG sert à `warning`, le second à `active`. Le tri des bandeaux et les planches de brume du plateau reprennent la version en place.
 
 64 captures en copie v0.274. Missions 174 en Alliance et 180 en Horde, puis 187 en Alliance et 197 en Horde pour le rappel héroïque. En Héroïque, le Drain d’âmes garde sa priorité quand son effet est actif et que l’annonce de brume commence. Les changements de pixels dans le bandeau se limitent à son pictogramme. Les étiquettes d’entrée restent hors du bandeau et les états, le temps restant et l’or de combat concordent. Les tests du bandeau, de la brume et des rappels héroïques passent (7 728 contrôles).
+
+## Contrôle de la Brume marine en v0.283
+
+Les implantations adaptées aux nouveaux tracés sont actives depuis la v0.242. Contrôle en combat sur cinq missions du littoral, 173, 174, 177, 178 et 180, dans les deux factions. Quarante captures de vague 5 montrent l’état initial (18,5 s), l’avertissement (22,5 s), la brume active (25,5 s) et le retour au clair (28,5 s).
+
+Les nappes pâlissent la chaussée et les flancs du plateau sans masquer les croisements ni les unités. Le bandeau commun est séparé des étiquettes d’entrée pendant l’avertissement et l’effet actif. Les étiquettes restent à leur place à la dissipation. Les captures reprennent le rendu de combat de la v0.283.
+
+![Brume marine à taille de jeu sur les missions 174 et 180](essais/brume_marine_v0283/Brume_en_combat.png)
+
+Quatre suites ciblées passent sur la copie d’essai avec leurs ressources importées et les références d’implantation du dépôt : décor (39 193), brume (59), chapitre 17 (5 920) et chapitre 18 (6 114), soit 51 286 contrôles. Le paquet Windows n’a pas été vérifié pour ce lot de captures.

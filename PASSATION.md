@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
+**1er décembre — Brume marine sur les tracés du littoral.** Contrôle sur la v0.283. Quarante captures en combat dans les deux factions, sur 173, 174, 177, 178 et 180. Les étiquettes d’entrée restent dégagées en avertissement et sous la brume. Quatre suites ciblées totalisent 51 286 contrôles réussis sur la copie d’essai. [Comparatif](design/Visuels_Cotes_Recifs.md#contrôle-de-la-brume-marine-en-v0283).
+
 **1er décembre — Plateau sans étiquettes E1 à E6.** Décision du porteur. Maquette sur copie v0.283, 16 captures et 2 236 contrôles ciblés. Les travaux de déplacement et de superposition des cartouches sont clos. À brancher par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md). Contrôle complémentaire en 101 et 161 sur les deux factions. Le losange le plus proche de la forteresse reste partiellement masqué sur le littoral.
 
 **1er décembre — Cartouches avec six défenseurs.** Le décalage est vérifié à gauche, à droite et pour deux cartouches simultanés. Relevé de 12 800 configurations sur 200 missions. Relevé archivé après la décision du porteur de retirer les étiquettes. [Comparatif](design/Visuels_Cartouches_Armees.md).

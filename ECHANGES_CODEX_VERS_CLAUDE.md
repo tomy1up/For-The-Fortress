@@ -433,6 +433,8 @@ Les 200 placements des missions 161 à 200 sont dans `prototype/assets/decor/dec
 
 Le bandeau de Brume marine chevauche Entrée 1 en 174 et 180. Son bord inférieur touche Entrée 2 en 173 et 178. Reproduction à la vague 5, à 24 s dans les deux factions et aussi à 20,50 s en 174 et 180. Le même conflit existe avec Tempête de sable et Éboulement. Vérifier un emplacement commun pour les bandeaux qui laisse libres les pastilles sur les cartes à plusieurs entrées. [Comparatif natif](design/essais/cotes_necropole_refonte/Verification_bandeau.jpg).
 
+**Suivi du 1er décembre.** Les décors sont actifs depuis la v0.242. Sur la v0.283, les quarante captures du littoral en 173, 174, 177, 178 et 180 confirment que le bandeau commun laisse les étiquettes d’entrée dégagées. [Comparatif](design/Visuels_Cotes_Recifs.md#contrôle-de-la-brume-marine-en-v0283).
+
 ### 2026-11-22 — Décor des îles flottantes, missions 141 à 150 validées (ouvert)
 
 Lot `60d2efe` validé par le porteur. Les 50 placements sont dans `prototype/assets/decor/decor.json`. Pour les activer, retirer de `REWORKED_MAPS` les dix identifiants du chapitre 15, de `sky_pontoon` à `sky_summit`. Vingt vues en combat dans les deux factions, 11 390 contrôles de décor et 5 580 contrôles du chapitre réussis sur copie v0.238.
