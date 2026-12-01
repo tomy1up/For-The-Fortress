@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Jauges des ennemis indemnes.** Maquette v0.291, vert atténué à pleine vie pour les ennemis ordinaires, vert habituel après impact et or au survol. 24 captures dans trois missions et 260 contrôles ciblés réussis. En attente de l’avis du porteur. [Comparatif](design/Visuels_Jauges_Ennemis.md)
+**1er décembre — Vérification groupée des repères.** Huit maquettes acceptées réunies sur une copie de la v0.291. 30 captures sur quatre missions et 25 489 contrôles ciblés réussis. Le 3 reste lisible près du maillon en 145. La bulle peut croiser l’extrémité d’une barre ennemie en 2. [Comparatif](design/Visuels_Reperes_Ensemble.md)
+
+**1er décembre — Jauges des ennemis indemnes.** Maquette v0.291, vert atténué à pleine vie pour les ennemis ordinaires, vert habituel après impact et or au survol. 24 captures dans trois missions et 260 contrôles ciblés réussis. Accepté pour le prototype par le porteur le 1er décembre (96a0b974), à intégrer. [Comparatif](design/Visuels_Jauges_Ennemis.md)
 
 **1er décembre — Bulle de perte de PV raccourcie.** Maquette v0.291 avec l’écu fendu et une ligne centrée sur la perte réelle. 24 captures dans deux missions, deux factions, jusqu’à l’expiration. 23 361 contrôles ciblés réussis. Acceptée pour le prototype par le porteur le 1er décembre (d0a23898), à intégrer. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
 

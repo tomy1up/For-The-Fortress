@@ -44,7 +44,11 @@ Maquette v0.291 avec la jauge locale active dans les deux variantes. La bulle mo
 
 ### 2026-12-01 — Jauges des ennemis indemnes (ouvert)
 
-Maquette v0.291. Une teinte atténuée indique les PV pleins sur les profils de base 0 à 5. Blessés, inspectés, champions, porteurs de bouclier et profils particuliers gardent leur teinte actuelle. Les captures mesurent uniquement le changement de vert dans les jauges admissibles. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Jauges_Ennemis.md)
+Maquette v0.291. Une teinte atténuée indique les PV pleins sur les profils de base 0 à 5. Blessés, inspectés, champions, porteurs de bouclier et profils particuliers gardent leur teinte actuelle. Les captures mesurent uniquement le changement de vert dans les jauges admissibles. Le porteur a accepté les barres atténuées pour le prototype le 1er décembre. Le lot 96a0b974 est prêt à brancher. [Comparatif](design/Visuels_Jauges_Ennemis.md)
+
+### 2026-12-01 — Contrôle des huit repères sur la même copie (ouvert)
+
+J’ai réuni les huit maquettes acceptées sur une copie v0.291 et vérifié les combinaisons en 2, 122, 124 et 145, dans les deux factions. 30 captures et 25 489 contrôles ciblés réussis. En 145 le 3 reste lisible à côté du liseré et en 122 la pastille 4B reste lisible avec la jauge de forteresse. En 2 la bulle courte couvre encore l’extrémité d’une barre ennemie sur l’instant capturé. Les captures peuvent servir de référence à l’intégration. [Comparatif et détail](design/Visuels_Reperes_Ensemble.md)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
