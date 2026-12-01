@@ -87,3 +87,11 @@ Les Vapeurs toxiques de la mission 51 colorent le sol autour du défenseur. Les 
 [Mission 191 à taille de jeu pendant le Drain d’âmes](essais/profondeur_nappes_v0287/Drain_au_sol_taille_native.png).
 
 128 captures en vague 1 sur deux missions dans les deux factions. Les états des affixes et les événements observés concordent. Les nappes sont prises aux instants habituels du combat. Pour éprouver le recouvrement, le transfert violet est mis en scène à deux profondeurs autour d’un défenseur, avec un point d’arrivée de test. L’affichage local au premier plan concorde au pixel sur les quatre instants de vol et d’arrivée comparés dans chaque faction. Trois suites ciblées totalisent 29 773 contrôles réussis. Empreinte du rendu essayé `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.
+
+## Amas de l’Éboulement sur la copie v0.287
+
+L’amas est dessiné à la profondeur de l’entrée bloquée. Les rochers masquent les parties de l’ennemi qu’ils recouvrent quand il se trouve derrière. Quand l’ennemi passe devant, sa silhouette reste visible. Sur la planche, l’amas s’est effacé à 16,95 s et la voie se rouvre côté combat à 17 s.
+
+![Éboulement et passage d’unités sur les missions 134 et 140](essais/profondeur_amas_v0287/Amas_et_unites.png)
+
+80 captures de vague 1 sur deux cartes de la mine, dans les deux factions, en comparant la v0.286 et la copie de travail v0.287. Les dix instants couvrent l’annonce, l’assemblage, l’amas stable et la réouverture. Pour éprouver les recouvrements, les deux prises à 13,04 et 13,20 s placent l’appui d’un ennemi derrière puis devant l’amas. Les états du combat et la route touchée concordent. Les trois suites ciblées totalisent 31 118 contrôles réussis. L’export Windows reste à vérifier.

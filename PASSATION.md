@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Profondeur des nappes et du transfert d’âme.** Contrôle sur 51 et 191 dans les deux factions. Les volutes restent sous les silhouettes, le transfert d’âme est masqué par un défenseur plus proche et reste visible au premier plan. 128 captures et 29 773 contrôles ciblés réussis sur copie v0.287. [Comparatif des nappes et du transfert](design/Visuels_Profondeur_Plateau.md#nappes-au-sol-et-transfert-dâme-sur-la-copie-v0287).
+**1er décembre — Profondeur des amas de l’Éboulement.** Comparaison v0.286 et copie de travail v0.287 sur 134 et 140, les deux factions. L’amas masque l’appui de l’ennemi derrière lui et l’ennemi proche reste devant. 80 captures, 31 118 contrôles ciblés réussis. [Comparatif des amas aux entrées](design/Visuels_Profondeur_Plateau.md#amas-de-léboulement-sur-la-copie-v0287).
+
+**1er décembre — Profondeur des nappes et du transfert d’âme.** Contrôle sur 51 et 191 dans les deux factions. Les volutes restent sous les silhouettes, le transfert d’âme est masqué par un défenseur plus proche et reste visible au premier plan. 128 captures et 29 773 contrôles ciblés réussis sur copie v0.287. [Comparatif des nappes et du transfert](design/Visuels_Profondeur_Plateau.md#nappes-au-sol-et-transfert-dâme-sur-la-copie-v0287). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
 **1er décembre — Profondeur des impacts.** Comparaison v0.286 et copie de travail v0.287 sur 2 et 94 dans les deux factions. L’éclat d’un carreau et l’impact du Sapeur sont masqués derrière une silhouette proche. Le cercle de zone reste à plat dans les deux sens. 88 captures et 28 638 contrôles ciblés réussis. [Comparatif des impacts et cercles de zone](design/Visuels_Profondeur_Plateau.md#impacts-et-cercles-de-zone-sur-la-copie-v0287). Rendu accepté pour le prototype par le porteur le 1er décembre.
 
