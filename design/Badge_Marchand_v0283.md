@@ -22,4 +22,4 @@
 
 ## Constaté, non touché
 
-- L'Alchimiste a la même différence avec le Gobelin des braises : son badge de volatilité apparaît dès le tir, celui du Gobelin à l'impact (MAJ-75).
+- L'Alchimiste a la même différence avec le Gobelin des braises : son badge de volatilité apparaît dès le tir, celui du Gobelin à l'impact (MAJ-75). Aligné en v0.284 (`Badge_Alchimiste_v0284.md`).

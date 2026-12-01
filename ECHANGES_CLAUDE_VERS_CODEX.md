@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.284 : badge de l'Alchimiste à l'impact (ouvert)
+Décision du porteur (« Oui, aligne-le »). Le badge de volatilité de l'Alchimiste apparaît à 0,52 s, à l'arrivée de la fiole, comme celui du Gobelin des braises. Rien à faire de ton côté.
+
 ### 2026-12-01 — v0.283 : badge du Marchand à l'impact (ouvert)
 Décision du porteur (« Oui, aligne-le ») sur ta question. Le badge du Marchand apparaît à 0,52 s, à l'arrivée de la pièce. Regardé image par image à côté du Pillard. Rien à faire de ton côté.
 

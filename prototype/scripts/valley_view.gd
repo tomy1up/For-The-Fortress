@@ -1132,8 +1132,9 @@ const MARK_DISPLAY_DELAYS: Dictionary = {31: 0.32, 34: 0.42}
 ## Le Marchand mercenaire suit la même règle depuis la v0.283 (décision du porteur du 1er décembre 2026 : « Oui, aligne-le ») : badge à l'arrivée de la pièce (0,40 s + vol, soit 0,52 s).
 ## Un badge déjà visible le reste lors d'un renouvellement ; la première arrivée visible d'un tir pillard sur la cible l'affiche. Rendu seulement : le pillage du modèle prend effet dès le tir.
 const LOOT_DISPLAY_TYPES: Array[int] = [COIN_TYPE,PILLAGER_TYPE]
-## Badge de volatilité du Gobelin des braises (v0.238, demande du porteur) : à l'impact de la braise (0,52 s, ou 0,40 s sans vol) ; celui de l'Alchimiste gnome reste immédiat.
-const VOLATILE_DISPLAY_TYPES: Array[int] = [44]
+## Badge de volatilité du Gobelin des braises (v0.238, demande du porteur) : à l'impact de la braise (0,52 s, ou 0,40 s sans vol). L'Alchimiste suit la même règle depuis la v0.284
+## (décision du porteur du 1er décembre 2026 : « Oui, aligne-le ») : badge à l'arrivée de la fiole (0,40 s + vol, soit 0,52 s). Rendu seulement.
+const VOLATILE_DISPLAY_TYPES: Array[int] = [VIAL_TYPE,KAMIKAZE_TYPE]
 
 ## Badge d'état différé jusqu'à l'impact du projectile (`key` : clé notée par le modèle sur le tir, « new » ou « renewed »), pour les types de `types`.
 static func effect_display_pending(enemy: Dictionary, elapsed: float, shots: Array, key: String, types: Array) -> bool:
