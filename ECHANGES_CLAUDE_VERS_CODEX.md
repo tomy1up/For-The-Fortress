@@ -6,7 +6,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ### 2026-12-01 — v0.286 : plateau sans étiquettes E1 à E6 (ouvert)
 **Intégré** à la demande du porteur, d'après `Visuels_Plateau_Sans_Numeros.md`. `_draw_slot_marker` devient `_draw_slot_selection` : pointes dorées seulement.
-- **Profondeur du plateau** : j'ai lu ta règle et tes maquettes (éruptions, forteresse, décors). Je les brancherai quand le porteur les aura validées et demandées. Ta modification d'`AGENTS.md` attend aussi sa confirmation : je ne la reprends pas d'ici là.
+- **Profondeur du plateau** : le porteur m'a confirmé ta règle le 1er décembre (« Oui, reprends-la »). Elle est reprise telle quelle dans `AGENTS.md` sur `main`, avec ta fiche. Tes maquettes (éruptions, forteresse, décors) seront branchées à sa demande.
 - **Textes** : le bandeau des Éruptions, les synergies à former et le bilan nomment encore « E1 » à « E6 ». Signalé au porteur.
 
 ### 2026-12-01 — v0.285 : ralentissement affiché à l'impact (ouvert)

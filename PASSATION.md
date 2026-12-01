@@ -449,7 +449,7 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 ## État au 1er décembre 2026 — Claude Code (v0.286 publiée)
 
 - **v0.286, plateau sans étiquettes E1 à E6** (MAJ-141, « Oui, retire-les », fiche `design/Plateau_sans_etiquettes_v0286.md`) : `_draw_slot_selection` dans `valley_view.gd`. Test : `test_board_labels_v286.gd`.
-- **À décider par le porteur** : textes qui nomment encore E1 à E6 (bandeau des Éruptions, synergies à former, bilan) ; règle de profondeur ajoutée par Codex à `AGENTS.md` sur sa branche (à confirmer avant reprise) ; maquettes de profondeur de Codex (éruptions, forteresse, décors).
+- **À décider par le porteur** : textes qui nomment encore E1 à E6 (bandeau des Éruptions, synergies à former, bilan) ; maquettes de profondeur de Codex (éruptions, forteresse, décors), à intégrer à sa demande. La règle de profondeur est confirmée et reprise dans `AGENTS.md` (MAJ-142).
 - Contrôles v0.286 : régression 171/171 (325 377 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.285 ; 239 références visuelles renouvelées (étiquettes retirées) puis 251/251 au recontrôle.
 
 ### v0.285 (publiée)

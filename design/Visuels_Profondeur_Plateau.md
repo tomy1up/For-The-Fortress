@@ -1,0 +1,35 @@
+# Profondeur du plateau
+
+Décision du porteur le 1er décembre 2026. Les éléments du monde partagent la perspective du plateau. Un élément proche peut occulter un élément éloigné. La profondeur est donnée par l’appui projeté au sol. L’altitude visuelle du sprite reste indépendante de cet ordre.
+
+## Chevrons de l’éruption
+
+Dans la première maquette, la passe de dessin des effets après les unités recouvrait la Braise située devant le socle sur la mission 80. La correction essayée en copie v0.284 insère les chevrons à l’appui du socle dans la liste triée des éléments de la scène, avant le défenseur en cas d’égalité. Les chevrons paraissent toujours pendant la dernière seconde de l’avertissement. Ils sont visibles tant que rien de plus proche ne les masque.
+
+![Avant-après à taille de jeu et agrandi](essais/braises_eruptions_v0284/Alerte_profondeur_avant_apres.png)
+
+180 nouvelles captures comparées aux 180 de la première proposition, sur 71, 77 et 80 dans les deux factions. Les états du combat, les positions enregistrées et les événements concordent. Sur la mission 80 Horde, à 11,94 s, les deux Braises sont devant le socle. Le contrôle pixel confirme que le trait orange libère la silhouette de la Braise tandis que l’autre chevron reste visible. Les trois suites Éruptions, effets de combat et visuels v0.274 totalisent 28 782 contrôles réussis sur la copie. Le code de production et l’export restent à intégrer et à vérifier.
+
+## Relevé du rendu actuel et branchement
+
+| Élément | Rendu observé dans la v0.284 | Ordre à appliquer |
+| --- | --- | --- |
+| Unités, défenseurs et aperçu d’achat | Tri commun par position verticale projetée. Le décalage d’affichage de naissance des Braises est ajouté à cette position. | Utiliser l’appui au sol avant la levée de naissance, de vol ou de saut. Garder la hauteur du sprite dans le dessin. |
+| Forteresse et pièces de décor en volume | Passes fixes avant les unités. | Faire entrer les objets ancrés dans le même tri. Pour les ouvrages étendus, vérifier l’appui des parties qui peuvent être contournées. |
+| Chevrons, cendres, remous individuels, éclats et silhouettes d’élimination | Les effets sont distribués dans des passes avant ou après les unités. Les chevrons de la maquette corrigée suivent le socle. | Trier un effet au sol à son point de contact et un effet attaché à l’unité à l’appui de celle-ci. Contrôler le croisement dans les deux sens en combat. |
+| Chaussée, portée sur la route et voiles au sol | Calques à plat du terrain. | Garder le terrain sous les objets posés dessus. |
+| Bandeaux et panneaux | Interface de l’écran. | Garder leur ordre d’interface. |
+
+Pour vérifier un changement, choisir un recouvrement observable à taille native. Contrôler le premier plan dans les deux sens et un passage avec animation verticale. Quand un élément a plusieurs appuis éloignés, éprouver les extrémités de la pièce avec un déplacement devant et derrière. Les corrections de code en dehors de la maquette relèvent de Claude Code.
+
+## Forteresse et décors en volume
+
+Maquette sur copie v0.284. La forteresse rejoint la file de dessin des unités à l’appui du bâtiment, donné dans cet essai par `fortress_center(anchor)`. Bâtiment, dégâts, roi et drapeau suivent la même profondeur. La dalle de la cour est dessinée au sol et le libellé en dehors de ce tri. Chaque pièce déclarée dans `DecorArt.props` est triée par la verticale de son ancre projetée.
+
+![Avant-après d’une traversée devant et derrière les volumes](essais/profondeur_statique_v0284/Forteresse_et_phare.png)
+
+[Forteresse en mission 100 à taille de jeu](essais/profondeur_statique_v0284/Mission_100_native.png) · [Forteresse pendant la Brume marine en mission 162](essais/profondeur_statique_v0284/Forteresse_et_brume.png).
+
+36 captures en scène contrôlée et 36 captures en combat ordinaire sur les missions 2, 100 et 162 dans les deux factions. Pour les scènes contrôlées, le rendu place un ennemi à 12 px de part et d’autre de l’appui du volume. Les comparaisons de la mission 100 et du phare de la 162 confirment par les pixels que le volume masque l’ennemi arrière dans les deux factions. Le rendu local au premier plan correspond à la passe fixe utilisée comme témoin. En combat ordinaire, les états enregistrés concordent. La forteresse est dessinée au-dessus du voile au sol en 162, comme les unités, ce qui laisse ses murs plus nets. Quelques poses d’attaque du défenseur diffèrent entre les captures.
+
+Quatre suites ciblées totalisent 39 716 contrôles réussis sur la copie. Le paquet Windows reste à vérifier. Les pins et autres décors hérités, les gros ouvrages à plusieurs appuis et les effets ancrés sont à couvrir dans la suite du branchement.
