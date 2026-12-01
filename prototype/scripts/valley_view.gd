@@ -1596,30 +1596,21 @@ func polygon(points: Array[Vector2], color: Color) -> void:
 		projected.append(project(point))
 	draw_colored_polygon(projected, color)
 
-## Repère d'emplacement (v0.280, dessin de Codex validé) : pointes dorées si sélectionné ; numéro centré dans le losange, ou dans un cartouche sous le défenseur et l'aperçu d'achat.
+## Emplacement sélectionné (v0.280, dessin de Codex validé) : pointes dorées aux deux bouts du losange. Les étiquettes E1 à E6 sont retirées du plateau depuis la v0.286
+## (décision du porteur du 1er décembre 2026) ; la fiche, l'aide clavier et les bilans gardent le numéro de l'emplacement.
 const SLOT_INK := Color("132625")
-const SLOT_ACCENTS: Array[Color] = [Color("83a796"),Color("f4d28c")]
-static var _slot_boxes: Array[StyleBoxFlat] = []
-func _draw_slot_marker(center: Vector2, index: int, occupied: bool) -> void:
-	var chosen: bool = selected == index
-	var accent: Color = SLOT_ACCENTS[int(chosen)]
-	if chosen:
-		for side in [-1,1]:
-			var tip := center+Vector2(side*26,0)
-			var corner := PackedVector2Array([tip+Vector2(-side*9,-4.5),tip,tip+Vector2(-side*9,4.5)])
-			draw_polyline(corner,SLOT_INK,5.5,true)
-			draw_polyline(corner,accent,2.75,true)
-	var caption := "E%d" % (index+1)
-	var width: float = ceilf(font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
-	if occupied:
-		if _slot_boxes.is_empty():
-			for border in SLOT_ACCENTS:
-				var box := StyleBoxFlat.new()
-				box.bg_color = SLOT_INK;box.border_color = border
-				box.set_border_width_all(1);box.set_corner_radius_all(4)
-				_slot_boxes.append(box)
-		draw_style_box(_slot_boxes[int(chosen)],Rect2(center+Vector2(-width*0.5-5,14),Vector2(width+10,18)))
-	draw_string(font,center+Vector2(-width*0.5,27 if occupied else 5),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("ffe5a8") if chosen else INK)
+const SLOT_ACCENT := Color("f4d28c")
+static func slot_corners(center: Vector2) -> Array[PackedVector2Array]:
+	var corners: Array[PackedVector2Array] = []
+	for side in [-1,1]:
+		var tip := center+Vector2(side*26,0)
+		corners.append(PackedVector2Array([tip+Vector2(-side*9,-4.5),tip,tip+Vector2(-side*9,4.5)]))
+	return corners
+
+func _draw_slot_selection(center: Vector2) -> void:
+	for corner in slot_corners(center):
+		draw_polyline(corner,SLOT_INK,5.5,true)
+		draw_polyline(corner,SLOT_ACCENT,2.75,true)
 
 ## Portée sur la route (v0.280, dessin de Codex validé) : filet sombre de 7 px et trait coloré de 3,5 px, découpés par l'anneau de portée là où la route le traverse.
 const RANGE_ROAD_INK := Color("233734")
@@ -1904,9 +1895,7 @@ func _draw() -> void:
 		var diamond := PackedVector2Array([center + Vector2(-26, 0), center + Vector2(0, -13), center + Vector2(26, 0), center + Vector2(0, 13)])
 		draw_colored_polygon(diamond, SLOT_FILL)
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
-		var occupied: bool = model != null and not model.defenders[index].is_empty()
-		occupied = occupied or (not ghost.is_empty() and ghost.slot == index)
-		_draw_slot_marker(center,index,occupied)
+		if selected == index: _draw_slot_selection(center)
 	_draw_fortress(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()
 	for index in range(screen_routes.size()):
