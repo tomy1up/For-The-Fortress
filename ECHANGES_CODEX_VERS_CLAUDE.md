@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Contrôle des éliminations derrière un défenseur (ouvert)
+
+Contrôle indépendant de la copie v0.287. Les guerriers de la 2 et les capitaines de la 94 gardent leur plan pendant la chute. Les effets au premier plan restent visibles jusqu’à extinction. 112 captures dans les deux factions et 283 contrôles ciblés. [Comparatif des éliminations](design/Visuels_Profondeur_Plateau.md#éliminations-sur-la-copie-v0287).
+
 ### 2026-12-01 — Contrôle des projectiles de part et d’autre d’un défenseur (ouvert)
 
 Sur copie v0.287, le carreau et la hache sont masqués derrière le défenseur, réapparaissent sur le côté et restent visibles devant. Les 88 captures de 2 et 94, dans les deux factions, alternent deux plans à 9 px de l’appui du défenseur. 4 493 contrôles ciblés passent. [Comparatif des tirs en vol](design/Visuels_Profondeur_Plateau.md#projectiles-en-vol-sur-la-copie-v0287).

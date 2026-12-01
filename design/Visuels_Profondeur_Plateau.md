@@ -61,3 +61,11 @@ Les captures mettent en scène un carreau et une hache sur deux plans, à 9 px d
 ![Carreau et hache derrière et devant leur obstacle](essais/profondeur_tirs_v0287/Carreau_et_hache.png)
 
 88 captures de la vague 1 sur les missions 2 et 94, dans les deux factions, en comparant la v0.286 à la copie de travail v0.287. Les captures incluent un témoin sans tir et cinq échantillons de chaque trajet. Le projectile disparaît entièrement sur au moins une des images à l’arrière dans chacun des quatre cas. Au premier plan, le relevé de pixels dans le cadre du projectile est identique à la v0.286. Les trois suites ciblées totalisent 4 493 contrôles réussis. L’empreinte du rendu essayé est `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.
+
+## Éliminations sur la copie v0.287
+
+Deux scènes d’essai comparent la chute d’un guerrier sur 2 avec celle d’un capitaine sur 94. Le moteur déclenche lui-même l’élimination. La scène place ensuite l’appui de l’effet à 14 px devant ou derrière le défenseur immobile. Dans la copie v0.287, le défenseur masque les parties de la chute situées derrière lui. Au premier plan, la chute et son éclat restent visibles.
+
+![Chutes derrière et devant un défenseur](essais/profondeur_chutes_v0287/Chutes_devant_derriere.png)
+
+112 captures entre les deux versions, les deux missions et les deux factions. Sept instants par situation, d’avant l’élimination jusqu’à l’extinction. La comparaison de pixels autour du défenseur confirme le recouvrement à l’arrière et retrouve le même rendu local au premier plan sur les deux scènes de la planche. Les événements et états enregistrés concordent. Les trois suites Éliminations, Signal et Garnison donnent 283 contrôles réussis. Empreinte du rendu essayé `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.
