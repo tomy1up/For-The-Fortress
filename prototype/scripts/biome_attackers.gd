@@ -111,12 +111,12 @@ const SHEET_LINES := {
 }
 ## Règle affichée dans les info-bulles et l'éclaireur.
 const RULES := {
-	13:"Bouquetin des crêtes : sous la moitié de ses PV, il charge une seule fois, 70 % plus vite pendant 2 s. Réglage d’essai.",
-	14:"Golem de magma : à sa mort, il éclate en deux Braises rapides. Réglage d’essai.",
-	15:"Braise : éclat rapide et fragile d’un golem de magma. Réglage d’essai.",
-	16:"Scorpion des dunes : il avance deux fois plus vite pendant la Tempête de sable. Réglage d’essai.",
-	17:"Taupe des galeries : elle parcourt une case sur trois sous terre, où elle est intouchable. Réglage d’essai.",
-	18:"Crabe pilleur : s’il atteint la forteresse, il vole 20 or en plus des dégâts. Réglage d’essai.",
+	13:"Bouquetin des crêtes : sous la moitié de ses PV, il charge une seule fois, 70 % plus vite pendant 2 s.",
+	14:"Golem de magma : à sa mort, il éclate en deux Braises rapides.",
+	15:"Braise : éclat rapide et fragile d’un golem de magma.",
+	16:"Scorpion des dunes : il avance deux fois plus vite pendant la Tempête de sable.",
+	17:"Taupe des galeries : elle parcourt une case sur trois sous terre, où elle est intouchable.",
+	18:"Crabe pilleur : s’il atteint la forteresse, il vole 20 or en plus des dégâts.",
 }
 const SET_RULES := {"slate_ibex":13,"ash_golems":14,"dune_scorpions":16,"mine_moles":17,"coast_crabs":18}
 

@@ -39,7 +39,7 @@ func run_checks() -> void:
 			check(coherent(scene._recruit_tooltip(type,""),faction),"Aide de recrutement du bon camp")
 		for code in range(12):
 			scene.model.bonuses.clear(); scene.model.phase = "bonus"; scene.model.bonus_offer.assign([code]); scene._update_interface()
-			check(scene.bonus_descriptions[0].text == Model.Campaign.bonus_description(code,faction) and coherent(scene.bonus_descriptions[0].text,faction),"Offre affichée avec la description centrale de faction")
+			check(scene.bonus_descriptions[0].text == scene._tie_percent(Model.Campaign.bonus_description(code,faction)) and coherent(scene.bonus_descriptions[0].text,faction),"Offre affichée avec la description centrale de faction")
 			var impact_text: String = scene.bonus_impacts[0].text
 			if code == 11:
 				var target_line: String = "Cibles uniquement : " + Model.Enemies.robust_names(faction) + "."
@@ -47,7 +47,7 @@ func run_checks() -> void:
 				impact_text = impact_text.trim_prefix(target_line)
 			check(coherent(impact_text,faction),"Les bénéficiaires des dégâts restent limités au camp joué")
 			scene.model.bonuses.assign([code]); scene.model.phase = "finished"; scene._show_bonuses()
-			check(scene.bonus_descriptions[0].text == Model.Campaign.bonus_description(code,faction),"Même cloisonnement dans le récapitulatif acquis")
+			check(scene.bonus_descriptions[0].text == scene._tie_percent(Model.Campaign.bonus_description(code,faction)),"Même cloisonnement dans le récapitulatif acquis")
 			scene._close_bonuses()
 		scene.free()
 		var m = Model.new(); m.select_faction(faction); m.gold = 10000

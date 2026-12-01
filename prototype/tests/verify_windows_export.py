@@ -348,7 +348,7 @@ for name,state,faction in cases:
                 [f'ENTRÉE {index}'+(' · PRINCIPALE' if index==main_entry else ''),f'{count} ennemis']
                 for index,count in enumerate(counts,1)
             ]
-            assert forecast['note']==f'Entrée 1 : {counts[0]} · Entrée 2 : {counts[1]}'
+            assert forecast['note']=='Survolez les groupes pour les détails.' # effectif par entrée : plateau et pastilles seulement (v0.291)
             displayed_counts = [0,0]
             for group in forecast['group_routes']:
                 for segment in group.split(' / '):
@@ -642,8 +642,8 @@ for name,state,faction in cases:
         detailed=name.endswith('_details')
         assert hud['details']==detailed and hud['time_visible']==detailed
         assert hud['max_hp']==20 and 0<=hud['hp']<=hud['max_hp']
-        assert hud['tally'].startswith('Apparus :' if detailed else 'Ennemis restants :')
-        assert len(hud['tally'].splitlines())==(3 if detailed else 2)
+        assert hud['tally'].startswith('Ennemis restants :') and len(hud['tally'].splitlines())==1
+        assert (hud['numbers'].startswith('Apparus :') and len(hud['numbers'].splitlines())==3) if detailed else hud['numbers']=='',hud
     if state=='selection':
         home=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('HOME_SNAPSHOT=')))
         assert home['isolated'] and home['readonly']

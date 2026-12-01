@@ -102,20 +102,14 @@ func _draw() -> void:
 	else:
 		for index in range(layout.paths.size()): _draw_entry(layout.paths[index],index,font)
 	_draw_fortress(layout.paths[0][-1])
-	_draw_legend(layout,not flooded.is_empty(),font)
+	_draw_legend(not flooded.is_empty(),font)
 
-func _draw_legend(layout: Dictionary, flooded: bool, font: Font) -> void:
-	var entrances: String = "Entrée" if layout.paths.size() == 1 else "%d entrées" % layout.paths.size()
-	var legend: String = "%s → Forteresse · %d emplacements" % [entrances,layout.slots.size()]
-	var width: float = font.get_string_size(legend,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
-	if not flooded:
-		draw_string(font,Vector2((size.x-width)/2,size.y-8),legend,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("bbcbbf"))
-		return
+func _draw_legend(flooded: bool, font: Font) -> void:
+	if not flooded: return # la miniature montre l'entrée, la forteresse et les emplacements (v0.291)
 	var water: String = "Zones inondées"
-	var start := Vector2((size.x-(width+22.0+font.get_string_size(water,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x))*0.5,size.y-8)
-	draw_string(font,start,legend,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("bbcbbf"))
-	draw_line(start+Vector2(width+7,-4),start+Vector2(width+17,-4),Color("83c7c6"),2,true)
-	draw_string(font,start+Vector2(width+22,0),water,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("b7d5d0"))
+	var start := Vector2((size.x-(15.0+font.get_string_size(water,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x))*0.5,size.y-8)
+	draw_line(start+Vector2(0,-4),start+Vector2(10,-4),Color("83c7c6"),2,true)
+	draw_string(font,start+Vector2(15,0),water,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("b7d5d0"))
 
 ## Texture réduite à la taille voulue (Lanczos), gardée en mémoire ; nulle si l'image source n'est pas lisible.
 static func _shrunk(texture: Texture2D, extent: Vector2i, mirror: bool = false, region := Rect2i()) -> Texture2D:

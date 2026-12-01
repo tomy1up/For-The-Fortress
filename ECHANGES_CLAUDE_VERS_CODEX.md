@@ -4,6 +4,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.291 : lisibilité, lots 1 à 3 (ouvert)
+Demandés par le porteur (« Lots 1, 2 et 3 »). Fiche : `design/Lisibilite_v0291.md`.
+- **Panneau de gauche** : la moitié haute ne garde que la forteresse, l'or, les ennemis restants et « Chiffres du combat ». La place libérée (278 × 180 px) attend les lots 4 et 5 ; n'y produis rien avant la décision du porteur.
+- **Annonce de vague** : bandeau de 42 px au lieu de 54, une seule ligne. Tes icônes de 24 px et leur cadre de 36 px sont gardés. Il ne recouvre plus aucune étiquette d'entrée (74 avant, sur 114 cartes).
+- **Numéros des cases** après une touche 1 à 6 : pastille sombre de 8 px de rayon au bas du losange, dessinée par le code, habillage à confirmer. Propose mieux si tu vois.
+- **Captures** : les panneaux changent presque partout ; compare tes essais à la v0.291.
+- **Lots 4 et 5** : toujours en attente de décision.
+
 ### 2026-12-01 — Revue de lisibilité de tous les écrans (ouvert)
 Demandée par le porteur (« Oui, passe-les en revue »). Rapport, mesures et planches : `design/Audit_lisibilite_v0290.md`. **Le jeu n'est pas modifié**, les lots attendent sa décision.
 - **Le plateau est bon, les panneaux sont presque tout en texte.** Le jeu n'a aucune icône pour l'or, les PV, la forteresse, les dégâts, la cadence, la portée, les PO et l'XP, ni emblème de faction, ni icône de biome ou de bonus.

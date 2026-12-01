@@ -83,6 +83,9 @@ func _process(delta: float) -> void:
 	_track_double_arms()
 	_play_sounds()
 	if _sheet_animation_running(): queue_redraw()
+	if slot_numbers_remaining > 0.0:
+		slot_numbers_remaining = maxf(0.0,slot_numbers_remaining-maxf(0.0,delta))
+		queue_redraw()
 	royal_hurt_age = minf(2.0,royal_hurt_age+maxf(0.0,delta))
 	royal_rally_age = minf(2.0,royal_rally_age+maxf(0.0,delta))
 	if not frozen_ambient: flag_phase = fmod(flag_phase+maxf(0.0,delta),TAU)
@@ -1673,6 +1676,30 @@ func _draw_slot_selection(center: Vector2) -> void:
 		draw_polyline(corner,SLOT_INK,5.5,true)
 		draw_polyline(corner,SLOT_ACCENT,2.75,true)
 
+## Numéros des emplacements (v0.291, revue de lisibilité) : deux secondes et demie après une touche 1 à 6, au bas de chaque losange et au-dessus des unités. Le plateau se lit sans eux le reste
+## du temps. Habillage de prototype à confirmer.
+const SLOT_NUMBER_SECONDS := 2.5
+const SLOT_NUMBER_FADE := 0.4
+const SLOT_NUMBER_RADIUS := 8.0
+const SLOT_NUMBER_DROP := 13.0
+const SLOT_NUMBER_COLORS: Array[Color] = [Color("e0e7db"),SLOT_ACCENT] # autre emplacement, emplacement sélectionné
+var slot_numbers_remaining: float = 0.0
+
+func show_slot_numbers() -> void:
+	slot_numbers_remaining = SLOT_NUMBER_SECONDS
+	queue_redraw()
+
+func _draw_slot_numbers() -> void:
+	if slot_numbers_remaining <= 0.0: return
+	var alpha: float = clampf(slot_numbers_remaining/SLOT_NUMBER_FADE,0.0,1.0)
+	for index in range(_map_slots().size()):
+		var center: Vector2 = project(_map_slots()[index])+Vector2(0.0,SLOT_NUMBER_DROP)
+		var accent := Color(SLOT_NUMBER_COLORS[int(selected == index)],alpha)
+		draw_circle(center,SLOT_NUMBER_RADIUS,accent,true,-1,true)
+		draw_circle(center,SLOT_NUMBER_RADIUS-1.4,Color(SLOT_INK,alpha),true,-1,true)
+		var width: float = font.get_string_size(str(index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+		draw_string(font,center+Vector2(-width*0.5,4.5),str(index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,12,accent)
+
 ## Portée sur la route (v0.280, dessin de Codex validé) : filet sombre de 7 px et trait coloré de 3,5 px, découpés par l'anneau de portée là où la route le traverse.
 const RANGE_ROAD_INK := Color("233734")
 const RANGE_ROAD_ACCENTS: Array[Color] = [Color("efd197"),Color("9fdfed")] # portée actuelle, aperçu
@@ -2022,6 +2049,7 @@ func _draw() -> void:
 	_guardian_bar = Vector2.INF
 	for item in _stage: item.draw.call()
 	_draw_board_captions(screen_routes)
+	_draw_slot_numbers()
 	if model != null:
 		for badge in _compact_shields: _draw_compact_shield(badge.at,badge.enemy,float(badge.fade))
 		_draw_inspection_marks(_inspected_bar,_guardian_bar)

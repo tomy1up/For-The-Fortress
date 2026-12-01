@@ -169,7 +169,7 @@ func refresh() -> void:
 		var owned: bool = bank.shop_owned.has(card.id)
 		var selected: bool = bank.shop_selected == card.id
 		var upgraded: bool = profile.heroic_upgraded(faction,card.id)
-		status_labels[index].text = "Progression indisponible" if profile.blocked else "Choisie pour la mission" if selected else "Débloquée définitivement" if owned else "Déblocage permanent : %d PO" % card.po
+		status_labels[index].text = "Progression indisponible" if profile.blocked else "Débloquée définitivement" if owned else "" # prix et choix sur les boutons (v0.291)
 		if upgraded and not profile.blocked: status_labels[index].text += " · Héroïque : +30 % de dégâts"
 		# Amélioration héroïque (v0.268) : une unité acquise s'améliore au prix de son achat, une fois l'Héroïque ouvert ; effet en Héroïque et en Mythique.
 		var heroic_problem: String = profile.heroic_upgrade_error(faction,card.id) if owned else ""

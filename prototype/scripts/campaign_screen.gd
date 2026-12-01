@@ -169,7 +169,7 @@ func _ready() -> void:
 		list.add_child(button);chapter_buttons.append(button)
 		var laurel: TextureRect = picture(button,LAUREL_16,Vector2(153,9));laurel.visible = false;chapter_laurels.append(laurel)
 	chapter_label = label_at(self,"",Rect2(292,132,508,32),22)
-	label_at(self,"✓ Réussie · Cadenas : verrouillée · Pointillés : à venir",Rect2(292,170,508,22),12,Color("aabeb0"))
+	label_at(self,"✓ Réussie · Cadenas : verrouillée",Rect2(292,170,508,22),12,Color("aabeb0"))
 	path_drawing = PathDrawing.new();path_drawing.position = Vector2(292,200);path_drawing.size = Vector2(508,478)
 	path_drawing.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(path_drawing)
 	var columns: Array[int] = [200,270,200,130,200,270,200,130,200,270]
@@ -312,11 +312,10 @@ func refresh() -> void:
 		difficulty_buttons[index].tooltip_text = "Progression indisponible" if status.is_empty() else "Ouvert" if ready else "En préparation" if open else "Réussir les 100 premières missions en %s" % Catalogue.DIFFICULTY_NAMES[index-1]
 	if status.is_empty():
 		progress_label.text = "Progression à vérifier";balance.text = "PO et XP : indisponibles";points_label.text = ""
-		infinite_label.text = "Progression indisponible."
 		talents_button.text = "Consulter les talents"
 	else:
 		var bank: Dictionary = profile.data.banks[faction]
-		progress_label.text = "%s · %d / %d missions réussies" % [Catalogue.DIFFICULTY_NAMES[difficulty],status.completed,Catalogue.TOTAL_MISSIONS] if difficulty > 0 else "%d / %d missions réussies · %d missions dans l’échantillon" % [status.completed,Catalogue.TOTAL_MISSIONS,Catalogue.available_count()]
+		progress_label.text = "%s · %d / %d missions réussies" % [Catalogue.DIFFICULTY_NAMES[difficulty],status.completed,Catalogue.TOTAL_MISSIONS] if difficulty > 0 else "%d / %d missions réussies" % [status.completed,Catalogue.TOTAL_MISSIONS]
 		if not Catalogue.difficulty_open(difficulty,statuses):
 			progress_label.text = "%s verrouillé · %d / 100 premières missions réussies en %s" % [Catalogue.DIFFICULTY_NAMES[difficulty],int(statuses[difficulty-1].first_hundred),Catalogue.DIFFICULTY_NAMES[difficulty-1]]
 		elif not Catalogue.difficulty_playable(difficulty):
@@ -325,7 +324,6 @@ func refresh() -> void:
 		var free: int = maxi(0,mini(int(bank.points),51)-profile.Talents.spent(bank.ranks))
 		points_label.text = "%d/51 points débloqués · %d à placer" % [bank.points,free]
 		talents_button.text = "Talents · %d point%s à placer" % [free,"s" if free > 1 else ""] if free > 0 else "Préparer les talents"
-		infinite_label.text = "Condition remplie pour cette faction.\nMode infini à venir." if status.infinite_eligible else "%d / 100 premières missions réussies\nMode infini à venir." % status.first_hundred
 	for index in range(Catalogue.CHAPTER_COUNT):
 		var detail: String = ("—" if status.is_empty() else str(status.chapters[index]))+"/10" if _chapter_has_content(index+1) else "À venir"
 		chapter_buttons[index].text = "Chapitre %d · %s" % [index+1,detail]
@@ -335,7 +333,7 @@ func refresh() -> void:
 	if difficulty == Catalogue.HEROIC and not status.is_empty() and Catalogue.difficulty_open(difficulty,statuses):
 		progress_label.text += " · Chapitres héroïques : %d/%d" % [heroic_chapters_done(),Catalogue.CHAPTER_COUNT]
 	talents_button.disabled = profile == null
-	footer.text = "Prototype · %d missions jouables sur %d prévues. Les autres contenus sont à venir." % [Catalogue.available_count(),Catalogue.TOTAL_MISSIONS]
+	footer.text = ""
 	if profile != null:
 		if not profile.error.is_empty(): footer.text = profile.error
 		elif not profile.migration_notice.is_empty(): footer.text = profile.migration_notice
@@ -395,49 +393,49 @@ func _refresh_detail() -> void:
 		start_button.text = "Jouer la mission %d" % number
 	scout_button.disabled = not definition.available
 	start_button.disabled = not _unlocked(number)
-	if definition.available and not status.is_empty(): mission_detail.text += "\nPV ennemis : %d %% · Barème d’essai" % Catalogue.faction_hp_percent(number,faction,difficulty)
+	if definition.available and not status.is_empty(): mission_detail.text += "\nPV ennemis : %d %%" % Catalogue.faction_hp_percent(number,faction,difficulty)
 	mission_detail.tooltip_text = ""
 	if definition.get("combat_affix",{}).get("id","") == "seamist":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%
 %s : Brume marine · or réduit" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
-		mission_detail.tooltip_text = "Toutes les %d s de combat, une brume marine réduit de %d %% l'or gagné par élimination pendant %d s. Elle est annoncée %d s avant. Réglage d’essai." % [int(definition.combat_affix.interval),int(definition.combat_affix.gold_percent),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
+		mission_detail.tooltip_text = "Toutes les %d s de combat, une brume marine réduit de %d %% l'or gagné par élimination pendant %d s. Elle est annoncée %d s avant." % [int(definition.combat_affix.interval),int(definition.combat_affix.gold_percent),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
 	elif definition.get("combat_affix",{}).get("id","") == "rockfall":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%
 %s : Éboulement · entrée bloquée" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
-		mission_detail.tooltip_text = ("Toutes les %d s de combat, un éboulement bloque l'entrée pendant %d s : les ennemis attendent, puis sortent groupés. Il est signalé %d s avant. Réglage d’essai." if Maps.for_id(str(definition.map_id)).get("routes",[]).size() < 2 else "Toutes les %d s de combat, un éboulement bloque une entrée pendant %d s : les ennemis qui devaient y apparaître passent par l'entrée suivante. L'entrée touchée est signalée %d s avant. Réglage d’essai.") % [int(definition.combat_affix.interval),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
+		mission_detail.tooltip_text = ("Toutes les %d s de combat, un éboulement bloque l'entrée pendant %d s : les ennemis attendent, puis sortent groupés. Il est signalé %d s avant." if Maps.for_id(str(definition.map_id)).get("routes",[]).size() < 2 else "Toutes les %d s de combat, un éboulement bloque une entrée pendant %d s : les ennemis qui devaient y apparaître passent par l'entrée suivante. L'entrée touchée est signalée %d s avant.") % [int(definition.combat_affix.interval),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
 	elif definition.get("combat_affix",{}).get("id","") == "sandstorm":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s : Tempête de sable · portée réduite" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
-		mission_detail.tooltip_text = "Toutes les %d s de combat, une rafale réduit de %d %% la portée de tous les défenseurs pendant %d s. Elle est annoncée %d s avant. Réglage d’essai." % [int(definition.combat_affix.interval),int(definition.combat_affix.range_percent),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
+		mission_detail.tooltip_text = "Toutes les %d s de combat, une rafale réduit de %d %% la portée de tous les défenseurs pendant %d s. Elle est annoncée %d s avant." % [int(definition.combat_affix.interval),int(definition.combat_affix.range_percent),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
 	elif definition.get("combat_affix",{}).get("id","") == "eruptions":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s : Éruptions · défenseur désactivé" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
-		mission_detail.tooltip_text = "Toutes les %d s de combat, un défenseur choisi au hasard est désactivé pendant %d s : il ne tire plus. Son emplacement est signalé %d s avant. Réglage d’essai." % [int(definition.combat_affix.interval),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
+		mission_detail.tooltip_text = "Toutes les %d s de combat, un défenseur choisi au hasard est désactivé pendant %d s : il ne tire plus. Son emplacement est signalé %d s avant." % [int(definition.combat_affix.interval),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
 	elif Campaign.BIOME_AFFIX_IDS.has(str(definition.get("combat_affix",{}).get("id",""))):
 		var affix_id: String = str(definition.combat_affix.id)
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s : %s · %s" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number),Campaign.BIOME_AFFIX_NAMES[affix_id],Campaign.BIOME_AFFIX_HINTS[affix_id]]
 		mission_detail.tooltip_text = Campaign.biome_affix_rule(definition.combat_affix)
 	elif definition.has("combat_affix"):
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nVents contraires · Cadence −10 %%" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
-		mission_detail.tooltip_text = "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme. Réglage d’essai."
+		mission_detail.tooltip_text = "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme."
 	var affix_rule: String = mission_detail.tooltip_text # Règle de l'affixe, reprise sous celle du nouvel attaquant au chapitre pair.
 	if Attackers.valid_set(definition.get("wave_set_id","")):
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),Attackers.SHEET_LINES[definition.wave_set_id]]
-		mission_detail.tooltip_text = "Essai : "+Attackers.rule_for_set(str(definition.wave_set_id)).replace(" Réglage d’essai.","")+" Valeurs provisoires."
+		mission_detail.tooltip_text = Attackers.rule_for_set(str(definition.wave_set_id))
 	if definition.get("wave_set_id","") == "ford_banks":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nNouveau : tortue gardienne" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
-		mission_detail.tooltip_text = "Essai : la tortue encaisse 25 % des dégâts des voisins proches, dans la limite de ses PV. Ne protège ni les autres tortues ni les boss. Mêmes tracés que le chapitre 1 ; nouvelles rencontres. Valeurs provisoires."
+		mission_detail.tooltip_text = "La tortue encaisse 25 % des dégâts des voisins proches, dans la limite de ses PV. Ne protège ni les autres tortues ni les boss. Mêmes tracés que le chapitre 1 ; nouvelles rencontres."
 	if definition.get("wave_set_id","") == "necro_revenants":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nNouveau : revenant · se relève une fois" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
-		mission_detail.tooltip_text = "Essai : le revenant est un attaquant neutre (30 PV, vitesse 0,9) qui se relève une seule fois avec la moitié de ses PV maximum ; il apparaît à partir de la vague 4. Valeurs provisoires."
+		mission_detail.tooltip_text = "Le revenant est un attaquant neutre (30 PV, vitesse 0,9) qui se relève une seule fois avec la moitié de ses PV maximum ; il apparaît à partir de la vague 4."
 	if definition.get("wave_set_id","") == "sky_eagles":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nNouveau : aigle des cimes · groupes rapides" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
-		mission_detail.tooltip_text = "Essai : l'aigle des cimes est un attaquant neutre rapide et fragile (14 PV, vitesse 1,5) qui arrive en groupes serrés à partir de la vague 3. Valeurs provisoires."
+		mission_detail.tooltip_text = "L'aigle des cimes est un attaquant neutre rapide et fragile (14 PV, vitesse 1,5) qui arrive en groupes serrés à partir de la vague 3."
 	if definition.get("wave_set_id","") == "citadel_garrison":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nNouveau : Garnison · capitaine d'élite" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
-		mission_detail.tooltip_text = "Essai : la Garnison est l'unité d'élite de la citadelle (520 PV, vitesse 0,6, −4 PV de forteresse) ; elle accompagne les vagues 5, 7, 9 et 10. Valeurs provisoires."
+		mission_detail.tooltip_text = "La Garnison est l'unité d'élite de la citadelle (520 PV, vitesse 0,6, −4 PV de forteresse) ; elle accompagne les vagues 5, 7, 9 et 10."
 	if definition.get("wave_set_id","") == "marsh_drowned":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%
 Nouveau : Gueule-de-Vase · eau régénérante" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
-		mission_detail.tooltip_text = "Essai : Gueule-de-Vase régénère %d %% de ses PV maximum par seconde dans les tronçons inondés de la carte, repérés en bleu sur le chemin. Valeurs provisoires." % roundi(Drowned.REGEN_PER_SECOND*100.0)
+		mission_detail.tooltip_text = "Gueule-de-Vase régénère %d %% de ses PV maximum par seconde dans les tronçons inondés de la carte, repérés en bleu sur le chemin." % roundi(Drowned.REGEN_PER_SECOND*100.0)
 	# Chapitre pair : le nouvel attaquant occupe la seconde ligne, l'affixe du biome rejoint la première.
 	if definition.has("wave_set_id") and Campaign.AFFIX_NAMES.has(str(definition.get("combat_affix",{}).get("id",""))):
 		var unit_line: String = mission_detail.text.split("\n")[-1]
@@ -449,17 +447,19 @@ Nouveau : Gueule-de-Vase · eau régénérante" % [definition.waves,Catalogue.fa
 		for id_trait in Champions.traits_for(chapter): champion_names.append(Champions.NAMES[id_trait])
 		mission_detail.tooltip_text = (mission_detail.tooltip_text+"\n" if not mission_detail.tooltip_text.is_empty() else "")+"Héroïque : un champion par vague à partir de la vague 3 (+50 %% PV, or doublé). Traits possibles : %s." % ", ".join(champion_names)
 	# Cumul de l'Héroïque (v0.259) : les rappels de la mission prennent la place du bloc du mode infini, propre au Normal.
-	infinite_title.text = "Rappels de l'Héroïque" if difficulty == Catalogue.HEROIC else "Mode infini"
-	if difficulty == Catalogue.HEROIC and definition.available:
+	var recalls: bool = difficulty == Catalogue.HEROIC and definition.available # ailleurs, rien à annoncer : le bloc du mode infini est retiré (v0.291)
+	infinite_title.text = "Rappels de l'Héroïque"
+	infinite_title.visible = recalls;infinite_label.visible = recalls
+	infinite_label.text = "";infinite_label.tooltip_text = ""
+	if recalls:
 		infinite_label.text = recall_lines(number)
-		infinite_label.tooltip_text = "À partir du chapitre 3, chaque mission rappelle un ancien attaquant ou un ancien affixe d'un biome déjà traversé ; deux rappels à partir du chapitre 11. L'affixe rappelé est décalé de 6 s. Réglages de prototype à confirmer."
-	else: infinite_label.tooltip_text = ""
+		infinite_label.tooltip_text = "À partir du chapitre 3, chaque mission rappelle un ancien attaquant ou un ancien affixe d'un biome déjà traversé ; deux rappels à partir du chapitre 11. L'affixe rappelé est décalé de 6 s."
 	# Difficulté verrouillée ou en préparation (v0.257) : la condition d'ouverture passe avant le détail de la mission.
 	if not status.is_empty() and not Catalogue.difficulty_playable(difficulty):
 		mission_detail.text = "Course par chapitre : règles en préparation.";mission_detail.tooltip_text = ""
 		rewards.text = "Récompenses à définir."
 	elif not status.is_empty() and not Catalogue.difficulty_open(difficulty,statuses):
-		mission_detail.text = "Ouvert après 100 missions réussies en %s.\nPV ennemis : %d %% · Barème d’essai" % [Catalogue.DIFFICULTY_NAMES[difficulty-1],Catalogue.faction_hp_percent(number,faction,difficulty)]
+		mission_detail.text = "Ouvert après 100 missions réussies en %s.\nPV ennemis : %d %%" % [Catalogue.DIFFICULTY_NAMES[difficulty-1],Catalogue.faction_hp_percent(number,faction,difficulty)]
 		mission_detail.tooltip_text = ""
 	if status.is_empty():
 		mission_detail.text = "La progression n’est pas disponible."

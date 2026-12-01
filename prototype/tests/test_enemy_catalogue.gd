@@ -64,7 +64,7 @@ func run_checks() -> void:
 			scene.model.phase = "combat";scene.model.enemies.assign([enemy])
 			scene.inspection_pointer = View.enemy_bounds(enemy,faction).get_center();scene._update_interface()
 			check(scene.enemy_name.text.contains(Catalogue.for_profile(type,faction).name),"Inspection avec l’identité effective, y compris la faune")
-			check(scene.enemy_status.text.begins_with(Catalogue.origin_label(Catalogue.for_profile(type,faction).origin)+" · "),"Origine visible dans la ligne d’état existante")
+			check(scene.enemy_status.text == Catalogue.origin_label(Catalogue.for_profile(type,faction).origin),"Origine visible dans la ligne d’état existante")
 			check(View.enemy_art_id(enemy,faction) == enemy.identity_id,"Nom et texture désignent le même attaquant")
 		var text: String = scene._bonus_impact_text(11)
 		# Ouvrir un aperçu réel plutôt qu’une offre déjà acquise.

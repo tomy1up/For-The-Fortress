@@ -240,11 +240,11 @@ static func biome_affix_description(affix: Dictionary) -> String:
 ## Règle complète : info-bulles et rapport de partie.
 static func biome_affix_rule(affix: Dictionary) -> String:
 	match str(affix.get("id","")):
-		"flood": return "Toutes les %d s de combat, une crue fait avancer les ennemis %d %% plus vite pendant %d s. Elle est annoncée %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.speed_percent),int(affix.duration),int(affix.warning)]
-		"miasma": return "Toutes les %d s de combat, des vapeurs toxiques réduisent de %d %% les dégâts des défenseurs pendant %d s. Elles sont annoncées %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.damage_percent),int(affix.duration),int(affix.warning)]
-		"alarm": return "Toutes les %d s de combat, le cor d'alarme donne aux ennemis présents un bouclier de %d %% de leurs PV maximum, qui absorbe les dégâts et ne se cumule pas. Il est annoncé %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.shield_percent),int(affix.warning)]
-		"updraft": return "Toutes les %d s de combat, un courant ascendant fait bondir les ennemis présents de %d case%s vers la forteresse, sans jamais les y déposer. Il est annoncé %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.tiles),"" if int(affix.tiles) == 1 else "s",int(affix.warning)]
-		"souldrain": return "Toutes les %d s de combat, pendant %d s, chaque ennemi éliminé soigne ses voisins proches de %d %% de leurs PV maximum (boss exclus). Le drain est annoncé %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.duration),int(affix.heal_percent),int(affix.warning)]
+		"flood": return "Toutes les %d s de combat, une crue fait avancer les ennemis %d %% plus vite pendant %d s. Elle est annoncée %d s avant." % [int(affix.interval),int(affix.speed_percent),int(affix.duration),int(affix.warning)]
+		"miasma": return "Toutes les %d s de combat, des vapeurs toxiques réduisent de %d %% les dégâts des défenseurs pendant %d s. Elles sont annoncées %d s avant." % [int(affix.interval),int(affix.damage_percent),int(affix.duration),int(affix.warning)]
+		"alarm": return "Toutes les %d s de combat, le cor d'alarme donne aux ennemis présents un bouclier de %d %% de leurs PV maximum, qui absorbe les dégâts et ne se cumule pas. Il est annoncé %d s avant." % [int(affix.interval),int(affix.shield_percent),int(affix.warning)]
+		"updraft": return "Toutes les %d s de combat, un courant ascendant fait bondir les ennemis présents de %d case%s vers la forteresse, sans jamais les y déposer. Il est annoncé %d s avant." % [int(affix.interval),int(affix.tiles),"" if int(affix.tiles) == 1 else "s",int(affix.warning)]
+		"souldrain": return "Toutes les %d s de combat, pendant %d s, chaque ennemi éliminé soigne ses voisins proches de %d %% de leurs PV maximum (boss exclus). Le drain est annoncé %d s avant." % [int(affix.interval),int(affix.duration),int(affix.heal_percent),int(affix.warning)]
 	return ""
 
 static func bonus_description(code: int, faction: int) -> String:

@@ -264,7 +264,7 @@ func verify_texts() -> void:
 	var font: Font = ThemeDB.fallback_font
 	for affix in ALL:
 		var model := arena(affix,[0.0,1.0,2.0],0.05)
-		check(not model.affix_description().is_empty() and model.affix_tooltip().contains("Réglage d’essai"),"%s : description et règle" % affix.id)
+		check(not model.affix_description().is_empty() and not model.affix_tooltip().is_empty() and not model.affix_tooltip().contains("essai"),"%s : description et règle" % affix.id)
 		check(View.affix_banner(model).is_empty(),"%s : pas de bandeau au départ" % affix.id)
 		go(model,float(affix.interval)-1.5)
 		var warning: Dictionary = View.affix_banner(model)
@@ -295,7 +295,7 @@ func verify_mission_sheet() -> void:
 			var lines: PackedStringArray = text.split("\n")
 			check(lines.size() == 2 and text.contains(names[chapter]) and text.contains("PV ennemis"),"Chapitre %d : fiche avec l'affixe, sur deux lignes (%s)" % [chapter,text])
 			check(text.contains("Nouveau : "+names[chapter]) if chapter%2 == 1 else text.contains("Affixe : "+names[chapter]),"Chapitre %d : affixe annoncé comme nouveau au premier chapitre du biome" % chapter)
-			check(game.campaign_menu.mission_detail.tooltip_text.contains("Réglage d’essai"),"Chapitre %d : règle en info-bulle" % chapter)
+			check(game.campaign_menu.mission_detail.tooltip_text.contains(Model.Campaign.biome_affix_rule(Catalogue.definition((chapter-1)*10+index+1).combat_affix)),"Chapitre %d : règle en info-bulle" % chapter)
 			for line in lines: check(font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x <= 358.0,"Chapitre %d : ligne contenue dans la fiche (%s)" % [chapter,line])
 	await process_frame
 	game.free()

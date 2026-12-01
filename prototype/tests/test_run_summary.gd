@@ -36,7 +36,7 @@ func run_checks() -> void:
 			check(m.wave_history.size() == wave,"Une ligne exactement à chaque résolution de vague")
 			var row: Dictionary = m.wave_history[-1]
 			check(row.wave == wave and row.killed == m.killed and row.escaped == m.escaped and row.spawned == m.spawned and row.remaining == 0,"Comptages du relevé conformes à la simulation")
-			check(row.hp_before == hp_before and row.hp_after == m.fortress_hp and row.hp_lost == hp_before-m.fortress_hp,"PV avant/après et pertes exacts")
+			check(row.hp_before == hp_before and row.hp_after == m.fortress_hp and row.hp_lost == hp_before-m.fortress_hp and row.damage_taken == row.hp_lost,"PV avant/après et pertes exacts (aucun soin dans cette partie)")
 			income += row.income; duration += row.seconds; lost += row.hp_lost
 			check(income == m.total_income and is_equal_approx(duration,m.completed_time+m.elapsed),"Conservation des revenus et temps par vague")
 			check(row.bonuses == bonus_before and row.result == "cleared","Contexte au départ, avant le prochain choix de bonus")
@@ -57,14 +57,14 @@ func run_checks() -> void:
 		check(scene.summary_open and scene.summary_panel.visible and scene.summary_title.text.contains("Victoire"),"Ouverture du bilan de victoire")
 		check(scene.summary_cells[9][1].text == str(m.wave_history[9].killed) and scene.summary_cells[9][6].text == "Terminée","Dernière vague réellement relevée")
 		check(scene.summary_rows[3].tooltip_text.contains("Défense au départ") and scene.summary_rows[3].tooltip_text.contains("Bonus actifs"),"Contexte de chaque vague consultable")
-		check(scene.summary_subtitle.text.contains("simulées") and scene.summary_totals.text.contains(str(m.total_income)),"Temps simulé explicite et revenu exact")
+		check(scene.summary_subtitle.text.contains("Combat : ") and scene.summary_totals.text.contains(str(m.total_income)),"Temps de combat explicite et revenu exact")
 		scene._reset(); scene._show_bonuses(); scene._start(); scene._process(1000)
 		check(scene.summary_open and not scene.overview_open and snapshot(m) == before,"Lecture sans mutation ni commande derrière le panneau")
 		scene.summary_close.pressed.emit(); scene.summary_button.pressed.emit()
 		check(snapshot(m) == before and scene.summary_open,"Relire ne réenregistre pas les vagues")
 		scene._close_run_summary(); scene._reset()
 		check(m.wave_history.is_empty() and m._wave_record.is_empty() and not scene.summary_button.visible and not scene.summary_panel.visible,"Nouvel essai efface les relevés et ferme le bilan")
-		check(scene.reset_button.size.x == 234 and scene.reset_button.text == "Nouvel essai","Bouton de relance normal restauré")
+		check(scene.reset_button.size.x == 234 and scene.reset_button.text == "Rejouer","Bouton de relance normal restauré")
 		scene.free()
 	# Défaite sans défense : la vague perdue contient encore des ennemis en chemin.
 	var scene = Main.new(); root.add_child(scene); scene.set_process(false); scene._choose_faction(0)

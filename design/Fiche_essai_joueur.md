@@ -14,7 +14,7 @@ Heure de début : ______ · Heure de fin : ______ · Interruptions extérieures 
 
 ## Relevé pendant la partie
 
-Noter les unités avec leur emplacement E1 à E6 et leur niveau. Le temps de combat cumulé est affiché dans le jeu ; le temps passé à préparer doit être relevé séparément. Une proposition de bonus non choisie peut revenir dans une offre ultérieure.
+Noter les unités avec leur emplacement (touches 1 à 6) et leur niveau. Le temps de combat cumulé est affiché dans le jeu ; le temps passé à préparer doit être relevé séparément. Une proposition de bonus non choisie peut revenir dans une offre ultérieure.
 
 | Après vague | PV | Or | Unités, niveaux et branches | Trois offres, puis choix | Temps de préparation approximatif |
 | --- | --- | --- | --- | --- | --- |

@@ -19,4 +19,4 @@
 
 ## Constaté, non touché
 
-Des textes nomment encore un emplacement par son numéro, qui n'est plus lisible sur le plateau : le bandeau des Éruptions (« E6 sera désactivé », le plateau montre l'alerte sur l'emplacement visé), les synergies à former (« E2, E4 »), le bilan de partie et l'aide (« Sélectionnez E1 à E6 »). La fiche de Codex garde l'aide clavier et le numéro de la fiche ; les autres textes sont à l'appréciation du porteur. Bandeau des Éruptions réglé en v0.289 (`Medaillon_Eruptions_v0289.md`), synergies à former en v0.290 (`Maillon_synergies_v0290.md`).
+Des textes nomment encore un emplacement par son numéro, qui n'est plus lisible sur le plateau : le bandeau des Éruptions (« E6 sera désactivé », le plateau montre l'alerte sur l'emplacement visé), les synergies à former (« E2, E4 »), le bilan de partie et l'aide (« Sélectionnez E1 à E6 »). La fiche de Codex garde l'aide clavier et le numéro de la fiche ; les autres textes sont à l'appréciation du porteur. Bandeau des Éruptions réglé en v0.289 (`Medaillon_Eruptions_v0289.md`), synergies à former en v0.290 (`Maillon_synergies_v0290.md`), fiches, bilans et aide en v0.291 (`Lisibilite_v0291.md`).

@@ -26,7 +26,7 @@ func run_checks() -> void:
 	scene.selected = 1; scene._buy(1)
 	scene._start(); scene._process(1000)
 	check(scene.model.phase == "finished" and scene.countdown_remaining == 30 and scene.autoplay_started,"Délai complet après une longue image de combat")
-	check(scene.start_button.text == "Vague 2 dans 30 s" and scene.status_label.text.contains("30 s"),"Compte à rebours visible")
+	check(scene.start_button.text == "Vague 2 dans 30 s" and scene.status_label.text.is_empty(),"Compte à rebours visible, sur le bouton seulement (v0.291)")
 	check(scene.countdown_bar.visible and scene.countdown_bar.max_value == 30 and scene.countdown_bar.value == 30,"Barre entière au début de la préparation")
 	scene._toggle_speed(); scene._process(29)
 	check(scene.speed == 2 and scene.countdown_remaining == 1 and scene.model.wave == 1,"Le x2 ne raccourcit pas les secondes de préparation")

@@ -49,7 +49,7 @@ func run_checks() -> void:
 		check(scene.model.start(),"Départ de la première vague")
 		scene.model.advance(10000)
 		check(scene.model.wave_history[0].arrivals_by_route=={"upper":4,"middle":3,"lower":3},"Les apparitions et arrivées respectent la répartition annoncée")
-		check(scene._combat_tally_text().contains("3 · 3"),"Le compteur de combat inclut la troisième entrée")
+		check(scene._combat_numbers_text().contains("Passés par entrée : 4 / 3 / 3"),"Le compteur de combat inclut la troisième entrée")
 		scene.model.reset()
 		scene.model.select_faction(faction)
 		scene.model.gold = 1000

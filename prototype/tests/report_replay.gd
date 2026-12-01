@@ -255,6 +255,7 @@ static func verify(data: Variant) -> Dictionary:
 	var recorded_waves: Variant = data.get("waves")
 	if recorded_waves is Array:
 		for index in range(mini(recorded_waves.size(), observed.waves.size())):
+			if recorded_waves[index] is Dictionary and not recorded_waves[index].has("damage_taken"): observed.waves[index].erase("damage_taken") # relevé depuis la v0.291
 			if recorded_waves[index] is Dictionary and not recorded_waves[index].has("arrivals_by_route"):
 				observed.waves[index].erase("arrivals_by_route")
 	if data.has("enemy_catalog") and _minor_version(str(data.get("game_version",""))) < 176:

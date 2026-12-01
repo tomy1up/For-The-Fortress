@@ -46,13 +46,13 @@ func verify_screen(faction: int) -> void:
 	var scene = Main.new();root.add_child(scene);scene.set_process(false);scene._choose_faction(faction)
 	scene.model.gold = 5000
 	scene._update_interface()
-	check(scene.hint_label.text.contains("E1 à E6") and scene.hint_label.text.contains("touches 1–6"),"L'aide clavier garde les numéros : %s" % scene.hint_label.text)
+	check(scene.details_label.text.contains("touches 1 à 6"),"L'aide clavier nomme les touches : %s" % scene.details_label.text)
 	for slot in range(6):
 		scene.selected = slot;scene.map_view.selected = slot;scene._update_interface()
-		check(scene.title_label.text.begins_with("E%d" % (slot+1)),"La fiche nomme l'emplacement libre : %s" % scene.title_label.text)
+		check(scene.title_label.text == "EMPLACEMENT LIBRE","La fiche décrit l'emplacement libre, sans numéro (v0.291) : %s" % scene.title_label.text)
 		check(scene.model.buy(slot,faction*3+slot%3),"Défenseur posé en E%d" % (slot+1))
 		scene._update_interface()
-		check(scene.title_label.text.begins_with("E%d" % (slot+1)),"La fiche nomme l'emplacement occupé : %s" % scene.title_label.text)
+		check(scene.title_label.text.begins_with(str(Model.ROSTER[faction*3+slot%3].name).to_upper()),"La fiche nomme le défenseur, sans numéro (v0.291) : %s" % scene.title_label.text)
 	scene.free()
 	# Entrées ennemies toujours numérotées sur les cartes à plusieurs routes.
 	var m := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(134).map_id)))

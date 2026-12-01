@@ -41,7 +41,7 @@ func run_checks() -> void:
 	var scene = Main.new(); root.add_child(scene); scene.set_process(false)
 	check(not scene.forecast_panel.visible,"Pas de prévision derrière le choix de faction")
 	scene._choose_faction(0)
-	check(scene.forecast_panel.visible and scene.forecast_title.text.contains("1/10") and scene.forecast_timing.text.contains("Départ manuel"),"Première préparation sans délai imposé")
+	check(scene.forecast_panel.visible and scene.forecast_title.text == "Prochaine vague · %d ennemis" % scene.forecast_data.total and scene.start_button.text == "Lancer la vague 1","Première préparation sans délai imposé")
 	for number in range(1,11):
 		scene.model.wave = number; scene.model.phase = "preparation"
 		var before: Array = snapshot(scene.model)
@@ -53,7 +53,7 @@ func run_checks() -> void:
 			check(scene.forecast_rows[index].visible == (index < data.groups.size()),"Aucun groupe périmé visible après changement de vague")
 			if index < data.groups.size():
 				check(scene.forecast_marks[index].color == MapView.enemy_color(data.groups[index].type) and scene.forecast_names[index].text.contains(data.groups[index].name),"Nom et couleur du profil cohérents avec le combat")
-		check(scene.forecast_panel.position.y+scene.forecast_panel.size.y < 393 and scene.forecast_note.position.y+scene.forecast_note.size.y <= scene.forecast_panel.size.y,"Quatre groupes et pied de carte visibles sans recouvrir la route")
+		check(scene.forecast_panel.position.y+scene.forecast_panel.size.y < 393 and (scene.forecast_note if scene.forecast_note.visible else scene.forecast_reward).get_rect().end.y <= scene.forecast_panel.size.y and scene.forecast_note.visible == (number == 1),"Quatre groupes et pied de carte visibles sans recouvrir la route")
 		check(snapshot(scene.model) == before,"Consulter la prévision ne change ni ressources ni calendrier ni générateur")
 	scene.model.fortress_hp = 20; scene._update_interface()
 	check(scene.forecast_names[0].text.contains("BOSS") and scene.forecast_details[0].text.contains("Défaite"),"Boss et danger d'arrivée visibles avant lancement")
@@ -62,7 +62,7 @@ func run_checks() -> void:
 	scene.model.fortress_hp = 24; scene._update_interface()
 	check(not scene.forecast_details[0].text.contains("Défaite"),"Le danger est actualisé même si la vague en cache ne change pas")
 	scene.model.wave = 8; scene.model.phase = "finished"; scene.autoplay_started = true; scene._process(1)
-	check(scene.forecast_wave == 9 and scene.forecast_timing.text.contains("Dans 29 s"),"Après vague 8 : prévision de vague 9 et décompte réel")
+	check(scene.forecast_wave == 9 and scene.start_button.text == "Vague 9 dans 29 s","Après vague 8 : prévision de vague 9 et décompte réel")
 	scene._process(1)
 	check(scene.countdown_remaining == 28,"La prévision ne suspend pas la préparation")
 	scene._show_bonuses()
@@ -70,7 +70,7 @@ func run_checks() -> void:
 	scene._close_bonuses()
 	check(scene.forecast_panel.visible,"Retour à la prévision en fermant le récapitulatif")
 	scene._start()
-	check(scene.model.active and not scene.forecast_panel.visible and scene.enemy_prompt.visible,"Le combat remplace la prévision par l'inspection ennemie")
+	check(scene.model.active and not scene.forecast_panel.visible and not scene.enemy_prompt.visible,"Le combat remplace la prévision par l'inspection ennemie")
 	var motion := InputEventMouseMotion.new()
 	motion.position = MapView.enemy_bounds(scene.model.enemies[0]).get_center()
 	scene._input(motion)

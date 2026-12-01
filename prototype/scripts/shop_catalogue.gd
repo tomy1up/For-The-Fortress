@@ -45,8 +45,8 @@ const CARDS: Array[Dictionary] = [
 ## Unités retirées de la boutique (décision du porteur, 15 novembre 2026 : 20 unités par faction). Elles restent connues du modèle pour rejouer les anciens rapports
 ## et migrer les anciennes sauvegardes, mais ne sont plus proposées ni achetables.
 const RETIRED: Array[Dictionary] = [
-	{"id":"horde.skeleton","faction":1,"type":46,"family":3,"name":"Fantassin squelette","po":1350,"unlock_missions":190,"role":"Défense d'os très bon marché","tradeoff":"Très peu cher et très rapide de près, mais portée minuscule et coups faibles (réglage de prototype à confirmer).","stats":{"price":40,"damage":6.0,"interval":0.6,"range":2.0}},
-	{"id":"alliance.gnome","faction":0,"type":47,"family":0,"name":"Tirailleur gnome","po":1350,"unlock_missions":190,"role":"Escarmouche très bon marché","tradeoff":"Peu cher et très rapide de près, mais portée courte et coups faibles (réglage de prototype à confirmer).","stats":{"price":45,"damage":6.0,"interval":0.65,"range":2.6}}
+	{"id":"horde.skeleton","faction":1,"type":46,"family":3,"name":"Fantassin squelette","po":1350,"unlock_missions":190,"role":"Défense d'os très bon marché","tradeoff":"Très peu cher et très rapide de près, mais portée minuscule et coups faibles.","stats":{"price":40,"damage":6.0,"interval":0.6,"range":2.0}},
+	{"id":"alliance.gnome","faction":0,"type":47,"family":0,"name":"Tirailleur gnome","po":1350,"unlock_missions":190,"role":"Escarmouche très bon marché","tradeoff":"Peu cher et très rapide de près, mais portée courte et coups faibles.","stats":{"price":45,"damage":6.0,"interval":0.65,"range":2.6}}
 ]
 const BRANCHES: Dictionary = {
 	6:[{"name":"Tir fulgurant","description":"Impact et portée renforcés, tirs moins fréquents.","damage":29.25,"interval":1.0,"range":4.5},{"name":"Éclaireur de volée","description":"Cadence renforcée, portée encore réduite.","damage":14.625,"interval":0.42,"range":3.0}],

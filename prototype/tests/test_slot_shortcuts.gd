@@ -27,7 +27,7 @@ func run_checks() -> void:
 		var before: String = snapshot(scene.model)
 		for slot in range(6):
 			key(scene,KEY_1+slot)
-			check(scene.selected == slot and scene.map_view.selected == slot and scene.title_label.text.begins_with("E%d" % (slot+1)),"Touches de la rangée supérieure : sélection et interface concordent")
+			check(scene.selected == slot and scene.map_view.selected == slot and scene.title_label.text == "EMPLACEMENT LIBRE" and scene.map_view.slot_numbers_remaining > 0.0,"Touches de la rangée supérieure : sélection et interface concordent")
 			key(scene,KEY_KP_1+slot)
 			check(scene.selected == slot and scene.model.defenders[slot].is_empty(),"Pavé numérique : sélection sans recrutement")
 		check(snapshot(scene.model) == before,"Aucun paiement, événement, attaque, tirage ou temps consommé")

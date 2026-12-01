@@ -40,7 +40,7 @@ func run_checks() -> void:
 				check(scene.bonus_notes[0].text.begins_with(str(count)+" défenseur"),"Bénéficiaires calculés selon faction, classe et niveau réels")
 			scene.bonus_detail_buttons[0].pressed.emit(); await process_frame
 			check(scene.bonus_detail_index == 0 and scene.bonus_details_back.has_focus() and scene.bonus_descriptions[0].visible and scene.bonus_impact_scrollers[0].visible,"Détails ouverts explicitement, focus sur Retour")
-			check(scene.bonus_descriptions[0].text == scene.Model.Campaign.bonus_description(code,faction) and scene.bonus_impacts[0].text == scene._bonus_impact_text(code),"Règle complète et chiffres exacts conservés")
+			check(scene.bonus_descriptions[0].text == Main._tie_percent(scene.Model.Campaign.bonus_description(code,faction)) and scene.bonus_impacts[0].text == Main._tie_percent(scene._bonus_impact_text(code)),"Règle complète et chiffres exacts conservés")
 			scene._process(100)
 			check(signature(scene) == before and scene.model.phase == "bonus","Lecture longue sans choix, dépense, tirage ou effet de bonus")
 			escape(); await process_frame

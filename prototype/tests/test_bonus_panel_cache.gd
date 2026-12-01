@@ -17,7 +17,7 @@ func check(ok: bool, message: String) -> void:
 func _initialize() -> void: call_deferred("run_checks")
 func verify_texts(scene: Node) -> bool:
 	for index in range(3):
-		if scene.bonus_impacts[index].text != scene._bonus_impact_text(scene.model.bonus_offer[index]): return false
+		if scene.bonus_impacts[index].text != scene._tie_percent(scene._bonus_impact_text(scene.model.bonus_offer[index])): return false
 	return true
 func run_checks() -> void:
 	for faction in range(2):

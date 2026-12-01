@@ -112,6 +112,7 @@ var time_label: Label
 var hp_label: Label
 var gold_label: Label
 var tally_label: Label
+var numbers_label: Label # chiffres détaillés, sous leur bouton (v0.291)
 var combat_numbers_button: Button
 var combat_numbers_visible: bool = false
 var fortress_bar: ProgressBar
@@ -240,7 +241,6 @@ var report_status: Label
 var report_folder: String = ""
 var forecast_panel: Panel
 var forecast_title: Label
-var forecast_timing: Label
 var forecast_rows: Array[Control] = []
 var forecast_names: Array[Label] = []
 var forecast_details: Array[Label] = []
@@ -744,7 +744,7 @@ func _ready() -> void:
 			print("FORECAST_PORTRAITS_SNAPSHOT=",JSON.stringify({"faction":model.faction,"wave":forecast_wave,"portraits":portraits,"visible":forecast_panel.visible}))
 		if "--capture-hud" in OS.get_cmdline_user_args():
 			if "--capture-combat-details" in OS.get_cmdline_user_args(): _toggle_combat_numbers()
-			print("HUD_SNAPSHOT=",JSON.stringify({"details":combat_numbers_visible,"time_visible":time_label.visible,"tally":tally_label.text,"hp":fortress_bar.value,"max_hp":fortress_bar.max_value}))
+			print("HUD_SNAPSHOT=",JSON.stringify({"details":combat_numbers_visible,"time_visible":time_label.visible,"tally":tally_label.text,"numbers":numbers_label.text,"hp":fortress_bar.value,"max_hp":fortress_bar.max_value}))
 		if capture_state == "purchase":
 			var ghost: Dictionary = map_view.purchase_ghost()
 			print("PURCHASE_GHOST_SNAPSHOT=",JSON.stringify({"visible":not ghost.is_empty(),"type":ghost.get("type",-1),"slot":ghost.get("slot",-1),"empty":model.defenders[selected].is_empty(),"gold":model.gold,"instances":model.next_instance_id}))
@@ -1184,7 +1184,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	for code in codes:
 		var slot: int = code-KEY_1 if code >= KEY_1 and code <= KEY_6 else code-KEY_KP_1 if code >= KEY_KP_1 and code <= KEY_KP_6 else -1
 		if slot >= 0:
-			if _select_slot(slot): get_viewport().set_input_as_handled()
+			if _select_slot(slot):
+				map_view.show_slot_numbers() # les numéros ne paraissent que pour qui se sert des touches (v0.291)
+				get_viewport().set_input_as_handled()
 			return
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1220,11 +1222,11 @@ func _build_interface() -> void:
 	_label(screen, "FOR THE FORTRESS!", Vector2(32, 24), Vector2(300, 44), 29, Color("e0dbbf"))
 	map_caption = _label(screen, model.map_definition.title.to_upper(), Vector2(34, 71), Vector2(300, 24), 14, Color("9fb5a5"))
 	affix_label = _label(screen,"",Vector2(34,96),Vector2(440,20),13,Color("e5c777"))
-	affix_label.tooltip_text = "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme. Réglage d’essai."
-	wave_notice = _panel(screen,Rect2(350,24,520,54))
-	wave_notice_title = _label(wave_notice,"",Vector2(60,4),Vector2(446,24),18,Color("e5ca88"))
-	wave_notice_detail = _label(wave_notice,"",Vector2(60,30),Vector2(446,18),12,Color("bbcbbf"))
-	wave_notice_frame = _panel(wave_notice,Rect2(12,9,36,36))
+	affix_label.tooltip_text = "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme."
+	wave_notice = _panel(screen,Rect2(350,24,520,42))
+	wave_notice_title = _label(wave_notice,"",Vector2(60,9),Vector2(446,24),18,Color("e5ca88"))
+	wave_notice_detail = _label(wave_notice,"",Vector2(60,13),Vector2(446,18),13,Color("bbcbbf"))
+	wave_notice_frame = _panel(wave_notice,Rect2(12,3,36,36))
 	for colors in [["243427","806b44"],["342524","935d52"]]:
 		var frame_style := StyleBoxFlat.new()
 		frame_style.bg_color = Color(colors[0]);frame_style.border_color = Color(colors[1])
@@ -1236,11 +1238,10 @@ func _build_interface() -> void:
 	loadout_label = _label(screen,"",Vector2(948,64),Vector2(300,26),12,Color("b6c3b7"))
 	loadout_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	var side := _panel(screen, Rect2(24, 122, 278, 632))
-	_label(side, "PROTÉGER LA FORTERESSE", Vector2(22, 20), Vector2(240, 28), 18, Color("e0dbbf"))
-	guidance_label = _label(side, "", Vector2(22, 62), Vector2(238, 76), 14, Color("aabbb0"))
-	hp_label = _label(side, "", Vector2(22, 144), Vector2(238, 28), 21, Color("e2d5ad"))
+	# Forteresse, or, ennemis restants et boutons (v0.291) : la vague et le temps se lisent dans l'en-tête et sur le bouton, les groupes dans la prévision.
+	hp_label = _label(side, "", Vector2(22, 20), Vector2(238, 28), 21, Color("e2d5ad"))
 	fortress_bar = ProgressBar.new()
-	fortress_bar.position = Vector2(22,176)
+	fortress_bar.position = Vector2(22,52)
 	fortress_bar.max_value = Model.INITIAL_HP
 	fortress_bar.step = 0.0
 	fortress_bar.show_percentage = false
@@ -1255,15 +1256,17 @@ func _build_interface() -> void:
 	fortress_bar.add_theme_stylebox_override("fill",fortress_fill)
 	side.add_child(fortress_bar)
 	fortress_bar.size = Vector2(234,4)
-	gold_label = _label(side, "", Vector2(22, 184), Vector2(238, 24), 16, Color("cdb47e"))
-	status_label = _label(side, "", Vector2(22, 232), Vector2(238, 52), 16, Color("d0dfd1"))
-	tally_label = _label(side, "", Vector2(22, 290), Vector2(238, 64), 14, Color("aabbb0"))
-	combat_numbers_button = _button(side,"Chiffres du combat",Rect2(22,356,234,24),_toggle_combat_numbers)
+	gold_label = _label(side, "", Vector2(22, 62), Vector2(238, 24), 16, Color("cdb47e"))
+	tally_label = _label(side, "", Vector2(22, 92), Vector2(238, 24), 14, Color("aabbb0"))
+	combat_numbers_button = _button(side,"Chiffres du combat",Rect2(22,122,234,24),_toggle_combat_numbers)
+	numbers_label = _label(side, "", Vector2(22, 152), Vector2(238, 92), 14, Color("aabbb0"))
+	guidance_label = _label(side, "", Vector2(22, 322), Vector2(238, 76), 14, Color("aabbb0")) # première vague d'une partie seulement
+	status_label = _label(side, "", Vector2(22, 334), Vector2(238, 52), 16, Color("d0dfd1")) # résultat de la partie
 	combat_numbers_button.add_theme_font_size_override("font_size",12)
 	combat_numbers_button.size = Vector2(234,24)
-	combat_numbers_button.tooltip_text = "Afficher les apparitions, éliminations, arrivées et le temps simulé.
+	combat_numbers_button.tooltip_text = "Afficher les apparitions, éliminations, arrivées et le temps de combat.
 Cette lecture ne suspend pas le combat ni le départ automatique."
-	time_label = _label(side, "", Vector2(22, 382), Vector2(238, 24), 14, Color("aabbb0"))
+	time_label = _label(side, "", Vector2(22, 246), Vector2(238, 24), 14, Color("aabbb0"))
 	meta_progress_label = _label(side,"",Vector2(22,406),Vector2(238,18),12,Color("cdb47e"))
 	time_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	time_label.tooltip_text = "Temps passé dans les combats, hors préparations et choix.\nEn ×2 ou ×10, ce compteur avance plus vite que le temps réel."
@@ -1287,7 +1290,7 @@ Cette lecture ne suspend pas le combat ni le départ automatique."
 	countdown_bar.size = Vector2(234,4)
 	speed_button = _button(side, "Vitesse ×1", Rect2(22, 482, 234, 40), _toggle_speed)
 	speed_icon = _picture(speed_button,Rect2(13,8,24,24))
-	reset_button = _button(side, "Nouvel essai", Rect2(22, 532, 234, 40), _reset)
+	reset_button = _button(side, "Rejouer", Rect2(22, 532, 234, 40), _reset)
 	summary_button = _button(side,"Bilan",Rect2(144,532,112,40),_show_run_summary)
 	summary_button.tooltip_text = "Voir le résultat de chaque vague et les améliorations de cette partie."
 	bonus_summary_button = _button(side, "Bonus acquis · 0/4", Rect2(22, 582, 234, 32), _show_bonuses)
@@ -1316,8 +1319,7 @@ Cette lecture ne suspend pas le combat ni le départ automatique."
 	upgrade_button.focus_exited.connect(_upgrade_focus.bind(false))
 	hint_label = _label(screen, "", Vector2(347, 574), Vector2(890, 24), 13, Color("91a799"))
 	hint_label.mouse_filter = Control.MOUSE_FILTER_STOP # Autoriser les infobulles des synergies.
-	version_label = _label(screen, "Prototype v%s · Nom de travail · Visuels temporaires" % ProjectSettings.get_setting("application/config/version"), Vector2(34, 776), Vector2(620, 20), 11, Color("718b7d"))
-	_label(screen,"Emplacements : 1–6 / pavé numérique",Vector2(946,776),Vector2(310,20),11,Color("91a799"))
+	version_label = _label(screen, "v%s" % ProjectSettings.get_setting("application/config/version"), Vector2(34, 776), Vector2(620, 20), 11, Color("718b7d"))
 
 	_build_wave_forecast(screen)
 	_build_boss_status(screen)
@@ -1415,6 +1417,7 @@ func _update_boss_status() -> void:
 ## Groupes affichés au plus : la campagne en compte cinq au maximum (contrôle de Codex sur les 8 000 prévisions) ; quatre lignes cachaient le cinquième avant la v0.280.
 const FORECAST_GROUPS: int = 6
 const FORECAST_CHIPS: int = 3
+const FORECAST_TOP: int = 42
 ## Repères d'entrée d'une ligne de prévision (v0.280, dessin de Codex validé) : numéro et effectif aux couleurs de la carte.
 var forecast_chips: Array[Array] = []
 
@@ -1449,10 +1452,9 @@ func _show_forecast_chips(index: int, entries: Array) -> void:
 func _build_wave_forecast(screen: Control) -> void:
 	forecast_panel = _panel(screen,Rect2(946,96,310,156))
 	forecast_title = _label(forecast_panel,"",Vector2(14,10),Vector2(282,24),16,Color("e0dbbf"))
-	forecast_timing = _label(forecast_panel,"",Vector2(14,34),Vector2(282,18),12,Color("aabbb0"))
 	for index in range(FORECAST_GROUPS):
 		var row := Control.new()
-		row.position = Vector2(14,58+44*index)
+		row.position = Vector2(14,FORECAST_TOP+44*index)
 		row.size = Vector2(282,40)
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		forecast_panel.add_child(row)
@@ -1507,12 +1509,11 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 	if forecast_data.is_empty(): return
 	forecast_panel.visible = true
 	map_view.entry_forecast.assign(forecast_data.get("entries",[]))
-	forecast_title.text = "Prochaine vague · %d/10" % number
-	forecast_timing.text = "%d ennemis · %s" % [forecast_data.total,"Départ manuel" if countdown_remaining < 0 else "Décompte en pause" if _countdown_paused() else "Dans %d s" % ceili(countdown_remaining)]
+	forecast_title.text = "Prochaine vague · %d ennemis" % forecast_data.total
 	var split_routes: bool = not map_view.entry_forecast.is_empty()
 	var row_step := 60 if split_routes else 44
 	for index in range(forecast_rows.size()):
-		forecast_rows[index].position.y = 58+row_step*index
+		forecast_rows[index].position.y = FORECAST_TOP+row_step*index
 		forecast_rows[index].size.y = row_step-4
 		forecast_routes[index].visible = split_routes
 		forecast_rows[index].visible = index < forecast_data.groups.size()
@@ -1533,11 +1534,11 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_details[index].add_theme_color_override("font_color",Color("ed9989") if fatal else Color("bbcbbf"))
 		forecast_rows[index].tooltip_text = "Groupe %d · %d × %s\n%s PV par ennemi\nPremière apparition : %s s après le départ\nDernière apparition : %s s après le départ\n%s\nSi un ennemi atteint la forteresse, elle perd %d PV.\nÉlimination : +%d or par ennemi" % [index+1,group.count,group.name,_number(group.hp),_number(group.first_at),_number(group.last_at),"Ennemi unique." if group.count == 1 else "Un ennemi toutes les %s s." % _number(group.interval),group.fortress_damage,group.reward]
 		if group.type == Model.Drowned.TYPE: forecast_rows[index].tooltip_text += "
-Gueule-de-Vase : régénère %d %% de ses PV maximum par seconde tant qu’il traverse un tronçon inondé. Réglage d’essai." % roundi(Model.Drowned.REGEN_PER_SECOND*100.0)
-		if group.type == Model.Revenant.TYPE: forecast_rows[index].tooltip_text += "\nRevenant : attaquant neutre qui se relève une fois avec la moitié de ses PV maximum. Réglage d’essai."
+Gueule-de-Vase : régénère %d %% de ses PV maximum par seconde tant qu’il traverse un tronçon inondé." % roundi(Model.Drowned.REGEN_PER_SECOND*100.0)
+		if group.type == Model.Revenant.TYPE: forecast_rows[index].tooltip_text += "\nRevenant : attaquant neutre qui se relève une fois avec la moitié de ses PV maximum."
 		if Model.Attackers.RULES.has(group.type): forecast_rows[index].tooltip_text += "\n"+Model.Attackers.RULES[group.type]
-		if group.type == Model.Eagle.TYPE: forecast_rows[index].tooltip_text += "\nAigle des cimes : attaquant neutre rapide et fragile, en groupes serrés. Réglage d’essai."
-		if group.type == Model.Garrison.TYPE: forecast_rows[index].tooltip_text += "\nGarnison : unité d’élite de la citadelle, plus résistante que l’élite ordinaire. Réglage d’essai."
+		if group.type == Model.Eagle.TYPE: forecast_rows[index].tooltip_text += "\nAigle des cimes : attaquant neutre rapide et fragile, en groupes serrés."
+		if group.type == Model.Garrison.TYPE: forecast_rows[index].tooltip_text += "\nGarnison : unité d’élite de la citadelle, plus résistante que l’élite ordinaire."
 		if group.type == Model.Banks.GUARD_TYPE: forecast_rows[index].tooltip_text += "\nGardienne : encaisse 25 % des dégâts de ses voisins proches. Ne protège ni les boss ni les autres tortues. La protection cesse à sa mort."
 		var routes_text: Array[String] = []
 		for entry in group.get("entries",[]):
@@ -1546,14 +1547,12 @@ Gueule-de-Vase : régénère %d %% de ses PV maximum par seconde tant qu’il tr
 		forecast_routes[index].text = " / ".join(routes_text)
 		if split_routes: _show_forecast_chips(index,group.get("entries",[]))
 		forecast_rows[index].tooltip_text += "\nHoraires et intervalles à vitesse ×1 ; divisés par 2 en ×2 et par 10 en ×10 debug."
-	var footer: int = 62+forecast_data.groups.size()*row_step
+	var footer: int = FORECAST_TOP+4+forecast_data.groups.size()*row_step
 	forecast_reward.position.y = footer
 	forecast_reward.text = "Si tous éliminés : +%d or" % forecast_data.income
 	forecast_note.position.y = footer+22
-	var entry_counts: Array[String] = []
-	for entry in forecast_data.get("entries",[]): entry_counts.append("Entrée %d : %d"%[entry.number,entry.count])
-	forecast_note.text = "Survolez les groupes pour les détails." if entry_counts.is_empty() else " · ".join(entry_counts)
-	forecast_panel.size.y = footer+50
+	forecast_note.visible = model.wave == 1 and model.phase == "preparation" # aide de la première vague (v0.291)
+	forecast_panel.size.y = footer+(50 if forecast_note.visible else 30)
 	var map_pointer: Vector2 = map_view.to_local(pointer if pointer.is_finite() else get_global_mouse_position())
 	var labels: Array[Dictionary] = map_view.entry_label_layouts()
 	for index in range(labels.size()):
@@ -1634,13 +1633,13 @@ func _build_run_summary(screen: Control) -> void:
 		var card: Panel = _panel(summary_essential_content,Rect2(24+314*index,130,296,108))
 		summary_core_cards.append(card)
 		summary_core_titles.append(_label(card,["Forteresse","Ennemis passés","Or gagné au combat"][index],Vector2(16,12),Vector2(264,24),16,Color("bbcbbf")))
-		summary_key_values.append(_label(card,"",Vector2(16,46),Vector2(264,44),30,Color("e6c987")))
-	summary_arrivals_by_entry = _label(summary_core_cards[1],"",Vector2(16,83),Vector2(264,19),13,Color("bbcbbf"))
+		summary_key_values.append(_label(card,"",Vector2(16,38),Vector2(264,44),30,Color("e6c987")))
+	summary_arrivals_by_entry = _label(summary_core_cards[1],"",Vector2(16,84),Vector2(264,19),13,Color("bbcbbf"))
 	summary_meta_card = _panel(summary_essential_content,Rect2(726,130,222,108))
 	var po_heading: Label = _label(summary_meta_card,"PO de faction",Vector2(16,12),Vector2(190,24),16,Color("bbcbbf"))
 	po_heading.mouse_filter = Control.MOUSE_FILTER_STOP
 	po_heading.tooltip_text = "Pièces d’or persistantes pour débloquer des unités dans la boutique. Les talents viennent de l’XP de mission ; aucun transfert depuis l’or de combat."
-	summary_meta_value = _label(summary_meta_card,"",Vector2(16,40),Vector2(190,40),30,Color("e6c987"))
+	summary_meta_value = _label(summary_meta_card,"",Vector2(16,38),Vector2(190,40),30,Color("e6c987"))
 	summary_meta_status = _label(summary_meta_card,"",Vector2(16,84),Vector2(190,18),12,Color("bbcbbf"))
 	summary_meta_note = _label(summary_essential_content,"",Vector2(24,246),Vector2(924,22),13,Color("cdb47e"))
 	_label(summary_essential_content,"Les pertes de la forteresse",Vector2(24,270),Vector2(924,30),20,Color("e0dbbf"))
@@ -1689,13 +1688,13 @@ func _summary_mission_caption() -> String:
 func _set_summary_tab(index: int) -> void:
 	if not summary_open or index not in [0,1,2,3] or (index == 3 and not _run_finished()): return
 	summary_tab = index
-	summary_subtitle.text = "%s · %d/%d PV · %d or restants\nCombat : %s s simulées · %s" % [_summary_mission_caption(),model.fortress_hp,model.max_hp,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",","),"Choisissez une vague pour revoir sa défense et ses bonus." if index == 0 else "Survolez un défenseur pour ses contributions."]
+	summary_subtitle.text = "%s · %d/%d PV · %d or restants\nCombat : %s s · %s" % [_summary_mission_caption(),model.fortress_hp,model.max_hp,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",","),"Choisissez une vague pour revoir sa défense et ses bonus." if index == 0 else "Survolez un défenseur pour ses contributions."]
 	summary_wave_content.visible = index == 0
 	summary_performance_content.visible = index == 1
 	summary_essential_content.visible = index == 2
 	summary_loadout_content.visible = index == 3
 	if index == 2:
-		summary_subtitle.text = "%s · %s\n%d or restants · Combat : %s s simulées, hors préparation et choix." % [_summary_mission_caption(),"Dix vagues terminées" if model.phase == "victory" else "Défaite à la vague %d" % model.wave,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",",")]
+		summary_subtitle.text = "%s · %s\n%d or restants · Combat : %s s, hors préparation et choix." % [_summary_mission_caption(),"Dix vagues terminées" if model.phase == "victory" else "Défaite à la vague %d" % model.wave,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",",")]
 	if index == 3:
 		summary_subtitle.text = "%s\nTalents fixés au départ · %d point%s actif%s · Rangs et bonus permanents de cette mission." % [_summary_mission_caption(),Model.MetaTalents.spent(model.meta_ranks),"s" if Model.MetaTalents.spent(model.meta_ranks) != 1 else "","s" if Model.MetaTalents.spent(model.meta_ranks) != 1 else ""]
 	for tab in range(summary_tabs.size()): summary_tabs[tab].disabled = index == tab
@@ -1716,11 +1715,12 @@ func _populate_essential_summary() -> void:
 	var largest: int = 0
 	var waves: Array[String] = []
 	for record in model.wave_history:
-		lost += record.hp_lost
-		if record.hp_lost > 0 and first < 0: first = record.wave
-		if record.hp_lost > largest:
-			largest = record.hp_lost; waves.clear()
-		if record.hp_lost == largest and largest > 0: waves.append(str(record.wave))
+		var taken: int = RunReport.wave_losses(record)
+		lost += taken
+		if taken > 0 and first < 0: first = record.wave
+		if taken > largest:
+			largest = taken; waves.clear()
+		if taken == largest and largest > 0: waves.append(str(record.wave))
 	if model.wave_history.is_empty(): summary_loss_note.text = "Aucun relevé de vague disponible."
 	elif lost == 0: summary_loss_note.text = "Aucun PV perdu dans les vagues relevées."
 	else:
@@ -1750,7 +1750,7 @@ func _inspect_summary_losses() -> void:
 	if not summary_open: return
 	var target: int = 0;var largest: int = 0
 	for record in model.wave_history:
-		if record.hp_lost > largest: largest = record.hp_lost;target = record.wave
+		if RunReport.wave_losses(record) > largest: largest = RunReport.wave_losses(record);target = record.wave
 	if target == 0: return
 	_set_summary_tab(0);_select_summary_wave(target);summary_rows[target-1].grab_focus()
 
@@ -1794,7 +1794,7 @@ func _populate_performance() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		performance_list.add_child(row)
 		var total: float = data.direct_hp+data.secondary_hp+data.curse_hp
-		var values: Array[String] = ["E%d · %s\nNiveau %d · %s" % [data.slot+1,data.name,data.level,"Présent à la fin" if data.present_at_end else "Vendu"],str(data.waves.size()),str(data.attacks),_number(total),_number(data.boss_hp)]
+		var values: Array[String] = ["%s\nNiveau %d · %s" % [data.name,data.level,"Présent à la fin" if data.present_at_end else "Vendu"],str(data.waves.size()),str(data.attacks),_number(total),_number(data.boss_hp)]
 		for column in range(5): _label(row,values[column],Vector2([0,360,455,550,720][column],8),Vector2(350 if column == 0 else 145,42),13,Color("bbcbbf"))
 		var detail: Array[String] = [data.name,"Vagues jouées : " + str(data.waves),"Attaques principales : %d · %s PV retirés" % [data.attacks,_number(data.direct_hp)]]
 		if Model.family(data.type) in [2,3,4]: detail.append("%s : %d impacts · %s PV retirés" % ["Rebonds" if Model.family(data.type) == 3 else "Explosions",data.secondary_hits,_number(data.secondary_hp)])
@@ -1834,13 +1834,16 @@ func _show_run_summary() -> void:
 	summary_close.grab_focus()
 
 func _refresh_loadout_label() -> void:
-	loadout_label.visible = not choosing_faction
 	var key: String = JSON.stringify([model.faction,model.meta_ranks])
-	if key == loadout_key: return
-	loadout_key = key
+	if key != loadout_key:
+		loadout_key = key
+		_fill_loadout_label()
+	loadout_label.visible = not choosing_faction and not loadout_label.text.is_empty() # rien à dire sans talent (v0.291)
+
+func _fill_loadout_label() -> void:
 	var data: Dictionary = Model.MetaTalents.loadout_summary(model.faction,model.meta_ranks)
 	if data.is_empty(): loadout_label.text = "Talents : configuration indisponible";loadout_label.tooltip_text = "";return
-	loadout_label.text = "Aucun talent permanent actif" if data.points == 0 else "Talents actifs · %d point%s (survol)" % [data.points,"s" if data.points > 1 else ""]
+	loadout_label.text = "" if data.points == 0 else "Talents actifs · %d point%s (survol)" % [data.points,"s" if data.points > 1 else ""]
 	var lines: Array[String] = ["Talents fixés au départ · Lecture seule"]
 	for tree in data.trees: lines.append("%s : %d point%s" % [tree.name,tree.points,"s" if tree.points > 1 else ""])
 	lines.append("PV supplémentaires au départ : +%d" % data.hp)
@@ -1879,7 +1882,7 @@ func _close_run_summary() -> void:
 func _army_description(army: Array) -> Array[String]:
 	var lines: Array[String] = []
 	for unit in army:
-		var text: String = "E%d · %s · Niveau %d" % [unit.slot+1,Model.ROSTER[unit.type].name,unit.level]
+		var text: String = "%s · Niveau %d" % [Model.ROSTER[unit.type].name,unit.level]
 		if unit.level == 4: text += " · " + Model.stats_for(unit.type,4,unit.branch).branch_name
 		lines.append(text)
 	return lines
@@ -1891,7 +1894,7 @@ func _populate_run_summary() -> void:
 	summary_wave_arrivals.text = ""
 	summary_icon.texture = SUMMARY_ICONS["defeat" if model.phase == "defeat" else "victory" if _run_finished() else "continue"]
 	summary_title.text = ("Carte terminée" if model.phase == "victory" and not _run_finished() else "Victoire" if model.phase == "victory" else "Défaite") + " · " + ("Alliance" if model.faction == 0 else "Horde")
-	summary_subtitle.text = "Forteresse : %d/%d PV · %d or restants · Survolez une ligne pour les unités et bonus de la vague.\nCombat cumulé : %s s simulées, hors préparation et choix ; la vitesse réduit le temps réel." % [model.fortress_hp,model.max_hp,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",",")]
+	summary_subtitle.text = "Forteresse : %d/%d PV · %d or restants · Survolez une ligne pour les unités et bonus de la vague.\nCombat cumulé : %s s, hors préparation et choix ; la vitesse réduit le temps réel." % [model.fortress_hp,model.max_hp,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",",")]
 	var lost: int = 0
 	for index in range(10):
 		var record: Dictionary = {}
@@ -1902,13 +1905,15 @@ func _populate_run_summary() -> void:
 		var normal_style: StyleBoxFlat = summary_rows[index].get_theme_stylebox("normal")
 		normal_style.bg_color = Color(0.4,0.6,0.5,0.07 if index%2 == 0 else 0.02)
 		if not record.is_empty():
-			lost += record.hp_lost
-			values = [str(record.wave),str(record.killed),str(record.escaped),str(record.hp_lost),str(record.income),("%.1f s" % record.seconds).replace(".",","),"Défaite" if record.result == "defeat" else "Terminée"]
+			lost += RunReport.wave_losses(record)
+			values = [str(record.wave),str(record.killed),str(record.escaped),str(RunReport.wave_losses(record)),str(record.income),("%.1f s" % record.seconds).replace(".",","),"Défaite" if record.result == "defeat" else "Terminée"]
 			if record.result == "defeat": normal_style.bg_color = Color(0.8,0.3,0.2,0.15)
 			var names: Array[String] = []
 			for code in record.bonuses: names.append(Model.Campaign.BONUSES[code].name)
 			var army: Array[String] = _army_description(record.army)
 			summary_rows[index].tooltip_text = "Vague %d : %d ennemis prévus, %d apparus, %d encore en chemin à la fin.\nForteresse : %d → %d PV\nDéfense au départ :\n%s\nBonus actifs : %s" % [record.wave,record.planned,record.spawned,record.remaining,record.hp_before,record.hp_after,"\n".join(army) if not army.is_empty() else "Aucun défenseur"," · ".join(names) if not names.is_empty() else "Aucun"]
+			var healed: int = int(record.hp_after)-int(record.hp_before)+RunReport.wave_losses(record)
+			if healed > 0: summary_rows[index].tooltip_text += "\nPV rendus à la forteresse : +%d" % healed
 			if record.wave == 10: summary_rows[index].tooltip_text += "\n\n" + RunReport.boss_description(RunReport.boss_encounter(model))
 		for column in range(values.size()): summary_cells[index][column].text = values[column]
 		summary_rows[index].disabled = record.is_empty()
@@ -1973,7 +1978,7 @@ func _update_enemy_inspector() -> void:
 	enemy_prompt.visible = false
 	map_view.inspected_enemy_id = -1
 	if choosing_faction or pending_slot >= 0 or overview_open or not model.active: return
-	enemy_prompt.visible = true
+	enemy_prompt.visible = model.wave == 1 # aide de la première vague (v0.291)
 	var id: int = map_view.enemy_at(inspection_pointer)
 	if id < 0: return
 	for enemy in model.enemies:
@@ -2014,7 +2019,7 @@ func _update_enemy_inspector() -> void:
 		elif not links.is_empty():
 			enemy_status.text = "%d %% des dégâts transférés" % absorbed_percent + (" · Maudit" if cursed else "")
 		else:
-			enemy_status.text = origin + (" · Malédiction active" if cursed else " · Lecture sans pause")
+			enemy_status.text = origin + (" · Malédiction active" if cursed else "")
 		enemy_status.add_theme_color_override("font_color",Color("d3afe4") if cursed else Color("aabbb0"))
 		enemy_status.tooltip_text = ""
 		if enemy.get("champion",false): # Champion mutant (v0.258) : traits en clair, règles au survol.
@@ -2047,7 +2052,7 @@ func _build_faction_selector(screen: Control) -> void:
 		meta_buttons[-1].disabled = meta_profile == null
 	meta_income = _label(panel,"",Vector2(30,468),Vector2(740,26),13,Color("cdb47e"))
 	meta_income.mouse_filter = Control.MOUSE_FILTER_STOP
-	_label(panel,model.map_definition.title+" · Première victoire : 60 PO + 100 XP · Barème d’essai",Vector2(30,504),Vector2(740,24),13,Color("aabbb0"))
+	_label(panel,model.map_definition.title+" · Première victoire : 60 PO + 100 XP",Vector2(30,504),Vector2(740,24),13,Color("aabbb0"))
 
 func _refresh_home_progress() -> void:
 	if not choosing_faction: return
@@ -2675,11 +2680,19 @@ func _announce_wave() -> void:
 	if not model.active or choosing_faction: return
 	wave_notice_remaining = WAVE_NOTICE_SECONDS;wave_notice_wave = model.wave
 	_show_wave_icon("start",model.wave == 10)
-	wave_notice_title.text = "VAGUE FINALE" if model.wave == 10 else "VAGUE %d / 10" % model.wave
-	wave_notice_detail.text = "Boss : %s · %d ennemis" % [Model.Enemies.for_profile(7,model.faction).name,model.spawn_schedule.size()] if model.wave == 10 else "%d ennemis · Défendez la forteresse." % model.spawn_schedule.size()
+	_set_notice_text("VAGUE FINALE" if model.wave == 10 else "VAGUE %d / 10" % model.wave,model.wave == 10)
 	var style: StyleBoxFlat = wave_notice.get_theme_stylebox("panel").duplicate()
 	style.border_color = Color("c58272") if model.wave == 10 else Color("8a794f")
 	wave_notice.add_theme_stylebox_override("panel",style)
+
+## Annonce sur une seule ligne (v0.291 : l'effectif se lit dans la prévision) : le titre, et le nom du boss à sa droite pour la dernière vague. Le bandeau, plus bas, ne recouvre plus les
+## étiquettes d'entrée.
+func _set_notice_text(title: String, finale: bool) -> void:
+	wave_notice_title.text = title
+	wave_notice_detail.text = "Boss : "+Model.Enemies.for_profile(7,model.faction).name if finale else ""
+	var width: float = wave_notice_title.get_theme_font("font").get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x
+	wave_notice_detail.position.x = wave_notice_title.position.x+width+16.0
+	wave_notice_detail.size.x = wave_notice.size.x-14.0-wave_notice_detail.position.x
 
 func _update_wave_notice() -> void:
 	var permitted: bool = not choosing_faction and not meta_menu.visible and not overview_open and not summary_open and pending_slot < 0
@@ -2689,8 +2702,7 @@ func _update_wave_notice() -> void:
 		var warning_style: StyleBoxFlat = wave_notice.get_theme_stylebox("panel")
 		if warning_style.border_color != Color("b99b59"):
 			warning_style = warning_style.duplicate();warning_style.border_color = Color("b99b59");wave_notice.add_theme_stylebox_override("panel",warning_style)
-		wave_notice_title.text = "FINALE DANS %d S" % ceili(countdown_remaining) if model.wave == 9 else "VAGUE %d DANS %d S" % [model.wave+1,ceili(countdown_remaining)]
-		wave_notice_detail.text = "Boss : "+Model.Enemies.for_profile(7,model.faction).name if model.wave == 9 else "Départ automatique · Préparez votre défense."
+		_set_notice_text("FINALE DANS %d S" % ceili(countdown_remaining) if model.wave == 9 else "VAGUE %d DANS %d S" % [model.wave+1,ceili(countdown_remaining)],model.wave == 9)
 		return
 	wave_notice.visible = permitted and wave_notice_remaining > 0.0 and wave_notice_wave == model.wave and model.active
 	var age: float = WAVE_NOTICE_SECONDS-wave_notice_remaining
@@ -2717,6 +2729,7 @@ func _reset() -> void:
 	start_button.tooltip_quiet = false
 	purchase_quiet_rect = Rect2()
 	breach_remaining = 0.0
+	map_view.slot_numbers_remaining = 0.0
 	map_view.breach_feedback = {}
 	bonus_contexts.assign(["","","","","","","",""])
 	bonus_impact_keys.assign(["","","","","","","",""])
@@ -2816,7 +2829,7 @@ func _refresh_upgrade_preview() -> void:
 	map_view.preview_synergy_unit = candidate
 	if pending_slot >= 0: return # La fenêtre compare déjà les deux branches.
 	var current: Dictionary = model.get_stats(selected)
-	title_label.text = "E%d · APERÇU NIVEAU %d · %s" % [selected+1,model.defenders[selected].level+1,current.name.to_upper()]
+	title_label.text = "APERÇU NIVEAU %d · %s" % [model.defenders[selected].level+1,current.name.to_upper()]
 	details_label.text = _comparison_text(current,future)
 	var effect: String = _effect_text(future,model.defenders[selected].type)
 	if not effect.is_empty(): details_label.text += "\nAprès amélioration : " + effect
@@ -2825,7 +2838,7 @@ func _refresh_upgrade_preview() -> void:
 		details_label.text += "\nPrix : %d or" % model.upgrade_cost(selected)
 		if model.gold >= model.upgrade_cost(selected): details_label.text += " · Or restant : %d" % (model.gold-model.upgrade_cost(selected))
 	var error: String = model.upgrade_error(selected)
-	hint_label.text = "Aperçu sans dépense · %d or · Cliquez pour améliorer · Route bleue : portée prévue" % model.upgrade_cost(selected) if error.is_empty() else "Aperçu sans dépense · " + error
+	hint_label.text = error # le prix est sur le bouton, la portée prévue sur le plateau
 	hint_label.tooltip_text = _preview_synergy_tooltip(selected,candidate)
 
 func _purchase_focus(type: int, entered: bool) -> void:
@@ -2849,12 +2862,12 @@ func _refresh_purchase_preview() -> void:
 	stats["type"] = type # Métadonnée de rendu pour la silhouette avant achat.
 	var candidate: Dictionary = {"type":type,"level":1,"branch":-1}
 	map_view.preview_synergy_unit = candidate
-	title_label.text = "E%d · APERÇU AVANT ACHAT · %s · NIVEAU 1" % [selected+1, stats.name.to_upper()]
+	title_label.text = "APERÇU AVANT ACHAT · %s · NIVEAU 1" % stats.name.to_upper()
 	details_label.text = "Dégâts : %s · Une attaque toutes les %s s · Portée : %s · Prix : %d or\n%s" % [_number(stats.damage),_number(stats.interval),_number(stats.range),model.purchase_cost(type),_recruit_effect(stats,type)]
 	if not inspection_numbers_visible:
 		details_label.text = _recruit_role(type)+" · Prix : %d or\n" % model.purchase_cost(type)+_compact_damage(stats,type)
 	var error: String = model.purchase_error(selected, type)
-	hint_label.text = "Aperçu sans achat · Synergies prévues : %d · Route bleue : portée · Liens pointillés : partenaires" % stats.synergies.size() if error.is_empty() else "Aperçu sans achat · " + error
+	hint_label.text = "Synergies prévues : %d" % stats.synergies.size() if error.is_empty() else error
 	hint_label.tooltip_text = _preview_synergy_tooltip(selected,candidate)
 	if model.routes.size() >= 2:
 		var coverage := map_view.entry_coverage_percentages(model.slots[selected],stats.range)
@@ -2876,21 +2889,16 @@ func _toggle_combat_numbers() -> void:
 	combat_numbers_visible = not combat_numbers_visible
 	_update_interface()
 
+func _combat_numbers_text() -> String:
+	var numbers: String = "Apparus : %d / %d\nÉliminés : %d · Passés : %d\nEn chemin : %d" % [model.spawned+model.extra_enemies,model.planned_enemies(),model.killed,model.escaped,model.enemies.size()]
+	var entries: Array[String] = []
+	for route in model.routes: entries.append(str(model.wave_arrivals_by_route.get(route.id,0)))
+	return numbers if entries.size() < 2 else numbers+"\nPassés par entrée : "+" / ".join(entries)
+
+## Une seule ligne (v0.291) : avant la vague, l'effectif se lit dans la prévision.
 func _combat_tally_text() -> String:
-	if combat_numbers_visible:
-		return "Apparus : %d / %d\nÉliminés : %d · Passés : %d\nEn chemin : %d" % [model.spawned+model.extra_enemies,model.planned_enemies(),model.killed,model.escaped,model.enemies.size()]
-	var first: String = "Éliminés : %d sur %d" % [model.killed,model.planned_enemies()] if model.phase in ["finished","bonus","victory","defeat"] else "Ennemis restants : %d" % maxi(0,model.planned_enemies()-model.killed-model.escaped)
-	var arrivals := first+"\nOnt atteint la forteresse : %d" % model.escaped
-	if model.routes.size() == 2:
-		arrivals += "\nEntrée 1 : %d · Entrée 2 : %d" % [
-			model.wave_arrivals_by_route.get(model.routes[0].id, 0),
-			model.wave_arrivals_by_route.get(model.routes[1].id, 0)]
-	elif model.routes.size()>2:
-		var entries: Array[String] = []
-		for index in range(model.routes.size()):
-			entries.append("%d · %d" % [index+1,model.wave_arrivals_by_route.get(model.routes[index].id,0)])
-		arrivals += "\nEntrées · " + " / ".join(entries)
-	return arrivals
+	if model.phase == "preparation": return ""
+	return "Ennemis restants : %d" % maxi(0,model.planned_enemies()-model.killed-model.escaped) if model.active else "Éliminés : %d sur %d" % [model.killed,model.planned_enemies()]
 
 func _update_interface() -> void:
 	affix_label.text = model.affix_description()
@@ -2937,7 +2945,7 @@ func _update_interface() -> void:
 	summary_button.disabled = modal
 	summary_panel.visible = summary_open
 	reset_button.size.x = 112 if terminal else 234
-	reset_button.text = ("Parcours" if campaign_navigation else "Rejouer") if terminal else "Nouvel essai"
+	reset_button.text = "Parcours" if terminal and campaign_navigation else "Rejouer"
 	combat_numbers_button.disabled = modal
 	combat_numbers_button.text = "Réduire les détails" if combat_numbers_visible else "Chiffres du combat"
 	time_label.visible = combat_numbers_visible
@@ -2954,7 +2962,7 @@ func _update_interface() -> void:
 	faction_label.text = "CHOIX DE FACTION" if choosing_faction else ("ALLIANCE" if model.faction == 0 else "HORDE") + "  /  VAGUE %d SUR 10" % model.wave
 	specialisation_panel.visible = pending_slot >= 0
 	start_button.disabled = modal or model.phase not in ["preparation","finished"]
-	start_button.text = "Lancer la vague %d" % (model.wave+1 if model.phase == "finished" else model.wave) if model.phase in ["preparation","finished"] else "Vague %d en cours" % model.wave if model.active else "Partie gagnée" if model.phase == "victory" else "Choisissez un bonus" if model.phase == "bonus" else "Partie terminée"
+	start_button.text = "Lancer la vague %d" % (model.wave+1 if model.phase == "finished" else model.wave) if model.phase in ["preparation","finished"] else "Combat en cours" if model.active else "Partie gagnée" if model.phase == "victory" else "Choisissez un bonus" if model.phase == "bonus" else "Partie terminée"
 	if countdown_remaining >= 0.0:
 		start_button.text = "En pause · %d s" % ceili(countdown_remaining) if _countdown_paused() else "Vague %d dans %d s" % [model.wave+1,ceili(countdown_remaining)]
 	countdown_bar.visible = countdown_remaining >= 0.0
@@ -2976,28 +2984,25 @@ func _update_interface() -> void:
 	reset_button.visible = _run_finished()
 	reset_button.tooltip_text = "Retour au parcours après le résultat de la mission. Vos PO, XP et talents sont conservés." if campaign_navigation else "Retour à l’accueil uniquement après la victoire finale ou la défaite. Vos PO et vos talents permanents sont conservés."
 	match model.phase:
-		"preparation": status_label.text = "Préparation · Vague %d/10\n%d ennemis" % [model.wave,model.spawn_schedule.size()]
-		"combat": status_label.text = "Combat · Vague %d/10\nAchats et ventes bloqués" % model.wave
-		"finished": status_label.text = "Vague %d terminée\nPréparez la vague %d" % [model.wave,model.wave+1]
-		"bonus": status_label.text = "Vague %d terminée\nChoix roguelite obligatoire" % model.wave
 		"victory": status_label.text = "VICTOIRE · Dix vagues\nLa forteresse a survécu" if _run_finished() else "Carte terminée\nLa partie continue"
-		"defeat": status_label.text = "Forteresse détruite\nRelancez un nouvel essai"
-	if countdown_remaining >= 0.0:
-		status_label.text = "Vague %d terminée\n%s" % [model.wave,"Décompte suspendu" if _countdown_paused() else "Préparation : %d s" % ceili(countdown_remaining)]
+		"defeat": status_label.text = "Forteresse détruite"
+		_: status_label.text = ""
 	bonus_summary_button.text = "Bonus acquis · %d/%d" % [model.bonuses.size(),model.max_bonuses()]
 	bonus_summary_button.disabled = modal
 	_update_bonus_panel()
 	tally_label.text = _combat_tally_text()
-	tally_label.tooltip_text = "Les ennemis restants comprennent ceux sur la route et ceux qui ne sont pas encore apparus.\nLes ennemis ayant atteint la forteresse sont comptés pour cette vague."
+	numbers_label.text = _combat_numbers_text() if combat_numbers_visible else ""
+	tally_label.tooltip_text = "" if tally_label.text.is_empty() else "Les ennemis restants comprennent ceux sur la route et ceux qui ne sont pas encore apparus.\nLes ennemis ayant atteint la forteresse sont comptés pour cette vague."
 	tally_label.mouse_filter = Control.MOUSE_FILTER_STOP
-	time_label.text = ("Combat simulé : %.1f s" % (model.completed_time+model.elapsed)).replace(".", ",")
-	hint_label.text = "Sélectionnez E1 à E6 (clic ou touches 1–6) pour construire ou inspecter."
+	time_label.text = ("Temps de combat : %.1f s" % (model.completed_time+model.elapsed)).replace(".", ",")
+	hint_label.text = ""
 	var occupied: bool = selected >= 0 and not model.defenders[selected].is_empty()
 	_update_veteran_panel(occupied)
 	inspection_numbers_button.visible = selected >= 0
 	inspection_numbers_button.disabled = modal
 	inspection_numbers_button.text = "Vue simplifiée" if inspection_numbers_visible else "Voir les chiffres"
 	details_label.add_theme_font_size_override("font_size",14 if inspection_numbers_visible else 16)
+	details_label.position.y = 36.0 if not occupied and model.available_types().size() >= 4 else 41.0 # boutons de recrue plus hauts à quatre choix
 	sell_button.visible = occupied
 	sell_button.disabled = modal or not model.can_build()
 	upgrade_button.visible = occupied
@@ -3010,7 +3015,7 @@ func _update_interface() -> void:
 		button.focus_mode = Control.FOCUS_NONE if modal else Control.FOCUS_ALL
 		var offers: int = model.available_types().size()
 		var four: bool = offers >= 4
-		button.position = Vector2(24+type*(177.0 if offers == 5 else 221.5 if four else 294),88 if four else 96)
+		button.position = Vector2(24+type*(177.0 if offers == 5 else 221.5 if four else 294),92 if four else 96)
 		button.size = Vector2(168.0 if offers == 5 else 211.5 if four else 278,48 if four else 40)
 		button.add_theme_font_size_override("font_size",12 if offers == 5 else 13 if four else 14)
 		var actual_type: int = model.available_types()[type]
@@ -3027,11 +3032,11 @@ func _update_interface() -> void:
 			missing_recruit_gold = missing if missing_recruit_gold == 0 else mini(missing_recruit_gold,missing)
 	if selected < 0:
 		title_label.text = "CONSTRUIRE · " + ("ALLIANCE" if model.faction == 0 else "HORDE")
-		details_label.text = "Choisissez un emplacement sur la carte.\nLes défenseurs du premier essai commencent au niveau 1."
+		details_label.text = "Choisissez un emplacement sur la carte, à la souris ou avec les touches 1 à 6."
 	elif occupied:
 		var defender: Dictionary = model.defenders[selected]
 		var stats: Dictionary = model.get_stats(selected)
-		title_label.text = "E%d · %s · NIVEAU %d" % [selected + 1, stats.name.to_upper(), defender.level]
+		title_label.text = "%s · NIVEAU %d" % [stats.name.to_upper(), defender.level]
 		if defender.level == 4:
 			title_label.text += " · " + stats.branch_name
 		details_label.text = "Dégâts : %s · Intervalle : %s s · Portée : %s unités · Investi : %d or" % [_number(stats.damage), _number(stats.interval), _number(stats.range), defender.paid]
@@ -3048,13 +3053,8 @@ func _update_interface() -> void:
 		sell_button.tooltip_text = "Vous récupérez %d or sur les %d or investis.\nPerte à la vente : %d or.\nOr disponible après vente : %d.\nLe défenseur est retiré de cet emplacement." % [model.refund(selected),defender.paid,defender.paid-model.refund(selected),model.gold+model.refund(selected)]
 		if not model.can_build(): sell_button.tooltip_text += "\nVente possible uniquement entre les vagues."
 	else:
-		title_label.text = "E%d · EMPLACEMENT LIBRE" % (selected + 1)
-		details_label.text = "Un défenseur par emplacement · Deux exemplaires maximum par type.\nSurvolez les recrues pour comparer leurs attaques et leur portée."
-		if model.can_build(): hint_label.text = "Survolez un défenseur pour voir sa portée avant l’achat."
-	if model.active:
-		hint_label.text = "Les tirs sont automatiques. Vous pouvez inspecter les unités et changer la vitesse."
-	elif model.phase == "finished":
-		hint_label.text = "Achats, améliorations et ventes autorisés avant la vague suivante."
+		title_label.text = "EMPLACEMENT LIBRE"
+		details_label.text = "Un défenseur par emplacement · Deux exemplaires maximum par type."
 	if selected >= 0 and not occupied and model.can_build() and not modal:
 		if recruit_options > 0:
 			hint_label.text = "Achat possible · Survolez une recrue pour voir sa portée." if recruit_options == 1 else "%d choix d’achat · Survolez une recrue pour voir sa portée." % recruit_options
@@ -3066,7 +3066,7 @@ func _update_interface() -> void:
 		var effects: Dictionary = model.get_stats(selected)
 		var missing: Dictionary = MapView.missing_proximity(model,selected) # cases marquées d'un maillon sur le plateau (v0.290)
 		if not missing.is_empty(): hint_label.text = "Partenaire à recruter · " + " ou ".join(missing.families.map(func(family: int) -> String: return Model.ROSTER[family].name))
-		else: hint_label.text = "Synergies actives : %d · Partenaires reliés sur la carte · Survolez pour les détails" % effects.synergies.size() if not effects.synergies.is_empty() else "Aucune synergie active · Survolez pour voir les associations possibles"
+		else: hint_label.text = "Synergies actives : %d · Survolez pour les détails" % effects.synergies.size() if not effects.synergies.is_empty() else "Aucune synergie active · Survolez pour voir les associations possibles"
 		hint_label.tooltip_text = _synergy_tooltip(selected)
 		hint_label.tooltip_text += "\nChemin doré : portions à portée du défenseur sélectionné."
 	else:
@@ -3082,30 +3082,11 @@ func _update_interface() -> void:
 	map_view.top_notice_visible = wave_notice.visible # Le bandeau d'affixe partage la bande du haut avec l'annonce de vague (v0.241).
 	_sync_keyboard_focus()
 
+## Consigne de trois lignes, à la première vague d'une partie seulement (v0.291).
 func _guidance_text() -> String:
-	if model.phase == "victory" and not _run_finished(): return "Carte remportée. La partie continue ; PO et talents restent en attente."
-	if choosing_faction:
-		return "Choisissez votre faction.\nChaque camp a ses défenseurs.\nLa première vague attendra."
-	if pending_slot >= 0:
-		return "Préparation en pause.\nChoisissez une spécialisation\nou annulez sans dépenser."
-	if overview_open and model.can_build():
-		return "Préparation en pause.\nFermez le récapitulatif pour\nreprendre votre préparation."
-	if overview_open and model.active:
-		return "Le combat continue.\nLisez vos bonus, puis fermez\nle panneau pour revenir au jeu."
-	match model.phase:
-		"preparation":
-			return "Installez votre défense,\npuis lancez la première vague.\nEnsuite : 30 s entre les vagues." if model.wave == 1 else "La prochaine vague attend.\nAjustez vos défenseurs, puis\nlancez la vague suivante."
-		"combat":
-			return "Vos unités attaquent seules.\nInspectez unités et ennemis\nou changez la vitesse."
-		"finished":
-			return "La vague suivante part seule.\nAchetez, améliorez ou vendez\navant la fin du décompte." if countdown_remaining >= 0.0 else "Préparez la prochaine vague.\nAchetez, améliorez ou vendez,\npuis lancez la vague suivante."
-		"bonus":
-			return "Le jeu attend votre choix.\nChoisissez un bonus pour avoir\n30 s de préparation."
-		"victory":
-			return "La forteresse a tenu !\nConsultez le bilan de partie\nou tentez une autre stratégie."
-		"defeat":
-			return "La forteresse est détruite.\nLe bilan détaille les vagues.\nRejouez pour changer de plan."
-	return "Préparez votre défense.\nInspectez vos unités pour\ncomparer leurs améliorations."
+	if choosing_faction or model.wave != 1: return ""
+	if model.phase == "preparation": return "Installez votre défense,\npuis lancez la première vague.\nEnsuite : 30 s entre les vagues."
+	return "Vos unités attaquent seules.\nInspectez unités et ennemis\nou changez la vitesse." if model.active else ""
 
 func _sync_keyboard_focus() -> void:
 	if meta_menu.visible: return
@@ -3303,6 +3284,10 @@ func _choose_bonus(index: int) -> void:
 	_update_interface()
 	map_view.queue_redraw()
 
+## Espace insécable avant « % » : le signe ne passe jamais seul à la ligne (v0.291).
+static func _tie_percent(text: String) -> String:
+	return text.replace(" %","\u00a0%")
+
 var _bonus_label_sizes: Dictionary = {}
 
 ## Plus grande taille de police, jusqu'à `base`, pour que le texte de la carte tienne dans `height` (v0.274 : un effet de trois lignes recouvrait les bénéficiaires).
@@ -3333,7 +3318,7 @@ func _update_bonus_panel() -> void:
 	bonus_body.position.y = 95 if choosing or detailed else 166
 	bonus_body.size.y = 610 if choosing or detailed else 468
 	bonus_title.text = Model.Campaign.BONUSES[entries[bonus_detail_index]].name if detailed else ("Choisissez un bonus héroïque" if model.heroic_choice else "Choisissez un bonus") if choosing else "Vos bonus de partie"
-	bonus_subtitle.text = "Règle complète et effet sur votre défense." if detailed and choosing else "Ce bonus reste actif pour cette partie." if detailed else "Vague %d terminée · Prenez votre temps. Après le choix : 30 s de préparation." % model.wave if choosing else "Aucun bonus acquis." if entries.is_empty() else "Actifs jusqu’à la fin de cette partie."
+	bonus_subtitle.text = "" if detailed else "Vague %d terminée · Prenez votre temps. Après le choix : 30 s de préparation." % model.wave if choosing else "Aucun bonus acquis." if entries.is_empty() else "Actifs jusqu’à la fin de cette partie."
 	# Le choix suspend le combat ; recalculer uniquement si une donnée d’aperçu change.
 	var impact_key: String = JSON.stringify([model.faction,model.wave,model.bonus_offer,model.bonuses,model.defenders,model.gold,model.fortress_hp,model.max_hp,model.synergies_enabled]) if choosing else ""
 	# Quatre bonus acquis : cartes plus étroites pour tenir sur une ligne ; cinq ou six (Héroïque, v0.261) : deux rangées de trois ;
@@ -3379,7 +3364,7 @@ func _update_bonus_panel() -> void:
 		bonus_detail_buttons[index].position = Vector2(x+18,468 if choosing else (324 if two_rows else 330)+dy)
 		bonus_detail_buttons[index].size.x = inner
 		bonus_descriptions[index].visible = selected_detail
-		bonus_descriptions[index].position = Vector2(28,96)
+		bonus_descriptions[index].position = Vector2(28,82)
 		bonus_descriptions[index].size = Vector2(1024,88)
 		bonus_descriptions[index].add_theme_font_size_override("font_size",18)
 		bonus_impact_titles[index].visible = selected_detail
@@ -3396,13 +3381,13 @@ func _update_bonus_panel() -> void:
 			var data: Dictionary = Model.Campaign.BONUSES[entries[index]]
 			var card: Dictionary = _bonus_card_content(entries[index])
 			bonus_names[index].text = data.name
-			bonus_effects[index].text = card.effect
+			bonus_effects[index].text = _tie_percent(card.effect)
 			_fit_bonus_label(bonus_effects[index],25 if choosing else 17 if four_columns else 19,78 if choosing else 60)
-			bonus_scopes[index].text = card.scope
-			bonus_notes[index].text = _bonus_audience_text(entries[index])+"\n"+card.note
-			bonus_descriptions[index].text = Model.Campaign.bonus_description(entries[index],model.faction)
+			bonus_scopes[index].text = _tie_percent(card.scope)
+			bonus_notes[index].text = _tie_percent(_bonus_audience_text(entries[index])+"\n"+card.note)
+			bonus_descriptions[index].text = _tie_percent(Model.Campaign.bonus_description(entries[index],model.faction))
 			if choosing and bonus_impact_keys[index] != impact_key:
-				var impact_text: String = _bonus_impact_text(entries[index])
+				var impact_text: String = _tie_percent(_bonus_impact_text(entries[index]))
 				var context: String = "%d:%d:%d" % [model.faction,model.wave,entries[index]]
 				if bonus_impacts[index].text != impact_text or bonus_contexts[index] != context:
 					bonus_impacts[index].text = impact_text
@@ -3410,7 +3395,7 @@ func _update_bonus_panel() -> void:
 					bonus_contexts[index] = context
 				bonus_impact_keys[index] = impact_key
 			elif not choosing:
-				bonus_impacts[index].text = card.scope+"\n\n"+_bonus_audience_text(entries[index])+"\n"+card.note
+				bonus_impacts[index].text = _tie_percent(card.scope+"\n\n"+_bonus_audience_text(entries[index])+"\n"+card.note)
 	bonus_close.visible = not choosing and not detailed
 	bonus_close.position = Vector2(784,26) if two_rows else Vector2(442,408)
 	bonus_details_back.visible = detailed
@@ -3543,10 +3528,12 @@ PV maximum : %d → %d" % [preview.hp_before,preview.hp_after,preview.max_before
 					changes.append("%s : %s → %s" % [{"direct":"Dégâts directs","secondary":"Rebonds" if Model.family(unit.type) == 3 else "Explosion","curse":"Malédiction"}[component],_number(unit.large_before[component]),_number(unit.large_after[component])])
 		else:
 			changes = _bonus_unit_changes(code,unit)
-		if int(unit.get("level_after",0)) > int(model.defenders[unit.slot].level): changes.push_front("Niveau : %d → %d" % [model.defenders[unit.slot].level,unit.level_after])
+		var level: int = int(model.defenders[unit.slot].level)
+		var promoted: bool = int(unit.get("level_after",0)) > level
+		if promoted: changes.push_front("Niveau : %d → %d" % [level,unit.level_after])
 		if changes.is_empty(): continue
 		affected += 1
-		lines.append("E%d · %s\n%s" % [unit.slot+1,Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name),"\n".join(changes)])
+		lines.append("%s%s\n%s" % [Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name),"" if promoted else " · Niveau %d" % level,"\n".join(changes)])
 	if affected == 0:
 		if code >= Model.Campaign.LEGACY_BONUS_COUNT and Model.Campaign.BONUSES[code].audience in ["enemies","fortress","gold"]:
 			lines.append(Model.Campaign.BONUSES[code].description)

@@ -18,7 +18,7 @@ func run_checks() -> void:
 		var before: String = signature(scene)
 		scene._show_run_summary()
 		check(scene.summary_tab == 2 and scene.summary_essential_content.visible and not scene.summary_wave_content.visible and not scene.summary_performance_content.visible,"Le premier bilan présente l’essentiel")
-		check(scene.summary_subtitle.text.contains("Défaite à la vague 2") and scene.summary_subtitle.text.contains("simulées"),"Résultat et temps simulé explicites")
+		check(scene.summary_subtitle.text.contains("Défaite à la vague 2") and scene.summary_subtitle.text.contains("Combat : "),"Résultat et temps de combat explicites")
 		check(scene.summary_key_values[0].text == "0 / 20 PV" and scene.summary_key_values[1].text == "20" and scene.summary_key_values[2].text == "0 or","Chiffres issus des compteurs réels, ennemis restants exclus des passés")
 		check(scene.summary_loss_note.text.contains("20 PV perdus") and scene.summary_loss_note.text.contains("Première perte : vague 1") and scene.summary_loss_note.text.contains("vagues 1, 2 (10 PV chacune)"),"Pertes et égalités déduites des relevés, sans choisir arbitrairement une seule vague")
 		check(scene.summary_boss_note.text == "Vague 10 non atteinte.","Aucun boss prétendument affronté avant sa vague")
@@ -38,15 +38,14 @@ func run_checks() -> void:
 		var scene = Main.new();root.add_child(scene);scene.set_process(false);scene._choose_faction(faction)
 		scene._prepare_campaign_capture("victory");scene._show_run_summary()
 		var lost: int = 0
-		for record in scene.model.wave_history: lost += record.hp_lost
+		for record in scene.model.wave_history: lost += Report.wave_losses(record)
 		check(scene.model.phase == "victory" and scene.summary_subtitle.text.contains("Dix vagues terminées"),"Victoire issue d’une vraie campagne de référence")
 		check(scene.summary_loss_note.text.contains(str(lost)+" PV perdus") and scene.summary_boss_note.text == "Boss éliminé.","Pertes et boss conformes à la campagne")
 		var font: Font = scene.summary_loss_note.get_theme_font("font")
 		for line in scene.summary_loss_note.text.split("\n"):
 			check(font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x <= scene.summary_loss_note.size.x,"Les moments clés tiennent sans défilement")
-		scene.model.wave_history[0].hp_lost = 0
 		# Vue vide de pertes, sans prétendre qu’un relevé manquant vaut zéro.
-		for record in scene.model.wave_history: record.hp_lost = 0
+		for record in scene.model.wave_history: record.damage_taken = 0
 		scene._populate_essential_summary()
 		check(scene.summary_loss_note.text == "Aucun PV perdu dans les vagues relevées.","Cas sans perte clairement décrit")
 		scene.queue_free();await process_frame

@@ -56,7 +56,7 @@ func verify_validation() -> void:
 func verify_texts() -> void:
 	var model := stormy()
 	check(model.affix_description() == "Tempête de sable · portée −25 % pendant 5 s toutes les 15 s","Description courte de l'affixe")
-	check(model.affix_tooltip().contains("15 s") and model.affix_tooltip().contains("25 %") and model.affix_tooltip().contains("5 s") and model.affix_tooltip().contains("3 s") and model.affix_tooltip().contains("Réglage d’essai"),"Infobulle de l'affixe")
+	check(model.affix_tooltip().contains("15 s") and model.affix_tooltip().contains("25 %") and model.affix_tooltip().contains("5 s") and model.affix_tooltip().contains("3 s") and not model.affix_tooltip().contains("essai"),"Infobulle de l'affixe")
 	var plain := Model.new(true)
 	check(not plain.storm_enabled() and plain.storm_status().is_empty() and not plain.storm_active_now() and plain.range_factor_now() == 1.0,"Sans affixe : aucune tempête")
 
