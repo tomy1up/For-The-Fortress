@@ -29,7 +29,7 @@
 
 ## Non intégré
 
-- Portrait de l'ennemi inspecté : avis du porteur attendu.
+- Portrait de l'ennemi inspecté et entrée de l'ennemi survolé : notés validés par Codex dans la nuit du 30 novembre (ed5aac92, 6a99724e), après l'inventaire de ce lot ; à la demande du porteur.
 - Miniatures de campagne (quatorze lots validés le 30 novembre) : version suivante.
 - Lots notés validés le 29 novembre (Courants ascendants au sol, élimination du Crabe, boucliers du Cor d'alarme, lame du Seigneur de guerre, espacement des emblèmes de difficulté) : la demande portait sur ceux du 30 novembre.
 

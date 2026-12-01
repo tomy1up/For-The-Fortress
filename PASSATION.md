@@ -448,6 +448,7 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 ## État au 1er décembre 2026 — Claude Code (v0.281 publiée)
 
+- **Lots de Codex notés validés et non intégrés** (à la demande du porteur) : du 29 novembre (Courants ascendants au sol, élimination du Crabe, boucliers du Cor d'alarme, lame du Seigneur, espacement des emblèmes) ; de la nuit du 30 novembre au 1er décembre (portrait de l'ennemi inspecté, entrée de l'ennemi survolé, filtrage `mipmaps` d'une soixantaine de planches, départs des héros). Question de Codex en attente : badge du Marchand différé à l'impact, comme celui du Pillard.
 - **v0.281, miniatures de campagne** (MAJ-136, « Oui, intègre-les », fiche `design/Integration_miniatures_v0281.md`) : nouveau script `campaign_miniature.gd`, aucune image nouvelle, aucune règle. Test : `test_campaign_miniature_v281.gd`.
 - Contrôles v0.281 : régression 168/168 (316 208 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 827 contrôles de sources sur bureau caché ; comparaison visuelle 151/159 identiques, 8 références renouvelées (miniature de l'écran de campagne).
 
