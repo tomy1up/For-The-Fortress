@@ -123,6 +123,13 @@ func verify_source() -> void:
 	for veil in ["_draw_sandstorm()","_draw_seamist()","_draw_biome_affix()","_draw_headwinds_sheet()","_draw_fortress_yard("]: check(body.find(veil) > 0 and body.find(veil) < marks,"%s à plat, sous les volumes" % veil)
 	for screen in ["_draw_compact_shield(","_draw_inspection_marks(","_draw_thefts()","_draw_affix_banner()"]: check(body.find(screen) > loop,"%s au-dessus du plateau" % screen)
 	for fixed in ["_draw_fortress(","_draw_tree(","_draw_terrain_detail(","_draw_decor_prop","_draw_eliminations","_stage_impact","_draw_eruption","_draw_rockfall","_draw_golem","_draw_volatile","_draw_sold","_draw_defender(","_draw_pillager("]: check(not body.contains(fixed),"Aucune passe fixe : %s" % fixed)
+	# Libellés (v0.288) : au-dessus des volumes, sous les repères de combat ; la cour n'écrit plus rien.
+	var captions: int = body.find("_draw_board_captions(screen_routes)")
+	check(captions > loop and captions < body.find("_draw_compact_shield(") and captions < body.find("_draw_affix_banner()"),"« ENTRÉE » et « FORTERESSE » au-dessus des unités")
+	check(not body.contains("ENTRÉE") and source.count("\"ENTRÉE\"") == 2 and source.count("fortress_caption(condition)") == 1,"Chaque libellé écrit à un seul endroit (liseré et mot pour l'entrée)")
+	var yard: int = source.find("func _draw_fortress_yard")
+	check(not source.substr(yard,source.find("
+func ",yard+10)-yard).contains("draw_string"),"La cour de la forteresse reste un calque à plat")
 	check(not source.contains("draw_circle(Vector2(0,3),10,Color(0,0,0,0.25*_ghost_alpha)"),"L'ombre n'est plus dessinée avec la silhouette")
 
 ## Bond des Courants ascendants : la silhouette monte, la profondeur reste celle de l'appui sur la route.

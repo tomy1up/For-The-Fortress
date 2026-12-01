@@ -1962,7 +1962,6 @@ func _draw() -> void:
 		if index in highlighted_entries:
 			draw_arc(entrance, 9.0, 0.0, TAU, 24, entry_color(index), 2.0, true)
 		draw_circle(entrance,5,Color("debd7f") if screen_routes.size()==1 else entry_color(index))
-		if screen_routes.size()==1: draw_string(font,entrance+Vector2(-48,-20),"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("a7b8aa"))
 	if model != null:
 		var protection_positions: Dictionary = {}
 		for enemy in model.enemies:
@@ -1993,6 +1992,7 @@ func _draw() -> void:
 	_inspected_bar = Vector2.INF
 	_guardian_bar = Vector2.INF
 	for item in _stage: item.draw.call()
+	_draw_board_captions(screen_routes)
 	if model != null:
 		for badge in _compact_shields: _draw_compact_shield(badge.at,badge.enemy,float(badge.fade))
 		_draw_inspection_marks(_inspected_bar,_guardian_bar)
@@ -2682,14 +2682,23 @@ static func fortress_condition(hp: int, maximum: int) -> int:
 static func fortress_caption(condition: int) -> String:
 	return ["FORTERESSE","FORTERESSE · ENDOMMAGÉE","FORTERESSE · EN DANGER","FORTERESSE DÉTRUITE"][clampi(condition,0,3)]
 
-## Cour et libellé de la forteresse : à plat, sous les volumes.
-func _draw_fortress_yard(anchor: Vector2) -> void:
-	var center: Vector2 = fortress_center(anchor)
+## Libellés du plateau, au-dessus des unités (v0.288, décision du porteur du 1er décembre 2026 : « Oui, passe-les ») : « ENTRÉE » des cartes à une seule route et état de la forteresse.
+## Les repères de combat (écus, inspection, vol d'or, bandeaux) restent par-dessus.
+func _draw_board_captions(entrances: Array[PackedVector2Array]) -> void:
+	if entrances.size() == 1:
+		var at: Vector2 = entrances[0][0]+Vector2(-48,-20)
+		draw_string_outline(font,at,"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,3,Color("0b1512d9")) # liseré sombre : le mot reste lisible sur un grand ennemi (habillage de prototype à confirmer)
+		draw_string(font,at,"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("a7b8aa"))
+	var center: Vector2 = fortress_center(project(_map_path()[-1]))
 	var condition: int = fortress_condition(model.fortress_hp,model.max_hp) if model != null else 0
-	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
 	var caption: String = fortress_caption(condition)
 	var width: float = font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
 	draw_string(font,center+Vector2(-width/2,34),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("ed9989") if condition >= 2 else Color("d7bd83") if condition == 1 else INK)
+
+## Cour de la forteresse : à plat, sous les volumes.
+func _draw_fortress_yard(anchor: Vector2) -> void:
+	var center: Vector2 = fortress_center(anchor)
+	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
 
 ## Bâtiment, dégâts, souverain et drapeau, à l'appui du bâtiment (`fortress_center`).
 func _draw_fortress(anchor: Vector2) -> void:

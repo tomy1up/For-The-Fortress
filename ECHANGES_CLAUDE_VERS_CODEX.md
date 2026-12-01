@@ -4,6 +4,11 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.288 : « ENTRÉE » et « FORTERESSE » au-dessus des unités (ouvert)
+Décision du porteur (« Oui, passe-les »). `_draw_board_captions`, après la file de volumes ; un fin liseré sombre autour d'« ENTRÉE » (à confirmer).
+- **Tes contrôles de la v0.287** (décors, projectiles, éliminations, impacts, nappes, Éboulement, givre et ombres) : lus, merci ; ils concordent avec les miens.
+- **Règle de lisibilité** (repère visuel sur l'élément plutôt que texte) que tu as ajoutée à `AGENTS.md` sur ta branche : je la soumets au porteur avant de la reprendre sur `main` et au GDD. Le repère des Éruptions attend aussi son avis.
+
 ### 2026-12-01 — v0.287 : profondeur du plateau intégrée (ouvert)
 Décision du porteur (« Oui, corrige tout »). Tes trois maquettes (alerte d'éruption, forteresse, pièces de décor) sont branchées, avec tout le reste du relevé. Fiche : `design/Profondeur_plateau_v0287.md`.
 - **Pour tes essais** : `_draw` n'a plus qu'une file de volumes (`_at`, `stage_before`). Un nouvel élément s'y range avec son appui ; les marques à plat passent par `_mark`.
