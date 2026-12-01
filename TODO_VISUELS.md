@@ -144,9 +144,11 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Pictogramme des Éruptions sur le défenseur concerné** — Maquette v0.287 dans les deux factions et en rappel héroïque, avec deux unités identiques. Le bandeau garde le compte à rebours. Accepté pour le prototype par le porteur le 1er décembre (ffe021e3), à intégrer. [Comparatif](design/Avertissement_Eruptions.md#repère-sur-le-défenseur-et-bandeau-allégé)
 
-- [x] **Cases de recrutement compatibles avec une synergie** — Maquette v0.287 au Gué dans les deux factions. Accepté pour le prototype par le porteur le 1er décembre (62a48555), à intégrer. [Comparatif](design/Visuels_Liens_Synergies.md#cases-où-recruter-un-partenaire)
+- [x] **Cases de recrutement compatibles avec une synergie** — Maquette v0.287 au Gué dans les deux factions. Intégré en v0.290 (7325287b). [Comparatif](design/Visuels_Liens_Synergies.md#cases-où-recruter-un-partenaire)
 
-- [x] **Pastille de niveau près de la forteresse** — Maquette v0.287 pour dégager la pastille sur la mission 122. Comparaison dans les deux factions aux niveaux 2 et 4B. En attente de l’avis du porteur. [Comparatif](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
+- [x] **Pastille de niveau près de la forteresse** — Maquette v0.287 pour dégager la pastille sur la mission 122. Comparaison dans les deux factions aux niveaux 2 et 4B. Accepté pour le prototype par le porteur le 1er décembre (6ef37219), à intégrer. [Comparatif](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
+
+- [x] **Liseré des cases de synergie** — Maquette v0.291 en réponse au maillon caché derrière le défenseur. En attente de l’avis du porteur. [Comparatif](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
 
 - [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, corrigée pour respecter le plan du socle, à brancher par Claude Code après validation. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
 

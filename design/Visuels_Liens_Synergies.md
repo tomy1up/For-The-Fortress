@@ -35,4 +35,16 @@ Calculer les familles de proximité dont le défenseur sélectionné attend enco
 
 Tracer le repère juste après le losange de la case, sous les volumes. Il associe deux cercles de rayon 4 px à fond sombre #122021 avec un filet cyan #8BD5E6 de 1,2 px. Leurs centres sont décalés de (−3,5, +1) et (+3,5, −1) px par rapport au centre de la case. Les repères s’effacent pendant les aperçus et le combat.
 
-Seize captures au Gué dans les deux factions couvrent le partenaire manquant, l’aperçu d’achat, les deux liens formés et le combat. La comparaison vérifie que les pixels du repère changent seulement au centre de la case éligible. Les liens, les unités et l’or concordent entre les deux rendus. Les deux suites ciblées totalisent 1 285 contrôles réussis avec la maquette désactivée. Le porteur a accepté le repère pour le prototype le 1er décembre 2026 (62a48555). Le branchement reste à faire.
+Seize captures au Gué dans les deux factions couvrent le partenaire manquant, l’aperçu d’achat, les deux liens formés et le combat. La comparaison vérifie que les pixels du repère changent seulement au centre de la case éligible. Les liens, les unités et l’or concordent entre les deux rendus. Les deux suites ciblées totalisent 1 285 contrôles réussis avec la maquette désactivée. Le porteur a accepté le repère pour le prototype le 1er décembre 2026 (62a48555). Le maillon est intégré en v0.290 (7325287b).
+
+## Case compatible en partie masquée
+
+Maquette du 1er décembre 2026 sur la v0.291. Au Jardin des îles (145), le défenseur au premier plan masque presque le maillon cyan de la case libre. Le liseré utilise les bords du même losange, au sol, pour rendre le contour visible même quand le centre est masqué. Le maillon reste centré. La sélection conserve son contour doré.
+
+![La case libre derrière le défenseur dans les deux factions](essais/maillon_liseres_v0291/Case_compatible_derriere_un_defenseur.png)
+
+[Mission 145 en plein écran](essais/maillon_liseres_v0291/Mission_145_taille_native.png)
+
+Dans la boucle des cases de `_draw`, tracer le contour fermé du losange des emplacements renvoyés par `open_synergy_slots()`. Un trait sombre de 4 px (#122021) soutient le trait cyan de 2 px (#8BD5E6), tous deux antialiasés. Dessiner ensuite le maillon. L’ensemble reste sous les volumes. Le liseré suit le maillon quand la sélection change, pendant les aperçus et en combat.
+
+Seize captures des missions 145 et 2 dans les deux factions. En mission 145, la part visible du repère passe de 147 à 641 pixels modifiés côté Alliance et de 112 à 570 côté Horde, mesurés par comparaison à un rendu témoin sans repère. Le liseré apparaît uniquement sur les cases compatibles. Les captures de combat avec et sans maquette sont identiques. Les suites ciblées de synergies et de profondeur donnent 7 934 et 17 130 contrôles réussis, avec le contour expérimental désactivé. Le branchement attend l’avis du porteur.

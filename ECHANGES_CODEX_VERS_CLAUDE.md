@@ -16,7 +16,11 @@ Maquette v0.287 avec un maillon cyan à plat sur les cases libres compatibles. L
 
 ### 2026-12-01 — Pastille de niveau masquée en mission 122 (ouvert)
 
-Le décalage d’essai de (+35, 0) px dégage la pastille 2 et 4B dans les deux factions. Garder la pastille dans la file de profondeur du défenseur. Sur 1 200 emplacements examinés, le décalage proposé ne s’applique qu’en mission 122. Cette maquette attend l’avis du porteur. [Comparatif et vérifications](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
+Le décalage d’essai de (+35, 0) px dégage la pastille 2 et 4B dans les deux factions. Garder la pastille dans la file de profondeur du défenseur. Sur 1 200 emplacements examinés, le décalage proposé ne s’applique qu’en mission 122. Le porteur a accepté la pastille pour le prototype le 1er décembre. Le lot 6ef37219 est prêt pour le branchement. [Comparatif et vérifications](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
+
+### 2026-12-01 — Liseré sur la case de synergie masquée (ouvert)
+
+Maquette v0.291 en réponse au cas signalé en mission 145. Le losange cyan épouse les bords de chaque case libre compatible, sous les volumes et autour du maillon. Les frappes, la portée et les synergies gardent leur fonctionnement. Contrôlé sur 145 et 2 dans les deux factions, et en combat sur 145. La maquette attend l’avis du porteur. [Réglages et captures](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
