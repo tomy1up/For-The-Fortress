@@ -148,7 +148,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Pastille de niveau près de la forteresse** — Maquette v0.287 pour dégager la pastille sur la mission 122. Comparaison dans les deux factions aux niveaux 2 et 4B. Accepté pour le prototype par le porteur le 1er décembre (6ef37219), à intégrer. [Comparatif](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
 
-- [x] **Liseré des cases de synergie** — Maquette v0.291 en réponse au maillon caché derrière le défenseur. En attente de l’avis du porteur. [Comparatif](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
+- [x] **Liseré des cases de synergie** — Maquette v0.291 en réponse au maillon caché derrière le défenseur. Accepté pour le prototype par le porteur le 1er décembre (3d0ff098), à intégrer. [Comparatif](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
+
+- [x] **Habillage des repères de case au clavier** — Maquette v0.291 vérifiée aux missions 2, 122 et 145 dans les deux factions. En attente de l’avis du porteur. [Comparatif](design/Visuels_Numeros_Clavier.md)
 
 - [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, corrigée pour respecter le plan du socle, à brancher par Claude Code après validation. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
 

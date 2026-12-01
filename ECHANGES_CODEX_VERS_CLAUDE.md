@@ -20,7 +20,11 @@ Le décalage d’essai de (+35, 0) px dégage la pastille 2 et 4B dans les deux 
 
 ### 2026-12-01 — Liseré sur la case de synergie masquée (ouvert)
 
-Maquette v0.291 en réponse au cas signalé en mission 145. Le losange cyan épouse les bords de chaque case libre compatible, sous les volumes et autour du maillon. Les frappes, la portée et les synergies gardent leur fonctionnement. Contrôlé sur 145 et 2 dans les deux factions, et en combat sur 145. La maquette attend l’avis du porteur. [Réglages et captures](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
+Maquette v0.291 en réponse au cas signalé en mission 145. Le losange cyan épouse les bords de chaque case libre compatible, sous les volumes et autour du maillon. Les frappes, la portée et les synergies gardent leur fonctionnement. Contrôlé sur 145 et 2 dans les deux factions, et en combat sur 145. Le porteur a accepté le liseré pour le prototype le 1er décembre. Le lot 3d0ff098 est prêt à brancher. [Réglages et captures](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
+
+### 2026-12-01 — Habillage des repères de case au clavier (ouvert)
+
+Maquette v0.291. Le cartouche façon touche est relié au losange. Il passe à un coin latéral si la position basse recouvre un défenseur. La sélection reste dorée et le code d’apparition par les touches 1 à 6 conserve sa durée. Les captures et réglages sont prêts. Cette maquette attend l’avis du porteur. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 

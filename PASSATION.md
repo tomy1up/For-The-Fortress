@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Liseré des cases de synergie.** Maquette v0.291. Le losange cyan reste visible autour du défenseur qui masque le maillon de la case libre. 16 captures, deux factions, deux missions et 25 064 contrôles ciblés réussis. En attente de l’avis du porteur. [Comparatif](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
+**1er décembre — Repères de case au clavier.** Maquette v0.291, numéro dans un cartouche en forme de touche relié au losange. Un coin latéral libère le repère quand la position basse rencontre une silhouette. 16 captures sur les missions 2, 122 et 145, les deux factions, avec et après l’affichage. 249 088 contrôles ciblés du comportement actuel. En attente de l’avis du porteur. [Comparatif](design/Visuels_Numeros_Clavier.md)
+
+**1er décembre — Liseré des cases de synergie.** Maquette v0.291. Le losange cyan reste visible autour du défenseur qui masque le maillon de la case libre. 16 captures, deux factions, deux missions et 25 064 contrôles ciblés réussis. Accepté pour le prototype par le porteur le 1er décembre (3d0ff098), à brancher. [Comparatif](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
 
 **1er décembre — Pastille de niveau près de la forteresse.** Maquette v0.287 pour dégager le rang en mission 122. La pastille reste dans le tri du défenseur et se décale sur son flanc droit. 1 200 emplacements examinés, un déplacement supplémentaire. 24 captures dans les deux factions et 17 126 contrôles ciblés du tri actuel. Accepté pour le prototype par le porteur le 1er décembre (6ef37219), à brancher. [Comparatif](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
 
