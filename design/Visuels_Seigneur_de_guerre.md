@@ -159,3 +159,5 @@ Contrôle du 1er décembre 2026. La planche de frappe intégrée est identique a
 [Vidéo en boucle à ×1](essais/seigneur_armé_v0291/Seigneur_x1.gif) · [Vidéo en boucle à ×2](essais/seigneur_armé_v0291/Seigneur_x2.gif)
 
 Dans les captures, la cible de gauche est atteinte à courte distance, avec un effet au sol et un vol nul. À droite, l’éclat part à 0,808 s et vole pendant 0,20 s. Les deux séquences reviennent à l’état de garde après l’événement de 1,32 s. Le combat avance à pas fixes avec les vitesses du jeu, puis une image sur deux est capturée à l’équivalent de 30 images/s. Le contrôle réunit 130 images, dont 43 par sens à ×1 et 22 par sens à ×2. Les deux suites ciblées totalisent 314 contrôles réussis et le validateur signale zéro problème sur 90 dossiers. La planche et les réglages de jeu sont ceux de la v0.291.
+
+Le porteur a accepté ce rendu pour le prototype le 1er décembre 2026 (contrôle b23ce03a).

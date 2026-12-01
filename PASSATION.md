@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Frappe intégrée du Seigneur de guerre.** Vérification v0.291 en mission 171 Héroïque, à gauche et à droite à ×1 et ×2. 130 captures, 314 contrôles ciblés et validateur sur 90 dossiers sans problème. La planche intégrée est identique à la correction approuvée de l’armé. [Comparatif](design/Visuels_Seigneur_de_guerre.md#contrôle-de-la-frappe-intégrée-en-v0291)
+**1er décembre — Éclat intégré du Paladin du Rempart.** Contrôle v0.291 en mission 171 Héroïque, à gauche et à droite à ×1 et ×2. L’éclat reste sur son axe et le ralentissement apparaît à l’impact. 108 captures et 428 contrôles ciblés réussis. [Captures](design/Visuels_Paladin_Virage.md#contrôle-de-léclat-intégré-en-v0291)
+
+**1er décembre — Frappe intégrée du Seigneur de guerre.** Vérification v0.291 en mission 171 Héroïque, à gauche et à droite à ×1 et ×2. 130 captures, 314 contrôles ciblés et validateur sur 90 dossiers sans problème. La planche intégrée est identique à la correction approuvée de l’armé. [Comparatif](design/Visuels_Seigneur_de_guerre.md#contrôle-de-la-frappe-intégrée-en-v0291) Contrôle accepté par le porteur.
 
 **1er décembre — Dégagement de la barre sous la bulle de dégâts.** Maquette v0.291. La bulle courte se décale horizontalement à l’apparition si elle rencontre une barre ennemie. La position reste fixe jusqu’au prochain signal. Vérifié en 2 et 122, deux factions, 12 captures et 41 contrôles ciblés. Accepté pour le prototype par le porteur le 1er décembre (86ab4ed6), à intégrer. [Comparatif](design/Visuels_Perte_PV_Compacte.md#dégager-la-barre-ennemie-au-départ-de-la-bulle)
 

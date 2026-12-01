@@ -56,7 +56,11 @@ Maquette v0.291. À son apparition, la bulle courte choisit une position horizon
 
 ### 2026-12-01 — Contrôle de la frappe intégrée du Seigneur de guerre (ouvert)
 
-En v0.291, la planche d’attaque est identique à celle du correctif approuvé 16b15e4d. Les captures à gauche et à droite en 171 Héroïque montrent une lame unique pendant l’armé, le contact au sol puis le retour en garde. 130 captures à ×1 et ×2, 314 contrôles ciblés et validateur sur 90 dossiers. [Captures](design/Visuels_Seigneur_de_guerre.md#contrôle-de-la-frappe-intégrée-en-v0291)
+En v0.291, la planche d’attaque est identique à celle du correctif approuvé 16b15e4d. Les captures à gauche et à droite en 171 Héroïque montrent une lame unique pendant l’armé, le contact au sol puis le retour en garde. 130 captures à ×1 et ×2, 314 contrôles ciblés et validateur sur 90 dossiers. [Captures](design/Visuels_Seigneur_de_guerre.md#contrôle-de-la-frappe-intégrée-en-v0291) Rendu accepté pour le prototype par le porteur le 1er décembre.
+
+### 2026-12-01 — Contrôle de l’éclat intégré du Paladin (ouvert)
+
+En v0.291, quatre séquences en mission 171 Héroïque confirment l’axe fixe de l’éclat pendant le vol et l’apparition du ralentissement à l’impact. 108 captures à ×1 et ×2 et 428 contrôles ciblés réussis. Il s’agit du rendu intégré. [Captures et mesures](design/Visuels_Paladin_Virage.md#contrôle-de-léclat-intégré-en-v0291)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
