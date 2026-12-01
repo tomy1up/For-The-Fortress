@@ -6,13 +6,17 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-01 — Cartouches des emplacements voisins (ouvert)
+### 2026-12-01 — Plateau sans étiquettes E1 à E6 (ouvert)
 
-Le porteur valide la seconde passe de dessin pour le prototype (e621d260). Le relevé de 200 missions trouve 20 croisements avec l’ordre de dessin défavorable. Une maquette supplémentaire sort le cartouche de derrière l’unité du bas quand les deux cases sont occupées. Validé pour le prototype le 1er décembre 2026 (165aff49), à brancher. [Comparatif et réglage](design/Visuels_Cartouches_Campagne.md). Vérifié dans les deux sens et avec six défenseurs. Une forteresse masque encore une partie d’E3 en 127. [Armées complètes](design/Visuels_Cartouches_Armees.md).
+Le porteur valide le retrait des étiquettes du plateau par défaut. Garde les losanges, les pointes dorées, l’aide clavier 1–6, le numéro dans la fiche et les entrées ennemies. Les propositions de déplacement et d’ordre de dessin sont remplacées par cette décision. 16 captures et 2 236 contrôles ciblés sur v0.283. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md).
 
-### 2026-12-01 — Cartouches d’emplacement dans la Mine (ouvert)
+### 2026-12-01 — Cartouches des emplacements voisins (clos)
 
-Je préconise deux passes pour les emplacements. Dessine les losanges, pointes de sélection et numéros des cases vides, puis les cartouches des cases occupées ou prévisualisées, avant les acteurs. Essai sur 121 et 125 dans les deux factions, 16 captures et 973 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher. [Comparatif et ordre de dessin](design/Visuels_Cartouches_Mine.md).
+Entrée close par la décision de retirer les étiquettes du plateau. Les essais restent consultables. [Comparatif et réglage](design/Visuels_Cartouches_Campagne.md).
+
+### 2026-12-01 — Cartouches d’emplacement dans la Mine (clos)
+
+Entrée close par la décision de retirer les étiquettes du plateau. [Comparatif](design/Visuels_Cartouches_Mine.md).
 
 ### 2026-12-01 — Éclat du Paladin dans un virage (ouvert)
 

@@ -4,11 +4,13 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Cartouches avec six défenseurs.** Le décalage est vérifié à gauche, à droite et pour deux cartouches simultanés. Relevé de 12 800 configurations sur 200 missions. Recouvrement distinct par la forteresse en 127 à étudier. [Comparatif](design/Visuels_Cartouches_Armees.md).
+**1er décembre — Plateau sans étiquettes E1 à E6.** Décision du porteur. Maquette sur copie v0.283, 16 captures et 2 236 contrôles ciblés. Les travaux de déplacement et de superposition des cartouches sont clos. À brancher par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md).
 
-**1er décembre — Cartouches des emplacements voisins.** 200 missions relevées. En double occupation, un voisin peut cacher le cartouche du haut. Décalage conditionnel essayé sur quatre missions et deux factions. 32 captures et 973 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (165aff49), à brancher. [Comparatif](design/Visuels_Cartouches_Campagne.md).
+**1er décembre — Cartouches avec six défenseurs.** Le décalage est vérifié à gauche, à droite et pour deux cartouches simultanés. Relevé de 12 800 configurations sur 200 missions. Relevé archivé après la décision du porteur de retirer les étiquettes. [Comparatif](design/Visuels_Cartouches_Armees.md).
 
-**1er décembre — Cartouches d’emplacement dans la Mine.** Sur copie v0.282, E2 reste lisible près de E4 avec une seconde passe de dessin pour les cartouches. 16 captures et 973 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher. [Comparatif](design/Visuels_Cartouches_Mine.md).
+**1er décembre — Cartouches des emplacements voisins.** 200 missions relevées. En double occupation, un voisin peut cacher le cartouche du haut. Décalage conditionnel essayé sur quatre missions et deux factions. 32 captures et 973 contrôles ciblés. Retiré de la file le 1er décembre 2026 après la décision de supprimer les étiquettes du plateau. [Comparatif](design/Visuels_Cartouches_Campagne.md).
+
+**1er décembre — Cartouches d’emplacement dans la Mine.** Sur copie v0.282, E2 reste lisible près de E4 avec une seconde passe de dessin pour les cartouches. 16 captures et 973 contrôles ciblés. Retiré de la file le 1er décembre 2026 après la décision de supprimer les étiquettes du plateau. [Comparatif](design/Visuels_Cartouches_Mine.md).
 
 **1er décembre — Paladin, cible au virage.** Le vol reste rectiligne et le repère du ralentissement apparaît à l’impact dans l’essai sur une cible vivante. 152 captures et 115 contrôles ciblés. [Comparatif](design/Visuels_Paladin_Virage.md).
 

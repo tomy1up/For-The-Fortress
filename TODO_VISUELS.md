@@ -8,11 +8,13 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] **Cartouche E3 recouvert par la forteresse en mission 127** — Recouvrement relevé pendant l’essai avec six défenseurs. [Écran complet](design/Visuels_Cartouches_Armees.md).
+- [x] **Plateau sans étiquettes E1 à E6** — Maquette contrôlée sur copie v0.283 en préparation et en combat, à intégrer par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md).
 
-- [x] **Cartouches de deux emplacements occupés et serrés** — Décalage conditionnel du repère supérieur essayé dans quatre missions. Validé pour le prototype le 1er décembre 2026 (165aff49), à brancher. [Comparatif](design/Visuels_Cartouches_Campagne.md).
+- [x] **Cartouche E3 recouvert par la forteresse en mission 127** — Retiré de la file le 1er décembre 2026 après la décision de supprimer les étiquettes du plateau. [Écran complet](design/Visuels_Cartouches_Armees.md).
 
-- [x] **Cartouche E2 dans la mission 121** — Comparatif sur copie v0.282, défenseur posé et aperçu d’achat. Validé pour le prototype le 1er décembre 2026 (e621d260), à brancher. [Comparatif](design/Visuels_Cartouches_Mine.md).
+- [x] **Cartouches de deux emplacements occupés et serrés** — Décalage conditionnel du repère supérieur essayé dans quatre missions. Retiré de la file le 1er décembre 2026 après la décision de supprimer les étiquettes du plateau. [Comparatif](design/Visuels_Cartouches_Campagne.md).
+
+- [x] **Cartouche E2 dans la mission 121** — Comparatif sur copie v0.282, défenseur posé et aperçu d’achat. Retiré de la file le 1er décembre 2026 après la décision de supprimer les étiquettes du plateau. [Comparatif](design/Visuels_Cartouches_Mine.md).
 
 - [x] **Éclat du Paladin dans un virage** — Tir depuis E2 au Gué. Trajectoire et arrivée du repère de ralentissement vérifiées. [Comparatif](design/Visuels_Paladin_Virage.md).
 
