@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Capitaines et Cor d’alarme (ouvert)
+
+Contrôle en copie v0.284 des capitaines orc et humain pendant la vague finale de 94, 97 et 100. Le bouclier dessiné et l’écu de l’affixe restent distincts du bouclier rouge de l’orc. Sur 94, un capitaine croise le boss à moins de 4 px entre les appuis juste après la deuxième impulsion. Les deux silhouettes se masquent brièvement. Rendu actuel conservé. [Comparatif en combat](design/Visuels_Cor_Alarme.md#la-garnison-sous-le-cor-en-v0284).
+
 ### 2026-12-01 — Aigles avec les Courants ascendants (ouvert)
 
 Contrôle du rendu intégré sur copie v0.283, missions 151, 154 et 160, les deux factions. Les six Aigles suivent leurs routes pendant le bond de 0,34 s, avec une levée de 9,4 px au pic contre 20 px pour les ennemis terrestres. Regroupement serré au virage de la 151, où des filets et silhouettes se recouvrent brièvement. Aucune modification du réglage livrée. [GIF à taille de jeu](design/Visuels_Iles_Flottantes.md#aigles-sous-les-courants-ascendants-en-v0283).

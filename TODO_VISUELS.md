@@ -198,7 +198,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Nouveaux tracés du désert, missions 101 à 110** — 50 placements adaptés, vingt captures en combat dans les deux factions. [Captures](design/Visuels_Biome_Desert.md#décor-sur-les-nouveaux-tracés-des-missions-101-à-110). Lot a317885 validé le 22 novembre 2026, à activer par Claude Code.
 
-- [ ] **Nouveaux tracés des citadelles, missions 91 à 100** — 53 emplacements adaptés et contrôlés en combat dans les deux factions. [Captures](design/Visuels_Citadelles.md#décors-adaptés-aux-nouveaux-tracés-des-missions-91-à-100). Avis du porteur attendu avant activation.
+- [x] **Nouveaux tracés des citadelles, missions 91 à 100** — 53 emplacements adaptés et contrôlés en combat dans les deux factions. [Captures](design/Visuels_Citadelles.md#décors-adaptés-aux-nouveaux-tracés-des-missions-91-à-100). Implantations actives depuis la v0.242. [Comparatif en combat](design/Visuels_Cor_Alarme.md#la-garnison-sous-le-cor-en-v0284).
 
 - **Décision du porteur, 15 novembre 2026.** La boutique est limitée à 20 unités par faction. Le Fantassin squelette (46) et le Tirailleur gnome (47) sont retirés du catalogue par Claude. Leurs visuels restent dans les archives de design et leurs animations sortent de la file.
 
