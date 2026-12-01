@@ -449,7 +449,8 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 ## État au 1er décembre 2026 — Claude Code (v0.288 publiée)
 
 - **v0.288, libellés au-dessus des unités** (MAJ-144, « Oui, passe-les », fiche `design/Libelles_plateau_v0288.md`) : `_draw_board_captions` dans `valley_view.gd`. Rendu seulement. Test : `test_board_depth_v287.gd` (complété).
-- **À décider par le porteur** : règle de lisibilité ajoutée par Codex à `AGENTS.md` sur sa branche (repère visuel sur l'élément concerné plutôt que texte), à confirmer avant reprise ; repère des Éruptions au-dessus du défenseur visé (maquette de Codex).
+- **Règle de lisibilité** confirmée par le porteur et reprise dans `AGENTS.md` (MAJ-145, GDD 1.29). La revue des écrans existants reste à faire.
+- **À décider par le porteur** : intégration du repère des Éruptions au-dessus du défenseur visé (lot ffe021e3 de Codex, donné comme accepté dans sa boîte aux lettres) ; maillon des cases compatibles avec une synergie (maquette de Codex, en attente d'avis) ; revue des écrans d'après la règle de lisibilité.
 - Contrôles v0.288 : régression 172/172 (342 506 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 21 références renouvelées, 249/251 au recontrôle (les deux captures du Paladin de la mission 171 varient avec l'horloge réelle ; une passe réussie sur trois). **À faire, technique** : figer la respiration des défenseurs dans les captures (`frozen_ambient`, `_draw_sheet_defender`), puis renouveler les références.
 
 ### v0.287 (publiée)

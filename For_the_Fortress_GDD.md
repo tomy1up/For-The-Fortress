@@ -1,6 +1,8 @@
 # For the Fortress!
 
-Game Design Document — Version 1.28 — 1er décembre 2026
+Game Design Document — Version 1.29 — 1er décembre 2026
+
+Règle de lisibilité dans tout le jeu (1er décembre 2026, MAJ-145) : un repère visuel clair, placé sur l'élément concerné, avant le texte. La règle est confirmée ; les écrans existants n'ont pas encore été passés en revue. Le jeu reste en 0.288.
 
 Version 0.288 du jeu (1er décembre 2026) : **« ENTRÉE » et « FORTERESSE » écrits au-dessus des unités** (MAJ-144), rendu seulement.
 
@@ -122,11 +124,11 @@ Version 0.232 du jeu (20 novembre 2026) : **catalogue de 36 bonus et quatre choi
 
 Étude du 17 novembre 2026 (sans changement de version du jeu) : **équilibre entre factions** (MAJ-66, O-026). 12 000 parties (dont 9 600 valides) avec les unités de base : l'avantage de la Horde observé aux chapitres 16 à 20 se confirme avec toutes les compositions et tous les arbres, et s'étend aux chapitres 11 à 15 ; les chapitres 1 à 10 sont comparables. La réduction de PV d'ennemis de la Horde n'en explique que 5 points sur 24. **Complément avec une unité de boutique (27 480 parties sur 40 missions) : la puissance maximale est comparable pour les deux factions ; la Horde garde une plus grande largeur de combinaisons gagnantes aux chapitres 12 à 20.** Aucune valeur modifiée ; à arbitrer par le porteur.
 
-Document de référence pour concevoir et développer For the Fortress!, destiné au porteur du projet et aux personnes qui participeront à sa réalisation. Cette version consolide le combat, la campagne de 200 missions, entièrement jouable (vingt chapitres, dix biomes), la progression persistante par faction, les affixes de combat et le prototype Windows 0.206. Un atelier distinct permet de tester deux entrées convergentes. La démarche du loup est approuvée pour le prototype ; son orientation corrigée et le premier cycle du sanglier restent à examiner. La Gardienne, les rencontres et les réglages économiques restent à l’essai. La boutique, le mode infini, les difficultés avancées et les cartes à plusieurs forteresses restent à développer.
+Document de référence pour concevoir et développer For the Fortress!, destiné au porteur du projet et aux personnes qui participeront à sa réalisation. Cette version consolide le combat, la campagne de 200 missions, entièrement jouable (vingt chapitres, dix biomes), la progression persistante par faction, les affixes de combat et le prototype Windows. Un atelier distinct permet de tester deux entrées convergentes. La démarche du loup est approuvée pour le prototype ; son orientation corrigée et le premier cycle du sanglier restent à examiner. La Gardienne, les rencontres et les réglages économiques restent à l’essai. La boutique, le mode infini, les difficultés avancées et les cartes à plusieurs forteresses restent à développer.
 
 **Lecture :** les sections 1 à 46 décrivent le socle de combat et sa réalisation ; les sections 47 à 51 organisent le périmètre, les décisions et leur suivi ; les sections 52 à 56 détaillent la campagne, les talents, la sauvegarde et l’état vérifié ; la section 57 rassemble la boutique et ses alternatives ; la section 58 prépare les succès ; la section 59 décrit le chapitre 2 et la Gardienne à l’essai ; la section 60 présente les animations et les souverains ; la section 61 décrit l’atelier des routes convergentes et sa règle de ciblage ; les sections 62 à 66 consolident, depuis la version 0.18 (mises à jour à chaque version), la campagne de 200 missions et ses chapitres, les biomes et leurs affixes, la courbe de difficulté et les récompenses, l’équilibrage des talents et des cartes, le cadre de travail et le journal des versions 0.110 à 0.206. **Pour retrouver une décision passée : le registre de la section 48 (identifiants DEC, CAMP et MAJ), puis la section 62 pour la campagne et la section 63 pour les affixes.** Les calculs du socle portent sur les six défenseurs de départ, sans talents persistants sauf indication contraire. Les spécialisations de niveau 4 et les arbres persistants sont deux systèmes distincts.
 
-**Version documentaire 0.75 ; jeu de référence 0.238.** Une fonctionnalité réalisée n’implique pas l’approbation définitive de ses réglages. Les statistiques, prix, cartes et effets proposés restent H lorsqu’ils n’ont pas été validés comme valeurs définitives. Les documents datés restent des sources historiques ; les règles consolidées prévalent en cas de contradiction.
+**Version documentaire et jeu de référence : voir l’en-tête.** Une fonctionnalité réalisée n’implique pas l’approbation définitive de ses réglages. Les statistiques, prix, cartes et effets proposés restent H lorsqu’ils n’ont pas été validés comme valeurs définitives. Les documents datés restent des sources historiques ; les règles consolidées prévalent en cas de contradiction.
 
 Nom de travail — disponibilité juridique à confirmer.
 
@@ -1877,6 +1879,7 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-145 | **Lisibilité dans tout le jeu** : pour chaque écran et chaque phase, privilégier les repères visuels compréhensibles d'un coup d'œil, placés sur l'unité, l'objet ou l'action concernée ; réserver le texte à ce que le visuel ne transmet pas clairement (compte à rebours, consigne, description d'une règle) ; éviter les doublons entre texte et image ; vérifier à taille de jeu et en situation, plusieurs informations affichées à la fois — V (règle). Revue des écrans existants et application — H | Décision du porteur, 1er décembre 2026 (écrite par Codex, confirmée à Claude Code : « Oui, reprends-la ») ; `AGENTS.md`, « Lisibilité dans tout le jeu » |
 | MAJ-144 | **« ENTRÉE » et « FORTERESSE » au-dessus des unités**, sous les repères de combat, comme les étiquettes d'entrée des cartes à plusieurs routes — V. Liseré sombre autour d'« ENTRÉE » — H | Décision du porteur, 1er décembre 2026 (« Oui, passe-les ») ; `design/Libelles_plateau_v0288.md` |
 | MAJ-143 | **Profondeur appliquée à tout le plateau** : une seule file de volumes triée à l'appui au sol (forteresse, souverain, drapeau, arbres, décors, unités, ennemis qui tombent, projectiles, impacts, éruptions, effets ancrés) ; voiles, liserés, anneaux, ombres, givre, auras et cercles de zone à plat dessous. Rendu seulement — V. Détails d'habillage à confirmer en jeu : projectile devant son tireur sur 30 px, vapeurs toxiques et volutes du Drain d'âmes laissées à plat, pastille de niveau déplacée sur 40 missions pour ne pas être cachée par la forteresse — H | Décision du porteur, 1er décembre 2026 (« Oui, corrige tout », après l'audit) ; `design/Audit_profondeur_v0286.md`, `design/Profondeur_plateau_v0287.md` |
 | MAJ-142 | **Profondeur du plateau** : les éléments qui occupent l'espace du monde (unités, forteresse, pièces de décor, effets ancrés au sol) se dessinent du plus lointain au plus proche, d'après la coordonnée verticale de leur appui projeté au sol ; l'appui fixe la profondeur pendant les sauts, les vols et les animations ; les effets attachés à une unité suivent sa profondeur ; les calques à plat et l'interface gardent leur couche. Règle d'affichage, sans effet sur le combat — V (règle). Application à tout le plateau en v0.287 (MAJ-143) | Décision du porteur, 1er décembre 2026 (écrite par Codex, confirmée à Claude Code : « Oui, reprends-la ») ; `AGENTS.md`, `design/Visuels_Profondeur_Plateau.md` |
@@ -2267,6 +2270,8 @@ Version 1.27 — 1er décembre 2026 : jeu 0.287. **Profondeur appliquée à tout
 
 Version 1.28 — 1er décembre 2026 : jeu 0.288. **« ENTRÉE » et « FORTERESSE » au-dessus des unités** (MAJ-144).
 
+Version 1.29 — 1er décembre 2026 : jeu 0.288, inchangé. **Règle de lisibilité dans tout le jeu** confirmée (MAJ-145), à appliquer.
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2559,7 +2564,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 1er décembre 2026 (GDD 1.28, jeu 0.288)
+### État au 1er décembre 2026 (GDD 1.29, jeu 0.288)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2581,7 +2586,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.28, jeu 0.288 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.29, jeu 0.288 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
