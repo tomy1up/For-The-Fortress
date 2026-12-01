@@ -446,10 +446,14 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.284 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.285 publiée)
+
+- **v0.285, ralentissement affiché à l'impact** (MAJ-140, « Oui, aligne-les », fiche `design/Ralentissement_impact_v0285.md`) : `slow_display_pending` dans `valley_view.gd`. Rendu seulement. Test : `test_slow_display_v285.gd`.
+- Contrôles v0.285 : régression 170/170 (316 735 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.284 ; deux références visuelles renouvelées (Chaman des marais), 249/251 conformes.
+
+### v0.284 (publiée)
 
 - **v0.284, badge de l'Alchimiste à l'impact** (MAJ-139, « Oui, aligne-le », fiche `design/Badge_Alchimiste_v0284.md`) : `VOLATILE_DISPLAY_TYPES` dans `valley_view.gd`. Rendu seulement.
-- **À décider par le porteur** : repère de ralentissement du Mage de givre et du Chaman des marais, affiché dès le tir alors que celui du Paladin attend l'impact.
 - Contrôles v0.284 : régression 169/169 (316 621 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.283 ; captures 251/251 (la série `hero_alliance_coast171play` dépasse parfois le seuil quand le PC est chargé : respiration du Paladin au temps réel, la rejouer seule).
 
 ### v0.283 (publiée)

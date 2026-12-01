@@ -157,9 +157,9 @@ func verify_paladin() -> void:
 	var expected: Vector2 = View.project(m.position_at(m.distance_at(m.enemies[0],m.elapsed+0.63),m.enemy_route_points(m.enemies[0]),m.enemy_route_length(m.enemies[0])))
 	check(view.arrival_point(shot).is_equal_approx(expected) and view.with_arm(shot).aim.is_equal_approx(expected) and not shot.has("aim"),"Cible vivante : position prévue à l'arrivée, sans toucher au tir du modèle")
 	m.enemies[0].slow_start = m.elapsed;m.enemies[0].slow_until = m.elapsed+1.5;m.shots.append(shot)
-	check(view.paladin_slow_pending(m.enemies[0]),"Ralentissement affiché seulement à l'arrivée")
+	check(view.slow_display_pending(m.enemies[0]),"Ralentissement affiché seulement à l'arrivée")
 	m.enemies[0].slow_start = m.elapsed-0.5
-	check(not view.paladin_slow_pending(m.enemies[0]),"Un ralentissement déjà en cours reste affiché")
+	check(not view.slow_display_pending(m.enemies[0]),"Un ralentissement déjà en cours reste affiché")
 	var fallen: int = m.enemies[0].id;var point: Vector2 = View.project(m.enemy_position(m.enemies[0]))
 	m._apply_damage({fallen:99999.0})
 	check(view.arrival_point(shot).is_equal_approx(point),"Cible éliminée : l'éclat vise le point de sa chute")

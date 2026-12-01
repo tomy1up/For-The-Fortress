@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.285**. Le givre au sol du Mage de givre et du Chaman des marais apparaît à l'impact de leur projectile, comme celui du Paladin ; rendu seulement. [Notes](design/essais/v0285_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.285).
+
 **Prototype v0.284**. Le badge de volatilité de l'Alchimiste apparaît à l'impact de sa fiole, comme celui du Gobelin des braises ; rendu seulement. [Notes](design/essais/v0284_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.284).
 
 **Prototype v0.283**. Le badge de butin du Marchand mercenaire apparaît à l'impact de sa pièce, comme celui du Pillard gobelin ; rendu seulement. [Notes](design/essais/v0283_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.283).

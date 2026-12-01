@@ -690,15 +690,24 @@ func arrival_point(shot: Dictionary) -> Vector2:
 			if int(model.elimination_events[index].enemy_id) == target: return project(displayed_fall(model.elimination_events[index],arrival-float(model.elimination_events[index].time)).point)
 	return project(shot.to)
 
-## Le début du ralentissement infligé par le Paladin s'affiche à l'arrivée de l'éclat (le modèle l'applique dès le tir).
-func paladin_slow_pending(enemy: Dictionary) -> bool:
+## Le début du ralentissement s'affiche à l'arrivée du projectile qui l'inflige (le modèle l'applique dès le tir) : Paladin (v0.272), puis Mage de givre et Chaman des marais
+## (v0.285, décision du porteur du 1er décembre 2026 : « Oui, aligne-les »). La première arrivée visible d'un de ces tirs sur la cible affiche le repère. Un ralentissement déjà
+## en cours le reste ; celui d'un piège (Chausse-trappes, entrée de carte) n'attend rien.
+const SLOW_DISPLAY_TYPES: Array[int] = [FROST_TYPE,WISP_TYPE,PALADIN_TYPE]
+func slow_display_pending(enemy: Dictionary) -> bool:
 	if model == null or not enemy.has("slow_start"): return false
+	var start: float = float(enemy.slow_start)
+	if model.elapsed-start >= LONGEST_LANDING: return false
+	var started: bool = false # le ralentissement vient bien d'un de ces tirs
+	var shown: float = INF
 	for index in range(model.shots.size()-1,-1,-1):
 		var shot: Dictionary = model.shots[index]
-		var age: float = model.elapsed-float(shot.time)
-		if age > 1.0: break
-		if int(shot.get("type",-1)) == PALADIN_TYPE and int(shot.get("target_id",-1)) == int(enemy.id) and is_equal_approx(float(enemy.slow_start),float(shot.time)) and age >= 0.0 and age < launch_delay(shot)+PALADIN_FLIGHT: return true
-	return false
+		var time: float = float(shot.time)
+		if time < start-0.0005: break
+		if int(shot.get("type",-1)) not in SLOW_DISPLAY_TYPES or int(shot.get("target_id",-1)) != int(enemy.id): continue
+		started = started or is_equal_approx(time,start)
+		shown = minf(shown,time+launch_delay(shot)+flight_time(shot))
+	return started and model.elapsed < shown
 
 static func projectile_position(shot: Dictionary, age: float) -> Vector2:
 	var progress: float = clampf(age / projectile_flight(int(shot.type)),0.0,1.0)
@@ -1962,7 +1971,7 @@ func _draw() -> void:
 			elif model.enemy_underground(actor.enemy):
 				_draw_burrow(actor.point,actor.enemy)
 			else:
-				if Model.enemy_is_slowed(actor.enemy) and not paladin_slow_pending(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
+				if Model.enemy_is_slowed(actor.enemy) and not slow_display_pending(actor.enemy): draw_texture_rect(FX_SLOW,Rect2(actor.point+Vector2(-19.0,-7.0),Vector2(38,19)),false)
 				var feedback: Array[Dictionary] = recent_enemy_damage(actor.enemy.id)
 				_draw_champion_aura(actor.point,actor.enemy)
 				_burrow_sink = burrow_sink(actor.enemy)

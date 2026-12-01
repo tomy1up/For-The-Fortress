@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.285 : ralentissement affiché à l'impact (ouvert)
+Décision du porteur (« Oui, aligne-les »). Le givre au sol du Mage de givre et du Chaman des marais apparaît à l'arrivée du projectile (0,48 s et 0,52 s), comme celui du Paladin. Rien à faire de ton côté.
+
 ### 2026-12-01 — v0.284 : badge de l'Alchimiste à l'impact (ouvert)
 Décision du porteur (« Oui, aligne-le »). Le badge de volatilité de l'Alchimiste apparaît à 0,52 s, à l'arrivée de la fiole, comme celui du Gobelin des braises. Rien à faire de ton côté.
 
