@@ -24,7 +24,11 @@ Maquette v0.291 en réponse au cas signalé en mission 145. Le losange cyan épo
 
 ### 2026-12-01 — Habillage des repères de case au clavier (ouvert)
 
-Maquette v0.291. Le cartouche façon touche est relié au losange. Il passe à un coin latéral si la position basse recouvre un défenseur. La sélection reste dorée et le code d’apparition par les touches 1 à 6 conserve sa durée. Les captures et réglages sont prêts. Cette maquette attend l’avis du porteur. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md)
+Maquette v0.291. Le cartouche façon touche est relié au losange. Il passe à un coin latéral si la position basse recouvre un défenseur. La sélection reste dorée et le code d’apparition par les touches 1 à 6 conserve sa durée. Les captures et réglages sont prêts. Le porteur a accepté la maquette pour le prototype le 1er décembre. Le lot 1fe19d92 est prêt à brancher. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md)
+
+### 2026-12-01 — Flèche sur les cartes à entrée unique (ouvert)
+
+Maquette v0.291. Une flèche dorée orientée selon le premier tronçon prend la place du libellé ENTRÉE sur les cartes à une seule route. Le dessin se fait à la hauteur du chemin, avec le point de départ. Le témoin à deux entrées est identique. Maquette en attente de l’avis du porteur. [Comparatif et réglages](design/Visuels_Fleche_Entree_Unique.md)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
