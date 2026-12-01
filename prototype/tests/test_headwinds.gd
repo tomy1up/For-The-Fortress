@@ -179,7 +179,7 @@ func verify_headwinds_sheet() -> void:
 	var source: String = FileAccess.get_file_as_string("res://scripts/valley_view.gd")
 	var draw_start: int = source.find("func _draw() -> void:")
 	var sheet_call: int = source.find("_draw_headwinds_sheet()",draw_start)
-	check(sheet_call > draw_start and sheet_call < source.find("_draw_decor_props(model.map_definition)",draw_start) and sheet_call < source.find("var actors: Array[Dictionary] = []",draw_start),"Rafales dessinées avant le décor et les unités")
+	check(sheet_call > draw_start and sheet_call < source.find("_stage_actors(ghost)",draw_start) and sheet_call < source.find("for item in _stage: item.draw.call()",draw_start),"Rafales dessinées avant le décor et les unités")
 	var view = View.new()
 	for number in range(31,41):
 		var model := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(number).map_id)))

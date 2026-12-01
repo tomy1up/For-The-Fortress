@@ -446,10 +446,16 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.286 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.287 publiée)
+
+- **v0.287, profondeur du plateau** (MAJ-143, « Oui, corrige tout », fiche `design/Profondeur_plateau_v0287.md`) : une seule file de volumes (`_stage`, `_at`, `stage_before`) et des marques à plat (`_mark`) dans `valley_view.gd`. Rendu seulement. Test : `test_board_depth_v287.gd`.
+- **À décider par le porteur** : textes qui nomment encore E1 à E6 (bandeau des Éruptions, synergies à former, bilan) ; mots « ENTRÉE » et « FORTERESSE » dessinés sous les unités ; pastille de niveau déplacée sur 40 missions.
+- Contrôles v0.287 : régression 172/172 (342 503 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 20 576 images sur 20 688 identiques à la copie triée de l'audit, les autres expliquées ; références visuelles changées renouvelées (63) puis 251/251 au recontrôle.
+
+### v0.286 (publiée)
 
 - **v0.286, plateau sans étiquettes E1 à E6** (MAJ-141, « Oui, retire-les », fiche `design/Plateau_sans_etiquettes_v0286.md`) : `_draw_slot_selection` dans `valley_view.gd`. Test : `test_board_labels_v286.gd`.
-- **À décider par le porteur** : textes qui nomment encore E1 à E6 (bandeau des Éruptions, synergies à former, bilan) ; application de la règle de profondeur au jeu. La règle est confirmée et reprise dans `AGENTS.md` (MAJ-142) ; l'audit visuel demandé par le porteur est fait (`design/Audit_profondeur_v0286.md`, aucun changement de rendu) : forteresse, ennemis qui tombent, impacts et cendres d'éruption sont les principaux écarts. Maquettes de Codex (éruptions, forteresse, décors) confirmées par la mesure.
+- **Audit de profondeur** du porteur fait sur cette version (`design/Audit_profondeur_v0286.md`), corrigé en v0.287.
 - Contrôles v0.286 : régression 171/171 (325 377 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.285 ; 239 références visuelles renouvelées (étiquettes retirées) puis 251/251 au recontrôle.
 
 ### v0.285 (publiée)
