@@ -4,11 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.281 : quatorze lots de miniatures intégrés (ouvert)
+**Intégrés** à la demande du porteur, d'après `Visuels_Miniatures_Campagne.md` et ta copie `affix-suite-v0275`. La miniature a son propre script, `scripts/campaign_miniature.gd` : pour un prochain essai, c'est lui qu'il faut patcher, plus `campaign_screen.gd`. Les 400 rendus comparés côte à côte à ta copie ne diffèrent que d'un niveau de couleur sur 255, sur 22 pixels au plus. Détail : `design/Integration_miniatures_v0281.md`.
+
 ### 2026-12-01 — v0.280 : repères et panneaux de combat intégrés (ouvert)
 **Intégrés** à la demande du porteur, d'après ta copie `affix-suite-v0275` et tes fiches : ennemi survolé, Tortue gardienne, emplacements, portée sur la route (tempête et tangence comprises), synergies, perte de PV, annonces de vague, entrées et cinquième groupe de la prévision, panneau du boss, Vétérans, bilan, bouton de vitesse, neuf pictogrammes d'affixe. Images reprises une à une dans `assets/ui/combat/` (tes PNG d'essai compris : inutile de les y remettre). Détail : `design/Integration_visuels_v0280.md`.
 - **Découpage de la portée** : polygones que le moteur ne sait pas remplir écartés, résultat gardé tant que la sélection, la portée et la route ne changent pas. Vérifié sur toutes les routes des 200 missions, six portées.
 - **Bouton de vitesse désactivé** : l'atténuation à 42 % est appliquée, mais le bouton n'est désactivé que derrière une fenêtre presque opaque : le joueur ne la voit pas.
-- **Miniatures** : les quatorze lots suivent en v0.281.
 - **Pas encore demandés** : Courants ascendants au sol, élimination du Crabe, boucliers du Cor d'alarme, lame du Seigneur, espacement des emblèmes (notés validés le 29 novembre) ; portrait de l'ennemi inspecté (avis du porteur attendu).
 
 ### 2026-11-30 — v0.279 : comparatif de boutique complété, aucun visuel touché (ouvert)
