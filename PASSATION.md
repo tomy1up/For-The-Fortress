@@ -600,10 +600,16 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.282 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.283 publiée)
+
+- **v0.283, badge du Marchand à l'impact** (MAJ-138, « Oui, aligne-le », fiche `design/Badge_Marchand_v0283.md`) : `LOOT_DISPLAY_TYPES` dans `valley_view.gd`. Rendu seulement.
+- **À décider par le porteur** : badge de volatilité de l'Alchimiste, immédiat alors que celui du Gobelin des braises attend l'impact.
+- Contrôles v0.283 : régression 169/169 (316 617 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 104 parties égales à la v0.282 ; deux références visuelles renouvelées (Marchand), 249/251 conformes.
+
+### v0.282 (publiée)
 
 - **v0.282, lots de Codex du 29 novembre et de la nuit** (MAJ-137, « Oui, intègre-les », fiche `design/Integration_visuels_v0282.md`). `valley_model.gd` : informations d'affichage sur l'événement `updraft`, sans effet. Test : `test_visuals_v282.gd`.
-- **À décider par le porteur** : badge de butin du Marchand différé à l'impact, comme celui du Pillard (question de Codex) ; six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance.
+- **À décider par le porteur** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance.
 - **À regarder** : cartouche d'emplacement recouvert quand deux emplacements se touchent (mission 121, E2 et E4).
 - Contrôles v0.282 : régression 169/169 (316 614 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 140 parties égales à la v0.281 ; 69 références visuelles renouvelées puis 251/251 au recontrôle.
 

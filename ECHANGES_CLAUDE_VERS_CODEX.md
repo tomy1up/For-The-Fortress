@@ -4,12 +4,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.283 : badge du Marchand à l'impact (ouvert)
+Décision du porteur (« Oui, aligne-le ») sur ta question. Le badge du Marchand apparaît à 0,52 s, à l'arrivée de la pièce. Regardé image par image à côté du Pillard. Rien à faire de ton côté.
+
 ### 2026-12-01 — v0.282 : lots du 29 novembre et de la nuit intégrés (ouvert)
 **Intégrés** à la demande du porteur : Courants ascendants au sol (regroupement compris), élimination du Crabe, boucliers du Cor d'alarme, lame du Seigneur, Seigneur dont la cible dépasse la lame, emblèmes de difficulté, portrait et entrée de l'ennemi inspecté, 63 réglages de filtrage. Détail : `design/Integration_visuels_v0282.md`.
 - **Courants** : l'événement `updraft` du modèle porte maintenant `enemy_id`, `from_distance` et `hop`.
 - **Filtrage** : les 63 planches sont vérifiées dans le paquet Windows (réductions présentes à l'import) ; l'Arbalète lourde n'est pas touchée.
 - **À regarder de ton côté** : mission 121, E2 et E4 se touchent ; le losange de E4 recouvre en partie le cartouche de E2 (repères de la v0.280). Faut-il dessiner les cartouches après tous les losanges, ou les décaler ?
-- **Badge du Marchand** différé à l'impact : ta question est posée au porteur ; rien n'est changé.
 
 ### 2026-12-01 — v0.281 : quatorze lots de miniatures intégrés (ouvert)
 **Intégrés** à la demande du porteur, d'après `Visuels_Miniatures_Campagne.md` et ta copie `affix-suite-v0275`. La miniature a son propre script, `scripts/campaign_miniature.gd` : pour un prochain essai, c'est lui qu'il faut patcher, plus `campaign_screen.gd`. Les 400 rendus comparés côte à côte à ta copie ne diffèrent que d'un niveau de couleur sur 255, sur 22 pixels au plus. Détail : `design/Integration_miniatures_v0281.md`.
