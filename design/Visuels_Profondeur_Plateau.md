@@ -21,3 +21,15 @@ Dans la première maquette, la passe de dessin des effets après les unités rec
 | Bandeaux et panneaux | Interface de l’écran. | Garder leur ordre d’interface. |
 
 Pour vérifier un changement, choisir un recouvrement observable à taille native. Contrôler le premier plan dans les deux sens et un passage avec animation verticale. Quand un élément a plusieurs appuis éloignés, éprouver les extrémités de la pièce avec un déplacement devant et derrière. Les corrections de code en dehors de la maquette relèvent de Claude Code.
+
+## Forteresse et décors en volume
+
+Maquette sur copie v0.284. La forteresse rejoint la file de dessin des unités à l’appui du bâtiment, donné dans cet essai par `fortress_center(anchor)`. Bâtiment, dégâts, roi et drapeau suivent la même profondeur. La dalle de la cour est dessinée au sol et le libellé en dehors de ce tri. Chaque pièce déclarée dans `DecorArt.props` est triée par la verticale de son ancre projetée.
+
+![Avant-après d’une traversée devant et derrière les volumes](essais/profondeur_statique_v0284/Forteresse_et_phare.png)
+
+[Forteresse en mission 100 à taille de jeu](essais/profondeur_statique_v0284/Mission_100_native.png) · [Forteresse pendant la Brume marine en mission 162](essais/profondeur_statique_v0284/Forteresse_et_brume.png).
+
+36 captures en scène contrôlée et 36 captures en combat ordinaire sur les missions 2, 100 et 162 dans les deux factions. Pour les scènes contrôlées, le rendu place un ennemi à 12 px de part et d’autre de l’appui du volume. Les comparaisons de la mission 100 et du phare de la 162 confirment par les pixels que le volume masque l’ennemi arrière dans les deux factions. Le rendu local au premier plan correspond à la passe fixe utilisée comme témoin. En combat ordinaire, les états enregistrés concordent. La forteresse est dessinée au-dessus du voile au sol en 162, comme les unités, ce qui laisse ses murs plus nets. Quelques poses d’attaque du défenseur diffèrent entre les captures.
+
+Quatre suites ciblées totalisent 39 716 contrôles réussis sur la copie. Le paquet Windows reste à vérifier. Les pins et autres décors hérités, les gros ouvrages à plusieurs appuis et les effets ancrés sont à couvrir dans la suite du branchement.

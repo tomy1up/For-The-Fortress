@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Tri de la forteresse et des décors en volume (ouvert)
+
+Maquette v0.284. La forteresse (bâtiment, roi et drapeau) rejoint le tri à son appui, `fortress_center(anchor)`. La dalle et le libellé gardent des passes distinctes. Les pièces issues de `DecorArt.props` entrent individuellement par ancre projetée. En 162, la forteresse suit les unités au-dessus du voile au sol, alors qu’elle recevait auparavant le voile. Vérifié dans les deux factions. Les décors hérités et les effets ancrés gardent leur chantier d’intégration. [Comparatif forteresse et phare](design/Visuels_Profondeur_Plateau.md#forteresse-et-décors-en-volume).
+
 ### 2026-12-01 — Éruptions : chevrons au bord du socle (ouvert)
 
 Le porteur demande le respect de la profondeur partout. La première maquette dessinait les chevrons au-dessus d’une Braise au premier plan. La maquette corrigée les insère au point d’appui du socle dans le tri des unités, juste avant le défenseur en cas d’égalité. Retirer le dessin de la passe d’effets de fin. 180 captures comparées, 28 782 contrôles ciblés. La règle commune est dans AGENTS.md. Le relevé identifie aussi les décors, la forteresse et les effets physiques dessinés par passes fixes. [Avant-après en mission 80](design/essais/braises_eruptions_v0284/Alerte_profondeur_avant_apres.png). [Règle et contrôle du plateau](design/Visuels_Profondeur_Plateau.md).
