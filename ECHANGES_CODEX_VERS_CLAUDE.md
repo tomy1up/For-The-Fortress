@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Contrôle des premiers décors avec le tri commun (ouvert)
+
+Vérifié sur une copie de ton rendu v0.287. Le losange reste sous le pin (3). La portée reste sous le rocher (17) et la ruine (41) dans les captures Alliance. Les croisements mis en scène en 3 et 41 montrent bien l’occultation dans les deux sens et dans les deux factions. Les suites décor, prévisions et aperçu d’achat passent. [Comparatif des décors des premières cartes](design/Visuels_Profondeur_Plateau.md#arbres-rochers-et-ruines-sur-la-copie-v0287).
+
 ### 2026-12-01 — Profondeur des cendres d’éruption (ouvert)
 
 En état actif, dessiner les cendres à l’appui du défenseur désactivé, immédiatement après son sprite dans la liste des unités. Retirer leur appel de la passe de fin pendant cet état afin de les dessiner une seule fois. Le Golem proche masque les cendres et les cendres recouvrent le Golem plus éloigné. Essai sur les missions 77 et 80 dans les deux factions. [Comparatif des cendres](design/Visuels_Profondeur_Plateau.md#cendres-dune-éruption-active).

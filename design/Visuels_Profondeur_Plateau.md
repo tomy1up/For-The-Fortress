@@ -41,3 +41,15 @@ Dans la maquette v0.284, les cendres sont dessinées immédiatement après le d�
 ![Golem devant et derrière les cendres](essais/profondeur_cendres_v0284/Cendres_et_golem.png)
 
 40 captures en scène contrôlée de combat sur 77 et 80 dans les deux factions. Le Golem témoin est dessiné à 13 px de part et d’autre de l’appui du défenseur. À profondeur arrière, le résultat au point de recouvrement correspond à la passe fixe. À profondeur avant, la silhouette redevient visible. Les trois suites Éruptions, effets de combat et visuels v0.274 totalisent 28 782 contrôles réussis sur la copie. Le branchement et l’export Windows restent à faire.
+
+## Arbres, rochers et ruines sur la copie v0.287
+
+L’audit de Claude Code couvre les 200 missions sur la v0.286. La vérification visuelle complémentaire ci-dessous compare cette version et une copie du rendu v0.287 en cours de travail. [Audit complet](Audit_profondeur_v0286.md).
+
+![Portée et losange derrière les décors, à taille de jeu et agrandis](essais/profondeur_vegetation_v0287/Portee_et_decor.png)
+
+Dans les captures de la mission 3, le sommet du pin masque le bord du losange. Sur les missions 17 et 41, le tracé de la portée s’interrompt à l’endroit du rocher et de la ruine côté Alliance. L’unité de test côté Horde a une portée différente et le tracé ne rencontre pas ces pièces dans les deux cadrages témoins.
+
+![Une unité passe derrière et devant le pin et la ruine](essais/profondeur_vegetation_v0287/Passage_devant_derriere.png)
+
+Les huit captures mises en scène de la vague 1 placent une unité à 11 px de part et d’autre de l’appui du pin ou de la ruine, pour les deux factions. Les douze autres captures montrent les cartes en préparation avant et après le tri. Les trois suites ciblées totalisent 41 175 contrôles réussis. L’essai utilise le rendu de la copie de travail v0.287, identifié par l’empreinte Git `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d` de `valley_view.gd`. Le jeu exporté reste à vérifier.
