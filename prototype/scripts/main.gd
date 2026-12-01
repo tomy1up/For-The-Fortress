@@ -201,6 +201,7 @@ var enemy_health: Label
 var enemy_health_bar: ProgressBar
 var enemy_threat: Label
 var enemy_reward: Label
+var enemy_portrait: TextureRect # portrait de la prévision de vague, dans la fiche de l'ennemi inspecté (v0.282, dessin de Codex validé)
 var enemy_status: Label
 var enemy_entry: Label
 var enemy_prompt: Label
@@ -1953,8 +1954,14 @@ func _build_enemy_inspector(screen: Control) -> void:
 		enemy_health_bar.add_theme_stylebox_override(key,style)
 	enemy_inspector.add_child(enemy_health_bar)
 	enemy_health_bar.size = Vector2(282,8) # Redimensionner après application des styles, sans la hauteur du thème par défaut.
-	enemy_threat = _label(enemy_inspector,"",Vector2(14,84),Vector2(282,44),14,Color("e0dbbf"))
-	enemy_reward = _label(enemy_inspector,"",Vector2(14,132),Vector2(282,22),14,Color("cdb47e"))
+	enemy_threat = _label(enemy_inspector,"",Vector2(14,84),Vector2(220,44),14,Color("e0dbbf"))
+	enemy_reward = _label(enemy_inspector,"",Vector2(14,132),Vector2(220,22),14,Color("cdb47e"))
+	var portrait_frame: Panel = _panel(enemy_inspector,Rect2(241,84,55,70))
+	var portrait_style := StyleBoxFlat.new()
+	portrait_style.bg_color = Color("102721");portrait_style.border_color = Color("425d4f")
+	portrait_style.set_border_width_all(1);portrait_style.set_corner_radius_all(6)
+	portrait_frame.add_theme_stylebox_override("panel",portrait_style)
+	enemy_portrait = _picture(portrait_frame,Rect2(4,4,47,62))
 	enemy_status = _label(enemy_inspector,"",Vector2(14,160),Vector2(282,18),12,Color("aabbb0"))
 	enemy_entry = _label(enemy_inspector,"",Vector2(14,160),Vector2(282,18),12,Color("cdb47e"))
 	enemy_entry.visible = false
@@ -1975,6 +1982,8 @@ func _update_enemy_inspector() -> void:
 		enemy_inspector.visible = true
 		enemy_prompt.visible = false
 		enemy_name.text = Model.Enemies.for_profile(enemy.type,model.faction).name + (" · BOSS" if enemy.type == 7 else " · CHAMPION" if enemy.get("champion",false) else "")
+		enemy_portrait.texture = _forecast_portrait(enemy.type)
+		enemy_portrait.modulate = MapView.EnemyArt.placeholder_tint(Model.Enemies.for_profile(enemy.type,model.faction).id)
 		enemy_health.text = _enemy_health_text(enemy)
 		enemy_health_bar.max_value = enemy.max_hp
 		enemy_health_bar.value = enemy.hp

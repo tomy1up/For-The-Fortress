@@ -152,7 +152,7 @@ func _ready() -> void:
 	for index in range(Catalogue.DIFFICULTY_NAMES.size()):
 		var tab: Button = button_at(Catalogue.DIFFICULTY_NAMES[index],Rect2(454+index*123,24,116,34),_difficulty.bind(index))
 		tab.add_theme_font_size_override("font_size",14);difficulty_buttons.append(tab)
-		difficulty_icons.append(picture(tab,DIFFICULTY_ICONS[index],Vector2(10,9)))
+		difficulty_icons.append(picture(tab,DIFFICULTY_ICONS[index],Vector2(6,9))) # 4 px à gauche (v0.282, lot Codex 60f79dff) : le laurier frôlait le libellé
 		difficulty_states.append(picture(tab,LOCK_ICON,Vector2(96,10)))
 		difficulty_marks.append(stripe(tab,Rect2(10,30,96,2),DIFFICULTY_ACCENTS[index]))
 	progress_label = label_at(self,"",Rect2(32,68,830,28),16,Color("aabeb0"))

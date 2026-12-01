@@ -45,7 +45,7 @@ func verify_sheets() -> void:
 		check(not spec.is_empty() and int(spec.animations.death.frames) == item[1] and is_equal_approx(float(spec.animations.death.duration),item[2]),"Effet %s" % item[0])
 	var burrow: Dictionary = Library.spec_for(View.BURROW_EFFECT_ID)
 	check(not burrow.is_empty() and burrow.animations.warning.mode == "progress" and burrow.animations.walk.mode == "distance" and float(burrow.animations.walk.stride) == 16.0 and burrow.animations.rise.mode == "event","Passage sous terre : entrée, monticule, sortie")
-	check(not Library.has_animation("effect.crab_elimination","death") and not Library.has_animation("effect.updraft","warning"),"Lots non validés absents (élimination du Crabe, Courants ascendants)")
+	check(Library.has_animation("effect.crab_elimination","death") and Library.has_animation("effect.updraft","warning"),"Élimination du Crabe et Courants ascendants intégrés en v0.282")
 
 func verify_static_poses() -> void:
 	check(Art.PLACEHOLDER_TINTS.is_empty(),"Plus aucune silhouette provisoire teintée")
@@ -134,7 +134,7 @@ func verify_eliminations() -> void:
 	for item in [[15,0.07,0.0,16.0,false],[16,0.13,0.35,24.0,true],[17,0.18,0.35,26.0,false]]:
 		var sheet: Dictionary = View.elimination_sheet(item[0])
 		check(not sheet.is_empty() and float(sheet.fade) == item[1] and float(sheet.collapse) == item[2] and float(sheet.distance) == item[3] and is_equal_approx(float(sheet.time),0.065) and bool(sheet.oriented) == item[4],"Élimination du profil %d : réglages de la fiche" % item[0])
-	check(View.elimination_sheet(18).is_empty() and View.elimination_sheet(13).is_empty() and View.elimination_sheet(1).is_empty(),"Crabe (non validé), Bouquetin et ennemis ordinaires : rendu inchangé")
+	check(View.elimination_sheet(13).is_empty() and View.elimination_sheet(1).is_empty(),"Bouquetin et ennemis ordinaires : rendu inchangé")
 	var puffs: Array[Dictionary] = []
 	View.merge_glint(puffs,Vector2(100,100),0.02,16.0,0.065,-1.0);View.merge_glint(puffs,Vector2(110,100),0.05,16.0,0.065);View.merge_glint(puffs,Vector2(130,100),0.05,16.0,0.065)
 	check(puffs.size() == 2 and int(puffs[0].count) == 2 and float(puffs[0].side) == -1.0 and puffs[0].point == Vector2(105,100),"Éliminations proches regroupées, la plus éloignée à part")

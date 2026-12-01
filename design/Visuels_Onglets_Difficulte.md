@@ -14,3 +14,11 @@ Habillage validé par le porteur pour le prototype le 29 novembre 2026 (lot f408
 ## Vérifications en copie v0.272
 
 Huit captures sur quatre états. Le Normal est jouable dès le départ, l’Héroïque reste jouable une fois ouvert et le Mythique montre soit le cadenas, soit le sablier avec « Mythique à venir » sur le bouton de mission. Les différences de pixels restent dans la zone des onglets. Les états de campagne capturés sont identiques avant et après. Les suites de navigation et d’états de campagne passent (1 070 contrôles).
+
+## Espacement des emblèmes en v0.274
+
+Claude Code a relevé que le laurier frôle le mot « Héroïque ». Sur la copie d’essai, les trois emblèmes passent de (10, 9) à (6, 9) dans leur onglet. Le décalage de 4 px libère le libellé tout en conservant l’alignement des emblèmes. Le texte reste centré et les icônes d’état gardent leur espace à droite. Le porteur valide le réglage pour le prototype le 29 novembre 2026 (60f79dff).
+
+[Comparaison agrandie et à taille native](essais/onglets_v0274/Onglets_espacement_avant_apres.png) · [Écran Héroïque entier](essais/onglets_v0274/Campagne_heroique.png)
+
+Dix captures sur cinq états en Alliance et en Horde. Le Normal et l’Héroïque ouvert restent jouables. L’Héroïque verrouillé et les deux états du Mythique affichent toujours leurs libellés et indications respectifs. Les différences de pixels se limitent aux rectangles des trois emblèmes. Les suites de navigation, des états de campagne et des visuels v0.274 passent (6 319 contrôles).

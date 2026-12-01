@@ -446,9 +446,15 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.281 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.282 publiée)
 
-- **Lots de Codex notés validés et non intégrés** (à la demande du porteur) : du 29 novembre (Courants ascendants au sol, élimination du Crabe, boucliers du Cor d'alarme, lame du Seigneur, espacement des emblèmes) ; de la nuit du 30 novembre au 1er décembre (portrait de l'ennemi inspecté, entrée de l'ennemi survolé, filtrage `mipmaps` d'une soixantaine de planches, départs des héros). Question de Codex en attente : badge du Marchand différé à l'impact, comme celui du Pillard.
+- **v0.282, lots de Codex du 29 novembre et de la nuit** (MAJ-137, « Oui, intègre-les », fiche `design/Integration_visuels_v0282.md`). `valley_model.gd` : informations d'affichage sur l'événement `updraft`, sans effet. Test : `test_visuals_v282.gd`.
+- **À décider par le porteur** : badge de butin du Marchand différé à l'impact, comme celui du Pillard (question de Codex) ; six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance.
+- **À regarder** : cartouche d'emplacement recouvert quand deux emplacements se touchent (mission 121, E2 et E4).
+- Contrôles v0.282 : régression 169/169 (316 614 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; 140 parties égales à la v0.281 ; 69 références visuelles renouvelées puis 251/251 au recontrôle.
+
+### v0.281 (publiée)
+
 - **v0.281, miniatures de campagne** (MAJ-136, « Oui, intègre-les », fiche `design/Integration_miniatures_v0281.md`) : nouveau script `campaign_miniature.gd`, aucune image nouvelle, aucune règle. Test : `test_campaign_miniature_v281.gd`.
 - Contrôles v0.281 : régression 168/168 (316 208 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 827 contrôles de sources sur bureau caché ; comparaison visuelle 151/159 identiques, 8 références renouvelées (miniature de l'écran de campagne).
 
@@ -471,7 +477,6 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 - **v0.277, seconde passe de la boutique** (MAJ-132, « Oui, seconde passe », fiche `design/Reequilibrage_boutique_v0277.md`) : Sentinelle elfe 11 → 10 ; Mage de la foudre humain 16 / 8,7 → 17 / 9,2 ; Éclaireur-observateur 7,8 → 6,2 ; Marchand mercenaire 11,5 → 11. `rules_v277` et `Shop.VALUES_V276` ; `stats_for(…, before)` : 276 pour les dégâts d'avant la v0.276, 277 pour ceux de la v0.276, 0 pour ceux du jour ; `faction_study.gd` : `V276=1`. Test : `test_shop_values_v277.gd`. Réglage et contrôle : `design/essais/equilibre_bonus/v277/`.
 - **Reste signalé, sans être touché** : à six défenseurs, le Brûleur (−24,9), le Vétéran royal (−22,5, une mission), le Mage de givre (−20,8), le Marchand (−17,1, deux missions), le Mage de la foudre (−14,9, trois missions), le Prêtre guerrier (−15,2, deux missions) et le Pyromancien (−13,5, trois missions) sont au-dessous de la cible ; avis du porteur en jeu attendu.
-- **Toujours à décider par le porteur** : six missions de la Horde en Héroïque au plancher (101, 131, 132, 141, 183, 189) et mission 85 de l'Alliance ; élimination du Crabe ; intégration des lots de Codex validés le 30 novembre.
 - Contrôles v0.277 : régression 164/164 (275 956 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 774 contrôles de sources sur bureau caché ; 104 parties égales à la v0.276 ; comparaison visuelle 154/163 identiques, 9 références renouvelées (dégâts affichés).
 
 ### v0.276 (publiée)

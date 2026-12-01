@@ -64,7 +64,7 @@ func verify_sheets() -> void:
 	check(Library.validation_error(bad,"defender.horde.warlord") != "","Le cri est un événement")
 	bad = spec.duplicate(true);bad.animations.cry.duration = 3.5
 	check(Library.validation_error(bad,"defender.horde.warlord") != "","Le cri dure 3 s au plus")
-	check(not Library.has_animation("effect.crab_elimination","death") and not Library.has_animation("effect.updraft","warning"),"Lots non validés absents (élimination du Crabe, Courants ascendants)")
+	check(Library.has_animation("effect.crab_elimination","death") and Library.has_animation("effect.updraft","warning"),"Élimination du Crabe et Courants ascendants intégrés en v0.282")
 
 func verify_strike() -> void:
 	check(is_equal_approx(View.launch_delay({"type":49}),0.808) and View.projectile_flight(49) == 0.20 and View.projectile_flight(48) == 0.17 and View.projectile_flight(45) == View.PROJECTILE_FLIGHT,"Étincelle : départ à 0,808 s, vol de 0,20 s ; autres vols inchangés")

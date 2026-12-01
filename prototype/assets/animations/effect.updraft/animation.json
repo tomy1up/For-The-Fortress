@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "effect.updraft",
+  "foot": [
+    56,
+    62
+  ],
+  "display_height": 88,
+  "animations": {
+    "warning": {
+      "file": "warning.png",
+      "frames": 28,
+      "frame_size": [
+        112,
+        88
+      ],
+      "mode": "progress"
+    },
+    "spawn": {
+      "file": "launch.png",
+      "frames": 18,
+      "frame_size": [
+        112,
+        88
+      ],
+      "mode": "event",
+      "duration": 0.3
+    },
+    "hurt": {
+      "file": "wind.png",
+      "frames": 16,
+      "frame_size": [
+        112,
+        88
+      ],
+      "mode": "event",
+      "duration": 0.34
+    },
+    "death": {
+      "file": "land.png",
+      "frames": 14,
+      "frame_size": [
+        112,
+        88
+      ],
+      "mode": "event",
+      "duration": 0.24
+    }
+  }
+}

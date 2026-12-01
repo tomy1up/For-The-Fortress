@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.282**. Visuels de Codex : Courants ascendants au sol, élimination du Crabe, boucliers du Cor d'alarme dans les groupes, portrait et entrée de l'ennemi inspecté, lame du Seigneur de guerre, et contours adoucis pour 22 unités. Les règles ne changent pas. [Notes](design/essais/v0282_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.282).
+
 **Prototype v0.281**. Miniatures de campagne de Codex sur les 200 missions : décor du plateau par biome, rivière et pont du Gué, tronçons inondés, îles suspendues, entrées numérotées et forteresse de la faction jouée. Les règles ne changent pas. [Notes](design/essais/v0281_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.281).
 
 **Prototype v0.280**. Visuels de Codex en combat : ennemi survolé, Tortue gardienne, emplacements, portée sur la route, synergies, perte de PV, annonces et prévision de vague, boss, Vétérans, bilan, vitesse et pictogrammes d'affixe ; la prévision montre enfin le cinquième groupe. Les règles ne changent pas. [Notes](design/essais/v0280_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.280).

@@ -22,3 +22,13 @@ Proposition du 24 novembre 2026 sur la v0.248 pour les missions 81 à 100. Un pi
 ## Contrôles
 
 159 captures v0.248 sur les missions 81, 84, 92 et 94, Alliance et Horde. Deux impulsions contrôlées, à 15 et 30 s. En mission 92 Horde, sept ennemis ont simultanément leur réserve à 15,14 s, dont deux à 15,6 px d’écart. Deux boucliers sont encore présents après disparition du bandeau à 17,2 s. Des ruptures ont été observées sous des tirs des défenseurs sur les quatre missions. Validateur à zéro problème sur 70 dossiers. Bibliothèque d’animations, affixes de biome et bandeaux passent, soit 6 669 contrôles ciblés. Branchement essayé dans une copie isolée. Le porteur valide le premier jet et demande d’affiner ensuite la lisibilité des boucliers. Intégration à effectuer par Claude Code.
+
+## Boucliers dans les groupes en v0.274
+
+Réglage validé par le porteur pour le prototype le 29 novembre 2026 (66592895). Quand les ennemis se rapprochent, l’enveloppe dorée s’efface progressivement au profit d’un petit écu qui signale la protection à côté d’une barre plus courte. Le reste de la silhouette est plus lisible. Deux ennemis dont les jauges coïncident exactement peuvent encore se masquer.
+
+[Avant-après en combat à taille native et agrandi](essais/alarme_compact_v0274/Boucliers_en_groupe_avant_apres.png)
+
+Pour reproduire l’essai, interpoler progressivement la transition sur la distance projetée du voisin le plus proche. Le repère compact est invisible à 34 px et entièrement visible à 21 px. À la fin de la transition, l’enveloppe conserve 22 % de son opacité déjà atténuée par le groupe. La barre dorée habituelle s’efface dans la même transition. Dessiner l’écu de 8 × 8 px et la réserve de 13 × 1 px sur un fond brun sombre après les silhouettes, avant les impacts. Par rapport au coin supérieur gauche des PV, l’écu commence en (1, −8) et la réserve en (10, −4). Garder au moins un pixel de réserve tant que le bouclier est positif. Les formats du Cor d’alarme, les éclats d’application et de rupture, et les valeurs de protection restent ceux de la v0.274.
+
+126 captures sur une copie de la v0.274. Missions 92 en Horde, 94 en Alliance et 92 en Alliance Héroïque, avec tirage de vague fixé pour la comparaison. Au plus serré, les centres des silhouettes coïncident. Les positions, les réserves et les événements de rupture sont identiques dans chaque paire d’essais. Le validateur signale zéro problème sur 88 dossiers. Les suites des animations, des affixes et des rappels héroïques passent, soit 3 864 contrôles ciblés.
