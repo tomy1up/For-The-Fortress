@@ -53,7 +53,7 @@ func verify_validation() -> void:
 func verify_texts() -> void:
 	var model := misty()
 	check(model.affix_description() == "Brume marine · or d'élimination −30 % pendant 6 s toutes les 22 s","Description courte de l'affixe")
-	check(model.affix_tooltip().contains("22 s") and model.affix_tooltip().contains("30 %") and model.affix_tooltip().contains("6 s") and model.affix_tooltip().contains("3 s") and model.affix_tooltip().contains("Réglage d’essai"),"Info-bulle d'essai complète")
+	check(model.affix_tooltip().contains("22 s") and model.affix_tooltip().contains("30 %") and model.affix_tooltip().contains("6 s") and model.affix_tooltip().contains("3 s") and not model.affix_tooltip().contains("essai"),"Info-bulle d'essai complète")
 	var plain := Model.new(true)
 	check(not plain.mist_enabled() and plain.mist_status().is_empty() and not plain.mist_active_now() and plain.kill_reward(7) == 7,"Sans affixe, aucune brume ni réduction d'or")
 

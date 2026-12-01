@@ -545,11 +545,11 @@ func affix_tooltip() -> String:
 func affix_rule(affix: Dictionary) -> String:
 	if Campaign.BIOME_AFFIX_IDS.has(str(affix.get("id",""))): return Campaign.biome_affix_rule(affix)
 	match affix.get("id",""):
-		"headwinds": return "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme. Réglage d’essai."
-		"seamist": return "Toutes les %d s de combat, une brume marine réduit de %d %% l'or gagné par élimination pendant %d s (arrondi à l'entier le plus proche, au moins 1 or). Elle est annoncée %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.gold_percent),int(affix.duration),int(affix.warning)]
-		"rockfall": return ("Toutes les %d s de combat, un éboulement bloque l'entrée pendant %d s : les ennemis attendent, puis sortent groupés. Il est signalé %d s avant. Réglage d’essai." if routes.size() < 2 else "Toutes les %d s de combat, un éboulement bloque une entrée pendant %d s : les ennemis qui devaient y apparaître passent par l'entrée suivante. L'entrée touchée est signalée %d s avant. Réglage d’essai.") % [int(affix.interval),int(affix.duration),int(affix.warning)]
-		"sandstorm": return "Toutes les %d s de combat, une rafale de sable réduit de %d %% la portée de tous les défenseurs pendant %d s. Elle est annoncée %d s avant. Réglage d’essai." % [int(affix.interval),int(affix.range_percent),int(affix.duration),int(affix.warning)]
-		"eruptions": return "Toutes les %d s de combat, un défenseur choisi au hasard parmi ceux en place est désactivé pendant %d s : il ne tire plus. Son emplacement est signalé %d s avant. Les dégâts périodiques déjà appliqués continuent. Réglage d’essai." % [int(affix.interval),int(affix.duration),int(affix.warning)]
+		"headwinds": return "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme."
+		"seamist": return "Toutes les %d s de combat, une brume marine réduit de %d %% l'or gagné par élimination pendant %d s (arrondi à l'entier le plus proche, au moins 1 or). Elle est annoncée %d s avant." % [int(affix.interval),int(affix.gold_percent),int(affix.duration),int(affix.warning)]
+		"rockfall": return ("Toutes les %d s de combat, un éboulement bloque l'entrée pendant %d s : les ennemis attendent, puis sortent groupés. Il est signalé %d s avant." if routes.size() < 2 else "Toutes les %d s de combat, un éboulement bloque une entrée pendant %d s : les ennemis qui devaient y apparaître passent par l'entrée suivante. L'entrée touchée est signalée %d s avant.") % [int(affix.interval),int(affix.duration),int(affix.warning)]
+		"sandstorm": return "Toutes les %d s de combat, une rafale de sable réduit de %d %% la portée de tous les défenseurs pendant %d s. Elle est annoncée %d s avant." % [int(affix.interval),int(affix.range_percent),int(affix.duration),int(affix.warning)]
+		"eruptions": return "Toutes les %d s de combat, un défenseur choisi au hasard parmi ceux en place est désactivé pendant %d s : il ne tire plus. Son emplacement est signalé %d s avant. Les dégâts périodiques déjà appliqués continuent." % [int(affix.interval),int(affix.duration),int(affix.warning)]
 	return ""
 
 ## Affixes de biome de la v0.245 : Crue, Vapeurs toxiques, Cor d'alarme, Courants ascendants, Drain d'âmes. Fonctions du seul temps de combat,
@@ -1765,7 +1765,7 @@ func start() -> bool:
 	for slot in range(defenders.size()):
 		var unit: Dictionary = defenders[slot]
 		if not unit.is_empty(): army.append({"slot":slot,"type":unit.type,"level":unit.level,"branch":unit.branch,"paid":unit.paid,"instance_id":unit.instance_id})
-	_wave_record = {"wave":wave,"hp_before":fortress_hp,"max_hp":max_hp,"income_before":total_income,"army":army,"bonuses":bonuses.duplicate(),"planned":spawn_schedule.size()}
+	_wave_record = {"wave":wave,"hp_before":fortress_hp,"max_hp":max_hp,"income_before":total_income,"army":army,"bonuses":bonuses.duplicate(),"planned":spawn_schedule.size(),"damage_taken":0}
 	_wave_record["performance"] = Metrics.create(army)
 	_hold_spawns_for_rockfall()
 	phase = "combat"
@@ -2040,6 +2040,8 @@ func _resolve_instant() -> void:
 			survivors.append(enemy)
 	enemies = survivors
 	_purge_curses()
+	# PV perdus au combat (v0.291) : relevé pour le bilan, sans les soins de la vague que compte l'écart `hp_lost`.
+	if not _wave_record.is_empty(): _wave_record.damage_taken = int(_wave_record.get("damage_taken",0))+mini(fortress_hp,arrival_damage)
 	fortress_hp = maxi(0, fortress_hp - arrival_damage)
 	if fortress_hp == 0 and B_LASTSTAND in bonuses and not last_stand_used:
 		# Dernier souffle (R-53) : une fois par partie, la forteresse reste debout à 1 PV et regagne 10 PV.

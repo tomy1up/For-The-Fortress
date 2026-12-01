@@ -83,6 +83,9 @@ func _process(delta: float) -> void:
 	_track_double_arms()
 	_play_sounds()
 	if _sheet_animation_running(): queue_redraw()
+	if slot_numbers_remaining > 0.0:
+		slot_numbers_remaining = maxf(0.0,slot_numbers_remaining-maxf(0.0,delta))
+		queue_redraw()
 	royal_hurt_age = minf(2.0,royal_hurt_age+maxf(0.0,delta))
 	royal_rally_age = minf(2.0,royal_rally_age+maxf(0.0,delta))
 	if not frozen_ambient: flag_phase = fmod(flag_phase+maxf(0.0,delta),TAU)
@@ -1605,6 +1608,33 @@ func _draw_synergy_links(candidate: Dictionary = {}) -> void:
 		var color := Color("8bd5e6") if planned else Color("8cbde0") if link.specialised else Color("e1bb70")
 		_draw_synergy_link(start,finish,color,planned)
 
+## Cases où recruter un partenaire de proximité (v0.290, maquette 62a48555 de Codex, intégration demandée par le porteur le 1er décembre 2026 : « Oui, intègre-le ») : familles que le
+## défenseur sélectionné attend encore et cases libres à cinq cases au plus, selon la mesure du modèle. Vide hors des achats, pendant un aperçu, ou s'il ne manque rien. Le prix et les limites
+## de recrutement restent indiqués au moment du choix d'une recrue.
+static func missing_proximity(model, slot: int) -> Dictionary:
+	if model == null or not model.synergies_enabled or not model.can_build() or slot < 0 or slot >= model.defenders.size(): return {}
+	var unit: Dictionary = model.defenders[slot]
+	if unit.is_empty(): return {}
+	var families: Array[int] = []
+	for rule in Model.Campaign.PROXIMITY:
+		var side: int = rule.types.find(Model.family(unit.type))
+		if side >= 0 and model.synergy_partners(slot,rule).is_empty(): families.append(int(rule.types[1-side]))
+	var places: Array[int] = []
+	for other in range(model.slots.size()):
+		if model.defenders[other].is_empty() and model.slots[slot].distance_squared_to(model.slots[other]) <= 25.0: places.append(other)
+	return {} if families.is_empty() or places.is_empty() else {"families":families,"slots":places}
+
+func open_synergy_slots() -> Array:
+	if not preview_synergy_unit.is_empty() or not purchase_preview.is_empty() or not upgrade_preview.is_empty(): return []
+	return missing_proximity(model,selected).get("slots",[])
+
+## Maillon cyan à plat sur la case : deux anneaux de 4 px de rayon, décalés.
+const OPEN_SLOT_COLOR := Color("8bd5e6")
+func _draw_open_synergy_slot(center: Vector2) -> void:
+	for offset in [Vector2(-3.5,1.0),Vector2(3.5,-1.0)]:
+		draw_circle(center+offset,4.0,SYNERGY_INK,true,-1,true)
+		draw_circle(center+offset,4.0,OPEN_SLOT_COLOR,false,1.2,true)
+
 ## Lien de synergie (v0.280, dessin de Codex validé) : filet sombre sous un trait plein (actif) ou en tirets (prévu), losange au milieu, disque cerclé chez le partenaire.
 func _draw_synergy_link(start: Vector2, finish: Vector2, color: Color, planned: bool) -> void:
 	var length: float = start.distance_to(finish)
@@ -1645,6 +1675,30 @@ func _draw_slot_selection(center: Vector2) -> void:
 	for corner in slot_corners(center):
 		draw_polyline(corner,SLOT_INK,5.5,true)
 		draw_polyline(corner,SLOT_ACCENT,2.75,true)
+
+## Numéros des emplacements (v0.291, revue de lisibilité) : deux secondes et demie après une touche 1 à 6, au bas de chaque losange et au-dessus des unités. Le plateau se lit sans eux le reste
+## du temps. Habillage de prototype à confirmer.
+const SLOT_NUMBER_SECONDS := 2.5
+const SLOT_NUMBER_FADE := 0.4
+const SLOT_NUMBER_RADIUS := 8.0
+const SLOT_NUMBER_DROP := 13.0
+const SLOT_NUMBER_COLORS: Array[Color] = [Color("e0e7db"),SLOT_ACCENT] # autre emplacement, emplacement sélectionné
+var slot_numbers_remaining: float = 0.0
+
+func show_slot_numbers() -> void:
+	slot_numbers_remaining = SLOT_NUMBER_SECONDS
+	queue_redraw()
+
+func _draw_slot_numbers() -> void:
+	if slot_numbers_remaining <= 0.0: return
+	var alpha: float = clampf(slot_numbers_remaining/SLOT_NUMBER_FADE,0.0,1.0)
+	for index in range(_map_slots().size()):
+		var center: Vector2 = project(_map_slots()[index])+Vector2(0.0,SLOT_NUMBER_DROP)
+		var accent := Color(SLOT_NUMBER_COLORS[int(selected == index)],alpha)
+		draw_circle(center,SLOT_NUMBER_RADIUS,accent,true,-1,true)
+		draw_circle(center,SLOT_NUMBER_RADIUS-1.4,Color(SLOT_INK,alpha),true,-1,true)
+		var width: float = font.get_string_size(str(index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+		draw_string(font,center+Vector2(-width*0.5,4.5),str(index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,12,accent)
 
 ## Portée sur la route (v0.280, dessin de Codex validé) : filet sombre de 7 px et trait coloré de 3,5 px, découpés par l'anneau de portée là où la route le traverse.
 const RANGE_ROAD_INK := Color("233734")
@@ -1946,11 +2000,13 @@ func _draw() -> void:
 		draw_polyline(ring, Color(0.8, 0.85, 0.5, 0.35), 1.5, true)
 		if preview.is_empty(): _draw_covered_routes(_map_slots()[selected],shown_range,false)
 		if preview.is_empty(): _draw_synergy_links()
+	var open_slots: Array = open_synergy_slots()
 	for index in range(_map_slots().size()):
 		var center: Vector2 = project(_map_slots()[index])
 		var diamond := PackedVector2Array([center + Vector2(-26, 0), center + Vector2(0, -13), center + Vector2(26, 0), center + Vector2(0, 13)])
 		draw_colored_polygon(diamond, SLOT_FILL)
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
+		if index in open_slots: _draw_open_synergy_slot(center)
 		if selected == index: _draw_slot_selection(center)
 	_draw_fortress_yard(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()
@@ -1962,7 +2018,6 @@ func _draw() -> void:
 		if index in highlighted_entries:
 			draw_arc(entrance, 9.0, 0.0, TAU, 24, entry_color(index), 2.0, true)
 		draw_circle(entrance,5,Color("debd7f") if screen_routes.size()==1 else entry_color(index))
-		if screen_routes.size()==1: draw_string(font,entrance+Vector2(-48,-20),"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("a7b8aa"))
 	if model != null:
 		var protection_positions: Dictionary = {}
 		for enemy in model.enemies:
@@ -1993,6 +2048,8 @@ func _draw() -> void:
 	_inspected_bar = Vector2.INF
 	_guardian_bar = Vector2.INF
 	for item in _stage: item.draw.call()
+	_draw_board_captions(screen_routes)
+	_draw_slot_numbers()
 	if model != null:
 		for badge in _compact_shields: _draw_compact_shield(badge.at,badge.enemy,float(badge.fade))
 		_draw_inspection_marks(_inspected_bar,_guardian_bar)
@@ -2572,7 +2629,7 @@ func _draw_sheet_defender(center: Vector2, id: String, spec: Dictionary, pose: D
 	var side: float = float(pose.get("direction",1.0))*SheetAnimations.base_facing(spec)
 	draw_set_transform(center,0.0,Vector2(side,1.0))
 	var age: float = float(pose.get("attack_age" if state.begins_with("attack") else state+"_age",0.0))
-	var cycle: float = SheetAnimations.phase(anim,0.0,float(pose.get("guard_age",Time.get_ticks_msec()/1000.0)),age)
+	var cycle: float = SheetAnimations.phase(anim,0.0,float(pose.get("guard_age",_ambient_clock())),age)
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
 	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region)
 	draw_set_transform(Vector2.ZERO)
@@ -2682,14 +2739,23 @@ static func fortress_condition(hp: int, maximum: int) -> int:
 static func fortress_caption(condition: int) -> String:
 	return ["FORTERESSE","FORTERESSE · ENDOMMAGÉE","FORTERESSE · EN DANGER","FORTERESSE DÉTRUITE"][clampi(condition,0,3)]
 
-## Cour et libellé de la forteresse : à plat, sous les volumes.
-func _draw_fortress_yard(anchor: Vector2) -> void:
-	var center: Vector2 = fortress_center(anchor)
+## Libellés du plateau, au-dessus des unités (v0.288, décision du porteur du 1er décembre 2026 : « Oui, passe-les ») : « ENTRÉE » des cartes à une seule route et état de la forteresse.
+## Les repères de combat (écus, inspection, vol d'or, bandeaux) restent par-dessus.
+func _draw_board_captions(entrances: Array[PackedVector2Array]) -> void:
+	if entrances.size() == 1:
+		var at: Vector2 = entrances[0][0]+Vector2(-48,-20)
+		draw_string_outline(font,at,"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,3,Color("0b1512d9")) # liseré sombre : le mot reste lisible sur un grand ennemi (habillage de prototype à confirmer)
+		draw_string(font,at,"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("a7b8aa"))
+	var center: Vector2 = fortress_center(project(_map_path()[-1]))
 	var condition: int = fortress_condition(model.fortress_hp,model.max_hp) if model != null else 0
-	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
 	var caption: String = fortress_caption(condition)
 	var width: float = font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
 	draw_string(font,center+Vector2(-width/2,34),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("ed9989") if condition >= 2 else Color("d7bd83") if condition == 1 else INK)
+
+## Cour de la forteresse : à plat, sous les volumes.
+func _draw_fortress_yard(anchor: Vector2) -> void:
+	var center: Vector2 = fortress_center(anchor)
+	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
 
 ## Bâtiment, dégâts, souverain et drapeau, à l'appui du bâtiment (`fortress_center`).
 func _draw_fortress(anchor: Vector2) -> void:
@@ -3776,6 +3842,27 @@ func _stage_eruption() -> void:
 	var depth: float = project(_map_slots()[status.slot]).y
 	_at(depth,STAGE_BEHIND,"eruption_warning",_draw_eruption_warning)
 	_at(depth,STAGE_ABOVE,"eruption",_draw_eruption)
+	_at(depth,STAGE_ABOVE,"eruption_badge",_draw_eruption_badge.bind(project(_map_slots()[status.slot]),int(model.defenders[status.slot].type),str(status.state)))
+
+## Repère des Éruptions au-dessus du défenseur visé (v0.289, maquette ffe021e3 de Codex, intégration demandée par le porteur le 1er décembre 2026 : « Oui, intègre-le ») : pictogramme
+## de la phase dans un médaillon, orange pendant l'annonce et rouge pendant l'arrêt, à 14 px au-dessus du haut de la pose fixe (hauteur stable pendant les gestes). Même profondeur que le
+## défenseur, après ses cendres. Remplace le numéro d'emplacement du bandeau, qui ne se lit plus sur le plateau depuis la v0.286.
+const ERUPTION_BADGE_RADIUS := 11.0
+const ERUPTION_BADGE_ICON := 18.0
+const ERUPTION_BADGE_LIFT := 14.0
+const ERUPTION_BADGE_FILL := Color(0.07,0.09,0.08,0.96)
+const ERUPTION_BADGE_COLORS: Dictionary = {"warning":Color(1.0,0.62,0.16),"active":Color(0.95,0.32,0.26)}
+
+static func eruption_badge_center(point: Vector2, type: int) -> Vector2:
+	return point+Vector2(0.0,defender_art(type).destination(type).position.y-ERUPTION_BADGE_LIFT)
+
+func _draw_eruption_badge(point: Vector2, type: int, state: String) -> void:
+	var center: Vector2 = eruption_badge_center(point,type)
+	var accent: Color = ERUPTION_BADGE_COLORS[state]
+	draw_colored_polygon(PackedVector2Array([center+Vector2(-3.5,ERUPTION_BADGE_RADIUS-1.5),center+Vector2(3.5,ERUPTION_BADGE_RADIUS-1.5),center+Vector2(0.0,ERUPTION_BADGE_RADIUS+3.0)]),accent)
+	draw_circle(center,ERUPTION_BADGE_RADIUS,accent,true,-1,true)
+	draw_circle(center,ERUPTION_BADGE_RADIUS-1.6,ERUPTION_BADGE_FILL,true,-1,true)
+	draw_texture_rect(affix_icon({"id":"eruptions","state":state}),Rect2(center-Vector2.ONE*ERUPTION_BADGE_ICON*0.5,Vector2.ONE*ERUPTION_BADGE_ICON),false)
 
 func _draw_eruption_warning() -> void:
 	if model == null or not model.eruption_enabled() or not _eruption_warning_sheet(): return
@@ -3921,8 +4008,7 @@ static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -
 		"flood","miasma","alarm","updraft","souldrain":
 			status = model.biome_affix_status(id);name = Model.Campaign.BIOME_AFFIX_NAMES[id];effect = Model.Campaign.biome_affix_effect(affix)
 		"eruptions":
-			status = model.eruption_status();name = "Éruption"
-			if not status.is_empty(): effect = "E%d %s" % [int(status.slot)+1,"sera désactivé" if status.state == "warning" else "désactivé"]
+			status = model.eruption_status();name = "Éruption" # le défenseur visé porte le médaillon sur le plateau (v0.289)
 		"sandstorm":
 			status = model.storm_status();name = "Tempête de sable";effect = "portée −%d %%" % int(affix.range_percent)
 		"seamist":
@@ -3942,6 +4028,7 @@ static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -
 	if not warning and not affix.has("duration"): text = name # Impulsion instantanée : pas de durée à afficher.
 	if id == "updraft" and recalled and warning: # forme courte : l'annonce du rappel, plus longue, coupait « case » à droite (v0.280)
 		effect = "bond %d case%s" % [int(affix.get("tiles",1)),"s" if int(affix.get("tiles",1)) > 1 else ""]
+	if id == "eruptions" and not warning: text = "%s · %d s d'arrêt" % [name,int(ceil(remaining))]
 	if not effect.is_empty(): text += " · " + effect
 	return {"text":prefix+text,"state":str(status.state),"fraction":clampf(remaining/phase_length,0.0,1.0) if phase_length > 0.0 else 0.0,"id":id}
 

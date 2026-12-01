@@ -93,7 +93,7 @@ func open(number: int,camp: int,for_difficulty: int=0) -> bool:
 	if definition.get("wave_set_id","")==Model.Eagle.ID:
 		note.text="L'aigle des cimes est un attaquant neutre rapide et fragile (%d PV de base, vitesse %s) qui arrive en groupes serrés à partir de la vague 3."%[int(Model.Eagle.DEFINITION.hp),str(Model.Eagle.DEFINITION.speed).replace(".",",")]
 	if Model.Attackers.valid_set(definition.get("wave_set_id","")):
-		note.text=Model.Attackers.rule_for_set(str(definition.wave_set_id)).replace(" Réglage d’essai.","")
+		note.text=Model.Attackers.rule_for_set(str(definition.wave_set_id))
 	if definition.get("wave_set_id","")==Model.Drowned.ID:
 		note.text="Gueule-de-Vase régénère %d %% de ses PV maximum par seconde dans les tronçons inondés du chemin."%roundi(Model.Drowned.REGEN_PER_SECOND*100.0)
 	show();close_button.grab_focus();return true

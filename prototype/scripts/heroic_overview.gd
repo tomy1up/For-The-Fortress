@@ -125,7 +125,7 @@ func open(number: int, camp: int) -> bool:
 		effect.size = Vector2(568,16) # après la coupe : un texte long élargissait l'étiquette au-delà de la colonne
 		effect.tooltip_text = Campaign.bonus_description(code,camp);effect.mouse_filter = Control.MOUSE_FILTER_PASS
 	var remaining: int = Campaign.HEROIC_COUNT-bonuses.size()
-	note.text = ("%d autre%s bonus héroïque%s à découvrir dans les chapitres suivants. " % [remaining,"s" if remaining > 1 else "","s" if remaining > 1 else ""] if remaining > 0 else "Tous les bonus héroïques sont débloqués. ")+"Réglages de prototype à confirmer."
+	note.text = ("%d autre%s bonus héroïque%s à découvrir dans les chapitres suivants." % [remaining,"s" if remaining > 1 else "","s" if remaining > 1 else ""] if remaining > 0 else "Tous les bonus héroïques sont débloqués.")
 	show();close_button.grab_focus()
 	return true
 

@@ -191,9 +191,9 @@ func verify_screen_and_launch() -> void:
 	var menu = game.campaign_menu
 	menu._difficulty(1)
 	check(menu.chapter == 11 and menu.selected == 0,"Héroïque ouvert sur la mission 101")
-	check(menu.infinite_title.text == "Rappels de l'Héroïque" and menu.infinite_label.text == "Bouquetin des crêtes (Ardoises) · vagues 4, 7, 10\nÉruptions (Terres volcaniques) · décalé de 6 s","Écran de campagne : rappels de la mission 101")
+	check(menu.infinite_title.visible and menu.infinite_label.visible and menu.infinite_title.text == "Rappels de l'Héroïque" and menu.infinite_label.text == "Bouquetin des crêtes (Ardoises) · vagues 4, 7, 10\nÉruptions (Terres volcaniques) · décalé de 6 s","Écran de campagne : rappels de la mission 101")
 	menu._difficulty(0)
-	check(menu.infinite_title.text == "Mode infini" and menu.infinite_label.text.contains("Mode infini"),"Normal : bloc du mode infini")
+	check(not menu.infinite_title.visible and not menu.infinite_label.visible,"Normal : aucun bloc, rien à annoncer (v0.291)")
 	menu._difficulty(1)
 	menu._launch()
 	var model = game.model

@@ -68,6 +68,10 @@ static func performance(model: RefCounted) -> Array[Dictionary]:
 		row["present_at_end"] = int(row.instance_id) in present
 	return rows
 
+## PV perdus au combat pendant une vague (v0.291). Les relevés plus anciens n'ont que l'écart de PV, soins compris.
+static func wave_losses(record: Dictionary) -> int:
+	return int(record.get("damage_taken",record.get("hp_lost",0)))
+
 static func build(model: RefCounted) -> Dictionary:
 	var army: Array = []
 	for slot in range(model.defenders.size()):
@@ -134,7 +138,7 @@ static func markdown(report: Dictionary) -> String:
 	if report.has("meta_ranks"):
 		lines.insert(5,"Talents permanents actifs (rangs par arbre) : "+str(report.meta_ranks)+". Barème de prototype "+("v0.67" if report.meta_ranks.size() == 9 else "v0.68" if report.meta_ranks.size() == 15 else "arbres enrichis")+".")
 	for wave in report.waves:
-		lines.append("| %d | %d | %d | %d | %d | %s |" % [wave.wave,wave.killed,wave.escaped,wave.hp_lost,wave.income,"Défaite" if wave.result == "defeat" else "Terminée"])
+		lines.append("| %d | %d | %d | %d | %d | %s |" % [wave.wave,wave.killed,wave.escaped,wave_losses(wave),wave.income,"Défaite" if wave.result == "defeat" else "Terminée"])
 	if report.has("arrivals_by_entry"):
 		lines.append("\n## Arrivées par entrée\n")
 		lines.append("| Entrée | Ennemis ayant atteint la forteresse |")

@@ -62,8 +62,8 @@ func run_checks() -> void:
 			scene.model.wave=number;scene.model.phase="preparation";scene.model.spawn_schedule=Model.Campaign.schedule(number)
 			var before:=signature(scene.model)
 			scene._update_interface()
-			check(scene.forecast_panel.visible and scene.forecast_note.text.contains("Entrée 1") and scene.forecast_note.text.contains("Entrée 2"),"Répartition visible dans le panneau de préparation")
-			check(scene.forecast_panel.size.y==112+60*scene.forecast_data.groups.size(),"Le panneau réserve une ligne de répartition par groupe")
+			check(scene.forecast_panel.visible and scene.forecast_note.visible == (number == 1) and not scene.forecast_note.text.contains("Entrée"),"Répartition dans les pastilles et sur le plateau, aide de la première vague (v0.291)")
+			check(scene.forecast_panel.size.y==(96 if number==1 else 76)+60*scene.forecast_data.groups.size(),"Le panneau réserve une ligne de répartition par groupe")
 			for index in range(scene.forecast_data.groups.size()):
 				var group: Dictionary = scene.forecast_data.groups[index]
 				var segments: Array[String] = []

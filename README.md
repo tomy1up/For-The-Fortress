@@ -1,5 +1,13 @@
 # For the Fortress!
 
+**Prototype v0.291**. Bilan des pertes corrigé, textes inutiles ou répétés retirés de tous les écrans, numéros des emplacements montrés seulement après une touche 1 à 6. [Notes](design/essais/v0291_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.291).
+
+**Prototype v0.290**. Un maillon marque les cases libres où recruter un partenaire de synergie ; les infobulles ne citent plus les emplacements. [Notes](design/essais/v0290_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.290).
+
+**Prototype v0.289**. Éruptions : un médaillon désigne le défenseur visé, orange à l'annonce et rouge pendant l'arrêt ; le bandeau ne donne plus que le compte à rebours. [Notes](design/essais/v0289_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.289).
+
+**Prototype v0.288**. « ENTRÉE » et « FORTERESSE » sont écrits au-dessus des unités ; rendu seulement. [Notes](design/essais/v0288_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.288).
+
 **Prototype v0.287**. Profondeur du plateau : forteresse, décors, ennemis qui tombent, tirs et effets au sol sont dessinés du plus lointain au plus proche ; rendu seulement. [Notes](design/essais/v0287_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.287).
 
 **Prototype v0.286**. Les étiquettes E1 à E6 sont retirées du plateau ; les losanges, les pointes dorées, les touches 1 à 6 et le numéro de la fiche restent. [Notes](design/essais/v0286_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.286).

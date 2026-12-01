@@ -52,7 +52,7 @@ func verify_validation() -> void:
 func verify_texts() -> void:
 	var model := army_model()
 	check(model.affix_description() == "Éruptions · un défenseur désactivé 5 s toutes les 14 s","Description courte de l'affixe")
-	check(model.affix_tooltip().contains("14 s") and model.affix_tooltip().contains("5 s") and model.affix_tooltip().contains("2 s") and model.affix_tooltip().contains("Réglage d’essai"),"Infobulle de l'affixe")
+	check(model.affix_tooltip().contains("14 s") and model.affix_tooltip().contains("5 s") and model.affix_tooltip().contains("2 s") and not model.affix_tooltip().contains("essai"),"Infobulle de l'affixe")
 	var plain := Model.new(true)
 	check(plain.affix_description() == "" and plain.affix_tooltip() == "" and not plain.eruption_enabled() and plain.eruption_status().is_empty(),"Sans affixe : aucun texte ni éruption")
 	var winds := Model.new(true);winds.configure_combat_affix({"id":"headwinds","cadence_percent":90})

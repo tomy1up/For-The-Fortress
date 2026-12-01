@@ -1157,7 +1157,7 @@ static func allocation_error(ranks: Array, index: int, points: int) -> String:
 		if local not in group: continue
 		for other in group:
 			if other != local and ranks[index_for(tree,other)] > 0: return "L’autre spécialité de cette ligne est déjà choisie."
-	if spent(ranks) >= MAX_POINTS: return "Plafond provisoire de %d points investis atteint." % MAX_POINTS
+	if spent(ranks) >= MAX_POINTS: return "Plafond de %d points investis atteint." % MAX_POINTS
 	if spent(ranks) >= points: return "Aucun point disponible : gagnez de l’XP en réussissant des missions avec cette faction."
 	return ""
 

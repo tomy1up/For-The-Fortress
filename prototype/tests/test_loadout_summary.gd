@@ -27,7 +27,7 @@ func run_checks() -> void:
 			var scene = Main.new();root.add_child(scene);scene.set_process(false)
 			scene.model.meta_ranks = ranks.duplicate();scene._choose_faction(faction)
 			var signature: String = JSON.stringify([Report.build(scene.model),str(scene.model.rng.state)])
-			check(scene.loadout_label.visible and scene.loadout_label.text == ("Aucun talent permanent actif" if data.points == 0 else "Talents actifs · %d points (survol)" % data.points),"Rappel du départ visible avant la première vague")
+			check(scene.loadout_label.visible == (data.points > 0) and scene.loadout_label.text == ("" if data.points == 0 else "Talents actifs · %d points (survol)" % data.points),"Rappel du départ visible avant la première vague")
 			check(scene.loadout_label.get_global_rect().position.x >= scene.boss_panel.get_global_rect().end.x and scene.loadout_label.get_global_rect().end.y <= scene.enemy_inspector.position.y,"Rappel séparé de la jauge de boss et de la fiche ennemie")
 			check(not scene.meta_menu.visible and not scene.choosing_faction,"Rappel consultable sans ouvrir les arbres pendant le parcours")
 			scene._refresh_loadout_label();scene._populate_loadout_summary()

@@ -7,7 +7,7 @@ const View = preload("res://scripts/valley_view.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 const DecorArt = preload("res://scripts/decor_art.gd")
 ## Éléments triés. Les nappes (vapeurs toxiques, volutes du Drain d'âmes), les voiles, les anneaux et les marques au sol n'en font pas partie.
-const KINDS: Array[String] = ["tree","detail","prop","fortress","defender","enemy","ghost","eruption_warning","eruption","rockfall","death","death_effect","golem_burst","volatile","wind","soul","alarm","charge","burst","protection","projectile","impact","bolt","trail","sold"]
+const KINDS: Array[String] = ["tree","detail","prop","fortress","defender","enemy","ghost","eruption_warning","eruption","eruption_badge","rockfall","death","death_effect","golem_burst","volatile","wind","soul","alarm","charge","burst","protection","projectile","impact","bolt","trail","sold"]
 var checks: int = 0
 var failures: int = 0
 var mission: int = 1
@@ -30,7 +30,7 @@ func _process(_delta: float) -> bool:
 	verify_golem()
 	verify_hits()
 	for number in [5,16,71,75,104,113,134,145,164,181]: verify_game(number,number%2)
-	for kind in ["tree","detail","prop","fortress","defender","enemy","death","death_effect","projectile","impact","bolt","trail","eruption_warning","eruption","rockfall","wind","alarm"]: check(seen.has(kind),"Élément rencontré dans les contrôles : %s" % kind)
+	for kind in ["tree","detail","prop","fortress","defender","enemy","death","death_effect","projectile","impact","bolt","trail","eruption_warning","eruption","eruption_badge","rockfall","wind","alarm"]: check(seen.has(kind),"Élément rencontré dans les contrôles : %s" % kind)
 	verify_screen()
 	print("TESTS checks=%d failures=%d" % [checks,failures])
 	quit(0 if failures == 0 else 1)
@@ -123,6 +123,13 @@ func verify_source() -> void:
 	for veil in ["_draw_sandstorm()","_draw_seamist()","_draw_biome_affix()","_draw_headwinds_sheet()","_draw_fortress_yard("]: check(body.find(veil) > 0 and body.find(veil) < marks,"%s à plat, sous les volumes" % veil)
 	for screen in ["_draw_compact_shield(","_draw_inspection_marks(","_draw_thefts()","_draw_affix_banner()"]: check(body.find(screen) > loop,"%s au-dessus du plateau" % screen)
 	for fixed in ["_draw_fortress(","_draw_tree(","_draw_terrain_detail(","_draw_decor_prop","_draw_eliminations","_stage_impact","_draw_eruption","_draw_rockfall","_draw_golem","_draw_volatile","_draw_sold","_draw_defender(","_draw_pillager("]: check(not body.contains(fixed),"Aucune passe fixe : %s" % fixed)
+	# Libellés (v0.288) : au-dessus des volumes, sous les repères de combat ; la cour n'écrit plus rien.
+	var captions: int = body.find("_draw_board_captions(screen_routes)")
+	check(captions > loop and captions < body.find("_draw_compact_shield(") and captions < body.find("_draw_affix_banner()"),"« ENTRÉE » et « FORTERESSE » au-dessus des unités")
+	check(not body.contains("ENTRÉE") and source.count("\"ENTRÉE\"") == 2 and source.count("fortress_caption(condition)") == 1,"Chaque libellé écrit à un seul endroit (liseré et mot pour l'entrée)")
+	var yard: int = source.find("func _draw_fortress_yard")
+	check(not source.substr(yard,source.find("
+func ",yard+10)-yard).contains("draw_string"),"La cour de la forteresse reste un calque à plat")
 	check(not source.contains("draw_circle(Vector2(0,3),10,Color(0,0,0,0.25*_ghost_alpha)"),"L'ombre n'est plus dessinée avec la silhouette")
 
 ## Bond des Courants ascendants : la silhouette monte, la profondeur reste celle de l'appui sur la route.

@@ -42,7 +42,7 @@ func run_checks() -> void:
 		check(scene.wave_notice_title.text == "VAGUE FINALE" and scene.wave_notice_detail.text.contains("Chef de guerre orc" if faction == 0 else "Maréchal de l’Alliance"),"Annonce finale nomme le boss adverse")
 		check(scene.boss_panel.visible and not scene.wave_notice.get_global_rect().intersects(scene.boss_panel.get_global_rect()),"Annonce finale et jauge du boss simultanées sans recouvrement")
 		check(not scene.wave_notice.get_global_rect().intersects(scene.loadout_label.get_global_rect()),"Annonce séparée des talents actifs")
-		check(scene.wave_notice_detail.get_theme_font("font").get_string_size(scene.wave_notice_detail.text,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x <= scene.wave_notice_detail.size.x,"Nom du boss et effectif lisibles sur une ligne")
+		check(scene.wave_notice_detail.get_theme_font("font").get_string_size(scene.wave_notice_detail.text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x <= scene.wave_notice_detail.size.x and scene.wave_notice_detail.position.x >= scene.wave_notice_title.position.x+scene.wave_notice_title.get_theme_font("font").get_string_size(scene.wave_notice_title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x,"Nom du boss et effectif lisibles sur une ligne")
 		scene.model.phase = "defeat";scene._update_interface();check(not scene.wave_notice.visible,"Défaite retire immédiatement l'annonce")
 		scene.free()
 	print("WAVE_NOTICE_TESTS checks=%d failures=%d" % [checks,failures])

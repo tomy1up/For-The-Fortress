@@ -57,7 +57,7 @@ func verify_validation() -> void:
 func verify_texts() -> void:
 	var model := rocky()
 	check(model.affix_description() == "Éboulement · une entrée bloquée 7 s toutes les 18 s","Description courte de l'affixe")
-	check(model.affix_tooltip().contains("18 s") and model.affix_tooltip().contains("7 s") and model.affix_tooltip().contains("3 s") and model.affix_tooltip().contains("entrée suivante") and model.affix_tooltip().contains("Réglage d’essai"),"Info-bulle d'essai complète")
+	check(model.affix_tooltip().contains("18 s") and model.affix_tooltip().contains("7 s") and model.affix_tooltip().contains("3 s") and model.affix_tooltip().contains("entrée suivante") and not model.affix_tooltip().contains("essai"),"Info-bulle d'essai complète")
 	var plain := Model.new(true,Model.Maps.for_id("mine_crystals"))
 	check(plain.affix_description() == "" and not plain.rockfall_enabled() and plain.rockfall_status().is_empty() and plain.rockfall_blocked_route(20.0,1) == "","Sans affixe, rien n'est annoncé ni bloqué")
 

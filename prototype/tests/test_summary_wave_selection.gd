@@ -36,7 +36,7 @@ func run_checks() -> void:
 		check(scene.summary_army_heading.text == "Défense finale" and scene.summary_bonus_heading.text == "Bonus choisis","Les légendes distinguent la composition finale du départ d’une vague")
 		var max_loss: int = 0;var first_max: int = 0
 		for record in scene.model.wave_history:
-			if record.hp_lost > max_loss: max_loss = record.hp_lost;first_max = record.wave
+			if record.damage_taken > max_loss: max_loss = record.damage_taken;first_max = record.wave
 		scene._set_summary_tab(2);scene.summary_loss_button.pressed.emit()
 		if max_loss > 0:
 			check(scene.summary_tab == 0 and scene.summary_selected_wave == first_max,"L’accès aux pertes ouvre la première vague ayant subi la plus forte perte")
@@ -61,7 +61,7 @@ func run_checks() -> void:
 		check(scene.summary_selected_wave == 1 and scene.summary_army[0].text == "Aucun défenseur","Une défense absente est explicitement indiquée")
 		for index in range(2,10): check(scene.summary_rows[index].disabled,"Les vagues non jouées ne sont pas sélectionnables")
 		scene._select_summary_wave(10);check(scene.summary_selected_wave == 1 and signature(scene) == before,"Un relevé manquant ne crée ni contexte fictif ni effet de jeu")
-		for record in scene.model.wave_history: record.hp_lost = 0
+		for record in scene.model.wave_history: record.damage_taken = 0
 		scene._populate_essential_summary();check(scene.summary_loss_button.disabled and scene.summary_loss_button.text == "Aucune perte à examiner","Sans perte le raccourci est désactivé")
 		scene.model.wave_history.clear();scene._populate_essential_summary()
 		check(scene.summary_loss_button.disabled and scene.summary_loss_button.text == "Aucun relevé à examiner","Un relevé absent n’est pas présenté comme une partie sans perte")

@@ -96,7 +96,7 @@ func run_checks() -> void:
 	scene.report_folder = "test"; scene.report_status.text = "test"
 	scene._close_run_summary(); scene._reset()
 	var version: String = str(ProjectSettings.get_setting("application/config/version"))
-	check(scene.get_window().title.ends_with(" · v"+version) and scene.version_label.text.begins_with("Prototype v"+version+" · "),"Version visible après un nouvel essai et concordante avec le rapport")
+	check(scene.get_window().title.ends_with(" · v"+version) and scene.version_label.text == "v"+version,"Version visible après un nouvel essai et concordante avec le rapport")
 	check(scene.report_folder.is_empty() and scene.report_status.text.is_empty() and scene.report_button.text == "Exporter le rapport","Nouvel essai ne réutilise pas le précédent rapport")
 	scene.free()
 	print("RUN_REPORT_TESTS checks=%d failures=%d" % [checks,failures])

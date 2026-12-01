@@ -36,23 +36,23 @@ func verify_map(number: int) -> void:
 		for corner in corners:
 			for point in corner: check(Rect2(center-Vector2(26,4.5),Vector2(52,9)).grow(0.01).has_point(point),"Mission %d, emplacement %d : pointes dans le losange" % [number,slot+1])
 
-## Plus aucun numéro d'emplacement dessiné sur le plateau ; le bandeau d'éruption, hors plateau, garde le sien.
+## Plus aucun numéro d'emplacement dessiné par la vue du plateau, bandeau d'éruption compris (v0.289).
 func verify_source() -> void:
 	var source: String = FileAccess.get_file_as_string("res://scripts/valley_view.gd")
-	check(source.count("\"E%d") == 1 and source.contains("effect = \"E%d %s\""),"Aucun numéro d'emplacement dessiné sur le plateau")
+	check(source.count("\"E%d") == 0,"Aucun numéro d'emplacement dessiné sur le plateau")
 	check(not source.contains("_draw_slot_marker") and source.contains("if selected == index: _draw_slot_selection(center)"),"Les pointes dorées ne marquent que l'emplacement sélectionné")
 
 func verify_screen(faction: int) -> void:
 	var scene = Main.new();root.add_child(scene);scene.set_process(false);scene._choose_faction(faction)
 	scene.model.gold = 5000
 	scene._update_interface()
-	check(scene.hint_label.text.contains("E1 à E6") and scene.hint_label.text.contains("touches 1–6"),"L'aide clavier garde les numéros : %s" % scene.hint_label.text)
+	check(scene.details_label.text.contains("touches 1 à 6"),"L'aide clavier nomme les touches : %s" % scene.details_label.text)
 	for slot in range(6):
 		scene.selected = slot;scene.map_view.selected = slot;scene._update_interface()
-		check(scene.title_label.text.begins_with("E%d" % (slot+1)),"La fiche nomme l'emplacement libre : %s" % scene.title_label.text)
+		check(scene.title_label.text == "EMPLACEMENT LIBRE","La fiche décrit l'emplacement libre, sans numéro (v0.291) : %s" % scene.title_label.text)
 		check(scene.model.buy(slot,faction*3+slot%3),"Défenseur posé en E%d" % (slot+1))
 		scene._update_interface()
-		check(scene.title_label.text.begins_with("E%d" % (slot+1)),"La fiche nomme l'emplacement occupé : %s" % scene.title_label.text)
+		check(scene.title_label.text.begins_with(str(Model.ROSTER[faction*3+slot%3].name).to_upper()),"La fiche nomme le défenseur, sans numéro (v0.291) : %s" % scene.title_label.text)
 	scene.free()
 	# Entrées ennemies toujours numérotées sur les cartes à plusieurs routes.
 	var m := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(134).map_id)))

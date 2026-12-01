@@ -28,10 +28,10 @@ func run_checks() -> void:
 	check(View.affix_banner(eruptions).is_empty(),"Éruptions : aucun bandeau avant l'annonce")
 	eruptions.advance(11.5)
 	banner = View.affix_banner(eruptions)
-	check(banner.state == "warning" and banner.text.begins_with("Éruption dans ") and banner.text.contains("désactivé") and banner.fraction > 0.0 and banner.fraction <= 1.0,"Éruptions : annonce avec compte à rebours et défenseur visé (%s)" % banner.get("text",""))
+	check(banner.state == "warning" and banner.text.begins_with("Éruption dans ") and not banner.text.contains("·") and banner.fraction > 0.0 and banner.fraction <= 1.0,"Éruptions : annonce avec compte à rebours, sans numéro d'emplacement (%s)" % banner.get("text",""))
 	eruptions.advance(3.0)
 	banner = View.affix_banner(eruptions)
-	check(banner.state == "active" and banner.text.contains("encore") and banner.text.contains("désactivé"),"Éruptions : désactivation en cours (%s)" % banner.get("text",""))
+	check(banner.state == "active" and banner.text.contains(" s d'arrêt") and banner.text.begins_with("Éruption · "),"Éruptions : arrêt en cours (%s)" % banner.get("text",""))
 	# Tempête de sable.
 	var storm = combat({"id":"sandstorm","interval":15,"warning":3,"duration":5,"range_percent":25})
 	storm.advance(12.5)

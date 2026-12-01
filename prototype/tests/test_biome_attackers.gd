@@ -283,7 +283,7 @@ func verify_mission_sheet() -> void:
 			var lines: PackedStringArray = text.split("\n")
 			check(lines.size() == 2 and lines[0].contains("Affixe : "+data.affix) and lines[1] == Attackers.SHEET_LINES[id],"%s : fiche avec l'affixe et le nouvel attaquant (%s)" % [id,text])
 			var tooltip: String = game.campaign_menu.mission_detail.tooltip_text
-			check(tooltip.contains(Attackers.rule_for_set(id).replace(" Réglage d’essai.","")) and tooltip.contains("Réglage d’essai"),"%s : règles de l'attaquant et de l'affixe en info-bulle" % id)
+			check(tooltip.contains(Attackers.rule_for_set(id)) and tooltip.split("\n").size() >= 2 and not tooltip.contains("essai"),"%s : règles de l'attaquant et de l'affixe en info-bulle" % id)
 			for line in lines: check(font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x <= 358.0,"%s : ligne contenue dans la fiche (%s)" % [id,line])
 	await process_frame
 	game.free()

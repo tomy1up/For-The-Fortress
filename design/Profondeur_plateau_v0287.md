@@ -44,5 +44,5 @@
 
 - Une unité qui passe derrière la forteresse est en partie cachée : un ennemi ordinaire à moitié au plus sur 0,4 case (24 missions), les plus petits presque entièrement sur 0,5 case au plus (34 missions). Leur barre de vie suit, comme elle suivait déjà derrière une unité.
 - Un volume n'a qu'un appui : aucune pièce actuelle n'enjambe une route. Une pièce à plusieurs appuis demanderait d'être découpée.
-- Les mots « ENTRÉE » (86 cartes) et « FORTERESSE » restent sous les unités, comme avant.
+- Les mots « ENTRÉE » (86 cartes) et « FORTERESSE » restent sous les unités, comme avant. Passés au-dessus en v0.288 (`Libelles_plateau_v0288.md`).
 - La pastille de niveau de la mission 122 reste à droite : aucune place n'y est entièrement libre, et celle-ci n'est cachée qu'à 13 %.

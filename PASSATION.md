@@ -640,10 +640,32 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.287 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.291 publiée)
+
+- **v0.291, lots 1 à 3 de la revue de lisibilité** (MAJ-148, « Lots 1, 2 et 3 », fiche `design/Lisibilite_v0291.md`) : pertes exactes (`damage_taken`), textes de développement et doublons retirés, numéros E1 à E6 montrés seulement après une touche 1 à 6. Test : `test_readability_v291.gd` (une trentaine de défauts introduits exprès, tous détectés).
+- **À décider par le porteur** : lots 4 (visuels existants) et 5 (nouvelles icônes) de la revue ; chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; place de la pastille de niveau près de la forteresse ; habillage des numéros de cases.
+- Contrôles v0.291 : régression 175/175 (633 536 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; combat identique sur 134 parties rejouées ; 249 références renouvelées (panneaux), 251/251 au recontrôle.
+
+### v0.290 (publiée)
+
+- **v0.290, maillon des cases compatibles** (MAJ-147, « Oui, intègre-le », fiche `design/Maillon_synergies_v0290.md`) : `missing_proximity` dans `valley_view.gd`, ligne courte et infobulles dans `main.gd`. Test : `test_synergy_slots_v290.gd`. Limite : maillon caché par le défenseur sélectionné dans 2 % des cas.
+- Contrôles v0.290 : régression 174/174 (384 526 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; captures 251/251 sans écart.
+
+### v0.289 (publiée)
+
+- **v0.289, médaillon des Éruptions** (MAJ-146, « Oui, intègre-le », fiche `design/Medaillon_Eruptions_v0289.md`) : `_draw_eruption_badge` dans `valley_view.gd`, bandeau sans numéro. Test : `test_eruption_badge_v289.gd`. Respiration des défenseurs figée dans les captures.
+- Contrôles v0.289 : régression 173/173 (376 622 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 18 références renouvelées, 251/251 au recontrôle ; la capture du Paladin ne varie plus.
+
+### v0.288 (publiée)
+
+- **v0.288, libellés au-dessus des unités** (MAJ-144, « Oui, passe-les », fiche `design/Libelles_plateau_v0288.md`) : `_draw_board_captions` dans `valley_view.gd`. Rendu seulement. Test : `test_board_depth_v287.gd` (complété).
+- **Règle de lisibilité** confirmée par le porteur et reprise dans `AGENTS.md` (MAJ-145, GDD 1.29). La revue des écrans existants reste à faire.
+- Contrôles v0.288 : régression 172/172 (342 506 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 21 références renouvelées, 249/251 au recontrôle (les deux captures du Paladin de la mission 171 varient avec l'horloge réelle ; une passe réussie sur trois). **À faire, technique** : figer la respiration des défenseurs dans les captures (`frozen_ambient`, `_draw_sheet_defender`), puis renouveler les références.
+
+### v0.287 (publiée)
 
 - **v0.287, profondeur du plateau** (MAJ-143, « Oui, corrige tout », fiche `design/Profondeur_plateau_v0287.md`) : une seule file de volumes (`_stage`, `_at`, `stage_before`) et des marques à plat (`_mark`) dans `valley_view.gd`. Rendu seulement. Test : `test_board_depth_v287.gd`.
-- **À décider par le porteur** : textes qui nomment encore E1 à E6 (bandeau des Éruptions, synergies à former, bilan) ; mots « ENTRÉE » et « FORTERESSE » dessinés sous les unités ; pastille de niveau déplacée sur 40 missions.
+- **À décider par le porteur** : textes qui nomment encore E1 à E6 (bandeau des Éruptions, synergies à former, bilan) ; pastille de niveau déplacée sur 40 missions.
 - Contrôles v0.287 : régression 172/172 (342 503 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 20 576 images sur 20 688 identiques à la copie triée de l'audit, les autres expliquées ; références visuelles changées renouvelées (63) puis 251/251 au recontrôle.
 
 ### v0.286 (publiée)
