@@ -1129,8 +1129,9 @@ static func enemy_badges(enemy: Dictionary, elapsed: float, shots: Array = []) -
 const MARK_DISPLAY_DELAYS: Dictionary = {31: 0.32, 34: 0.42}
 
 ## Badge de pillage du Pillard gobelin (v0.237, demande du porteur) : un pillage nouveau s'affiche à l'impact du jeton (0,36 s + vol, soit 0,48 s, ou 0,36 s sans vol à bout portant).
-## Un badge déjà visible le reste lors d'un renouvellement ; un pillage posé entre-temps par le Marchand mercenaire s'affiche aussitôt, comme avant. Rendu seulement.
-const LOOT_DISPLAY_TYPES: Array[int] = [41]
+## Le Marchand mercenaire suit la même règle depuis la v0.283 (décision du porteur du 1er décembre 2026 : « Oui, aligne-le ») : badge à l'arrivée de la pièce (0,40 s + vol, soit 0,52 s).
+## Un badge déjà visible le reste lors d'un renouvellement ; la première arrivée visible d'un tir pillard sur la cible l'affiche. Rendu seulement : le pillage du modèle prend effet dès le tir.
+const LOOT_DISPLAY_TYPES: Array[int] = [COIN_TYPE,PILLAGER_TYPE]
 ## Badge de volatilité du Gobelin des braises (v0.238, demande du porteur) : à l'impact de la braise (0,52 s, ou 0,40 s sans vol) ; celui de l'Alchimiste gnome reste immédiat.
 const VOLATILE_DISPLAY_TYPES: Array[int] = [44]
 

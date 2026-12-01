@@ -220,9 +220,15 @@ func verify_pillager_token() -> void:
 	var renewed: Dictionary = ahead.duplicate();renewed.loot = "renewed"
 	check(View.enemy_badges(enemy,5.1,[renewed]) == ["loot"],"Renouvellement : le badge déjà visible reste affiché")
 	var merchant := {"time":5.2,"slot":3,"type":View.COIN_TYPE,"target_id":6,"from":Vector2(3,2),"to":Vector2(4,3),"secondary":[],"radius":0.0,"loot":"renewed"}
-	check(View.enemy_badges(enemy,5.19,[ahead,merchant]).is_empty() and View.enemy_badges(enemy,5.2,[ahead,merchant]) == ["loot"],"Pillage du Marchand pendant le vol du jeton : affiché aussitôt")
+	check(View.enemy_badges(enemy,5.47,[ahead,merchant]).is_empty() and View.enemy_badges(enemy,5.48,[ahead,merchant]) == ["loot"],"Deux tirs pillards sur la même cible : badge à la première arrivée")
 	var coin := {"time":5.0,"slot":3,"type":View.COIN_TYPE,"target_id":6,"from":Vector2(3,2),"to":Vector2(4,3),"secondary":[],"radius":0.0,"loot":"new"}
-	check(View.enemy_badges(enemy,5.0,[coin]) == ["loot"],"Marchand mercenaire : badge immédiat, comme avant")
+	check(is_equal_approx(View.launch_delay(coin)+View.flight_time(coin),0.52) and View.enemy_badges(enemy,5.0,[coin]).is_empty() and View.enemy_badges(enemy,5.40,[coin]).is_empty() and View.enemy_badges(enemy,5.51,[coin]).is_empty() and View.enemy_badges(enemy,5.52,[coin]) == ["loot"],"Marchand mercenaire : badge à l'arrivée de la pièce (0,52 s), aligné sur le Pillard")
+	var coin_again: Dictionary = coin.duplicate();coin_again.loot = "renewed"
+	check(View.enemy_badges(enemy,5.1,[coin_again]) == ["loot"],"Marchand : badge déjà visible conservé au renouvellement")
+	var coin_next: Dictionary = coin_again.duplicate();coin_next.time = 6.8
+	check(View.enemy_badges(enemy,6.8,[coin,coin_next]) == ["loot"] and View.enemy_badges(enemy,9.01,[coin,coin_next]).is_empty(),"Marchand : le tir suivant ne fait pas clignoter le badge, qui s'éteint avec le pillage")
+	var coin_close: Dictionary = coin.duplicate();coin_close.to = Vector2(3.1,2.1)
+	check(View.enemy_badges(enemy,5.51,[coin_close]).is_empty() and View.enemy_badges(enemy,5.52,[coin_close]) == ["loot"],"Marchand : même instant à bout portant, la pièce vole toujours")
 	# Moteur : le tir du Pillard note l'état du pillage posé, sans changer le pillage.
 	var model := Model.new(true)
 	check(model.configure_auxiliary(pillager),"Pillard gobelin accepté comme renfort")
