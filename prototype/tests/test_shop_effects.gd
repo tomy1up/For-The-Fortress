@@ -284,7 +284,15 @@ func verify_kamikaze_ember() -> void:
 	var renewed: Dictionary = ahead.duplicate();renewed.volatile = "renewed"
 	check(View.enemy_badges(enemy,5.1,[renewed]) == ["volatile"],"Renouvellement : le badge déjà visible reste affiché")
 	var vial := {"time":5.0,"slot":3,"type":View.VIAL_TYPE,"target_id":7,"from":Vector2(3,2),"to":Vector2(4,3),"secondary":[],"radius":1.4,"volatile":"new"}
-	check(View.enemy_badges(enemy,5.0,[vial]) == ["volatile"],"Alchimiste gnome : badge immédiat, comme avant")
+	check(is_equal_approx(View.launch_delay(vial)+View.flight_time(vial),0.52) and View.enemy_badges(enemy,5.0,[vial]).is_empty() and View.enemy_badges(enemy,5.40,[vial]).is_empty() and View.enemy_badges(enemy,5.51,[vial]).is_empty() and View.enemy_badges(enemy,5.52,[vial]) == ["volatile"],"Alchimiste : badge à l'arrivée de la fiole (0,52 s), aligné sur le Gobelin des braises")
+	var vial_again: Dictionary = vial.duplicate();vial_again.volatile = "renewed"
+	check(View.enemy_badges(enemy,5.1,[vial_again]) == ["volatile"],"Alchimiste : badge déjà visible conservé au renouvellement")
+	var vial_next: Dictionary = vial_again.duplicate();vial_next.time = 7.0
+	check(View.enemy_badges(enemy,7.0,[vial,vial_next]) == ["volatile"] and View.enemy_badges(enemy,9.01,[vial,vial_next]).is_empty(),"Alchimiste : le tir suivant ne fait pas clignoter le badge, qui s'éteint avec la volatilité")
+	var vial_close: Dictionary = vial.duplicate();vial_close.to = Vector2(3.1,2.1)
+	check(View.enemy_badges(enemy,5.51,[vial_close]).is_empty() and View.enemy_badges(enemy,5.52,[vial_close]) == ["volatile"],"Alchimiste : même instant à bout portant, la fiole vole toujours")
+	var burst: Dictionary = enemy.duplicate();burst.exploded = true
+	check(View.enemy_badges(burst,5.60,[vial]).is_empty(),"Alchimiste : aucun badge sur un ennemi qui a explosé")
 
 ## Chef de guerre vétéran (type 45, lot 2199f08, passation 3d7ec18), v0.239 : hache à 0,40 s (index 24 sur 64), vol rectiligne, impact seul derrière la main.
 func verify_warveteran_axe() -> void:
