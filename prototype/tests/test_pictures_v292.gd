@@ -138,7 +138,7 @@ func verify_affixes() -> void:
 				var font: Font = s.affix_label.get_theme_font("font")
 				var last: float = s.affix_icons[expected.size()-1].get_rect().end.x
 				check(s.affix_label.position.x >= last and s.affix_label.position.x+font.get_string_size(s.affix_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x <= 560.0,"Mission %d : la ligne suit ses pictogrammes" % number)
-				for label in s.map_view.entry_label_layouts(): check(not Rect2(s.affix_label.global_position,Vector2(font.get_string_size(s.affix_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x,20)).intersects(label.area),"Mission %d : la ligne de l'affixe ne touche pas %s" % [number,label.title])
+				for label in s.map_view.entry_label_layouts(): check(not Rect2(s.affix_label.global_position,Vector2(font.get_string_size(s.affix_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x,20)).intersects(label.area),"Mission %d : la ligne de l'affixe ne touche pas %s" % [number,str(label.number)])
 			s.free()
 	var plain = game(124,0,-1,true);plain._update_interface()
 	check(plain.affix_icons[1].visible and plain.affix_icons[1].modulate.a == 1.0,"Affixe rappelé actif : pictogramme net")

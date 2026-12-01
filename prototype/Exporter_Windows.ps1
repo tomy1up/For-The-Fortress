@@ -1,6 +1,6 @@
 param(
     [string]$EnginePath = '',
-    [ValidatePattern('^\d+\.\d+(\.\d+)?$')][string]$Version = '0.292',
+    [ValidatePattern('^\d+\.\d+(\.\d+)?$')][string]$Version = '0.293',
     [string]$OutputRoot = ''
 )
 $ErrorActionPreference = 'Stop'

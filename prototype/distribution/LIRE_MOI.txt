@@ -1,5 +1,5 @@
 FOR THE FORTRESS! — PROTOTYPE WINDOWS
-Version : 0.292 — 1 décembre 2026
+Version : 0.293 — 1 décembre 2026
 
 ATELIER A DEUX ENTREES
 
@@ -212,6 +212,7 @@ leur numéro s'affiche alors un instant sur le plateau.
 Les unités attaquent automatiquement. Deux exemplaires maximum par type de défenseur.
 La forteresse et sa bannière reflètent votre faction. Le bâtiment reste un décor :
 son aspect ne change pas les PV, le trajet ou les emplacements disponibles.
+Dès le premier PV perdu, une jauge à ses pieds montre ce qu’il en reste.
 À la moitié des PV ou moins, le bâtiment paraît endommagé ; au quart ou moins,
 il signale le danger. À zéro, la bannière est abaissée. Ce sont des repères visuels,
 sans nouvelle pénalité. Un soin ou une nouvelle partie actualise aussitôt cet aspect.

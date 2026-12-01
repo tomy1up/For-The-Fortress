@@ -345,7 +345,7 @@ for name,state,faction in cases:
             assert counts==expected, counts
             main_entry = counts.index(max(counts))+1 if counts[0]!=counts[1] else 0
             assert forecast['labels']==[
-                [f'ENTRÉE {index}'+(' · PRINCIPALE' if index==main_entry else ''),f'{count} ennemis']
+                [index,count,index==main_entry]
                 for index,count in enumerate(counts,1)
             ]
             assert forecast['note']=='Survolez les groupes pour les détails.' # effectif par entrée : plateau et pastilles seulement (v0.291)
@@ -626,6 +626,7 @@ for name,state,faction in cases:
         fortress=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('FORTRESS_SNAPSHOT=')))
         expected={'damaged':(10,1),'critical':(4,2),'destroyed':(0,3)}.get(name.rsplit('_',1)[1],(20,0))
         assert fortress['faction']==(0 if faction=='alliance' else 1) and fortress['e6_clear'] and (fortress['hp'],fortress['condition'])==expected
+        assert fortress['gauge']=={20:68,10:34,4:14,0:0}[fortress['hp']],fortress # jauge au pied de la forteresse (v0.293)
         color=int(fortress['banner'],16);red=(color>>16)&255;blue=color&255
         assert (blue>red) if faction=='alliance' else (red>blue)
     if state in ['forecast','forecast_boss']:

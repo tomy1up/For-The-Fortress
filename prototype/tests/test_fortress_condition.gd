@@ -11,7 +11,7 @@ func _initialize() -> void: call_deferred("run_checks")
 func run_checks() -> void:
 	for sample in [[20,20,0],[11,20,0],[10,20,1],[6,20,1],[5,20,2],[1,20,2],[0,20,3],[-1,20,3],[31,31,0],[16,31,0],[15,31,1],[8,31,1],[7,31,2],[100,20,0],[10,0,0]]:
 		check(View.fortress_condition(sample[0],sample[1]) == sample[2],"État selon la proportion réelle des PV, bornes et maximum renforcé")
-	check(View.fortress_caption(1).contains("ENDOMMAGÉE") and View.fortress_caption(2).contains("EN DANGER") and View.fortress_caption(3).contains("DÉTRUITE"),"État explicite sans dépendre des seules couleurs")
+	check(View.fortress_gauge_fill(20,20) == 68.0 and View.fortress_gauge_fill(10,20) == 34.0 and View.fortress_gauge_fill(5,20) == 17.0 and View.fortress_gauge_fill(0,20) == 0.0,"État lisible à la longueur de la jauge, sans dépendre des seules couleurs (v0.293)")
 	for faction in range(2):
 		var scene = Main.new();root.add_child(scene);scene.set_process(false);scene._choose_faction(faction)
 		for hp in [20,10,4,0]:

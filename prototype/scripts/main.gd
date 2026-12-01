@@ -748,7 +748,7 @@ func _ready() -> void:
 		if "--capture-fortress" in OS.get_cmdline_user_args():
 			var style: Dictionary = MapView.fortress_style(model.faction)
 			var condition: int = MapView.fortress_condition(model.fortress_hp,model.max_hp)
-			print("FORTRESS_SNAPSHOT=",JSON.stringify({"faction":style.faction,"banner":style.flag.to_html(false),"e6_clear":not MapView.fortress_bounds(MapView.project(model.path_points[-1])).has_point(MapView.project(model.slots[5])),"hp":model.fortress_hp,"condition":condition,"caption":MapView.fortress_caption(condition)}))
+			print("FORTRESS_SNAPSHOT=",JSON.stringify({"faction":style.faction,"banner":style.flag.to_html(false),"e6_clear":not MapView.fortress_bounds(MapView.project(model.path_points[-1])).has_point(MapView.project(model.slots[5])),"hp":model.fortress_hp,"condition":condition,"gauge":MapView.fortress_gauge_fill(model.fortress_hp,model.max_hp)}))
 		if "--capture-forecast-portraits" in OS.get_cmdline_user_args():
 			var portraits: Array = []
 			for index in range(forecast_data.groups.size()):
@@ -788,7 +788,7 @@ func _ready() -> void:
 			var group_routes: Array[String] = []
 			for index in range(forecast_data.groups.size()):
 				group_routes.append(forecast_routes[index].text)
-			print("ROUTE_FORECAST_SNAPSHOT=",JSON.stringify({"faction":model.faction,"entries":map_view.entry_forecast,"note":forecast_note.text,"visible":forecast_panel.visible,"labels":map_view.entry_label_layouts().map(func(entry: Dictionary):return [entry.title,entry.detail]),"group_routes":group_routes}))
+			print("ROUTE_FORECAST_SNAPSHOT=",JSON.stringify({"faction":model.faction,"entries":map_view.entry_forecast,"note":forecast_note.text,"visible":forecast_panel.visible,"labels":map_view.entry_label_layouts().map(func(entry: Dictionary):return [entry.number,entry.count,entry.main]),"group_routes":group_routes}))
 		if route_workshop and "--capture-route-inspection" in OS.get_cmdline_user_args():
 			for enemy in model.enemies:
 				if enemy.get("route_id","") != model.routes[1].id: continue

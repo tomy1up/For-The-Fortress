@@ -246,7 +246,7 @@ func verify_mission(number: int, faction: int, aux: int, heroic: bool) -> void:
 	print("MOTS %s : %d" % [tag,words(texts(s))])
 	s.countdown_remaining = 4.0;s._update_interface()
 	check(s.wave_notice.visible and s.wave_notice_title.text == "VAGUE 2 DANS 4 S" and s.wave_notice_detail.text.is_empty(),"%s : avertissement au titre seul" % tag)
-	for label in s.map_view.entry_label_layouts(): check(not s.wave_notice.get_global_rect().intersects(label.area),"%s : l'avertissement ne recouvre pas %s" % [tag,label.title])
+	for label in s.map_view.entry_label_layouts(): check(not s.wave_notice.get_global_rect().intersects(label.area),"%s : l'avertissement ne recouvre pas %s" % [tag,str(label.number)])
 	s._start();s.wave_notice_remaining = 0.0;s.model.advance(6.0);s._update_interface()
 	check(s.model.wave == 2 and s.guidance_label.text.is_empty() and not s.enemy_prompt.visible and s.hint_label.text != "Les tirs sont automatiques. Vous pouvez inspecter les unités et changer la vitesse.","%s : aucune consigne à la deuxième vague" % tag)
 	s._select_slot(-1) # sans effet
@@ -279,7 +279,7 @@ func verify_notices() -> void:
 			s._set_notice_text("VAGUE FINALE" if finale else "VAGUE 2 DANS 5 S",finale)
 			check(s.wave_notice_detail.text == (boss if finale else ""),"Mission %d : le boss n'est nommé qu'à la dernière vague" % number)
 			check(not finale or s.wave_notice_detail.get_theme_font("font").get_string_size(boss,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x <= s.wave_notice_detail.size.x,"Mission %d : le nom du boss tient" % number)
-		for label in s.map_view.entry_label_layouts(): check(not s.wave_notice.get_global_rect().intersects(label.area),"Mission %d : l'annonce ne recouvre pas %s" % [number,label.title])
+		for label in s.map_view.entry_label_layouts(): check(not s.wave_notice.get_global_rect().intersects(label.area),"Mission %d : l'annonce ne recouvre pas %s" % [number,str(label.number)])
 		s.free()
 
 # ---------------------------------------------------------------- lot 2 : menus

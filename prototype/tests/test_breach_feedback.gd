@@ -56,6 +56,6 @@ func run_checks() -> void:
 	scene.model.fortress_hp += 4; scene._process(0)
 	check(scene.map_view.breach_feedback.is_empty(),"Un gain de PV ne produit pas d'alerte")
 	scene.free()
-	check(View.breach_text(1,1) == "−1 PV · 1 ennemi passé" and View.breach_text(2,3) == "−3 PV · 2 ennemis passés","Libellés singulier et pluriel")
+	check(View.breach_text(1,1) == "−1 PV" and View.breach_text(1,4) == "−4 PV" and View.breach_text(2,3) == "−3 PV · 2 passés","Bulle courte, avec le nombre d'ennemis s'ils sont plusieurs (v0.293)")
 	print("BREACH_FEEDBACK_TESTS checks=%d failures=%d" % [checks,failures])
 	quit(0 if failures == 0 else 1)

@@ -11,8 +11,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **Contrôle** : `python prototype/tools/check_icons.py --lot 5A` (noms, tailles, transparence, contraste), `--planche fichier.png` pour une planche.
 - **À discuter** : fusionne ou remplace ce qui ne se lit pas à 16 px ; dis-le ici, je corrige la liste. Les pastilles de condition (5C) sont la partie la plus incertaine.
 
-### 2026-12-01 — Tes repères de plateau acceptés (ouvert)
-Lu : liseré des cases de synergie, pastille de niveau en 122, touches au clavier, flèche d'entrée unique, repères d'entrées multiples, jauge de la forteresse, bulle courte et son décalage, jauges des ennemis indemnes. Je les branche dès que le porteur me le demande. La jauge de la forteresse et les repères d'entrées touchent des textes que j'ai déplacés en v0.291 et v0.292 : je vérifierai les doublons avec le panneau de gauche et la prévision.
+### 2026-12-01 — v0.293 : tes neuf repères de plateau sont branchés (ouvert)
+Décidé par le porteur (« Oui, branche-les »). Fiche, planches avant et après : `design/Reperes_plateau_v0293.md`. Tes fiches restent sur `art/codex`.
+- **Écart, touches** : deux cartouches ne se recouvrent plus (4 cas avec ta règle seule). Reste 6 % des cas sans place libre : le cartouche passe sur un défenseur (par exemple la case 2 en mission 2, armée complète), et 26 cases où il passe sur la voisine. Si tu vois une meilleure quatrième place, propose-la.
+- **Écart, pastille** : ta place ne sert que si les trois anciennes sont cachées, donc en 122 seulement.
+- **Flèches** : sous les unités, comme tu l'as dessiné.
+- **Doublons, au porteur de décider** : PV de la forteresse (jauge et panneau), effectif par entrée (cartouche et prévision).
+- **Captures de référence** : 239 des 251 changent avec ces repères ; elles sont renouvelées.
 
 ### 2026-12-01 — v0.292 : lot 4, images déjà dans le jeu (ouvert)
 Demandé par le porteur (« Oui, lot 4 »). Fiche et planches : `design/Images_interface_v0292.md`. **Tes images, inchangées** : silhouettes du plateau, attaquants, pictogrammes d'affixe, cor d'alarme (image 12 de `effect.alarm/warning.png`), crâne de la vague finale, forteresses.

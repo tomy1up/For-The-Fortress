@@ -73,7 +73,7 @@ func run_checks() -> void:
 			var layouts:=scene.map_view.entry_label_layouts()
 			check(layouts.size()==2 and layouts[0].color!=layouts[1].color,"Repères d'entrée distincts")
 			for index in range(2):
-				check(layouts[index].detail.begins_with(str(scene.forecast_data.entries[index].count)),"Quantité du repère liée à l'entrée correspondante")
+				check(layouts[index].count == int(scene.forecast_data.entries[index].count),"Quantité du repère liée à l'entrée correspondante")
 				check(Rect2(330,64,926,530).encloses(layouts[index].area),"Repère lisible dans la zone de carte sans le panneau gauche")
 				scene._update_wave_forecast(scene.map_view.to_global(layouts[index].area.get_center()))
 				check(scene.map_view.highlighted_entries==[index],"Survol du repère limité à son trajet")
@@ -81,7 +81,7 @@ func run_checks() -> void:
 			check(scene.map_view.highlighted_entries.is_empty(),"Le trajet cesse d’être mis en évidence au départ du pointeur")
 			check(signature(scene.model)==before,"Rafraîchir le panneau reste une consultation")
 			scene.model.phase="combat";scene._update_interface()
-			check(not scene.forecast_panel.visible and scene.map_view.entry_forecast.is_empty() and scene.map_view.entry_label_layouts()[0].detail.is_empty(),"Les anciens effectifs annoncés disparaissent au combat")
+			check(not scene.forecast_panel.visible and scene.map_view.entry_forecast.is_empty() and scene.map_view.entry_label_layouts()[0].count == -1,"Les anciens effectifs annoncés disparaissent au combat")
 		scene.model.phase="preparation";scene.model.wave=1;scene._update_interface()
 		scene.model.enemy_hp_percent=119;scene._update_interface()
 		check(is_equal_approx(scene.forecast_data.groups[0].hp,47.6),"Cache invalidé si le contexte de statistiques change sans changement de numéro de vague")

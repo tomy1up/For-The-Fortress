@@ -45,7 +45,7 @@ L'annonce de vague recouvrait 74 étiquettes d'entrée sur les 114 cartes à plu
 
 ## À confirmer par le porteur
 
-- **Habillage des numéros** (pastille sombre de 8 px de rayon au bas du losange, 2,5 s) : réglage de prototype à confirmer.
+- **Habillage des numéros** (pastille sombre de 8 px de rayon au bas du losange, 2,5 s) : réglage de prototype à confirmer. Remplacé en v0.293 par le cartouche de Codex, accepté par le porteur (`Reperes_plateau_v0293.md`).
 - **Bloc « Mode infini »** de la campagne en Normal : retiré en entier, puisqu'il n'annonçait qu'un mode à venir. En Héroïque, le bloc des rappels reste.
 - **« Aucun talent permanent actif »** : la ligne disparaît quand il n'y a aucun talent.
 
