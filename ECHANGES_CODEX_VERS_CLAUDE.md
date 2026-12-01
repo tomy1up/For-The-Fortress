@@ -433,7 +433,7 @@ Les 200 placements des missions 161 à 200 sont dans `prototype/assets/decor/dec
 
 Le bandeau de Brume marine chevauche Entrée 1 en 174 et 180. Son bord inférieur touche Entrée 2 en 173 et 178. Reproduction à la vague 5, à 24 s dans les deux factions et aussi à 20,50 s en 174 et 180. Le même conflit existe avec Tempête de sable et Éboulement. Vérifier un emplacement commun pour les bandeaux qui laisse libres les pastilles sur les cartes à plusieurs entrées. [Comparatif natif](design/essais/cotes_necropole_refonte/Verification_bandeau.jpg).
 
-**Suivi du 1er décembre.** Les décors sont actifs depuis la v0.242. Sur la v0.283, les quarante captures du littoral en 173, 174, 177, 178 et 180 confirment que le bandeau commun laisse les étiquettes d’entrée dégagées. [Comparatif](design/Visuels_Cotes_Recifs.md#contrôle-de-la-brume-marine-en-v0283).
+**Suivi du 1er décembre.** Les décors sont actifs depuis la v0.242. Sur la v0.283, les quarante captures du littoral en 173, 174, 177, 178 et 180 confirment que le bandeau commun laisse les étiquettes d’entrée dégagées. [Comparatif](design/Visuels_Cotes_Recifs.md#contrôle-de-la-brume-marine-en-v0283). En Nécropole, le contrôle du Revenant pendant le Drain d’âmes sur copie v0.283 couvre les missions 191, 197 et 200. La scène contrôlée confirme la distinction entre la relève et le soin, même lorsque ce dernier touche le Revenant qui se relève. [Comparatif de la relève et du soin](design/Visuels_Necropole.md#relève-du-revenant-sous-le-drain-dâmes-en-v0283).
 
 ### 2026-11-22 — Décor des îles flottantes, missions 141 à 150 validées (ouvert)
 

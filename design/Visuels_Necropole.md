@@ -41,3 +41,15 @@ Quarante captures couvrent les vingt missions à ×1 dans les deux factions sur 
 - [Missions 186 à 190, Alliance et Horde](essais/cotes_necropole_refonte/Missions_186_190.jpg)
 - [Missions 191 à 195, Alliance et Horde](essais/cotes_necropole_refonte/Missions_191_195.jpg)
 - [Missions 196 à 200, Alliance et Horde](essais/cotes_necropole_refonte/Missions_196_200.jpg)
+
+## Relève du Revenant sous le Drain d’âmes en v0.283
+
+Les implantations adaptées aux nouveaux tracés sont actives depuis la v0.242. Sur une copie v0.283, 66 captures de combat montrent les Revenants en marche avant, pendant et après l’effet sur les missions 191, 197 et 200, dans les deux factions.
+
+40 captures complémentaires montrent une scène contrôlée sur 197 et 200. À 25 s en vague 5, le moteur applique simultanément un coup fatal au Revenant et à un ours situé à proximité d’un second ours blessé. Le Revenant se relève à 50 % de PV. Le Drain fait remonter l’ours blessé de 55 % à 65 %. En 197, le Revenant reçoit lui aussi le soin et atteint 60 % pendant sa relève. En 200, seul l’ours reçoit le soin. On distingue le Revenant qui se redresse de l’anneau violet qui entoure les bénéficiaires.
+
+![Relève et transfert d’âme, détails à ×2](essais/revenants_drain_v0283/Revenant_et_Drain.png)
+
+[Mission 197, capture à taille de jeu](essais/revenants_drain_v0283/Tombes_Jumelles_taille_native.png).
+
+Trois suites ciblées passent sur la copie d’essai, pour un total de 7 810 contrôles. Les captures n’ont pas été répétées sur l’export Windows.
