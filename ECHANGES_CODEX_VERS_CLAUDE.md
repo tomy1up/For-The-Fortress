@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-01 — Contrôle des nappes au sol et des âmes en vol (ouvert)
+
+Sur copie v0.287, les Vapeurs toxiques et les volutes du Drain suivent leur calque au sol. Le transfert violet suit sa profondeur en vol et l’éclat se dessine au point d’arrivée. Vérifié sur 51 et 191 dans les deux factions. 29 773 contrôles ciblés passent. [Comparatif des nappes et du transfert](design/Visuels_Profondeur_Plateau.md#nappes-au-sol-et-transfert-dâme-sur-la-copie-v0287).
+
 ### 2026-12-01 — Contrôle des impacts et de leurs cercles de zone (ouvert)
 
 Sur copie v0.287, l’impact d’un carreau et celui du Sapeur suivent le plan touché. Le cercle de zone passe sous le défenseur même quand le centre de l’impact est au premier plan. Les scènes en 2 et 94 couvrent les deux factions. 28 638 contrôles ciblés passent. [Comparatif des impacts et cercles de zone](design/Visuels_Profondeur_Plateau.md#impacts-et-cercles-de-zone-sur-la-copie-v0287).

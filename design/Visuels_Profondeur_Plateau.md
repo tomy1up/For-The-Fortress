@@ -77,3 +77,13 @@ Deux scènes d’essai placent un impact derrière puis devant un défenseur imm
 ![Impacts et cercles de zone derrière et devant un défenseur](essais/profondeur_impacts_v0287/Impacts_devant_derriere.png)
 
 88 captures de la vague 1 sur les missions 2 et 94, dans les deux factions, en comparant la v0.286 et la copie de travail v0.287. Les captures incluent un témoin sans impact et cinq échantillons de chaque effet. Le point d’impact est posé 11 px derrière ou 8 px devant l’appui du défenseur. Au premier plan, le relevé de pixels du carreau concorde avec le témoin v0.286. L’écart d’affichage de l’explosion au premier plan vient du cercle de zone qui passe sous les silhouettes. Les trois suites ciblées totalisent 28 638 contrôles réussis. Empreinte du rendu essayé `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.
+
+## Nappes au sol et transfert d’âme sur la copie v0.287
+
+Les Vapeurs toxiques de la mission 51 colorent le sol autour du défenseur. Les volutes du Drain d’âmes de la mission 191 restent au sol autour des silhouettes. Le transfert violet est dessiné à sa propre profondeur. En v0.286, le transfert traverse le visage du Sapeur même quand il est derrière. En v0.287, le Sapeur proche le masque. Quand le transfert passe devant, il reste visible et l’éclat se dessine à l’arrivée.
+
+![Vapeurs au sol et transfert violet devant ou derrière le Sapeur](essais/profondeur_nappes_v0287/Vapeurs_et_ames.png)
+
+[Mission 191 à taille de jeu pendant le Drain d’âmes](essais/profondeur_nappes_v0287/Drain_au_sol_taille_native.png).
+
+128 captures en vague 1 sur deux missions dans les deux factions. Les états des affixes et les événements observés concordent. Les nappes sont prises aux instants habituels du combat. Pour éprouver le recouvrement, le transfert violet est mis en scène à deux profondeurs autour d’un défenseur, avec un point d’arrivée de test. L’affichage local au premier plan concorde au pixel sur les quatre instants de vol et d’arrivée comparés dans chaque faction. Trois suites ciblées totalisent 29 773 contrôles réussis. Empreinte du rendu essayé `b6f1daa8b2ba551c2b95bd031516b3e503c6bb6d`. L’export Windows reste à vérifier.
