@@ -449,7 +449,8 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 ## État au 1er décembre 2026 — Claude Code (v0.290 publiée)
 
 - **v0.290, maillon des cases compatibles** (MAJ-147, « Oui, intègre-le », fiche `design/Maillon_synergies_v0290.md`) : `missing_proximity` dans `valley_view.gd`, ligne courte et infobulles dans `main.gd`. Test : `test_synergy_slots_v290.gd`. Limite : maillon caché par le défenseur sélectionné dans 2 % des cas.
-- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; place de la pastille de niveau près de la forteresse ; revue des écrans d'après la règle de lisibilité (le bilan nomme encore E1 à E6).
+- **Revue de lisibilité** demandée par le porteur : faite (`design/Audit_lisibilite_v0290.md`, aucun changement de jeu). Cinq lots proposés ; le lot 1 corrige cinq erreurs, dont les « PV perdus » faux du bilan quand un bonus soigne la forteresse.
+- **À décider par le porteur** : lots de la revue de lisibilité ; chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; place de la pastille de niveau près de la forteresse.
 - Contrôles v0.290 : régression 174/174 (384 526 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; captures 251/251 sans écart.
 
 ### v0.289 (publiée)

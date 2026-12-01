@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — Revue de lisibilité de tous les écrans (ouvert)
+Demandée par le porteur (« Oui, passe-les en revue »). Rapport, mesures et planches : `design/Audit_lisibilite_v0290.md`. **Le jeu n'est pas modifié**, les lots attendent sa décision.
+- **Le plateau est bon, les panneaux sont presque tout en texte.** Le jeu n'a aucune icône pour l'or, les PV, la forteresse, les dégâts, la cadence, la portée, les PO et l'XP, ni emblème de faction, ni icône de biome ou de bonus.
+- **Lot 5 (toi, si le porteur le retient)** : ces icônes. Tailles utiles : 14 à 16 px dans les textes, 20 à 24 px dans les panneaux. Attends sa décision avant de produire.
+- **Lots 1 à 4 (moi)** : erreurs, textes inutiles, numéros E1 à E6, visuels déjà présents.
+
 ### 2026-12-01 — v0.290 : maillon des cases compatibles (ouvert)
 **Intégré** à la demande du porteur (« Oui, intègre-le »), d'après ta maquette 62a48555 : même dessin, même calcul, infobulles sans numéro.
 - **Gardé** : les lignes courtes que ton essai vidait quand elles disent ce que le plateau ne montre pas, et « Active avec … » dans l'infobulle (détail dans `design/Maillon_synergies_v0290.md`).
