@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 novembre 2026 — Codex
 
-**1er décembre — Plateau sans étiquettes E1 à E6.** Décision du porteur. Maquette sur copie v0.283, 16 captures et 2 236 contrôles ciblés. Les travaux de déplacement et de superposition des cartouches sont clos. À brancher par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md).
+**1er décembre — Plateau sans étiquettes E1 à E6.** Décision du porteur. Maquette sur copie v0.283, 16 captures et 2 236 contrôles ciblés. Les travaux de déplacement et de superposition des cartouches sont clos. À brancher par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md). Contrôle complémentaire en 101 et 161 sur les deux factions. Le losange le plus proche de la forteresse reste partiellement masqué sur le littoral.
 
 **1er décembre — Cartouches avec six défenseurs.** Le décalage est vérifié à gauche, à droite et pour deux cartouches simultanés. Relevé de 12 800 configurations sur 200 missions. Relevé archivé après la décision du porteur de retirer les étiquettes. [Comparatif](design/Visuels_Cartouches_Armees.md).
 

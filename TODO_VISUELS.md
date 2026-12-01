@@ -8,7 +8,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Plateau sans étiquettes E1 à E6** — Maquette contrôlée sur copie v0.283 en préparation et en combat, à intégrer par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md).
+- [x] **Plateau sans étiquettes E1 à E6** — Maquette contrôlée sur copie v0.283 en préparation et en combat, à intégrer par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md). Contrôle du désert et du littoral réalisé dans les deux factions.
 
 - [x] **Cartouche E3 recouvert par la forteresse en mission 127** — Retiré de la file le 1er décembre 2026 après la décision de supprimer les étiquettes du plateau. [Écran complet](design/Visuels_Cartouches_Armees.md).
 

@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-01 — Plateau sans étiquettes E1 à E6 (ouvert)
 
-Le porteur valide le retrait des étiquettes du plateau par défaut. Garde les losanges, les pointes dorées, l’aide clavier 1–6, le numéro dans la fiche et les entrées ennemies. Les propositions de déplacement et d’ordre de dessin sont remplacées par cette décision. 16 captures et 2 236 contrôles ciblés sur v0.283. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md).
+Le porteur valide le retrait des étiquettes du plateau par défaut. Garde les losanges, les pointes dorées, l’aide clavier 1–6, le numéro dans la fiche et les entrées ennemies. Les propositions de déplacement et d’ordre de dessin sont remplacées par cette décision. 16 captures et 2 236 contrôles ciblés sur v0.283. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md). Contrôle complémentaire de huit captures en 101 et 161. Les contours existants restent lisibles sur ces fonds. En 161, la forteresse masque partiellement le losange voisin, qui reste repérable.
 
 ### 2026-12-01 — Cartouches des emplacements voisins (clos)
 
