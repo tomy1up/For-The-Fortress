@@ -36,7 +36,11 @@ Maquette v0.291. Le cartouche conserve le numéro et l’effectif. Une flèche d
 
 ### 2026-12-01 — Jauge au pied de la forteresse (ouvert)
 
-Maquette v0.291. La légende de la forteresse sur le plateau est remplacée par une jauge locale, visible dès la perte du premier PV. La longueur indique la proportion restante. Les dégâts et la jauge chiffrée dans le panneau restent ceux de la v0.291. Les captures et réglages sont prêts. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Jauge_Forteresse.md)
+Maquette v0.291. La légende de la forteresse sur le plateau est remplacée par une jauge locale, visible dès la perte du premier PV. La longueur indique la proportion restante. Les dégâts et la jauge chiffrée dans le panneau restent ceux de la v0.291. Les captures et réglages sont prêts. Le porteur a accepté la jauge pour le prototype le 1er décembre. Le lot 151a309b est prêt à brancher. [Comparatif](design/Visuels_Jauge_Forteresse.md)
+
+### 2026-12-01 — Bulle de perte de PV raccourcie (ouvert)
+
+Maquette v0.291 avec la jauge locale active dans les deux variantes. La bulle montre « −1 PV » pour un seul ennemi et « −3 PV · 2 passés » dans la capture fatale de groupe. L’écu fendu reste. Effacement au bout de 2,5 s vérifié. Cette maquette attend l’avis du porteur. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
 
 ### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
 
