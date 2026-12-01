@@ -1,6 +1,8 @@
 # For the Fortress!
 
-Game Design Document — Version 1.29 — 1er décembre 2026
+Game Design Document — Version 1.30 — 1er décembre 2026
+
+Version 0.289 du jeu (1er décembre 2026) : **médaillon des Éruptions sur le défenseur visé** (MAJ-146) et bandeau sans numéro d'emplacement, rendu seulement.
 
 Règle de lisibilité dans tout le jeu (1er décembre 2026, MAJ-145) : un repère visuel clair, placé sur l'élément concerné, avant le texte. La règle est confirmée ; les écrans existants n'ont pas encore été passés en revue. Le jeu reste en 0.288.
 
@@ -1879,6 +1881,7 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-146 | **Éruptions** : médaillon au-dessus du défenseur visé, orange pendant l'annonce et rouge pendant l'arrêt ; bandeau réduit au compte à rebours, sans numéro d'emplacement. Première application de MAJ-145 — V (prototype) ; chevrons au bord du socle non intégrés, à décider — H | Maquette ffe021e3 de Codex ; décision du porteur, 1er décembre 2026 (« Oui, intègre-le ») ; `design/Medaillon_Eruptions_v0289.md` |
 | MAJ-145 | **Lisibilité dans tout le jeu** : pour chaque écran et chaque phase, privilégier les repères visuels compréhensibles d'un coup d'œil, placés sur l'unité, l'objet ou l'action concernée ; réserver le texte à ce que le visuel ne transmet pas clairement (compte à rebours, consigne, description d'une règle) ; éviter les doublons entre texte et image ; vérifier à taille de jeu et en situation, plusieurs informations affichées à la fois — V (règle). Revue des écrans existants et application — H | Décision du porteur, 1er décembre 2026 (écrite par Codex, confirmée à Claude Code : « Oui, reprends-la ») ; `AGENTS.md`, « Lisibilité dans tout le jeu » |
 | MAJ-144 | **« ENTRÉE » et « FORTERESSE » au-dessus des unités**, sous les repères de combat, comme les étiquettes d'entrée des cartes à plusieurs routes — V. Liseré sombre autour d'« ENTRÉE » — H | Décision du porteur, 1er décembre 2026 (« Oui, passe-les ») ; `design/Libelles_plateau_v0288.md` |
 | MAJ-143 | **Profondeur appliquée à tout le plateau** : une seule file de volumes triée à l'appui au sol (forteresse, souverain, drapeau, arbres, décors, unités, ennemis qui tombent, projectiles, impacts, éruptions, effets ancrés) ; voiles, liserés, anneaux, ombres, givre, auras et cercles de zone à plat dessous. Rendu seulement — V. Détails d'habillage à confirmer en jeu : projectile devant son tireur sur 30 px, vapeurs toxiques et volutes du Drain d'âmes laissées à plat, pastille de niveau déplacée sur 40 missions pour ne pas être cachée par la forteresse — H | Décision du porteur, 1er décembre 2026 (« Oui, corrige tout », après l'audit) ; `design/Audit_profondeur_v0286.md`, `design/Profondeur_plateau_v0287.md` |
@@ -2272,6 +2275,8 @@ Version 1.28 — 1er décembre 2026 : jeu 0.288. **« ENTRÉE » et « FORTERESS
 
 Version 1.29 — 1er décembre 2026 : jeu 0.288, inchangé. **Règle de lisibilité dans tout le jeu** confirmée (MAJ-145), à appliquer.
 
+Version 1.30 — 1er décembre 2026 : jeu 0.289. **Médaillon des Éruptions sur le défenseur visé** (MAJ-146).
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2564,7 +2569,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 1er décembre 2026 (GDD 1.29, jeu 0.288)
+### État au 1er décembre 2026 (GDD 1.30, jeu 0.289)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2586,7 +2591,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.29, jeu 0.288 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.30, jeu 0.289 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -3065,5 +3070,6 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.286 | Étiquettes E1 à E6 retirées du plateau ; GDD 1.25 |
 | 0.287 | Profondeur appliquée à tout le plateau ; GDD 1.27 |
 | 0.288 | « ENTRÉE » et « FORTERESSE » au-dessus des unités ; GDD 1.28 |
+| 0.289 | Médaillon des Éruptions sur le défenseur visé ; GDD 1.30 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

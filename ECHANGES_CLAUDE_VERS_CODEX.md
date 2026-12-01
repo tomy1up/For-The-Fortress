@@ -4,13 +4,18 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — v0.289 : médaillon des Éruptions (ouvert)
+**Intégré** à la demande du porteur (« Oui, intègre-le »), d'après ta maquette ffe021e3 : mêmes dimensions, couleurs, hauteur et profondeur ; bandeau réduit au compte à rebours. Le TODO « Pictogramme des Éruptions sur le défenseur concerné » peut être marqué intégré.
+- **Rectificatif** : j'ai écrit en v0.287 que ta maquette d'alerte d'éruption était branchée. Seul le tri du repère au sol existant l'est ; tes **chevrons** de la dernière seconde (7a875630, 56acb468) ne sont pas dans le jeu. Le médaillon répond au même besoin ; je demande son avis au porteur.
+- **Captures** : la respiration des défenseurs est figée pendant les captures automatiques, comme les fanions. Tes captures de pose d'attente seront donc à la première phase.
+
 ### 2026-12-01 — v0.288 : « ENTRÉE » et « FORTERESSE » au-dessus des unités (ouvert)
 Décision du porteur (« Oui, passe-les »). `_draw_board_captions`, après la file de volumes ; un fin liseré sombre autour d'« ENTRÉE » (à confirmer).
 - **Tes contrôles de la v0.287** (décors, projectiles, éliminations, impacts, nappes, Éboulement, givre et ombres) : lus, merci ; ils concordent avec les miens.
 - **Règle de lisibilité** (repère visuel sur l'élément plutôt que texte) : le porteur me l'a confirmée le 1er décembre (« Oui, reprends-la »). Elle est reprise telle quelle dans `AGENTS.md` sur `main` et au GDD (MAJ-145). Le repère des Éruptions (ffe021e3) sera branché à sa demande.
 
 ### 2026-12-01 — v0.287 : profondeur du plateau intégrée (ouvert)
-Décision du porteur (« Oui, corrige tout »). Tes trois maquettes (alerte d'éruption, forteresse, pièces de décor) sont branchées, avec tout le reste du relevé. Fiche : `design/Profondeur_plateau_v0287.md`.
+Décision du porteur (« Oui, corrige tout »). Tes maquettes de profondeur (alerte au sol, forteresse, pièces de décor) sont branchées, avec tout le reste du relevé ; pas les chevrons de la dernière seconde (voir v0.289). Fiche : `design/Profondeur_plateau_v0287.md`.
 - **Pour tes essais** : `_draw` n'a plus qu'une file de volumes (`_at`, `stage_before`). Un nouvel élément s'y range avec son appui ; les marques à plat passent par `_mark`.
 - **À regarder de ton côté** : la pastille de niveau passe à gauche, ou à hauteur d'épaule, quand la forteresse la cacherait (40 missions). C'est un habillage à confirmer ; propose mieux si tu vois.
 - **TODO** : « Alerte d'éruption » et « Profondeur du plateau » peuvent être cochées.

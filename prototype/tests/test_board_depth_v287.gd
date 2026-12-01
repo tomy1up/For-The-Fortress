@@ -7,7 +7,7 @@ const View = preload("res://scripts/valley_view.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 const DecorArt = preload("res://scripts/decor_art.gd")
 ## Éléments triés. Les nappes (vapeurs toxiques, volutes du Drain d'âmes), les voiles, les anneaux et les marques au sol n'en font pas partie.
-const KINDS: Array[String] = ["tree","detail","prop","fortress","defender","enemy","ghost","eruption_warning","eruption","rockfall","death","death_effect","golem_burst","volatile","wind","soul","alarm","charge","burst","protection","projectile","impact","bolt","trail","sold"]
+const KINDS: Array[String] = ["tree","detail","prop","fortress","defender","enemy","ghost","eruption_warning","eruption","eruption_badge","rockfall","death","death_effect","golem_burst","volatile","wind","soul","alarm","charge","burst","protection","projectile","impact","bolt","trail","sold"]
 var checks: int = 0
 var failures: int = 0
 var mission: int = 1
@@ -30,7 +30,7 @@ func _process(_delta: float) -> bool:
 	verify_golem()
 	verify_hits()
 	for number in [5,16,71,75,104,113,134,145,164,181]: verify_game(number,number%2)
-	for kind in ["tree","detail","prop","fortress","defender","enemy","death","death_effect","projectile","impact","bolt","trail","eruption_warning","eruption","rockfall","wind","alarm"]: check(seen.has(kind),"Élément rencontré dans les contrôles : %s" % kind)
+	for kind in ["tree","detail","prop","fortress","defender","enemy","death","death_effect","projectile","impact","bolt","trail","eruption_warning","eruption","eruption_badge","rockfall","wind","alarm"]: check(seen.has(kind),"Élément rencontré dans les contrôles : %s" % kind)
 	verify_screen()
 	print("TESTS checks=%d failures=%d" % [checks,failures])
 	quit(0 if failures == 0 else 1)

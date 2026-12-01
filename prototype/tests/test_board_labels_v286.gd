@@ -36,10 +36,10 @@ func verify_map(number: int) -> void:
 		for corner in corners:
 			for point in corner: check(Rect2(center-Vector2(26,4.5),Vector2(52,9)).grow(0.01).has_point(point),"Mission %d, emplacement %d : pointes dans le losange" % [number,slot+1])
 
-## Plus aucun numéro d'emplacement dessiné sur le plateau ; le bandeau d'éruption, hors plateau, garde le sien.
+## Plus aucun numéro d'emplacement dessiné par la vue du plateau, bandeau d'éruption compris (v0.289).
 func verify_source() -> void:
 	var source: String = FileAccess.get_file_as_string("res://scripts/valley_view.gd")
-	check(source.count("\"E%d") == 1 and source.contains("effect = \"E%d %s\""),"Aucun numéro d'emplacement dessiné sur le plateau")
+	check(source.count("\"E%d") == 0,"Aucun numéro d'emplacement dessiné sur le plateau")
 	check(not source.contains("_draw_slot_marker") and source.contains("if selected == index: _draw_slot_selection(center)"),"Les pointes dorées ne marquent que l'emplacement sélectionné")
 
 func verify_screen(faction: int) -> void:

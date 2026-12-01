@@ -2572,7 +2572,7 @@ func _draw_sheet_defender(center: Vector2, id: String, spec: Dictionary, pose: D
 	var side: float = float(pose.get("direction",1.0))*SheetAnimations.base_facing(spec)
 	draw_set_transform(center,0.0,Vector2(side,1.0))
 	var age: float = float(pose.get("attack_age" if state.begins_with("attack") else state+"_age",0.0))
-	var cycle: float = SheetAnimations.phase(anim,0.0,float(pose.get("guard_age",Time.get_ticks_msec()/1000.0)),age)
+	var cycle: float = SheetAnimations.phase(anim,0.0,float(pose.get("guard_age",_ambient_clock())),age)
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
 	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region)
 	draw_set_transform(Vector2.ZERO)
@@ -3785,6 +3785,27 @@ func _stage_eruption() -> void:
 	var depth: float = project(_map_slots()[status.slot]).y
 	_at(depth,STAGE_BEHIND,"eruption_warning",_draw_eruption_warning)
 	_at(depth,STAGE_ABOVE,"eruption",_draw_eruption)
+	_at(depth,STAGE_ABOVE,"eruption_badge",_draw_eruption_badge.bind(project(_map_slots()[status.slot]),int(model.defenders[status.slot].type),str(status.state)))
+
+## Repère des Éruptions au-dessus du défenseur visé (v0.289, maquette ffe021e3 de Codex, intégration demandée par le porteur le 1er décembre 2026 : « Oui, intègre-le ») : pictogramme
+## de la phase dans un médaillon, orange pendant l'annonce et rouge pendant l'arrêt, à 14 px au-dessus du haut de la pose fixe (hauteur stable pendant les gestes). Même profondeur que le
+## défenseur, après ses cendres. Remplace le numéro d'emplacement du bandeau, qui ne se lit plus sur le plateau depuis la v0.286.
+const ERUPTION_BADGE_RADIUS := 11.0
+const ERUPTION_BADGE_ICON := 18.0
+const ERUPTION_BADGE_LIFT := 14.0
+const ERUPTION_BADGE_FILL := Color(0.07,0.09,0.08,0.96)
+const ERUPTION_BADGE_COLORS: Dictionary = {"warning":Color(1.0,0.62,0.16),"active":Color(0.95,0.32,0.26)}
+
+static func eruption_badge_center(point: Vector2, type: int) -> Vector2:
+	return point+Vector2(0.0,defender_art(type).destination(type).position.y-ERUPTION_BADGE_LIFT)
+
+func _draw_eruption_badge(point: Vector2, type: int, state: String) -> void:
+	var center: Vector2 = eruption_badge_center(point,type)
+	var accent: Color = ERUPTION_BADGE_COLORS[state]
+	draw_colored_polygon(PackedVector2Array([center+Vector2(-3.5,ERUPTION_BADGE_RADIUS-1.5),center+Vector2(3.5,ERUPTION_BADGE_RADIUS-1.5),center+Vector2(0.0,ERUPTION_BADGE_RADIUS+3.0)]),accent)
+	draw_circle(center,ERUPTION_BADGE_RADIUS,accent,true,-1,true)
+	draw_circle(center,ERUPTION_BADGE_RADIUS-1.6,ERUPTION_BADGE_FILL,true,-1,true)
+	draw_texture_rect(affix_icon({"id":"eruptions","state":state}),Rect2(center-Vector2.ONE*ERUPTION_BADGE_ICON*0.5,Vector2.ONE*ERUPTION_BADGE_ICON),false)
 
 func _draw_eruption_warning() -> void:
 	if model == null or not model.eruption_enabled() or not _eruption_warning_sheet(): return
@@ -3930,8 +3951,7 @@ static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -
 		"flood","miasma","alarm","updraft","souldrain":
 			status = model.biome_affix_status(id);name = Model.Campaign.BIOME_AFFIX_NAMES[id];effect = Model.Campaign.biome_affix_effect(affix)
 		"eruptions":
-			status = model.eruption_status();name = "Éruption"
-			if not status.is_empty(): effect = "E%d %s" % [int(status.slot)+1,"sera désactivé" if status.state == "warning" else "désactivé"]
+			status = model.eruption_status();name = "Éruption" # le défenseur visé porte le médaillon sur le plateau (v0.289)
 		"sandstorm":
 			status = model.storm_status();name = "Tempête de sable";effect = "portée −%d %%" % int(affix.range_percent)
 		"seamist":
@@ -3951,6 +3971,7 @@ static func affix_banner_for(model, affix: Dictionary, recalled: bool = false) -
 	if not warning and not affix.has("duration"): text = name # Impulsion instantanée : pas de durée à afficher.
 	if id == "updraft" and recalled and warning: # forme courte : l'annonce du rappel, plus longue, coupait « case » à droite (v0.280)
 		effect = "bond %d case%s" % [int(affix.get("tiles",1)),"s" if int(affix.get("tiles",1)) > 1 else ""]
+	if id == "eruptions" and not warning: text = "%s · %d s d'arrêt" % [name,int(ceil(remaining))]
 	if not effect.is_empty(): text += " · " + effect
 	return {"text":prefix+text,"state":str(status.state),"fraction":clampf(remaining/phase_length,0.0,1.0) if phase_length > 0.0 else 0.0,"id":id}
 

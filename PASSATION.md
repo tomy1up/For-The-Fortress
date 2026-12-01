@@ -446,11 +446,16 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.288 publiée)
+## État au 1er décembre 2026 — Claude Code (v0.289 publiée)
+
+- **v0.289, médaillon des Éruptions** (MAJ-146, « Oui, intègre-le », fiche `design/Medaillon_Eruptions_v0289.md`) : `_draw_eruption_badge` dans `valley_view.gd`, bandeau sans numéro. Test : `test_eruption_badge_v289.gd`. Respiration des défenseurs figée dans les captures.
+- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; maillon des cases compatibles avec une synergie (maquette de Codex) ; place de la pastille de niveau près de la forteresse ; revue des écrans d'après la règle de lisibilité (autres textes qui nomment E1 à E6 : synergies à former, bilan).
+- Contrôles v0.289 : régression 173/173 (376 622 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 18 références renouvelées, 251/251 au recontrôle ; la capture du Paladin ne varie plus.
+
+### v0.288 (publiée)
 
 - **v0.288, libellés au-dessus des unités** (MAJ-144, « Oui, passe-les », fiche `design/Libelles_plateau_v0288.md`) : `_draw_board_captions` dans `valley_view.gd`. Rendu seulement. Test : `test_board_depth_v287.gd` (complété).
 - **Règle de lisibilité** confirmée par le porteur et reprise dans `AGENTS.md` (MAJ-145, GDD 1.29). La revue des écrans existants reste à faire.
-- **À décider par le porteur** : intégration du repère des Éruptions au-dessus du défenseur visé (lot ffe021e3 de Codex, donné comme accepté dans sa boîte aux lettres) ; maillon des cases compatibles avec une synergie (maquette de Codex, en attente d'avis) ; revue des écrans d'après la règle de lisibilité.
 - Contrôles v0.288 : régression 172/172 (342 506 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; `valley_model.gd` inchangé ; 21 références renouvelées, 249/251 au recontrôle (les deux captures du Paladin de la mission 171 varient avec l'horloge réelle ; une passe réussie sur trois). **À faire, technique** : figer la respiration des défenseurs dans les captures (`frozen_ambient`, `_draw_sheet_defender`), puis renouveler les références.
 
 ### v0.287 (publiée)
