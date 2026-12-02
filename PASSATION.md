@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 décembre 2026 — Codex
 
-**2 décembre — Planche de style 5A.** Six pictogrammes de combat (16 PNG) illustrés sur trois extraits de la v0.294 à taille native. Contrôle du format sur le périmètre de l’essai. En attente de l’avis du porteur avant les huit icônes restantes. [Planche et notes](design/Visuels_Icones_5A.md)
+**2 décembre — Icônes de combat 5A complètes.** Le porteur a validé le style pour le prototype. Les 14 pictogrammes (39 PNG) sont dans `prototype/assets/ui/icons/` et passent le contrôle du sous-lot sans anomalie. La planche du lot complet est présentée au porteur avant branchement par Claude Code. Les lots 5B et 5C restent à produire. [Maquette et contrôles](design/Visuels_Icones_5A.md)
 
 **1er décembre — Éclat intégré du Paladin du Rempart.** Contrôle v0.291 en mission 171 Héroïque, à gauche et à droite à ×1 et ×2. L’éclat reste sur son axe et le ralentissement apparaît à l’impact. 108 captures et 428 contrôles ciblés réussis. Le porteur accepte le rendu pour le prototype. [Captures](design/Visuels_Paladin_Virage.md#contrôle-de-léclat-intégré-en-v0291)
 

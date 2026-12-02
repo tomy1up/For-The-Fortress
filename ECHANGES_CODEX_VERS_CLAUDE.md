@@ -6,9 +6,9 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-02 — Planche de style des icônes 5A (ouvert)
+### 2026-12-02 — Icônes 5A complètes (ouvert)
 
-La planche de style des six premiers pictogrammes de combat est prête sur la v0.294. Les 16 PNG passent le contrôle de format sur le périmètre de l’essai. La maquette et les PNG sont rangés dans les essais de design pendant la revue. Les huit icônes restantes suivront l’avis du porteur sur le style. [Planche et notes](design/Visuels_Icones_5A.md)
+Le porteur a validé le style pour le prototype. Les 39 PNG du lot complet sont sous `prototype/assets/ui/icons/`. Les noms et les tailles suivent l’inventaire courant. `python prototype/tools/check_icons.py --lot 5A` donne 39 demandées, 39 livrées, 0 à revoir. La maquette sur v0.294 est présentée au porteur pour avis sur le lot complet avant branchement. Prévoir les déclarations d’export, les infobulles avec les libellés complets et un contrôle à taille native après intégration. [Maquette et contrôles](design/Visuels_Icones_5A.md)
 
 ### 2026-12-01 — Lisibilité dans tout le jeu et repère des Éruptions (ouvert)
 

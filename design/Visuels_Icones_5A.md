@@ -1,6 +1,27 @@
-# Planche de style des icônes de combat
+# Icônes de combat du lot 5A
 
-Essai du 2 décembre 2026 sur la v0.294. À valider visuellement avant la production des huit autres icônes du lot 5A.
+Le porteur a validé pour le prototype la première planche de style le 2 décembre 2026. Le lot complet est proposé à son avis avant branchement.
+
+![Lot complet à taille de jeu](essais/icones_interface_lot5/Lot_5A_en_situation.png)
+
+Les 14 pictogrammes sont dans [le dossier d’assets](../prototype/assets/ui/icons/). Les six motifs du pilote sont repris dans leurs versions validées. Les huit nouveaux se distinguent par leur silhouette, notamment le rayon d’effet et la portée sur le plateau, ainsi que l’explosion et la brûlure.
+
+| Motif ajouté | Lecture |
+| --- | --- |
+| Trois silhouettes | Nombre d’ennemis |
+| Étoile d’impact | Explosion |
+| Trajectoire avec un point de rebond et une flèche | Rebond |
+| Volute recourbée | Malédiction |
+| Flamme à cœur clair | Brûlure |
+| Cadre à coins ouverts autour de trois points | Nombre de cibles touchées |
+| Anneau circulaire à flèches sortantes | Rayon d’effet |
+| Deux chevrons vers le haut | Niveau du défenseur |
+
+Le contrôle du lot complet avec `check_icons.py --lot 5A --planche` donne 39 fichiers attendus, 39 livrés, 0 à revoir. Le contraste mesuré sur fond de panneau va de 6,4 à 13,2 pour 1. Chaque PNG garde une marge minimale d’un pixel. Les 16 PNG du pilote sont identiques aux originaux. Les extraits sont composés sur des captures de la v0.294 et les deux échantillons de dégâts sur la durée illustrent les pictogrammes. Le contrôle interactif reste à faire après branchement.
+
+## Planche de style validée
+
+Essai initial du 2 décembre 2026 sur la v0.294.
 
 ![Comparatif à taille réelle](essais/icones_interface_lot5/Planche_style_5A.png)
 
