@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 décembre 2026 — Codex
 
-**2 décembre — Portraits du catalogue de défenseurs.** 38 nouveaux cadrages et dix du pilote, couvrant les 48 types actuellement proposés. Tous chargés en recrutement dans Godot v0.294. Huit captures du recrutement et du bilan, différences confinées aux portraits. Présenté au porteur avant branchement. [Comparatifs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable)
+**2 décembre — Option de boutique dans le pied de campagne.** Maquette v0.294 avec case + cliquable, unité cochée, médaille d’amélioration, laurier du héros et cadenas si la progression est indisponible. Seize captures et 944 contrôles de référence. Présentée au porteur avant branchement. [Comparatif et réglages](design/Visuels_Option_Campagne.md)
+
+**2 décembre — Portraits du catalogue de défenseurs.** 38 nouveaux cadrages et dix du pilote, couvrant les 48 types actuellement proposés. Tous chargés en recrutement dans Godot v0.294. Huit captures du recrutement et du bilan, différences confinées aux portraits. Extension acceptée le 2 décembre pour le prototype, à brancher. [Comparatifs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable)
 
 **2 décembre — Portraits d’attaquants étendus aux 25 identités.** Dix-neuf nouveaux PNG et six du pilote. Vingt-deux captures Godot v0.294, écarts confinés aux portraits dans la prévision et l’inspection de la Braise. Extension acceptée le 2 décembre pour le prototype, à brancher. [Comparatifs](design/Visuels_Portraits_Ennemis.md#extension-à-tous-les-attaquants)
 

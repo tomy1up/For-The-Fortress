@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Repère de l’option de boutique (ouvert)
+
+Maquette du pied de campagne v0.294 dans les deux factions. Le quatrième cadre devient une entrée directe vers la boutique si le profil est disponible. La coche désigne l’unité choisie, remplacée par une médaille si l’amélioration héroïque est acquise. Le cinquième cadre du héros porte un laurier distinct. Le pied s’allège et la navigation existante reste accessible au clavier. Seize captures, branchement après avis. [Détails et contrôles](design/Visuels_Option_Campagne.md)
+
 ### 2026-12-02 — Portraits des 48 défenseurs disponibles (ouvert)
 
-38 PNG 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/defenders/`. Les 48 types ont été chargés dans les boutons de recrutement Godot v0.294. Quatre paires de captures en recrutement et bilan, dont une par faction en bilan avec les pastilles de niveaux 2 et 4A. Le périmètre couvre les six recrues de base, les 40 unités de boutique actives et les deux héros. Les types retirés 46 et 47 gardent le repli existant dans les anciens rapports. Proposition soumise au porteur. [Comparatifs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable)
+38 PNG 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/defenders/`. Les 48 types ont été chargés dans les boutons de recrutement Godot v0.294. Quatre paires de captures en recrutement et bilan, dont une par faction en bilan avec les pastilles de niveaux 2 et 4A. Le périmètre couvre les six recrues de base, les 40 unités de boutique actives et les deux héros. Les types retirés 46 et 47 gardent le repli existant dans les anciens rapports. Extension acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les ressources de `4a1a498b`. [Comparatifs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable)
 
 ### 2026-12-02 — Extension des portraits à tous les attaquants (ouvert)
 

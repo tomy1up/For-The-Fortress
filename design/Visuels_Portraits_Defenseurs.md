@@ -29,7 +29,7 @@ Les vignettes de 30 px sont une planche de comparaison en dimensions natives. Le
 
 ## Extension au catalogue jouable
 
-Proposition du 2 décembre 2026. Les 38 nouveaux cadrages complètent les dix portraits du pilote. Le lot couvre les 48 défenseurs disponibles, soit six unités de base, 20 unités de boutique par faction et les deux héros. Le Fantassin squelette et le Tirailleur gnome retirés gardent le repli sur la silhouette entière pour les anciens rapports.
+Extension acceptée pour le prototype par le porteur le 2 décembre 2026. Les 38 nouveaux cadrages complètent les dix portraits du pilote. Le lot couvre les 48 défenseurs disponibles, soit six unités de base, 20 unités de boutique par faction et les deux héros. Le Fantassin squelette et le Tirailleur gnome retirés gardent le repli sur la silhouette entière pour les anciens rapports.
 
 ![Comparaison dans les panneaux de recrutement et de bilan](essais/portraits_defenseurs_v0294/Portraits_extension_en_situation.png)
 
