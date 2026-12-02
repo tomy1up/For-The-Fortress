@@ -23,7 +23,7 @@ La suite existante sur les images d’interface passe sur la v0.294 de référen
 
 ## Extension à tous les attaquants
 
-Proposition du 2 décembre 2026. Dix-neuf portraits complètent les six du pilote. Le dossier contient désormais une image par identité du catalogue (25 PNG). Les animaux et les créatures gardent leurs signes distinctifs dans le cadrage : carapace de la Tortue, ailes de l’Aigle, cornes du Bouquetin, pinces du Crabe et queue du Scorpion. Les plus petites silhouettes conservées presque entières gardent leur équipement ou leur forme reconnaissable.
+Extension acceptée par le porteur pour le prototype le 2 décembre 2026. Dix-neuf portraits complètent les six du pilote. Le dossier contient désormais une image par identité du catalogue (25 PNG). Les animaux et les créatures gardent leurs signes distinctifs dans le cadrage : carapace de la Tortue, ailes de l’Aigle, cornes du Bouquetin, pinces du Crabe et queue du Scorpion. Les plus petites silhouettes conservées presque entières gardent leur équipement ou leur forme reconnaissable.
 
 ![Les 19 nouveaux portraits à 32 × 36 px](essais/portraits_ennemis_v0294/Portraits_extension_avant_apres.png)
 

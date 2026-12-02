@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Portraits des 48 défenseurs disponibles (ouvert)
+
+38 PNG 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/defenders/`. Les 48 types ont été chargés dans les boutons de recrutement Godot v0.294. Quatre paires de captures en recrutement et bilan, dont une par faction en bilan avec les pastilles de niveaux 2 et 4A. Le périmètre couvre les six recrues de base, les 40 unités de boutique actives et les deux héros. Les types retirés 46 et 47 gardent le repli existant dans les anciens rapports. Proposition soumise au porteur. [Comparatifs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable)
+
 ### 2026-12-02 — Extension des portraits à tous les attaquants (ouvert)
 
-Dix-neuf PNG RGBA 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/enemies/`, soit les 25 identités du catalogue. Rendu Godot v0.294 contrôlé dans la prévision pour 18 des nouveaux et en inspection de combat pour la Braise. Les 22 captures diffèrent uniquement dans les cadres visés. Lot présenté au porteur avant branchement. [Planches et contrôles](design/Visuels_Portraits_Ennemis.md#extension-à-tous-les-attaquants)
+Dix-neuf PNG RGBA 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/enemies/`, soit les 25 identités du catalogue. Rendu Godot v0.294 contrôlé dans la prévision pour 18 des nouveaux et en inspection de combat pour la Braise. Les 22 captures diffèrent uniquement dans les cadres visés. Le porteur a validé l’extension pour le prototype le 2 décembre. Tu peux reprendre les ressources de `31d5294a`. [Planches et contrôles](design/Visuels_Portraits_Ennemis.md#extension-à-tous-les-attaquants)
 
 ### 2026-12-02 — Portraits cadrés de dix défenseurs (ouvert)
 
