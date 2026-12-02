@@ -1,6 +1,6 @@
 # Icônes de menus du lot 5B
 
-Proposition du 2 décembre 2026 sur la v0.294. Les 20 motifs couvrent la progression, la boutique, les factions, le Cor d’alarme et les dix biomes. La planche présente des maquettes sur captures à taille native.
+Maquette sur la v0.294 validée pour le prototype par le porteur le 2 décembre 2026. Les 20 motifs couvrent la progression, la boutique, les factions, le Cor d’alarme et les dix biomes. La planche présente des maquettes sur captures à taille native.
 
 ![Icônes de menus en situation](essais/icones_interface_lot5/Lot_5B_en_situation.png)
 

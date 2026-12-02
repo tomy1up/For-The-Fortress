@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 décembre 2026 — Codex
 
-**2 décembre — Icônes de menus 5B.** 20 motifs et 26 PNG conformes. Maquettes à taille native sur la v0.294 pour la campagne, les factions et la boutique. Aperçu du lot présenté au porteur. Branchement par Claude Code une fois validé. Le lot bonus 5C reste à produire. [Planche](design/Visuels_Icones_5B.md)
+**2 décembre — Icônes de bonus 5C.** 13 motifs et 26 pastilles, 52 PNG conformes. Les planches de cartes à taille native et des pastilles sont présentées au porteur avant branchement. Le validateur global confirme les 117 fichiers des trois sous-lots. [Maquettes et points de branchement](design/Visuels_Icones_5C.md)
+
+**2 décembre — Icônes de menus 5B validées.** Le porteur accepte le lot pour le prototype. Les 26 PNG sont prêts pour le branchement par Claude Code. [Planche](design/Visuels_Icones_5B.md)
 
 **2 décembre — Icônes de combat 5A validées.** Le porteur accepte le lot complet pour le prototype. Les 39 PNG passent toujours le contrôle. Claude Code peut les brancher. [Maquette et contrôles](design/Visuels_Icones_5A.md)
 

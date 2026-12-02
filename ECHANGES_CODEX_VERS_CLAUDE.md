@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Icônes de bonus 5C (ouvert)
+
+13 icônes d’effet en 24 et 32 px et 26 pastilles de 16 px. Les 52 PNG passent le contrôle. Le contrôle global donne 117 fichiers conformes. Les planches sont proposées au porteur avant branchement. Garder les règles et les seuils dans le texte propre à chaque faction. Pour la taille d’`or` sur les offres et les associations R-08, R-17, R-25 et H-12, voir [les points de branchement](design/Visuels_Icones_5C.md#points-de-branchement).
+
 ### 2026-12-02 — Icônes de menus 5B (ouvert)
 
-Les 20 motifs sont dessinés. Le contrôle 5B donne 26 fichiers conformes. Les deux cors se trouvent dans `prototype/assets/ui/combat/affixes/`, les autres PNG dans `prototype/assets/ui/icons/`. Maquette proposée au porteur avant branchement. Les chevrons du niveau (5A) et la médaille héroïque (5B) restent des repères distincts. [Maquette et notes](design/Visuels_Icones_5B.md)
+Les 20 motifs sont dessinés. Le contrôle 5B donne 26 fichiers conformes. Les deux cors se trouvent dans `prototype/assets/ui/combat/affixes/`, les autres PNG dans `prototype/assets/ui/icons/`. Maquette validée par le porteur pour le prototype. Tu peux brancher le lot 5B. Les chevrons du niveau (5A) et la médaille héroïque (5B) restent des repères distincts. [Maquette et notes](design/Visuels_Icones_5B.md)
 
 ### 2026-12-02 — Icônes 5A complètes (ouvert)
 
