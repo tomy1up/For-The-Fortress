@@ -1,6 +1,7 @@
 extends ColorRect
 const Talents = preload("res://scripts/meta_talents.gd")
 const Expanded = Talents.Linked
+const Portraits = preload("res://scripts/portraits.gd")
 const TREE_ROLES: Array = [["Forteresse et portée","Tirs à distance","Magie et explosions"],["Haches et rebonds","Malédictions","Explosifs"]]
 signal closed
 
@@ -114,6 +115,7 @@ var point_labels: Array[Label] = []
 var tier_labels: Array[Label] = []
 var detail_title: Label
 var detail_text: Label
+var detail_portraits: Array[Control] = [] # familles concernées, ou forteresse (v0.292)
 var inspected: int = 0
 var confirm: ConfirmationDialog
 var reset_quote: Dictionary = {}
@@ -178,12 +180,36 @@ func _ready() -> void:
 	var box := StyleBoxFlat.new();box.bg_color = Color("132820");box.set_corner_radius_all(6);info.add_theme_stylebox_override("panel",box)
 	detail_title = label_at(info,"",Rect2(16,4,1184,26),18)
 	detail_text = label_at(info,"",Rect2(16,32,1184,72),14)
+	detail_text.add_theme_constant_override("line_spacing",1)
+	for index in range(4): # forteresse et trois familles au plus
+		var portrait := Portraits.Portrait.new(Rect2(0,30,60,70),false);info.add_child(portrait);detail_portraits.append(portrait)
+		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
 	reset_button = button_at(self,"",Rect2(32,730,320,42),_request_reset)
 	button_at(self,"Retour · Échap",Rect2(940,730,308,42),close)
 	notice = label_at(self,"",Rect2(370,730,550,58),12)
 	confirm = ConfirmationDialog.new();confirm.title = "Réinitialiser les talents"
 	confirm.ok_button_text = "Réinitialiser gratuitement";confirm.cancel_button_text = "Annuler"
-	confirm.confirmed.connect(_reset);confirm.canceled.connect(_cancel_reset);add_child(confirm);hide()
+	confirm.confirmed.connect(_reset);confirm.canceled.connect(_cancel_reset);add_child(confirm);_style_confirm();hide()
+
+## Fenêtre de réinitialisation aux couleurs du jeu (v0.292), au lieu de la fenêtre grise du moteur.
+func _style_confirm() -> void:
+	var body := StyleBoxFlat.new();body.bg_color = Color("122a21");body.set_content_margin_all(20)
+	confirm.add_theme_stylebox_override("panel",body)
+	for state in ["embedded_border","embedded_unfocused_border"]:
+		var border := StyleBoxFlat.new();border.bg_color = Color("1b3b30");border.border_color = Color("a58b55");border.set_border_width_all(1);border.set_corner_radius_all(8)
+		border.expand_margin_left = 8;border.expand_margin_right = 8;border.expand_margin_bottom = 8;border.expand_margin_top = 36
+		confirm.add_theme_stylebox_override(state,border)
+	confirm.add_theme_color_override("title_color",Color("e0dbbf"));confirm.add_theme_font_size_override("title_font_size",18)
+	for icon in ["close","close_pressed"]: confirm.add_theme_icon_override(icon,ImageTexture.new())
+	confirm.get_label().add_theme_font_size_override("font_size",16);confirm.get_label().add_theme_color_override("font_color",Color("d9e4d7"))
+	for button in [confirm.get_ok_button(),confirm.get_cancel_button()]:
+		button.add_theme_font_size_override("font_size",15);button.custom_minimum_size = Vector2(230,40)
+		for state in ["normal","hover","pressed","focus"]:
+			var box := StyleBoxFlat.new();box.bg_color = Color("28493d") if state in ["hover","pressed"] else Color("1c3a30")
+			box.border_color = Color("f2dc9a") if state in ["hover","focus"] else Color("74866b");box.set_border_width_all(2 if state == "focus" else 1);box.set_corner_radius_all(5)
+			box.content_margin_left = 20;box.content_margin_right = 20;box.content_margin_top = 9;box.content_margin_bottom = 9
+			if state == "focus": box.bg_color = Color.TRANSPARENT
+			button.add_theme_stylebox_override(state,box)
 
 func open(for_profile: RefCounted, for_faction: int) -> void:
 	if for_profile == null or for_faction not in [0,1]: return
@@ -315,11 +341,29 @@ func _inspect(index: int) -> void:
 	if definition.parent >= 0:
 		var parent: Dictionary = Expanded.node(faction,definition.parent)
 		detail_text.text += " Prérequis : %s au rang %d/%d." % [parent.name,parent.maximum,parent.maximum]
+	_show_detail_portraits(Expanded.node_effect(faction,index))
 	var gain: String = "" if profile.blocked else _rank_gain(index)
 	if not gain.is_empty(): detail_text.text += "\nProchain rang · "+gain
 	detail_text.text += "\n"+("Profil protégé : enregistrement à vérifier." if profile.blocked else reason if not reason.is_empty() else "Coût : 1 point · Cliquez pour investir un rang.")
+	# Le texte tient à côté des images : il se resserre s'il le faut.
+	for font_size in [14,13,12,11]:
+		detail_text.add_theme_font_size_override("font_size",font_size)
+		if detail_text.get_line_count()*(detail_text.get_line_height()+detail_text.get_theme_constant("line_spacing")) <= 75.0: break
 	scrollers[definition.tree].ensure_control_visible(nodes[index])
 	if descriptions[index].visible: scrollers[definition.tree].ensure_control_visible(descriptions[index])
+
+## Familles que le talent renforce, ou la forteresse : portraits à droite du texte, qui se resserre pour eux.
+func _show_detail_portraits(effect: Dictionary) -> void:
+	var pictures: Array = []
+	if effect.has("hp"): pictures.append([Portraits.fortress(faction),"Forteresse"])
+	for type in effect.get("types",[]): pictures.append([Portraits.unit(int(type)),Expanded.Shop.family_label(int(type))])
+	for index in range(detail_portraits.size()):
+		var portrait = detail_portraits[index]
+		portrait.visible = index < pictures.size()
+		if not portrait.visible: continue
+		portrait.position.x = 1206-64*(pictures.size()-index)
+		portrait.set_picture(pictures[index][0]);portrait.tooltip_text = pictures[index][1]
+	detail_text.size = Vector2(1184-64*pictures.size(),72)
 
 func _number(value: float) -> String:
 	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".",",")

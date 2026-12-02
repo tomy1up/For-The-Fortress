@@ -345,10 +345,13 @@ for name,state,faction in cases:
             assert counts==expected, counts
             main_entry = counts.index(max(counts))+1 if counts[0]!=counts[1] else 0
             assert forecast['labels']==[
-                [f'ENTRÉE {index}'+(' · PRINCIPALE' if index==main_entry else ''),f'{count} ennemis']
+                [index,count,index==main_entry]
                 for index,count in enumerate(counts,1)
             ]
             assert forecast['note']=='Survolez les groupes pour les détails.' # effectif par entrée : plateau et pastilles seulement (v0.291)
+            if len(forecast['group_routes'])==1: # un seul groupe : les cartouches suffisent (v0.294)
+                assert forecast['group_routes']==['']
+                forecast['group_routes'] = []; counts = [0,0]
             displayed_counts = [0,0]
             for group in forecast['group_routes']:
                 for segment in group.split(' / '):
@@ -361,7 +364,7 @@ for name,state,faction in cases:
         if state=='preparation':
             forecast=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('ROUTE_FORECAST_SNAPSHOT=')))
             assert [entry['count'] for entry in forecast['entries']]==[4,3,3]
-            assert 'Entrée 3' in forecast['group_routes'][0]
+            assert forecast['group_routes']==[''] and [label[:2] for label in forecast['labels']]==[[1,4],[2,3],[3,3]] # un seul groupe : les cartouches suffisent (v0.294)
         if state=='purchase':
             assert re.search(r'ROUTE_PURCHASE_HINT=Trajet à portée · Entrée 1 : \d+ % · Entrée 2 : \d+ % · Entrée 3 : \d+ %',text)
         if state=='specialisation' and faction=='alliance':
@@ -626,6 +629,7 @@ for name,state,faction in cases:
         fortress=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('FORTRESS_SNAPSHOT=')))
         expected={'damaged':(10,1),'critical':(4,2),'destroyed':(0,3)}.get(name.rsplit('_',1)[1],(20,0))
         assert fortress['faction']==(0 if faction=='alliance' else 1) and fortress['e6_clear'] and (fortress['hp'],fortress['condition'])==expected
+        assert fortress['gauge']=={20:68,10:34,4:14,0:0}[fortress['hp']],fortress # jauge au pied de la forteresse (v0.293)
         color=int(fortress['banner'],16);red=(color>>16)&255;blue=color&255
         assert (blue>red) if faction=='alliance' else (red>blue)
     if state in ['forecast','forecast_boss']:

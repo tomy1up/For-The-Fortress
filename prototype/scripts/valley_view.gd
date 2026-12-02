@@ -60,11 +60,14 @@ var purchase_preview: Dictionary = {}
 var upgrade_preview: Dictionary = {}
 var preview_synergy_unit: Dictionary = {}
 var inspected_enemy_id: int = -1
+var _breach_shift: float = NAN
+var _enemy_bars: Array[Rect2] = [] # barres de vie dessinées dans l'image en cours
 var royal_hurt_age: float = 2.0
 var royal_rally_age: float = 2.0
 var breach_feedback: Dictionary = {}:
 	set(value):
 		breach_feedback = value
+		_breach_shift = NAN # la bulle choisit sa place à son prochain dessin
 		if int(value.get("damage",0)) > 0 and int(value.get("count",0)) > 0: royal_hurt_age = 0.0
 
 func reset_royal_animation() -> void:
@@ -1630,7 +1633,11 @@ func open_synergy_slots() -> Array:
 
 ## Maillon cyan à plat sur la case : deux anneaux de 4 px de rayon, décalés.
 const OPEN_SLOT_COLOR := Color("8bd5e6")
-func _draw_open_synergy_slot(center: Vector2) -> void:
+## Liseré du losange (v0.293, dessin 3d0ff098 de Codex, accepté par le porteur le 1er décembre 2026) : il reste visible quand un défenseur cache le maillon.
+func _draw_open_synergy_slot(center: Vector2, diamond: PackedVector2Array) -> void:
+	var rim: PackedVector2Array = diamond.duplicate();rim.append(diamond[0])
+	draw_polyline(rim,SYNERGY_INK,4.0,true)
+	draw_polyline(rim,OPEN_SLOT_COLOR,2.0,true)
 	for offset in [Vector2(-3.5,1.0),Vector2(3.5,-1.0)]:
 		draw_circle(center+offset,4.0,SYNERGY_INK,true,-1,true)
 		draw_circle(center+offset,4.0,OPEN_SLOT_COLOR,false,1.2,true)
@@ -1676,29 +1683,65 @@ func _draw_slot_selection(center: Vector2) -> void:
 		draw_polyline(corner,SLOT_INK,5.5,true)
 		draw_polyline(corner,SLOT_ACCENT,2.75,true)
 
-## Numéros des emplacements (v0.291, revue de lisibilité) : deux secondes et demie après une touche 1 à 6, au bas de chaque losange et au-dessus des unités. Le plateau se lit sans eux le reste
-## du temps. Habillage de prototype à confirmer.
+## Touches des emplacements (v0.293, dessin 1fe19d92 de Codex, accepté par le porteur le 1er décembre 2026) : deux secondes et demie après une touche 1 à 6, un cartouche en forme de touche
+## relié à la pointe du losange, au-dessus des unités. Le plateau se lit sans eux le reste du temps.
 const SLOT_NUMBER_SECONDS := 2.5
 const SLOT_NUMBER_FADE := 0.4
-const SLOT_NUMBER_RADIUS := 8.0
-const SLOT_NUMBER_DROP := 13.0
-const SLOT_NUMBER_COLORS: Array[Color] = [Color("e0e7db"),SLOT_ACCENT] # autre emplacement, emplacement sélectionné
+const KEYCAP_SIZE := Vector2(18,16)
+const KEYCAP_CUT := 2.0
+const KEYCAP_FILLS: Array[Color] = [Color("22372f"),Color("423822")] # autre case, case sélectionnée
+const KEYCAP_EDGES: Array[Color] = [Color("8eb1a6"),SLOT_ACCENT]
+const KEYCAP_DIGITS: Array[Color] = [Color("e0e7db"),SLOT_ACCENT]
+## Places essayées, dans l'ordre : sous la pointe basse, à droite, à gauche. Chacune avec la pointe du losange qu'elle rejoint et le bord du cartouche où arrive le trait.
+const KEYCAP_PLACES: Array = [[Vector2(0,23),Vector2(0,13),Vector2(0,-8)],[Vector2(36,0),Vector2(26,0),Vector2(-9,0)],[Vector2(-36,0),Vector2(-26,0),Vector2(9,0)]]
 var slot_numbers_remaining: float = 0.0
 
 func show_slot_numbers() -> void:
 	slot_numbers_remaining = SLOT_NUMBER_SECONDS
 	queue_redraw()
 
+## Encombrement d'un défenseur au repos, des deux côtés, pour que le cartouche ne bouge pas avec les poses.
+static func defender_footprint(point: Vector2, type: int) -> Rect2:
+	var area: Rect2 = defender_art(type).destination(type)
+	var reach: float = maxf(absf(area.position.x),absf(area.end.x))
+	return Rect2(point+Vector2(-reach,area.position.y),Vector2(reach*2.0,area.size.y))
+
+static func keycap_area(point: Vector2, place: int) -> Rect2:
+	return Rect2(point+KEYCAP_PLACES[place][0]-KEYCAP_SIZE*0.5,KEYCAP_SIZE)
+
+## Place du cartouche de chaque case : la première qui ne touche aucun défenseur ni aucun cartouche déjà posé ; à défaut, la première qui ne touche aucun cartouche ; sinon la place basse.
+func keycap_places() -> Array[int]:
+	var bodies: Array[Rect2] = [];var posed: Array[Rect2] = [];var result: Array[int] = []
+	for slot in range(_map_slots().size()):
+		if model != null and not model.defenders[slot].is_empty(): bodies.append(defender_footprint(project(_map_slots()[slot]),int(model.defenders[slot].type)))
+	for slot in range(_map_slots().size()):
+		var point: Vector2 = project(_map_slots()[slot])
+		var free: Array = range(KEYCAP_PLACES.size()).filter(func(place: int) -> bool: return not posed.any(func(other: Rect2) -> bool: return other.intersects(keycap_area(point,place).grow(1.0))))
+		var clear: Array = free.filter(func(place: int) -> bool: return not bodies.any(func(body: Rect2) -> bool: return body.intersects(keycap_area(point,place).grow(1.0))))
+		result.append(int(clear[0]) if not clear.is_empty() else int(free[0]) if not free.is_empty() else 0)
+		posed.append(keycap_area(point,result[slot]).grow(1.0))
+	return result
+
+static func keycap_outline(box: Rect2, cut: float) -> PackedVector2Array:
+	var a: Vector2 = box.position;var b: Vector2 = box.end
+	return PackedVector2Array([Vector2(a.x+cut,a.y),Vector2(b.x-cut,a.y),Vector2(b.x,a.y+cut),Vector2(b.x,b.y-cut),Vector2(b.x-cut,b.y),Vector2(a.x+cut,b.y),Vector2(a.x,b.y-cut),Vector2(a.x,a.y+cut)])
+
 func _draw_slot_numbers() -> void:
 	if slot_numbers_remaining <= 0.0: return
 	var alpha: float = clampf(slot_numbers_remaining/SLOT_NUMBER_FADE,0.0,1.0)
+	var places: Array[int] = keycap_places()
 	for index in range(_map_slots().size()):
-		var center: Vector2 = project(_map_slots()[index])+Vector2(0.0,SLOT_NUMBER_DROP)
-		var accent := Color(SLOT_NUMBER_COLORS[int(selected == index)],alpha)
-		draw_circle(center,SLOT_NUMBER_RADIUS,accent,true,-1,true)
-		draw_circle(center,SLOT_NUMBER_RADIUS-1.4,Color(SLOT_INK,alpha),true,-1,true)
+		var center: Vector2 = project(_map_slots()[index])
+		var place: Array = KEYCAP_PLACES[places[index]]
+		var tone: int = int(selected == index)
+		var box: Rect2 = keycap_area(center,places[index])
+		draw_line(center+place[1],center+place[0]+place[2],Color(SLOT_INK,alpha),3.5,true)
+		draw_line(center+place[1],center+place[0]+place[2],Color(KEYCAP_EDGES[tone],alpha),1.5,true)
+		draw_colored_polygon(keycap_outline(box.grow(1.0),KEYCAP_CUT+1.0),Color(SLOT_INK,alpha))
+		draw_colored_polygon(keycap_outline(box,KEYCAP_CUT),Color(KEYCAP_EDGES[tone],alpha))
+		draw_colored_polygon(keycap_outline(box.grow(-1.5),KEYCAP_CUT-0.5),Color(KEYCAP_FILLS[tone],alpha))
 		var width: float = font.get_string_size(str(index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
-		draw_string(font,center+Vector2(-width*0.5,4.5),str(index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,12,accent)
+		draw_string(font,box.get_center()+Vector2(-width*0.5,4.5),str(index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color(KEYCAP_DIGITS[tone],alpha))
 
 ## Portée sur la route (v0.280, dessin de Codex validé) : filet sombre de 7 px et trait coloré de 3,5 px, découpés par l'anneau de portée là où la route le traverse.
 const RANGE_ROAD_INK := Color("233734")
@@ -2006,7 +2049,7 @@ func _draw() -> void:
 		var diamond := PackedVector2Array([center + Vector2(-26, 0), center + Vector2(0, -13), center + Vector2(26, 0), center + Vector2(0, 13)])
 		draw_colored_polygon(diamond, SLOT_FILL)
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
-		if index in open_slots: _draw_open_synergy_slot(center)
+		if index in open_slots: _draw_open_synergy_slot(center,diamond)
 		if selected == index: _draw_slot_selection(center)
 	_draw_fortress_yard(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()
@@ -2017,6 +2060,7 @@ func _draw() -> void:
 			draw_arc(entrance,9.0,0.0,TAU,32,entry_color(index),2.0,true)
 		if index in highlighted_entries:
 			draw_arc(entrance, 9.0, 0.0, TAU, 24, entry_color(index), 2.0, true)
+		_draw_entrance_arrow(screen_routes[index],ENTRANCE_ARROW_FILL if screen_routes.size()==1 else entry_color(index))
 		draw_circle(entrance,5,Color("debd7f") if screen_routes.size()==1 else entry_color(index))
 	if model != null:
 		var protection_positions: Dictionary = {}
@@ -2045,10 +2089,11 @@ func _draw() -> void:
 	if model != null: _draw_warlord_cries()
 	_stage.sort_custom(stage_before)
 	_compact_shields.clear()
+	_enemy_bars.clear()
 	_inspected_bar = Vector2.INF
 	_guardian_bar = Vector2.INF
 	for item in _stage: item.draw.call()
-	_draw_board_captions(screen_routes)
+	_draw_board_captions()
 	_draw_slot_numbers()
 	if model != null:
 		for badge in _compact_shields: _draw_compact_shield(badge.at,badge.enemy,float(badge.fade))
@@ -2056,15 +2101,7 @@ func _draw() -> void:
 		_draw_thefts()
 		_draw_headwinds()
 	_draw_affix_banner()
-	var entry_labels: Array[Dictionary] = entry_label_layouts()
-	for index in range(entry_labels.size()):
-		var entry: Dictionary = entry_labels[index]
-		var source: bool = index == inspected_entry # étiquette remplie : l'ennemi inspecté vient de là
-		var box:=StyleBoxFlat.new();box.bg_color=entry.color if source else Color("10271f");box.border_color=entry.color
-		box.set_border_width_all(1);box.set_corner_radius_all(5)
-		draw_style_box(box,entry.area)
-		draw_string(font,entry.area.position+Vector2(8,17),entry.title,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("10271f") if source else entry.color)
-		if not entry.detail.is_empty(): draw_string(font,entry.area.position+Vector2(8,35),entry.detail,HORIZONTAL_ALIGNMENT_LEFT,-1,12,INK)
+	_draw_entry_labels(inspected_entry)
 	if not breach_feedback.is_empty(): _draw_breach_feedback()
 	walking_meshes.end_frame()
 
@@ -2159,6 +2196,16 @@ func _draw_enemy_shadow(point: Vector2, enemy: Dictionary, alpha: float) -> void
 	draw_circle(Vector2(0,3),10,Color(0,0,0,0.25*alpha),true,-1,true)
 	draw_set_transform(Vector2.ZERO)
 
+## Couleur d'une barre de vie (v0.293, dessin 96a0b974 de Codex, accepté par le porteur le 1er décembre 2026) : atténuée pour un ennemi ordinaire indemne, vive dès qu'il est blessé. Les
+## champions, les ennemis à bouclier et les profils particuliers gardent la teinte vive ; l'ennemi inspecté, le doré.
+const BAR_INSPECTED := Color("edcc80")
+const BAR_ORDINARY := Color("a1ba75")
+const BAR_UNHARMED := Color("6c825b")
+static func enemy_bar_color(enemy: Dictionary, ratio: float, inspected: int) -> Color:
+	if int(enemy.get("id",-2)) == inspected: return BAR_INSPECTED
+	var plain: bool = int(enemy.get("type",1)) <= 5 and not enemy.get("champion",false) and float(enemy.get("shield",0.0)) <= 0.0
+	return BAR_UNHARMED if plain and ratio >= 1.0 else BAR_ORDINARY
+
 ## Ennemi et ce qui est attaché à son corps : barre de vie, badges, bouclier, traits, brûlure.
 func _draw_enemy_actor(enemy: Dictionary, point: Vector2, birth: Dictionary) -> void:
 	if model.enemy_underground(enemy):
@@ -2176,7 +2223,8 @@ func _draw_enemy_actor(enemy: Dictionary, point: Vector2, birth: Dictionary) -> 
 	if int(enemy.id) == inspected_enemy_id: _inspected_bar = bar_position+Vector2(12,0)
 	if int(enemy.id) == _inspected_guardian_id: _guardian_bar = bar_position+Vector2(12,0)
 	draw_rect(Rect2(bar_position, Vector2(24, 4)), Color("472f2a"))
-	draw_rect(Rect2(bar_position, Vector2(24 * ratio, 4)), Color("edcc80") if enemy.id == inspected_enemy_id else Color("a1ba75"))
+	draw_rect(Rect2(bar_position, Vector2(24 * ratio, 4)), enemy_bar_color(enemy,ratio,inspected_enemy_id))
+	_enemy_bars.append(Rect2(bar_position,Vector2(24,4)))
 	_draw_enemy_badges(enemy,bar_position)
 	var compact: float = alarm_compact(int(enemy.id))
 	_draw_enemy_shield(point,enemy,bar_position,compact)
@@ -2319,10 +2367,38 @@ func _enemy_tint(hit_strength: float) -> Color:
 	color.a = _ghost_alpha
 	return color
 
+## Flèche au départ d'une route (v0.293, dessins 17714000 et 99264595 de Codex, acceptés par le porteur le 1er décembre 2026) : dans l'axe du premier tronçon, pointe à 10 px du départ, sous
+## les volumes. Dorée sur une carte à une seule entrée, à la couleur de l'entrée sur les autres.
+const ENTRANCE_ARROW_FILL := Color("efd197")
+const ENTRANCE_ARROW_INK := Color("182420")
+const ENTRANCE_ARROW_GAP := 10.0
+const ENTRANCE_ARROW_LENGTH := 22.0
+const ENTRANCE_ARROW_HEAD := Vector2(9,12) # longueur et largeur de la tête
+const ENTRANCE_ARROW_SHAFT := 5.4
+static func entrance_arrow(route: PackedVector2Array) -> PackedVector2Array:
+	if route.size() < 2 or route[0].is_equal_approx(route[1]): return PackedVector2Array()
+	var forward: Vector2 = route[0].direction_to(route[1]);var side: Vector2 = forward.orthogonal()
+	var tip: Vector2 = route[0]-forward*ENTRANCE_ARROW_GAP
+	var neck: Vector2 = tip-forward*ENTRANCE_ARROW_HEAD.x;var tail: Vector2 = tip-forward*ENTRANCE_ARROW_LENGTH
+	var head: Vector2 = side*ENTRANCE_ARROW_HEAD.y*0.5;var shaft: Vector2 = side*ENTRANCE_ARROW_SHAFT*0.5
+	return PackedVector2Array([tail+shaft,neck+shaft,neck+head,tip,neck-head,neck-shaft,tail-shaft])
+
+func _draw_entrance_arrow(route: PackedVector2Array, fill: Color) -> void:
+	var arrow: PackedVector2Array = entrance_arrow(route)
+	if arrow.is_empty(): return
+	draw_colored_polygon(arrow,fill)
+	arrow.append(arrow[0])
+	draw_polyline(arrow,ENTRANCE_ARROW_INK,2.5,true)
+
+## Cartouches des cartes à plusieurs entrées (v0.293, dessin 99264595 de Codex) : numéro, et effectif annoncé en préparation (`count`, −1 sinon). `main` : seule entrée au plus grand effectif.
+const ENTRY_LABEL_HEIGHT := 24.0
+const ENTRY_LABEL_NUMBER := 28.0
+const ENTRY_LABEL_COUNT := 64.0
+const ENTRY_COUNT_AT := 35.0
+const ENTRY_LABEL_FILL := Color("10271f")
 func entry_label_layouts() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if model==null or model.routes.size()<2: return result
-	var font: Font=ThemeDB.fallback_font
 	var busiest_route := ""
 	var highest_count := 0
 	for entry in entry_forecast:
@@ -2332,22 +2408,38 @@ func entry_label_layouts() -> Array[Dictionary]:
 		elif entry.count == highest_count:
 			busiest_route = ""
 	for index in range(model.routes.size()):
-		var title: String="ENTRÉE %d"%(index+1)
 		var route_id: String = model.routes[index].id
-		if route_id == busiest_route:
-			title += " · PRINCIPALE"
-		var detail: String=""
+		var count: int = -1
 		for entry in entry_forecast:
-			if entry.route_id==route_id: detail="%d ennemi%s"%[entry.count,"" if entry.count==1 else "s"]
-		var width: float=maxf(92.0,maxf(font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x,font.get_string_size(detail,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x)+16.0)
-		var height: float=24.0 if detail.is_empty() else 44.0
-		var origin: Vector2=project(model.routes[index].path_points[0])+Vector2(-width/2.0,-76.0-height)
-		result.append({"area":Rect2(origin,Vector2(width,height)),"title":title,"detail":detail,"color":entry_color(index)})
+			if entry.route_id==route_id: count = int(entry.count)
+		var width: float = ENTRY_LABEL_NUMBER if count < 0 else maxf(ENTRY_LABEL_COUNT,ENTRY_COUNT_AT+font.get_string_size("×%d" % count,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+8.0)
+		var origin: Vector2=project(model.routes[index].path_points[0])+Vector2(-width/2.0,-76.0-ENTRY_LABEL_HEIGHT)
+		result.append({"area":Rect2(origin,Vector2(width,ENTRY_LABEL_HEIGHT)),"number":index+1,"count":count,"main":not busiest_route.is_empty() and route_id == busiest_route,"color":entry_color(index)})
 	var areas: Array[Rect2] = []
 	for entry in result: areas.append(entry.area)
 	var separated: Array[Rect2] = separate_entry_labels(areas)
 	for index in range(result.size()): result[index].area = separated[index]
 	return result
+
+## Cartouche rempli : entrée survolée (cartouche ou prévision), ou entrée de l'ennemi inspecté.
+static func entry_label_filled(index: int, inspected_entry: int, highlighted: Array) -> bool:
+	return index == inspected_entry or index in highlighted
+
+func _draw_entry_labels(inspected_entry: int) -> void:
+	var labels: Array[Dictionary] = entry_label_layouts()
+	for index in range(labels.size()):
+		var entry: Dictionary = labels[index]
+		var filled: bool = entry_label_filled(index,inspected_entry,highlighted_entries)
+		var box := StyleBoxFlat.new();box.bg_color = entry.color if filled else ENTRY_LABEL_FILL;box.border_color = entry.color
+		box.set_border_width_all(2 if entry.main else 1);box.set_corner_radius_all(4)
+		draw_style_box(box,entry.area)
+		var at: Vector2 = entry.area.position
+		var ink: Color = ENTRY_LABEL_FILL if filled else entry.color
+		var width: float = font.get_string_size(str(entry.number),HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+		draw_string(font,at+Vector2((ENTRY_LABEL_NUMBER-width)*0.5,16),str(entry.number),HORIZONTAL_ALIGNMENT_LEFT,-1,12,ink)
+		if int(entry.count) < 0: continue
+		draw_line(at+Vector2(27.5,5),at+Vector2(27.5,19),Color(ink,0.55),1.0)
+		draw_string(font,at+Vector2(ENTRY_COUNT_AT,16),"×%d" % entry.count,HORIZONTAL_ALIGNMENT_LEFT,-1,12,ENTRY_LABEL_FILL if filled else INK)
 
 ## Étiquettes d'entrée écartées les unes des autres (v0.240) : avec les effectifs annoncés en préparation, les étiquettes d'entrées voisines se chevauchaient
 ## (46 cas sur 38 missions des chapitres 6 à 20), et le survol désignait alors la mauvaise entrée. Dans l'ordre des entrées, une étiquette garde sa place
@@ -2377,8 +2469,24 @@ static func separate_entry_labels(areas: Array[Rect2]) -> Array[Rect2]:
 static func entry_color(index: int) -> Color:
 	return [Color("e5c779"),Color("83c4c6"),Color("c8a6e3")][index%3]
 
+## Texte de la bulle (v0.293, dessin d0a23898 de Codex, accepté par le porteur le 1er décembre 2026) : le nombre d'ennemis n'est écrit que s'il y en a plusieurs.
 static func breach_text(count: int, damage: int) -> String:
-	return "−%d PV · %d ennemi%s passé%s" % [damage,count,"" if count == 1 else "s","" if count == 1 else "s"]
+	return "−%d PV" % damage if count <= 1 else "−%d PV · %d passés" % [damage,count]
+
+## Place de la bulle (v0.293, dessin 86ab4ed6 de Codex, accepté par le porteur le 1er décembre 2026) : choisie à son apparition parmi sept décalages, la première qui ne couvre aucune barre
+## d'ennemi, ou la moins couvrante ; elle ne bouge plus ensuite, et sa pointe vise toujours la forteresse.
+const BREACH_SHIFTS: Array[float] = [0.0,16.0,-16.0,32.0,-32.0,48.0,-48.0]
+const BREACH_TIP_MARGIN := 12.0
+static func breach_shift(center: Vector2, width: float, top: float, bars: Array[Rect2]) -> float:
+	var best: float = 0.0;var smallest: float = INF
+	for shift in BREACH_SHIFTS:
+		var box := Rect2(Vector2(clampf(center.x-width*0.5+shift,330.0,1256.0-width),top),Vector2(width,30))
+		if shift != 0.0 and (center.x < box.position.x+BREACH_TIP_MARGIN or center.x > box.end.x-BREACH_TIP_MARGIN): continue
+		var covered: float = 0.0
+		for bar in bars: covered += box.grow(3.0).intersection(bar).get_area()
+		if covered < smallest: smallest = covered;best = shift
+		if covered <= 0.0: break
+	return best
 
 func _draw_breach_feedback() -> void:
 	var area: Rect2 = fortress_bounds(project(_map_path()[-1]))
@@ -2387,7 +2495,8 @@ func _draw_breach_feedback() -> void:
 	var fatal: bool = model.fortress_hp <= 0
 	var text: String = breach_text(breach_feedback.count,breach_feedback.damage)
 	var width: float = ceilf(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)+48.0
-	var box := Rect2(Vector2(clampf(center.x-width/2.0,330.0,1256.0-width),area.position.y-36),Vector2(width,30))
+	if is_nan(_breach_shift): _breach_shift = breach_shift(center,width,area.position.y-36,_enemy_bars)
+	var box := Rect2(Vector2(clampf(center.x-width/2.0+_breach_shift,330.0,1256.0-width),area.position.y-36),Vector2(width,30))
 	var accent := Color("ed8b77") if fatal else Color("dda18f")
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("34201f") if fatal else Color("28241f")
@@ -2675,7 +2784,10 @@ func _sheet_animation_running() -> bool:
 	return false
 
 ## Pastille de niveau : à droite des pieds, sauf si la forteresse, plus proche, la cache ; elle passe alors à gauche, ou à hauteur d'épaule (v0.287, habillage de prototype à confirmer).
+## Quand les trois places touchent la forteresse, la pastille passe à hauteur du socle, à droite, si elle y est dégagée à 12 px (v0.293, dessin 6ef37219 de Codex, accepté par le porteur le 1er décembre 2026).
 const BADGE_SPOTS: Array[Vector2] = [Vector2(16,6),Vector2(-16,6),Vector2(-20,-14)]
+const BADGE_FAR_SPOT := Vector2(35,0)
+const BADGE_CLEARANCE := 12.0
 ## Silhouette simplifiée de la forteresse (tour de gauche, donjon, souverain), autour de son centre : commune aux deux factions.
 const FORTRESS_OUTLINE: Array = [
 	[Vector2(-50,-42),Vector2(-43,-52),Vector2(-38,-61),Vector2(-34,-58),Vector2(-24,-50),Vector2(-24,20),Vector2(-50,20)],
@@ -2688,12 +2800,18 @@ static func behind_fortress(point: Vector2) -> bool:
 			if Geometry2D.is_point_in_polygon(point+sample,PackedVector2Array(shape)): return true
 	return false
 
+static func near_fortress(point: Vector2, radius: float) -> bool:
+	for step in range(24):
+		for shape in FORTRESS_OUTLINE:
+			if Geometry2D.is_point_in_polygon(point+Vector2.from_angle(TAU*step/24.0)*radius,PackedVector2Array(shape)): return true
+	return behind_fortress(point)
+
 static func level_badge_spot(center: Vector2, anchor: Vector2) -> Vector2:
 	var castle: Vector2 = fortress_center(anchor)
 	if center.y >= castle.y: return BADGE_SPOTS[0]
 	for spot in BADGE_SPOTS:
 		if not behind_fortress(center+spot-castle): return spot
-	return BADGE_SPOTS[0]
+	return BADGE_SPOTS[0] if near_fortress(center+BADGE_FAR_SPOT-castle,BADGE_CLEARANCE) else BADGE_FAR_SPOT
 
 func _draw_level_badge(center: Vector2, level: int, branch: int) -> void:
 	if level > 1:
@@ -2736,21 +2854,37 @@ static func fortress_condition(hp: int, maximum: int) -> int:
 	var ratio: float = float(hp)/maximum
 	return 2 if ratio <= 0.25 else 1 if ratio <= 0.5 else 0
 
-static func fortress_caption(condition: int) -> String:
-	return ["FORTERESSE","FORTERESSE · ENDOMMAGÉE","FORTERESSE · EN DANGER","FORTERESSE DÉTRUITE"][clampi(condition,0,3)]
+## Jauge au pied de la forteresse (v0.293, dessin 151a309b de Codex, accepté par le porteur le 1er décembre 2026), à la place de son libellé : absente à pleine santé, elle montre la part de PV
+## restante, aux seuils de l'aspect du bâtiment. Les PV exacts restent dans le panneau.
+const FORTRESS_GAUGE_SIZE := Vector2(70,8)
+const FORTRESS_GAUGE_DROP := 27.0
+const FORTRESS_GAUGE_INK := Color("111b1b")
+const FORTRESS_GAUGE_GROUND := Color("28312e")
+const FORTRESS_GAUGE_FILLS: Array[Color] = [Color("c8d08c"),Color("e2be78"),Color("ef8c7c"),Color("ef8c7c")] # selon `fortress_condition`
+const FORTRESS_GAUGE_EDGES: Array[Color] = [Color("73755b"),Color("73755b"),Color("a56459"),Color("a56459")]
+static func fortress_gauge_area(anchor: Vector2) -> Rect2:
+	return Rect2(fortress_center(anchor)+Vector2(-FORTRESS_GAUGE_SIZE.x*0.5,FORTRESS_GAUGE_DROP),FORTRESS_GAUGE_SIZE)
 
-## Libellés du plateau, au-dessus des unités (v0.288, décision du porteur du 1er décembre 2026 : « Oui, passe-les ») : « ENTRÉE » des cartes à une seule route et état de la forteresse.
+## Largeur remplie, au pixel : 2 px au moins tant qu'il reste un PV.
+static func fortress_gauge_fill(hp: int, maximum: int) -> float:
+	var room: float = FORTRESS_GAUGE_SIZE.x-2.0
+	return 0.0 if hp <= 0 or maximum <= 0 else clampf(roundf(room*hp/maximum),2.0,room)
+
+## Repères du plateau au-dessus des unités (v0.288, décision du porteur du 1er décembre 2026 : « Oui, passe-les ») : la jauge de la forteresse.
 ## Les repères de combat (écus, inspection, vol d'or, bandeaux) restent par-dessus.
-func _draw_board_captions(entrances: Array[PackedVector2Array]) -> void:
-	if entrances.size() == 1:
-		var at: Vector2 = entrances[0][0]+Vector2(-48,-20)
-		draw_string_outline(font,at,"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,3,Color("0b1512d9")) # liseré sombre : le mot reste lisible sur un grand ennemi (habillage de prototype à confirmer)
-		draw_string(font,at,"ENTRÉE",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("a7b8aa"))
-	var center: Vector2 = fortress_center(project(_map_path()[-1]))
-	var condition: int = fortress_condition(model.fortress_hp,model.max_hp) if model != null else 0
-	var caption: String = fortress_caption(condition)
-	var width: float = font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
-	draw_string(font,center+Vector2(-width/2,34),caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("ed9989") if condition >= 2 else Color("d7bd83") if condition == 1 else INK)
+func fortress_gauge_visible() -> bool:
+	return model != null and model.fortress_hp < model.max_hp
+
+func _draw_board_captions() -> void:
+	if not fortress_gauge_visible(): return
+	var condition: int = fortress_condition(model.fortress_hp,model.max_hp)
+	var area: Rect2 = fortress_gauge_area(project(_map_path()[-1]))
+	draw_rect(area.grow(1.0),FORTRESS_GAUGE_INK)
+	draw_rect(area,FORTRESS_GAUGE_EDGES[condition])
+	var inner: Rect2 = area.grow(-1.0)
+	draw_rect(inner,FORTRESS_GAUGE_GROUND)
+	draw_rect(Rect2(inner.position,Vector2(fortress_gauge_fill(model.fortress_hp,model.max_hp),inner.size.y)),FORTRESS_GAUGE_FILLS[condition])
+	for part in [0.25,0.5]: draw_rect(Rect2(inner.position+Vector2(inner.size.x*part-1.0,0),Vector2(1,inner.size.y)),Color(FORTRESS_GAUGE_INK,0.7))
 
 ## Cour de la forteresse : à plat, sous les volumes.
 func _draw_fortress_yard(anchor: Vector2) -> void:

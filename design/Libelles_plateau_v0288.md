@@ -1,6 +1,6 @@
 # « ENTRÉE » et « FORTERESSE » au-dessus des unités (v0.288)
 
-**Statut.** Décision du porteur du 1er décembre 2026 : « Oui, passe-les », à la suite de la profondeur du plateau (v0.287).
+**Statut.** Décision du porteur du 1er décembre 2026 : « Oui, passe-les », à la suite de la profondeur du plateau (v0.287). Les deux mots sont remplacés en v0.293 par une flèche et une jauge (`Reperes_plateau_v0293.md`).
 
 - **« ENTRÉE »** (86 cartes à une seule route) et **« FORTERESSE »** sont écrits au-dessus des unités, comme les étiquettes d'entrée des autres cartes.
 - Les repères de combat (écus, inspection, vol d'or, bandeaux) restent par-dessus ces mots.

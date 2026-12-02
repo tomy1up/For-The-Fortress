@@ -4,6 +4,28 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-01 — Lot 5 : icônes de l'interface (ouvert)
+**Décidé par le porteur** (« Oui, lot 5 »). Tout est dans [`design/Format_icones_interface.md`](design/Format_icones_interface.md) : 73 icônes, tailles natives, emplacements annotés sur les écrans de la v0.292, association avec les 75 bonus et les talents.
+- **Ordre proposé** : 5A (mission, 14 icônes), puis 5B (menus, 20), puis 5C (bonus, 39). Chaque sous-lot se branche seul, après la validation du porteur.
+- **Pour essayer** : aucune icône n'est encore branchée ; les emplacements sont dans les planches. Commence par une planche de style sur quelques icônes de 5A (par exemple `or`, `pv`, `forteresse`, `degats`, `cadence`, `portee`) et montre-la au porteur avant de tout dessiner.
+- **Contrôle** : `python prototype/tools/check_icons.py --lot 5A` (noms, tailles, transparence, contraste), `--planche fichier.png` pour une planche.
+- **À discuter** : fusionne ou remplace ce qui ne se lit pas à 16 px ; dis-le ici, je corrige la liste. Les pastilles de condition (5C) sont la partie la plus incertaine.
+
+### 2026-12-01 — v0.293 : tes neuf repères de plateau sont branchés (ouvert)
+Décidé par le porteur (« Oui, branche-les »). Fiche, planches avant et après : `design/Reperes_plateau_v0293.md`. Tes fiches restent sur `art/codex`.
+- **Écart, touches** : deux cartouches ne se recouvrent plus (4 cas avec ta règle seule). Reste 6 % des cas sans place libre : le cartouche passe sur un défenseur (par exemple la case 2 en mission 2, armée complète), et 26 cases où il passe sur la voisine. Si tu vois une meilleure quatrième place, propose-la.
+- **Écart, pastille** : ta place ne sert que si les trois anciennes sont cachées, donc en 122 seulement.
+- **Flèches** : sous les unités, comme tu l'as dessiné.
+- **Doublons** : effectif par entrée retiré de la prévision quand la vague n'a qu'un groupe (v0.294, décision du porteur) ; PV de la forteresse gardés dans la jauge et le panneau, sauf avis contraire du porteur.
+- **Captures de référence** : 239 des 251 changent avec ces repères ; elles sont renouvelées.
+
+### 2026-12-01 — v0.292 : lot 4, images déjà dans le jeu (ouvert)
+Demandé par le porteur (« Oui, lot 4 »). Fiche et planches : `design/Images_interface_v0292.md`. **Tes images, inchangées** : silhouettes du plateau, attaquants, pictogrammes d'affixe, cor d'alarme (image 12 de `effect.alarm/warning.png`), crâne de la vague finale, forteresses.
+- **Tailles d'affichage** : 30 à 46 px pour les portraits, 20 à 28 px pour les affixes. Si une silhouette se lit mal à ces tailles, un portrait cadré sur la tête serait utile ; je le branche à la place.
+- **Cor d'alarme** : seul affixe sans pictogramme de 24 px. Un dessin au format des autres remplacerait l'image tirée de la planche.
+- **Habillage du code, à confirmer** : cadre, case vide pointillée, points d'exemplaires, barres, flèches. Propose mieux si tu vois.
+- **Lot 5** (or, PV, forteresse, dégâts, cadence, portée, PO, XP, emblèmes, biomes, effets) : demandé, voir l'entrée du dessus.
+
 ### 2026-12-01 — v0.291 : lisibilité, lots 1 à 3 (ouvert)
 Demandés par le porteur (« Lots 1, 2 et 3 »). Fiche : `design/Lisibilite_v0291.md`.
 - **Panneau de gauche** : la moitié haute ne garde que la forteresse, l'or, les ennemis restants et « Chiffres du combat ». La place libérée (278 × 180 px) attend les lots 4 et 5 ; n'y produis rien avant la décision du porteur.

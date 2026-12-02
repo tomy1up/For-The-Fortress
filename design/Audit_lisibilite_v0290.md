@@ -1,6 +1,6 @@
 # Revue de lisibilité de tous les écrans (v0.290)
 
-**Statut.** Revue demandée par le porteur le 1er décembre 2026 (« Oui, passe-les en revue »), d'après sa règle « Lisibilité dans tout le jeu » (MAJ-145, `AGENTS.md`). Constat fait sur la v0.290, sans modifier le jeu. **Lots 1 à 3 réalisés en v0.291** (« Lots 1, 2 et 3 », `Lisibilite_v0291.md`) ; les lots 4 et 5 attendent sa décision.
+**Statut.** Revue demandée par le porteur le 1er décembre 2026 (« Oui, passe-les en revue »), d'après sa règle « Lisibilité dans tout le jeu » (MAJ-145, `AGENTS.md`). Constat fait sur la v0.290, sans modifier le jeu. **Lots 1 à 3 réalisés en v0.291** (« Lots 1, 2 et 3 », `Lisibilite_v0291.md`), **lot 4 en v0.292** (« Oui, lot 4 », `Images_interface_v0292.md`) ; le lot 5 est demandé à Codex (« Oui, lot 5 », `Format_icones_interface.md`).
 
 ## Méthode
 

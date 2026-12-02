@@ -662,10 +662,29 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.291 publiée)
+## État au 2 décembre 2026 — Claude Code (v0.294 publiée)
+
+- **v0.294, prévision allégée** (MAJ-152, « Oui, allège-la », fiche `design/Prevision_un_groupe_v0294.md`) : une condition dans `_update_wave_forecast` (`main.gd`). Test : `test_forecast_single_group_v294.gd` (18 défauts introduits exprès, tous détectés).
+- **Outillage** : `run_regression.py` attend 1 500 s par suite par défaut (30 s avant, 27 suites dépassaient) ; la commande de `AGENTS.md` sans `--timeout` passe.
+- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; habillage des images (v0.292).
+- **Lot 5 (icônes)** : demandé à Codex, rien n'est branché ; voir v0.292.
+- Contrôles v0.294 : régression 178/178 (865 761 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 835 contrôles de sources sur bureau caché ; 240 captures changées, toutes dans la prévision ; 251/251 références identiques.
+
+### v0.293 (publiée)
+
+- **v0.293, neuf repères de plateau de Codex** (MAJ-151, « Oui, branche-les », fiche `design/Reperes_plateau_v0293.md`) : tout est dans `valley_view.gd`. Test : `test_board_markers_v293.gd` (55 défauts introduits exprès, tous détectés).
+- Contrôles v0.293 : régression 177/177 (723 151 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 835 contrôles de sources sur bureau caché ; panneaux identiques sur 1 049 captures ; combat identique sur 134 parties rejouées ; 239 références renouvelées, 251/251 au recontrôle.
+
+### v0.292 (publiée)
+
+- **v0.292, lot 4 de la revue de lisibilité** (MAJ-149, « Oui, lot 4 », fiche `design/Images_interface_v0292.md`) : `portraits.gd`, portraits et pictogrammes existants dans tous les écrans, `bonus_beneficiaries` dans `valley_model.gd` (lecture seule). Test : `test_pictures_v292.gd` (45 défauts introduits exprès, tous détectés).
+- **Défaut de la v0.291 corrigé** : fiches des chapitres 13 et 17 (chaînes GDScript sur plusieurs lignes + fins de ligne CRLF). Écrire les sauts de ligne avec « \n » : le test l'impose.
+- **Lot 5 demandé à Codex** (MAJ-150, « Oui, lot 5 ») : `design/Format_icones_interface.md`, `design/icones_interface.json`, contrôle `prototype/tools/check_icons.py`. Rien n'est branché ; brancher chaque sous-lot (5A, 5B, 5C) après validation du porteur, en retirant le texte remplacé. Au branchement, afficher aussi les pictogrammes d'affixe à leur taille native de 24 px (20 et 28 px en v0.292).
+- Contrôles v0.292 : régression 176/176 (678 801 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 835 contrôles de sources sur bureau caché ; combat identique sur 134 parties rejouées ; 144 références renouvelées (panneaux), 251/251 au recontrôle.
+
+### v0.291 (publiée)
 
 - **v0.291, lots 1 à 3 de la revue de lisibilité** (MAJ-148, « Lots 1, 2 et 3 », fiche `design/Lisibilite_v0291.md`) : pertes exactes (`damage_taken`), textes de développement et doublons retirés, numéros E1 à E6 montrés seulement après une touche 1 à 6. Test : `test_readability_v291.gd` (une trentaine de défauts introduits exprès, tous détectés).
-- **À décider par le porteur** : lots 4 (visuels existants) et 5 (nouvelles icônes) de la revue ; chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; place de la pastille de niveau près de la forteresse ; habillage des numéros de cases.
 - Contrôles v0.291 : régression 175/175 (633 536 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 834 contrôles de sources sur bureau caché ; combat identique sur 134 parties rejouées ; 249 références renouvelées (panneaux), 251/251 au recontrôle.
 
 ### v0.290 (publiée)

@@ -8,6 +8,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Icônes de l'interface, lot 5 de la revue de lisibilité** — Demandé par le porteur le 1er décembre 2026 (« Oui, lot 5 »). 73 icônes en trois livraisons : **5A** mission et caractéristiques (14 : or, PV, forteresse, ennemis, dégâts, cadence, portée, explosion, rebond, malédiction, brûlure, cibles, rayon, niveau), **5B** menus (20 : PO, XP, talent, marques de boutique, emblèmes, biomes, cor d'alarme), **5C** effets de bonus (39, dont 26 pastilles de condition). Noms, tailles, emplacements et associations : [Format_icones_interface.md](design/Format_icones_interface.md), [liste](design/icones_interface.json). Contrôle : `python prototype/tools/check_icons.py --lot 5A`. Branchement par Claude Code après validation du porteur, sous-lot par sous-lot.
 - [x] **Plateau sans étiquettes E1 à E6** — Maquette contrôlée sur copie v0.283 en préparation et en combat, à intégrer par Claude Code. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md). Contrôle du désert et du littoral réalisé dans les deux factions.
 
 - [x] **Cartouche E3 recouvert par la forteresse en mission 127** — Retiré de la file le 1er décembre 2026 après la décision de supprimer les étiquettes du plateau. [Écran complet](design/Visuels_Cartouches_Armees.md).

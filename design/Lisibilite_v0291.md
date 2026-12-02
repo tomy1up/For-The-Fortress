@@ -45,7 +45,7 @@ L'annonce de vague recouvrait 74 étiquettes d'entrée sur les 114 cartes à plu
 
 ## À confirmer par le porteur
 
-- **Habillage des numéros** (pastille sombre de 8 px de rayon au bas du losange, 2,5 s) : réglage de prototype à confirmer.
+- **Habillage des numéros** (pastille sombre de 8 px de rayon au bas du losange, 2,5 s) : réglage de prototype à confirmer. Remplacé en v0.293 par le cartouche de Codex, accepté par le porteur (`Reperes_plateau_v0293.md`).
 - **Bloc « Mode infini »** de la campagne en Normal : retiré en entier, puisqu'il n'annonçait qu'un mode à venir. En Héroïque, le bloc des rappels reste.
 - **« Aucun talent permanent actif »** : la ligne disparaît quand il n'y a aucun talent.
 
@@ -54,6 +54,10 @@ L'annonce de vague recouvrait 74 étiquettes d'entrée sur les 114 cartes à plu
 - Le rapport exporté garde E1 à E6 et « simulées » : c'est un document de débogage, où le numéro de l'emplacement sert.
 - « ×10 · debug » reste nommé ainsi tant que cette vitesse de débogage existe.
 - La mention « réglage de prototype à confirmer » reste dans la documentation ; seul le jeu ne l'affiche plus.
+
+## Défaut connu de cette version
+
+Sur les fiches des chapitres 13 et 17, la ligne de l'affixe descend d'une ligne sur les récompenses. Corrigé en v0.292 (`Images_interface_v0292.md`).
 
 ## Écart avec la revue
 

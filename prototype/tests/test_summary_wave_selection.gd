@@ -25,7 +25,7 @@ func run_checks() -> void:
 			check(scene.summary_selected_wave == number and scene.summary_rows.filter(func(row): return row.button_pressed).size() == 1,"Une seule vague est repérée à chaque clic")
 			check(scene.summary_army_heading.text == "Défense au départ · Vague %d" % number and scene.summary_bonus_heading.text.ends_with(str(number)),"Les deux listes identifient le moment historique")
 			var army: Array[String] = scene._army_description(record.army)
-			for index in range(6): check(scene.summary_army[index].text == (army[index] if index < army.size() else "Aucun défenseur" if index == 0 else ""),"La liste contient les unités et niveaux réellement présents au départ de la vague")
+			for index in range(6): check((scene.summary_army_portraits[index].tooltip_text if scene.summary_army_portraits[index].visible else scene.summary_army[index].text) == (army[index] if index < army.size() else "Aucun défenseur" if index == 0 else ""),"La liste contient les unités et niveaux réellement présents au départ de la vague")
 			for index in range(3): check(scene.summary_bonuses[index].text == (scene.Model.Campaign.BONUSES[record.bonuses[index]].name if index < record.bonuses.size() else "Aucun bonus" if index == 0 else ""),"Les bonus sont ceux actifs à la vague, sans réattribuer les choix ultérieurs")
 			check(not scene.summary_final_button.disabled,"La composition finale reste accessible après une inspection historique")
 			scene._set_summary_tab(2);scene._set_summary_tab(0)

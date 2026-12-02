@@ -61,7 +61,7 @@ def main(argv=None):
     parser.add_argument('--engine', help='Chemin du moteur Godot, de préférence _console.exe sous Windows.')
     parser.add_argument('--report', type=Path, help='Rapport JSON local ; les journaux sont enregistrés à côté.')
     parser.add_argument('--test', action='append', help='Nom exact d’une suite .gd ; répétable. Sans filtre : toutes les suites.')
-    parser.add_argument('--timeout', type=float, default=30, help='Secondes maximales par suite (défaut : 30).')
+    parser.add_argument('--timeout', type=float, default=1500, help='Secondes maximales par suite (défaut : 1500 ; une trentaine de suites dépassent 30 s, la plus longue environ 5 minutes).')
     parser.add_argument('--jobs', type=int, default=max(1, min(6, (os.cpu_count() or 2) // 3)), help='Suites Godot lancées en parallèle (défaut : un tiers des cœurs, 6 au plus ; 1 pour l’ancien mode séquentiel).')
     args = parser.parse_args(argv)
     project = Path(__file__).resolve().parents[1]

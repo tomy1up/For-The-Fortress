@@ -1479,6 +1479,25 @@ func bonus_preview(code: int) -> Dictionary:
 		"max_before":max_hp,"max_after":max_hp+int(bonus_fortress_change(code).max),
 		"gold_before":gold,"gold_after":gold+bonus_gold_change(code)}
 
+## Emplacements des défenseurs dont un bonus, proposé ou déjà acquis, change les statistiques maintenant (v0.292, portraits des cartes). Lecture seule.
+func bonus_beneficiaries(code: int) -> Array[int]:
+	var slots: Array[int] = []
+	if code < 0 or code >= Campaign.BONUSES.size(): return slots
+	var owned: bool = code in bonuses
+	var without: Array = bonuses.filter(func(other: int) -> bool: return other != code)
+	var active: Array = without.duplicate();active.append(code)
+	for slot in range(defenders.size()):
+		if defenders[slot].is_empty(): continue
+		if not owned and promoted_level(code,defenders[slot]) > 0:
+			slots.append(slot);continue
+		var before: Dictionary = _stats_with_bonuses(slot,-1,{},without)
+		var after: Dictionary = _stats_with_bonuses(slot,-1,{},active)
+		var changed: bool = code == 11 # Chasse aux colosses : toutes les unités, contre les grandes cibles
+		for field in after:
+			if (after[field] is float or after[field] is int) and not is_equal_approx(float(before.get(field,0.0)),float(after[field])): changed = true
+		if changed: slots.append(slot)
+	return slots
+
 func prepare_next_wave() -> bool:
 	if phase != "finished" or wave >= 10: return false
 	completed_time += elapsed

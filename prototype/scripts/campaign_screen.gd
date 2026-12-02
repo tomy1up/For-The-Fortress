@@ -8,6 +8,7 @@ const Campaign = preload("res://scripts/campaign_data.gd")
 const Attackers = preload("res://scripts/biome_attackers.gd")
 const Champions = preload("res://scripts/champions.gd")
 const ShopCatalogue = preload("res://scripts/shop_catalogue.gd")
+const Portraits = preload("res://scripts/portraits.gd")
 signal mission_requested(id: String)
 signal talents_requested(faction: int)
 signal shop_requested(faction: int)
@@ -82,6 +83,12 @@ var overview: ColorRect
 var scout_button: Button
 var shop_button: Button
 var shop_note: Label
+## Images de la fiche et de l'armée (v0.292) : affixe et nouvel attaquant de la mission, rappels de l'Héroïque, types recrutables.
+var mission_affix: TextureRect
+var mission_attacker: Control
+var recall_affix: TextureRect
+var recall_attacker: Control
+var army_portraits: Array[Control] = []
 var profile: RefCounted
 var faction: int = 0
 var chapter: int = 1
@@ -182,13 +189,22 @@ func _ready() -> void:
 	mission_heading = label_at(self,"",Rect2(870,136,206,28),17,Color("e5c779"))
 	mission_title = label_at(self,"",Rect2(870,172,358,48),24)
 	terrain_preview = TerrainPreview.new();terrain_preview.position = Vector2(870,232);terrain_preview.size = Vector2(358,144);add_child(terrain_preview)
+	mission_attacker = Portraits.Portrait.new(Rect2(878,326,46,44));add_child(mission_attacker)
+	mission_affix = picture(self,null,Vector2(930,340));mission_affix.size = Vector2(28,28);mission_affix.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	for control in [mission_attacker,mission_affix]: control.mouse_filter = Control.MOUSE_FILTER_STOP
 	mission_detail = label_at(self,"",Rect2(870,384,358,44),14,Color("bbcbbf"))
 	rewards = label_at(self,"",Rect2(870,436,358,50),16,Color("e5c779"))
 	start_button = button_at("Jouer",Rect2(870,500,358,44),_launch)
 	talents_button = button_at("Préparer les talents",Rect2(870,556,358,42),_talents)
 	infinite_title = label_at(self,"Mode infini",Rect2(870,608,358,24),16)
 	infinite_label = label_at(self,"",Rect2(870,636,358,40),13,Color("aabeb0"))
-	shop_note = label_at(self,"",Rect2(32,704,1216,28),14,Color("9eb3a4"))
+	recall_attacker = Portraits.Portrait.new(Rect2(1192,600,36,34));add_child(recall_attacker)
+	recall_affix = picture(self,null,Vector2(1162,605));recall_affix.size = Vector2(24,24);recall_affix.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	for control in [recall_attacker,recall_affix]: control.mouse_filter = Control.MOUSE_FILTER_STOP
+	for index in range(5):
+		var portrait := Portraits.Portrait.new(Rect2(32+46*index,694,42,44));add_child(portrait);army_portraits.append(portrait)
+		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
+	shop_note = label_at(self,"",Rect2(272,706,976,28),14,Color("9eb3a4"))
 	shop_button = button_at("Boutique · Option supplémentaire",Rect2(292,744,330,38),_shop)
 	back_button = button_at("Changer de faction · Échap",Rect2(32,744,240,38),close)
 	footer = label_at(self,"",Rect2(646,744,602,42),13,Color("91a799"))
@@ -293,7 +309,8 @@ func _mission_state(number: int) -> String:
 func refresh() -> void:
 	if profile != null:
 		var extra: Dictionary = profile.Shop.card(profile.data.banks[faction].shop_selected)
-		shop_note.text = "Trois types habituels + option boutique : "+("indisponible" if profile.blocked else "aucune" if extra.is_empty() else extra.name)+" · Choix fixé pendant la mission."
+		shop_note.text = ("Option de boutique indisponible" if profile.blocked else "Aucune option de boutique" if extra.is_empty() else str(extra.name))+" · Choix fixé pendant la mission."
+		_show_army({} if profile.blocked else extra)
 		if not extra.is_empty() and not profile.blocked and profile.heroic_upgraded(faction,extra.id): shop_note.text += " Amélioration héroïque : +30 % de dégâts en Héroïque."
 	statuses = profile.campaign_statuses(faction) if profile != null else []
 	status = statuses[difficulty] if not statuses.is_empty() else {}
@@ -396,12 +413,10 @@ func _refresh_detail() -> void:
 	if definition.available and not status.is_empty(): mission_detail.text += "\nPV ennemis : %d %%" % Catalogue.faction_hp_percent(number,faction,difficulty)
 	mission_detail.tooltip_text = ""
 	if definition.get("combat_affix",{}).get("id","") == "seamist":
-		mission_detail.text = "%d vagues · PV ennemis : %d %%
-%s : Brume marine · or réduit" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
+		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s : Brume marine · or réduit" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
 		mission_detail.tooltip_text = "Toutes les %d s de combat, une brume marine réduit de %d %% l'or gagné par élimination pendant %d s. Elle est annoncée %d s avant." % [int(definition.combat_affix.interval),int(definition.combat_affix.gold_percent),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
 	elif definition.get("combat_affix",{}).get("id","") == "rockfall":
-		mission_detail.text = "%d vagues · PV ennemis : %d %%
-%s : Éboulement · entrée bloquée" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
+		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s : Éboulement · entrée bloquée" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
 		mission_detail.tooltip_text = ("Toutes les %d s de combat, un éboulement bloque l'entrée pendant %d s : les ennemis attendent, puis sortent groupés. Il est signalé %d s avant." if Maps.for_id(str(definition.map_id)).get("routes",[]).size() < 2 else "Toutes les %d s de combat, un éboulement bloque une entrée pendant %d s : les ennemis qui devaient y apparaître passent par l'entrée suivante. L'entrée touchée est signalée %d s avant.") % [int(definition.combat_affix.interval),int(definition.combat_affix.duration),int(definition.combat_affix.warning)]
 	elif definition.get("combat_affix",{}).get("id","") == "sandstorm":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s : Tempête de sable · portée réduite" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),affix_tag(number)]
@@ -416,6 +431,7 @@ func _refresh_detail() -> void:
 	elif definition.has("combat_affix"):
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nVents contraires · Cadence −10 %%" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
 		mission_detail.tooltip_text = "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme."
+	_show_mission_images(definition)
 	var affix_rule: String = mission_detail.tooltip_text # Règle de l'affixe, reprise sous celle du nouvel attaquant au chapitre pair.
 	if Attackers.valid_set(definition.get("wave_set_id","")):
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),Attackers.SHEET_LINES[definition.wave_set_id]]
@@ -433,8 +449,7 @@ func _refresh_detail() -> void:
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nNouveau : Garnison · capitaine d'élite" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
 		mission_detail.tooltip_text = "La Garnison est l'unité d'élite de la citadelle (520 PV, vitesse 0,6, −4 PV de forteresse) ; elle accompagne les vagues 5, 7, 9 et 10."
 	if definition.get("wave_set_id","") == "marsh_drowned":
-		mission_detail.text = "%d vagues · PV ennemis : %d %%
-Nouveau : Gueule-de-Vase · eau régénérante" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
+		mission_detail.text = "%d vagues · PV ennemis : %d %%\nNouveau : Gueule-de-Vase · eau régénérante" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
 		mission_detail.tooltip_text = "Gueule-de-Vase régénère %d %% de ses PV maximum par seconde dans les tronçons inondés de la carte, repérés en bleu sur le chemin." % roundi(Drowned.REGEN_PER_SECOND*100.0)
 	# Chapitre pair : le nouvel attaquant occupe la seconde ligne, l'affixe du biome rejoint la première.
 	if definition.has("wave_set_id") and Campaign.AFFIX_NAMES.has(str(definition.get("combat_affix",{}).get("id",""))):
@@ -451,8 +466,10 @@ Nouveau : Gueule-de-Vase · eau régénérante" % [definition.waves,Catalogue.fa
 	infinite_title.text = "Rappels de l'Héroïque"
 	infinite_title.visible = recalls;infinite_label.visible = recalls
 	infinite_label.text = "";infinite_label.tooltip_text = ""
+	recall_attacker.hide();recall_affix.hide()
 	if recalls:
 		infinite_label.text = recall_lines(number)
+		_show_recalls(number)
 		infinite_label.tooltip_text = "À partir du chapitre 3, chaque mission rappelle un ancien attaquant ou un ancien affixe d'un biome déjà traversé ; deux rappels à partir du chapitre 11. L'affixe rappelé est décalé de 6 s."
 	# Difficulté verrouillée ou en préparation (v0.257) : la condition d'ouverture passe avant le détail de la mission.
 	if not status.is_empty() and not Catalogue.difficulty_playable(difficulty):
@@ -465,6 +482,46 @@ Nouveau : Gueule-de-Vase · eau régénérante" % [definition.waves,Catalogue.fa
 		mission_detail.text = "La progression n’est pas disponible."
 		rewards.text = profile.error if profile != null and not profile.error.is_empty() else "Revenez au choix de faction pour vérifier votre progression."
 		start_button.text = "Progression indisponible"
+
+## Nouvel attaquant d'un jeu de rencontres, −1 s'il n'en a pas.
+static func attacker_of(wave_set: String) -> int:
+	if Attackers.PROFILES.has(wave_set): return int(Attackers.PROFILES[wave_set][0])
+	return int({"ford_banks":8,"marsh_drowned":9,"citadel_garrison":10,"sky_eagles":11,"necro_revenants":12}.get(wave_set,-1))
+
+## Portrait du nouvel attaquant et pictogramme de l'affixe, au bas de la miniature (v0.292) ; leurs règles au survol.
+func _show_mission_images(definition: Dictionary) -> void:
+	var type: int = attacker_of(str(definition.get("wave_set_id",""))) if definition.available else -1
+	mission_attacker.visible = type >= 0
+	if type >= 0:
+		var identity: Dictionary = Portraits.EnemyCatalogue.for_profile(type,faction)
+		mission_attacker.set_picture(Portraits.enemy(type,faction));mission_attacker.tooltip_text = str(identity.name)
+	var affix: String = str(definition.get("combat_affix",{}).get("id","")) if definition.available else ""
+	mission_affix.texture = Portraits.affix(affix);mission_affix.visible = mission_affix.texture != null
+	mission_affix.position.x = 930 if type >= 0 else 880
+	mission_affix.tooltip_text = str(Campaign.AFFIX_NAMES.get(affix,"")) if mission_affix.visible else ""
+
+func _show_recalls(number: int) -> void:
+	var recall: Dictionary = Catalogue.Recalls.plan(number)
+	recall_attacker.visible = int(recall.attacker) > 0
+	if recall_attacker.visible:
+		var spec: Dictionary = Catalogue.Recalls.ATTACKERS[int(recall.attacker)]
+		recall_attacker.set_picture(Portraits.enemy(int(spec.type),faction));recall_attacker.tooltip_text = str(spec.name)
+	var affix: String = str(Catalogue.biome_affix(int(recall.affix)).get("id","")) if int(recall.affix) > 0 else ""
+	recall_affix.texture = Portraits.affix(affix);recall_affix.visible = recall_affix.texture != null
+	recall_affix.tooltip_text = str(Catalogue.AFFIX_NAMES.get(affix,"")) if recall_affix.visible else ""
+	recall_affix.position.x = 1162 if recall_attacker.visible else 1200
+
+## Types recrutables dans la prochaine mission (v0.292) : les trois de la faction, l'option de boutique (case vide sans choix), et l'unité héroïque en Héroïque.
+func _show_army(extra: Dictionary) -> void:
+	var types: Array[int] = [faction*3,faction*3+1,faction*3+2,int(extra.get("type",-1))]
+	if difficulty >= Catalogue.HEROIC and profile.heroic_unit_unlocked(faction): types.append(int(ShopCatalogue.heroic_unit_for(faction).get("type",-1)))
+	for index in range(army_portraits.size()):
+		var portrait = army_portraits[index]
+		portrait.visible = index < types.size()
+		if not portrait.visible: continue
+		Portraits.show_unit(portrait,types[index])
+		portrait.tooltip_text = "Option de boutique : aucune" if types[index] < 0 else str(Portraits.View.Model.ROSTER[types[index]].name)
+	shop_note.position.x = 32+46*types.size()+12;shop_note.size.x = 1248-shop_note.position.x
 
 ## Lignes du bloc des rappels : attaquant puis affixe, ou l'absence de rappel aux chapitres 1 et 2.
 static func recall_lines(number: int) -> String:

@@ -58,5 +58,5 @@ func verify_screen(faction: int) -> void:
 	var m := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(134).map_id)))
 	scene = Main.new();scene.model = m;scene.mission_definition = {};root.add_child(scene);scene.set_process(false);scene._choose_faction(faction);scene._update_interface()
 	var labels: Array[Dictionary] = scene.map_view.entry_label_layouts()
-	check(labels.size() == 3 and labels[0].title.begins_with("ENTRÉE 1") and labels[2].title.begins_with("ENTRÉE 3"),"Étiquettes d'entrée conservées")
+	check(labels.size() == 3 and labels[0].number == 1 and labels[2].number == 3,"Cartouches d'entrée conservés")
 	scene.free()

@@ -37,7 +37,7 @@ func run_checks() -> void:
 				if code == 1 and faction == 1: count = 4
 				if code in [3,4]: count = 2 if faction == 0 else 4
 				if code in [6,7]: count = 5 if code == 7 and faction == 1 else 3 # Vétérans, version Horde (v0.271) : dès le niveau 2
-				check(scene.bonus_notes[0].text.begins_with(str(count)+" défenseur"),"Bénéficiaires calculés selon faction, classe et niveau réels")
+				check(scene.bonus_audiences[0].filter(func(portrait): return portrait.visible).size() == count and not scene.bonus_notes[0].text.contains("concerné"),"Bénéficiaires montrés selon faction, classe et niveau réels (portraits, v0.292)")
 			scene.bonus_detail_buttons[0].pressed.emit(); await process_frame
 			check(scene.bonus_detail_index == 0 and scene.bonus_details_back.has_focus() and scene.bonus_descriptions[0].visible and scene.bonus_impact_scrollers[0].visible,"Détails ouverts explicitement, focus sur Retour")
 			check(scene.bonus_descriptions[0].text == Main._tie_percent(scene.Model.Campaign.bonus_description(code,faction)) and scene.bonus_impacts[0].text == Main._tie_percent(scene._bonus_impact_text(code)),"Règle complète et chiffres exacts conservés")

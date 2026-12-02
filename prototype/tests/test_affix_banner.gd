@@ -86,7 +86,7 @@ func verify_entry_labels_apart() -> void:
 				check(View.ENTRY_LABEL_ZONE.encloses(labels[i].area),"%s : l'étiquette « Entrée %d » reste dans la zone de carte" % [context,i+1])
 				for j in range(i+1,labels.size()):
 					check(not Rect2(labels[i].area).grow(View.ENTRY_LABEL_GAP-0.5).intersects(labels[j].area),"%s : les étiquettes « Entrée %d » et « Entrée %d » ne se chevauchent pas" % [context,i+1,j+1])
-	for number in [60,117,134,170,200]: check(number in moved,"Mission %d : une étiquette d'entrée s'écarte de sa voisine en préparation" % number)
+	check(moved.is_empty(),"Cartouches compacts (v0.293) : plus aucun ne doit s'écarter de son entrée (%s)" % [moved])
 	var apart: Array[Rect2] = View.separate_entry_labels([Rect2(530,81,148,44),Rect2(504,108,92,44)])
 	check(apart[0] == Rect2(530,81,148,44) and apart[1] == Rect2(504,129,92,44),"Mission 134 : « Entrée 2 » passe juste sous « Entrée 1 · principale », à 4 px")
 	print("ENTRY_LABELS_MOVED=",moved)
@@ -124,7 +124,7 @@ func verify_banner_clearance() -> void:
 			view.entry_forecast = forecast
 			cases += 1
 			for label in view.entry_label_layouts():
-				check(not Rect2(label.area).grow(5.5).intersects(area),"Mission %d (%s) : « %s » reste à 6 px au moins du bandeau" % [number,"combat" if busiest == -2 else "préparation",label.title])
+				check(not Rect2(label.area).grow(5.5).intersects(area),"Mission %d (%s) : « %s » reste à 6 px au moins du bandeau" % [number,"combat" if busiest == -2 else "préparation",str(label.number)])
 	check(cases >= 100,"Toutes les missions à affixe contrôlées (%d cas)" % cases)
 	var wind = combat({"id":"headwinds","cadence_percent":90},"slate_crossing")
 	view.model = wind
