@@ -1,6 +1,6 @@
 # Portraits cadrés des attaquants
 
-Pilote soumis au porteur le 2 décembre 2026. Dans la prévision de vague v0.294, la réduction des silhouettes complètes rend certains équipements et visages difficiles à distinguer d’un coup d’œil. Cette proposition reprend les illustrations approuvées en cadrant les signes distinctifs de six attaquants.
+Pilote accepté pour le prototype par le porteur le 2 décembre 2026. Dans la prévision de vague v0.294, la réduction des silhouettes complètes rend certains équipements et visages difficiles à distinguer d’un coup d’œil. Cette proposition reprend les illustrations approuvées en cadrant les signes distinctifs de six attaquants.
 
 ![Prévisions de vague et comparaison à 32 × 36 px](essais/portraits_ennemis_v0294/Portraits_avant_apres.png)
 

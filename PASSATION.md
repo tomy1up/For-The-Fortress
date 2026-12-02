@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 décembre 2026 — Codex
 
-**2 décembre — Portraits cadrés des attaquants.** Six gardes, capitaines et chefs en 64 × 64 px à partir des illustrations approuvées. Comparaison sur la prévision de vague v0.294 et à la taille de l’inspection. PNG contrôlés. Maquette en revue par le porteur avant branchement. [Comparatif](design/Visuels_Portraits_Ennemis.md)
+**2 décembre — Portraits cadrés de dix défenseurs.** Cinq par faction, transparents et contrôlés à 30 px. Douze captures Godot v0.294 en recrutement, or disponible ou insuffisant. Les écarts de pixels sont confinés aux portraits. En revue par le porteur avant branchement. [Comparatif](design/Visuels_Portraits_Defenseurs.md)
+
+**2 décembre — Portraits cadrés des attaquants.** Six gardes, capitaines et chefs en 64 × 64 px à partir des illustrations approuvées. Comparaison sur la prévision de vague v0.294 et à la taille de l’inspection. PNG contrôlés. Maquette acceptée par le porteur pour le prototype le 2 décembre, à brancher. [Comparatif](design/Visuels_Portraits_Ennemis.md)
 
 **2 décembre — Maillon de synergie décalé dans les cas serrés.** Maquette v0.294 sous les volumes. Sur 13 248 cas à un défenseur, 252 contours fragiles et 250 emplacements de repli trouvés. Seize captures et suite d’origine à 7 934 contrôles réussis. Accepté pour le prototype par le porteur le 2 décembre, à brancher. [Comparatif et réglages](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294)
 

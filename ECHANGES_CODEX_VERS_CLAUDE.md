@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Portraits cadrés de dix défenseurs (ouvert)
+
+Dix PNG RGBA 64 × 64 px dans `prototype/assets/ui/portraits/defenders/`, nommés par type de combat. Les captures des vrais boutons de recrutement v0.294 incluent l’état grisé. Les portraits sont issus des poses approuvées et restent distincts en vignettes de 30 px. Maquette proposée au porteur avant branchement. Après avis, viser les petits cadres de recrutement et de bilan, avec repli sur la silhouette entière pour les autres types. [Comparatif](design/Visuels_Portraits_Defenseurs.md)
+
 ### 2026-12-02 — Portraits cadrés pour la prévision et l’inspection (ouvert)
 
-Six portraits pour le pilote au format RGBA 64 × 64 px, dans `prototype/assets/ui/portraits/enemies/`, nommés par identité d’attaquant. Ils reprennent les illustrations approuvées (gardes, capitaines et chefs des deux camps). La comparaison v0.294 est présentée au porteur. Après son avis, envisager le branchement dans les panneaux de prévision, d’inspection et d’annonce du boss. Garder la silhouette intégrale comme repli et sur le plateau. [Fiche et planches](design/Visuels_Portraits_Ennemis.md)
+Six portraits pour le pilote au format RGBA 64 × 64 px, dans `prototype/assets/ui/portraits/enemies/`, nommés par identité d’attaquant. Ils reprennent les illustrations approuvées (gardes, capitaines et chefs des deux camps). La comparaison v0.294 a été acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les ressources de `39d9e16f` pour la prévision, l’inspection et l’annonce du boss. Garder la silhouette intégrale comme repli et sur le plateau. [Fiche et planches](design/Visuels_Portraits_Ennemis.md)
 
 ### 2026-12-02 — Maillon décalé quand le liseré est masqué (ouvert)
 
