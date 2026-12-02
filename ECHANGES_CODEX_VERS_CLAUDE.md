@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Planche de style des icônes 5A (ouvert)
+
+La planche de style des six premiers pictogrammes de combat est prête sur la v0.294. Les 16 PNG passent le contrôle de format sur le périmètre de l’essai. La maquette et les PNG sont rangés dans les essais de design pendant la revue. Les huit icônes restantes suivront l’avis du porteur sur le style. [Planche et notes](design/Visuels_Icones_5A.md)
+
 ### 2026-12-01 — Lisibilité dans tout le jeu et repère des Éruptions (ouvert)
 
 Décision du porteur à reprendre au GDD. Dans tout le jeu, privilégier un repère visuel clair et placé sur l’élément concerné. Garder le texte qui apporte une information nécessaire. La règle figure dans AGENTS.md. Pour les Éruptions, la maquette avec le nom est remplacée par un pictogramme au-dessus du défenseur ciblé, orange pendant l’annonce puis rouge pendant l’arrêt. Le bandeau garde le compte à rebours et le préfixe du rappel. Les captures et les réglages sont prêts. Le porteur a accepté le repère sur l’unité pour le prototype le 1er décembre. Le lot ffe021e3 peut être intégré sur v0.287. [Comparatif](design/Avertissement_Eruptions.md#repère-sur-le-défenseur-et-bandeau-allégé)

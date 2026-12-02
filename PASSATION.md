@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 14 novembre 2026 — Codex
+## État au 2 décembre 2026 — Codex
 
-**1er décembre — Éclat intégré du Paladin du Rempart.** Contrôle v0.291 en mission 171 Héroïque, à gauche et à droite à ×1 et ×2. L’éclat reste sur son axe et le ralentissement apparaît à l’impact. 108 captures et 428 contrôles ciblés réussis. [Captures](design/Visuels_Paladin_Virage.md#contrôle-de-léclat-intégré-en-v0291)
+**2 décembre — Planche de style 5A.** Six pictogrammes de combat (16 PNG) illustrés sur trois extraits de la v0.294 à taille native. Contrôle du format sur le périmètre de l’essai. En attente de l’avis du porteur avant les huit icônes restantes. [Planche et notes](design/Visuels_Icones_5A.md)
+
+**1er décembre — Éclat intégré du Paladin du Rempart.** Contrôle v0.291 en mission 171 Héroïque, à gauche et à droite à ×1 et ×2. L’éclat reste sur son axe et le ralentissement apparaît à l’impact. 108 captures et 428 contrôles ciblés réussis. Le porteur accepte le rendu pour le prototype. [Captures](design/Visuels_Paladin_Virage.md#contrôle-de-léclat-intégré-en-v0291)
 
 **1er décembre — Frappe intégrée du Seigneur de guerre.** Vérification v0.291 en mission 171 Héroïque, à gauche et à droite à ×1 et ×2. 130 captures, 314 contrôles ciblés et validateur sur 90 dossiers sans problème. La planche intégrée est identique à la correction approuvée de l’armé. [Comparatif](design/Visuels_Seigneur_de_guerre.md#contrôle-de-la-frappe-intégrée-en-v0291) Contrôle accepté par le porteur.
 
