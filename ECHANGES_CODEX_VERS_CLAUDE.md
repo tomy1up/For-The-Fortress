@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Extension des portraits à tous les attaquants (ouvert)
+
+Dix-neuf PNG RGBA 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/enemies/`, soit les 25 identités du catalogue. Rendu Godot v0.294 contrôlé dans la prévision pour 18 des nouveaux et en inspection de combat pour la Braise. Les 22 captures diffèrent uniquement dans les cadres visés. Lot présenté au porteur avant branchement. [Planches et contrôles](design/Visuels_Portraits_Ennemis.md#extension-à-tous-les-attaquants)
+
 ### 2026-12-02 — Portraits cadrés de dix défenseurs (ouvert)
 
-Dix PNG RGBA 64 × 64 px dans `prototype/assets/ui/portraits/defenders/`, nommés par type de combat. Les captures des vrais boutons de recrutement v0.294 incluent l’état grisé. Les portraits sont issus des poses approuvées et restent distincts en vignettes de 30 px. Maquette proposée au porteur avant branchement. Après avis, viser les petits cadres de recrutement et de bilan, avec repli sur la silhouette entière pour les autres types. [Comparatif](design/Visuels_Portraits_Defenseurs.md)
+Dix PNG RGBA 64 × 64 px dans `prototype/assets/ui/portraits/defenders/`, nommés par type de combat. Les captures des vrais boutons de recrutement v0.294 incluent l’état grisé. Les portraits sont issus des poses approuvées et restent distincts en vignettes de 30 px. Maquette acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les ressources de `23da43cc` dans les petits cadres de recrutement et de bilan, avec repli sur la silhouette entière pour les autres types. [Comparatif](design/Visuels_Portraits_Defenseurs.md)
 
 ### 2026-12-02 — Portraits cadrés pour la prévision et l’inspection (ouvert)
 

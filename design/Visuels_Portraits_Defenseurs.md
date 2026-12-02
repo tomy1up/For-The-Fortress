@@ -1,6 +1,6 @@
 # Portraits cadrés des défenseurs
 
-Maquette du 2 décembre 2026 sur la v0.294. Les petits cadres de recrutement et de bilan peuvent donner plus de place au visage et à l’équipement distinctif. Cette proposition couvre cinq défenseurs par faction. Les cadrages proviennent des poses approuvées sur le plateau.
+Maquette sur la v0.294 acceptée pour le prototype par le porteur le 2 décembre 2026. Les petits cadres de recrutement et de bilan peuvent donner plus de place au visage et à l’équipement distinctif. Cette proposition couvre cinq défenseurs par faction. Les cadrages proviennent des poses approuvées sur le plateau.
 
 ![Comparaison dans les boutons de recrutement et dans des vignettes de 30 px](essais/portraits_defenseurs_v0294/Defenses_portraits_natifs.png)
 

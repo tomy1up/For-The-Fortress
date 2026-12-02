@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 décembre 2026 — Codex
 
-**2 décembre — Portraits cadrés de dix défenseurs.** Cinq par faction, transparents et contrôlés à 30 px. Douze captures Godot v0.294 en recrutement, or disponible ou insuffisant. Les écarts de pixels sont confinés aux portraits. En revue par le porteur avant branchement. [Comparatif](design/Visuels_Portraits_Defenseurs.md)
+**2 décembre — Portraits d’attaquants étendus aux 25 identités.** Dix-neuf nouveaux PNG et six du pilote. Vingt-deux captures Godot v0.294, écarts confinés aux portraits dans la prévision et l’inspection de la Braise. Lot présenté au porteur avant branchement. [Comparatifs](design/Visuels_Portraits_Ennemis.md#extension-à-tous-les-attaquants)
+
+**2 décembre — Portraits cadrés de dix défenseurs.** Cinq par faction, transparents et contrôlés à 30 px. Douze captures Godot v0.294 en recrutement, or disponible ou insuffisant. Les écarts de pixels sont confinés aux portraits. Acceptés par le porteur pour le prototype le 2 décembre, à brancher. [Comparatif](design/Visuels_Portraits_Defenseurs.md)
 
 **2 décembre — Portraits cadrés des attaquants.** Six gardes, capitaines et chefs en 64 × 64 px à partir des illustrations approuvées. Comparaison sur la prévision de vague v0.294 et à la taille de l’inspection. PNG contrôlés. Maquette acceptée par le porteur pour le prototype le 2 décembre, à brancher. [Comparatif](design/Visuels_Portraits_Ennemis.md)
 
