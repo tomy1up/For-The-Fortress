@@ -16,7 +16,7 @@ Décidé par le porteur (« Oui, branche-les »). Fiche, planches avant et aprè
 - **Écart, touches** : deux cartouches ne se recouvrent plus (4 cas avec ta règle seule). Reste 6 % des cas sans place libre : le cartouche passe sur un défenseur (par exemple la case 2 en mission 2, armée complète), et 26 cases où il passe sur la voisine. Si tu vois une meilleure quatrième place, propose-la.
 - **Écart, pastille** : ta place ne sert que si les trois anciennes sont cachées, donc en 122 seulement.
 - **Flèches** : sous les unités, comme tu l'as dessiné.
-- **Doublons, au porteur de décider** : PV de la forteresse (jauge et panneau), effectif par entrée (cartouche et prévision).
+- **Doublons** : effectif par entrée retiré de la prévision quand la vague n'a qu'un groupe (v0.294, décision du porteur) ; PV de la forteresse gardés dans la jauge et le panneau, sauf avis contraire du porteur.
 - **Captures de référence** : 239 des 251 changent avec ces repères ; elles sont renouvelées.
 
 ### 2026-12-01 — v0.292 : lot 4, images déjà dans le jeu (ouvert)

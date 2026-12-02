@@ -55,12 +55,12 @@ Formes, tailles et couleurs suivent ces fiches. Aucun fichier d'image : tout est
 - **Flèches** : sous les unités, comme le chemin. Un ennemi qui entre la recouvre un instant ; « ENTRÉE » restait au-dessus (v0.288).
 - **Barres atténuées** : profils 0 à 5 seulement. Champions, ennemis à bouclier et attaquants propres aux biomes gardent la barre vive, comme dans la maquette.
 
-## À décider par le porteur
+## Doublons
 
-Deux informations sont maintenant à deux endroits. Rien n'est retiré sans sa décision :
+Deux informations sont maintenant à deux endroits :
 
 - **PV de la forteresse** : jauge sous le bâtiment, et nombre avec barre dans le panneau de gauche.
-- **Effectif par entrée** : cartouche sur la carte (« 2 │ ×3 »), et « Entrée 2 · 3 » dans la prévision. Le panneau reste utile quand la vague compte plusieurs groupes ; avec un seul groupe, il répète la carte.
+- **Effectif par entrée** : cartouche sur la carte (« 2 │ ×3 »), et « Entrée 2 · 3 » dans la prévision. Le panneau reste utile quand la vague compte plusieurs groupes ; avec un seul groupe, il répétait la carte : étiquettes retirées dans ce cas en v0.294, décision du porteur (« Oui, allège-la », `Prevision_un_groupe_v0294.md`).
 
 ## Code
 

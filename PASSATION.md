@@ -446,11 +446,17 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 1er décembre 2026 — Claude Code (v0.293 publiée)
+## État au 2 décembre 2026 — Claude Code (v0.294 publiée)
+
+- **v0.294, prévision allégée** (MAJ-152, « Oui, allège-la », fiche `design/Prevision_un_groupe_v0294.md`) : une condition dans `_update_wave_forecast` (`main.gd`). Test : `test_forecast_single_group_v294.gd` (18 défauts introduits exprès, tous détectés).
+- **Outillage** : `run_regression.py` attend 1 500 s par suite par défaut (30 s avant, 27 suites dépassaient) ; la commande de `AGENTS.md` sans `--timeout` passe.
+- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; habillage des images (v0.292).
+- **Lot 5 (icônes)** : demandé à Codex, rien n'est branché ; voir v0.292.
+- Contrôles v0.294 : régression 178/178 (865 761 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 835 contrôles de sources sur bureau caché ; 240 captures changées, toutes dans la prévision ; 251/251 références identiques.
+
+### v0.293 (publiée)
 
 - **v0.293, neuf repères de plateau de Codex** (MAJ-151, « Oui, branche-les », fiche `design/Reperes_plateau_v0293.md`) : tout est dans `valley_view.gd`. Test : `test_board_markers_v293.gd` (55 défauts introduits exprès, tous détectés).
-- **À décider par le porteur** : doublons PV de la forteresse et effectif par entrée (fiche v0.293) ; chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; habillage des images (v0.292).
-- **Lot 5 (icônes)** : demandé à Codex, rien n'est branché ; voir v0.292.
 - Contrôles v0.293 : régression 177/177 (723 151 contrôles Godot, 17 tests Python, `--timeout 1500`) ; paquet 1 050 cas et 835 contrôles de sources sur bureau caché ; panneaux identiques sur 1 049 captures ; combat identique sur 134 parties rejouées ; 239 références renouvelées, 251/251 au recontrôle.
 
 ### v0.292 (publiée)

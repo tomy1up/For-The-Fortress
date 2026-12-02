@@ -163,7 +163,7 @@ func verify_forecast() -> void:
 				for index in range(groups.size()):
 					var entries: Array = groups[index].get("entries",[])
 					var chips: Array = scene.forecast_chips[index].filter(func(chip): return chip.panel.visible)
-					check(chips.size() == (entries.size() if split else 0),"Mission %d, vague %d, groupe %d : un repère par entrée" % [number,wave,index+1])
+					check(chips.size() == (entries.size() if split and groups.size() > 1 else 0),"Mission %d, vague %d, groupe %d : un repère par entrée" % [number,wave,index+1])
 					for rank in range(chips.size()):
 						var chip: Dictionary = chips[rank]
 						check(chip.text.text == "Entrée %d · %d" % [entries[rank].number,entries[rank].count] and chip.panel.mouse_filter == Control.MOUSE_FILTER_IGNORE,"Repère %s" % chip.text.text)

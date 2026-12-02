@@ -787,7 +787,7 @@ func _ready() -> void:
 				print("ROUTE_HOVER_SNAPSHOT=",JSON.stringify({"isolated":meta_profile==null,"highlighted":map_view.highlighted_entries}))
 			var group_routes: Array[String] = []
 			for index in range(forecast_data.groups.size()):
-				group_routes.append(forecast_routes[index].text)
+				group_routes.append(forecast_routes[index].text if forecast_routes[index].visible else "")
 			print("ROUTE_FORECAST_SNAPSHOT=",JSON.stringify({"faction":model.faction,"entries":map_view.entry_forecast,"note":forecast_note.text,"visible":forecast_panel.visible,"labels":map_view.entry_label_layouts().map(func(entry: Dictionary):return [entry.number,entry.count,entry.main]),"group_routes":group_routes}))
 		if route_workshop and "--capture-route-inspection" in OS.get_cmdline_user_args():
 			for enemy in model.enemies:
@@ -1527,7 +1527,8 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 	forecast_panel.visible = true
 	map_view.entry_forecast.assign(forecast_data.get("entries",[]))
 	forecast_title.text = "Prochaine vague · %d ennemis" % forecast_data.total
-	var split_routes: bool = not map_view.entry_forecast.is_empty()
+	# Un seul groupe : les cartouches de la carte disent déjà combien d'ennemis arrivent par chaque entrée (v0.294, décision du porteur, 2 décembre 2026 : « Oui, allège-la »).
+	var split_routes: bool = not map_view.entry_forecast.is_empty() and forecast_data.groups.size() > 1
 	var row_step := 60 if split_routes else 44
 	for index in range(forecast_rows.size()):
 		forecast_rows[index].position.y = FORECAST_TOP+row_step*index

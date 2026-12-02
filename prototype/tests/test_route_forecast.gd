@@ -63,13 +63,14 @@ func run_checks() -> void:
 			var before:=signature(scene.model)
 			scene._update_interface()
 			check(scene.forecast_panel.visible and scene.forecast_note.visible == (number == 1) and not scene.forecast_note.text.contains("Entrée"),"Répartition dans les pastilles et sur le plateau, aide de la première vague (v0.291)")
-			check(scene.forecast_panel.size.y==(96 if number==1 else 76)+60*scene.forecast_data.groups.size(),"Le panneau réserve une ligne de répartition par groupe")
+			var alone: bool = scene.forecast_data.groups.size() == 1 # un seul groupe : la répartition est sur la carte seulement (v0.294)
+			check(scene.forecast_panel.size.y==(96 if number==1 else 76)+(44 if alone else 60)*scene.forecast_data.groups.size(),"Le panneau réserve une ligne de répartition par groupe, s'il y en a plusieurs")
 			for index in range(scene.forecast_data.groups.size()):
 				var group: Dictionary = scene.forecast_data.groups[index]
 				var segments: Array[String] = []
 				for entry in group.entries:
 					segments.append("Entrée %d · %d" % [entry.number,entry.count])
-				check(scene.forecast_routes[index].visible and scene.forecast_routes[index].text==" / ".join(segments),"Répartition du groupe visible sans survol")
+				check(scene.forecast_routes[index].visible != alone and scene.forecast_routes[index].text==" / ".join(segments),"Répartition du groupe visible sans survol, sauf pour un groupe seul")
 			var layouts:=scene.map_view.entry_label_layouts()
 			check(layouts.size()==2 and layouts[0].color!=layouts[1].color,"Repères d'entrée distincts")
 			for index in range(2):
