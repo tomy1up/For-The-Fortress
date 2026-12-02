@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 décembre 2026 — Codex
 
-**2 décembre — Maillon de synergie décalé dans les cas serrés.** Maquette v0.294 sous les volumes. Sur 13 248 cas à un défenseur, 252 contours fragiles et 250 emplacements de repli trouvés. Seize captures et suite d’origine à 7 934 contrôles réussis. En revue par le porteur. [Comparatif et réglages](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294)
+**2 décembre — Portraits cadrés des attaquants.** Six gardes, capitaines et chefs en 64 × 64 px à partir des illustrations approuvées. Comparaison sur la prévision de vague v0.294 et à la taille de l’inspection. PNG contrôlés. Maquette en revue par le porteur avant branchement. [Comparatif](design/Visuels_Portraits_Ennemis.md)
+
+**2 décembre — Maillon de synergie décalé dans les cas serrés.** Maquette v0.294 sous les volumes. Sur 13 248 cas à un défenseur, 252 contours fragiles et 250 emplacements de repli trouvés. Seize captures et suite d’origine à 7 934 contrôles réussis. Accepté pour le prototype par le porteur le 2 décembre, à brancher. [Comparatif et réglages](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294)
 
 **2 décembre — Dégagement des touches d’emplacement.** Maquette v0.294 sur les missions 2 et 145. Deux places en diagonale sous les pointes des losanges et contrôle des cases voisines. Sur 9 600 placements, 612 à 308 contacts avec l’encombrement fixe des défenseurs, 290 à 4 avec les losanges voisins. 12 captures et suite d’origine à 41 924 contrôles réussis. Accepté pour le prototype par le porteur le 2 décembre, à brancher. [Comparatif](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294)
 

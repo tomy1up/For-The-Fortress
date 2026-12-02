@@ -51,7 +51,7 @@ Seize captures des missions 145 et 2 dans les deux factions. En mission 145, la 
 
 ## Maillon décalé sur la v0.294
 
-Proposition du 2 décembre 2026. Quand le défenseur de devant ou la forteresse recouvre presque toute la case, garder le liseré cyan et reporter le maillon sur une zone libre contiguë. Un filet court rejoint le losange d’origine. Le repère reste au sol, dans la boucle des cases avant les volumes. La position reste fixe pendant les poses du défenseur.
+Maquette acceptée pour le prototype par le porteur le 2 décembre 2026. Quand le défenseur de devant ou la forteresse recouvre presque toute la case, garder le liseré cyan et reporter le maillon sur une zone libre contiguë. Un filet court rejoint le losange d’origine. Le repère reste au sol, dans la boucle des cases avant les volumes. La position reste fixe pendant les poses du défenseur.
 
 ![Maillon décalé à taille de jeu dans les missions 2, 119 et 145](essais/maillon_v0294/Maillon_decale_comparatif.png)
 

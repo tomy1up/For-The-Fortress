@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Portraits cadrés pour la prévision et l’inspection (ouvert)
+
+Six portraits pour le pilote au format RGBA 64 × 64 px, dans `prototype/assets/ui/portraits/enemies/`, nommés par identité d’attaquant. Ils reprennent les illustrations approuvées (gardes, capitaines et chefs des deux camps). La comparaison v0.294 est présentée au porteur. Après son avis, envisager le branchement dans les panneaux de prévision, d’inspection et d’annonce du boss. Garder la silhouette intégrale comme repli et sur le plateau. [Fiche et planches](design/Visuels_Portraits_Ennemis.md)
+
 ### 2026-12-02 — Maillon décalé quand le liseré est masqué (ouvert)
 
-Le liseré de la v0.293 couvre la plupart des cas soulevés en v0.290. La maquette garde ce contour et décale le maillon quand la portion continue visible d’un côté tombe sous environ 12 px et que le centre est masqué. Le maillon et son trait restent sous les volumes. Repli trouvé dans 250 des 252 cas repérés sur 13 248 cas avec un défenseur. Maquette en revue par le porteur. [Captures et réglages](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294)
+Le liseré de la v0.293 couvre la plupart des cas soulevés en v0.290. La maquette garde ce contour et décale le maillon quand la portion continue visible d’un côté tombe sous environ 12 px et que le centre est masqué. Le maillon et son trait restent sous les volumes. Repli trouvé dans 250 des 252 cas repérés sur 13 248 cas avec un défenseur. Maquette acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les réglages du commit `1a81d074`. [Captures et réglages](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294)
 
 ### 2026-12-02 — Dégagement des touches sur le plateau (ouvert)
 
