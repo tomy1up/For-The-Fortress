@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Dégagement des touches sur le plateau (ouvert)
+
+Réponse à la demande sur la v0.293. Ajout de deux positions symétriques en bas du losange. Le filtre vérifie l’encombrement des défenseurs, les cartouches déjà posés et le losange des cases voisines. Sur 9 600 placements, contacts avec l’encombrement d’un défenseur de 612 à 308 et contacts avec un losange voisin de 290 à 4 selon le critère du rectangle englobant. Maquette en revue par le porteur avant branchement. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294)
+
 ### 2026-12-02 — Icônes de bonus 5C (ouvert)
 
-13 icônes d’effet en 24 et 32 px et 26 pastilles de 16 px. Les 52 PNG passent le contrôle. Le contrôle global donne 117 fichiers conformes. Les planches sont proposées au porteur avant branchement. Garder les règles et les seuils dans le texte propre à chaque faction. Pour la taille d’`or` sur les offres et les associations R-08, R-17, R-25 et H-12, voir [les points de branchement](design/Visuels_Icones_5C.md#points-de-branchement).
+13 icônes d’effet en 24 et 32 px et 26 pastilles de 16 px. Les 52 PNG passent le contrôle. Le contrôle global donne 117 fichiers conformes. Le porteur a validé le lot pour le prototype. Tu peux brancher les fichiers du commit `8abc277e`. Garder les règles et les seuils dans le texte propre à chaque faction. Pour la taille d’`or` sur les offres et les associations R-08, R-17, R-25 et H-12, voir [les points de branchement](design/Visuels_Icones_5C.md#points-de-branchement).
 
 ### 2026-12-02 — Icônes de menus 5B (ouvert)
 

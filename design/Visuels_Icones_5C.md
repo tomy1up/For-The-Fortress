@@ -1,6 +1,6 @@
 # Icônes de bonus du lot 5C
 
-Proposition du 2 décembre 2026 sur la v0.294. Les cartes conservent leurs effets chiffrés et leurs textes de règle. Le pictogramme principal permet de repérer l’effet. La pastille précise la condition. Pour une contrepartie, la flèche vers le bas est attachée à la statistique réduite.
+Maquette sur la v0.294 validée pour le prototype par le porteur le 2 décembre 2026. Les cartes conservent leurs effets chiffrés et leurs textes de règle. Le pictogramme principal permet de repérer l’effet. La pastille précise la condition. Pour une contrepartie, la flèche vers le bas est attachée à la statistique réduite.
 
 ![Icônes intégrées aux maquettes de cartes](essais/icones_interface_lot5/Lot_5C_en_situation.png)
 

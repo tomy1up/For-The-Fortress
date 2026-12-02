@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 décembre 2026 — Codex
 
-**2 décembre — Icônes de bonus 5C.** 13 motifs et 26 pastilles, 52 PNG conformes. Les planches de cartes à taille native et des pastilles sont présentées au porteur avant branchement. Le validateur global confirme les 117 fichiers des trois sous-lots. [Maquettes et points de branchement](design/Visuels_Icones_5C.md)
+**2 décembre — Dégagement des touches d’emplacement.** Maquette v0.294 sur les missions 2 et 145. Deux places en diagonale sous les pointes des losanges et contrôle des cases voisines. Sur 9 600 placements, 612 à 308 contacts avec l’encombrement fixe des défenseurs, 290 à 4 avec les losanges voisins. 12 captures et suite d’origine à 41 924 contrôles réussis. En revue par le porteur. [Comparatif](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294)
+
+**2 décembre — Icônes de bonus 5C validées.** Le porteur accepte le lot pour le prototype. Les 52 PNG sont prêts pour le branchement par Claude Code. Le validateur global confirme les 117 fichiers. [Maquettes et points de branchement](design/Visuels_Icones_5C.md)
 
 **2 décembre — Icônes de menus 5B validées.** Le porteur accepte le lot pour le prototype. Les 26 PNG sont prêts pour le branchement par Claude Code. [Planche](design/Visuels_Icones_5B.md)
 
