@@ -14,7 +14,7 @@ Seize captures dans les missions 2, 122 et 145, dans les deux factions. La touch
 
 ## Dégagement des cartouches sur la v0.294
 
-Proposition du 2 décembre 2026. Quand les places usuelles sont prises ou qu’elles touchent un autre losange, essayer le bas droit puis le bas gauche. Le trait court continue de rejoindre le bord de la case d’origine. La couleur de la case sélectionnée, les dimensions et la durée d’affichage suivent le dessin intégré.
+Maquette acceptée pour le prototype par le porteur le 2 décembre 2026. Quand les places usuelles sont prises ou qu’elles touchent un autre losange, essayer le bas droit puis le bas gauche. Le trait court continue de rejoindre le bord de la case d’origine. La couleur de la case sélectionnée, les dimensions et la durée d’affichage suivent le dessin intégré.
 
 ![Comparatif à taille de jeu dans les missions 2 et 145](essais/touches_cases_v0294/Touches_v0294_comparatif.png)
 

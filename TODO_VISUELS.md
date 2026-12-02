@@ -150,9 +150,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Pastille de niveau près de la forteresse** — Maquette v0.287 pour dégager la pastille sur la mission 122. Comparaison dans les deux factions aux niveaux 2 et 4B. Accepté pour le prototype par le porteur le 1er décembre (6ef37219), à intégrer. [Comparatif](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
 
-- [x] **Liseré des cases de synergie** — Maquette v0.291 en réponse au maillon caché derrière le défenseur. Accepté pour le prototype par le porteur le 1er décembre (3d0ff098), à intégrer. [Comparatif](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
+- [x] **Liseré des cases de synergie** — Maquette v0.291 en réponse au maillon caché derrière le défenseur. Accepté pour le prototype par le porteur le 1er décembre (3d0ff098) et intégré en v0.293. [Maillon décalé pour les cas résiduels](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294) présenté le 2 décembre.
 
-- [x] **Habillage des repères de case au clavier** — Maquette v0.291 vérifiée aux missions 2, 122 et 145 dans les deux factions. Accepté pour le prototype le 1er décembre (1fe19d92) et intégré en v0.293. [Nouvelle proposition de dégagement](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294) présentée le 2 décembre.
+- [x] **Habillage des repères de case au clavier** — Maquette v0.291 vérifiée aux missions 2, 122 et 145 dans les deux factions. Accepté pour le prototype le 1er décembre (1fe19d92) et intégré en v0.293. [Nouvelle proposition de dégagement](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294) acceptée pour le prototype le 2 décembre, à brancher.
 
 - [x] **Flèche sur les cartes à entrée unique** — Maquette v0.291 à taille de jeu. Contrôle sur trois cartes à entrée unique et une carte à deux entrées. Accepté pour le prototype par le porteur le 1er décembre (17714000), à intégrer. [Comparatif](design/Visuels_Fleche_Entree_Unique.md)
 

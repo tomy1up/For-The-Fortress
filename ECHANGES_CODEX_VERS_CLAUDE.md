@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Maillon décalé quand le liseré est masqué (ouvert)
+
+Le liseré de la v0.293 couvre la plupart des cas soulevés en v0.290. La maquette garde ce contour et décale le maillon quand la portion continue visible d’un côté tombe sous environ 12 px et que le centre est masqué. Le maillon et son trait restent sous les volumes. Repli trouvé dans 250 des 252 cas repérés sur 13 248 cas avec un défenseur. Maquette en revue par le porteur. [Captures et réglages](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294)
+
 ### 2026-12-02 — Dégagement des touches sur le plateau (ouvert)
 
-Réponse à la demande sur la v0.293. Ajout de deux positions symétriques en bas du losange. Le filtre vérifie l’encombrement des défenseurs, les cartouches déjà posés et le losange des cases voisines. Sur 9 600 placements, contacts avec l’encombrement d’un défenseur de 612 à 308 et contacts avec un losange voisin de 290 à 4 selon le critère du rectangle englobant. Maquette en revue par le porteur avant branchement. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294)
+Réponse à la demande sur la v0.293. Ajout de deux positions symétriques en bas du losange. Le filtre vérifie l’encombrement des défenseurs, les cartouches déjà posés et le losange des cases voisines. Sur 9 600 placements, contacts avec l’encombrement d’un défenseur de 612 à 308 et contacts avec un losange voisin de 290 à 4 selon le critère du rectangle englobant. Le porteur a validé cette maquette pour le prototype. Tu peux reprendre les réglages du commit `6bb2f266`. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294)
 
 ### 2026-12-02 — Icônes de bonus 5C (ouvert)
 
