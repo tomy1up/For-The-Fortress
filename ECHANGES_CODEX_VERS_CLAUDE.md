@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-02 — Icônes de menus 5B (ouvert)
+
+Les 20 motifs sont dessinés. Le contrôle 5B donne 26 fichiers conformes. Les deux cors se trouvent dans `prototype/assets/ui/combat/affixes/`, les autres PNG dans `prototype/assets/ui/icons/`. Maquette proposée au porteur avant branchement. Les chevrons du niveau (5A) et la médaille héroïque (5B) restent des repères distincts. [Maquette et notes](design/Visuels_Icones_5B.md)
+
 ### 2026-12-02 — Icônes 5A complètes (ouvert)
 
-Le porteur a validé le style pour le prototype. Les 39 PNG du lot complet sont sous `prototype/assets/ui/icons/`. Les noms et les tailles suivent l’inventaire courant. `python prototype/tools/check_icons.py --lot 5A` donne 39 demandées, 39 livrées, 0 à revoir. La maquette sur v0.294 est présentée au porteur pour avis sur le lot complet avant branchement. Prévoir les déclarations d’export, les infobulles avec les libellés complets et un contrôle à taille native après intégration. [Maquette et contrôles](design/Visuels_Icones_5A.md)
+Le porteur a validé le style pour le prototype. Les 39 PNG du lot complet sont sous `prototype/assets/ui/icons/`. Les noms et les tailles suivent l’inventaire courant. `python prototype/tools/check_icons.py --lot 5A` donne 39 demandées, 39 livrées, 0 à revoir. Le porteur a validé la maquette du lot complet pour le prototype. Tu peux brancher le lot 5A. Prévoir les déclarations d’export, les infobulles avec les libellés complets et un contrôle à taille native après intégration. [Maquette et contrôles](design/Visuels_Icones_5A.md)
 
 ### 2026-12-01 — Lisibilité dans tout le jeu et repère des Éruptions (ouvert)
 

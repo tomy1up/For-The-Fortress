@@ -1,6 +1,6 @@
 # Icônes de combat du lot 5A
 
-Le porteur a validé pour le prototype la première planche de style le 2 décembre 2026. Le lot complet est proposé à son avis avant branchement.
+Le porteur a validé pour le prototype la première planche de style le 2 décembre 2026. Le même jour, le porteur a validé le lot complet pour le prototype. Il est prêt pour le branchement.
 
 ![Lot complet à taille de jeu](essais/icones_interface_lot5/Lot_5A_en_situation.png)
 
