@@ -1,6 +1,6 @@
 # Pictogrammes par effet dans les arbres de talents
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Le joueur retrouve les pictogrammes de caractéristiques du lot 5A au centre des talents. La tour désigne les PV de forteresse, le viseur la portée, l’épée les dégâts directs, le zigzag les rebonds, l’éclat les explosions et le motif violet les malédictions. Le détail du talent garde le chiffre, ses bénéficiaires et son prérequis.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. Le joueur retrouve les pictogrammes de caractéristiques du lot 5A au centre des talents. La tour désigne les PV de forteresse, le viseur la portée, l’épée les dégâts directs, le zigzag les rebonds, l’éclat les explosions et le motif violet les malédictions. Le détail du talent garde le chiffre, ses bénéficiaires et son prérequis.
 
 ![Comparatif des pictogrammes à taille de jeu](essais/icones_talents_v0294/Talents_avant_apres.png)
 
