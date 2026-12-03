@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 3 décembre 2026 — Codex
 
-**3 décembre — États des recrues en boutique.** Maquette v0.294. Cadenas de progression, manque de PO, coche de sélection et médaille d’amélioration. Douze scénarios, 24 captures et 132 vérifications. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Etats_Boutique.md)
+**3 décembre — Pictogrammes des arbres de talents.** Maquette v0.294. Six motifs 5A à 24 px, atténués selon l’état. Douze captures, 378 nœuds examinés et 808 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Icones_Talents.md)
+
+**3 décembre — États des recrues en boutique.** Maquette v0.294. Cadenas de progression, manque de PO, coche de sélection et médaille d’amélioration. Douze scénarios, 24 captures et 132 vérifications. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Etats_Boutique.md)
 
 **3 décembre — Avantages et compromis en boutique.** Maquette v0.294 avec icônes de caractéristiques et signes +/− orientés sur l’avantage. 40 fiches, 235 lignes, dix captures et 1 244 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatifs](design/Visuels_Comparatif_Boutique.md)
 

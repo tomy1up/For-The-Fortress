@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **États des recrues en boutique** — Maquette v0.294 livrée pour avis le 3 décembre. Les cartes distinguent le seuil de missions, les PO insuffisantes, l’option choisie et l’amélioration. [Comparatif](design/Visuels_Etats_Boutique.md)
+- [x] **Pictogrammes des arbres de talents** — Maquette v0.294 livrée pour avis le 3 décembre. Le lot 5A est essayé dans les six arbres. [Comparatif](design/Visuels_Icones_Talents.md)
+
+- [x] **États des recrues en boutique** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Les cartes distinguent le seuil de missions, les PO insuffisantes, l’option choisie et l’amélioration. [Comparatif](design/Visuels_Etats_Boutique.md)
 
 - [x] **Repères d’avantage dans le comparatif de boutique** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Un + ou un − donne le sens de l’écart selon le type de caractéristique. Les 40 fiches actives sont contrôlées. [Comparatif](design/Visuels_Comparatif_Boutique.md)
 

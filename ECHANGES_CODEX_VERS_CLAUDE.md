@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Pictogrammes des arbres de talents (ouvert)
+
+Maquette v0.294 présentée au porteur. Six motifs de 5A remplacent les glyphes existants dans les nœuds. Les rangs, liens, badges et textes suivent l’interface actuelle. Douze captures et 378 nœuds vérifiés. [Réglages et tests](design/Visuels_Icones_Talents.md)
+
 ### 2026-12-03 — États des recrues en boutique (ouvert)
 
-Maquette v0.294 présentée au porteur. Les états des cartes distinguent le seuil de missions, le manque de PO, le choix actif et l’amélioration acquise. Icônes de 5B et cadenas fermé. Les actions et infobulles sont conservées. Douze scénarios et 24 captures. [Branchement proposé](design/Visuels_Etats_Boutique.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d44c12ec`. Les états des cartes distinguent le seuil de missions, le manque de PO, le choix actif et l’amélioration acquise. Icônes de 5B et cadenas fermé. Les actions et infobulles sont conservées. Douze scénarios et 24 captures. [Branchement proposé](design/Visuels_Etats_Boutique.md)
 
 ### 2026-12-03 — Avantage et compromis dans le comparatif (ouvert)
 

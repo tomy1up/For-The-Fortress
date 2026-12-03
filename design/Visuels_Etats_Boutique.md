@@ -1,6 +1,6 @@
 # Les états d’une recrue en boutique
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Le joueur voit pourquoi un achat est indisponible et reconnaît l’option qu’il a choisie. Les règles d’achat et de sélection suivent celles de la boutique actuelle.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. Le joueur voit pourquoi un achat est indisponible et reconnaît l’option qu’il a choisie. Les règles d’achat et de sélection suivent celles de la boutique actuelle.
 
 ![Les états de la boutique avant et après](essais/etats_boutique_v0294/Boutique_avant_apres.png)
 
