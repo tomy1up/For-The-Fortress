@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Gains et contreparties avant amélioration (ouvert)
+
+Maquette v0.294 présentée au porteur. Les pastilles de caractéristiques et les signes du comparatif de boutique se retrouvent dans les aperçus de niveau et de spécialisation. 236 présentations, 749 comparaisons et 18 captures. [Branchement proposé](design/Visuels_Apercu_Amelioration.md)
+
 ### 2026-12-03 — Statistiques dans la fiche du défenseur (ouvert)
 
-Maquette v0.294 présentée au porteur. Pastilles 5A à partir des statistiques courantes. Les deux modes conservent rôle, explication et coûts. Le lot vise les emplacements occupés hors aperçu. 106 fiches et 36 captures. [Branchement proposé](design/Visuels_Fiche_Defenseur.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b4d1cce0`. Pastilles 5A à partir des statistiques courantes. Les deux modes conservent rôle, explication et coûts. Le lot vise les emplacements occupés hors aperçu. 106 fiches et 36 captures. [Branchement proposé](design/Visuels_Fiche_Defenseur.md)
 
 ### 2026-12-03 — Chiffres clés du bilan essentiel (ouvert)
 

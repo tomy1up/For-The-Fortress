@@ -1,6 +1,6 @@
 # Statistiques du défenseur sélectionné
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. La fiche du défenseur montre les dégâts du tir principal, l’intervalle entre deux attaques et la portée sous forme de pastilles. Le pictogramme d’explosion, de rebond, de brûlure ou de malédiction accompagne la valeur de l’effet lorsqu’il existe.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. La fiche du défenseur montre les dégâts du tir principal, l’intervalle entre deux attaques et la portée sous forme de pastilles. Le pictogramme d’explosion, de rebond, de brûlure ou de malédiction accompagne la valeur de l’effet lorsqu’il existe.
 
 ![Avant-après de la fiche en jeu](essais/fiche_defenseur_v0294/Fiche_avant_apres.png)
 
