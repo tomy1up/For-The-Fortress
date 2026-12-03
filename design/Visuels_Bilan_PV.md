@@ -1,6 +1,6 @@
 # Pertes et soins de la forteresse dans le bilan des vagues
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. La colonne « PV forteresse » affiche les pertes en corail avec un signe moins et les soins en vert avec un signe plus. La même échelle est utilisée sur toutes les vagues du bilan. Deux pertes identiques donnent deux traits de même longueur, même si les PV maximum de la forteresse ont changé entre les vagues.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. La colonne « PV forteresse » affiche les pertes en corail avec un signe moins et les soins en vert avec un signe plus. La même échelle est utilisée sur toutes les vagues du bilan. Deux pertes identiques donnent deux traits de même longueur, même si les PV maximum de la forteresse ont changé entre les vagues.
 
 ![Comparatif du bilan des vagues à taille de jeu](essais/bilan_pv_v0294/Bilan_PV_avant_apres.png)
 

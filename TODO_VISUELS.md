@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pertes et soins dans le bilan des vagues** — Maquette v0.294 livrée pour avis le 3 décembre. Les deux mouvements se comparent avec une échelle commune. [Comparatif](design/Visuels_Bilan_PV.md)
+- [x] **Composition des dégâts au bilan des défenseurs** — Maquette v0.294 livrée pour avis le 3 décembre. La jauge de PV retirés détaille les trois composantes. [Comparatif](design/Visuels_Bilan_Defenseurs.md)
+
+- [x] **Pertes et soins dans le bilan des vagues** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Les deux mouvements se comparent avec une échelle commune. [Comparatif](design/Visuels_Bilan_PV.md)
 
 - [x] **Pictogrammes dans les bonus acquis** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Les effets et leurs contreparties restent visibles dans les cartes à une et deux rangées. [Comparatif](design/Visuels_Bonus_Acquis.md)
 

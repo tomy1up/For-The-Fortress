@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Composition des dégâts au bilan des défenseurs (ouvert)
+
+Maquette v0.294 présentée au porteur. Segments à l’intérieur de la jauge existante à partir de direct_hp, secondary_hp et curse_hp. La part du boss reste chiffrée dans sa colonne. Six scénarios et 14 captures. [Branchement proposé](design/Visuels_Bilan_Defenseurs.md)
+
 ### 2026-12-03 — PV de la forteresse dans le bilan des vagues (ouvert)
 
-Maquette v0.294 présentée au porteur. Pertes et soins apparaissent avec chacun leur signe et leur trait, sur une échelle commune par bilan. Le calcul du soin reprend l’infobulle actuelle si la perte brute est disponible. Huit scénarios et 16 captures. [Branchement proposé](design/Visuels_Bilan_PV.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d19edcc8`. Pertes et soins apparaissent avec chacun leur signe et leur trait, sur une échelle commune par bilan. Le calcul du soin reprend l’infobulle actuelle si la perte brute est disponible. Huit scénarios et 16 captures. [Branchement proposé](design/Visuels_Bilan_PV.md)
 
 ### 2026-12-03 — Pictogrammes dans les bonus acquis (ouvert)
 
