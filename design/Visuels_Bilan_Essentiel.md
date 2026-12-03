@@ -1,6 +1,6 @@
 # Les chiffres clés du bilan essentiel
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Les quatre tuiles reprennent les pictogrammes de l’interface. La pile de pièces désigne l’or gagné pendant le combat et la bourse représente les PO de faction. La tuile Forteresse ajoute une jauge sous le chiffre des PV. La répartition par entrée apparaît lorsque la carte comporte plusieurs chemins d’arrivée.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. Les quatre tuiles reprennent les pictogrammes de l’interface. La pile de pièces désigne l’or gagné pendant le combat et la bourse représente les PO de faction. La tuile Forteresse ajoute une jauge sous le chiffre des PV. La répartition par entrée apparaît lorsque la carte comporte plusieurs chemins d’arrivée.
 
 ![Avant-après du bilan essentiel](essais/bilan_essentiel_v0294/Essentiel_avant_apres.png)
 

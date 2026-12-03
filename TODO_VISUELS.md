@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Chiffres clés du bilan essentiel** — Maquette v0.294 livrée pour avis le 3 décembre. Pictogrammes des tuiles, distinction des monnaies et jauge de forteresse. [Comparatif](design/Visuels_Bilan_Essentiel.md)
+- [x] **Statistiques dans la fiche du défenseur** — Maquette v0.294 livrée pour avis le 3 décembre. Dégâts, intervalle, portée et effets dans les deux modes de lecture. [Comparatif](design/Visuels_Fiche_Defenseur.md)
+
+- [x] **Chiffres clés du bilan essentiel** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Pictogrammes des tuiles, distinction des monnaies et jauge de forteresse. [Comparatif](design/Visuels_Bilan_Essentiel.md)
 
 - [x] **Composition des dégâts au bilan des défenseurs** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. La jauge de PV retirés détaille les trois composantes. [Comparatif](design/Visuels_Bilan_Defenseurs.md)
 

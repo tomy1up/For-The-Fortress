@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 3 décembre 2026 — Codex
 
-**3 décembre — Chiffres clés du bilan essentiel.** Maquette v0.294. Quatre pictogrammes, jauge de forteresse et ligne des arrivées à plusieurs entrées. Dix scénarios, 20 captures et 1 897 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Bilan_Essentiel.md)
+**3 décembre — Statistiques dans la fiche du défenseur.** Maquette v0.294. Pastilles pour dégâts, intervalle, portée et effet secondaire. 48 types jouables, 106 fiches, 36 captures et 576 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Fiche_Defenseur.md)
+
+**3 décembre — Chiffres clés du bilan essentiel.** Maquette v0.294. Quatre pictogrammes, jauge de forteresse et ligne des arrivées à plusieurs entrées. Dix scénarios, 20 captures et 1 897 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Bilan_Essentiel.md)
 
 **3 décembre — Composition des dégâts au bilan des défenseurs.** Maquette v0.294. Trois segments par barre pour les dégâts directs, de zone ou rebond et sur la durée. Six scénarios, 126 lignes, 14 captures et 544 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Bilan_Defenseurs.md)
 
