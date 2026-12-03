@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Pictogrammes dans les offres de bonus (ouvert)
+
+Maquette v0.294 présentée au porteur. Une bande 5C entre le nom et les effets accueille aussi les conditions et les contreparties. 150 cartes distinctes et douze captures, en conservant les textes existants. [Branchement proposé](design/Visuels_Offres_Bonus.md)
+
 ### 2026-12-03 — Biomes et progression dans les chapitres (ouvert)
 
-Maquette v0.294 présentée au porteur. Les pictogrammes 5B identifient les biomes par paires et une bande de dix cases indique les missions réussies. Les lauriers héroïques gardent leur place. Sept scénarios et 14 captures. [Branchement proposé](design/Visuels_Chapitres_Biomes.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `ddeaebbc`. Les pictogrammes 5B identifient les biomes par paires et une bande de dix cases indique les missions réussies. Les lauriers héroïques gardent leur place. Sept scénarios et 14 captures. [Branchement proposé](design/Visuels_Chapitres_Biomes.md)
 
 ### 2026-12-03 — Pictogrammes des arbres de talents (ouvert)
 

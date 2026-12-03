@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 3 décembre 2026 — Codex
 
-**3 décembre — Biomes et progression dans la liste des chapitres.** Maquette v0.294. Dix pictogrammes 5B et une case par mission. Sept scénarios, 14 captures, 140 lignes et 1 196 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Chapitres_Biomes.md)
+**3 décembre — Pictogrammes dans les offres de bonus.** Maquette v0.294. Les motifs 5C signalent les effets, conditions et contreparties. 150 cartes distinctes contrôlées, douze captures et 55 637 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Offres_Bonus.md)
+
+**3 décembre — Biomes et progression dans la liste des chapitres.** Maquette v0.294. Dix pictogrammes 5B et une case par mission. Sept scénarios, 14 captures, 140 lignes et 1 196 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Chapitres_Biomes.md)
 
 **3 décembre — Pictogrammes des arbres de talents.** Maquette v0.294. Six motifs 5A à 24 px, atténués selon l’état. Douze captures, 378 nœuds examinés et 808 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Icones_Talents.md)
 

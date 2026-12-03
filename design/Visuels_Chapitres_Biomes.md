@@ -1,6 +1,6 @@
 # Biomes et progression dans la liste des chapitres
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Le chapitre garde son numéro. Son pictogramme identifie le biome partagé avec le chapitre voisin. Une case pleine indique une mission réussie, une case creuse reste à remplir. Le survol donne le nom du biome et le total exact, par exemple « Chapitre 5 · 4/10 · Marais ».
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. Le chapitre garde son numéro. Son pictogramme identifie le biome partagé avec le chapitre voisin. Une case pleine indique une mission réussie, une case creuse reste à remplir. Le survol donne le nom du biome et le total exact, par exemple « Chapitre 5 · 4/10 · Marais ».
 
 ![Avant-après en Normal et en Héroïque](essais/chapitres_biomes_v0294/Chapitres_avant_apres.png)
 

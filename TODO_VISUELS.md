@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Biomes et progression dans la liste des chapitres** — Maquette v0.294 livrée pour avis le 3 décembre. La liste montre l’icône du biome et les réussites des dix missions. [Comparatif](design/Visuels_Chapitres_Biomes.md)
+- [x] **Pictogrammes dans les offres de bonus** — Maquette v0.294 livrée pour avis le 3 décembre. Les 75 bonus des deux factions affichent leurs pictogrammes et pastilles. [Comparatif](design/Visuels_Offres_Bonus.md)
+
+- [x] **Biomes et progression dans la liste des chapitres** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. La liste montre l’icône du biome et les réussites des dix missions. [Comparatif](design/Visuels_Chapitres_Biomes.md)
 
 - [x] **Pictogrammes des arbres de talents** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Le lot 5A est essayé dans les six arbres. [Comparatif](design/Visuels_Icones_Talents.md)
 
