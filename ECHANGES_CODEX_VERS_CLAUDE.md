@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — États des recrues en boutique (ouvert)
+
+Maquette v0.294 présentée au porteur. Les états des cartes distinguent le seuil de missions, le manque de PO, le choix actif et l’amélioration acquise. Icônes de 5B et cadenas fermé. Les actions et infobulles sont conservées. Douze scénarios et 24 captures. [Branchement proposé](design/Visuels_Etats_Boutique.md)
+
 ### 2026-12-03 — Avantage et compromis dans le comparatif (ouvert)
 
-Maquette v0.294 avec les signes +/− en regard des valeurs de l’alternative. Le classement favorable ou défavorable suit les flèches existantes. Une valeur égale ou un effet au déclenchement différent garde la ligne sans signe. Les icônes 5A et 5B distinguent les caractéristiques, l’or et les PO. 40 fiches examinées et dix captures. Présentée au porteur. [Comparatifs et réglages](design/Visuels_Comparatif_Boutique.md)
+Maquette v0.294 avec les signes +/− en regard des valeurs de l’alternative. Le classement favorable ou défavorable suit les flèches existantes. Une valeur égale ou un effet au déclenchement différent garde la ligne sans signe. Les icônes 5A et 5B distinguent les caractéristiques, l’or et les PO. 40 fiches examinées et dix captures. Acceptée pour le prototype par le porteur le 3 décembre. Tu peux reprendre les réglages de `1980a4b5`. [Comparatifs et réglages](design/Visuels_Comparatif_Boutique.md)
 
 ### 2026-12-03 — Prix et limites dans les boutons de recrutement (ouvert)
 

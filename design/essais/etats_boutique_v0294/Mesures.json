@@ -1,0 +1,357 @@
+{
+  "cases": [
+    [
+      "0_blocked",
+      [
+        [
+          "alliance.scout",
+          "lock",
+          "",
+          false,
+          true,
+          true,
+          "Progression indisponible"
+        ],
+        [
+          "alliance.musketeer",
+          "lock",
+          "",
+          false,
+          true,
+          true,
+          "Progression indisponible"
+        ]
+      ]
+    ],
+    [
+      "0_early",
+      [
+        [
+          "alliance.sentinel",
+          "lock",
+          "po_16",
+          false,
+          true,
+          true,
+          "Dès 10 missions réussies"
+        ],
+        [
+          "alliance.marksman",
+          "lock",
+          "po_16",
+          false,
+          true,
+          true,
+          "Dès 20 missions réussies"
+        ]
+      ]
+    ],
+    [
+      "0_low",
+      [
+        [
+          "alliance.scout",
+          "po_16",
+          "po_16",
+          false,
+          true,
+          true,
+          "PO insuffisantes"
+        ],
+        [
+          "alliance.musketeer",
+          "po_16",
+          "po_16",
+          false,
+          true,
+          true,
+          "PO insuffisantes"
+        ]
+      ]
+    ],
+    [
+      "0_choice",
+      [
+        [
+          "alliance.scout",
+          "possedee_24",
+          "lock",
+          true,
+          true,
+          true,
+          "Débloquée définitivement"
+        ],
+        [
+          "alliance.musketeer",
+          "",
+          "po_16",
+          false,
+          false,
+          true,
+          ""
+        ]
+      ]
+    ],
+    [
+      "0_hero_ready",
+      [
+        [
+          "alliance.scout",
+          "possedee_24",
+          "po_16",
+          false,
+          false,
+          false,
+          "Débloquée définitivement"
+        ],
+        [
+          "alliance.musketeer",
+          "",
+          "po_16",
+          false,
+          false,
+          true,
+          ""
+        ]
+      ]
+    ],
+    [
+      "0_hero_done",
+      [
+        [
+          "alliance.scout",
+          "heroique_16",
+          "",
+          true,
+          true,
+          true,
+          "+30 % de dégâts · Héroïque et Mythique"
+        ],
+        [
+          "alliance.musketeer",
+          "",
+          "po_16",
+          false,
+          false,
+          true,
+          ""
+        ]
+      ]
+    ],
+    [
+      "1_blocked",
+      [
+        [
+          "horde.tracker",
+          "lock",
+          "",
+          false,
+          true,
+          true,
+          "Progression indisponible"
+        ],
+        [
+          "horde.grenadier",
+          "lock",
+          "",
+          false,
+          true,
+          true,
+          "Progression indisponible"
+        ]
+      ]
+    ],
+    [
+      "1_early",
+      [
+        [
+          "horde.watcher",
+          "lock",
+          "po_16",
+          false,
+          true,
+          true,
+          "Dès 10 missions réussies"
+        ],
+        [
+          "horde.javelin",
+          "lock",
+          "po_16",
+          false,
+          true,
+          true,
+          "Dès 20 missions réussies"
+        ]
+      ]
+    ],
+    [
+      "1_low",
+      [
+        [
+          "horde.tracker",
+          "po_16",
+          "po_16",
+          false,
+          true,
+          true,
+          "PO insuffisantes"
+        ],
+        [
+          "horde.grenadier",
+          "po_16",
+          "po_16",
+          false,
+          true,
+          true,
+          "PO insuffisantes"
+        ]
+      ]
+    ],
+    [
+      "1_choice",
+      [
+        [
+          "horde.tracker",
+          "possedee_24",
+          "lock",
+          true,
+          true,
+          true,
+          "Débloquée définitivement"
+        ],
+        [
+          "horde.grenadier",
+          "",
+          "po_16",
+          false,
+          false,
+          true,
+          ""
+        ]
+      ]
+    ],
+    [
+      "1_hero_ready",
+      [
+        [
+          "horde.tracker",
+          "possedee_24",
+          "po_16",
+          false,
+          false,
+          false,
+          "Débloquée définitivement"
+        ],
+        [
+          "horde.grenadier",
+          "",
+          "po_16",
+          false,
+          false,
+          true,
+          ""
+        ]
+      ]
+    ],
+    [
+      "1_hero_done",
+      [
+        [
+          "horde.tracker",
+          "heroique_16",
+          "",
+          true,
+          true,
+          true,
+          "+30 % de dégâts · Héroïque et Mythique"
+        ],
+        [
+          "horde.grenadier",
+          "",
+          "po_16",
+          false,
+          false,
+          true,
+          ""
+        ]
+      ]
+    ]
+  ],
+  "checks": 132,
+  "version": "0.294",
+  "captures": 24,
+  "regions": {
+    "0_blocked": [
+      57,
+      577,
+      902,
+      594
+    ],
+    "0_early": [
+      50,
+      577,
+      902,
+      656
+    ],
+    "0_low": [
+      50,
+      577,
+      838,
+      656
+    ],
+    "0_choice": [
+      50,
+      575,
+      686,
+      660
+    ],
+    "0_hero_ready": [
+      50,
+      575,
+      686,
+      659
+    ],
+    "0_hero_done": [
+      57,
+      577,
+      686,
+      660
+    ],
+    "1_blocked": [
+      57,
+      577,
+      902,
+      594
+    ],
+    "1_early": [
+      50,
+      577,
+      902,
+      656
+    ],
+    "1_low": [
+      50,
+      577,
+      838,
+      656
+    ],
+    "1_choice": [
+      50,
+      575,
+      686,
+      660
+    ],
+    "1_hero_ready": [
+      50,
+      575,
+      686,
+      659
+    ],
+    "1_hero_done": [
+      57,
+      577,
+      686,
+      660
+    ]
+  }
+}

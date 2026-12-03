@@ -1,5 +1,7 @@
 # Avantages et compromis en boutique
 
+Acceptée pour le prototype par le porteur le 3 décembre 2026. À brancher.
+
 Maquette Godot présentée le 3 décembre 2026 sur la v0.294. Les deux valeurs sont visibles côte à côte. Un + indique un gain de l’unité de boutique, un − une contrepartie. Par exemple, un intervalle plus court donne un + parce que l’unité tire plus vite. Le même signe s’applique à un coût de recrutement plus bas.
 
 ![Le Rôdeur elfe comparé à l’Archer elfe](essais/comparatif_boutique_v0294/Comparatif_avant_apres.png)
