@@ -1,6 +1,6 @@
 # Prix et places disponibles au recrutement
 
-Maquette présentée le 3 décembre 2026, sur la v0.294. Le prix et les exemplaires tiennent sur la même ligne. Un losange plein indique un exemplaire déployé. Un losange vide indique une place dans la limite de ce type. La pièce barrée indique un manque d’or. Le texte global conserve « Un défenseur par emplacement ». La limite propre à chaque recrue et la cause complète du refus restent au survol.
+Maquette sur la v0.294 acceptée pour le prototype par le porteur le 3 décembre 2026. Le prix et les exemplaires tiennent sur la même ligne. Un losange plein indique un exemplaire déployé. Un losange vide indique une place dans la limite de ce type. La pièce barrée indique un manque d’or. Le texte global conserve « Un défenseur par emplacement ». La limite propre à chaque recrue et la cause complète du refus restent au survol.
 
 ![Comparatif des boutons de recrutement à taille de jeu](essais/recrutement_v0294/Prix_et_places_avant_apres.png)
 

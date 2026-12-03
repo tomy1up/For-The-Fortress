@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Prix et limites des recrues dans les boutons** — Maquette v0.294 livrée pour avis le 3 décembre. La pièce barrée désigne un manque d’or et les losanges pleins les exemplaires déjà déployés. [Comparatif](design/Visuels_Prix_Recrutement.md)
+- [x] **Repères d’avantage dans le comparatif de boutique** — Maquette v0.294 livrée pour avis le 3 décembre. Un + ou un − donne le sens de l’écart selon le type de caractéristique. Les 40 fiches actives sont contrôlées. [Comparatif](design/Visuels_Comparatif_Boutique.md)
+
+- [x] **Prix et limites des recrues dans les boutons** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. La pièce barrée désigne un manque d’or et les losanges pleins les exemplaires déjà déployés. [Comparatif](design/Visuels_Prix_Recrutement.md)
 
 - [x] **Repère de l’option de boutique en campagne** — Maquette v0.294 sur les deux factions, acceptée pour le prototype par le porteur. La quatrième case affiche un +, une coche, une médaille ou un cadenas selon l’état. Le héros débloqué garde sa propre case. [Comparatif](design/Visuels_Option_Campagne.md)
 

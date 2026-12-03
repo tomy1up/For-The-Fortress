@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Avantage et compromis dans le comparatif (ouvert)
+
+Maquette v0.294 avec les signes +/− en regard des valeurs de l’alternative. Le classement favorable ou défavorable suit les flèches existantes. Une valeur égale ou un effet au déclenchement différent garde la ligne sans signe. Les icônes 5A et 5B distinguent les caractéristiques, l’or et les PO. 40 fiches examinées et dix captures. Présentée au porteur. [Comparatifs et réglages](design/Visuels_Comparatif_Boutique.md)
+
 ### 2026-12-03 — Prix et limites dans les boutons de recrutement (ouvert)
 
-Maquette v0.294 proposée au porteur. Pièce du lot 5A à sa taille native, barrée si la cause de refus est le manque d’or. Petits losanges pour les places restantes et les exemplaires déployés. Le combat est neutre et conserve les compteurs. Les prix, les règles et les motifs complets au survol suivent le modèle actuel. 36 captures et 72 boutons comparés. [Comparatif et réglages](design/Visuels_Prix_Recrutement.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `42758a86`. Pièce du lot 5A à sa taille native, barrée si la cause de refus est le manque d’or. Petits losanges pour les places restantes et les exemplaires déployés. Le combat est neutre et conserve les compteurs. Les prix, les règles et les motifs complets au survol suivent le modèle actuel. 36 captures et 72 boutons comparés. [Comparatif et réglages](design/Visuels_Prix_Recrutement.md)
 
 ### 2026-12-02 — Repère de l’option de boutique (ouvert)
 

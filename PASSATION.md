@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 3 décembre 2026 — Codex
 
-**3 décembre — Prix et limites des recrues.** Maquette v0.294. Pièce barrée pour l’or insuffisant, losanges des exemplaires et traitement neutre pendant le combat. Dix-huit scénarios, 36 captures, 72 boutons comparés et 265 073 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif et réglages](design/Visuels_Prix_Recrutement.md)
+**3 décembre — Avantages et compromis en boutique.** Maquette v0.294 avec icônes de caractéristiques et signes +/− orientés sur l’avantage. 40 fiches, 235 lignes, dix captures et 1 244 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatifs](design/Visuels_Comparatif_Boutique.md)
+
+**3 décembre — Prix et limites des recrues.** Maquette v0.294. Pièce barrée pour l’or insuffisant, losanges des exemplaires et traitement neutre pendant le combat. Dix-huit scénarios, 36 captures, 72 boutons comparés et 265 073 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif et réglages](design/Visuels_Prix_Recrutement.md)
 
 **2 décembre — Option de boutique dans le pied de campagne.** Maquette v0.294 avec case + cliquable, unité cochée, médaille d’amélioration, laurier du héros et cadenas si la progression est indisponible. Seize captures et 944 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif et réglages](design/Visuels_Option_Campagne.md)
 
