@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogrammes dans les offres de bonus** — Maquette v0.294 livrée pour avis le 3 décembre. Les 75 bonus des deux factions affichent leurs pictogrammes et pastilles. [Comparatif](design/Visuels_Offres_Bonus.md)
+- [x] **Pictogrammes dans les bonus acquis** — Maquette v0.294 livrée pour avis le 3 décembre. Les effets et leurs contreparties restent visibles dans les cartes à une et deux rangées. [Comparatif](design/Visuels_Bonus_Acquis.md)
+
+- [x] **Pictogrammes dans les offres de bonus** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Les 75 bonus des deux factions affichent leurs pictogrammes et pastilles. [Comparatif](design/Visuels_Offres_Bonus.md)
 
 - [x] **Biomes et progression dans la liste des chapitres** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. La liste montre l’icône du biome et les réussites des dix missions. [Comparatif](design/Visuels_Chapitres_Biomes.md)
 

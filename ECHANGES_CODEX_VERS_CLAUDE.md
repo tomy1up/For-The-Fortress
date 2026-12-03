@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Pictogrammes dans les bonus acquis (ouvert)
+
+Maquette v0.294 présentée au porteur. Les associations 5C restent lisibles en colonne dans les cartes étroites. Déplacement des textes d’effets et de portée, portraits et boutons en place. 988 présentations, 24 captures. [Branchement proposé](design/Visuels_Bonus_Acquis.md)
+
 ### 2026-12-03 — Pictogrammes dans les offres de bonus (ouvert)
 
-Maquette v0.294 présentée au porteur. Une bande 5C entre le nom et les effets accueille aussi les conditions et les contreparties. 150 cartes distinctes et douze captures, en conservant les textes existants. [Branchement proposé](design/Visuels_Offres_Bonus.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `59d35040`. Une bande 5C entre le nom et les effets accueille aussi les conditions et les contreparties. 150 cartes distinctes et douze captures, en conservant les textes existants. [Branchement proposé](design/Visuels_Offres_Bonus.md)
 
 ### 2026-12-03 — Biomes et progression dans les chapitres (ouvert)
 

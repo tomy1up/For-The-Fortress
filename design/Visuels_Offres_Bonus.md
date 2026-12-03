@@ -1,6 +1,6 @@
 # Pictogrammes dans les offres de bonus
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Une rangée de pictogrammes entre le nom et les chiffres indique les effets d’une offre. La pastille est attachée à l’effet qu’elle qualifie. Sur **Tir tendu**, la flèche rouge accompagne l’épée, car le bonus réduit les dégâts et augmente la portée. Sur **Pacte de sang**, la flèche accompagne la tour, car la perte touche la forteresse.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. Une rangée de pictogrammes entre le nom et les chiffres indique les effets d’une offre. La pastille est attachée à l’effet qu’elle qualifie. Sur **Tir tendu**, la flèche rouge accompagne l’épée, car le bonus réduit les dégâts et augmente la portée. Sur **Pacte de sang**, la flèche accompagne la tour, car la perte touche la forteresse.
 
 ![Comparaison des offres normales](essais/offres_bonus_v0294/Offres_avant_apres.png)
 
