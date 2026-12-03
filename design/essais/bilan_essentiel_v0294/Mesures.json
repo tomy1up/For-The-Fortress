@@ -1,0 +1,537 @@
+{
+  "version": "0.294",
+  "cases": {
+    "0_first": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 24,
+      "max_hp": 24,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 60,
+        "bonus": 0,
+        "expected": 60,
+        "finished": true,
+        "first": true,
+        "mission": true,
+        "pending": 0,
+        "points": 0,
+        "ready": true,
+        "saved": 60,
+        "waves": 0,
+        "xp": 100,
+        "xp_earned": 100,
+        "xp_expected": 100
+      },
+      "or": 770
+    },
+    "0_pending": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 24,
+      "max_hp": 24,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 0,
+        "bonus": 0,
+        "expected": 60,
+        "finished": true,
+        "first": true,
+        "mission": true,
+        "pending": 60,
+        "points": 0,
+        "ready": false,
+        "saved": 0,
+        "waves": 0,
+        "xp": 0,
+        "xp_earned": 0,
+        "xp_expected": 100
+      },
+      "or": 770
+    },
+    "0_replay": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 24,
+      "max_hp": 24,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 60,
+        "bonus": 0,
+        "expected": 0,
+        "finished": true,
+        "first": false,
+        "mission": true,
+        "pending": 0,
+        "points": 0,
+        "ready": true,
+        "saved": 0,
+        "waves": 0,
+        "xp": 100,
+        "xp_earned": 0,
+        "xp_expected": 0
+      },
+      "or": 770
+    },
+    "0_standalone": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          474.0,
+          308.0
+        ],
+        [
+          492.0,
+          200.0,
+          788.0,
+          308.0
+        ],
+        [
+          806.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 14,
+      "max_hp": 20,
+      "meta": {},
+      "or": 752
+    },
+    "0_three_entries": {
+      "arrivals": "Entrées · 1: 7  ·  2: 7  ·  3: 6",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": true,
+      "hp": 0,
+      "max_hp": 20,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 1500,
+        "bonus": 0,
+        "expected": 0,
+        "finished": true,
+        "first": true,
+        "mission": true,
+        "pending": 0,
+        "points": 12,
+        "ready": true,
+        "saved": 0,
+        "waves": 0,
+        "xp": 2500,
+        "xp_earned": 0,
+        "xp_expected": 0
+      },
+      "or": 0
+    },
+    "1_first": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 24,
+      "max_hp": 24,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 60,
+        "bonus": 0,
+        "expected": 60,
+        "finished": true,
+        "first": true,
+        "mission": true,
+        "pending": 0,
+        "points": 0,
+        "ready": true,
+        "saved": 60,
+        "waves": 0,
+        "xp": 100,
+        "xp_earned": 100,
+        "xp_expected": 100
+      },
+      "or": 761
+    },
+    "1_pending": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 24,
+      "max_hp": 24,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 0,
+        "bonus": 0,
+        "expected": 60,
+        "finished": true,
+        "first": true,
+        "mission": true,
+        "pending": 60,
+        "points": 0,
+        "ready": false,
+        "saved": 0,
+        "waves": 0,
+        "xp": 0,
+        "xp_earned": 0,
+        "xp_expected": 100
+      },
+      "or": 761
+    },
+    "1_replay": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 24,
+      "max_hp": 24,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 60,
+        "bonus": 0,
+        "expected": 0,
+        "finished": true,
+        "first": false,
+        "mission": true,
+        "pending": 0,
+        "points": 0,
+        "ready": true,
+        "saved": 0,
+        "waves": 0,
+        "xp": 100,
+        "xp_earned": 0,
+        "xp_expected": 0
+      },
+      "or": 761
+    },
+    "1_standalone": {
+      "arrivals": "",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          474.0,
+          308.0
+        ],
+        [
+          492.0,
+          200.0,
+          788.0,
+          308.0
+        ],
+        [
+          806.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": false,
+      "hp": 7,
+      "max_hp": 20,
+      "meta": {},
+      "or": 742
+    },
+    "1_three_entries": {
+      "arrivals": "Entrées · 1: 7  ·  2: 7  ·  3: 6",
+      "cards": [
+        [
+          178.0,
+          200.0,
+          400.0,
+          308.0
+        ],
+        [
+          412.0,
+          200.0,
+          634.0,
+          308.0
+        ],
+        [
+          646.0,
+          200.0,
+          868.0,
+          308.0
+        ],
+        [
+          880.0,
+          200.0,
+          1102.0,
+          308.0
+        ]
+      ],
+      "entry_details": true,
+      "hp": 0,
+      "max_hp": 20,
+      "meta": {
+        "affordable": 0,
+        "at_cap": false,
+        "balance": 1500,
+        "bonus": 0,
+        "expected": 0,
+        "finished": true,
+        "first": true,
+        "mission": true,
+        "pending": 0,
+        "points": 12,
+        "ready": true,
+        "saved": 0,
+        "waves": 0,
+        "xp": 2500,
+        "xp_earned": 0,
+        "xp_expected": 0
+      },
+      "or": 0
+    }
+  },
+  "captures": 20,
+  "reference": [
+    36,
+    230,
+    1631
+  ],
+  "bounds": {
+    "0_first": [
+      194,
+      215,
+      1047,
+      296
+    ],
+    "0_pending": [
+      194,
+      215,
+      1047,
+      296
+    ],
+    "0_replay": [
+      194,
+      215,
+      1047,
+      296
+    ],
+    "0_standalone": [
+      194,
+      217,
+      1026,
+      296
+    ],
+    "0_three_entries": [
+      194,
+      215,
+      1047,
+      298
+    ],
+    "1_first": [
+      194,
+      215,
+      1047,
+      296
+    ],
+    "1_pending": [
+      194,
+      215,
+      1047,
+      296
+    ],
+    "1_replay": [
+      194,
+      215,
+      1047,
+      296
+    ],
+    "1_standalone": [
+      194,
+      217,
+      1026,
+      296
+    ],
+    "1_three_entries": [
+      194,
+      215,
+      1047,
+      298
+    ]
+  }
+}

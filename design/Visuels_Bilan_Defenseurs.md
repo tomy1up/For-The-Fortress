@@ -1,6 +1,6 @@
 # Composition des dégâts dans le bilan des défenseurs
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. La longueur totale de la barre indique les PV retirés. À l’intérieur, l’or représente les dégâts directs, le bleu les explosions et rebonds, et le violet les dégâts sur la durée. La colonne « Dont boss » garde le chiffre des PV retirés au boss, déjà compris dans le total.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. La longueur totale de la barre indique les PV retirés. À l’intérieur, l’or représente les dégâts directs, le bleu les explosions et rebonds, et le violet les dégâts sur la durée. La colonne « Dont boss » garde le chiffre des PV retirés au boss, déjà compris dans le total.
 
 ![Avant-après du tableau des défenseurs](essais/bilan_defenseurs_v0294/Defenseurs_avant_apres.png)
 

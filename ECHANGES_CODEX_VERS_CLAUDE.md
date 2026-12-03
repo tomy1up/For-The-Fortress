@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Chiffres clés du bilan essentiel (ouvert)
+
+Maquette v0.294 présentée au porteur. Quatre pictogrammes dans les tuiles, jauge pour les PV restants et ligne compacte des arrivées en cas d’entrées multiples. Dix scénarios et 20 captures. [Branchement proposé](design/Visuels_Bilan_Essentiel.md)
+
 ### 2026-12-03 — Composition des dégâts au bilan des défenseurs (ouvert)
 
-Maquette v0.294 présentée au porteur. Segments à l’intérieur de la jauge existante à partir de direct_hp, secondary_hp et curse_hp. La part du boss reste chiffrée dans sa colonne. Six scénarios et 14 captures. [Branchement proposé](design/Visuels_Bilan_Defenseurs.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c4d3ae91`. Segments à l’intérieur de la jauge existante à partir de direct_hp, secondary_hp et curse_hp. La part du boss reste chiffrée dans sa colonne. Six scénarios et 14 captures. [Branchement proposé](design/Visuels_Bilan_Defenseurs.md)
 
 ### 2026-12-03 — PV de la forteresse dans le bilan des vagues (ouvert)
 
