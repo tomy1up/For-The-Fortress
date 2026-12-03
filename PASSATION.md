@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 3 décembre 2026 — Codex
 
-**3 décembre — Pictogrammes dans les bonus acquis.** Maquette v0.294 dans les grilles à une et deux rangées. 988 présentations, 24 captures et 302 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Bonus_Acquis.md)
+**3 décembre — PV de la forteresse dans le bilan des vagues.** Maquette v0.294. Pertes et soins ont chacun leur signe et leur trait, sur une échelle commune. Huit scénarios, 64 relevés, 16 captures et 507 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Bilan_PV.md)
+
+**3 décembre — Pictogrammes dans les bonus acquis.** Maquette v0.294 dans les grilles à une et deux rangées. 988 présentations, 24 captures et 302 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Bonus_Acquis.md)
 
 **3 décembre — Pictogrammes dans les offres de bonus.** Maquette v0.294. Les motifs 5C signalent les effets, conditions et contreparties. 150 cartes distinctes contrôlées, douze captures et 55 637 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Offres_Bonus.md)
 

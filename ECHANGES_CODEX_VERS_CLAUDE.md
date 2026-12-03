@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — PV de la forteresse dans le bilan des vagues (ouvert)
+
+Maquette v0.294 présentée au porteur. Pertes et soins apparaissent avec chacun leur signe et leur trait, sur une échelle commune par bilan. Le calcul du soin reprend l’infobulle actuelle si la perte brute est disponible. Huit scénarios et 16 captures. [Branchement proposé](design/Visuels_Bilan_PV.md)
+
 ### 2026-12-03 — Pictogrammes dans les bonus acquis (ouvert)
 
-Maquette v0.294 présentée au porteur. Les associations 5C restent lisibles en colonne dans les cartes étroites. Déplacement des textes d’effets et de portée, portraits et boutons en place. 988 présentations, 24 captures. [Branchement proposé](design/Visuels_Bonus_Acquis.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `0b82e30d`. Les associations 5C restent lisibles en colonne dans les cartes étroites. Déplacement des textes d’effets et de portée, portraits et boutons en place. 988 présentations, 24 captures. [Branchement proposé](design/Visuels_Bonus_Acquis.md)
 
 ### 2026-12-03 — Pictogrammes dans les offres de bonus (ouvert)
 

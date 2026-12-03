@@ -1,6 +1,6 @@
 # Pictogrammes dans les bonus acquis
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Les mêmes motifs que dans les offres permettent de retrouver les effets déjà actifs. Ils s’affichent à gauche des chiffres. Une flèche rouge sur le motif de portée indique par exemple que **Cadence effrénée** augmente la cadence et réduit la portée.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. Les mêmes motifs que dans les offres permettent de retrouver les effets déjà actifs. Ils s’affichent à gauche des chiffres. Une flèche rouge sur le motif de portée indique par exemple que **Cadence effrénée** augmente la cadence et réduit la portée.
 
 ![Avant-après avec quatre bonus acquis](essais/bonus_acquis_v0294/Bonus_acquis_avant_apres.png)
 
