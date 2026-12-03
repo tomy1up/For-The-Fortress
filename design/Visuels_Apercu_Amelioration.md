@@ -1,6 +1,6 @@
 # Gains et contreparties avant une amélioration
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Les pastilles de la fiche du défenseur servent aussi à comparer les valeurs avant achat d’un niveau ou d’une spécialisation. Le signe + indique un gain et le signe − une contrepartie. Un intervalle de tir plus court est favorable. Une valeur égale n’a qu’un chiffre, dans la vue chiffrée.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur, à brancher. Les pastilles de la fiche du défenseur servent aussi à comparer les valeurs avant achat d’un niveau ou d’une spécialisation. Le signe + indique un gain et le signe − une contrepartie. Un intervalle de tir plus court est favorable. Une valeur égale n’a qu’un chiffre, dans la vue chiffrée.
 
 ![Avant-après du choix de spécialisation](essais/apercu_amelioration_v0294/Specialisation_avant_apres.png)
 

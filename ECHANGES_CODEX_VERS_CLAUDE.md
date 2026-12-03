@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Statistiques avant recrutement (ouvert)
+
+Maquette v0.294 présentée au porteur. Les pastilles 5A reprennent les valeurs de purchase_preview_stats, y compris les effets et le prix. La pièce barrée suit la cause de refus. 288 fiches et 32 captures. [Branchement proposé](design/Visuels_Apercu_Recrutement.md)
+
 ### 2026-12-03 — Gains et contreparties avant amélioration (ouvert)
 
-Maquette v0.294 présentée au porteur. Les pastilles de caractéristiques et les signes du comparatif de boutique se retrouvent dans les aperçus de niveau et de spécialisation. 236 présentations, 749 comparaisons et 18 captures. [Branchement proposé](design/Visuels_Apercu_Amelioration.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `deef922f`. Les pastilles de caractéristiques et les signes du comparatif de boutique se retrouvent dans les aperçus de niveau et de spécialisation. 236 présentations, 749 comparaisons et 18 captures. [Branchement proposé](design/Visuels_Apercu_Amelioration.md)
 
 ### 2026-12-03 — Statistiques dans la fiche du défenseur (ouvert)
 
