@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 2 décembre 2026 — Codex
+## État au 3 décembre 2026 — Codex
 
-**2 décembre — Option de boutique dans le pied de campagne.** Maquette v0.294 avec case + cliquable, unité cochée, médaille d’amélioration, laurier du héros et cadenas si la progression est indisponible. Seize captures et 944 contrôles de référence. Présentée au porteur avant branchement. [Comparatif et réglages](design/Visuels_Option_Campagne.md)
+**3 décembre — Prix et limites des recrues.** Maquette v0.294. Pièce barrée pour l’or insuffisant, losanges des exemplaires et traitement neutre pendant le combat. Dix-huit scénarios, 36 captures, 72 boutons comparés et 265 073 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif et réglages](design/Visuels_Prix_Recrutement.md)
+
+**2 décembre — Option de boutique dans le pied de campagne.** Maquette v0.294 avec case + cliquable, unité cochée, médaille d’amélioration, laurier du héros et cadenas si la progression est indisponible. Seize captures et 944 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif et réglages](design/Visuels_Option_Campagne.md)
 
 **2 décembre — Portraits du catalogue de défenseurs.** 38 nouveaux cadrages et dix du pilote, couvrant les 48 types actuellement proposés. Tous chargés en recrutement dans Godot v0.294. Huit captures du recrutement et du bilan, différences confinées aux portraits. Extension acceptée le 2 décembre pour le prototype, à brancher. [Comparatifs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable)
 

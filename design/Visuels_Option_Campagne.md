@@ -1,6 +1,6 @@
 # L’unité supplémentaire en campagne
 
-Maquette du 2 décembre 2026, sur la v0.294. La quatrième case de la rangée indique l’état de l’option de boutique et donne accès au choix. Le bouton existant conserve le libellé court « Boutique ». Le nom de l’unité et les précisions sur le choix restent au survol.
+Maquette du 2 décembre 2026 sur la v0.294, acceptée ensuite pour le prototype par le porteur. La quatrième case de la rangée indique l’état de l’option de boutique et donne accès au choix. Le bouton existant conserve le libellé court « Boutique ». Le nom de l’unité et les précisions sur le choix restent au survol.
 
 ![Comparatif du pied de campagne à taille de jeu](essais/option_campagne_v0294/Option_campagne_avant_apres.png)
 

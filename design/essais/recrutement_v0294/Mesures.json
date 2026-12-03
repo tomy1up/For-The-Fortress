@@ -1,0 +1,26 @@
+{
+  "v": "0.294",
+  "cas": 18,
+  "captures": 36,
+  "boutons": 72,
+  "etats": {
+    "0_3_combat": [{"type":0,"deployes":2,"limite":2,"etat":"paused"},{"type":1,"deployes":1,"limite":2,"etat":"paused"},{"type":2,"deployes":0,"limite":2,"etat":"paused"}],
+    "0_3_limited": [{"type":0,"deployes":2,"limite":2,"etat":"capped"},{"type":1,"deployes":1,"limite":2,"etat":"ready"},{"type":2,"deployes":0,"limite":2,"etat":"funding"}],
+    "0_3_ready": [{"type":0,"deployes":0,"limite":2,"etat":"ready"},{"type":1,"deployes":0,"limite":2,"etat":"ready"},{"type":2,"deployes":0,"limite":2,"etat":"ready"}],
+    "0_4_combat": [{"type":0,"deployes":2,"limite":2,"etat":"paused"},{"type":1,"deployes":1,"limite":2,"etat":"paused"},{"type":2,"deployes":0,"limite":2,"etat":"paused"},{"type":22,"deployes":0,"limite":2,"etat":"paused"}],
+    "0_4_limited": [{"type":0,"deployes":2,"limite":2,"etat":"capped"},{"type":1,"deployes":1,"limite":2,"etat":"ready"},{"type":2,"deployes":0,"limite":2,"etat":"funding"},{"type":22,"deployes":0,"limite":2,"etat":"funding"}],
+    "0_4_ready": [{"type":0,"deployes":0,"limite":2,"etat":"ready"},{"type":1,"deployes":0,"limite":2,"etat":"ready"},{"type":2,"deployes":0,"limite":2,"etat":"ready"},{"type":22,"deployes":0,"limite":2,"etat":"ready"}],
+    "0_5_combat": [{"type":0,"deployes":2,"limite":2,"etat":"paused"},{"type":1,"deployes":1,"limite":2,"etat":"paused"},{"type":2,"deployes":0,"limite":2,"etat":"paused"},{"type":38,"deployes":0,"limite":2,"etat":"paused"},{"type":48,"deployes":1,"limite":1,"etat":"paused"}],
+    "0_5_limited": [{"type":0,"deployes":2,"limite":2,"etat":"capped"},{"type":1,"deployes":1,"limite":2,"etat":"ready"},{"type":2,"deployes":0,"limite":2,"etat":"funding"},{"type":38,"deployes":0,"limite":2,"etat":"funding"},{"type":48,"deployes":1,"limite":1,"etat":"capped"}],
+    "0_5_ready": [{"type":0,"deployes":0,"limite":2,"etat":"ready"},{"type":1,"deployes":0,"limite":2,"etat":"ready"},{"type":2,"deployes":0,"limite":2,"etat":"ready"},{"type":38,"deployes":0,"limite":2,"etat":"ready"},{"type":48,"deployes":0,"limite":1,"etat":"ready"}],
+    "1_3_combat": [{"type":3,"deployes":2,"limite":2,"etat":"paused"},{"type":4,"deployes":1,"limite":2,"etat":"paused"},{"type":5,"deployes":0,"limite":2,"etat":"paused"}],
+    "1_3_limited": [{"type":3,"deployes":2,"limite":2,"etat":"capped"},{"type":4,"deployes":1,"limite":2,"etat":"ready"},{"type":5,"deployes":0,"limite":2,"etat":"funding"}],
+    "1_3_ready": [{"type":3,"deployes":0,"limite":2,"etat":"ready"},{"type":4,"deployes":0,"limite":2,"etat":"ready"},{"type":5,"deployes":0,"limite":2,"etat":"ready"}],
+    "1_4_combat": [{"type":3,"deployes":2,"limite":2,"etat":"paused"},{"type":4,"deployes":1,"limite":2,"etat":"paused"},{"type":5,"deployes":0,"limite":2,"etat":"paused"},{"type":29,"deployes":0,"limite":2,"etat":"paused"}],
+    "1_4_limited": [{"type":3,"deployes":2,"limite":2,"etat":"capped"},{"type":4,"deployes":1,"limite":2,"etat":"ready"},{"type":5,"deployes":0,"limite":2,"etat":"funding"},{"type":29,"deployes":0,"limite":2,"etat":"ready"}],
+    "1_4_ready": [{"type":3,"deployes":0,"limite":2,"etat":"ready"},{"type":4,"deployes":0,"limite":2,"etat":"ready"},{"type":5,"deployes":0,"limite":2,"etat":"ready"},{"type":29,"deployes":0,"limite":2,"etat":"ready"}],
+    "1_5_combat": [{"type":3,"deployes":2,"limite":2,"etat":"paused"},{"type":4,"deployes":1,"limite":2,"etat":"paused"},{"type":5,"deployes":0,"limite":2,"etat":"paused"},{"type":43,"deployes":0,"limite":2,"etat":"paused"},{"type":49,"deployes":1,"limite":1,"etat":"paused"}],
+    "1_5_limited": [{"type":3,"deployes":2,"limite":2,"etat":"capped"},{"type":4,"deployes":1,"limite":2,"etat":"ready"},{"type":5,"deployes":0,"limite":2,"etat":"funding"},{"type":43,"deployes":0,"limite":2,"etat":"funding"},{"type":49,"deployes":1,"limite":1,"etat":"capped"}],
+    "1_5_ready": [{"type":3,"deployes":0,"limite":2,"etat":"ready"},{"type":4,"deployes":0,"limite":2,"etat":"ready"},{"type":5,"deployes":0,"limite":2,"etat":"ready"},{"type":43,"deployes":0,"limite":2,"etat":"ready"},{"type":49,"deployes":0,"limite":1,"etat":"ready"}]
+  }
+}

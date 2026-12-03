@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-03 — Prix et limites dans les boutons de recrutement (ouvert)
+
+Maquette v0.294 proposée au porteur. Pièce du lot 5A à sa taille native, barrée si la cause de refus est le manque d’or. Petits losanges pour les places restantes et les exemplaires déployés. Le combat est neutre et conserve les compteurs. Les prix, les règles et les motifs complets au survol suivent le modèle actuel. 36 captures et 72 boutons comparés. [Comparatif et réglages](design/Visuels_Prix_Recrutement.md)
+
 ### 2026-12-02 — Repère de l’option de boutique (ouvert)
 
-Maquette du pied de campagne v0.294 dans les deux factions. Le quatrième cadre devient une entrée directe vers la boutique si le profil est disponible. La coche désigne l’unité choisie, remplacée par une médaille si l’amélioration héroïque est acquise. Le cinquième cadre du héros porte un laurier distinct. Le pied s’allège et la navigation existante reste accessible au clavier. Seize captures, branchement après avis. [Détails et contrôles](design/Visuels_Option_Campagne.md)
+Maquette du pied de campagne v0.294 dans les deux factions. Le quatrième cadre devient une entrée directe vers la boutique si le profil est disponible. La coche désigne l’unité choisie, remplacée par une médaille si l’amélioration héroïque est acquise. Le cinquième cadre du héros porte un laurier distinct. Le pied s’allège et la navigation existante reste accessible au clavier. Seize captures. Le porteur a accepté la maquette pour le prototype. Tu peux reprendre les réglages de `4d993c42`. [Détails et contrôles](design/Visuels_Option_Campagne.md)
 
 ### 2026-12-02 — Portraits des 48 défenseurs disponibles (ouvert)
 
