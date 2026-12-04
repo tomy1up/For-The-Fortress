@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Portraits des partenaires de synergie** — Maquette v0.295 livrée pour avis le 4 décembre. [Comparatif](design/Visuels_Portraits_Synergies.md)
+- [x] **Totaux de fin de mission** — Maquette v0.295 livrée pour avis le 4 décembre. [Comparatif](design/Visuels_Totaux_Fin_Mission.md)
+
+- [x] **Portraits des partenaires de synergie** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. [Comparatif](design/Visuels_Portraits_Synergies.md)
 
 - [x] **Décompte suspendu entre deux vagues** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Repère de pause sur les fenêtres de spécialisation et de bonus. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
 

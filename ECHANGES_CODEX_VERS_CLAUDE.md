@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Totaux de fin de mission (ouvert)
+
+Maquette v0.295 soumise au porteur. Trois repères sous le plateau pour les éliminations, les passages et l’or gagné. Le titre « Total mission » précise leur périmètre. [Réglages et captures](design/Visuels_Totaux_Fin_Mission.md)
+
 ### 2026-12-04 — Portraits des partenaires de synergie (ouvert)
 
-Maquette v0.295 soumise au porteur. Portraits des partenaires actifs sous le plateau, cadres assortis aux liens, indication du partenaire manquant conservée. [Comparatif et réglages](design/Visuels_Portraits_Synergies.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `23b43e68`. Portraits des partenaires actifs sous le plateau, cadres assortis aux liens, indication du partenaire manquant conservée. [Comparatif et réglages](design/Visuels_Portraits_Synergies.md)
 
 ### 2026-12-04 — Décompte suspendu entre deux vagues (ouvert)
 

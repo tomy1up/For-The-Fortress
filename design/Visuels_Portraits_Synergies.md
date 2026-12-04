@@ -1,6 +1,6 @@
 # Portraits des partenaires de synergie
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher.
 
 ![Comparatif à taille de jeu](essais/synergies_portraits_v0295/Partenaires_avant_apres.png)
 
