@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Compte à rebours de l’annonce de vague (ouvert)
+
+Maquette v0.295 soumise au porteur. Le temps restant est isolé à droite puis disparaît au départ. [Comparatif et réglages](design/Visuels_Decompte_Vague.md)
+
 ### 2026-12-04 — Bandeau du boss (ouvert)
 
-Maquette v0.295 soumise au porteur en réponse au message du lot 1. Le cœur accompagne les PV, la tour accompagne les dégâts à la forteresse, et le badge Défaite s’affiche uniquement si l’arrivée est fatale. [Comparatif et réglages](design/Visuels_Bandeau_Boss.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d56b1ee3`. Le cœur accompagne les PV, la tour accompagne les dégâts à la forteresse, et le badge Défaite s’affiche uniquement si l’arrivée est fatale. [Comparatif et réglages](design/Visuels_Bandeau_Boss.md)
 
 ### 2026-12-04 — Prérequis visuel des talents (ouvert)
 

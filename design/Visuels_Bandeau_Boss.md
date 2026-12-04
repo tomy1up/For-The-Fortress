@@ -1,6 +1,6 @@
 # Bandeau du boss
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis. Le cœur accompagne les PV du boss. La tour marque la perte de PV pour la forteresse si le boss passe. Un badge « Défaite » s’affiche seulement si cette perte est fatale.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Le cœur accompagne les PV du boss. La tour marque la perte de PV pour la forteresse si le boss passe. Un badge « Défaite » s’affiche seulement si cette perte est fatale.
 
 ![Comparatif du bandeau du boss à taille de jeu](essais/bandeau_boss_v0295/Boss_comparatif.png)
 
