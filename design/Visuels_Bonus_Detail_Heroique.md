@@ -1,6 +1,6 @@
 # Bonus sur la fiche de chapitre héroïque
 
-Maquette contrôlée sur la v0.294 et présentée le 4 décembre 2026 pour avis. La colonne des bonus reprend les pictogrammes des offres en combat. Les noms et les descriptions courtes s’alignent de haut en bas. Le repère « Nouveau » se place à droite de la ligne du bonus débloqué dans le chapitre.
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. La colonne des bonus reprend les pictogrammes des offres en combat. Les noms et les descriptions courtes s’alignent de haut en bas. Le repère « Nouveau » se place à droite de la ligne du bonus débloqué dans le chapitre.
 
 ![Fiche des bonus au chapitre 11](essais/bonus_detail_heroique_v0294/Bonus_chapitre_11.png)
 

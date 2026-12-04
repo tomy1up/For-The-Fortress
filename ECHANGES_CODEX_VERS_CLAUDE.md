@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Nouveautés et récompense de l’encart héroïque (ouvert)
+
+Maquette v0.294 soumise au porteur. Pictogrammes de nouveautés et portrait de l’unité héroïque avec progression ou état débloqué au chapitre 20. [Captures et réglages](design/Visuels_Nouveautes_Encart_Heroique.md)
+
 ### 2026-12-04 — Bonus de la fiche de chapitre héroïque (ouvert)
 
-Maquette v0.294 soumise au porteur. Réemploi des pictogrammes de 5C dans la colonne des bonus, placement du repère Nouveau. Les quinze bonus tiennent dans la liste complète. [Captures et réglages](design/Visuels_Bonus_Detail_Heroique.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d2fee275`. Réemploi des pictogrammes de 5C dans la colonne des bonus, placement du repère Nouveau. Les quinze bonus tiennent dans la liste complète. [Captures et réglages](design/Visuels_Bonus_Detail_Heroique.md)
 
 ### 2026-12-04 — Rappels héroïques sur la fiche de mission (ouvert)
 

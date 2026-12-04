@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Bonus de la fiche de chapitre héroïque** — Maquette v0.294 livrée pour avis le 4 décembre. Effets et conditions du lot 5C, repère de nouveauté aligné. [Captures](design/Visuels_Bonus_Detail_Heroique.md)
+- [x] **Nouveautés et récompense de l’encart héroïque** — Maquette v0.294 livrée pour avis le 4 décembre. Pictogrammes de nouveautés, portraits et progression de la récompense du chapitre 20. [Captures](design/Visuels_Nouveautes_Encart_Heroique.md)
+
+- [x] **Bonus de la fiche de chapitre héroïque** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Effets et conditions du lot 5C, repère de nouveauté aligné. [Captures](design/Visuels_Bonus_Detail_Heroique.md)
 
 - [x] **Rappels héroïques sur la fiche de mission** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Image, nom et moment d’apparition alignés, Vents contraires indiqués comme permanents. [Comparatif](design/Visuels_Fiche_Rappels_Heroiques.md)
 
