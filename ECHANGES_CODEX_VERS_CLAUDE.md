@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Bouclier restant dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Réserve et jauge du bouclier, pour le trait de champion et pour le Cor d’alarme. [Réglages et captures](design/Visuels_Bouclier_Inspection.md)
+
 ### 2026-12-04 — Relève des ennemis dans la fiche d’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Le repère annonce les PV retrouvés pour le Revenant et le champion puis indique que la relève a été utilisée. [Réglages et captures](design/Visuels_Releve_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `3a40a7e1`. Le repère annonce les PV retrouvés pour le Revenant et le champion puis indique que la relève a été utilisée. [Réglages et captures](design/Visuels_Releve_Inspection.md)
 
 ### 2026-12-04 — Régénération de Gueule-de-Vase dans la fiche d’inspection (ouvert)
 
