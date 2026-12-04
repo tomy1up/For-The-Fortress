@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Dégagement des repères de case (ouvert)
+
+Affinage de la maquette du 2 décembre soumis au porteur. 9 600 placements comparés. Par rapport à cette maquette, contacts avec défenseur de 308 à 169, avec la zone de protection de la forteresse de 338 à 36. [Comparatif et réglages](design/Visuels_Degagement_Repères_Clavier.md)
+
 ### 2026-12-04 — Confirmation de réinitialisation des talents (ouvert)
 
-Maquette v0.294 soumise au porteur. Réutilise la fenêtre existante, montre la faction et les points à placer avant et après, avec focus initial sur Annuler. [Captures et détails](design/Visuels_Confirmation_Talents.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1ed8b98f`. Réutilise la fenêtre existante, montre la faction et les points à placer avant et après, avec focus initial sur Annuler. [Captures et détails](design/Visuels_Confirmation_Talents.md)
 
 ### 2026-12-04 — Récompenses de campagne (ouvert)
 

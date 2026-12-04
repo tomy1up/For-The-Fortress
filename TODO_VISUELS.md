@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Confirmation de réinitialisation des talents** — Maquette v0.294 livrée pour avis le 4 décembre. Points avant et après, faction concernée et focus sur Annuler. [Captures](design/Visuels_Confirmation_Talents.md)
+- [x] **Dégagement des repères de case** — Maquette affinée v0.294 livrée pour avis le 4 décembre. Conserve les cartouches dégagés et déplace certains chevauchements résiduels. [Comparatif](design/Visuels_Degagement_Repères_Clavier.md)
+
+- [x] **Confirmation de réinitialisation des talents** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Points avant et après, faction concernée et focus sur Annuler. [Captures](design/Visuels_Confirmation_Talents.md)
 
 - [x] **Récompenses de campagne** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Solde, gains de première victoire et récompenses déjà perçues. [Captures](design/Visuels_Recompenses_Campagne.md)
 

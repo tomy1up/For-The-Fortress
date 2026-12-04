@@ -1,0 +1,61 @@
+{
+  "scenarios": 1600,
+  "cartouches": 9600,
+  "changements": 439,
+  "positions_ajoutees": [
+    [
+      35,
+      18
+    ],
+    [
+      -35,
+      18
+    ],
+    [
+      45,
+      12
+    ],
+    [
+      -45,
+      12
+    ],
+    [
+      43,
+      -9
+    ],
+    [
+      -43,
+      -9
+    ]
+  ],
+  "indicateurs": [
+    "defenseur",
+    "losange_voisin",
+    "enveloppe_forteresse",
+    "autre_cartouche",
+    "hors_zone"
+  ],
+  "mesures": {
+    "actuel": [
+      612,
+      290,
+      342,
+      0,
+      0
+    ],
+    "premiere_maquette": [
+      308,
+      4,
+      338,
+      0,
+      0
+    ],
+    "proposition": [
+      169,
+      0,
+      36,
+      0,
+      0
+    ]
+  }
+}

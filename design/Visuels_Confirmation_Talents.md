@@ -1,6 +1,6 @@
 # Confirmation de réinitialisation des talents
 
-Maquette contrôlée sur la v0.294 et présentée le 4 décembre 2026 pour avis. La confirmation garde le cadre de la fenêtre actuelle. Elle affiche l’emblème de la faction et deux nombres pour les points à placer avant et après. Le nombre de points rendus apparaît sous la flèche. « Gratuit » reste visible près du nom de la faction.
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. La confirmation garde le cadre de la fenêtre actuelle. Elle affiche l’emblème de la faction et deux nombres pour les points à placer avant et après. Le nombre de points rendus apparaît sous la flèche. « Gratuit » reste visible près du nom de la faction.
 
 ![Confirmation de réinitialisation côté Alliance](essais/reset_talents_v0294/Reset_Alliance.png)
 
