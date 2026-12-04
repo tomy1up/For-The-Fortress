@@ -1,6 +1,6 @@
 # Nouveautés et récompense de l’encart héroïque
 
-Maquette contrôlée sur la v0.294 et présentée le 4 décembre 2026 pour avis. L’encart associe chaque nouveau trait ou bonus à son pictogramme. Les changements de règles du chapitre restent en une ligne courte quand la place le permet. Le détail reste consultable au survol et avec le bouton « Voir le détail ».
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. L’encart associe chaque nouveau trait ou bonus à son pictogramme. Les changements de règles du chapitre restent en une ligne courte quand la place le permet. Le détail reste consultable au survol et avec le bouton « Voir le détail ».
 
 ![Nouveautés et récompenses à taille de jeu](essais/encart_heroique_v0294/Encart_comparatif.png)
 

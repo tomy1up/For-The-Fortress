@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — En-tête des talents (ouvert)
+
+Maquette v0.294 soumise au porteur. Emblème, compteur de points et panneau d’XP, avec la progression de la jauge fondée sur le seuil courant. [Captures et réglages](design/Visuels_Entete_Talents.md)
+
 ### 2026-12-04 — Nouveautés et récompense de l’encart héroïque (ouvert)
 
-Maquette v0.294 soumise au porteur. Pictogrammes de nouveautés et portrait de l’unité héroïque avec progression ou état débloqué au chapitre 20. [Captures et réglages](design/Visuels_Nouveautes_Encart_Heroique.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1e83bd84`. Pictogrammes de nouveautés et portrait de l’unité héroïque avec progression ou état débloqué au chapitre 20. [Captures et réglages](design/Visuels_Nouveautes_Encart_Heroique.md)
 
 ### 2026-12-04 — Bonus de la fiche de chapitre héroïque (ouvert)
 
