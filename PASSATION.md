@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Prérequis visuel des talents.** Maquette v0.295 du repère sur le talent requis et sa flèche. 756 fiches et 303 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Prerequis_Talents.md)
+**4 décembre — Bandeau du boss.** Maquette v0.295 des PV, dégâts de passage et badge de défaite. Quatre essais en jeu et 250 contrôles ciblés réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Bandeau_Boss.md)
+
+**4 décembre — Prérequis visuel des talents.** Maquette v0.295 du repère sur le talent requis et sa flèche. 756 fiches et 303 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Prerequis_Talents.md)
 
 **4 décembre — Prochain palier des talents.** Maquette v0.294 avec une jauge pour le premier seuil fermé de chaque spécialisation. 192 répartitions, 3 456 seuils et 256 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Prochain_Palier_Talents.md)
 

@@ -1,6 +1,6 @@
 # Prérequis visuel des talents
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis. Le talent consulté garde ses coins dorés. Lorsque son prérequis direct reste à terminer, deux crochets vert pâle encadrent le talent à monter et sa flèche s’éclaircit.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Le talent consulté garde ses coins dorés. Lorsque son prérequis direct reste à terminer, deux crochets vert pâle encadrent le talent à monter et sa flèche s’éclaircit.
 
 ![Comparatif des prérequis dans les deux factions](essais/prerequis_talents_v0295/Prerequis_comparatif.png)
 

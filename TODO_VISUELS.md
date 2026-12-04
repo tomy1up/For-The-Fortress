@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Prérequis visuel des talents** — Maquette v0.295 livrée pour avis le 4 décembre. Repère sur le talent requis et sa flèche. [Comparatif](design/Visuels_Prerequis_Talents.md)
+- [x] **Bandeau du boss** — Maquette v0.295 livrée pour avis le 4 décembre. Cœur, tour et badge de défaite conditionnel. [Comparatif](design/Visuels_Bandeau_Boss.md)
+
+- [x] **Prérequis visuel des talents** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Repère sur le talent requis et sa flèche. [Comparatif](design/Visuels_Prerequis_Talents.md)
 
 - [x] **Prochain palier des talents** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Une jauge au premier seuil fermé de chaque spécialisation. [Comparatif](design/Visuels_Prochain_Palier_Talents.md)
 
