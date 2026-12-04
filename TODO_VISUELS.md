@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Récompenses de campagne** — Maquette v0.294 livrée pour avis le 4 décembre. Solde, gains de première victoire et récompenses déjà perçues. [Captures](design/Visuels_Recompenses_Campagne.md)
+- [x] **Confirmation de réinitialisation des talents** — Maquette v0.294 livrée pour avis le 4 décembre. Points avant et après, faction concernée et focus sur Annuler. [Captures](design/Visuels_Confirmation_Talents.md)
+
+- [x] **Récompenses de campagne** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Solde, gains de première victoire et récompenses déjà perçues. [Captures](design/Visuels_Recompenses_Campagne.md)
 
 - [x] **Progression au choix de faction** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Pictogrammes de PO, PV et talents, barre d’XP par faction. [Captures](design/Visuels_Progression_Faction.md)
 

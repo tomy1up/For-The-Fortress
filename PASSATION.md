@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Récompenses de campagne.** Maquette v0.294 du solde, des gains de première victoire et de leur état après réussite. Douze cas et 1 070 contrôles ciblés réussis. Présentée au porteur avant branchement. [Captures](design/Visuels_Recompenses_Campagne.md)
+**4 décembre — Confirmation de réinitialisation des talents.** Maquette v0.294 des points avant et après, avec l’emblème de la faction. Quatre essais en jeu et 284 contrôles ciblés réussis. Présentée au porteur avant branchement. [Captures](design/Visuels_Confirmation_Talents.md)
+
+**4 décembre — Récompenses de campagne.** Maquette v0.294 du solde, des gains de première victoire et de leur état après réussite. Douze cas et 1 070 contrôles ciblés réussis. Acceptée pour le prototype par le porteur, à brancher. [Captures](design/Visuels_Recompenses_Campagne.md)
 
 **4 décembre — Progression au choix de faction.** Maquette v0.294 avec les pictogrammes de PO, PV, talents et XP, et une barre vers le prochain point. Cinq états comparés et 335 contrôles ciblés réussis. Acceptée pour le prototype par le porteur, à brancher. [Captures](design/Visuels_Progression_Faction.md)
 

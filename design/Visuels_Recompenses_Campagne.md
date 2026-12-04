@@ -1,6 +1,6 @@
 # Récompenses de campagne
 
-Maquette de la v0.294 présentée le 4 décembre 2026 pour avis. Le solde en haut à droite reprend la bourse des PO et le livre d’XP du choix de faction. Sur la fiche de mission, les gains de première victoire apparaissent juste au-dessus du bouton Jouer avec un signe plus. Une mission terminée affiche une coche et la mention « Récompenses déjà perçues ».
+Maquette de la v0.294 acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Le solde en haut à droite reprend la bourse des PO et le livre d’XP du choix de faction. Sur la fiche de mission, les gains de première victoire apparaissent juste au-dessus du bouton Jouer avec un signe plus. Une mission terminée affiche une coche et la mention « Récompenses déjà perçues ».
 
 ![Première victoire en Normal](essais/recompenses_campagne_v0294/Campagne_recompenses.png)
 
