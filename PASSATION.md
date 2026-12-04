@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
+**4 décembre — Prochain palier des talents.** Maquette v0.294 avec une jauge pour le premier seuil fermé de chaque spécialisation. 192 répartitions, 3 456 seuils et 256 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Prochain_Palier_Talents.md)
+
 **4 décembre — Aperçu du prochain rang d’un talent.** Maquette v0.294 du bandeau de gains. 882 fiches, 100 aperçus et 747 contrôles de référence. Présentée au porteur avant branchement. [Captures](design/Visuels_Prochain_Rang_Talents.md)
 
 **4 décembre — En-tête des talents.** Maquette v0.294 des points à placer, du plafond et de l’XP. 10 états, 22 captures et 414 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Captures](design/Visuels_Entete_Talents.md)

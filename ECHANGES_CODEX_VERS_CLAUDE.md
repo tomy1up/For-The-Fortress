@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Prochain palier des talents (ouvert)
+
+Maquette v0.294 soumise au porteur. Une jauge au premier seuil fermé de chaque spécialisation, fondée sur les points investis dans les rangées précédentes. [Comparatif et réglages](design/Visuels_Prochain_Palier_Talents.md)
+
 ### 2026-12-04 — Aperçu du prochain rang d’un talent (ouvert)
 
 Maquette v0.294 soumise au porteur. Bandeau de gains à partir de la prévision réelle, avec bénéficiaires, portraits et conditions conservés. [Captures et mesures](design/Visuels_Prochain_Rang_Talents.md)
