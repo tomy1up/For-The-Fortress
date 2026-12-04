@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Rappels héroïques.** Maquette v0.294 avec une ligne par rappel, image et moment associés. Les Vents contraires sont indiqués comme permanents, conformément au combat. 400 fiches et 2 394 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Fiche_Rappels_Heroiques.md)
+**4 décembre — Bonus sur la fiche de chapitre héroïque.** Maquette v0.294 des pictogrammes d’effet et des nouveautés de chapitre. 40 fiches, 418 lignes et 29 contrôles de référence. Présentée au porteur avant branchement. [Captures](design/Visuels_Bonus_Detail_Heroique.md)
+
+**4 décembre — Rappels héroïques.** Maquette v0.294 avec une ligne par rappel, image et moment associés. Les Vents contraires sont indiqués comme permanents, conformément au combat. 400 fiches et 2 394 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Fiche_Rappels_Heroiques.md)
 
 **4 décembre — Fiches de l’écran Rencontres.** Maquette v0.294 des PV, dégâts de passage et effectifs avec défilement des vues denses. 94 vues tronquées par la grille actuelle sur 8 800 vues analysées. 6 153 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Captures](design/Visuels_Fiches_Rencontres.md)
 

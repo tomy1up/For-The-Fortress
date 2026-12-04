@@ -1,6 +1,6 @@
 # Rappels héroïques sur la fiche de mission
 
-Maquette contrôlée sur la v0.294 et présentée le 4 décembre 2026 pour avis. Chaque rappel occupe une ligne avec son portrait ou son pictogramme, son nom et son moment d’apparition. Le biome d’origine et le nombre d’attaquants par vague restent consultables au survol.
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Chaque rappel occupe une ligne avec son portrait ou son pictogramme, son nom et son moment d’apparition. Le biome d’origine et le nombre d’attaquants par vague restent consultables au survol.
 
 ![Comparatif des rappels héroïques](essais/rappels_heroiques_v0294/Rappels_comparatif.png)
 

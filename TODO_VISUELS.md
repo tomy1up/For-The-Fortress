@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Rappels héroïques sur la fiche de mission** — Maquette v0.294 livrée pour avis le 4 décembre. Image, nom et moment d’apparition alignés, Vents contraires indiqués comme permanents. [Comparatif](design/Visuels_Fiche_Rappels_Heroiques.md)
+- [x] **Bonus de la fiche de chapitre héroïque** — Maquette v0.294 livrée pour avis le 4 décembre. Effets et conditions du lot 5C, repère de nouveauté aligné. [Captures](design/Visuels_Bonus_Detail_Heroique.md)
+
+- [x] **Rappels héroïques sur la fiche de mission** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Image, nom et moment d’apparition alignés, Vents contraires indiqués comme permanents. [Comparatif](design/Visuels_Fiche_Rappels_Heroiques.md)
 
 - [x] **Fiches de l’écran Rencontres** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Pictogrammes de PV et de dégâts de passage, effectifs et défilement des listes denses. [Captures](design/Visuels_Fiches_Rencontres.md)
 
