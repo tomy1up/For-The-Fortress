@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Portraits des partenaires de synergie (ouvert)
+
+Maquette v0.295 soumise au porteur. Portraits des partenaires actifs sous le plateau, cadres assortis aux liens, indication du partenaire manquant conservée. [Comparatif et réglages](design/Visuels_Portraits_Synergies.md)
+
 ### 2026-12-04 — Décompte suspendu entre deux vagues (ouvert)
 
-Maquette v0.295 soumise au porteur. Le temps suspendu est visible dans les fenêtres de bonus acquis et de spécialisation, avec la condition de reprise. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `18f6bda1`. Le temps suspendu est visible dans les fenêtres de bonus acquis et de spécialisation, avec la condition de reprise. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
 
 ### 2026-12-04 — Compte à rebours de l’annonce de vague (ouvert)
 

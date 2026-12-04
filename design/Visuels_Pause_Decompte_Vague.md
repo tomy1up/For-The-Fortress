@@ -1,6 +1,6 @@
 # Décompte suspendu entre deux vagues
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis. Le symbole pause, le numéro de vague et les secondes restantes sont visibles dans la fenêtre qui suspend le décompte. Une indication sous le délai explique la reprise.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Le symbole pause, le numéro de vague et les secondes restantes sont visibles dans la fenêtre qui suspend le décompte. Une indication sous le délai explique la reprise.
 
 ![Repère de pause dans la spécialisation et les bonus](essais/pause_vague_v0295/Pause_comparatif.png)
 
