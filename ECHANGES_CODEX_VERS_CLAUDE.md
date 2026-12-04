@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Rappels héroïques sur la fiche de mission (ouvert)
+
+Maquette v0.294 soumise au porteur. Une ligne par rappel avec image, nom et moment d’apparition. Cas confirmé dans le modèle : les Vents contraires rappelés sont permanents dès la préparation ; la fiche actuelle annonce un décalage de 6 s. [Comparatif et réglages](design/Visuels_Fiche_Rappels_Heroiques.md)
+
 ### 2026-12-04 — Fiches de l’écran Rencontres (ouvert)
 
-Maquette v0.294 soumise au porteur. Cœur, tour et effectif dans chaque fiche, avec défilement sur les listes denses. La grille de neuf cartes coupe le dixième type dans 94 vues sur 8 800, notamment le Maréchal en mission 197 Héroïque côté Horde, vue complète. [Captures, mesures et détails](design/Visuels_Fiches_Rencontres.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6e517f3b`. Cœur, tour et effectif dans chaque fiche, avec défilement sur les listes denses. La grille de neuf cartes coupe le dixième type dans 94 vues sur 8 800, notamment le Maréchal en mission 197 Héroïque côté Horde, vue complète. [Captures, mesures et détails](design/Visuels_Fiches_Rencontres.md)
 
 ### 2026-12-04 — Dégagement des repères de case (ouvert)
 

@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Fiches de l’écran Rencontres.** Maquette v0.294 des PV, dégâts de passage et effectifs avec défilement des vues denses. 94 vues tronquées par la grille actuelle sur 8 800 vues analysées. 6 153 contrôles de référence réussis. Présentée au porteur avant branchement. [Captures](design/Visuels_Fiches_Rencontres.md)
+**4 décembre — Rappels héroïques.** Maquette v0.294 avec une ligne par rappel, image et moment associés. Les Vents contraires sont indiqués comme permanents, conformément au combat. 400 fiches et 2 394 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Fiche_Rappels_Heroiques.md)
+
+**4 décembre — Fiches de l’écran Rencontres.** Maquette v0.294 des PV, dégâts de passage et effectifs avec défilement des vues denses. 94 vues tronquées par la grille actuelle sur 8 800 vues analysées. 6 153 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Captures](design/Visuels_Fiches_Rencontres.md)
 
 **4 décembre — Dégagement des repères de case.** Maquette v0.294 affinant la version validée le 2 décembre. Sur 9 600 placements, 139 contacts de moins avec un défenseur et 302 contacts de moins avec la zone de protection de la forteresse. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Degagement_Reperes_Clavier.md)
 

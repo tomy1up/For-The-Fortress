@@ -1,6 +1,6 @@
 # Fiches de l’écran Rencontres
 
-Maquette contrôlée sur la v0.294 et présentée le 4 décembre 2026 pour avis. Le cœur indique les PV d’un ennemi, la tour la perte de PV pour la forteresse si l’ennemi passe, et la pastille « × » l’effectif prévu. Sur une vague filtrée, le numéro de vague reste en tête et la fiche affiche l’effectif de cette vague.
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Le cœur indique les PV d’un ennemi, la tour la perte de PV pour la forteresse si l’ennemi passe, et la pastille « × » l’effectif prévu. Sur une vague filtrée, le numéro de vague reste en tête et la fiche affiche l’effectif de cette vague.
 
 ![Fiches de la mission 1](essais/rencontres_v0294/Rencontres_proposition.png)
 
