@@ -1,6 +1,6 @@
 # Compteurs du panneau de mission
 
-Maquette contrôlée sur la v0.294 et livrée le 4 décembre 2026 pour avis. Une tour, une pile de pièces et trois silhouettes permettent de repérer la forteresse, l’or de combat et les ennemis. Les libellés se lisent à gauche et les valeurs s’alignent à droite sur le bord de la jauge. Les PV restent visibles pendant l’alerte de brèche.
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Une tour, une pile de pièces et trois silhouettes permettent de repérer la forteresse, l’or de combat et les ennemis. Les libellés se lisent à gauche et les valeurs s’alignent à droite sur le bord de la jauge. Les PV restent visibles pendant l’alerte de brèche.
 
 ![Avant-après en préparation et pendant une brèche](essais/compteurs_mission_v0294/Compteurs_avant_apres.png)
 
