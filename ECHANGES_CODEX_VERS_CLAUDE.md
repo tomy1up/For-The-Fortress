@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Affixe et rappel dans l’en-tête de mission (ouvert)
+
+Maquette v0.295 soumise au porteur. Deux cadres séparent l’affixe de la mission et le rappel. Le sceau indique lequel est annulé. [Réglages et captures](design/Visuels_Affixes_Entete_Mission.md)
+
 ### 2026-12-04 — Totaux de fin de mission (ouvert)
 
-Maquette v0.295 soumise au porteur. Trois repères sous le plateau pour les éliminations, les passages et l’or gagné. Le titre « Total mission » précise leur périmètre. [Réglages et captures](design/Visuels_Totaux_Fin_Mission.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `af76d045`. Trois repères sous le plateau pour les éliminations, les passages et l’or gagné. Le titre « Total mission » précise leur périmètre. [Réglages et captures](design/Visuels_Totaux_Fin_Mission.md)
 
 ### 2026-12-04 — Portraits des partenaires de synergie (ouvert)
 

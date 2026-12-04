@@ -1,6 +1,6 @@
 # Totaux de mission sous le plateau
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher.
 
 ![Victoire et défaite à taille de jeu](essais/resultat_plateau_v0295/Totaux_avant_apres.png)
 
