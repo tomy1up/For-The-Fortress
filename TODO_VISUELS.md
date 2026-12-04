@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Régénération de Gueule-de-Vase dans la fiche d’inspection** — Maquette v0.295 livrée pour avis le 4 décembre. [Comparatif](design/Visuels_Gueule_Regeneration_Inspection.md)
+- [x] **Relève des ennemis dans la fiche d’inspection** — Maquette v0.295 livrée pour avis le 4 décembre. [Comparatif](design/Visuels_Releve_Inspection.md)
+
+- [x] **Régénération de Gueule-de-Vase dans la fiche d’inspection** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. [Comparatif](design/Visuels_Gueule_Regeneration_Inspection.md)
 
 - [x] **Protection de la Gardienne dans la fiche d’inspection** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. [Comparatif](design/Visuels_Protection_Fiche_Ennemi.md)
 

@@ -1,6 +1,6 @@
 # Régénération de Gueule-de-Vase dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher.
 
 ![Trois états de régénération à taille de jeu](essais/gueule_soins_v0295/Regeneration_avant_apres.png)
 

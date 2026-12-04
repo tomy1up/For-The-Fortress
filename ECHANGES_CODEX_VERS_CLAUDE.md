@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Relève des ennemis dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Le repère annonce les PV retrouvés pour le Revenant et le champion puis indique que la relève a été utilisée. [Réglages et captures](design/Visuels_Releve_Inspection.md)
+
 ### 2026-12-04 — Régénération de Gueule-de-Vase dans la fiche d’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Les trois états reprennent la présence dans l’eau et le niveau réel des PV. [Réglages et captures](design/Visuels_Gueule_Regeneration_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `7055ce9e`. Les trois états reprennent la présence dans l’eau et le niveau réel des PV. [Réglages et captures](design/Visuels_Gueule_Regeneration_Inspection.md)
 
 ### 2026-12-04 — Protection de la Gardienne dans la fiche d’inspection (ouvert)
 
