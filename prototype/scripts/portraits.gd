@@ -14,6 +14,12 @@ const BADGE_FILL := Color("304d42")
 const BADGE_GOLD := Color("7b6c41")
 const BADGE_INK := Color("efe0b8")
 const ENEMY_EXTENT := 96 # hauteur de réduction des attaquants : leurs images n'ont pas toutes de version réduite
+## Portraits cadrés de Codex (v0.295, acceptés par le porteur le 2 décembre 2026) : 64 × 64 px, un par type de défenseur et par identité d'attaquant.
+## La silhouette entière reste le repli d'un type sans portrait (défenseurs retirés des anciens rapports).
+const PORTRAIT_ROOT := "res://assets/ui/portraits/"
+## Pictogrammes du lot 5A de Codex (v0.295, validés par le porteur le 2 décembre 2026).
+const ICON_ROOT := "res://assets/ui/icons/"
+const COIN := preload("res://assets/ui/icons/or_16.png")
 
 static var _textures: Dictionary = {}
 
@@ -24,15 +30,42 @@ static func _region(key: String, atlas: Texture2D, area: Rect2) -> Texture2D:
 		_textures[key] = picture
 	return _textures[key]
 
-## Silhouette d'un défenseur, telle que sur le plateau.
+## Image d'un fichier de Codex, ou rien s'il n'existe pas.
+static func _cropped(key: String, path: String) -> Texture2D:
+	if not _textures.has(key): _textures[key] = load(path) if ResourceLoader.exists(path) else null
+	return _textures[key]
+
+## Pictogramme d'interface par nom de fichier, par exemple « forteresse_24 ».
+static func icon(name: String) -> Texture2D:
+	return _cropped("icon_"+name,ICON_ROOT+name+".png")
+
+## Image tirée d'un portrait cadré : centrée dans son cadre au lieu d'avoir les pieds posés en bas.
+static func is_cropped(picture: Texture2D) -> bool:
+	return picture != null and picture.resource_path.begins_with(PORTRAIT_ROOT)
+
+static func defender_portrait(type: int) -> Texture2D:
+	return null if type < 0 else _cropped("crop_unit%d" % type,PORTRAIT_ROOT+"defenders/defender_%02d.png" % type)
+
+static func enemy_portrait(id: String) -> Texture2D:
+	return null if id.is_empty() else _cropped("crop_"+id,PORTRAIT_ROOT+"enemies/%s.png" % id)
+
+## Portrait cadré d'un défenseur dans les petits cadres, sinon sa silhouette telle que sur le plateau.
 static func unit(type: int) -> Texture2D:
+	if type < 0: return null
+	var cropped: Texture2D = defender_portrait(type)
+	return cropped if cropped != null else silhouette(type)
+
+static func silhouette(type: int) -> Texture2D:
 	if type < 0: return null
 	var art: GDScript = View.defender_art(type)
 	return _region("unit%d" % type,art.TEXTURES[type],art.FRAMES[type].source) if art.TEXTURES.has(type) else null
 
 static func enemy(profile: int, defending_faction: int) -> Texture2D:
 	var identity: Dictionary = EnemyCatalogue.for_profile(profile,defending_faction)
-	if identity.is_empty() or not EnemyArt.TEXTURES.has(identity.id): return null
+	if identity.is_empty(): return null
+	var cropped: Texture2D = enemy_portrait(str(identity.id))
+	if cropped != null: return cropped
+	if not EnemyArt.TEXTURES.has(identity.id): return null
 	var key: String = "enemy"+str(identity.id)
 	if not _textures.has(key):
 		var atlas: Texture2D = EnemyArt.TEXTURES[identity.id];var area: Rect2 = EnemyArt.FRAMES[identity.id].source
@@ -75,13 +108,14 @@ class Portrait extends Control:
 		if texture == picture and badge == mark and hollow == (picture == null): return # appelé à chaque image : rien à redessiner
 		texture = picture;badge = mark;hollow = picture == null;queue_redraw()
 
-	## Place de l'image dans le cadre : entière, centrée, pieds posés en bas.
+	## Place de l'image dans le cadre : entière, centrée, pieds posés en bas ; un portrait cadré est centré dans les deux sens (v0.295).
 	func picture_area() -> Rect2:
 		if texture == null: return Rect2()
 		var room: Rect2 = Rect2(Vector2.ZERO,size).grow(-2.0 if framed else 0.0)
 		var extent: Vector2 = texture.get_size()
 		var scale: float = minf(room.size.x/extent.x,room.size.y/extent.y)
-		return Rect2(room.position+Vector2((room.size.x-extent.x*scale)*0.5,room.size.y-extent.y*scale),extent*scale)
+		var drop: float = (room.size.y-extent.y*scale)*(0.5 if texture.resource_path.begins_with(PORTRAIT_ROOT) else 1.0)
+		return Rect2(room.position+Vector2((room.size.x-extent.x*scale)*0.5,drop),extent*scale)
 
 	func badge_area() -> Rect2:
 		var radius: float = 8.0 if badge.length() > 1 else 7.0
@@ -104,23 +138,75 @@ class Portrait extends Control:
 		var width: float = font.get_string_size(badge,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x
 		draw_string(font,area.get_center()+Vector2(-width*0.5,3.5),badge,HORIZONTAL_ALIGNMENT_LEFT,-1,10,BADGE_INK)
 
-## Exemplaires recrutés : un point plein par défenseur en place, un point vide par place restante.
-class Copies extends Control:
+## Prix et places d'une recrue (v0.295, maquette de Codex acceptée par le porteur le 3 décembre 2026), dessinés sur toute la surface de son bouton :
+## pièce et montant sous le nom, puis un losange par exemplaire autorisé, plein s'il est déployé, vide pour une place restante.
+## État : « ready » (achat possible), « limit » (limite atteinte : losanges dorés, prix atténué), « poor » (or insuffisant : pièce barrée, prix rose pâle),
+## « idle » (achats suspendus pendant la vague, ou bouton indisponible pour une autre raison : tout atténué).
+class Offer extends Control:
+	const STATES: Array[String] = ["ready","limit","poor","idle"]
+	const READY_INK := Color("ead198")
+	const POOR_INK := Color("f5b5a2")
+	const POOR_STROKE := Color("ffc1ac")
+	const STROKE_EDGE := Color("10201b")
+	const IDLE_INK := Color("a5b4aa")
+	const FILLED := Color("e5c27e")
+	const FULL := Color("f7dea3")
+	const HOLLOW := Color("8fa397")
+	const IDLE_FILLED := Color("9aa58c")
+	const IDLE_HOLLOW := Color("6c7f72")
+	const STEP := 12.0
+	const LAST_CENTER := 11.0 # du bord droit au centre du dernier losange
+	const HALF := Vector2(4.75,3.6)
+	const ROW := 39.0 # centre de la ligne du prix
 	var owned: int = 0
 	var limit: int = 2
+	var price: int = 0
+	var state: String = "ready"
+	var margin: float = 54.0
+	var font: Font
+	var font_size: int = 14
 
-	func _init(at: Vector2 = Vector2.ZERO) -> void:
-		position = at;size = Vector2(24,10);mouse_filter = Control.MOUSE_FILTER_IGNORE;focus_mode = Control.FOCUS_NONE
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE;focus_mode = Control.FOCUS_NONE
 
-	func show_count(value: int, maximum: int) -> void:
-		if owned == value and limit == maximum: return
-		owned = value;limit = maximum;size.x = 12.0*maximum;queue_redraw()
+	## Appelé à chaque image : rien à redessiner sans changement.
+	func show_offer(area: Vector2, text_margin: float, cost: int, value: int, maximum: int, condition: String, ink: Font, ink_size: int) -> void:
+		if size == area and margin == text_margin and price == cost and owned == value and limit == maximum and state == condition and font == ink and font_size == ink_size: return
+		position = Vector2.ZERO;size = area;margin = text_margin;price = cost;owned = value;limit = maximum;state = condition;font = ink;font_size = ink_size;queue_redraw()
+
+	func coin_area() -> Rect2:
+		return Rect2(margin-1.0,31.0,16.0,16.0)
+
+	func price_origin() -> Vector2:
+		return Vector2(margin+18.0,43.0)
+
+	func price_ink() -> Color:
+		return POOR_INK if state == "poor" else READY_INK if state == "ready" else IDLE_INK
+
+	func price_width() -> float:
+		return 0.0 if font == null else font.get_string_size(str(price),HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
+
+	func diamond_center(index: int) -> Vector2:
+		return Vector2(size.x-LAST_CENTER-STEP*(limit-1-index),ROW)
+
+	## Zone occupée par les losanges, pour vérifier qu'ils ne touchent ni le prix ni le bord.
+	func diamonds_area() -> Rect2:
+		return Rect2(diamond_center(0)-HALF,Vector2(STEP*(limit-1),0)+HALF*2.0) if limit > 0 else Rect2()
 
 	func _draw() -> void:
+		var faded: bool = state in ["limit","idle"]
+		draw_texture_rect(COIN,coin_area(),false,Color(1,1,1,0.5) if faded else Color.WHITE)
+		if state == "poor": # barre en diagonale, filet sombre dessous
+			var from: Vector2 = coin_area().position+Vector2(1.5,14.5);var to: Vector2 = coin_area().position+Vector2(14.5,1.5)
+			draw_line(from,to,STROKE_EDGE,3.6,true);draw_line(from,to,POOR_STROKE,1.6,true)
+		if font != null: draw_string(font,price_origin(),str(price),HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,price_ink())
 		for index in range(limit):
-			var center := Vector2(5+12*index,5)
-			if index < owned: draw_circle(center,4.0,Color("e6c987"),true,-1,true)
-			else: draw_circle(center,3.6,Color("8fa397"),false,1.2,true)
+			var center: Vector2 = diamond_center(index)
+			var points := PackedVector2Array([center+Vector2(0,-HALF.y),center+Vector2(HALF.x,0),center+Vector2(0,HALF.y),center+Vector2(-HALF.x,0)])
+			var filled: bool = index < owned or state == "limit"
+			var ink: Color = (IDLE_FILLED if state == "idle" else FULL if state == "limit" else FILLED) if filled else IDLE_HOLLOW if state == "idle" else HOLLOW
+			if filled: draw_colored_polygon(points,ink)
+			points.append(points[0]);draw_polyline(points,ink,1.0 if filled else 1.2,true) # bords lissés, comme la maquette
 
 ## Barre de mesure horizontale, sans chiffre.
 class Gauge extends Control:

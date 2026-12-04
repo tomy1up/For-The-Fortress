@@ -42,7 +42,10 @@ func verify_pictures() -> void:
 	for type in range(Model.ROSTER.size()):
 		var art: GDScript = View.defender_art(type)
 		var picture: Texture2D = Portraits.unit(type)
-		check(art.TEXTURES.has(type) and picture is AtlasTexture and picture.atlas == art.TEXTURES[type] and picture.region == art.FRAMES[type].source,"Défenseur %d : sa silhouette du plateau" % type)
+		var outline: Texture2D = Portraits.silhouette(type)
+		check(art.TEXTURES.has(type) and outline is AtlasTexture and outline.atlas == art.TEXTURES[type] and outline.region == art.FRAMES[type].source,"Défenseur %d : sa silhouette du plateau" % type)
+		# Portrait cadré de Codex dans les petits cadres depuis la v0.295 ; silhouette pour les deux types retirés.
+		check(picture == (outline if type in [46,47] else Portraits.defender_portrait(type)) and (type in [46,47] or picture.resource_path == "res://assets/ui/portraits/defenders/defender_%02d.png" % type),"Défenseur %d : portrait cadré, sinon silhouette" % type)
 		check(Portraits.unit(type) == picture,"Défenseur %d : image réutilisée" % type)
 	check(Portraits.unit(-1) == null,"Aucune image sans défenseur")
 	for faction in range(2):
@@ -59,7 +62,8 @@ func verify_pictures() -> void:
 			Portraits.show_unit(portrait,type,4,0)
 			var area: Rect2 = portrait.picture_area()
 			var source: Vector2 = portrait.texture.get_size()
-			check(Rect2(Vector2.ZERO,extent).grow(0.01).encloses(area) and is_equal_approx(area.size.x/area.size.y,source.x/source.y) and is_equal_approx(area.end.y,extent.y-2.0),"Défenseur %d : portrait entier, à ses proportions, posé en bas" % type)
+			var room: Rect2 = Rect2(Vector2.ZERO,extent).grow(-2.0)
+			check(Rect2(Vector2.ZERO,extent).grow(0.01).encloses(area) and is_equal_approx(area.size.x/area.size.y,source.x/source.y) and (is_equal_approx(area.get_center().y,room.get_center().y) if Portraits.is_cropped(portrait.texture) else is_equal_approx(area.end.y,extent.y-2.0)),"Défenseur %d : portrait entier, à ses proportions, centré s'il est cadré, sinon posé en bas" % type)
 			if type%10 == 0: await breathe()
 			check(portrait.badge == "4A" and not portrait.hollow and portrait.badge_area().position.x > 0.0 and portrait.badge_area().end.x <= extent.x+2.01,"Défenseur %d : pastille au coin" % type)
 			Portraits.show_unit(portrait,-1);check(portrait.hollow and portrait.texture == null and portrait.badge.is_empty(),"Case vide")
@@ -99,25 +103,27 @@ func verify_recruits(number: int, faction: int, aux: int, heroic: bool) -> void:
 			var limit: int = 1 if Shop.is_heroic_unit(type) else 2
 			check(s.buy_portraits[index].texture == Portraits.unit(type) and s.buy_portraits[index].badge.is_empty(),"%s : portrait de %s" % [tag,Model.ROSTER[type].name])
 			check(s.buy_portraits[index].faded == button.disabled,"%s : portrait estompé quand l'achat est impossible" % tag)
-			check(s.buy_copies[index].owned == s.model.count_type(type) and s.buy_copies[index].limit == limit,"%s : un point par exemplaire" % tag)
-			check(button.text.ends_with("\n%d or" % s.model.purchase_cost(type)) and not button.text.contains("/"),"%s : nom et prix, sans compteur écrit (%s)" % [tag,button.text])
+			# Prix et places dessinés sous le nom depuis la v0.295 (pièce, montant, losanges).
+			check(s.buy_offers[index].owned == s.model.count_type(type) and s.buy_offers[index].limit == limit,"%s : un losange par exemplaire" % tag)
+			check(s.buy_offers[index].price == s.model.purchase_cost(type) and not button.text.contains("%d or" % s.model.purchase_cost(type)) and not button.text.contains("/"),"%s : nom seul dans le texte, prix dessiné (%s)" % [tag,button.text])
 			check(button.text.replace("\n"," ").begins_with(str(Model.ROSTER[type].get("short_name",Model.ROSTER[type].name))),"%s : nom complet (%s)" % [tag,button.text])
 			check(Rect2(330,608,926,152).encloses(button.get_global_rect()) and button.size == Vector2(168.0 if types.size() == 5 else 211.5 if types.size() == 4 else 278.0,52.0),"%s : bouton dans le panneau, à sa taille (%s)" % [tag,button.size])
-			check(Rect2(Vector2.ZERO,button.size).encloses(s.buy_portraits[index].get_rect()) and Rect2(Vector2.ZERO,button.size).encloses(s.buy_copies[index].get_rect().grow(-1.0)),"%s : portrait et points dans le bouton" % tag)
+			check(Rect2(Vector2.ZERO,button.size).encloses(s.buy_portraits[index].get_rect()) and Rect2(Vector2.ZERO,button.size).encloses(s.buy_offers[index].diamonds_area()),"%s : portrait et losanges dans le bouton" % tag)
 			var font: Font = button.get_theme_font("font");var size: int = button.get_theme_font_size("font_size")
 			var margin: float = button.get_theme_stylebox("normal").content_margin_left
 			check(s.buy_portraits[index].get_rect().end.x <= margin+0.5,"%s : le texte commence après le portrait" % tag)
 			for line in button.text.split("\n"): check(margin+font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x <= button.size.x,"%s : « %s » tient dans son bouton" % [tag,line])
-			check(margin+font.get_string_size(button.text.split("\n")[-1],HORIZONTAL_ALIGNMENT_LEFT,-1,size).x < s.buy_copies[index].position.x,"%s : le prix ne touche pas les points" % tag)
-			check(button.text.count("\n")*font.get_height(size)+font.get_height(size) <= button.size.y,"%s : le texte tient en hauteur" % tag)
+			check(s.buy_offers[index].price_origin().x+s.buy_offers[index].price_width() < s.buy_offers[index].diamonds_area().position.x,"%s : le prix ne touche pas les losanges" % tag)
+			check((button.text.count("\n")+1)*font.get_height(size) <= button.size.y-s.OFFER_ROW,"%s : le nom tient au-dessus du prix" % tag)
 		if gold == 5000:
 			s.model.buy(0,types[0]);s.model.buy(1,types[0]);s.model.buy(2,types[1])
 			if heroic: s.model.buy(3,types[-1])
 	await breathe()
 	check(s.details_label.get_rect().position.y+2*s.details_label.get_line_height()+3 <= 92.0,"%s : deux lignes au-dessus des boutons" % tag)
-	for caption in ["Mage","Un nom de recrue vraiment très long","Sansespace"]:
+	for caption in ["Mage","Un nom de recrue vraiment très long","Sansespace","Éclaireur-observateur"]:
 		var fitted: String = s._fit_caption(caption,60.0,12)
-		check(fitted.replace("\n"," ") == caption and fitted.count("\n") == (1 if caption.begins_with("Un nom") else 0),"Nom coupé au plus près du milieu : %s" % fitted)
+		check(fitted.replace("\n"," ").replace("- ","-") == caption and fitted.count("\n") == (1 if caption.begins_with("Un nom") or caption.contains("-") else 0),"Nom coupé au plus près du milieu : %s" % fitted)
+	check(s._fit_caption("Éclaireur-observateur",60.0,12) == "Éclaireur-\nobservateur","Trait d'union gardé en fin de ligne (v0.295)")
 	s.free()
 
 func verify_affixes() -> void:

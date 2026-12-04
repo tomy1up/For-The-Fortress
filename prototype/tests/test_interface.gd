@@ -76,7 +76,7 @@ func run_checks() -> void:
 	scene.speed_button.pressed.emit()
 	check(scene.speed == 2.0 and scene.speed_button.text == "Vitesse ×2", "Commande de vitesse")
 	scene._process(50)
-	check(scene.model.phase == "finished" and scene.tally_label.text == "Éliminés : 10 sur 10", "Retour de fin de vague")
+	check(scene.model.phase == "finished" and scene._combat_tally_text() == "Éliminés : 10 sur 10" and scene.tally_label.text == "10 / 10", "Retour de fin de vague")
 	check(scene.model.killed == 10 and scene.model.escaped == 0 and scene.hp_label.text.contains("20 / 20"), "Première composition gagnante contre les dix Pillards")
 	check(scene.model.gold == 40 and scene.gold_label.text.contains("40"), "Récompenses affichées, sans prime de vague")
 	select_slot(scene, 0)

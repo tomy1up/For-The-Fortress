@@ -29,9 +29,11 @@ func run_checks() -> void:
 				check(font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x <= scene.numbers_label.size.x,"Chiffres détaillés sans débordement horizontal")
 			scene.combat_numbers_button.pressed.emit()
 			check(not scene.combat_numbers_visible and not scene.time_label.visible and scene.numbers_label.text.is_empty() and not scene.tally_label.text.contains("\n"),"Réduction à une ligne et retrait du temps technique")
-			check(scene.tally_label.text.begins_with("Éliminés :") if phase in ["finished","victory","defeat"] else scene.tally_label.text.is_empty() if phase == "preparation" else scene.tally_label.text == "Ennemis restants : 10","Après une fin de vague ou une défaite : bilan de la vague, sans annoncer un combat à poursuivre")
-			for line in scene.tally_label.text.split("\n"):
-				check(font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x <= scene.tally_label.size.x,"Résumé sans débordement horizontal")
+			# Libellé et valeur séparés depuis la v0.295 (pictogramme, libellé, nombre aligné à droite).
+			var tally: String = scene._combat_tally_text()
+			check(tally.begins_with("Éliminés :") and scene.counter_captions[2].text == "Éliminés" and scene.tally_label.text == "0 / 10" if phase in ["finished","victory","defeat"] else tally.is_empty() and scene.counter_captions[2].text.is_empty() and not scene.counter_icons[2].visible if phase == "preparation" else tally == "Ennemis restants : 10" and scene.counter_captions[2].text == "Ennemis restants" and scene.tally_label.text == "10","Après une fin de vague ou une défaite : bilan de la vague, sans annoncer un combat à poursuivre")
+			var caption_end: float = scene.counter_captions[2].position.x+font.get_string_size(scene.counter_captions[2].text,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x
+			check(caption_end+8 <= scene.tally_label.get_rect().end.x-font.get_string_size(scene.tally_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,scene.tally_label.get_theme_font_size("font_size")).x,"Résumé sans débordement horizontal")
 		for maximum in [20,25]:
 			for hp in [maximum,int(maximum/2),int(maximum/4),0]:
 				scene.model.max_hp = maximum;scene.model.fortress_hp = hp;scene._update_interface()
@@ -40,7 +42,7 @@ func run_checks() -> void:
 				check(scene.fortress_fill.bg_color == expected,"Couleur relative aux mêmes seuils que l'aspect de la forteresse")
 		check(scene.tally_label.get_global_rect().end.y <= scene.combat_numbers_button.get_global_rect().position.y and scene.combat_numbers_button.get_global_rect().end.y <= scene.numbers_label.get_global_rect().position.y and scene.numbers_label.get_global_rect().end.y <= scene.time_label.get_global_rect().position.y,"Compteurs, bouton et temps ne se chevauchent pas")
 		scene.model.reset();scene._choose_faction(faction);scene._start();scene.model.advance(29);scene._update_interface()
-		check(scene.tally_label.text == "Ennemis restants : 9" and scene._combat_numbers_text().contains("Passés : 1"),"Arrivée réelle : compteur restant et menace ayant atteint la forteresse exacts")
+		check(scene._combat_tally_text() == "Ennemis restants : 9" and scene.tally_label.text == "9" and scene._combat_numbers_text().contains("Passés : 1"),"Arrivée réelle : compteur restant et menace ayant atteint la forteresse exacts")
 		scene.model.advance(1000);scene._update_interface()
 		check(scene.countdown_remaining == 30,"Préparation automatique normale après la vague")
 		scene._toggle_combat_numbers();scene._process(1)

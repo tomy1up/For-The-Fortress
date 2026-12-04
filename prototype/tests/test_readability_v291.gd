@@ -60,7 +60,11 @@ func area(label: Label) -> Rect2:
 	for line in label.text.split("\n"): width = maxf(width,font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x)
 	if label.autowrap_mode != TextServer.AUTOWRAP_OFF: width = minf(width,rect.size.x)
 	var lines: int = label.get_line_count()
-	return Rect2(rect.position,Vector2(width,lines*label.get_line_height()+(lines-1)*label.get_theme_constant("line_spacing")))
+	var extent := Vector2(width,lines*label.get_line_height()+(lines-1)*label.get_theme_constant("line_spacing"))
+	# Texte aligné à droite ou centré (valeurs des compteurs depuis la v0.295) : sa place réelle dans la zone du libellé.
+	var shift := Vector2((rect.size.x-extent.x)*(1.0 if label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT else 0.5 if label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER else 0.0),
+		(rect.size.y-extent.y)*(1.0 if label.vertical_alignment == VERTICAL_ALIGNMENT_BOTTOM else 0.5 if label.vertical_alignment == VERTICAL_ALIGNMENT_CENTER else 0.0))
+	return Rect2(rect.position+shift,extent)
 
 ## Aucun texte ne passe sous un bouton ni sur un autre texte du même panneau.
 func verify_layout(scene: Node, where: String) -> void:
@@ -226,11 +230,11 @@ func verify_mission(number: int, faction: int, aux: int, heroic: bool) -> void:
 	check(s.wave_notice_title.text == "VAGUE 1 / 10" and s.wave_notice_detail.text.is_empty() and s.wave_notice.size.y == 42.0 and s.wave_notice_frame.get_rect().end.y <= 42.0,"%s : annonce au titre seul, bandeau bas" % tag)
 	s.wave_notice_remaining = 0.0;s.model.advance(6.0);s._update_interface()
 	check(mentions(s,wave).size() == 1 and s.start_button.text == "Combat en cours","%s, combat : la vague dans l'en-tête seulement (%s)" % [tag,mentions(s,wave)])
-	check(s.tally_label.text.begins_with("Ennemis restants : ") and not s.tally_label.text.contains("\n"),"%s, combat : une seule ligne (%s)" % [tag,s.tally_label.text])
+	check(s._combat_tally_text().begins_with("Ennemis restants : ") and s.counter_captions[2].text == "Ennemis restants" and s.tally_label.text.is_valid_int(),"%s, combat : une seule ligne (%s)" % [tag,s.tally_label.text])
 	check(s.guidance_label.text.begins_with("Vos unités attaquent seules") and s.enemy_prompt.visible,"%s : aides du premier combat" % tag)
 	verify_layout(s,tag+", combat");verify_words(s,tag+", combat")
 	s._toggle_combat_numbers()
-	check(s.tally_label.text.begins_with("Ennemis restants : ") and s.numbers_label.text.begins_with("Apparus : ") and s.numbers_label.text.contains("Passés par entrée : ") == (s.model.routes.size() >= 2),"%s : chiffres détaillés (%s)" % [tag,s.numbers_label.text])
+	check(s._combat_tally_text().begins_with("Ennemis restants : ") and s.numbers_label.text.begins_with("Apparus : ") and s.numbers_label.text.contains("Passés par entrée : ") == (s.model.routes.size() >= 2),"%s : chiffres détaillés (%s)" % [tag,s.numbers_label.text])
 	check(s.numbers_label.get_line_count()*s.numbers_label.get_line_height() <= s.numbers_label.size.y and s.combat_numbers_button.position.y+s.combat_numbers_button.size.y <= s.numbers_label.position.y and s.numbers_label.position.y+s.numbers_label.size.y <= s.time_label.position.y,"%s : chiffres sous leur bouton" % tag)
 	verify_layout(s,tag+", chiffres du combat")
 	s._toggle_combat_numbers()
@@ -241,7 +245,7 @@ func verify_mission(number: int, faction: int, aux: int, heroic: bool) -> void:
 	var seconds: String = "\\b%d ?s\\b" % ceili(s.countdown_remaining)
 	check(mentions(s,wave).size() == 2 and mentions(s,seconds) == [s.start_button.text],"%s, entre deux vagues : vague et temps à leur seule place (%s, %s)" % [tag,mentions(s,wave),mentions(s,seconds)])
 	check(s.guidance_label.text.is_empty() and s.status_label.text.is_empty() and s.hint_label.text != "Achats, améliorations et ventes autorisés avant la vague suivante.","%s : plus de consigne" % tag)
-	check(s.tally_label.text.begins_with("Éliminés : ") and not s.forecast_note.visible,"%s : résultat de la vague, plus d'aide" % tag)
+	check(s._combat_tally_text().begins_with("Éliminés : ") and s.tally_label.text.contains(" / ") and not s.forecast_note.visible,"%s : résultat de la vague, plus d'aide" % tag)
 	verify_layout(s,tag+", entre deux vagues");verify_words(s,tag+", entre deux vagues")
 	print("MOTS %s : %d" % [tag,words(texts(s))])
 	s.countdown_remaining = 4.0;s._update_interface()

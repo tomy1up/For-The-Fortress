@@ -637,7 +637,7 @@ for name,state,faction in cases:
         assert forecast['visible'] and forecast['wave']==(9 if state=='forecast' else 10)
         assert len(forecast['portraits']) in [3,4]
         for portrait in forecast['portraits']:
-            assert portrait['same_source']
+            assert portrait['cropped'] # portrait cadré de l'identité (v0.295)
             expected='enemy.neutral.' if portrait['profile'] in [0,2,3] else 'enemy.horde.' if faction=='alliance' else 'enemy.alliance.'
             assert portrait['id'].startswith(expected)
 
