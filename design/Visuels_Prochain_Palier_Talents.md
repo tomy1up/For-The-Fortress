@@ -1,6 +1,6 @@
 # Prochain palier des talents
 
-Maquette contrôlée sur la v0.294 et présentée le 4 décembre 2026 pour avis. Chaque spécialisation affiche une seule jauge, à hauteur du premier palier fermé. Au franchissement d’un seuil, son chiffre devient doré et la jauge passe au seuil suivant.
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Chaque spécialisation affiche une seule jauge, à hauteur du premier palier fermé. Au franchissement d’un seuil, son chiffre devient doré et la jauge passe au seuil suivant.
 
 ![Le prochain palier avant et après l’investissement](essais/paliers_talents_v0294/Paliers_comparatif.png)
 

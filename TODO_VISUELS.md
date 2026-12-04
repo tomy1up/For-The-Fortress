@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Prochain palier des talents** — Maquette v0.294 livrée pour avis le 4 décembre. Une jauge au premier seuil fermé de chaque spécialisation. [Comparatif](design/Visuels_Prochain_Palier_Talents.md)
+- [x] **Prérequis visuel des talents** — Maquette v0.295 livrée pour avis le 4 décembre. Repère sur le talent requis et sa flèche. [Comparatif](design/Visuels_Prerequis_Talents.md)
+
+- [x] **Prochain palier des talents** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Une jauge au premier seuil fermé de chaque spécialisation. [Comparatif](design/Visuels_Prochain_Palier_Talents.md)
 
 - [x] **Aperçu du prochain rang d’un talent** — Maquette v0.294 livrée pour avis le 4 décembre. Gains de rang, bénéficiaires et conditions d’investissement. [Captures](design/Visuels_Prochain_Rang_Talents.md)
 

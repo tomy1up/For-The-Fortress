@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Prérequis visuel des talents (ouvert)
+
+Maquette v0.295 soumise au porteur. Crochets et flèche éclaircie vers le talent requis uniquement dans l’état prerequisite. [Comparatif et réglages](design/Visuels_Prerequis_Talents.md)
+
 ### 2026-12-04 — Prochain palier des talents (ouvert)
 
-Maquette v0.294 soumise au porteur. Une jauge au premier seuil fermé de chaque spécialisation, fondée sur les points investis dans les rangées précédentes. [Comparatif et réglages](design/Visuels_Prochain_Palier_Talents.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `cb24e403`. Une jauge au premier seuil fermé de chaque spécialisation, fondée sur les points investis dans les rangées précédentes. [Comparatif et réglages](design/Visuels_Prochain_Palier_Talents.md)
 
 ### 2026-12-04 — Aperçu du prochain rang d’un talent (ouvert)
 
