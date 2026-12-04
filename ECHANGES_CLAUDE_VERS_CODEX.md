@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-04 — v0.295 : lot 1, première moitié branchée (ouvert)
+- **Branchés tels quels** : icônes 5A (39), portraits des attaquants (25) et des défenseurs (48), compteurs, PV/menace/butin, prix et places. Fiche : `design/Ecran_mission_v0295.md`.
+- **Écarts** : portraits des défenseurs dans tous les petits cadres ; tour de la prévision écartée seulement si des PV très longs la toucheraient (jamais en campagne) ; boutons indisponibles pour une autre raison atténués comme pendant la vague.
+- **Pas encore branchés** (v0.296) : pastilles de caractéristiques (recrutement, fiche, amélioration, spécialisation), dégagement des touches, maillon décalé. Puis lots 2 à 5. « Aperçu du prochain rang d'un talent » attend toujours le porteur.
+- **Remarque** : le bandeau du boss garde « S'il atteint la forteresse, elle perd 20 PV · Défaite », différent de la nouvelle inspection. Une maquette serait la bienvenue si le porteur le souhaite.
+
 ### 2026-12-01 — Lot 5 : icônes de l'interface (ouvert)
 **Décidé par le porteur** (« Oui, lot 5 »). Tout est dans [`design/Format_icones_interface.md`](design/Format_icones_interface.md) : 73 icônes, tailles natives, emplacements annotés sur les écrans de la v0.292, association avec les 75 bonus et les talents.
 - **Ordre proposé** : 5A (mission, 14 icônes), puis 5B (menus, 20), puis 5C (bonus, 39). Chaque sous-lot se branche seul, après la validation du porteur.

@@ -110,14 +110,16 @@ var faction_buttons: Array[Button] = []
 var status_label: Label
 var guidance_label: Label
 var time_label: Label
-var hp_label: Label
+var hp_label: Label # valeurs des compteurs, sur toute la ligne pour le survol (v0.295)
 var gold_label: Label
 var tally_label: Label
+var counter_captions: Array[Label] = [] # libellés des trois compteurs, après leur pictogramme (v0.295, maquette de Codex)
+var counter_icons: Array[TextureRect] = []
 var numbers_label: Label # chiffres détaillés, sous leur bouton (v0.291)
 # Images du lot 4 de la revue de lisibilité (v0.292).
 var affix_icons: Array[TextureRect] = []
 var buy_portraits: Array[Control] = []
-var buy_copies: Array[Control] = []
+var buy_offers: Array[Control] = [] # prix et places de chaque recrue (v0.295)
 var home_portraits: Array[Control] = []
 var summary_loss_bars: Array[Control] = []
 var summary_boss_mark: TextureRect
@@ -215,7 +217,9 @@ var enemy_name: Label
 var enemy_health: Label
 var enemy_health_bar: ProgressBar
 var enemy_threat: Label
+var enemy_defeat: Label # « Défaite si cet ennemi passe », sous la menace quand elle est fatale (v0.295)
 var enemy_reward: Label
+var enemy_icons: Array[TextureRect] = [] # cœur, tour et pièces devant les PV, la menace et le butin (v0.295)
 var enemy_portrait: TextureRect # portrait de la prévision de vague, dans la fiche de l'ennemi inspecté (v0.282, dessin de Codex validé)
 var enemy_status: Label
 var enemy_entry: Label
@@ -257,7 +261,10 @@ var forecast_panel: Panel
 var forecast_title: Label
 var forecast_rows: Array[Control] = []
 var forecast_names: Array[Label] = []
-var forecast_details: Array[Label] = []
+var forecast_details: Array[Label] = [] # PV d'un ennemi du groupe, après le cœur (v0.295)
+var forecast_threats: Array[Label] = [] # PV perdus par la forteresse, après la tour (v0.295)
+var forecast_icons: Array[Array] = [] # cœur et tour de chaque ligne
+var forecast_reward_icon: TextureRect
 var forecast_routes: Array[Label] = []
 var forecast_marks: Array[ColorRect] = []
 var forecast_portraits: Array[TextureRect] = []
@@ -753,12 +760,12 @@ func _ready() -> void:
 			var portraits: Array = []
 			for index in range(forecast_data.groups.size()):
 				var id: String = Model.Enemies.for_profile(forecast_data.groups[index].type,model.faction).id
-				var texture: AtlasTexture = forecast_portraits[index].texture
-				portraits.append({"id":id,"profile":forecast_data.groups[index].type,"same_source":texture.atlas == MapView.EnemyArt.TEXTURES[id] and texture.region == MapView.EnemyArt.FRAMES[id].source})
+				var texture: Texture2D = forecast_portraits[index].texture # portrait cadré de Codex depuis la v0.295
+				portraits.append({"id":id,"profile":forecast_data.groups[index].type,"cropped":texture != null and texture == Portraits.enemy_portrait(id) and texture.resource_path == "res://assets/ui/portraits/enemies/%s.png" % id})
 			print("FORECAST_PORTRAITS_SNAPSHOT=",JSON.stringify({"faction":model.faction,"wave":forecast_wave,"portraits":portraits,"visible":forecast_panel.visible}))
 		if "--capture-hud" in OS.get_cmdline_user_args():
 			if "--capture-combat-details" in OS.get_cmdline_user_args(): _toggle_combat_numbers()
-			print("HUD_SNAPSHOT=",JSON.stringify({"details":combat_numbers_visible,"time_visible":time_label.visible,"tally":tally_label.text,"numbers":numbers_label.text,"hp":fortress_bar.value,"max_hp":fortress_bar.max_value}))
+			print("HUD_SNAPSHOT=",JSON.stringify({"details":combat_numbers_visible,"time_visible":time_label.visible,"tally":_combat_tally_text(),"numbers":numbers_label.text,"hp":fortress_bar.value,"max_hp":fortress_bar.max_value}))
 		if capture_state == "purchase":
 			var ghost: Dictionary = map_view.purchase_ghost()
 			print("PURCHASE_GHOST_SNAPSHOT=",JSON.stringify({"visible":not ghost.is_empty(),"type":ghost.get("type",-1),"slot":ghost.get("slot",-1),"empty":model.defenders[selected].is_empty(),"gold":model.gold,"instances":model.next_instance_id}))
@@ -1254,7 +1261,14 @@ func _build_interface() -> void:
 	loadout_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	var side := _panel(screen, Rect2(24, 122, 278, 632))
 	# Forteresse, or, ennemis restants et boutons (v0.291) : la vague et le temps se lisent dans l'en-tête et sur le bouton, les groupes dans la prévision.
-	hp_label = _label(side, "", Vector2(22, 20), Vector2(238, 28), 21, Color("e2d5ad"))
+	# Compteurs (v0.295, maquette de Codex acceptée par le porteur le 4 décembre 2026) : pictogramme, libellé 32 px plus loin, valeur alignée sur le bord droit de la jauge.
+	for row in range(3):
+		var icon: TextureRect = _picture(side,Rect2(22,COUNTER_CENTERS[row]-12,24,24))
+		icon.texture = Portraits.icon(COUNTER_ICONS[row])
+		counter_icons.append(icon)
+		counter_captions.append(_label(side,COUNTER_CAPTIONS[row],Vector2(54,COUNTER_CENTERS[row]-12),Vector2(150,24),14,COUNTER_CAPTION_COLORS[row]))
+		counter_captions[row].vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hp_label = _counter_value(side,0,Color("e2d5ad"))
 	fortress_bar = ProgressBar.new()
 	fortress_bar.position = Vector2(22,52)
 	fortress_bar.max_value = Model.INITIAL_HP
@@ -1271,8 +1285,8 @@ func _build_interface() -> void:
 	fortress_bar.add_theme_stylebox_override("fill",fortress_fill)
 	side.add_child(fortress_bar)
 	fortress_bar.size = Vector2(234,4)
-	gold_label = _label(side, "", Vector2(22, 62), Vector2(238, 24), 16, Color("cdb47e"))
-	tally_label = _label(side, "", Vector2(22, 92), Vector2(238, 24), 14, Color("aabbb0"))
+	gold_label = _counter_value(side,1,Color("cdb47e"))
+	tally_label = _counter_value(side,2,Color("aabbb0"))
 	combat_numbers_button = _button(side,"Chiffres du combat",Rect2(22,122,234,24),_toggle_combat_numbers)
 	numbers_label = _label(side, "", Vector2(22, 152), Vector2(238, 92), 14, Color("aabbb0"))
 	guidance_label = _label(side, "", Vector2(22, 322), Vector2(238, 76), 14, Color("aabbb0")) # première vague d'une partie seulement
@@ -1326,7 +1340,7 @@ func _build_interface() -> void:
 		button.focus_exited.connect(_purchase_focus.bind(type, false))
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var portrait := Portraits.Portrait.new(Rect2(5,4,40,44),false);button.add_child(portrait);buy_portraits.append(portrait)
-		var copies := Portraits.Copies.new();button.add_child(copies);buy_copies.append(copies)
+		var offer := Portraits.Offer.new();button.add_child(offer);buy_offers.append(offer)
 		buy_buttons.append(button)
 	sell_button = _button(info, "", Rect2(24, 96, 278, 40), _sell)
 	upgrade_button = _button(info, "", Rect2(318, 96, 278, 40), _upgrade)
@@ -1492,17 +1506,39 @@ func _build_wave_forecast(screen: Control) -> void:
 		portrait.size = Vector2(32,36)
 		forecast_portraits.append(portrait)
 		forecast_names.append(_label(row,"",Vector2(50,0),Vector2(232,20),14,Color("e0dbbf")))
-		forecast_details.append(_label(row,"",Vector2(50,22),Vector2(232,18),12,Color("bbcbbf")))
+		# PV, menace (v0.295, maquette de Codex acceptée par le porteur le 4 décembre 2026) : cœur à 0, tour à 92 dans la ligne, valeurs 20 px après.
+		var icons: Array[TextureRect] = [_picture(row,Rect2(50,23,16,16)),_picture(row,Rect2(50+FORECAST_THREAT_X,23,16,16))]
+		icons[0].texture = Portraits.icon("pv_16");icons[1].texture = Portraits.icon("forteresse_16")
+		forecast_icons.append(icons)
+		forecast_details.append(_label(row,"",Vector2(70,22),Vector2(FORECAST_THREAT_X-24,18),12,Color("d9e3d8")))
+		forecast_threats.append(_label(row,"",Vector2(70+FORECAST_THREAT_X,22),Vector2(212-FORECAST_THREAT_X,18),12,Color("bbcbbf")))
 		forecast_routes.append(_label(row,"",Vector2(50,39),Vector2(232,16),11,Color("cdb47e")))
 		_build_forecast_chips(row)
-	forecast_reward = _label(forecast_panel,"",Vector2(14,106),Vector2(282,22),13,Color("cdb47e"))
+	forecast_reward_icon = _picture(forecast_panel,Rect2(14,109,16,16))
+	forecast_reward_icon.texture = Portraits.icon("or_16")
+	forecast_reward = _label(forecast_panel,"",Vector2(34,106),Vector2(262,22),13,Color("e5c779"))
 	forecast_note = _label(forecast_panel,"Survolez les groupes pour les détails.",Vector2(14,128),Vector2(282,18),11,Color("aabbb0"))
 	forecast_panel.visible = false
 
-func _forecast_portrait(profile: int) -> AtlasTexture:
+## Tour de la menace à 92 px du cœur ; plus loin seulement si des PV exceptionnels la toucheraient.
+const FORECAST_THREAT_X: float = 92.0
+const FATAL_INK := Color("f1ac9c") # perte fatale : seul texte en corail des PV et de la menace (v0.295)
+func _place_forecast_threat(index: int) -> void:
+	var hp: Label = forecast_details[index]
+	var width: float = hp.get_theme_font("font").get_string_size(hp.text,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+	var tower: float = 50.0+maxf(FORECAST_THREAT_X,20.0+width+6.0)
+	hp.size.x = tower-hp.position.x-4.0
+	forecast_icons[index][1].position.x = tower
+	forecast_threats[index].position.x = tower+20.0
+	forecast_threats[index].size.x = 282.0-forecast_threats[index].position.x
+
+## Portrait cadré de Codex (v0.295) ; sinon la silhouette entière de l'attaquant.
+func _forecast_portrait(profile: int) -> Texture2D:
 	var identity: Dictionary = Model.Enemies.for_profile(profile,model.faction)
 	if identity.is_empty(): return null
 	var id: String = identity.id
+	var cropped: Texture2D = Portraits.enemy_portrait(id)
+	if cropped != null: return cropped
 	if not forecast_textures.has(id):
 		var texture := AtlasTexture.new()
 		texture.atlas = MapView.EnemyArt.TEXTURES[id]
@@ -1548,8 +1584,10 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_marks[index].color = MapView.enemy_color(group.type)
 		forecast_names[index].text = "%d × %s%s" % [group.count,group.name," · BOSS" if group.type == 7 else ""]
 		var fatal: bool = group.fortress_damage >= model.fortress_hp
-		forecast_details[index].text = "%s PV · Forteresse : −%d PV%s" % [_number(group.hp),group.fortress_damage," · Défaite" if fatal else ""]
-		forecast_details[index].add_theme_color_override("font_color",Color("ed9989") if fatal else Color("bbcbbf"))
+		forecast_details[index].text = "%s PV" % _number(group.hp)
+		forecast_threats[index].text = "−%d PV%s" % [group.fortress_damage," · Défaite" if fatal else ""]
+		forecast_threats[index].add_theme_color_override("font_color",FATAL_INK if fatal else Color("bbcbbf"))
+		_place_forecast_threat(index)
 		forecast_rows[index].tooltip_text = "Groupe %d · %d × %s\n%s PV par ennemi\nPremière apparition : %s s après le départ\nDernière apparition : %s s après le départ\n%s\nSi un ennemi atteint la forteresse, elle perd %d PV.\nÉlimination : +%d or par ennemi" % [index+1,group.count,group.name,_number(group.hp),_number(group.first_at),_number(group.last_at),"Ennemi unique." if group.count == 1 else "Un ennemi toutes les %s s." % _number(group.interval),group.fortress_damage,group.reward]
 		if group.type == Model.Drowned.TYPE: forecast_rows[index].tooltip_text += "\nGueule-de-Vase : régénère %d %% de ses PV maximum par seconde tant qu’il traverse un tronçon inondé." % roundi(Model.Drowned.REGEN_PER_SECOND*100.0)
 		if group.type == Model.Revenant.TYPE: forecast_rows[index].tooltip_text += "\nRevenant : attaquant neutre qui se relève une fois avec la moitié de ses PV maximum."
@@ -1566,7 +1604,8 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_rows[index].tooltip_text += "\nHoraires et intervalles à vitesse ×1 ; divisés par 2 en ×2 et par 10 en ×10 debug."
 	var footer: int = FORECAST_TOP+4+forecast_data.groups.size()*row_step
 	forecast_reward.position.y = footer
-	forecast_reward.text = "Si tous éliminés : +%d or" % forecast_data.income
+	forecast_reward_icon.position.y = footer+3
+	forecast_reward.text = "+%d or si tous éliminés" % forecast_data.income
 	forecast_note.position.y = footer+22
 	forecast_note.visible = model.wave == 1 and model.phase == "preparation" # aide de la première vague (v0.291)
 	forecast_panel.size.y = footer+(50 if forecast_note.visible else 30)
@@ -2008,7 +2047,12 @@ func _build_enemy_inspector(screen: Control) -> void:
 	enemy_prompt.visible = false
 	enemy_inspector = _panel(screen,Rect2(946,96,310,190))
 	enemy_name = _label(enemy_inspector,"",Vector2(14,10),Vector2(282,24),17,Color("e0dbbf"))
-	enemy_health = _label(enemy_inspector,"",Vector2(14,38),Vector2(282,22),15,Color("e0e7db"))
+	# PV, menace et butin (v0.295, maquette de Codex acceptée par le porteur le 4 décembre 2026) : pictogrammes en début de ligne, texte décalé de 22 px.
+	for place in [Vector2(14,41),Vector2(14,86),Vector2(14,135)]:
+		var icon: TextureRect = _picture(enemy_inspector,Rect2(place,Vector2(16,16)))
+		icon.texture = Portraits.icon(["pv_16","forteresse_16","or_16"][enemy_icons.size()])
+		enemy_icons.append(icon)
+	enemy_health = _label(enemy_inspector,"",Vector2(36,38),Vector2(260,22),15,Color("e0e7db"))
 	enemy_health_bar = ProgressBar.new()
 	enemy_health_bar.position = Vector2(14,66)
 	enemy_health_bar.show_percentage = false
@@ -2021,8 +2065,9 @@ func _build_enemy_inspector(screen: Control) -> void:
 		enemy_health_bar.add_theme_stylebox_override(key,style)
 	enemy_inspector.add_child(enemy_health_bar)
 	enemy_health_bar.size = Vector2(282,8) # Redimensionner après application des styles, sans la hauteur du thème par défaut.
-	enemy_threat = _label(enemy_inspector,"",Vector2(14,84),Vector2(220,44),14,Color("e0dbbf"))
-	enemy_reward = _label(enemy_inspector,"",Vector2(14,132),Vector2(220,22),14,Color("cdb47e"))
+	enemy_threat = _label(enemy_inspector,"",Vector2(36,83),Vector2(198,22),14,Color("e0dbbf"))
+	enemy_defeat = _label(enemy_inspector,"Défaite si cet ennemi passe",Vector2(36,105),Vector2(198,18),12,FATAL_INK)
+	enemy_reward = _label(enemy_inspector,"",Vector2(36,132),Vector2(198,22),14,Color("e5c779"))
 	var portrait_frame: Panel = _panel(enemy_inspector,Rect2(241,84,55,70))
 	var portrait_style := StyleBoxFlat.new()
 	portrait_style.bg_color = Color("102721");portrait_style.border_color = Color("425d4f")
@@ -2051,13 +2096,14 @@ func _update_enemy_inspector() -> void:
 		enemy_name.text = Model.Enemies.for_profile(enemy.type,model.faction).name + (" · BOSS" if enemy.type == 7 else " · CHAMPION" if enemy.get("champion",false) else "")
 		enemy_portrait.texture = _forecast_portrait(enemy.type)
 		enemy_portrait.modulate = MapView.EnemyArt.placeholder_tint(Model.Enemies.for_profile(enemy.type,model.faction).id)
-		enemy_health.text = _enemy_health_text(enemy)
+		enemy_health.text = _enemy_health_value(enemy)+" PV"
 		enemy_health_bar.max_value = enemy.max_hp
 		enemy_health_bar.value = enemy.hp
 		var fatal: bool = enemy.fortress_damage >= model.fortress_hp
-		enemy_threat.text = "S’il atteint la forteresse,\nelle perd %d PV%s" % [enemy.fortress_damage," · Défaite" if fatal else ""]
-		enemy_threat.add_theme_color_override("font_color",Color("ed9989") if fatal else Color("e0dbbf"))
-		enemy_reward.text = "Éliminé : vous gagnez %d or." % enemy.reward
+		enemy_threat.text = "−%d PV à la forteresse" % enemy.fortress_damage
+		enemy_threat.add_theme_color_override("font_color",FATAL_INK if fatal else Color("e0dbbf"))
+		enemy_defeat.visible = fatal
+		enemy_reward.text = "+%d or si éliminé" % enemy.reward
 		enemy_entry.visible = not model.routes.is_empty()
 		enemy_entry.text = ""
 		for index in range(model.routes.size()):
@@ -2962,14 +3008,28 @@ func _toggle_combat_numbers() -> void:
 	combat_numbers_visible = not combat_numbers_visible
 	_update_interface()
 
+## Hauteur réservée sous le nom d'une recrue pour la pièce, le prix et les losanges (v0.295).
+const OFFER_ROW: float = 20.0
+## État de la ligne du prix selon la cause de refus du modèle, dans son ordre de priorité (v0.295, maquette de Codex) :
+## limite d'exemplaires, puis or insuffisant ; toute autre cause (achats suspendus pendant la vague, emplacement à choisir, fenêtre ouverte) atténue tout.
+func _offer_state(error: String, modal: bool) -> String:
+	if modal: return "idle"
+	match error:
+		"": return "ready"
+		"Une seule unité héroïque par mission.","Deux exemplaires de ce type sont déjà déployés.": return "limit"
+		"Or insuffisant.": return "poor"
+	return "idle"
+
 ## Nom de recrue coupé en deux lignes au plus près du milieu quand il dépasse son bouton (v0.292).
 func _fit_caption(text: String, room: float, font_size: int) -> String:
 	var font: Font = buy_buttons[0].get_theme_font("font")
 	if font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x <= room: return text
 	var best: int = -1
 	for index in range(text.length()):
-		if text[index] == " " and (best < 0 or absi(index-text.length()/2) < absi(best-text.length()/2)): best = index
-	return text if best < 0 else text.left(best)+"\n"+text.substr(best+1)
+		if text[index] in [" ","-"] and (best < 0 or absi(index-text.length()/2) < absi(best-text.length()/2)): best = index
+	if best < 0: return text
+	# Un trait d'union reste en fin de première ligne (v0.295 : « Éclaireur-observateur » élargissait son bouton quand cinq recrues étaient proposées).
+	return text.left(best+1)+"\n"+text.substr(best+1) if text[best] == "-" else text.left(best)+"\n"+text.substr(best+1)
 
 func _combat_numbers_text() -> String:
 	var numbers: String = "Apparus : %d / %d\nÉliminés : %d · Passés : %d\nEn chemin : %d" % [model.spawned+model.extra_enemies,model.planned_enemies(),model.killed,model.escaped,model.enemies.size()]
@@ -2977,7 +3037,37 @@ func _combat_numbers_text() -> String:
 	for route in model.routes: entries.append(str(model.wave_arrivals_by_route.get(route.id,0)))
 	return numbers if entries.size() < 2 else numbers+"\nPassés par entrée : "+" / ".join(entries)
 
-## Une seule ligne (v0.291) : avant la vague, l'effectif se lit dans la prévision.
+## Libellé et valeur du compteur d'ennemis (v0.295) : rien avant la vague, les ennemis restants pendant le combat, puis les éliminés sur l'effectif prévu.
+func _combat_tally_parts() -> Array[String]:
+	if model.phase == "preparation": return []
+	if model.active: return ["Ennemis restants",str(maxi(0,model.planned_enemies()-model.killed-model.escaped))]
+	return ["Éliminés","%d / %d" % [model.killed,model.planned_enemies()]]
+
+const COUNTER_CENTERS: Array[int] = [34,74,104] # milieu des lignes forteresse, or et ennemis dans le panneau
+const COUNTER_ICONS: Array[String] = ["forteresse_24","or_24","ennemis_24"]
+const COUNTER_CAPTIONS: Array[String] = ["Forteresse","Or de combat",""]
+const COUNTER_CAPTION_COLORS: Array[Color] = [Color("d4d7bd"),Color("cdb47e"),Color("b8c9bc")]
+const COUNTER_SIZES: Array[int] = [21,16,16] # corps de référence des valeurs
+const COUNTER_RIGHT: float = 256.0 # bord droit de la jauge de la forteresse
+const COUNTER_GAP: float = 8.0 # écart minimal entre libellé et valeur
+
+## Valeur d'un compteur, alignée à droite ; sa zone couvre toute la ligne, comme le survol d'avant la v0.295.
+func _counter_value(parent: Control, row: int, color: Color) -> Label:
+	var value: Label = _label(parent,"",Vector2(22,COUNTER_CENTERS[row]-(15 if row == 0 else 12)),Vector2(COUNTER_RIGHT-22,30 if row == 0 else 24),COUNTER_SIZES[row],color)
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return value
+
+## Police de la valeur réduite si un nombre exceptionnel la rapprocherait trop de son libellé.
+func _fit_counter(row: int, value: Label) -> void:
+	var font: Font = value.get_theme_font("font")
+	var caption: Label = counter_captions[row]
+	var room: float = COUNTER_RIGHT-caption.position.x-font.get_string_size(caption.text,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x-COUNTER_GAP
+	var size: int = COUNTER_SIZES[row]
+	while size > 10 and font.get_string_size(value.text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x > room: size -= 1
+	if value.get_theme_font_size("font_size") != size: value.add_theme_font_size_override("font_size",size)
+
+## Une seule ligne (v0.291) : avant la vague, l'effectif se lit dans la prévision. Forme rédigée, pour les relevés de contrôle.
 func _combat_tally_text() -> String:
 	if model.phase == "preparation": return ""
 	return "Ennemis restants : %d" % maxi(0,model.planned_enemies()-model.killed-model.escaped) if model.active else "Éliminés : %d sur %d" % [model.killed,model.planned_enemies()]
@@ -3036,9 +3126,11 @@ func _update_interface() -> void:
 	fortress_bar.value = model.fortress_hp
 	var fortress_condition: int = MapView.fortress_condition(model.fortress_hp,model.max_hp)
 	fortress_fill.bg_color = Color("c58272") if fortress_condition >= 2 else Color("d0b874") if fortress_condition == 1 else Color("a1ba75")
-	hp_label.text = "FORTERESSE   %d / %d PV" % [model.fortress_hp,model.max_hp]
+	hp_label.text = "%d / %d PV" % [model.fortress_hp,model.max_hp]
+	_fit_counter(0,hp_label)
 	hp_label.add_theme_color_override("font_color",Color("ef9b89") if breach_remaining > 0.0 else Color("e2d5ad"))
-	gold_label.text = "OR DE COMBAT     %d" % model.gold
+	gold_label.text = str(model.gold)
+	_fit_counter(1,gold_label)
 	gold_label.tooltip_text = "Or temporaire de cette partie : recrutement, améliorations et ventes de défenseurs. Il est distinct des PO persistantes de votre faction."
 	gold_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	faction_panel.visible = choosing_faction
@@ -3073,7 +3165,11 @@ func _update_interface() -> void:
 	bonus_summary_button.text = "Bonus acquis · %d/%d" % [model.bonuses.size(),model.max_bonuses()]
 	bonus_summary_button.disabled = modal
 	_update_bonus_panel()
-	tally_label.text = _combat_tally_text()
+	var tally: Array[String] = _combat_tally_parts()
+	counter_captions[2].text = "" if tally.is_empty() else tally[0]
+	tally_label.text = "" if tally.is_empty() else tally[1]
+	counter_icons[2].visible = not tally.is_empty()
+	_fit_counter(2,tally_label)
 	numbers_label.text = _combat_numbers_text() if combat_numbers_visible else ""
 	tally_label.tooltip_text = "" if tally_label.text.is_empty() else "Les ennemis restants comprennent ceux sur la route et ceux qui ne sont pas encore apparus.\nLes ennemis ayant atteint la forteresse sont comptés pour cette vague."
 	tally_label.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -3104,21 +3200,23 @@ func _update_interface() -> void:
 		var margin: float = 44.0 if offers == 5 else 54.0
 		var width: float = 168.0 if offers == 5 else 211.5 if four else 278.0
 		if button.get_theme_stylebox("normal").content_margin_left != margin: # appelé à chaque image : ne rien invalider sans changement
-			for state in ["normal","hover","pressed","disabled"]: button.get_theme_stylebox(state).content_margin_left = margin
+			for state in ["normal","hover","pressed","disabled"]:
+				button.get_theme_stylebox(state).content_margin_left = margin
+				button.get_theme_stylebox(state).content_margin_bottom = OFFER_ROW # le nom au-dessus de la ligne du prix (v0.295)
+				button.get_theme_stylebox(state).content_margin_top = 0.0 # un nom sur deux lignes tient encore
 		var font_size: int = 12 if offers == 5 else 13 if four else 14
 		var caption: String = _fit_caption(str(offer.get("short_name",offer.name)),width-margin-6.0,font_size)
 		if caption.contains("\n"): font_size = 11
 		if button.get_theme_font_size("font_size") != font_size: button.add_theme_font_size_override("font_size",font_size)
-		button.text = "%s\n%d or" % [caption,model.purchase_cost(actual_type)]
+		button.text = caption
 		button.position = Vector2(24+type*(177.0 if offers == 5 else 221.5 if four else 294),92)
 		button.size = Vector2(width,52)
 		button.visible = not occupied
 		buy_portraits[type].position = Vector2(2 if offers == 5 else 5,4)
 		buy_portraits[type].size.x = 36 if offers == 5 else 42
 		Portraits.show_unit(buy_portraits[type],actual_type)
-		buy_copies[type].show_count(model.count_type(actual_type),limit)
-		buy_copies[type].position = Vector2(width-4-12*limit,36)
 		var purchase_error: String = model.purchase_error(selected, actual_type)
+		buy_offers[type].show_offer(Vector2(width,52),margin,model.purchase_cost(actual_type),model.count_type(actual_type),limit,_offer_state(purchase_error,modal),button.get_theme_font("font"),font_size)
 		button.tooltip_text = _recruit_tooltip(actual_type,purchase_error)
 		button.disabled = modal or not purchase_error.is_empty()
 		buy_portraits[type].faded = button.disabled
@@ -3151,7 +3249,7 @@ func _update_interface() -> void:
 		if not model.can_build(): sell_button.tooltip_text += "\nVente possible uniquement entre les vagues."
 	else:
 		title_label.text = "EMPLACEMENT LIBRE"
-		details_label.text = "Un défenseur par emplacement · Deux exemplaires maximum par type."
+		details_label.text = "Un défenseur par emplacement." # les losanges des recrues montrent leur limite (v0.295, maquette de Codex)
 	if selected >= 0 and not occupied and model.can_build() and not modal:
 		if recruit_options > 0:
 			hint_label.text = "Achat possible · Survolez une recrue pour voir sa portée." if recruit_options == 1 else "%d choix d’achat · Survolez une recrue pour voir sa portée." % recruit_options
@@ -3271,8 +3369,12 @@ func _synergy_tooltip(slot: int) -> String:
 	return "\n".join(descriptions)
 
 func _enemy_health_text(enemy: Dictionary) -> String:
-	if model.enemy_hp_percent == 100: return "PV : %d / %d" % [ceili(enemy.hp),ceili(enemy.max_hp)]
-	return "PV : %s / %s" % [_number(maxf(0,enemy.hp)),_number(enemy.max_hp)]
+	return "PV : "+_enemy_health_value(enemy)
+
+## PV restants sur PV maximum, entiers en campagne ordinaire, avec leurs décimales quand les PV ennemis sont modifiés.
+func _enemy_health_value(enemy: Dictionary) -> String:
+	if model.enemy_hp_percent == 100: return "%d / %d" % [ceili(enemy.hp),ceili(enemy.max_hp)]
+	return "%s / %s" % [_number(maxf(0,enemy.hp)),_number(enemy.max_hp)]
 
 func _number(value: float) -> String:
 	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ",")

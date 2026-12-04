@@ -48,7 +48,7 @@ func run_checks() -> void:
 		scene._update_interface()
 		data = Model.wave_forecast(number,scene.model.faction)
 		check(scene.forecast_data == data and scene.forecast_reward.text.contains(str(incomes[number-1])),"Panneau de la vague attendue et gain conditionnel")
-		check(scene.forecast_reward.text.begins_with("Si tous éliminés"),"Aucune récompense de vague garantie annoncée")
+		check(scene.forecast_reward.text.ends_with(" or si tous éliminés"),"Aucune récompense de vague garantie annoncée")
 		for index in range(4):
 			check(scene.forecast_rows[index].visible == (index < data.groups.size()),"Aucun groupe périmé visible après changement de vague")
 			if index < data.groups.size():
@@ -56,11 +56,11 @@ func run_checks() -> void:
 		check(scene.forecast_panel.position.y+scene.forecast_panel.size.y < 393 and (scene.forecast_note if scene.forecast_note.visible else scene.forecast_reward).get_rect().end.y <= scene.forecast_panel.size.y and scene.forecast_note.visible == (number == 1),"Quatre groupes et pied de carte visibles sans recouvrir la route")
 		check(snapshot(scene.model) == before,"Consulter la prévision ne change ni ressources ni calendrier ni générateur")
 	scene.model.fortress_hp = 20; scene._update_interface()
-	check(scene.forecast_names[0].text.contains("BOSS") and scene.forecast_details[0].text.contains("Défaite"),"Boss et danger d'arrivée visibles avant lancement")
+	check(scene.forecast_names[0].text.contains("BOSS") and scene.forecast_threats[0].text.contains("Défaite"),"Boss et danger d'arrivée visibles avant lancement")
 	check(scene.start_button.tooltip_text.contains(Model.Enemies.for_profile(7,scene.model.faction).name+" · ennemi unique") and not scene.start_button.tooltip_text.contains("intervalle 0 s"),"Le bouton de lancement nomme le boss adverse sans cadence nulle")
 	check(scene.forecast_rows[0].tooltip_text.contains("Ennemi unique") and scene.forecast_rows[0].tooltip_text.contains("0 s après le départ"),"L'ennemi unique n'annonce pas un intervalle nul trompeur")
 	scene.model.fortress_hp = 24; scene._update_interface()
-	check(not scene.forecast_details[0].text.contains("Défaite"),"Le danger est actualisé même si la vague en cache ne change pas")
+	check(not scene.forecast_threats[0].text.contains("Défaite"),"Le danger est actualisé même si la vague en cache ne change pas")
 	scene.model.wave = 8; scene.model.phase = "finished"; scene.autoplay_started = true; scene._process(1)
 	check(scene.forecast_wave == 9 and scene.start_button.text == "Vague 9 dans 29 s","Après vague 8 : prévision de vague 9 et décompte réel")
 	scene._process(1)
@@ -78,7 +78,7 @@ func run_checks() -> void:
 	scene.model.enemies.clear(); scene.model.wave = 9; scene.model.phase = "bonus"; scene.model.fortress_hp = 20; scene.model.max_hp = 20; scene.model.bonus_offer.assign([8,0,1]); scene._update_interface()
 	check(not scene.forecast_panel.visible,"Le choix roguelite reste prioritaire")
 	scene._choose_bonus(0)
-	check(scene.forecast_wave == 10 and scene.forecast_panel.visible and scene.countdown_remaining == 30 and not scene.forecast_details[0].text.contains("Défaite"),"Après Maçonnerie : prévision correcte avec délai complet et PV soignés")
+	check(scene.forecast_wave == 10 and scene.forecast_panel.visible and scene.countdown_remaining == 30 and not scene.forecast_threats[0].text.contains("Défaite"),"Après Maçonnerie : prévision correcte avec délai complet et PV soignés")
 	for phase in ["victory","defeat"]:
 		scene.model.phase = phase; scene._update_interface()
 		check(not scene.forecast_panel.visible,"Aucune prévision ni vague 11 après fin de partie")
