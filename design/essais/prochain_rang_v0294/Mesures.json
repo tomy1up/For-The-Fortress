@@ -1,0 +1,19 @@
+{
+	"aperçus": 100,
+	"fiches": 882,
+	"tailles": {
+		"11": 3,
+		"13": 2,
+		"14": 95
+	},
+	"états": {
+		"available": 82,
+		"blocked": 126,
+		"capped": 30,
+		"exclusive": 14,
+		"locked": 390,
+		"maximum": 94,
+		"prerequisite": 128,
+		"unfunded": 18
+	}
+}

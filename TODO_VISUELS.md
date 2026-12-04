@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **En-tête des talents** — Maquette v0.294 livrée pour avis le 4 décembre. Emblème, points à placer et XP jusqu’au prochain seuil. [Captures](design/Visuels_Entete_Talents.md)
+- [x] **Aperçu du prochain rang d’un talent** — Maquette v0.294 livrée pour avis le 4 décembre. Gains de rang, bénéficiaires et conditions d’investissement. [Captures](design/Visuels_Prochain_Rang_Talents.md)
+
+- [x] **En-tête des talents** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Emblème, points à placer et XP jusqu’au prochain seuil. [Captures](design/Visuels_Entete_Talents.md)
 
 - [x] **Nouveautés et récompense de l’encart héroïque** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Pictogrammes de nouveautés, portraits et progression de la récompense du chapitre 20. [Captures](design/Visuels_Nouveautes_Encart_Heroique.md)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Aperçu du prochain rang d’un talent (ouvert)
+
+Maquette v0.294 soumise au porteur. Bandeau de gains à partir de la prévision réelle, avec bénéficiaires, portraits et conditions conservés. [Captures et mesures](design/Visuels_Prochain_Rang_Talents.md)
+
 ### 2026-12-04 — En-tête des talents (ouvert)
 
-Maquette v0.294 soumise au porteur. Emblème, compteur de points et panneau d’XP, avec la progression de la jauge fondée sur le seuil courant. [Captures et réglages](design/Visuels_Entete_Talents.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `ddb37627`. Emblème, compteur de points et panneau d’XP, avec la progression de la jauge fondée sur le seuil courant. [Captures et réglages](design/Visuels_Entete_Talents.md)
 
 ### 2026-12-04 — Nouveautés et récompense de l’encart héroïque (ouvert)
 

@@ -1,6 +1,6 @@
 # En-tête des talents
 
-Maquette contrôlée sur la v0.294 et présentée le 4 décembre 2026 pour avis. L’emblème identifie la faction. Le compteur de gauche regroupe les points à placer et les points débloqués. À droite, le livre indique l’XP cumulée et l’XP qui reste avant le prochain point.
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. L’emblème identifie la faction. Le compteur de gauche regroupe les points à placer et les points débloqués. À droite, le livre indique l’XP cumulée et l’XP qui reste avant le prochain point.
 
 ![En-tête des talents avec points à placer](essais/entete_talents_v0294/Talents_proposition.png)
 
