@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 3 décembre 2026 — Codex
+## État au 4 décembre 2026 — Codex
 
-**3 décembre — Statistiques avant recrutement.** Maquette v0.294. Pastilles de statistiques et de prix pour les recrues avant achat. 288 fiches, 32 captures et 840 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Apercu_Recrutement.md)
+**4 décembre — PV, menace et butin des attaquants.** Maquette v0.294 dans la prévision et l’inspection. 440 prévisions, 1 197 groupes, 76 inspections, 28 captures et 143 428 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_PV_Ennemis.md)
+
+**3 décembre — Statistiques avant recrutement.** Maquette v0.294. Pastilles de statistiques et de prix pour les recrues avant achat. 288 fiches, 32 captures et 840 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Apercu_Recrutement.md)
 
 **3 décembre — Gains et contreparties avant amélioration.** Maquette v0.294. Pastilles et signes à l’aperçu d’un niveau et au choix de spécialisation. 236 présentations, 749 comparaisons, 18 captures et 719 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Apercu_Amelioration.md)
 

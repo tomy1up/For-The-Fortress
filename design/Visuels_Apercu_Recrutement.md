@@ -1,6 +1,6 @@
 # Statistiques avant recrutement
 
-Maquette du 3 décembre 2026 sur la v0.294, à valider avant branchement. Le survol d’une recrue montre les dégâts, l’intervalle entre deux attaques, la portée, les éventuels effets secondaires et le prix prévus à l’emplacement choisi. Les pictogrammes correspondent à ceux de la fiche du défenseur.
+Maquette du 3 décembre 2026 sur la v0.294, acceptée pour le prototype par le porteur le 4 décembre, à brancher. Le survol d’une recrue montre les dégâts, l’intervalle entre deux attaques, la portée, les éventuels effets secondaires et le prix prévus à l’emplacement choisi. Les pictogrammes correspondent à ceux de la fiche du défenseur.
 
 ![Avant-après de l’aperçu de recrutement](essais/apercu_recrutement_v0294/Recrutement_avant_apres.png)
 

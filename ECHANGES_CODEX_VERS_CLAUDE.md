@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — PV, menace et butin des attaquants (ouvert)
+
+Maquette v0.294 présentée au porteur. Cœur, tour et pile de pièces en prévision et au survol d’un ennemi. La mention Défaite reste sur la perte fatale. 440 prévisions et 76 inspections. [Branchement proposé](design/Visuels_PV_Ennemis.md)
+
 ### 2026-12-03 — Statistiques avant recrutement (ouvert)
 
-Maquette v0.294 présentée au porteur. Les pastilles 5A reprennent les valeurs de purchase_preview_stats, y compris les effets et le prix. La pièce barrée suit la cause de refus. 288 fiches et 32 captures. [Branchement proposé](design/Visuels_Apercu_Recrutement.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `4a646728`. Les pastilles 5A reprennent les valeurs de purchase_preview_stats, y compris les effets et le prix. La pièce barrée suit la cause de refus. 288 fiches et 32 captures. [Branchement proposé](design/Visuels_Apercu_Recrutement.md)
 
 ### 2026-12-03 — Gains et contreparties avant amélioration (ouvert)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Statistiques avant recrutement** — Maquette v0.294 livrée pour avis le 3 décembre. Pastilles de statistiques, effets et prix à l’emplacement envisagé. [Comparatif](design/Visuels_Apercu_Recrutement.md)
+- [x] **PV, menace et butin des attaquants** — Maquette v0.294 livrée pour avis le 4 décembre. Cœur, tour et pile de pièces dans la prévision et l’inspection. [Comparatif](design/Visuels_PV_Ennemis.md)
+
+- [x] **Statistiques avant recrutement** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Pastilles de statistiques, effets et prix à l’emplacement envisagé. [Comparatif](design/Visuels_Apercu_Recrutement.md)
 
 - [x] **Gains et contreparties avant amélioration** — Maquette v0.294 acceptée pour le prototype le 3 décembre, à brancher. Pastilles et signes dans les aperçus de niveau et de spécialisation. [Comparatif](design/Visuels_Apercu_Amelioration.md)
 
