@@ -1,6 +1,6 @@
 # Choix de faction
 
-Maquette présentée le 4 décembre 2026 pour avis, capturée dans la v0.294 à 1280 × 800. L’Alliance des Royaumes utilise l’écu couronné sur un fond bleu. La Horde des Cendres utilise son emblème sur un fond terre cuite. Les noms assurent l’identification en complément des couleurs.
+Maquette acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Elle a été capturée dans la v0.294 à 1280 × 800. L’Alliance des Royaumes utilise l’écu couronné sur un fond bleu. La Horde des Cendres utilise son emblème sur un fond terre cuite. Les noms assurent l’identification en complément des couleurs.
 
 ![Choix de faction proposé](essais/choix_faction_v0294/Choix_faction_proposition.png)
 

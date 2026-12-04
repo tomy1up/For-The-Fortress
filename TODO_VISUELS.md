@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Choix de faction** — Maquette v0.294 livrée pour avis le 4 décembre. Emblèmes existants et fonds de faction. [Captures](design/Visuels_Choix_Faction.md)
+- [x] **Progression au choix de faction** — Maquette v0.294 livrée pour avis le 4 décembre. Pictogrammes de PO, PV et talents, barre d’XP par faction. [Captures](design/Visuels_Progression_Faction.md)
+
+- [x] **Choix de faction** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Emblèmes existants et fonds de faction. [Captures](design/Visuels_Choix_Faction.md)
 
 - [x] **Compteurs du panneau de mission** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Pictogrammes de forteresse, d’or et d’ennemis, valeurs alignées. [Comparatif](design/Visuels_Compteurs_Mission.md)
 

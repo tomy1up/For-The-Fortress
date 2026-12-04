@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Progression au choix de faction (ouvert)
+
+Maquette v0.294 soumise au porteur. Pictogrammes de PO, PV, talents et XP, seuil et barre vers le prochain point. Cinq états vérifiés. [Captures et détails](design/Visuels_Progression_Faction.md)
+
 ### 2026-12-04 — Choix de faction (ouvert)
 
-Maquette v0.294 soumise au porteur. Les deux colonnes portent leurs couleurs et emblèmes existants, avec un contour de focus visible. Les parcours restent identiques. [Captures et détails](design/Visuels_Choix_Faction.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `56d60989`. Les deux colonnes portent leurs couleurs et emblèmes existants, avec un contour de focus visible. Les parcours restent identiques. [Captures et détails](design/Visuels_Choix_Faction.md)
 
 ### 2026-12-04 — Compteurs du panneau de mission (ouvert)
 
