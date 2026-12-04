@@ -1,6 +1,6 @@
 # PV, menace et butin des attaquants
 
-Maquette contrôlée sur la v0.294 et livrée le 4 décembre 2026 pour avis. Le cœur désigne les PV de l’ennemi, la tour les PV perdus par la forteresse si l’ennemi l’atteint, et la pile de pièces l’or de combat. Seule la perte fatale est mise en corail et accompagnée du mot « Défaite ».
+Maquette contrôlée sur la v0.294 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Le cœur désigne les PV de l’ennemi, la tour les PV perdus par la forteresse si l’ennemi l’atteint, et la pile de pièces l’or de combat. Seule la perte fatale est mise en corail et accompagnée du mot « Défaite ».
 
 ![Avant-après de la prévision et de l’inspection](essais/pv_ennemis_v0294/Ennemis_avant_apres.png)
 

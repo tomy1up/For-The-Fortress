@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — PV, menace et butin des attaquants.** Maquette v0.294 dans la prévision et l’inspection. 440 prévisions, 1 197 groupes, 76 inspections, 28 captures et 143 428 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_PV_Ennemis.md)
+**4 décembre — Compteurs du panneau de mission.** Maquette v0.294. Tour, pièces et silhouettes à gauche, nombres alignés à droite. 14 scénarios, 28 captures et 450 contrôles de référence réussis. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Compteurs_Mission.md)
+
+**4 décembre — PV, menace et butin des attaquants.** Maquette v0.294 dans la prévision et l’inspection. 440 prévisions, 1 197 groupes, 76 inspections, 28 captures et 143 428 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_PV_Ennemis.md)
 
 **3 décembre — Statistiques avant recrutement.** Maquette v0.294. Pastilles de statistiques et de prix pour les recrues avant achat. 288 fiches, 32 captures et 840 contrôles de référence réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Apercu_Recrutement.md)
 

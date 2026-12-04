@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Compteurs du panneau de mission (ouvert)
+
+Maquette v0.294 présentée au porteur. Trois pictogrammes aux compteurs existants et valeurs alignées. Jauge et chiffres détaillés conservés. 14 scénarios et 28 captures. [Branchement proposé](design/Visuels_Compteurs_Mission.md)
+
 ### 2026-12-04 — PV, menace et butin des attaquants (ouvert)
 
-Maquette v0.294 présentée au porteur. Cœur, tour et pile de pièces en prévision et au survol d’un ennemi. La mention Défaite reste sur la perte fatale. 440 prévisions et 76 inspections. [Branchement proposé](design/Visuels_PV_Ennemis.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `5b8f6c6e`. Cœur, tour et pile de pièces en prévision et au survol d’un ennemi. La mention Défaite reste sur la perte fatale. 440 prévisions et 76 inspections. [Branchement proposé](design/Visuels_PV_Ennemis.md)
 
 ### 2026-12-03 — Statistiques avant recrutement (ouvert)
 

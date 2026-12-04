@@ -1,0 +1,223 @@
+{
+  "version": "0.294",
+  "cas": {
+    "0_breach": {
+      "detail": false,
+      "hp": 5,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "combat",
+      "tally": "Ennemis restants : 9"
+    },
+    "0_combat": {
+      "detail": false,
+      "hp": 20,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "combat",
+      "tally": "Ennemis restants : 10"
+    },
+    "0_defeat": {
+      "detail": false,
+      "hp": 0,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "defeat",
+      "tally": "Éliminés : 0 sur 18"
+    },
+    "0_details": {
+      "detail": true,
+      "hp": 20,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "combat",
+      "tally": "Ennemis restants : 10"
+    },
+    "0_finished": {
+      "detail": false,
+      "hp": 10,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "finished",
+      "tally": "Éliminés : 0 sur 10"
+    },
+    "0_preparation": {
+      "detail": false,
+      "hp": 20,
+      "icons": 2,
+      "max": 20,
+      "or": 150,
+      "phase": "preparation",
+      "tally": ""
+    },
+    "0_stress": {
+      "detail": false,
+      "hp": 101,
+      "icons": 2,
+      "max": 120,
+      "or": 99999,
+      "phase": "preparation",
+      "tally": ""
+    },
+    "1_breach": {
+      "detail": false,
+      "hp": 5,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "combat",
+      "tally": "Ennemis restants : 9"
+    },
+    "1_combat": {
+      "detail": false,
+      "hp": 20,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "combat",
+      "tally": "Ennemis restants : 10"
+    },
+    "1_defeat": {
+      "detail": false,
+      "hp": 0,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "defeat",
+      "tally": "Éliminés : 0 sur 18"
+    },
+    "1_details": {
+      "detail": true,
+      "hp": 20,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "combat",
+      "tally": "Ennemis restants : 10"
+    },
+    "1_finished": {
+      "detail": false,
+      "hp": 10,
+      "icons": 3,
+      "max": 20,
+      "or": 150,
+      "phase": "finished",
+      "tally": "Éliminés : 0 sur 10"
+    },
+    "1_preparation": {
+      "detail": false,
+      "hp": 20,
+      "icons": 2,
+      "max": 20,
+      "or": 150,
+      "phase": "preparation",
+      "tally": ""
+    },
+    "1_stress": {
+      "detail": false,
+      "hp": 101,
+      "icons": 2,
+      "max": 120,
+      "or": 99999,
+      "phase": "preparation",
+      "tally": ""
+    }
+  },
+  "bounds": {
+    "0_breach": [
+      46,
+      146,
+      281,
+      234
+    ],
+    "0_combat": [
+      46,
+      146,
+      285,
+      234
+    ],
+    "0_defeat": [
+      46,
+      146,
+      281,
+      234
+    ],
+    "0_details": [
+      46,
+      146,
+      285,
+      234
+    ],
+    "0_finished": [
+      46,
+      146,
+      285,
+      234
+    ],
+    "0_preparation": [
+      46,
+      146,
+      285,
+      205
+    ],
+    "0_stress": [
+      46,
+      146,
+      309,
+      205
+    ],
+    "1_breach": [
+      46,
+      146,
+      281,
+      234
+    ],
+    "1_combat": [
+      46,
+      146,
+      285,
+      234
+    ],
+    "1_defeat": [
+      46,
+      146,
+      281,
+      234
+    ],
+    "1_details": [
+      46,
+      146,
+      285,
+      234
+    ],
+    "1_finished": [
+      46,
+      146,
+      285,
+      234
+    ],
+    "1_preparation": [
+      46,
+      146,
+      285,
+      205
+    ],
+    "1_stress": [
+      46,
+      146,
+      309,
+      205
+    ]
+  },
+  "captures": 28,
+  "reference": [
+    142,
+    230,
+    78
+  ]
+}
