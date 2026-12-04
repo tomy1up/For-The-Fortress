@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Protection de la Gardienne dans la fiche d’inspection.** Maquette v0.295 du bouclier, du transfert et du nombre de voisins protégés. 16 captures et 735 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Protection_Fiche_Ennemi.md)
+**4 décembre — Régénération de Gueule-de-Vase dans la fiche d’inspection.** Maquette v0.295 des états au sec, en cours de soin et à pleine vie dans l’eau. 20 captures et 353 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Gueule_Regeneration_Inspection.md)
+
+**4 décembre — Protection de la Gardienne dans la fiche d’inspection.** Maquette v0.295 du bouclier, du transfert et du nombre de voisins protégés. 16 captures et 735 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Protection_Fiche_Ennemi.md)
 
 **4 décembre — Traits des champions dans la fiche d’inspection.** Maquette v0.295 avec pictogrammes de traits et repère de malédiction. 16 captures, 132 mises en page et 278 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Traits_Inspection.md)
 
