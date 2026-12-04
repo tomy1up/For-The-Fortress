@@ -1,6 +1,6 @@
 # Traits des champions dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher.
 
 ![Fiches avant et après à taille de jeu](essais/traits_inspection_v0295/Traits_avant_apres.png)
 

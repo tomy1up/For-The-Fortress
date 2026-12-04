@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Protection de la Gardienne dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Le bouclier de la fiche rappelle celui du plateau. Les voisines et voisins protégés sont comptés sur la fiche de la Gardienne. [Réglages et captures](design/Visuels_Protection_Fiche_Ennemi.md)
+
 ### 2026-12-04 — Traits des champions dans la fiche d’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Les pictogrammes des traits repris du plateau sont associés à leur libellé et la malédiction a son propre repère. [Réglages et captures](design/Visuels_Traits_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b3ad0fbd`. Les pictogrammes des traits repris du plateau sont associés à leur libellé et la malédiction a son propre repère. [Réglages et captures](design/Visuels_Traits_Inspection.md)
 
 ### 2026-12-04 — Affixe et rappel dans l’en-tête de mission (ouvert)
 
