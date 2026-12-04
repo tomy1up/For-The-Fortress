@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Affixe et rappel dans l’en-tête de mission.** Maquette v0.295 de deux cadres et du sceau sur le rappel annulé. 20 captures et 7 665 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Affixes_Entete_Mission.md)
+**4 décembre — Traits des champions dans la fiche d’inspection.** Maquette v0.295 avec pictogrammes de traits et repère de malédiction. 16 captures, 132 mises en page et 278 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Traits_Inspection.md)
+
+**4 décembre — Affixe et rappel dans l’en-tête de mission.** Maquette v0.295 de deux cadres et du sceau sur le rappel annulé. 20 captures et 7 665 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Affixes_Entete_Mission.md)
 
 **4 décembre — Totaux de fin de mission.** Maquette v0.295 du bandeau sous le plateau. 16 captures et 346 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Totaux_Fin_Mission.md)
 

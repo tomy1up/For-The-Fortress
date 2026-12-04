@@ -1,6 +1,6 @@
 # Affixe du biome et rappel héroïque en mission
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher.
 
 ![Comparatif de l’en-tête à taille de jeu](essais/affixes_entete_v0295/Affixes_avant_apres.png)
 

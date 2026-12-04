@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Traits des champions dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Les pictogrammes des traits repris du plateau sont associés à leur libellé et la malédiction a son propre repère. [Réglages et captures](design/Visuels_Traits_Inspection.md)
+
 ### 2026-12-04 — Affixe et rappel dans l’en-tête de mission (ouvert)
 
-Maquette v0.295 soumise au porteur. Deux cadres séparent l’affixe de la mission et le rappel. Le sceau indique lequel est annulé. [Réglages et captures](design/Visuels_Affixes_Entete_Mission.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `f55e3c03`. Deux cadres séparent l’affixe de la mission et le rappel. Le sceau indique lequel est annulé. [Réglages et captures](design/Visuels_Affixes_Entete_Mission.md)
 
 ### 2026-12-04 — Totaux de fin de mission (ouvert)
 
