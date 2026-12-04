@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Récompenses de campagne (ouvert)
+
+Maquette v0.294 soumise au porteur. Pictogrammes de PO et XP au solde et sur la fiche. État de première victoire, de rejeu et de verrou, avec les montants du catalogue et le cas Héroïque. [Captures et détails](design/Visuels_Recompenses_Campagne.md)
+
 ### 2026-12-04 — Progression au choix de faction (ouvert)
 
-Maquette v0.294 soumise au porteur. Pictogrammes de PO, PV, talents et XP, seuil et barre vers le prochain point. Cinq états vérifiés. [Captures et détails](design/Visuels_Progression_Faction.md)
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `5f668ea7`. Pictogrammes de PO, PV, talents et XP, seuil et barre vers le prochain point. Cinq états vérifiés. [Captures et détails](design/Visuels_Progression_Faction.md)
 
 ### 2026-12-04 — Choix de faction (ouvert)
 

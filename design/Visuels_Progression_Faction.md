@@ -1,6 +1,6 @@
 # Progression au choix de faction
 
-Maquette de la v0.294 présentée le 4 décembre 2026 pour avis. Sous les portraits, la bourse repère les PO permanentes, la tour les PV de départ, et les nœuds violets les talents. Le livre accompagne l’XP cumulée et son prochain seuil. Les valeurs sont propres à chaque faction.
+Maquette de la v0.294 acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Sous les portraits, la bourse repère les PO permanentes, la tour les PV de départ, et les nœuds violets les talents. Le livre accompagne l’XP cumulée et son prochain seuil. Les valeurs sont propres à chaque faction.
 
 ![Progression avec deux factions à des stades différents](essais/progression_faction_v0294/Progression_faction_proposition.png)
 
