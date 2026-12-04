@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Compte à rebours de l’annonce de vague** — Maquette v0.295 livrée pour avis le 4 décembre. Cartouche de secondes séparé du nom de la vague. [Comparatif](design/Visuels_Decompte_Vague.md)
+- [x] **Décompte suspendu entre deux vagues** — Maquette v0.295 livrée pour avis le 4 décembre. Repère de pause sur les fenêtres de spécialisation et de bonus. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
+
+- [x] **Compte à rebours de l’annonce de vague** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Cartouche de secondes séparé du nom de la vague. [Comparatif](design/Visuels_Decompte_Vague.md)
 
 - [x] **Bandeau du boss** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Cœur, tour et badge de défaite conditionnel. [Comparatif](design/Visuels_Bandeau_Boss.md)
 

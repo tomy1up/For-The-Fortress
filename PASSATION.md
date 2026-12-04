@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Compte à rebours de l’annonce de vague.** Maquette v0.295 avec cartouche de secondes à droite. 90 états et 78 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Decompte_Vague.md)
+**4 décembre — Décompte suspendu entre deux vagues.** Maquette v0.295 des fenêtres de spécialisation et de bonus acquis. 20 captures et 183 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
+
+**4 décembre — Compte à rebours de l’annonce de vague.** Maquette v0.295 avec cartouche de secondes à droite. 90 états et 78 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Decompte_Vague.md)
 
 **4 décembre — Bandeau du boss.** Maquette v0.295 des PV, dégâts de passage et badge de défaite. Quatre essais en jeu et 250 contrôles ciblés réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Bandeau_Boss.md)
 

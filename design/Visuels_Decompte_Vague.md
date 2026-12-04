@@ -1,6 +1,6 @@
 # Compte à rebours de l’annonce de vague
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis. Le bandeau sépare le nom de la vague et les secondes avant le départ. La finale conserve le crâne et le nom du boss. Le cartouche de secondes disparaît lorsque la vague démarre.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher. Le bandeau sépare le nom de la vague et les secondes avant le départ. La finale conserve le crâne et le nom du boss. Le cartouche de secondes disparaît lorsque la vague démarre.
 
 ![Compte à rebours et départ](essais/decompte_vague_v0295/Annonce_comparatif.png)
 
