@@ -1,6 +1,6 @@
 # Dégagement des repères de case
 
-Affinage de la maquette des touches acceptée le 2 décembre, présenté le 4 décembre 2026 pour avis. Un cartouche déjà dégagé garde sa place. Si son numéro empiète encore sur un défenseur, un socle voisin ou la forteresse, on cherche une place autour du même losange. Le trait reste court et relié à la case d’origine.
+Affinage de la maquette des touches acceptée le 2 décembre, accepté pour le prototype par le porteur le 4 décembre 2026, à brancher. Un cartouche déjà dégagé garde sa place. Si son numéro empiète encore sur un défenseur, un socle voisin ou la forteresse, on cherche une place autour du même losange. Le trait reste court et relié à la case d’origine.
 
 ![Comparaison des repères à taille de jeu](essais/touches_degagement_v0294/Touches_degagement_comparatif.png)
 

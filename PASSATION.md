@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Dégagement des repères de case.** Maquette v0.294 affinant la version validée le 2 décembre. Sur 9 600 placements, 139 contacts de moins avec un défenseur et 302 contacts de moins avec la zone de protection de la forteresse. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Degagement_Repères_Clavier.md)
+**4 décembre — Fiches de l’écran Rencontres.** Maquette v0.294 des PV, dégâts de passage et effectifs avec défilement des vues denses. 94 vues tronquées par la grille actuelle sur 8 800 vues analysées. 6 153 contrôles de référence réussis. Présentée au porteur avant branchement. [Captures](design/Visuels_Fiches_Rencontres.md)
+
+**4 décembre — Dégagement des repères de case.** Maquette v0.294 affinant la version validée le 2 décembre. Sur 9 600 placements, 139 contacts de moins avec un défenseur et 302 contacts de moins avec la zone de protection de la forteresse. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Degagement_Reperes_Clavier.md)
 
 **4 décembre — Confirmation de réinitialisation des talents.** Maquette v0.294 des points avant et après, avec l’emblème de la faction. Quatre essais en jeu et 284 contrôles ciblés réussis. Acceptée pour le prototype par le porteur, à brancher. [Captures](design/Visuels_Confirmation_Talents.md)
 

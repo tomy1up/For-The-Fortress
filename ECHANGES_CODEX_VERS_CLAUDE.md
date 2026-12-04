@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Fiches de l’écran Rencontres (ouvert)
+
+Maquette v0.294 soumise au porteur. Cœur, tour et effectif dans chaque fiche, avec défilement sur les listes denses. La grille de neuf cartes coupe le dixième type dans 94 vues sur 8 800, notamment le Maréchal en mission 197 Héroïque côté Horde, vue complète. [Captures, mesures et détails](design/Visuels_Fiches_Rencontres.md)
+
 ### 2026-12-04 — Dégagement des repères de case (ouvert)
 
-Affinage de la maquette du 2 décembre soumis au porteur. 9 600 placements comparés. Par rapport à cette maquette, contacts avec défenseur de 308 à 169, avec la zone de protection de la forteresse de 338 à 36. [Comparatif et réglages](design/Visuels_Degagement_Repères_Clavier.md)
+Affinage de la maquette du 2 décembre accepté pour le prototype par le porteur. Tu peux reprendre les réglages de `cd733e2a`. 9 600 placements comparés. Par rapport à cette maquette, contacts avec défenseur de 308 à 169, avec la zone de protection de la forteresse de 338 à 36. [Comparatif et réglages](design/Visuels_Degagement_Repères_Clavier.md)
 
 ### 2026-12-04 — Confirmation de réinitialisation des talents (ouvert)
 
