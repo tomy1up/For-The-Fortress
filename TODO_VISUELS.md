@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Bouclier restant dans la fiche d’inspection** — Maquette v0.295 livrée pour avis le 4 décembre. [Comparatif](design/Visuels_Bouclier_Inspection.md)
+- [x] **Effets temporaires dans la fiche d’inspection** — Maquette v0.295 livrée pour avis le 4 décembre. [Comparatif](design/Visuels_Effets_Temporaires_Inspection.md)
+
+- [x] **Bouclier restant dans la fiche d’inspection** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. [Comparatif](design/Visuels_Bouclier_Inspection.md)
 
 - [x] **Relève des ennemis dans la fiche d’inspection** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. [Comparatif](design/Visuels_Releve_Inspection.md)
 

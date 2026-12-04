@@ -1,6 +1,6 @@
 # Bouclier restant dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 4 décembre 2026, à brancher.
 
 ![Bouclier du Cor d’alarme, puis bouclier de champion entamé et brisé](essais/bouclier_fiche_v0295/Bouclier_avant_apres.png)
 

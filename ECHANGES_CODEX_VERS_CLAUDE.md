@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-04 — Effets temporaires dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Quatre effets temporaires sont repris avec leur durée restante, au moment où les repères apparaissent sur le plateau. [Réglages et captures](design/Visuels_Effets_Temporaires_Inspection.md)
+
 ### 2026-12-04 — Bouclier restant dans la fiche d’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Réserve et jauge du bouclier, pour le trait de champion et pour le Cor d’alarme. [Réglages et captures](design/Visuels_Bouclier_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d100ac1f`. Réserve et jauge du bouclier, pour le trait de champion et pour le Cor d’alarme. [Réglages et captures](design/Visuels_Bouclier_Inspection.md)
 
 ### 2026-12-04 — Relève des ennemis dans la fiche d’inspection (ouvert)
 

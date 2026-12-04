@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 4 décembre 2026 — Codex
 
-**4 décembre — Bouclier restant dans la fiche d’inspection.** Maquette v0.295 avec jauge et indication de rupture. 24 captures et 1 482 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Bouclier_Inspection.md)
+**4 décembre — Effets temporaires dans la fiche d’inspection.** Maquette v0.295 du ralentissement, de la marque, du pillage et de la volatilité. 20 captures et 381 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Effets_Temporaires_Inspection.md)
+
+**4 décembre — Bouclier restant dans la fiche d’inspection.** Maquette v0.295 avec jauge et indication de rupture. 24 captures et 1 482 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Bouclier_Inspection.md)
 
 **4 décembre — Relève des ennemis dans la fiche d’inspection.** Maquette v0.295 du Revenant et du champion avant et après la relève. 24 captures, 44 mises en page supplémentaires et 236 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Releve_Inspection.md)
 
