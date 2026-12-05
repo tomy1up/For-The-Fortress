@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Chausse-trappes et Temps suspendu dans le détail des offres (ouvert)
+
+Maquette v0.300 en attente d’avis. Les fiches R-40 et R-60 montrent les durées sur la même échelle. R-60 affiche séparément l’allongement des ralentissements propres aux défenseurs. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
+
 ### 2026-12-05 — Bonus de composition dans le détail des offres (ouvert)
 
-Maquette v0.299 en attente d’avis. R-28, H-08 et H-09 montrent les portraits regroupés par type, famille ou unité et le gain de dégâts de la composition actuelle. [Comparatif](design/Visuels_Composition_Fiches_Offres_v0299.md)
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `743c0097`. R-28, H-08 et H-09 montrent les portraits regroupés par type, famille ou unité et le gain de dégâts de la composition actuelle. [Comparatif](design/Visuels_Composition_Fiches_Offres_v0299.md)
 
 ### 2026-12-05 — Formation serrée et Francs-tireurs dans le détail des offres (ouvert)
 

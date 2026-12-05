@@ -1,6 +1,6 @@
 # Bonus de composition dans le détail des offres
 
-Maquette contrôlée sur le Gué en v0.299, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.299, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Comparaison des trois bonus pour une même défense](essais/bonus_composition_offre_v0299/Bonus_composition_Comparatif.png)
 
