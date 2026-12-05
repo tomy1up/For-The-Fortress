@@ -1,6 +1,6 @@
 # Intérêts de fin de vague sous le compteur d’or
 
-Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.295, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Gain d’intérêts auprès du solde d’or de combat](essais/interets_v0295/Interets.gif)
 

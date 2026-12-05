@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Forge ardente (ouvert)
+
+Maquette v0.295 en attente d’avis. Anneau cuivré sur le badge du défenseur promu par H-03, dans sa passe de profondeur. [Réglages et aperçu](design/Visuels_Forge_Ardente.md)
+
 ### 2026-12-05 — Intérêts de fin de vague (ouvert)
 
-Maquette v0.295 en attente d’avis. Une pastille affiche le versement R-43 auprès du solde d’or de combat, y compris au plafond. [Réglages et aperçu](design/Visuels_Interets_Fin_Vague.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `9da4013a`. Une pastille affiche le versement R-43 auprès du solde d’or de combat, y compris au plafond. [Réglages et aperçu](design/Visuels_Interets_Fin_Vague.md)
 
 ### 2026-12-05 — Réparations de la forteresse (ouvert)
 
