@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Exécution dans le détail de l’offre.** Maquette v0.299 du seuil de PV et de ses exceptions, quatre captures et 22 cas moteur. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Execution_Fiche_Offre_v0299.md)
+**5 décembre — Frénésie sanguinaire dans le détail de l’offre.** Maquette v0.299 de la progression et du plafond, 24 captures et douze choix vérifiés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Frenesie_Fiche_Offre_v0299.md)
+
+**5 décembre — Exécution dans le détail de l’offre.** Maquette v0.299 du seuil de PV et de ses exceptions, quatre captures et 22 cas moteur. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Execution_Fiche_Offre_v0299.md)
 
 **5 décembre — Champions et boss dans le détail des offres.** Maquette v0.299 des bonus héroïques de champions, seize captures et 48 cas moteur. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Champions_Fiches_Offres_v0299.md)
 

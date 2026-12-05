@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Exécution dans le détail de l’offre** — Maquette v0.299 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Execution_Fiche_Offre_v0299.md)
+- [x] **Frénésie sanguinaire dans le détail de l’offre** — Maquette v0.299 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Frenesie_Fiche_Offre_v0299.md)
+
+- [x] **Exécution dans le détail de l’offre** — Maquette v0.299 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Execution_Fiche_Offre_v0299.md)
 
 - [x] **Champions et boss dans le détail des offres** — Maquette v0.299 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Champions_Fiches_Offres_v0299.md)
 
