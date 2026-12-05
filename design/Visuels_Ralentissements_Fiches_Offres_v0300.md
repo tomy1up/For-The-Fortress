@@ -1,6 +1,6 @@
 # Chausse-trappes et Temps suspendu dans le détail des offres
 
-Maquette contrôlée sur le Gué en v0.300, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.300, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Comparaison des durées au premier tir direct](essais/bonus_ralentissement_offre_v0300/Ralentissements_Comparatif.png)
 

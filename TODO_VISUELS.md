@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Chausse-trappes et Temps suspendu dans le détail des offres** — Maquette v0.300 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
+- [x] **Hiver éternel dans le détail de l’offre** — Maquette v0.300 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
+
+- [x] **Chausse-trappes et Temps suspendu dans le détail des offres** — Maquette v0.300 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
 
 - [x] **Bonus de composition dans le détail des offres** — Maquette v0.299 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Composition_Fiches_Offres_v0299.md)
 

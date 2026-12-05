@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Chausse-trappes et Temps suspendu dans le détail des offres.** Maquette v0.300 des durées, huit captures et quatre choix vérifiés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
+**5 décembre — Hiver éternel dans le détail de l’offre.** Maquette v0.300 des distances et du cumul, huit captures et 28 distances vérifiées. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
+
+**5 décembre — Chausse-trappes et Temps suspendu dans le détail des offres.** Maquette v0.300 des durées, huit captures et quatre choix vérifiés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
 
 **5 décembre — Bonus de composition dans le détail des offres.** Maquette v0.299 pour Armée variée, Doctrine unique et Supériorité numérique, 44 captures et 22 choix vérifiés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Composition_Fiches_Offres_v0299.md)
 

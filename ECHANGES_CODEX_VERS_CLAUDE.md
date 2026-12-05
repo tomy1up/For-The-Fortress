@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Hiver éternel dans le détail de l’offre (ouvert)
+
+Maquette v0.300 en attente d’avis. H-05 compare la vitesse de base, Hiver éternel à l’entrée et le cumul avec un ralentissement temporaire. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
+
 ### 2026-12-05 — Chausse-trappes et Temps suspendu dans le détail des offres (ouvert)
 
-Maquette v0.300 en attente d’avis. Les fiches R-40 et R-60 montrent les durées sur la même échelle. R-60 affiche séparément l’allongement des ralentissements propres aux défenseurs. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
+Maquette v0.300 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `993e260c`. Les fiches R-40 et R-60 montrent les durées sur la même échelle. R-60 affiche séparément l’allongement des ralentissements propres aux défenseurs. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
 
 ### 2026-12-05 — Bonus de composition dans le détail des offres (ouvert)
 
