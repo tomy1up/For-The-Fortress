@@ -1634,13 +1634,84 @@ func open_synergy_slots() -> Array:
 ## Maillon cyan à plat sur la case : deux anneaux de 4 px de rayon, décalés.
 const OPEN_SLOT_COLOR := Color("8bd5e6")
 ## Liseré du losange (v0.293, dessin 3d0ff098 de Codex, accepté par le porteur le 1er décembre 2026) : il reste visible quand un défenseur cache le maillon.
-func _draw_open_synergy_slot(center: Vector2, diamond: PackedVector2Array) -> void:
+## Maillon décalé (v0.296, maquette de Codex acceptée par le porteur le 2 décembre 2026) : `spot` est le centre du maillon, celui de la case s'il n'est pas déplacé.
+func _draw_open_synergy_slot(center: Vector2, diamond: PackedVector2Array, spot: Vector2) -> void:
 	var rim: PackedVector2Array = diamond.duplicate();rim.append(diamond[0])
 	draw_polyline(rim,SYNERGY_INK,4.0,true)
 	draw_polyline(rim,OPEN_SLOT_COLOR,2.0,true)
-	for offset in [Vector2(-3.5,1.0),Vector2(3.5,-1.0)]:
-		draw_circle(center+offset,4.0,SYNERGY_INK,true,-1,true)
-		draw_circle(center+offset,4.0,OPEN_SLOT_COLOR,false,1.2,true)
+	if spot == center:
+		for offset in [Vector2(-3.5,1.0),Vector2(3.5,-1.0)]:
+			draw_circle(center+offset,4.0,SYNERGY_INK,true,-1,true)
+			draw_circle(center+offset,4.0,OPEN_SLOT_COLOR,false,1.2,true)
+		return
+	var line: Array = link_line(center,spot)
+	draw_line(line[0],line[1],SYNERGY_INK,3.8,true)
+	draw_line(line[0],line[1],OPEN_SLOT_COLOR,1.4,true)
+	var ellipse := PackedVector2Array()
+	for step in range(24): ellipse.append(spot+Vector2(cos(TAU*step/24.0)*LINK_SPOT.x*0.5,sin(TAU*step/24.0)*LINK_SPOT.y*0.5))
+	draw_colored_polygon(ellipse,SYNERGY_INK)
+	for offset in [Vector2(-2.8,0.8),Vector2(2.8,-0.8)]: draw_circle(spot+offset,3.15,OPEN_SLOT_COLOR,false,1.2,true)
+
+## Places essayées pour un maillon décalé, par rapport au centre de la case, dans l'ordre de la maquette ; réserve de 18 × 12 px entièrement sur le plateau.
+const LINK_SHIFTS: Array[Vector2] = [Vector2(-24,-15),Vector2(24,-15),Vector2(-32,0),Vector2(32,0),Vector2(-24,17),Vector2(24,17),Vector2(0,-24),Vector2(0,24),
+	Vector2(-37,-12),Vector2(37,-12),Vector2(-37,12),Vector2(37,12),Vector2(-30,-25),Vector2(30,-25),Vector2(-46,0),Vector2(46,0),Vector2(-30,25),Vector2(30,25),Vector2(0,-37),Vector2(0,37)]
+const LINK_SPOT := Vector2(18,12)
+const LINK_SIDE_SAMPLES := 30 # un point par pixel environ sur chaque côté du losange
+const LINK_VISIBLE_RUN := 12 # points visibles consécutifs qui suffisent à lire le liseré
+const LINK_NEAR := 2.0 # longueur du trait vérifiée libre au bord du maillon (relevé : 250 places sur 252 cas, comme la maquette)
+
+## Trait d'un maillon décalé : du bord du losange au bord de l'ellipse du maillon.
+static func link_line(center: Vector2, spot: Vector2) -> Array:
+	var direction: Vector2 = (spot-center).normalized()
+	var radius: float = 1.0/sqrt(pow(direction.x/(LINK_SPOT.x*0.5),2)+pow(direction.y/(LINK_SPOT.y*0.5),2))
+	return [center+diamond_edge(spot-center),spot-direction*radius]
+
+## Point caché par un défenseur au repos ou par le contour estimé de la forteresse.
+static func link_hidden(point: Vector2, obstacles: Dictionary) -> bool:
+	if obstacles.bodies.any(func(body: Rect2) -> bool: return body.has_point(point)): return true
+	for shape in FORTRESS_OUTLINE:
+		if Geometry2D.is_point_in_polygon(point-obstacles.castle,PackedVector2Array(shape)): return true
+	return false
+
+## Plus longue suite de points visibles sur un côté du losange.
+static func longest_visible_run(from: Vector2, to: Vector2, obstacles: Dictionary) -> int:
+	var run: int = 0;var best: int = 0
+	for sample in range(LINK_SIDE_SAMPLES):
+		if link_hidden(from.lerp(to,(sample+0.5)/LINK_SIDE_SAMPLES),obstacles): run = 0
+		else: run += 1;best = maxi(best,run)
+	return best
+
+func _board_outline() -> PackedVector2Array:
+	var board: Vector2i = model.map_definition.size if model != null else Model.Maps.valley().size
+	var outline := PackedVector2Array()
+	for corner in [Vector2.ZERO,Vector2(board.x,0),Vector2(board.x,board.y),Vector2(0,board.y)]: outline.append(project(corner))
+	return outline
+
+## Centre du maillon de chaque case compatible. Il quitte la case quand son centre est caché et qu'aucun côté du losange ne garde douze points visibles d'affilée :
+## première place de `LINK_SHIFTS` dont la réserve tient sur le plateau sans toucher d'autre losange, de défenseur, de maillon déjà déplacé ni la forteresse,
+## et dont le trait reste libre près du maillon. Sans place, le maillon reste au centre. Les positions ne dépendent que des rectangles de repos : elles ne bougent pas avec les poses.
+func open_link_spots(open_slots: Array) -> Dictionary:
+	var spots: Dictionary = {}
+	if open_slots.is_empty(): return spots
+	var obstacles: Dictionary = marker_obstacles()
+	var board: PackedVector2Array = _board_outline()
+	var placed: Array[Rect2] = []
+	for slot in open_slots:
+		var center: Vector2 = project(_map_slots()[slot]);spots[slot] = center
+		if not link_hidden(center,obstacles): continue
+		var diamond: PackedVector2Array = slot_diamond(center)
+		if range(4).any(func(side: int) -> bool: return longest_visible_run(diamond[side],diamond[(side+1)%4],obstacles) >= LINK_VISIBLE_RUN): continue
+		for offset in LINK_SHIFTS:
+			var spot: Vector2 = center+offset;var box := Rect2(spot-LINK_SPOT*0.5,LINK_SPOT)
+			if not Array(box_polygon(box)).all(func(corner: Vector2) -> bool: return Geometry2D.is_point_in_polygon(corner,board)): continue
+			if range(obstacles.diamonds.size()).any(func(other: int) -> bool: return other != slot and box_touches_shape(box,obstacles.diamonds[other])): continue
+			if obstacles.bodies.any(func(body: Rect2) -> bool: return body.intersects(box)) or placed.any(func(other: Rect2) -> bool: return other.intersects(box)): continue
+			if FORTRESS_OUTLINE.any(func(shape: Array) -> bool: return box_touches_shape(Rect2(box.position-obstacles.castle,box.size),PackedVector2Array(shape))): continue
+			var line: Array = link_line(center,spot);var length: float = line[0].distance_to(line[1])
+			if range(int(LINK_NEAR)+1).any(func(step: int) -> bool: return link_hidden(line[1].move_toward(line[0],minf(float(step),length)),obstacles)): continue
+			spots[slot] = spot;placed.append(box)
+			break
+	return spots
 
 ## Lien de synergie (v0.280, dessin de Codex validé) : filet sombre sous un trait plein (actif) ou en tirets (prévu), losange au milieu, disque cerclé chez le partenaire.
 func _draw_synergy_link(start: Vector2, finish: Vector2, color: Color, planned: bool) -> void:
@@ -1692,8 +1763,17 @@ const KEYCAP_CUT := 2.0
 const KEYCAP_FILLS: Array[Color] = [Color("22372f"),Color("423822")] # autre case, case sélectionnée
 const KEYCAP_EDGES: Array[Color] = [Color("8eb1a6"),SLOT_ACCENT]
 const KEYCAP_DIGITS: Array[Color] = [Color("e0e7db"),SLOT_ACCENT]
-## Places essayées, dans l'ordre : sous la pointe basse, à droite, à gauche. Chacune avec la pointe du losange qu'elle rejoint et le bord du cartouche où arrive le trait.
-const KEYCAP_PLACES: Array = [[Vector2(0,23),Vector2(0,13),Vector2(0,-8)],[Vector2(36,0),Vector2(26,0),Vector2(-9,0)],[Vector2(-36,0),Vector2(-26,0),Vector2(9,0)]]
+## Places essayées, dans l'ordre : sous la pointe basse, à droite, à gauche (v0.293), puis en bas à droite et en bas à gauche (v0.296, maquette de Codex acceptée
+## par le porteur le 2 décembre 2026). Chacune avec la pointe du losange qu'elle rejoint et le bord du cartouche où arrive le trait.
+const KEYCAP_PLACES: Array = [[Vector2(0,23),Vector2(0,13),Vector2(0,-8)],[Vector2(36,0),Vector2(26,0),Vector2(-9,0)],[Vector2(-36,0),Vector2(-26,0),Vector2(9,0)],
+	[Vector2(26,22),Vector2(13,6.5),Vector2(-4,-8)],[Vector2(-26,22),Vector2(-13,6.5),Vector2(4,-8)]]
+const KEYCAP_USUAL := 3 # les trois premières places : repli quand aucune place n'est entièrement libre
+const KEYCAP_DIAGONALS: Array[int] = [3,4]
+## Places de l'affinage (v0.296, accepté par le porteur le 4 décembre 2026), après les cinq précédentes : le trait suit l'axe du centre de la case à celui du cartouche.
+const KEYCAP_SPARES: Array[Vector2] = [Vector2(35,18),Vector2(-35,18),Vector2(45,12),Vector2(-45,12),Vector2(43,-9),Vector2(-43,-9)]
+## Zone de carte des cartouches, avec leur marge de 1 px ; zone de protection de la forteresse, autour de son centre.
+const KEYCAP_ZONE := Rect2(302,60,978,540)
+const KEYCAP_FORTRESS := Rect2(-40,-65,85,87)
 var slot_numbers_remaining: float = 0.0
 
 func show_slot_numbers() -> void:
@@ -1706,21 +1786,108 @@ static func defender_footprint(point: Vector2, type: int) -> Rect2:
 	var reach: float = maxf(absf(area.position.x),absf(area.end.x))
 	return Rect2(point+Vector2(-reach,area.position.y),Vector2(reach*2.0,area.size.y))
 
-static func keycap_area(point: Vector2, place: int) -> Rect2:
-	return Rect2(point+KEYCAP_PLACES[place][0]-KEYCAP_SIZE*0.5,KEYCAP_SIZE)
+## Une place, par rapport au centre de la case : [centre du cartouche, départ du trait sur le losange, arrivée du trait sur le cartouche].
+static func keycap_place(place: int) -> Array:
+	if place < KEYCAP_PLACES.size():
+		var usual: Array = KEYCAP_PLACES[place]
+		return [usual[0],usual[1],usual[0]+usual[2]]
+	var center: Vector2 = KEYCAP_SPARES[place-KEYCAP_PLACES.size()]
+	var reach: float = minf(9.0/absf(center.x) if center.x != 0.0 else INF,8.0/absf(center.y) if center.y != 0.0 else INF) # bord du cartouche (demi-axes 9 et 8)
+	return [center,diamond_edge(center),center*(1.0-reach)]
 
-## Place du cartouche de chaque case : la première qui ne touche aucun défenseur ni aucun cartouche déjà posé ; à défaut, la première qui ne touche aucun cartouche ; sinon la place basse.
-func keycap_places() -> Array[int]:
-	var bodies: Array[Rect2] = [];var posed: Array[Rect2] = [];var result: Array[int] = []
-	for slot in range(_map_slots().size()):
-		if model != null and not model.defenders[slot].is_empty(): bodies.append(defender_footprint(project(_map_slots()[slot]),int(model.defenders[slot].type)))
+## Point du bord d'un losange de case (demi-axes 26 et 13) dans la direction donnée.
+static func diamond_edge(direction: Vector2) -> Vector2:
+	return direction/(absf(direction.x)/26.0+absf(direction.y)/13.0)
+
+static func keycap_area(point: Vector2, place: int) -> Rect2:
+	return Rect2(point+keycap_place(place)[0]-KEYCAP_SIZE*0.5,KEYCAP_SIZE)
+
+static func slot_diamond(center: Vector2) -> PackedVector2Array:
+	return PackedVector2Array([center+Vector2(-26,0),center+Vector2(0,-13),center+Vector2(26,0),center+Vector2(0,13)])
+
+static func box_polygon(box: Rect2) -> PackedVector2Array:
+	return PackedVector2Array([box.position,Vector2(box.end.x,box.position.y),box.end,Vector2(box.position.x,box.end.y)])
+
+static func box_touches_shape(box: Rect2, shape: PackedVector2Array) -> bool:
+	return not Geometry2D.intersect_polygons(box_polygon(box),shape).is_empty()
+
+static func segment_touches_box(from: Vector2, to: Vector2, box: Rect2) -> bool:
+	if box.has_point(from) or box.has_point(to): return true
+	var corners: PackedVector2Array = box_polygon(box)
+	for side in range(4):
+		if Geometry2D.segment_intersects_segment(from,to,corners[side],corners[(side+1)%4]) != null: return true
+	return false
+
+## Encombrements du plateau pour les repères : défenseurs au repos (deux orientations), losanges des cases, zone de protection de la forteresse.
+func marker_obstacles() -> Dictionary:
+	var bodies: Array[Rect2] = [];var diamonds: Array[PackedVector2Array] = []
 	for slot in range(_map_slots().size()):
 		var point: Vector2 = project(_map_slots()[slot])
-		var free: Array = range(KEYCAP_PLACES.size()).filter(func(place: int) -> bool: return not posed.any(func(other: Rect2) -> bool: return other.intersects(keycap_area(point,place).grow(1.0))))
-		var clear: Array = free.filter(func(place: int) -> bool: return not bodies.any(func(body: Rect2) -> bool: return body.intersects(keycap_area(point,place).grow(1.0))))
-		result.append(int(clear[0]) if not clear.is_empty() else int(free[0]) if not free.is_empty() else 0)
-		posed.append(keycap_area(point,result[slot]).grow(1.0))
+		diamonds.append(slot_diamond(point))
+		if model != null and not model.defenders[slot].is_empty(): bodies.append(defender_footprint(point,int(model.defenders[slot].type)))
+	var castle: Vector2 = fortress_center(project(_map_path()[-1]))
+	return {"bodies":bodies,"diamonds":diamonds,"castle":castle,"fortress":Rect2(castle+KEYCAP_FORTRESS.position,KEYCAP_FORTRESS.size)}
+
+## Contacts d'un cartouche (avec sa marge) : défenseur, autre losange, zone de la forteresse.
+static func keycap_contacts(box: Rect2, slot: int, obstacles: Dictionary) -> Dictionary:
+	var diamond: bool = false
+	for other in range(obstacles.diamonds.size()):
+		if other != slot and box_touches_shape(box,obstacles.diamonds[other]): diamond = true
+	return {"body":obstacles.bodies.any(func(body: Rect2) -> bool: return body.intersects(box)),"diamond":diamond,"fortress":obstacles.fortress.intersects(box)}
+
+## Place du cartouche de chaque case (v0.296, maquettes de Codex acceptées par le porteur les 2 et 4 décembre 2026).
+## 1. Dans l'ordre des cases, la première des cinq places qui reste dans la zone de carte sans toucher ni défenseur, ni cartouche déjà posé, ni autre losange
+##    (les places en diagonale évitent aussi la forteresse). À défaut, parmi les trois places usuelles libres de cartouche : sans défenseur, puis sans losange, puis dans l'ordre.
+## 2. Affinage : un cartouche qui touche encore un défenseur, un autre losange ou la forteresse prend la première place dégagée parmi les cinq places et les six
+##    places de repli, sans toucher les autres cartouches, et dont le trait ne traverse ni défenseur, ni forteresse, ni autre losange, ni autre cartouche ou trait.
+##    Sans place dégagée, il garde la sienne. Relevé sur 200 missions, deux factions et quatre peuplements : mêmes contacts que la maquette (169 défenseurs, 0 losange, 36 forteresse).
+## `refine` faux : règle de l'étape 1 seule (contrôles).
+func keycap_places(refine: bool = true) -> Array[int]:
+	var obstacles: Dictionary = marker_obstacles()
+	var points: Array[Vector2] = []
+	for slot in _map_slots(): points.append(project(slot))
+	var result: Array[int] = [];var posed: Array[Rect2] = []
+	for slot in range(points.size()):
+		var chosen: int = -1;var fallback: int = -1;var fallback_score: int = 99
+		for place in range(KEYCAP_PLACES.size()):
+			var box: Rect2 = keycap_area(points[slot],place).grow(1.0)
+			if not KEYCAP_ZONE.encloses(box) or posed.any(func(other: Rect2) -> bool: return other.intersects(box)): continue
+			var contacts: Dictionary = keycap_contacts(box,slot,obstacles)
+			if not contacts.body and not contacts.diamond and not (place in KEYCAP_DIAGONALS and contacts.fortress):
+				chosen = place;break
+			var score: int = (2 if contacts.body else 0)+(1 if contacts.diamond else 0)
+			if place < KEYCAP_USUAL and score < fallback_score: fallback = place;fallback_score = score
+		result.append(chosen if chosen >= 0 else fallback if fallback >= 0 else 0)
+		posed.append(keycap_area(points[slot],result[slot]).grow(1.0))
+	if not refine: return result
+	for slot in range(points.size()):
+		var contacts: Dictionary = keycap_contacts(keycap_area(points[slot],result[slot]).grow(1.0),slot,obstacles)
+		if not contacts.body and not contacts.diamond and not contacts.fortress: continue
+		for place in range(KEYCAP_PLACES.size()+KEYCAP_SPARES.size()):
+			if place == result[slot]: continue
+			var box: Rect2 = keycap_area(points[slot],place).grow(1.0)
+			if not KEYCAP_ZONE.encloses(box): continue
+			var touched: Dictionary = keycap_contacts(box,slot,obstacles)
+			if touched.body or touched.diamond or touched.fortress: continue
+			var crowded: bool = false
+			for other in range(points.size()):
+				if other != slot and keycap_area(points[other],result[other]).grow(1.0).intersects(box): crowded = true
+			if crowded or not _keycap_line_clear(points,result,slot,place,obstacles): continue
+			result[slot] = place
+			break
 	return result
+
+## Trait d'une place : il ne traverse ni défenseur, ni forteresse, ni autre losange, ni autre cartouche, ni le trait d'un autre cartouche.
+func _keycap_line_clear(points: Array[Vector2], places: Array[int], slot: int, place: int, obstacles: Dictionary) -> bool:
+	var line: Array = keycap_place(place);var from: Vector2 = points[slot]+line[1];var to: Vector2 = points[slot]+line[2]
+	if obstacles.bodies.any(func(body: Rect2) -> bool: return segment_touches_box(from,to,body)) or segment_touches_box(from,to,obstacles.fortress): return false
+	for other in range(points.size()):
+		if other == slot: continue
+		if not Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([from,to]),obstacles.diamonds[other]).is_empty(): return false
+		if segment_touches_box(from,to,keycap_area(points[other],places[other])): return false
+		var other_line: Array = keycap_place(places[other])
+		if Geometry2D.segment_intersects_segment(from,to,points[other]+other_line[1],points[other]+other_line[2]) != null: return false
+	return true
 
 static func keycap_outline(box: Rect2, cut: float) -> PackedVector2Array:
 	var a: Vector2 = box.position;var b: Vector2 = box.end
@@ -1732,11 +1899,11 @@ func _draw_slot_numbers() -> void:
 	var places: Array[int] = keycap_places()
 	for index in range(_map_slots().size()):
 		var center: Vector2 = project(_map_slots()[index])
-		var place: Array = KEYCAP_PLACES[places[index]]
+		var place: Array = keycap_place(places[index])
 		var tone: int = int(selected == index)
 		var box: Rect2 = keycap_area(center,places[index])
-		draw_line(center+place[1],center+place[0]+place[2],Color(SLOT_INK,alpha),3.5,true)
-		draw_line(center+place[1],center+place[0]+place[2],Color(KEYCAP_EDGES[tone],alpha),1.5,true)
+		draw_line(center+place[1],center+place[2],Color(SLOT_INK,alpha),3.5,true)
+		draw_line(center+place[1],center+place[2],Color(KEYCAP_EDGES[tone],alpha),1.5,true)
 		draw_colored_polygon(keycap_outline(box.grow(1.0),KEYCAP_CUT+1.0),Color(SLOT_INK,alpha))
 		draw_colored_polygon(keycap_outline(box,KEYCAP_CUT),Color(KEYCAP_EDGES[tone],alpha))
 		draw_colored_polygon(keycap_outline(box.grow(-1.5),KEYCAP_CUT-0.5),Color(KEYCAP_FILLS[tone],alpha))
@@ -2044,12 +2211,13 @@ func _draw() -> void:
 		if preview.is_empty(): _draw_covered_routes(_map_slots()[selected],shown_range,false)
 		if preview.is_empty(): _draw_synergy_links()
 	var open_slots: Array = open_synergy_slots()
+	var link_spots: Dictionary = open_link_spots(open_slots) # maillons décalés hors d'une case cachée (v0.296)
 	for index in range(_map_slots().size()):
 		var center: Vector2 = project(_map_slots()[index])
 		var diamond := PackedVector2Array([center + Vector2(-26, 0), center + Vector2(0, -13), center + Vector2(26, 0), center + Vector2(0, 13)])
 		draw_colored_polygon(diamond, SLOT_FILL)
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
-		if index in open_slots: _draw_open_synergy_slot(center,diamond)
+		if index in open_slots: _draw_open_synergy_slot(center,diamond,link_spots.get(index,center))
 		if selected == index: _draw_slot_selection(center)
 	_draw_fortress_yard(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()

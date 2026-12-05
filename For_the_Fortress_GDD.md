@@ -1,6 +1,8 @@
 # For the Fortress!
 
-Game Design Document — Version 1.37 — 4 décembre 2026
+Game Design Document — Version 1.38 — 5 décembre 2026
+
+Version 0.296 du jeu (5 décembre 2026) : **écran de mission, seconde moitié** (MAJ-154) : caractéristiques en pastilles, touches dégagées, maillon décalé.
 
 Version 0.295 du jeu (4 décembre 2026) : **écran de mission** (MAJ-153) : portraits cadrés, pictogrammes des compteurs, des PV et du butin, prix et places des recrues.
 
@@ -1895,6 +1897,7 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-154 | **Écran de mission, seconde moitié du lot 1** des maquettes de Codex : caractéristiques en pastilles (fiche d'un défenseur, aperçu avant recrutement, aperçu d'amélioration avec gains et reculs signés, comparaison des spécialisations) ; cartouches des touches 1 à 6 placés hors des défenseurs, des autres losanges et de la forteresse (deux places en diagonale, six places de repli) ; maillon décalé d'une case compatible cachée ; affichage seulement — V | Maquettes acceptées par le porteur les 2 et 4 décembre 2026, branchement demandé le 4 décembre (« Oui, enchaîne ») ; `design/Ecran_mission_v0296.md` |
 | MAJ-153 | **Écran de mission** (première moitié du lot 1 des maquettes de Codex) : portraits cadrés des 48 défenseurs et des 25 attaquants ; pictogrammes devant les compteurs du panneau, les PV, la menace et le butin des attaquants ; prix et places des recrues (pièce, losanges, pièce barrée si l'or manque) ; affichage seulement — V | Maquettes acceptées par le porteur du 2 au 4 décembre 2026, branchement demandé le 4 décembre (« Oui, commence ») ; `design/Ecran_mission_v0295.md` |
 | MAJ-152 | **Prévision allégée** : quand la vague n'a qu'un groupe d'ennemis, le panneau ne répète plus l'effectif par entrée, donné par les cartouches de la carte (première vague des 114 missions à plusieurs entrées) ; à plusieurs groupes, les étiquettes restent — V | Décision du porteur, 2 décembre 2026 (« Oui, allège-la ») ; `design/Prevision_un_groupe_v0294.md` |
 | MAJ-151 | **Repères de plateau** : flèche au départ de chaque route et cartouche « numéro │ ×effectif » à la place des mots ; jauge au pied de la forteresse dès le premier PV perdu (couleur à 50 % et 25 %) à la place de son libellé ; bulle de perte courte, placée à l'écart des barres ; liseré cyan des cases de synergie ; cartouche en forme de touche ; pastille de niveau dégagée en mission 122 ; barre atténuée des ennemis ordinaires indemnes — V (prototype) | Dessins de Codex acceptés par le porteur, branchement décidé le 1er décembre 2026 (« Oui, branche-les ») ; `design/Reperes_plateau_v0293.md` |
@@ -2312,6 +2315,8 @@ Version 1.36 — 2 décembre 2026 : jeu 0.294. **Prévision allégée** (MAJ-152
 
 Version 1.37 — 4 décembre 2026 : jeu 0.295. **Écran de mission** (MAJ-153).
 
+Version 1.38 — 5 décembre 2026 : jeu 0.296. **Écran de mission, seconde moitié** (MAJ-154).
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2604,7 +2609,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 4 décembre 2026 (GDD 1.37, jeu 0.295)
+### État au 5 décembre 2026 (GDD 1.38, jeu 0.296)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2626,7 +2631,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.37, jeu 0.295 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.38, jeu 0.296 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -3112,5 +3117,6 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.293 | Neuf repères de plateau : entrées, forteresse, cases, barres de vie ; GDD 1.35 |
 | 0.294 | Prévision allégée à un seul groupe ; GDD 1.36 |
 | 0.295 | Écran de mission : portraits, pictogrammes, prix et places ; GDD 1.37 |
+| 0.296 | Écran de mission : pastilles, touches et maillon ; GDD 1.38 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

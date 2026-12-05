@@ -7,6 +7,10 @@ const Profile = preload("res://scripts/meta_profile.gd")
 var failures: int = 0
 var checks: int = 0
 
+## Textes des pastilles de la fiche (v0.296).
+func chip_texts(scene) -> Array:
+	return scene.detail_chips.chips.map(func(chip: Dictionary) -> String: return str(chip.text))
+
 func check(condition: bool, message: String) -> void:
 	checks += 1
 	if not condition:
@@ -53,7 +57,8 @@ func run_checks() -> void:
 	scene.buy_buttons[1].pressed.emit()
 	check(scene.model.gold == 60 and scene.sell_button.text.contains("52"), "Arbalétrier et arrondi de vente")
 	scene.inspection_numbers_button.pressed.emit()
-	check(scene.details_label.text.contains("Dégâts : 24") and scene.details_label.text.contains("Intervalle : 2,5 s"), "Statistiques affichées correctement")
+	# Caractéristiques en pastilles depuis la v0.296 (maquette de Codex) : dégâts, intervalle, portée, or investi.
+	check(chip_texts(scene).has("24") and chip_texts(scene).has("2,5 s / tir") and chip_texts(scene).has("75 or investis"), "Statistiques affichées correctement")
 	select_slot(scene, 1)
 	check(scene.buy_buttons[1].disabled and scene.buy_buttons[1].tooltip_text.contains("Achat impossible : Or insuffisant."), "Motif d'achat impossible")
 	check(scene.hint_label.text.begins_with("Achat possible"), "Le coût réel laisse un seul choix de recrutement")
@@ -90,7 +95,7 @@ func run_checks() -> void:
 	choose(scene,0)
 	select_slot(scene, 5)
 	scene.buy_buttons[2].pressed.emit()
-	check(scene.details_label.text.contains("10,8") and scene.model.gold == 50, "Description des dégâts secondaires du mage")
+	check(chip_texts(scene).has("10,8 × 2 autres max.") and scene.model.gold == 50, "Description des dégâts secondaires du mage")
 	scene.model.phase = "defeat";scene._reset()
 	check(scene.choosing_faction and scene.faction_panel.visible, "Nouvel essai après fin de partie : retour au choix de faction")
 	choose(scene,1)
@@ -98,7 +103,7 @@ func run_checks() -> void:
 	select_slot(scene, 0)
 	check(scene.buy_buttons[0].text.contains("haches") and scene.buy_buttons[2].text.contains("Chaman"), "Boutique propre à la faction")
 	scene.buy_buttons[2].pressed.emit()
-	check(scene.model.defenders[0].type == 5 and scene.details_label.text.contains("4,8"), "Achat et description du chaman")
+	check(scene.model.defenders[0].type == 5 and chip_texts(scene).has("4,8 à 1 s et 2 s"), "Achat et description du chaman")
 	scene._choose_faction(0)
 	check(scene.model.faction == 1, "Pas de changement de faction après sélection")
 	scene.start_button.pressed.emit()
