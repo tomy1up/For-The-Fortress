@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Intérêts dans le détail de l’offre (ouvert)
+
+Maquette v0.298 en attente d’avis. La fiche R-43 montre le gain estimé pour le solde affiché et son plafond de 25 or à la fin d’une vague gagnée. [Comparatif](design/Visuels_Interets_Fiche_Offre_v0298.md)
+
 ### 2026-12-05 — Or de combat versé au choix d’un bonus (ouvert)
 
-Maquette v0.298 en attente d’avis. Cartouche du solde avant, versement et solde après pour Trésor de guerre et Fortune royale, avec les futurs prix sous le cartouche pour Fortune royale. [Comparatif](design/Visuels_Or_Fiches_Offres_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1d671b4d`. Cartouche du solde avant, versement et solde après pour Trésor de guerre et Fortune royale, avec les futurs prix sous le cartouche pour Fortune royale. [Comparatif](design/Visuels_Or_Fiches_Offres_v0298.md)
 
 ### 2026-12-05 — PV de la forteresse dans le détail d’une offre (ouvert)
 

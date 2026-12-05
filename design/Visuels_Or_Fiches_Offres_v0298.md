@@ -1,6 +1,6 @@
 # Or de combat versé au choix d’un bonus
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Solde et versement dans les fiches de Trésor de guerre et Fortune royale](essais/bonus_or_offres_v0298/Or_de_combat_Comparatif.png)
 
