@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — États des bonus acquis sur la v0.298 (ouvert)
+
+Maquette v0.298 en attente d’avis. Les pastilles d’état des cartes abandonnent leur icône répétée à côté de la bande intégrée. Les lignes d’or versé tiennent dans la présentation actuelle. [Réglages et aperçu](design/Visuels_Etats_Bonus_Acquis_v0298.md)
+
 ### 2026-12-05 — Message d’export du rapport (ouvert)
 
-Maquette v0.298 en attente d’avis. Le message passe sous son bouton. Le pied du panneau gagne 26 px et la légende retrouve son espace. [Réglages et aperçu](design/Visuels_Etat_Export_Rapport.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `5352226a`. Le message passe sous son bouton. Le pied du panneau gagne 26 px et la légende retrouve son espace. [Réglages et aperçu](design/Visuels_Etat_Export_Rapport.md)
 
 ### 2026-12-05 — Résultat de chaque vague dans le bilan (ouvert)
 

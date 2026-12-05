@@ -1,6 +1,6 @@
 # Message d’export du rapport dans le bilan
 
-Maquette contrôlée sur la v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur la v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Le message d’export passe sous son bouton](essais/etat_export_v0298/Etat_export_rapport.png)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Message d’export du rapport** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Etat_Export_Rapport.md)
+- [x] **États des bonus acquis sur la v0.298** — Maquette avec les pictogrammes intégrés, livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Etats_Bonus_Acquis_v0298.md)
+
+- [x] **Message d’export du rapport** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Etat_Export_Rapport.md)
 
 - [x] **Résultat de chaque vague dans le bilan** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Resultats_Vagues_Bilan.md)
 
