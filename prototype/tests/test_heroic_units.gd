@@ -92,11 +92,13 @@ func verify_profile_and_screen() -> void:
 		menu._difficulty(1);menu._chapter(2)
 		check(menu.chapter_laurels[0].visible and menu.chapter_laurels[1].visible and not menu.chapter_laurels[2].visible,"Faction %d : laurier sur les chapitres héroïques terminés seulement" % faction)
 		check(menu.heroic_chapters_done() == 2 and menu.progress_label.text.ends_with("Chapitres héroïques : 2/20"),"Faction %d : compte des chapitres héroïques terminés" % faction)
-		check(menu.heroic_laurel.visible and menu.heroic_news.text.begins_with("• Chapitre terminé : laurier obtenu."),"Faction %d : laurier dans l'encart du chapitre terminé" % faction)
+		# v0.299 : le laurier suffit, la ligne « Chapitre terminé » des nouveautés disparaît ; la récompense finale devient une carte.
+		check(menu.heroic_laurel.visible and not menu.heroic_news_entries().any(func(entry): return str(entry.text).contains("laurier")),"Faction %d : laurier dans l'encart du chapitre terminé" % faction)
 		menu._chapter(3)
-		check(not menu.heroic_laurel.visible and not menu.heroic_news.text.contains("laurier"),"Faction %d : pas de laurier pour un chapitre en cours" % faction)
+		check(not menu.heroic_laurel.visible and not menu.heroic_reward.visible,"Faction %d : pas de laurier pour un chapitre en cours" % faction)
 		menu._chapter(20)
-		check(menu.heroic_news.text.contains("Les 20 chapitres débloquent l'unité héroïque : %s." % Shop.heroic_unit_for(faction).name),"Faction %d : la récompense finale est annoncée au chapitre 20" % faction)
+		var hero: Dictionary = Shop.heroic_unit_for(faction)
+		check(menu.heroic_reward.visible and menu.heroic_reward.get_node("Name").text == hero.name and menu.heroic_reward.get_node("Progress").text == "2 / 20 chapitres" and menu.heroic_reward.tooltip_text.contains("Réussissez les 20 chapitres en Héroïque"),"Faction %d : la récompense finale est annoncée au chapitre 20" % faction)
 		game.free()
 
 func verify_replay() -> void:

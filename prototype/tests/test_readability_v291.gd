@@ -25,7 +25,7 @@ func run() -> void:
 	for faction in range(2): verify_summary(faction)
 	for faction in range(2): verify_bonus_texts(faction)
 	for c in [[1,0,-1,false],[28,1,-1,false],[134,0,-1,false],[78,1,-1,false],[173,1,20,false],[1,0,22,false],[101,0,22,true],[101,1,20,true]]: verify_mission(c[0],c[1],c[2],c[3])
-	verify_notices()
+	await verify_notices()
 	for faction in range(2): verify_menus(faction)
 	for faction in range(2): verify_slot_numbers(faction)
 	verify_rules()
@@ -275,6 +275,9 @@ func verify_mission(number: int, faction: int, aux: int, heroic: bool) -> void:
 ## Annonces sur une seule ligne, au-dessus des étiquettes d'entrée des 200 cartes.
 func verify_notices() -> void:
 	for number in range(1,201):
+		# Une image toutes les 20 scènes : sans elle, les appels différés des 200 scènes libérées remplissent la file de messages de Godot (32 Mo),
+		# qui déborde depuis que l'écran des rencontres et l'encart héroïque ont plus de contrôles (v0.299). En jeu, les images passent.
+		if number%20 == 0: await process_frame
 		var faction: int = number%2
 		var s = Main.new();s.model = Model.new(true,Model.Maps.for_id(str(Catalogue.definition(number).map_id)));s.mission_definition = {}
 		root.add_child(s);s.set_process(false);s._choose_faction(faction)
@@ -306,7 +309,8 @@ func verify_menus(faction: int) -> void:
 					for text in all:
 						var lower: String = text.to_lower()
 						for word in FORBIDDEN: check(not lower.contains(word),"Campagne %d.%d.%d : « %s » dans « %s »" % [difficulty,chapter,index,word,text.left(100)])
-					check(menu.infinite_label.visible == (difficulty == 1) and menu.infinite_title.visible == (difficulty == 1),"Campagne %d : le bloc ne paraît que pour les rappels de l'Héroïque" % difficulty)
+					var recall_shown: bool = menu.infinite_label.visible or menu.recall_rows.any(func(row): return row.visible) # lignes illustrées depuis v0.299
+					check(recall_shown == (difficulty == 1) and menu.infinite_title.visible == (difficulty == 1),"Campagne %d : le bloc ne paraît que pour les rappels de l'Héroïque" % difficulty)
 			verify_words(menu,"Campagne, difficulté %d" % difficulty)
 		check(menu.footer.text.is_empty() and not menu.progress_label.text.contains("échantillon"),"Campagne : pied de page vide, progression seule (%s)" % menu.progress_label.text)
 		menu._difficulty(1)

@@ -9,6 +9,16 @@ const FIRST_CHAPTER := 3
 const DOUBLE_FROM_CHAPTER := 11
 ## Décalage de l'affixe rappelé, en secondes de combat : il tombe entre deux déclenchements de l'affixe du biome.
 const AFFIX_OFFSET := 6.0
+## Affixes sans déclenchement, appliqués dès la préparation : le décalage ne les concerne pas (v0.299, erreur relevée par Codex :
+## la fiche annonçait « décalé de 6 s » pour les Vents contraires rappelés, permanents).
+const PERMANENT_AFFIXES: Array[String] = ["headwinds"]
+
+static func permanent_affix(id: String) -> bool:
+	return id in PERMANENT_AFFIXES
+
+## Moment d'un affixe rappelé : « Permanent » ou « Décalé de 6 s ».
+static func affix_timing(id: String) -> String:
+	return "Permanent" if permanent_affix(id) else "Décalé de %d s" % int(AFFIX_OFFSET)
 ## Vagues qui reçoivent le groupe de l'attaquant rappelé.
 const WAVES: Array[int] = [4,7,10]
 const BIOME_NAMES: Array[String] = ["","Gué","Ardoises","Marais","Terres volcaniques","Citadelle","Désert","Mines","Îles flottantes","Côtes","Nécropole"]

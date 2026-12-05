@@ -3364,7 +3364,7 @@ func _update_interface() -> void:
 	if not model.recalled_affix.is_empty(): # Affixe rappelé de l'Héroïque (v0.259) : noms courts sur la ligne, règles complètes au survol.
 		var recalled_name: String = str(CampaignCatalogue.AFFIX_NAMES.get(str(model.recalled_affix.id),""))
 		affix_label.text = ("%s · rappel : %s" % [CampaignCatalogue.AFFIX_NAMES.get(str(model.combat_affix.get("id","")),""),recalled_name]) if not model.combat_affix.is_empty() else "Rappel : " + model.describe_affix(model.recalled_affix)
-		affix_label.tooltip_text = (model.affix_tooltip()+"\n\n" if not model.combat_affix.is_empty() else "")+"Rappel d'un biome déjà traversé, décalé de 6 s : "+model.affix_rule(model.recalled_affix)
+		affix_label.tooltip_text = (model.affix_tooltip()+"\n\n" if not model.combat_affix.is_empty() else "")+"Rappel d'un biome déjà traversé, %s : " % ("permanent" if CampaignCatalogue.Recalls.permanent_affix(str(model.recalled_affix.id)) else "décalé de %d s" % int(CampaignCatalogue.Recalls.AFFIX_OFFSET))+model.affix_rule(model.recalled_affix) # Vents contraires permanents (v0.299)
 		if model.active_recalled_affix().is_empty(): # Sceau des anciens (v0.260)
 			affix_label.text += " (scellé)"
 			affix_label.tooltip_text += "\nSceau des anciens : cet affixe rappelé n'a plus d'effet."
