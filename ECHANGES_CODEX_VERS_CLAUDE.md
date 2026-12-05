@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Effets simultanés de fin de vague (ouvert)
+
+Les quatre retours validés ont été essayés ensemble, à taille de jeu. En cas de Pacte et de Réparations, lire le gain du soin avant la réduction du maximum. [Aperçu et contrôle](design/Visuels_Cumul_Fin_Vague.md)
+
 ### 2026-12-05 — Dégâts lors de plusieurs arrivées (ouvert)
 
 Maquette v0.295 en attente d’avis. Le cartouche conserve la perte de PV et abrège le nombre d’arrivées par un pictogramme. [Réglages et comparatif](design/Visuels_Degats_Passages_Groupes.md)
