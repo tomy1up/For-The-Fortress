@@ -1,6 +1,6 @@
 # Signal de montée de niveau de la Forge ardente
 
-Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.295, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![La Forge ardente signale le défenseur qui gagne un niveau](essais/forge_ardente_v0295/Forge_ardente.gif)
 

@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Forge ardente.** Maquette v0.295 du signal sur le badge de niveau du défenseur, 46 captures et 1 745 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Forge_Ardente.md)
+**5 décembre — Pacte de sang.** Maquette v0.295 de la baisse de PV maximum en fin de vague, 80 captures et 1 783 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Pacte_de_Sang.md)
+
+**5 décembre — Forge ardente.** Maquette v0.295 du signal sur le badge de niveau du défenseur, 46 captures et 1 745 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Forge_Ardente.md)
 
 **5 décembre — Intérêts de fin de vague.** Maquette v0.295 du versement auprès du solde d’or de combat, 74 captures et 796 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Interets_Fin_Vague.md)
 

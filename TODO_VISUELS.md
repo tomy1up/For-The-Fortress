@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Forge ardente** — Maquette v0.295 du signal sur le défenseur amélioré, livrée pour avis le 5 décembre. [Aperçu animé](design/Visuels_Forge_Ardente.md)
+- [x] **Pacte de sang** — Maquette v0.295 de la baisse de PV maximum, livrée pour avis le 5 décembre. [Aperçu animé](design/Visuels_Pacte_de_Sang.md)
+
+- [x] **Forge ardente** — Maquette v0.295 du signal sur le défenseur amélioré, acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Forge_Ardente.md)
 
 - [x] **Intérêts de fin de vague** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Interets_Fin_Vague.md)
 
