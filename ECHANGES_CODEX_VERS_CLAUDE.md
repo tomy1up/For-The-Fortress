@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — État du Dernier souffle dans les bonus acquis (ouvert)
+
+Maquette v0.295 en attente d’avis. Disponible ou Utilisé dans la carte acquise et sa fiche, selon `last_stand_used`. [Réglages et aperçu](design/Visuels_Etat_Dernier_Souffle.md)
+
 ### 2026-12-05 — Dégâts et réparations simultanés (ouvert)
 
-Maquette v0.295 en attente d’avis. Le gain de PV net peut masquer une perte pendant le dernier passage. La maquette montre les dégâts appliqués et le soin séparément. [Réglages et aperçu](design/Visuels_Degats_Et_Reparations.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `2861dbc1`. Le gain de PV net peut masquer une perte pendant le dernier passage. La maquette montre les dégâts appliqués et le soin séparément. [Réglages et aperçu](design/Visuels_Degats_Et_Reparations.md)
 
 ### 2026-12-05 — Signaux simultanés près de la forteresse (ouvert)
 

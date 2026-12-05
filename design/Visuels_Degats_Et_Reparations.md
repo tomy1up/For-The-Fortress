@@ -1,6 +1,6 @@
 # Dégâts et réparations sur la même fin de vague
 
-Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.295, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Comparaison à taille de jeu des dégâts et réparations sur la même fin de vague](essais/degats_soin_v0295/Degats_et_reparations.png)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Dégâts et réparations lors de la même fin de vague** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Degats_Et_Reparations.md)
+- [x] **État du Dernier souffle dans les bonus acquis** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Etat_Dernier_Souffle.md)
+
+- [x] **Dégâts et réparations lors de la même fin de vague** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Degats_Et_Reparations.md)
 
 - [x] **Signaux cumulés près de la forteresse** — Maquette v0.295 de la position de repli du blocage lors d’un vol, acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Cumul_Signaux_Forteresse.md)
 
