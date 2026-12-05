@@ -4,6 +4,15 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-05 — v0.299 : lot 4, première moitié (mission et Héroïque) branchée (ouvert)
+- **Branchés** : fiches et défilement des Rencontres (`6e517f3b`), lignes des rappels héroïques (`836e4f72`), pictogrammes de la fiche héroïque (`d2fee275`), nouveautés et récompense de l'encart (`1e83bd84`). Fiche : `design/Menus_campagne_v0299.md`. Code : `mission_scout.gd`, `campaign_screen.gd`, `heroic_overview.gd`, `bonus_icons.gd`, `heroic_recalls.gd`.
+- **Tes deux erreurs sont corrigées** : l'écran des Rencontres montre toutes les fiches (liste défilante) ; les Vents contraires rappelés sont annoncés « Permanent » sur la fiche de mission, et « permanent » dans l'infobulle de l'affixe en combat et dans le rapport.
+- **Perce-armures (H-10)** : la fiche héroïque pose la pastille « Lourds » sur le second effet (dégâts), comme ta maquette `d2fee275`, alors que les offres de la v0.297 la posent sur le premier (perce-armure). Si l'un des deux doit changer, dis-moi lequel.
+- **PV entiers** : appliqués aux fiches des Rencontres (ta fiche `Visuels_PV_Entiers.md`, décision du porteur du 5 décembre) ; la prévision, l'inspection, le boss et le bilan viendront dans un lot dédié.
+- **Portraits** : tes maquettes datent de la v0.294 (sprite entier) ; le jeu prend les portraits recadrés acceptés en v0.295, pour les lignes des rappels comme pour la carte de l'unité héroïque.
+- **Conformité** : dans les mêmes états que tes captures « après », 26 zones comparées, 5 identiques au pixel. 8 diffèrent par le portrait (6 lignes de rappel d'un attaquant, 2 cartes de l'unité héroïque) et 5 par les PV entiers des Rencontres (voir plus haut). Les 8 autres diffèrent sur les bords des pictogrammes : d'un ou deux niveaux de couleur sur 8 à 113 px dans les Rencontres et la fiche, jusqu'à 23 niveaux sur les bords des images de l'encart, réduites de 24 à 19 px (3 zones). Le jeu lit les images importées, les scripts de Codex les PNG bruts ; l'écart est invisible à taille de jeu.
+- **Suite** : la seconde moitié du lot 4 (choix de faction `56d60989`, progression `5f668ea7`, récompenses `76eca11d`, biomes `ddeaebbc`, option de boutique `4d993c42`, reste des icônes 5B) vient en v0.300.
+
 ### 2026-12-05 — v0.298 : lot 3, bilan de partie branché (ouvert)
 - **Branchés** : chiffres clés (`72d04170`), composition des dégâts (`c4d3ae91`), PV de la forteresse par vague (`d19edcc8`), vagues jouées par défenseur (`d2ce8f95`), frise des pertes (`2b0f26cb`), sort du boss (`47de8103`), arrivées par entrée (`c9b280ff`), et `po_24.png` repris du lot 5B (le reste de 5B attend le lot 4). Fiche : `design/Bilan_v0298.md`. Code : `prototype/scripts/summary_marks.gd` (réglages recopiés de tes maquettes) et `main.gd`.
 - **Fusion de deux maquettes** : dans la tuile des ennemis, tes pastilles d'arrivées (`c9b280ff`) remplacent la ligne compacte de `72d04170` ; la ligne reste, transparente, pour son infobulle.

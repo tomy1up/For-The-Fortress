@@ -335,8 +335,12 @@ func verify_box_and_sheet() -> void:
 			for chapter in range(1,21):
 				menu._chapter(chapter)
 				check(menu.heroic_box.position == Vector2(616,204) and menu.heroic_box.size.x == 200.0 and menu.heroic_box.get_rect().end.y <= 672.0,"Encart du chapitre %d dans sa zone (pied à %.0f)" % [chapter,menu.heroic_box.get_rect().end.y])
-				check(is_equal_approx(menu.heroic_box.get_rect().end.y-menu.heroic_button.get_rect().end.y,12.0) and is_equal_approx(menu.heroic_button.position.y-menu.heroic_news_back.get_rect().end.y,12.0),"12 px entre les nouveautés, le bouton et le pied")
-				check(menu.heroic_news.get_rect().end.y <= menu.heroic_news_back.get_rect().end.y and menu.heroic_news.position.y >= menu.heroic_news_heading.position.y+18.0,"Nouveautés dans leur bloc")
+				# v0.299 (maquette 1e83bd84) : nouveautés en lignes, carte de l'unité héroïque au chapitre 20, bouton 8 px sous le dernier bloc.
+				var above: float = menu.heroic_separator.position.y+36.0
+				if menu.heroic_news_back.visible: above = menu.heroic_news_back.get_rect().end.y
+				if menu.heroic_reward.visible: above = menu.heroic_reward.get_rect().end.y
+				check(is_equal_approx(menu.heroic_box.get_rect().end.y-menu.heroic_button.get_rect().end.y,12.0) and is_equal_approx(menu.heroic_button.position.y-above,8.0),"8 px entre les nouveautés et le bouton, 12 px jusqu'au pied")
+				check(menu.heroic_news_rows.all(func(row): return Rect2(Vector2.ZERO,menu.heroic_news_back.size).encloses(row.get_rect()) and row.position.y >= menu.heroic_news_heading.get_rect().end.y),"Nouveautés dans leur bloc")
 				var icons_end: float = 0.0
 				for icon in menu.heroic_icons:
 					if icon.visible: icons_end = maxf(icons_end,icon.get_rect().end.y)
@@ -350,7 +354,7 @@ func verify_box_and_sheet() -> void:
 				check(overview.heading.text == "Héroïque · chapitre %d" % chapter and overview.bonuses_heading.text.contains("%d/%d débloqué" % [Campaign.heroic_bonuses_for(chapter).size(),Campaign.HEROIC_COUNT]),"Titres de la fiche")
 				overview.close()
 			menu._difficulty(0)
-			check([menu.heroic_box,menu.heroic_title,menu.heroic_laurel,menu.heroic_separator,menu.heroic_news_back,menu.heroic_news_heading,menu.heroic_news,menu.heroic_button,menu.heroic_bonus_label].all(func(item): return not item.visible) and menu.chapter_laurels.all(func(item): return not item.visible),"Rien de l'encart hors Héroïque")
+			check([menu.heroic_box,menu.heroic_title,menu.heroic_laurel,menu.heroic_separator,menu.heroic_news_back,menu.heroic_news_heading,menu.heroic_reward,menu.heroic_button,menu.heroic_bonus_label].all(func(item): return not item.is_visible_in_tree()) and menu.chapter_laurels.all(func(item): return not item.visible),"Rien de l'encart hors Héroïque")
 			menu.free()
 
 func verify_drawing() -> void:

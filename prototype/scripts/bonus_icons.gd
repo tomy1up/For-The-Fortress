@@ -149,6 +149,31 @@ static func layout(code: String, faction: int, offer: bool) -> Array[Dictionary]
 		if not split or rank != 1: cursor += LIST_STEP
 	return pieces
 
+## Fiche de chapitre héroïque (v0.299, maquette de Codex d2fee275 acceptée par le porteur le 4 décembre 2026) : motifs de 24 px en ligne au pas
+## de 30 px, pastille à (12, 11) sur l'effet qualifié, seulement sans contrepartie ; la condition de Perce-armures (« Lourds ») accompagne les dégâts.
+const HEROIC_STEP := 30.0
+const HEROIC_BADGE := Vector2(12,11)
+const HEROIC_CONDITION_ON_SECOND: Array[String] = ["H-10"]
+
+static func heroic_layout(code: String, faction: int) -> Array[Dictionary]:
+	var pieces: Array[Dictionary] = []
+	var data: Array = entry(code,faction)
+	var badge: String = condition_badge(code,faction) if data[1].is_empty() else ""
+	var target: int = 1 if code in HEROIC_CONDITION_ON_SECOND and data[0].size() > 1 else 0
+	for rank in range(data[0].size()+data[1].size()):
+		var penalty: bool = rank >= data[0].size()
+		var motif: String = data[1][rank-data[0].size()] if penalty else data[0][rank]
+		var point := Vector2(HEROIC_STEP*rank,0.0)
+		pieces.append({"name":"%s_%d" % [motif,LIST_ICON],"rect":Rect2(point,Vector2(LIST_ICON,LIST_ICON))})
+		var mark: String = "si_malus" if penalty else badge if rank == target else ""
+		if not mark.is_empty(): pieces.append({"name":mark+"_16","rect":Rect2(point+HEROIC_BADGE,Vector2(BADGE,BADGE))})
+	return pieces
+
+## Premier motif d'effet d'un bonus (encart héroïque, v0.299), vide pour un code inconnu.
+static func first_effect(code: String, faction: int) -> String:
+	var data: Array = entry(code,faction)
+	return "" if data[0].is_empty() else "%s_%d" % [data[0][0],LIST_ICON]
+
 ## Taille de la bande : largeur des cases occupées (offre) ou de la colonne (bonus acquis).
 static func extent(code: String, faction: int, offer: bool) -> Vector2:
 	var data: Array = entry(code,faction)

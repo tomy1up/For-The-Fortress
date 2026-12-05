@@ -74,10 +74,20 @@ var chapter_laurels: Array[Control] = [] # lauriers de la liste des chapitres, o
 var heroic_traits_label: Label
 var heroic_icons: Array[TextureRect] = []
 var heroic_bonus_label: Label
-var heroic_news: Label
 var heroic_separator: ColorRect
-var heroic_news_back: ColorRect
+## Nouveautés et récompense de l'encart (v0.299, maquette de Codex 1e83bd84 acceptée par le porteur le 4 décembre 2026) : une ligne par trait,
+## bonus ou règle, avec son pictogramme, la règle complète au survol ; au chapitre 20, la carte de l'unité héroïque et la progression des chapitres.
+var heroic_news_back: Panel
 var heroic_news_heading: Label
+var heroic_news_rows: Array[Panel] = []
+var heroic_reward: Panel
+const NEWS_ROW_WIDTH := 166.0
+const NEWS_ROW_MIN := 25.0
+const NEWS_ROW_GAP := 3.0
+const NEWS_FIRST_ROW := 28.0
+const NEWS_ICON := Rect2(4,3,19,19)
+const REWARD_SIZE := Vector2(176,69)
+const REWARD_TRACK := Rect2(51,61,115,3)
 var heroic_button: Button
 var overview: ColorRect
 var scout_button: Button
@@ -86,8 +96,15 @@ var shop_note: Label
 ## Images de la fiche et de l'armée (v0.292) : affixe et nouvel attaquant de la mission, rappels de l'Héroïque, types recrutables.
 var mission_affix: TextureRect
 var mission_attacker: Control
-var recall_affix: TextureRect
-var recall_attacker: Control
+## Rappels de l'Héroïque (v0.299, maquette de Codex 836e4f72 acceptée par le porteur le 4 décembre 2026) : une ligne par rappel, l'attaquant puis
+## l'affixe, avec son image, son nom et son moment d'apparition ; biome d'origine et effectif au survol. Remplace les deux images de la v0.292.
+var recall_rows: Array[Panel] = []
+const RECALL_ORIGIN := Vector2(870,632)
+const RECALL_ROW := Vector2(358,24)
+const RECALL_STEP := 26.0
+const RECALL_FILLS: Array[Color] = [Color("152f2c"),Color("252c22")] # attaquant, affixe
+const RECALL_EDGES: Array[Color] = [Color("35554c"),Color("615039")]
+const RECALL_TIMINGS: Array[Color] = [Color("b4d2cb"),Color("eacb8a")]
 var army_portraits: Array[Control] = []
 var profile: RefCounted
 var faction: int = 0
@@ -142,6 +159,13 @@ func style(button: Button, background: Color, border: Color, radius: int = 6) ->
 	button.add_theme_stylebox_override("hover",hover);button.add_theme_stylebox_override("focus",hover)
 	var disabled: StyleBoxFlat = box.duplicate();disabled.bg_color = Color("16241e");disabled.border_color = Color("394d40")
 	button.add_theme_stylebox_override("disabled",disabled)
+
+## Case arrondie de l'encart (rayon 4 px), avec ou sans contour ; ne capte pas la souris par défaut.
+func tile(parent: Control, rect: Rect2, fill: Color, edge: Color = Color.TRANSPARENT) -> Panel:
+	var box := Panel.new();box.position = rect.position;box.size = rect.size;box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var look := StyleBoxFlat.new();look.bg_color = fill;look.set_corner_radius_all(4)
+	if edge.a > 0.0: look.border_color = edge;look.set_border_width_all(1)
+	box.add_theme_stylebox_override("panel",look);parent.add_child(box);return box
 
 func button_at(text: String, rect: Rect2, action: Callable) -> Button:
 	var button := Button.new();button.text = text;button.position = rect.position;button.size = rect.size
@@ -198,9 +222,13 @@ func _ready() -> void:
 	talents_button = button_at("Préparer les talents",Rect2(870,556,358,42),_talents)
 	infinite_title = label_at(self,"Mode infini",Rect2(870,608,358,24),16)
 	infinite_label = label_at(self,"",Rect2(870,636,358,40),13,Color("aabeb0"))
-	recall_attacker = Portraits.Portrait.new(Rect2(1192,600,36,34));add_child(recall_attacker)
-	recall_affix = picture(self,null,Vector2(1162,605));recall_affix.size = Vector2(24,24);recall_affix.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	for control in [recall_attacker,recall_affix]: control.mouse_filter = Control.MOUSE_FILTER_STOP
+	for index in range(2):
+		var row := Panel.new();row.position = RECALL_ORIGIN+Vector2(0,RECALL_STEP*index);row.size = RECALL_ROW;row.mouse_filter = Control.MOUSE_FILTER_STOP;add_child(row)
+		var image := TextureRect.new();image.name = "Picture";image.position = Vector2(5,1);image.size = Vector2(24,22);image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE;image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED;row.add_child(image)
+		var title: Label = label_at(row,"",Rect2(37,0,180,24),13,Color("e4dbc2"));title.name = "Title";title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER;title.size = Vector2(180,24)
+		var timing: Label = label_at(row,"",Rect2(221,0,129,24),13,RECALL_TIMINGS[0]);timing.name = "Timing";timing.vertical_alignment = VERTICAL_ALIGNMENT_CENTER;timing.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT;timing.size = Vector2(129,24)
+		row.hide();recall_rows.append(row)
 	for index in range(5):
 		var portrait := Portraits.Portrait.new(Rect2(32+46*index,694,42,44));add_child(portrait);army_portraits.append(portrait)
 		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -221,9 +249,16 @@ func _ready() -> void:
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE;icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST;add_child(icon);heroic_icons.append(icon)
 	heroic_separator = stripe(self,Rect2(628,300,176,1),Color("574d34"))
 	heroic_bonus_label = label_at(self,"",Rect2(628,316,180,18),12,Color("aabeb0"))
-	heroic_news_back = stripe(self,Rect2(628,338,176,80),Color("242c22"))
-	heroic_news_heading = label_at(self,"Nouveautés du chapitre",Rect2(636,344,160,19),13,Color("fad28f"))
-	heroic_news = label_at(self,"",Rect2(636,366,160,1),12,Color("f1ead4"))
+	heroic_news_back = tile(self,Rect2(628,338,176,NEWS_ROW_MIN),Color("242c22"))
+	heroic_news_heading = label_at(heroic_news_back,"Nouveautés du chapitre",Rect2(8,4,162,20),13,Color("fad28f"));heroic_news_heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	heroic_news_heading.size = Vector2(162,20) # après la police de 13 px : la hauteur prise avec la police par défaut décalait le titre
+	heroic_reward = tile(self,Rect2(Vector2(628,338),REWARD_SIZE),Color("202f26"),Color("485340"));heroic_reward.mouse_filter = Control.MOUSE_FILTER_STOP
+	var hero_picture := TextureRect.new();hero_picture.name = "Portrait";hero_picture.position = Vector2(5,7);hero_picture.size = Vector2(42,55);hero_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hero_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE;hero_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED;heroic_reward.add_child(hero_picture)
+	for item in [["Caption","Unité héroïque",Rect2(51,5,120,18),12,"c5d0bd"],["Name","",Rect2(51,24,120,20),12,"f4dbab"],["Progress","",Rect2(51,44,120,16),11,"c3cdbf"]]:
+		var text: Label = label_at(heroic_reward,item[1],item[2],item[3],Color(item[4]));text.name = item[0];text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER;text.size = item[2].size
+	stripe(heroic_reward,REWARD_TRACK,Color("101c16")).name = "Track"
+	stripe(heroic_reward,REWARD_TRACK,Color("d4b775")).name = "Fill"
 	heroic_button = button_at("Voir le détail",Rect2(628,462,176,30),_heroic_detail);heroic_button.add_theme_font_size_override("font_size",14)
 	move_child(scout,-1) # au-dessus de l'encart Héroïque, créé après lui (l'encart cachait la liste des ennemis)
 	overview = Overview.new();add_child(overview);overview.closed.connect(_overview_closed)
@@ -465,12 +500,14 @@ func _refresh_detail() -> void:
 	var recalls: bool = difficulty == Catalogue.HEROIC and definition.available # ailleurs, rien à annoncer : le bloc du mode infini est retiré (v0.291)
 	infinite_title.text = "Rappels de l'Héroïque"
 	infinite_title.visible = recalls;infinite_label.visible = recalls
-	infinite_label.text = "";infinite_label.tooltip_text = ""
-	recall_attacker.hide();recall_affix.hide()
+	infinite_label.text = "";infinite_label.tooltip_text = "";infinite_title.tooltip_text = ""
+	for row in recall_rows: row.hide()
 	if recalls:
 		infinite_label.text = recall_lines(number)
-		_show_recalls(number)
-		infinite_label.tooltip_text = "À partir du chapitre 3, chaque mission rappelle un ancien attaquant ou un ancien affixe d'un biome déjà traversé ; deux rappels à partir du chapitre 11. L'affixe rappelé est décalé de 6 s."
+		infinite_title.tooltip_text = "À partir du chapitre 3, chaque mission rappelle un ancien attaquant ou un ancien affixe d'un biome déjà traversé ; deux rappels à partir du chapitre 11. L'affixe rappelé est décalé de %d s, sauf les Vents contraires, permanents." % int(Catalogue.Recalls.AFFIX_OFFSET)
+		infinite_label.tooltip_text = infinite_title.tooltip_text
+		infinite_label.visible = _show_recalls(number) == 0 # les lignes remplacent le texte ; « Aucun rappel avant le chapitre 3. » reste écrit
+	infinite_title.mouse_filter = Control.MOUSE_FILTER_STOP if recalls else Control.MOUSE_FILTER_IGNORE
 	# Difficulté verrouillée ou en préparation (v0.257) : la condition d'ouverture passe avant le détail de la mission.
 	if not status.is_empty() and not Catalogue.difficulty_playable(difficulty):
 		mission_detail.text = "Course par chapitre : règles en préparation.";mission_detail.tooltip_text = ""
@@ -500,16 +537,36 @@ func _show_mission_images(definition: Dictionary) -> void:
 	mission_affix.position.x = 930 if type >= 0 else 880
 	mission_affix.tooltip_text = str(Campaign.AFFIX_NAMES.get(affix,"")) if mission_affix.visible else ""
 
-func _show_recalls(number: int) -> void:
+## Lignes des rappels de la mission ; renvoie leur nombre (0 aux chapitres 1 et 2).
+func _show_recalls(number: int) -> int:
 	var recall: Dictionary = Catalogue.Recalls.plan(number)
-	recall_attacker.visible = int(recall.attacker) > 0
-	if recall_attacker.visible:
+	var lines: Array[Dictionary] = []
+	if int(recall.attacker) > 0:
 		var spec: Dictionary = Catalogue.Recalls.ATTACKERS[int(recall.attacker)]
-		recall_attacker.set_picture(Portraits.enemy(int(spec.type),faction));recall_attacker.tooltip_text = str(spec.name)
-	var affix: String = str(Catalogue.biome_affix(int(recall.affix)).get("id","")) if int(recall.affix) > 0 else ""
-	recall_affix.texture = Portraits.affix(affix);recall_affix.visible = recall_affix.texture != null
-	recall_affix.tooltip_text = str(Catalogue.AFFIX_NAMES.get(affix,"")) if recall_affix.visible else ""
-	recall_affix.position.x = 1162 if recall_attacker.visible else 1200
+		var waves: String = ", ".join(spec.waves.map(func(wave): return str(wave)))
+		lines.append({"picture":Portraits.enemy(int(spec.type),faction),"title":str(spec.name),"timing":"Vagues "+waves,"kind":0,
+			"hint":"%s · %s\n%d par vague · Vagues %s" % [spec.name,Catalogue.Recalls.BIOME_NAMES[int(recall.attacker)],int(spec.count),waves]})
+	if int(recall.affix) > 0:
+		var info: Dictionary = Catalogue.biome_affix(int(recall.affix))
+		var id: String = str(info.get("id",""))
+		var title: String = str(Catalogue.AFFIX_NAMES.get(id,""))
+		var rule: String = "−%d %% de cadence dès la préparation." % (100-int(info.get("cadence_percent",100))) if Catalogue.Recalls.permanent_affix(id) else "Affixe rappelé, décalé de %d s par rapport au rythme du biome." % int(Catalogue.Recalls.AFFIX_OFFSET)
+		lines.append({"picture":Portraits.affix(id),"title":title,"timing":Catalogue.Recalls.affix_timing(id),"kind":1,
+			"hint":"%s · %s\n%s" % [title,Catalogue.Recalls.BIOME_NAMES[int(recall.affix)],rule]})
+	for index in range(recall_rows.size()):
+		var row: Panel = recall_rows[index]
+		row.visible = index < lines.size()
+		if not row.visible: continue
+		var line: Dictionary = lines[index]
+		var kind: int = int(line.kind)
+		var fill := StyleBoxFlat.new();fill.bg_color = RECALL_FILLS[kind];fill.border_color = RECALL_EDGES[kind];fill.set_border_width_all(1);fill.set_corner_radius_all(4)
+		row.add_theme_stylebox_override("panel",fill)
+		row.get_node("Picture").texture = line.picture
+		row.get_node("Title").text = line.title
+		row.get_node("Timing").text = line.timing
+		row.get_node("Timing").add_theme_color_override("font_color",RECALL_TIMINGS[kind])
+		row.tooltip_text = line.hint
+	return lines.size()
 
 ## Types recrutables dans la prochaine mission (v0.292) : les trois de la faction, l'option de boutique (case vide sans choix), et l'unité héroïque en Héroïque.
 func _show_army(extra: Dictionary) -> void:
@@ -531,7 +588,8 @@ static func recall_lines(number: int) -> String:
 		var spec: Dictionary = Catalogue.Recalls.ATTACKERS[int(recall.attacker)]
 		lines.append("%s (%s) · vagues %s" % [spec.name,Catalogue.Recalls.BIOME_NAMES[int(recall.attacker)],", ".join(spec.waves.map(func(wave): return str(wave)))])
 	if int(recall.affix) > 0:
-		lines.append("%s (%s) · décalé de 6 s" % [Catalogue.AFFIX_NAMES.get(str(Catalogue.biome_affix(int(recall.affix)).get("id","")),""),Catalogue.Recalls.BIOME_NAMES[int(recall.affix)]])
+		var affix: String = str(Catalogue.biome_affix(int(recall.affix)).get("id",""))
+		lines.append("%s (%s) · %s" % [Catalogue.AFFIX_NAMES.get(affix,""),Catalogue.Recalls.BIOME_NAMES[int(recall.affix)],Catalogue.Recalls.affix_timing(affix).to_lower()]) # Vents contraires : permanents (v0.299)
 	return "\n".join(lines) if not lines.is_empty() else "Aucun rappel avant le chapitre 3."
 
 func _launch() -> void:
@@ -559,7 +617,8 @@ func heroic_chapters_done() -> int:
 ## Encart de l'onglet Héroïque : pictogrammes des traits possibles, nombre de bonus héroïques débloqués, nouveautés du chapitre.
 func _refresh_heroic_box() -> void:
 	var heroic: bool = difficulty == Catalogue.HEROIC
-	for control in [heroic_box,heroic_title,heroic_traits_label,heroic_bonus_label,heroic_news,heroic_button,heroic_separator,heroic_news_back,heroic_news_heading]: control.visible = heroic
+	for control in [heroic_box,heroic_title,heroic_traits_label,heroic_bonus_label,heroic_button,heroic_separator]: control.visible = heroic
+	heroic_news_back.visible = false;heroic_reward.visible = false
 	heroic_laurel.visible = heroic and heroic_chapter_done(chapter)
 	var traits: Array[String] = Champions.traits_for(chapter)
 	for index in range(heroic_icons.size()):
@@ -571,30 +630,76 @@ func _refresh_heroic_box() -> void:
 	heroic_title.text = "Héroïque · chapitre %d" % chapter
 	var unlocked: int = Campaign.heroic_bonuses_for(chapter).size()
 	heroic_bonus_label.text = "%d/%d bonus héroïques" % [unlocked,Campaign.HEROIC_COUNT]
-	var lines: Array[String] = []
-	if heroic_chapter_done(chapter): lines.append("Chapitre terminé : laurier obtenu.")
-	for id in Overview.new_traits(chapter): lines.append("Nouveau trait : %s" % Champions.NAMES[id])
-	for code in Overview.new_bonuses(chapter): lines.append("Nouveau bonus : %s" % Campaign.BONUSES[code].name)
-	lines.append_array(Overview.chapter_news(chapter))
-	if chapter == Catalogue.CHAPTER_COUNT: # récompense de fin d'Héroïque (v0.269)
-		var hero: Dictionary = ShopCatalogue.heroic_unit_for(faction)
-		lines.append(("Unité héroïque débloquée : %s." if profile != null and profile.heroic_unit_unlocked(faction) else "Les 20 chapitres débloquent l'unité héroïque : %s.") % hero.get("name",""))
-	heroic_news.text = "\n".join(lines.map(func(line: String) -> String: return "• "+line)) if not lines.is_empty() else "Aucune nouveauté."
+	_fill_heroic_news()
+	_fill_heroic_reward()
 	_layout_heroic_box(traits.size())
 
-## Hauteurs de l'encart : séparateur et compteur sous la dernière rangée de traits, bloc des nouveautés ajusté à son texte, bouton puis pied à 12 px.
+## Nouveautés du chapitre : traits, bonus (premier pictogramme d'effet du lot 5C), puis règles en libellé court. Le laurier dit déjà qu'un chapitre est terminé.
+func heroic_news_entries() -> Array[Dictionary]:
+	var entries: Array[Dictionary] = []
+	for id in Overview.new_traits(chapter):
+		entries.append({"text":Champions.NAMES[id],"hint":"Nouveau trait · %s\n%s" % [Champions.NAMES[id],Champions.RULES[id]],"picture":Overview.trait_icon(id),"nearest":true})
+	for code in Overview.new_bonuses(chapter):
+		var bonus: Dictionary = Campaign.BONUSES[code]
+		entries.append({"text":str(bonus.name),"hint":"Nouveau bonus · %s\n%s" % [bonus.name,Campaign.bonus_description(code,faction)],"picture":Portraits.icon(Overview.BonusIcons.first_effect(str(bonus.code),faction)),"nearest":false})
+	var rules: Array[String] = Overview.chapter_news(chapter)
+	var short: Array[String] = Overview.chapter_news_short(chapter)
+	for index in range(rules.size()): entries.append({"text":short[index],"hint":rules[index],"picture":null,"nearest":false})
+	return entries
+
+func _fill_heroic_news() -> void:
+	for row in heroic_news_rows: row.free()
+	heroic_news_rows.clear()
+	var entries: Array[Dictionary] = heroic_news_entries()
+	heroic_news_back.visible = not entries.is_empty()
+	var y: float = NEWS_FIRST_ROW
+	for entry in entries:
+		var row: Panel = tile(heroic_news_back,Rect2(5,y,NEWS_ROW_WIDTH,NEWS_ROW_MIN),Color("1d3127"))
+		row.mouse_filter = Control.MOUSE_FILTER_STOP;row.tooltip_text = entry.hint
+		var left: float = 29.0 if entry.picture != null else 8.0
+		if entry.picture != null:
+			var image := TextureRect.new();image.name = "Picture";image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE # avant la taille : sinon l'image garde ses 24 px
+			image.texture = entry.picture;image.position = NEWS_ICON.position;image.size = NEWS_ICON.size
+			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED;image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if entry.nearest else CanvasItem.TEXTURE_FILTER_LINEAR;row.add_child(image)
+		var text: Label = label_at(row,entry.text,Rect2(left,1,162.0-left,23),12,Color("e5dec7"));text.name = "Text";text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		text.size = Vector2(162.0-left,23.0) # après le retour à la ligne : la phrase entière avait élargi l'étiquette
+		row.size.y = maxf(NEWS_ROW_MIN,text.get_minimum_size().y+4.0) # deux lignes si le libellé ne tient pas
+		text.size.y = row.size.y-2.0
+		heroic_news_rows.append(row)
+		y += row.size.y+NEWS_ROW_GAP
+	heroic_news_back.size.y = y+NEWS_ROW_GAP
+
+## Carte de l'unité héroïque, au chapitre 20 seulement : portrait, nom, chapitres héroïques réussis ou « Débloquée ».
+func _fill_heroic_reward() -> void:
+	heroic_reward.visible = chapter == Catalogue.CHAPTER_COUNT
+	if not heroic_reward.visible: return
+	var hero: Dictionary = ShopCatalogue.heroic_unit_for(faction)
+	var unlocked: bool = profile != null and profile.heroic_unit_unlocked(faction)
+	var complete: int = heroic_chapters_done()
+	var look: StyleBoxFlat = heroic_reward.get_theme_stylebox("panel");look.border_color = Color("74613d") if unlocked else Color("485340")
+	heroic_reward.get_node("Portrait").texture = Portraits.unit(int(hero.get("type",-1)))
+	heroic_reward.get_node("Name").text = str(hero.get("name",""))
+	var progress: Label = heroic_reward.get_node("Progress")
+	progress.text = "Débloquée" if unlocked else "%d / %d chapitres" % [complete,Catalogue.CHAPTER_COUNT]
+	progress.add_theme_color_override("font_color",Color("d1e4b7") if unlocked else Color("c3cdbf"))
+	heroic_reward.get_node("Track").visible = not unlocked
+	heroic_reward.get_node("Fill").visible = not unlocked and complete > 0
+	heroic_reward.get_node("Fill").size.x = REWARD_TRACK.size.x*complete/float(Catalogue.CHAPTER_COUNT)
+	heroic_reward.tooltip_text = "%s\n%s\n%s" % [hero.get("name",""),"Unité héroïque débloquée." if unlocked else "Réussissez les 20 chapitres en Héroïque avec cette faction.",hero.get("tradeoff","")]
+
+## Hauteurs de l'encart : séparateur et compteur sous la dernière rangée de traits, nouveautés puis récompense, bouton 8 px dessous (rapproché du
+## compteur sans nouveauté), pied à 12 px.
 func _layout_heroic_box(trait_count: int) -> void:
 	var line: float = 272.0+27.0*ceili(trait_count/6.0)+1.0
 	heroic_separator.position.y = line
 	heroic_bonus_label.position.y = line+7.0
 	var top: float = line+36.0
 	heroic_news_back.position.y = top
-	heroic_news_heading.position.y = top+6.0
-	heroic_news.position.y = top+28.0
-	heroic_news.size = Vector2(160,1)
-	var bottom: float = heroic_news.position.y+heroic_news.get_minimum_size().y+8.0
-	heroic_news_back.size.y = bottom-top
-	heroic_button.position.y = bottom+12.0
+	var cursor: float = heroic_news_back.size.y if heroic_news_back.visible else 0.0
+	heroic_reward.position.y = top+cursor
+	if heroic_reward.visible: cursor += heroic_reward.size.y
+	heroic_button.position.y = top+cursor+8.0
 	heroic_box.size.y = heroic_button.position.y+heroic_button.size.y+12.0-heroic_box.position.y
 
 func _heroic_detail() -> void:

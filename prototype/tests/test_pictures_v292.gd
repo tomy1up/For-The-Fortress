@@ -344,11 +344,13 @@ func verify_menus(faction: int) -> void:
 				for point in layout.slots:
 					for control in [menu.mission_affix,menu.mission_attacker]: check(not control.visible or not control.get_rect().grow(5.0).has_point(menu.terrain_preview.position+point),"%s : image hors des emplacements" % tag)
 				var recall: Dictionary = Catalogue.Recalls.plan(number)
-				check(menu.recall_attacker.visible == (difficulty == 1 and int(recall.attacker) > 0) and menu.recall_affix.visible == (difficulty == 1 and int(recall.affix) > 0),"%s : images des rappels" % tag)
-				if menu.recall_attacker.visible: check(menu.recall_attacker.texture == Portraits.enemy(int(Catalogue.Recalls.ATTACKERS[int(recall.attacker)].type),faction),"%s : attaquant rappelé" % tag)
-				if menu.recall_affix.visible: check(menu.recall_affix.texture == Portraits.affix(str(Catalogue.biome_affix(int(recall.affix)).id)) and not menu.recall_affix.get_rect().intersects(menu.recall_attacker.get_rect()) if menu.recall_attacker.visible else true,"%s : affixe rappelé" % tag)
-				for control in [menu.recall_attacker,menu.recall_affix]:
-					if control.visible: check(not control.get_rect().intersects(menu.talents_button.get_rect()) and control.get_rect().end.y <= menu.infinite_label.position.y+0.5,"%s : rappel entre le bouton et sa ligne" % tag)
+				# Rappels en lignes depuis la v0.299 (maquette de Codex 836e4f72) : attaquant puis affixe, image dans sa ligne, sous le bouton des talents.
+				var expected: Array[Texture2D] = []
+				if difficulty == 1 and int(recall.attacker) > 0: expected.append(Portraits.enemy(int(Catalogue.Recalls.ATTACKERS[int(recall.attacker)].type),faction))
+				if difficulty == 1 and int(recall.affix) > 0: expected.append(Portraits.affix(str(Catalogue.biome_affix(int(recall.affix)).id)))
+				var shown: Array = menu.recall_rows.filter(func(row): return row.visible)
+				check(shown.size() == expected.size() and range(shown.size()).all(func(index): return shown[index].get_node("Picture").texture == expected[index]),"%s : images des rappels" % tag)
+				for row in shown: check(not row.get_rect().intersects(menu.talents_button.get_rect()) and Rect2(Vector2.ZERO,row.size).encloses(row.get_node("Picture").get_rect()),"%s : rappel sous le bouton, image dans sa ligne" % tag)
 				# Fins de ligne : la fiche tient sur ses deux lignes (v0.291 en avait trois aux chapitres 13 et 17).
 				for label in [menu.mission_detail,menu.rewards,menu.infinite_label]: check(not label.text.contains("\r") and label.get_line_count() <= 2 and label.get_minimum_size().y <= label.size.y,"%s : « %s » sur deux lignes" % [tag,label.text])
 				check(not menu.mission_detail.tooltip_text.contains("\r"),"%s : infobulle sans retour chariot" % tag)

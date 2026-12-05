@@ -3,6 +3,16 @@ extends ColorRect
 const Model=preload("res://scripts/valley_model.gd")
 const Catalogue=preload("res://scripts/campaign_catalogue.gd")
 const Art=preload("res://scripts/enemy_art.gd")
+## Fiches de l'écran (v0.299, maquette de Codex 6e517f3b acceptée par le porteur le 4 décembre 2026) : cœur pour les PV, tour pour la perte de la
+## forteresse, pastille « × » pour l'effectif ; autant de fiches que de types, dans une zone qui défile dès la quatrième rangée (la grille de neuf
+## cachait le dixième type, souvent le boss, erreur relevée par Codex).
+const HEALTH_ICON := preload("res://assets/ui/icons/pv_16.png")
+const FORTRESS_ICON := preload("res://assets/ui/icons/forteresse_16.png")
+const CARD_SIZE := Vector2(356,140)
+const CARD_STEP := Vector2(384,152)
+const LIST_AREA := Rect2(24,106,1140,450)
+const LIST_WIDTH := 1124.0
+const COLUMNS := 3
 signal closed
 var panel: Panel
 var heading: Label
@@ -11,6 +21,8 @@ var note: Label
 var close_button: Button
 var wave_filter: OptionButton
 var cards: Array[Panel]=[]
+var scroll: ScrollContainer
+var grid: Control
 var entries: Array[Dictionary]=[]
 var mission_number: int=0
 var faction: int=-1
@@ -46,6 +58,38 @@ func box(parent: Control,area: Rect2) -> Panel:
 	var control:=Panel.new();control.position=area.position;control.size=area.size
 	var style:=StyleBoxFlat.new();style.bg_color=Color("122a21");style.border_color=Color("41604b");style.set_border_width_all(1);style.set_corner_radius_all(8)
 	control.add_theme_stylebox_override("panel",style);parent.add_child(control);return control
+## Hauteur de la liste pour `count` fiches : au moins la zone visible, sinon jusqu'au bas de la dernière rangée.
+static func list_height(count: int) -> float:
+	return maxf(LIST_AREA.size.y,ceilf(count/float(COLUMNS))*CARD_STEP.y-(CARD_STEP.y-CARD_SIZE.y))
+
+## Crée les fiches manquantes : portrait, origine et nom à leur place, puis la ligne PV et forteresse, l'effectif et les vagues d'apparition.
+## « Details » garde la phrase complète, cachée, pour les tests et la lecture du texte.
+func _ensure_cards(count: int) -> void:
+	while cards.size() < count:
+		var index: int=cards.size()
+		var card:=box(grid,Rect2(Vector2((index%COLUMNS)*CARD_STEP.x,(index/COLUMNS)*CARD_STEP.y),CARD_SIZE));cards.append(card)
+		card.mouse_filter=Control.MOUSE_FILTER_PASS # infobulle des vagues, sans retenir la molette de la liste
+		var portrait:=TextureRect.new();portrait.name="Portrait";portrait.position=Vector2(10,12);portrait.size=Vector2(90,90)
+		portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(portrait)
+		label_at(card,"",Rect2(10,110,90,22),12).name="Origin"
+		label_at(card,"",Rect2(110,10,242,40),16).name="Name"
+		var details: Label=label_at(card,"",Rect2(110,58,242,72),14);details.name="Details";details.hide()
+		var stats:=Control.new();stats.name="Stats";stats.position=Vector2(110,55);stats.size=Vector2(242,71);stats.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(stats)
+		for item in [["HealthIcon",HEALTH_ICON,Vector2(0,5)],["FortressIcon",FORTRESS_ICON,Vector2(118,5)]]:
+			var icon:=TextureRect.new();icon.name=item[0];icon.texture=item[1];icon.position=item[2];icon.size=Vector2(16,16);icon.mouse_filter=Control.MOUSE_FILTER_IGNORE;stats.add_child(icon)
+		for item in [["Health",Rect2(21,0,95,26),15,"e9dec5"],["Threat",Rect2(139,0,103,26),15,"e9dec5"],["Waves",Rect2(76,42,166,23),13,"b6c8bc"]]:
+			var text: Label=label_at(stats,"",item[1],item[2]);text.name=item[0];text.add_theme_color_override("font_color",Color(item[3]));text.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;text.size=item[1].size
+		var rule:=ColorRect.new();rule.name="Rule";rule.color=Color("41604b");rule.position=Vector2(0,33);rule.size=Vector2(242,1);rule.mouse_filter=Control.MOUSE_FILTER_IGNORE;stats.add_child(rule)
+		var quantity: Panel=box(stats,Rect2(0,42,66,23));quantity.name="Quantity";quantity.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		var amount: Label=label_at(quantity,"",Rect2(0,0,66,23),14);amount.name="Amount";amount.add_theme_color_override("font_color",Color("ead29b"))
+		amount.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;amount.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+
+## « Vague 4 », « Vagues 4 à 10 » si l'ennemi revient à chaque vague, sinon « Entre les vagues 4 et 9 ».
+static func appearances(enemy: Dictionary) -> String:
+	if enemy.first_wave == enemy.last_wave: return "Vague %d" % enemy.first_wave
+	if enemy.wave_counts.size() == enemy.last_wave-enemy.first_wave+1: return "Vagues %d à %d" % [enemy.first_wave,enemy.last_wave]
+	return "Entre les vagues %d et %d" % [enemy.first_wave,enemy.last_wave]
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);color=Color(0.02,0.04,0.035,0.96)
 	panel=box(self,Rect2(50,40,1180,720))
@@ -56,13 +100,10 @@ func _ready() -> void:
 	wave_filter.size = Vector2(234, 38)
 	wave_filter.item_selected.connect(_show_wave)
 	panel.add_child(wave_filter)
-	for index in range(9):
-		var card:=box(panel,Rect2(24+(index%3)*384,106+(index/3)*152,364,140));cards.append(card)
-		var portrait:=TextureRect.new();portrait.name="Portrait";portrait.position=Vector2(10,12);portrait.size=Vector2(90,90)
-		portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(portrait)
-		label_at(card,"",Rect2(10,110,90,22),12).name="Origin"
-		label_at(card,"",Rect2(110,10,242,40),16).name="Name"
-		label_at(card,"",Rect2(110,58,242,72),14).name="Details"
+	scroll=ScrollContainer.new();scroll.position=LIST_AREA.position;scroll.size=LIST_AREA.size
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;panel.add_child(scroll)
+	grid=Control.new();grid.custom_minimum_size=Vector2(LIST_WIDTH,LIST_AREA.size.y);grid.mouse_filter=Control.MOUSE_FILTER_IGNORE;scroll.add_child(grid)
+	_ensure_cards(9)
 	note=label_at(panel,"",Rect2(24,574,1132,68),16)
 	close_button=Button.new();close_button.text="Retour au parcours · Échap";close_button.position=Vector2(800,658);close_button.size=Vector2(356,38)
 	for state in ["normal","hover","pressed","focus"]:
@@ -107,6 +148,8 @@ func _show_wave(wave: int) -> void:
 		if count > 0:
 			total += count
 			visible_entries.append(enemy)
+	_ensure_cards(visible_entries.size())
+	grid.custom_minimum_size.y=list_height(visible_entries.size());scroll.scroll_vertical=0 # retour en haut à chaque filtre
 	var scope := "%d vagues" % definition.waves if wave == 0 else "Vague %d sur %d" % [wave, definition.waves]
 	subtitle.text="%s · %s · %d ennemis prévus · PV : %d %%"%[definition.title,scope,total,Catalogue.faction_hp_percent(mission_number,faction,difficulty)]
 	for index in range(cards.size()):
@@ -127,8 +170,14 @@ func _show_wave(wave: int) -> void:
 		var count: int = enemy.total if wave == 0 else enemy.wave_counts[wave]
 		if wave > 0:
 			waves = "Vague %d" % wave
+		# PV entiers (décision du porteur du 5 décembre 2026) : arrondi au plus proche, au moins 1 PV pour un ennemi vivant ; le modèle garde sa précision.
+		var health: String=str(maxi(1,roundi(enemy.max_hp)) if enemy.max_hp > 0.0 else 0)
 		card.get_node("Details").text="%d prévu%s · %s PV chacun\nForteresse : −%d PV par passage\n%s"%[
-			count, "s" if count > 1 else "", str(snappedf(enemy.max_hp,0.01)).trim_suffix(".0").replace(".",","), enemy.fortress_damage, waves]
+			count, "s" if count > 1 else "", health, enemy.fortress_damage, waves]
+		card.get_node("Stats/Health").text=health+" PV"
+		card.get_node("Stats/Threat").text="−%d PV"%enemy.fortress_damage
+		card.get_node("Stats/Quantity/Amount").text="×%d"%count
+		card.get_node("Stats/Waves").text=appearances(enemy) if wave == 0 else "" # sur une vague filtrée, son numéro est déjà en tête
 func close() -> void:
 	var was_visible: bool=visible;hide();entries.clear();mission_number=0;faction=-1
 	if was_visible: closed.emit()
