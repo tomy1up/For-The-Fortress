@@ -33,7 +33,7 @@ func run_checks() -> void:
 		check(id > 0 and p.credit_mission(id,faction,10,true),"Le premier point de contrôle vient d’une vraie transaction de victoire")
 		ui.refresh()
 		check(ui.balance.text.begins_with("1 point à placer") and ui.balance.text.contains("1/51") and ui.balance.text.contains("200 XP"),"Le point gagné est affiché sans ambiguïté avec l’XP conservée")
-		check(ui.balance.tooltip_text.contains("60") and ui.balance.tooltip_text.contains("ne servent pas à acheter des talents") and ui.balance.mouse_filter == Control.MOUSE_FILTER_STOP,"Le solde PO reste accessible sans être présenté comme moyen d’achat de talents")
+		check(ui.balance.tooltip_text.contains("60") and ui.balance.tooltip_text.contains("ne servent pas à acheter des talents") and ui.header.status.tooltip_text == ui.balance.tooltip_text and ui.header.status.mouse_filter == Control.MOUSE_FILTER_STOP,"Le solde PO reste accessible sans être présenté comme moyen d’achat de talents")
 		check(ui.notice.text.contains("marqué +") and ui.notice.text.contains("gratuite"),"Un point disponible propose une affectation et rappelle la gratuité du reset")
 		ui._allocate(0)
 		check(ui.balance.text.contains("Aucun point à placer") and ui.point_labels[0].text.begins_with("1 point") and p.data.banks[faction].resource == 60 and p.data.banks[faction].xp == 200,"Investir actualise les compteurs, sans dépenser de PO ni d’XP")

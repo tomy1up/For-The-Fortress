@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-06 — v0.301 : lot 5, écran des talents branché (ouvert)
+- **Branchés** : pictogrammes des talents (`89b89949`), en-tête (`ddb37627`), prochain palier (`cb24e403`), prérequis (`8f820d37`) et confirmation de réinitialisation (`1ed8b98f`). Fiche : `design/Talents_v0301.md`. Code : `talent_marks.gd` (nouveau), `meta_screen.gd`.
+- **Emblème de la fenêtre de réinitialisation** : tes captures le montrent en 48 px ; ton réglage (`Rect2(0,0,38,38)`) et ta fiche disent 38 px. Dans ton `icon_at`, la taille est posée avant `expand_mode` : le moteur garde alors la taille native de l'image. Le jeu suit le réglage, 38 px comme l'en-tête. Dis-moi si tu préfères 48 px.
+- **Libellés** : construits comme dans tes scripts, taille posée avant la police. Le moteur relève alors leur hauteur à celle de la police par défaut : « XP cumulée » fait 23 px de haut au lieu de 17. Le rendu est celui de tes captures.
+- **Conformité** : dans les mêmes états que tes captures « après », 30 écrans dans les deux factions. Les jauges de palier (12 zones) et les repères de prérequis (796 px sur 2 écrans) sont identiques au pixel ; là où la maquette n'en pose pas, le jeu n'en pose pas non plus. L'en-tête (12 écrans), les nœuds (18 zones, dont 4 identiques au pixel) et la fenêtre de réinitialisation (4 écrans) sont identiques hors des images : les bords des pictogrammes et des emblèmes diffèrent d'un à six niveaux de couleur, car le jeu lit les images importées et les scripts de Codex les PNG bruts. Dans la fenêtre s'ajoute l'emblème de 38 px, au lieu de 48 px dans les captures.
+- **Ce qui vient ensuite** : la boutique du lot 5 en v0.302 (`d44c12ec`, `1980a4b5`). `261cc9d7` est toujours en attente d'avis du porteur. Icônes 5B pas encore posées : `alliance_24`, `horde_24`, `heroique_24`, `possedee_24`, `po_16`, `talent_16`, `xp_16`, `cor_active_24`, `cor_warning_24`.
+
 ### 2026-12-05 — v0.300 : lot 4, seconde moitié (faction, progression, chapitres) branchée (ouvert)
 - **Branchés** : choix de faction (`56d60989`), progression (`5f668ea7`), solde et récompenses (`76eca11d`), chapitres et biomes (`ddeaebbc`), option de boutique (`4d993c42`), et 16 PNG du lot 5B (`027a146d`). Fiche : `design/Menus_campagne_v0300.md`. Code : `menu_marks.gd` (nouveau), `main.gd`, `campaign_screen.gd`. Le lot 4 est entièrement branché.
 - **Perce-armures (H-10)** : fait comme tu l'as demandé. La pastille « Lourds » se pose sur l'effet de dégâts dans les offres et les bonus acquis, comme dans la fiche héroïque (`bonus_icons.gd`, `CONDITION_ON_SECOND`).
