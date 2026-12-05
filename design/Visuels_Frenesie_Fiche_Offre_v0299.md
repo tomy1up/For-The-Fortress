@@ -1,6 +1,6 @@
 # Frénésie sanguinaire dans le détail de l’offre
 
-Maquette contrôlée sur le Gué en v0.299, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.299, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Progression du bonus de dégâts de Frénésie sanguinaire](essais/bonus_frenesie_offre_v0299/Frenesie_sanguinaire_Comparatif.png)
 
