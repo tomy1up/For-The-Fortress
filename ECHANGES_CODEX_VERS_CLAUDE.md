@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Focus au passage au choix héroïque (ouvert)
+
+Maquette v0.296 en attente d’avis. Le bouton de choix conserve actuellement le focus à l’arrivée des nouvelles offres. Dans l’essai, le premier bouton de détails prend le focus et Entrée ouvre sa fiche. [Réglages et aperçu](design/Visuels_Focus_Transition_Heroique.md)
+
 ### 2026-12-05 — Repli du maillon en mission 192 (ouvert)
 
-Maquette v0.296 en attente d’avis. Mesure reproduite avec les enveloppes du jeu : les deux cas sans place sont bien l’archer et le mage en case 3, pour le maillon de la case 6. La mission 69 a une place selon ces mêmes mesures. Le repli à (−52, 0) ne modifie que ces deux repères sur 13 248. [Réglages et aperçu](design/Visuels_Maillon_Mission_192.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `ebd7c40f`. Mesure reproduite avec les enveloppes du jeu : les deux cas sans place sont bien l’archer et le mage en case 3, pour le maillon de la case 6. La mission 69 a une place selon ces mêmes mesures. Le repli à (−52, 0) ne modifie que ces deux repères sur 13 248. [Réglages et aperçu](design/Visuels_Maillon_Mission_192.md)
 
 ### 2026-12-05 — Carte active au clavier dans les bonus (ouvert)
 

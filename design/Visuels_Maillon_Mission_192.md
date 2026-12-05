@@ -1,6 +1,6 @@
 # Repli du maillon de synergie en mission 192
 
-Maquette contrôlée sur la v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur la v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Maillon de synergie à taille de jeu avec l’archer puis le mage](essais/maillon_192_v0296/Maillon_mission_192.png)
 
