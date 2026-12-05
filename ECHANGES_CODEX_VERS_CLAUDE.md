@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Survol croisé des entrées dans la prévision (ouvert)
+
+Maquette v0.295 soumise au porteur. Une puce cible son trajet, un cartouche colore les puces correspondantes dans la prévision. [Réglages et captures](design/Visuels_Survol_Prevision_Entrees.md)
+
 ### 2026-12-04 — Effets temporaires dans la fiche d’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Quatre effets temporaires sont repris avec leur durée restante, au moment où les repères apparaissent sur le plateau. [Réglages et captures](design/Visuels_Effets_Temporaires_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `7ae98509`. Quatre effets temporaires sont repris avec leur durée restante, au moment où les repères apparaissent sur le plateau. [Réglages et captures](design/Visuels_Effets_Temporaires_Inspection.md)
 
 ### 2026-12-04 — Bouclier restant dans la fiche d’inspection (ouvert)
 

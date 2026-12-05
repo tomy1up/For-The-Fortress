@@ -1,6 +1,6 @@
 # Effets temporaires dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et présentée le 4 décembre 2026 puis acceptée pour le prototype par le porteur, à brancher.
 
 ![Cumul et expiration des effets à taille de jeu](essais/effets_temporaires_v0295/Effets_et_expiration.png)
 
