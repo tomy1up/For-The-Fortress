@@ -51,7 +51,7 @@ func run_checks() -> void:
 		scene.model.gold = 10000; scene.selected = 0; scene.map_view.selected = 0; scene._buy(type%3)
 		var before: Array = snapshot(scene.model)
 		scene.upgrade_button.mouse_entered.emit()
-		check(scene.title_label.text.contains("APERÇU NIVEAU 2") and scene.details_label.text.contains("→") and not scene.map_view.upgrade_preview.is_empty(),"Survol de l'amélioration compare les valeurs et la portée")
+		check(scene.title_label.text.contains("APERÇU NIVEAU 2") and scene.detail_chips.chips.any(func(chip: Dictionary) -> bool: return str(chip.text).contains("→")) and not scene.map_view.upgrade_preview.is_empty(),"Survol de l'amélioration compare les valeurs et la portée")
 		check(snapshot(scene.model) == before,"Survol sans dépense")
 		scene.upgrade_button.mouse_exited.emit()
 		check(scene.map_view.upgrade_preview.is_empty() and not scene.title_label.text.contains("APERÇU"),"Sortie du bouton rend la fiche actuelle")
@@ -70,7 +70,7 @@ func run_checks() -> void:
 		check(scene.pending_slot == 0 and scene.model.defenders[0].level == 3 and scene.model.gold == gold,"Choisir une spécialisation n'améliore pas avant confirmation")
 		for branch in [0,1]:
 			scene.specialisation_buttons[branch].mouse_entered.emit()
-			check(scene.map_view.upgrade_preview.branch_name == Model.stats_for(type,4,branch).branch_name and scene.specialisation_stats[branch].text.contains("→"),"Portée de la branche survolée et comparaison avant/après")
+			check(scene.map_view.upgrade_preview.branch_name == Model.stats_for(type,4,branch).branch_name and scene._comparison_chips(scene.model.get_stats(0),scene.model.get_stats(0,branch),scene.model.defenders[0].type,true).any(func(chip: Dictionary) -> bool: return str(chip.text).contains("→")),"Portée de la branche survolée et comparaison avant/après")
 			scene._process(1000)
 			check(scene.countdown_remaining == remaining and scene.model.gold == gold and scene.model.defenders[0].level == 3,"Comparer des branches ne consomme ni or ni délai modal")
 			scene.specialisation_buttons[branch].mouse_exited.emit()

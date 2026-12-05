@@ -208,6 +208,103 @@ class Offer extends Control:
 			if filled: draw_colored_polygon(points,ink)
 			points.append(points[0]);draw_polyline(points,ink,1.0 if filled else 1.2,true) # bords lissés, comme la maquette
 
+## Pastilles de caractéristiques (v0.296, maquettes de Codex acceptées par le porteur le 4 décembre 2026) : fiche d'un défenseur, aperçu avant recrutement,
+## avant une amélioration et choix de spécialisation. Une pastille de 24 px de haut : pictogramme de 16 px, valeur, et pour une comparaison un signe + (gain) ou − (recul),
+## aux couleurs de la maquette. Les pastilles passent à la ligne quand la largeur manque. Chaque pastille a son infobulle (intitulé et unité).
+## Une pastille : {"icon": nom du pictogramme, "picture": Texture2D, "text", "sign": 1, -1 ou 0, "barred": pièce barrée (or insuffisant), "tip"}.
+class StatChips extends Control:
+	const HEIGHT := 24.0
+	const PAD_LEFT := 6.0
+	const ICON := 16.0
+	const ICON_GAP := 5.0
+	const PAD_RIGHT := 8.0
+	const SIGN := 16.0
+	const SIGN_GAP := 6.0
+	const SIGN_PAD := 4.0
+	const FILL := Color("1b352d")
+	const EDGE := Color("476455")
+	const INK := Color("dfe8db")
+	const GAIN_EDGE := Color("83bda5")
+	const GAIN_FILL := Color("244338")
+	const GAIN_INK := Color("c1dcb7")
+	const LOSS_EDGE := Color("d69988")
+	const LOSS_FILL := Color("4a312e")
+	const LOSS_INK := Color("fdc8b7")
+	const BAR_EDGE := Color("10201b") # barre de la pièce : mêmes couleurs que le prix d'une recrue trop chère (v0.295)
+	const BAR_INK := Color("ffc1ac")
+	var chips: Array = []
+	var areas: Array[Rect2] = []
+	var font: Font
+	var font_size: int = 14
+	var gap: Vector2 = Vector2(8,4)
+	var _box: StyleBoxFlat
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_PASS;focus_mode = Control.FOCUS_NONE
+		_box = StyleBoxFlat.new();_box.bg_color = FILL;_box.border_color = EDGE;_box.set_border_width_all(1);_box.set_corner_radius_all(3);_box.anti_aliasing = true
+
+	func text_width(chip: Dictionary) -> float:
+		return 0.0 if font == null else font.get_string_size(str(chip.text),HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
+
+	func chip_width(chip: Dictionary) -> float:
+		var width: float = PAD_LEFT+ICON+ICON_GAP+ceilf(text_width(chip))+PAD_RIGHT
+		return width+SIGN_GAP+SIGN+SIGN_PAD-PAD_RIGHT if int(chip.get("sign",0)) != 0 else width
+
+	## Pose les pastilles à partir du coin haut gauche, en lignes de `width` px au plus. Appelé à chaque image : rien à refaire sans changement.
+	func show_chips(list: Array, width: float, spacing: Vector2, ink: Font, ink_size: int) -> void:
+		if chips == list and size.x == width and gap == spacing and font == ink and font_size == ink_size: return
+		chips = list.duplicate(true);gap = spacing;font = ink;font_size = ink_size;areas.clear()
+		var cursor := Vector2.ZERO
+		for chip in chips:
+			var extent: float = chip_width(chip)
+			if cursor.x > 0.0 and cursor.x+extent > width: cursor = Vector2(0.0,cursor.y+HEIGHT+gap.y)
+			areas.append(Rect2(cursor,Vector2(extent,HEIGHT)))
+			cursor.x += extent+gap.x
+		size = Vector2(width,0.0 if chips.is_empty() else areas[-1].end.y)
+		queue_redraw()
+
+	func clear() -> void:
+		show_chips([],size.x,gap,font,font_size)
+
+	## Nombre de lignes occupées.
+	func rows() -> int:
+		return 0 if areas.is_empty() else int(round((areas[-1].position.y)/(HEIGHT+gap.y)))+1
+
+	func _get_tooltip(at_position: Vector2) -> String:
+		for index in range(areas.size()):
+			if areas[index].has_point(at_position): return str(chips[index].get("tip",""))
+		return ""
+
+	func icon_area(index: int) -> Rect2:
+		return Rect2(areas[index].position+Vector2(PAD_LEFT,(HEIGHT-ICON)*0.5),Vector2(ICON,ICON))
+
+	func text_origin(index: int) -> Vector2:
+		var ascent: float = font.get_ascent(font_size);var descent: float = font.get_descent(font_size)
+		return areas[index].position+Vector2(PAD_LEFT+ICON+ICON_GAP,(HEIGHT-ascent-descent)*0.5+ascent)
+
+	func sign_area(index: int) -> Rect2:
+		return Rect2(areas[index].position+Vector2(areas[index].size.x-SIGN_PAD-SIGN,(HEIGHT-SIGN)*0.5),Vector2(SIGN,SIGN)) if int(chips[index].get("sign",0)) != 0 else Rect2()
+
+	func _draw() -> void:
+		if font == null: return
+		for index in range(chips.size()):
+			var chip: Dictionary = chips[index]
+			draw_style_box(_box,areas[index])
+			var picture: Texture2D = chip.get("picture")
+			if picture != null: draw_texture_rect(picture,icon_area(index),false)
+			if bool(chip.get("barred",false)):
+				var from: Vector2 = icon_area(index).position+Vector2(1.5,14.5);var to: Vector2 = icon_area(index).position+Vector2(14.5,1.5)
+				draw_line(from,to,BAR_EDGE,3.6,true);draw_line(from,to,BAR_INK,1.6,true)
+			draw_string(font,text_origin(index),str(chip.text),HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,INK)
+			var mark: int = int(chip.get("sign",0))
+			if mark == 0: continue
+			var box: Rect2 = sign_area(index);var middle: Vector2 = box.get_center()
+			draw_rect(box,GAIN_FILL if mark > 0 else LOSS_FILL)
+			draw_rect(box.grow(-0.5),GAIN_EDGE if mark > 0 else LOSS_EDGE,false,1.0)
+			var glyph: Color = GAIN_INK if mark > 0 else LOSS_INK
+			draw_line(middle+Vector2(-3.5,0.5),middle+Vector2(3.5,0.5),glyph,1.5)
+			if mark > 0: draw_line(middle+Vector2(0.5,-3.0),middle+Vector2(0.5,4.0),glyph,1.5)
+
 ## Barre de mesure horizontale, sans chiffre.
 class Gauge extends Control:
 	var share: float = 0.0

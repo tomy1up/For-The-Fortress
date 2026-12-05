@@ -134,6 +134,8 @@ var combat_numbers_visible: bool = false
 var fortress_bar: ProgressBar
 var fortress_fill: StyleBoxFlat
 var details_label: Label
+var detail_chips: Control # pastilles de caractéristiques sous ou au-dessus du texte de la fiche (v0.296, maquettes de Codex)
+var details_top: float = 41.0 # haut de la zone de la fiche : plus haut devant les boutons de recrue
 ## Bonus des Vétérans (v0.280, dessin de Codex validé) : vagues tenues et gain de dégâts de l'unité sélectionnée (types 40 et 45).
 var veteran_panel: Panel
 var veteran_value: Label
@@ -157,6 +159,7 @@ var specialisation_cost: Label
 var specialisation_names: Array[Label] = []
 var specialisation_descriptions: Array[Label] = []
 var specialisation_stats: Array[Label] = []
+var specialisation_chips: Array[Control] = [] # comparaison chiffrée de chaque branche en pastilles (v0.296)
 var specialisation_buttons: Array[Button] = []
 var specialisation_cancel: Button
 var specialisation_numbers_button: Button
@@ -1330,6 +1333,7 @@ func _build_interface() -> void:
 	inspection_numbers_button.add_theme_font_size_override("font_size",13)
 	inspection_numbers_button.tooltip_text = "Alterner les fiches et aides simplifiées ou chiffrées.\nPour comparer une recrue, survolez ensuite son bouton."
 	details_label = _label(info, "", Vector2(24, 41), Vector2(876, 44), 14, Color("bbcbbf"))
+	detail_chips = Portraits.StatChips.new();detail_chips.position = Vector2(24,41);info.add_child(detail_chips)
 	_build_veteran_panel(info)
 	for type in range(5): # trois types, l'option de boutique et l'unité héroïque (v0.269)
 		var button: Button = _button(info, "", Rect2(24 + type * 294, 96, 278, 40), _buy.bind(type))
@@ -2523,6 +2527,8 @@ func _build_specialisation_selector(screen: Control) -> void:
 		specialisation_descriptions.append(_label(panel, "", Vector2(18, y+28), Vector2(362, 36), 13, Color("aabbb0")))
 		specialisation_descriptions[-1].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		specialisation_stats.append(_label(panel, "", Vector2(18, y+70), Vector2(362, 96), 13, Color("bbcbbf")))
+		specialisation_stats[-1].visible = false # remplacé par les pastilles depuis la v0.296
+		var chips := Portraits.StatChips.new();chips.position = Vector2(18,y+70);panel.add_child(chips);specialisation_chips.append(chips)
 		specialisation_buttons.append(_button(panel, "Choisir cette spécialisation", Rect2(18, y+180, 362, 32), _choose_branch.bind(branch)))
 		specialisation_buttons[-1].add_theme_font_size_override("font_size",14)
 		specialisation_buttons[-1].mouse_entered.connect(_branch_hover.bind(branch,true))
@@ -2566,12 +2572,9 @@ func _update_specialisation_choices() -> void:
 		specialisation_descriptions[branch].position.y = 154+branch*224 if specialisation_numbers_visible or model.routes.size()>2 else 166+branch*224
 		specialisation_descriptions[branch].size.y = 36 if specialisation_numbers_visible else 144 if model.routes.size()>2 else 100
 		specialisation_descriptions[branch].add_theme_font_size_override("font_size",13 if specialisation_numbers_visible else 18)
-		specialisation_stats[branch].visible = specialisation_numbers_visible
-		specialisation_stats[branch].text = _comparison_text(current,stats,true)
-		if Model.family(type) in [2, 3, 4]:
-			specialisation_stats[branch].text += "\n%s : %s → %s dégâts\nCibles : %d → %d · %s : <%s → <%s" % ["Rebonds" if Model.family(type) == 3 else "Explosion",_number(current.secondary_damage),_number(stats.secondary_damage),current.secondary_cap,stats.secondary_cap,"Distance" if Model.family(type) == 3 else "Rayon",_number(current.radius),_number(stats.radius)]
-		elif Model.family(type) == 5:
-			specialisation_stats[branch].text += "\nMalédiction : %s → %s dégâts\nÀ +1 s puis +2 s, même hors portée." % [_number(current.curse_damage),_number(stats.curse_damage)]
+		# Comparaison chiffrée en pastilles (v0.296, maquette de Codex acceptée par le porteur le 4 décembre 2026) : 7 px entre deux pastilles, 4 px entre deux lignes.
+		specialisation_chips[branch].visible = specialisation_numbers_visible
+		specialisation_chips[branch].show_chips(_comparison_chips(current,stats,type,true) if specialisation_numbers_visible else [],362.0,Vector2(7,4),specialisation_names[branch].get_theme_font("font"),14)
 		specialisation_buttons[branch].disabled = not model.upgrade_error(pending_slot, branch).is_empty()
 		var candidate: Dictionary = defender.duplicate(true)
 		candidate.level = 4; candidate.branch = branch
@@ -2707,13 +2710,81 @@ func _compact_damage(stats: Dictionary, type: int) -> String:
 	if float(stats.get("curse_damage",0.0)) > 0.0: result += " · %s : %s après 1 s et 2 s" % [_curse_label(original_type),_number(stats.curse_damage)]
 	return result
 
-func _compact_upgrade(current: Dictionary, future: Dictionary, type: int) -> String:
-	var original_type: int = type
-	type = Model.family(type)
-	var result: String = "Dégâts : %s → %s" % [_number(current.damage),_number(future.damage)]
-	if Model.family(type) in [2,3,4] and int(current.get("secondary_cap",0)) > 0: result += " · %s : %s → %s" % ["Rebond" if Model.family(type) == 3 else "Explosion",_number(current.secondary_damage),_number(future.secondary_damage)]
-	if float(current.get("curse_damage",0.0)) > 0.0: result += " · %s : %s → %s" % [_curse_label(original_type),_number(current.curse_damage),_number(future.curse_damage)]
-	return result
+## Pastilles de caractéristiques (v0.296, maquettes de Codex acceptées par le porteur le 4 décembre 2026). Une ligne de pastilles mesure 24 px ;
+## la ligne de texte de la fiche se place au-dessus (rôle, vue simple) ou au-dessous (détail, vue chiffrée).
+const CHIP_ROW: float = 24.0
+const DETAIL_TEXT_ROW: float = 22.0
+
+func _chip(icon: String, text: String, tip: String, mark: int = 0, barred: bool = false) -> Dictionary:
+	return {"icon":icon,"picture":Portraits.icon(icon),"text":text,"tip":tip,"sign":mark,"barred":barred}
+
+## Effet secondaire d'une unité, comme `_compact_damage` : explosion, rebond, puis dégâts sur la durée.
+func _effect_chips(stats: Dictionary, type: int) -> Array:
+	var chips: Array = []
+	var family: int = Model.family(type)
+	var cap: int = int(stats.get("secondary_cap",0))
+	var radius: String = _number(float(stats.get("radius",0.0)))
+	if family in [2,4] and cap > 0: chips.append(_chip("explosion_16","%s × %d autres max." % [_number(stats.secondary_damage),cap],"Explosion : %s dégâts sur jusqu’à %d autres ennemis, rayon < %s unités" % [_number(stats.secondary_damage),cap,radius]))
+	elif family == 3 and cap > 0: chips.append(_chip("rebond_16","%s × %d max." % [_number(stats.secondary_damage),cap],"Rebond : %s dégâts sur jusqu’à %d autre%s ennemi%s, distance < %s unités" % [_number(stats.secondary_damage),cap,"s" if cap > 1 else "","s" if cap > 1 else "",radius]))
+	var curse: float = float(stats.get("curse_damage",0.0))
+	if curse > 0.0: chips.append(_chip(_curse_icon(type),"%s à %s" % [_number(curse),_curse_times()],"%s : %s dégâts à %s après le tir, même hors portée" % [_curse_label(type),_number(curse),_curse_times()]))
+	return chips
+
+## Échéances des dégâts sur la durée : une de plus avec le bonus Malédiction tenace (R-39).
+func _curse_times() -> String:
+	return "1, 2 et 3 s" if Model.B_TENACIOUS in model.bonuses else "1 s et 2 s"
+
+func _curse_icon(type: int) -> String:
+	return "brulure_16" if type in MapView.FIRE_CURSE_TYPES else "malediction_16"
+
+## Dégâts, intervalle, portée et effet secondaire d'un défenseur (fiche et aperçu avant recrutement).
+func _stat_chips(stats: Dictionary, type: int) -> Array:
+	var chips: Array = [_chip("degats_16",_number(stats.damage),"Dégâts du tir principal : %s" % _number(stats.damage)),
+		_chip("cadence_16","%s s / tir" % _number(stats.interval),"Intervalle entre deux attaques : %s s" % _number(stats.interval)),
+		_chip("portee_16","%s unités" % _number(stats.range),"Portée : %s unités" % _number(stats.range))]
+	chips.append_array(_effect_chips(stats,type))
+	return chips
+
+## Une valeur avant et après une amélioration : un seul chiffre si l'écran affiche le même, sinon « avant → après » et le signe du gain (+) ou du recul (−).
+## Un intervalle plus court est un gain. `tip_unit` : unité de l'infobulle quand la pastille l'omet (portée).
+func _compare_chip(icon: String, before: float, after: float, higher_is_better: bool, caption: String, unit: String = "", tip_unit: String = "", prefix: String = "") -> Dictionary:
+	var first: String = prefix+_number(before);var second: String = prefix+_number(after)
+	var tip: String = tip_unit if not tip_unit.is_empty() else unit
+	if first == second: return _chip(icon,first+unit,"%s : %s%s" % [caption,first,tip])
+	var gain: bool = (after > before) == higher_is_better
+	return _chip(icon,"%s → %s%s" % [first,second,unit],"%s : %s → %s%s (%s)" % [caption,first,second,tip,"gain" if gain else "recul"],1 if gain else -1)
+
+## Comparaison d'une amélioration ou d'une branche. `everything` (vue chiffrée) garde les valeurs stables et ajoute la limite de cibles et le rayon ;
+## sinon seules les valeurs qui changent à l'écran restent.
+func _comparison_chips(current: Dictionary, future: Dictionary, type: int, everything: bool) -> Array:
+	var chips: Array = [_compare_chip("degats_16",float(current.damage),float(future.damage),true,"Dégâts du tir principal"),
+		_compare_chip("cadence_16",float(current.interval),float(future.interval),false,"Intervalle entre deux attaques"," s"),
+		_compare_chip("portee_16",float(current.range),float(future.range),true,"Portée",""," unités")]
+	var family: int = Model.family(type)
+	if family in [2,3,4] and (int(current.get("secondary_cap",0)) > 0 or int(future.get("secondary_cap",0)) > 0):
+		var bounce: bool = family == 3
+		chips.append(_compare_chip("rebond_16" if bounce else "explosion_16",float(current.get("secondary_damage",0.0)),float(future.get("secondary_damage",0.0)),true,"Dégâts de chaque rebond" if bounce else "Dégâts sur chaque voisin"))
+		if everything:
+			chips.append(_compare_chip("cibles_16",float(current.get("secondary_cap",0)),float(future.get("secondary_cap",0)),true,"Rebonds" if bounce else "Autres ennemis touchés"," max."))
+			chips.append(_compare_chip("rayon_16",float(current.get("radius",0.0)),float(future.get("radius",0.0)),true,"Distance de rebond" if bounce else "Rayon de l’explosion",""," unités, limite stricte","<"))
+	var curse_before: float = float(current.get("curse_damage",0.0));var curse_after: float = float(future.get("curse_damage",0.0))
+	if curse_before > 0.0 or curse_after > 0.0: chips.append(_compare_chip(_curse_icon(type),curse_before,curse_after,true,_curse_label(type)+" à "+_curse_times(),""," dégâts"))
+	if not everything: chips = chips.filter(func(chip: Dictionary) -> bool: return int(chip.sign) != 0)
+	return chips
+
+## Texte et pastilles de la fiche : sans pastille, le texte seul sur deux lignes ; sinon une ligne de texte au-dessus (`chips_first` faux) ou au-dessous de la ligne de pastilles.
+func _show_details(text: String, chips: Array = [], chips_first: bool = false, spacing: float = 8.0) -> void:
+	details_label.text = text
+	detail_chips.show_chips(chips,details_label.size.x,Vector2(spacing,4.0),details_label.get_theme_font("font"),14)
+	detail_chips.visible = not chips.is_empty()
+	if chips.is_empty():
+		details_label.position.y = details_top;details_label.size.y = 44.0
+		details_label.add_theme_font_size_override("font_size",14 if inspection_numbers_visible else 16)
+		return
+	details_label.add_theme_font_size_override("font_size",14)
+	details_label.size.y = DETAIL_TEXT_ROW
+	detail_chips.position = Vector2(details_label.position.x,details_top if chips_first else details_top+CHIP_ROW)
+	details_label.position.y = details_top+CHIP_ROW if chips_first else details_top
 
 func _toggle_inspection_numbers() -> void:
 	if choosing_faction or pending_slot >= 0 or overview_open or summary_open or model.phase == "bonus": return
@@ -2923,10 +2994,6 @@ func _branch_focus(branch: int, entered: bool) -> void:
 	_update_interface()
 	map_view.queue_redraw()
 
-func _comparison_text(current: Dictionary, future: Dictionary, multiline: bool = false) -> String:
-	var values: Array[String] = ["Dégâts : %s → %s" % [_number(current.damage),_number(future.damage)],"Intervalle : %s → %s s" % [_number(current.interval),_number(future.interval)],"Portée : %s → %s" % [_number(current.range),_number(future.range)]]
-	return ("\n" if multiline else " · ").join(values)
-
 func _refresh_upgrade_preview() -> void:
 	map_view.upgrade_preview = {}
 	if choosing_faction or overview_open or not model.can_build() or selected < 0 or model.defenders[selected].is_empty():
@@ -2949,13 +3016,15 @@ func _refresh_upgrade_preview() -> void:
 	if pending_slot >= 0: return # La fenêtre compare déjà les deux branches.
 	var current: Dictionary = model.get_stats(selected)
 	title_label.text = "APERÇU NIVEAU %d · %s" % [model.defenders[selected].level+1,current.name.to_upper()]
-	details_label.text = _comparison_text(current,future)
-	var effect: String = _effect_text(future,model.defenders[selected].type)
-	if not effect.is_empty(): details_label.text += "\nAprès amélioration : " + effect
-	if not inspection_numbers_visible:
-		details_label.text = _compact_upgrade(current,future,model.defenders[selected].type)
-		details_label.text += "\nPrix : %d or" % model.upgrade_cost(selected)
-		if model.gold >= model.upgrade_cost(selected): details_label.text += " · Or restant : %d" % (model.gold-model.upgrade_cost(selected))
+	# Gains et reculs en pastilles (v0.296, maquette de Codex acceptée par le porteur le 4 décembre 2026) : vue simple, ce qui change puis le prix ;
+	# vue chiffrée, toutes les valeurs, la limite de cibles et le rayon, puis l'effet détaillé.
+	var upgraded_type: int = model.defenders[selected].type
+	if inspection_numbers_visible:
+		_show_details(_effect_text(future,upgraded_type),_comparison_chips(current,future,upgraded_type,true),true,7.0)
+	else:
+		var price: String = "Prix : %d or" % model.upgrade_cost(selected)
+		if model.gold >= model.upgrade_cost(selected): price += " · Or restant : %d" % (model.gold-model.upgrade_cost(selected))
+		_show_details(price,_comparison_chips(current,future,upgraded_type,false),true,7.0)
 	var error: String = model.upgrade_error(selected)
 	hint_label.text = error # le prix est sur le bouton, la portée prévue sur le plateau
 	hint_label.tooltip_text = _preview_synergy_tooltip(selected,candidate)
@@ -2982,10 +3051,13 @@ func _refresh_purchase_preview() -> void:
 	var candidate: Dictionary = {"type":type,"level":1,"branch":-1}
 	map_view.preview_synergy_unit = candidate
 	title_label.text = "APERÇU AVANT ACHAT · %s · NIVEAU 1" % stats.name.to_upper()
-	details_label.text = "Dégâts : %s · Une attaque toutes les %s s · Portée : %s · Prix : %d or\n%s" % [_number(stats.damage),_number(stats.interval),_number(stats.range),model.purchase_cost(type),_recruit_effect(stats,type)]
-	if not inspection_numbers_visible:
-		details_label.text = _recruit_role(type)+" · Prix : %d or\n" % model.purchase_cost(type)+_compact_damage(stats,type)
 	var error: String = model.purchase_error(selected, type)
+	# Valeurs prévues en pastilles, prix compris (v0.296, maquette de Codex acceptée par le porteur le 4 décembre 2026) : la pièce se barre seulement si l'or manque.
+	var chips: Array = _stat_chips(stats,type)
+	var cost: int = model.purchase_cost(type)
+	chips.append(_chip("or_16","%d or" % cost,"Prix : %d or" % cost+(" · Or insuffisant" if error == "Or insuffisant." else ""),0,error == "Or insuffisant."))
+	if inspection_numbers_visible: _show_details(_recruit_effect(stats,type),chips,true)
+	else: _show_details(_recruit_role(type),chips)
 	hint_label.text = "Synergies prévues : %d" % stats.synergies.size() if error.is_empty() else error
 	hint_label.tooltip_text = _preview_synergy_tooltip(selected,candidate)
 	if model.routes.size() >= 2:
@@ -3180,8 +3252,7 @@ func _update_interface() -> void:
 	inspection_numbers_button.visible = selected >= 0
 	inspection_numbers_button.disabled = modal
 	inspection_numbers_button.text = "Vue simplifiée" if inspection_numbers_visible else "Voir les chiffres"
-	details_label.add_theme_font_size_override("font_size",14 if inspection_numbers_visible else 16)
-	details_label.position.y = 36.0 if not occupied else 41.0 # boutons de recrue plus hauts que ceux de la fiche
+	details_top = 36.0 if not occupied else 41.0 # boutons de recrue plus hauts que ceux de la fiche
 	sell_button.visible = occupied
 	sell_button.disabled = modal or not model.can_build()
 	upgrade_button.visible = occupied
@@ -3227,19 +3298,20 @@ func _update_interface() -> void:
 			missing_recruit_gold = missing if missing_recruit_gold == 0 else mini(missing_recruit_gold,missing)
 	if selected < 0:
 		title_label.text = "CONSTRUIRE · " + ("ALLIANCE" if model.faction == 0 else "HORDE")
-		details_label.text = "Choisissez un emplacement sur la carte, à la souris ou avec les touches 1 à 6."
+		_show_details("Choisissez un emplacement sur la carte, à la souris ou avec les touches 1 à 6.")
 	elif occupied:
 		var defender: Dictionary = model.defenders[selected]
 		var stats: Dictionary = model.get_stats(selected)
 		title_label.text = "%s · NIVEAU %d" % [stats.name.to_upper(), defender.level]
 		if defender.level == 4:
 			title_label.text += " · " + stats.branch_name
-		details_label.text = "Dégâts : %s · Intervalle : %s s · Portée : %s unités · Investi : %d or" % [_number(stats.damage), _number(stats.interval), _number(stats.range), defender.paid]
-		var effect: String = _effect_text(stats, defender.type)
-		if not effect.is_empty():
-			details_label.text += "\n" + effect
-		if not inspection_numbers_visible:
-			details_label.text = (_specialisation_pitch(defender.type,defender.branch) if defender.level == 4 else _recruit_role(defender.type))+"\n"+_compact_damage(stats,defender.type)
+		# Caractéristiques en pastilles (v0.296, maquette de Codex acceptée par le porteur le 4 décembre 2026) : sous le rôle en vue simple ;
+		# en vue chiffrée, au-dessus de l'effet détaillé, avec l'or investi à la fin.
+		var chips: Array = _stat_chips(stats,defender.type)
+		if inspection_numbers_visible:
+			chips.append(_chip("or_16","%d or investis" % defender.paid,"Or investi dans ce défenseur : %d or" % defender.paid))
+			_show_details(_effect_text(stats,defender.type),chips,true)
+		else: _show_details(_specialisation_pitch(defender.type,defender.branch) if defender.level == 4 else _recruit_role(defender.type),chips)
 		upgrade_button.text = "Niveau maximum" if defender.level == 4 else "Spécialisation · %d or" % model.upgrade_cost(selected) if defender.level == 3 else "Niveau %d · %d or" % [defender.level + 1, model.upgrade_cost(selected)]
 		var improvement_error: String = model.upgrade_error(selected, 0 if defender.level == 3 else -1)
 		upgrade_button.tooltip_text = _upgrade_tooltip(selected,improvement_error)
@@ -3249,7 +3321,7 @@ func _update_interface() -> void:
 		if not model.can_build(): sell_button.tooltip_text += "\nVente possible uniquement entre les vagues."
 	else:
 		title_label.text = "EMPLACEMENT LIBRE"
-		details_label.text = "Un défenseur par emplacement." # les losanges des recrues montrent leur limite (v0.295, maquette de Codex)
+		_show_details("Un défenseur par emplacement.") # les losanges des recrues montrent leur limite (v0.295, maquette de Codex)
 	if selected >= 0 and not occupied and model.can_build() and not modal:
 		if recruit_options > 0:
 			hint_label.text = "Achat possible · Survolez une recrue pour voir sa portée." if recruit_options == 1 else "%d choix d’achat · Survolez une recrue pour voir sa portée." % recruit_options

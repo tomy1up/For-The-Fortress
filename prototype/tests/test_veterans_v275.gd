@@ -140,7 +140,7 @@ func verify_panel(faction: int) -> void:
 	for _wave in range(2): play_wave(m);m.bonuses.clear();m.prepare_next_wave()
 	game._update_interface()
 	check(is_equal_approx(m.get_stats(SLOT).damage,first*1.32),"Deux vagues survivées : +32 %")
-	check(game.details_label.text.contains("Dégâts : %s" % game._number(m.get_stats(SLOT).damage)) or game.details_label.text.contains(game._number(m.get_stats(SLOT).damage)),"Dégâts renforcés dans la fiche : « %s »" % game.details_label.text)
+	check(game.details_label.text.contains("Dégâts : %s" % game._number(m.get_stats(SLOT).damage)) or game.details_label.text.contains(game._number(m.get_stats(SLOT).damage)) or game.detail_chips.chips.any(func(chip: Dictionary) -> bool: return chip.icon == "degats_16" and chip.text == game._number(m.get_stats(SLOT).damage)),"Dégâts renforcés dans la fiche : « %s »" % game.details_label.text)
 	game.free()
 
 ## Aucune autre unité ne dépend de cette mémoire.

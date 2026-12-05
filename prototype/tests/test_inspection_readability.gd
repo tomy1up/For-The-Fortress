@@ -12,6 +12,10 @@ func check(ok: bool, message: String) -> void:
 func _initialize() -> void: call_deferred("run_checks")
 func signature(scene: Node) -> String:
 	return JSON.stringify([Report.build(scene.model),str(scene.model.rng.state),scene.model.defenders])
+## Pictogrammes des pastilles de la fiche (v0.296) : les valeurs y ont quitté le texte.
+func chip_icons(scene: Node) -> Array:
+	return scene.detail_chips.chips.map(func(chip: Dictionary) -> String: return str(chip.icon))
+
 func fits(label: Label) -> bool:
 	var font: Font = label.get_theme_font("font")
 	var size: int = label.get_theme_font_size("font_size")
@@ -32,7 +36,7 @@ func run_checks() -> void:
 			check(fits(scene.details_label),"Résumé d’achat contenu sur deux lignes")
 			var preview: Dictionary = scene.map_view.purchase_preview.duplicate(true)
 			scene.inspection_numbers_button.pressed.emit()
-			check(scene.inspection_numbers_visible and scene.details_label.text.contains("Portée :") and scene.buy_buttons[offer].tooltip_text.contains("La cible principale"),"Le même aperçu conserve ses valeurs et règles complètes à la demande")
+			check(scene.inspection_numbers_visible and chip_icons(scene).has("portee_16") and scene.buy_buttons[offer].tooltip_text.contains("La cible principale"),"Le même aperçu conserve ses valeurs et règles complètes à la demande")
 			check(scene.map_view.purchase_preview == preview and signature(scene) == state,"Changer la lecture ne change ni portée prévue ni modèle")
 			scene.inspection_numbers_button.pressed.emit()
 			check(not scene.inspection_numbers_visible and fits(scene.details_label),"Retour au résumé sans achat")
@@ -43,11 +47,11 @@ func run_checks() -> void:
 				if level == 3: break
 				scene.upgrade_button.mouse_entered.emit()
 				state = signature(scene)
-				check(scene.details_label.text.contains("→") and scene.details_label.text.contains("Prix :") and fits(scene.details_label),"Gain et coût visibles avant amélioration")
+				check(scene.detail_chips.chips.any(func(chip: Dictionary) -> bool: return str(chip.text).contains("→")) and scene.details_label.text.contains("Prix :") and fits(scene.details_label),"Gain et coût visibles avant amélioration")
 				check(scene.upgrade_button.tooltip_text.is_empty(),"Aucune bulle redondante ne recouvre les gains de la vue simplifiée")
 				var future: Dictionary = scene.map_view.upgrade_preview.duplicate(true)
 				scene.inspection_numbers_button.pressed.emit()
-				check(scene.details_label.text.contains("Intervalle :") and scene.details_label.text.contains("Portée :"),"Comparaison exacte dépliée")
+				check(chip_icons(scene).has("cadence_16") and chip_icons(scene).has("portee_16"),"Comparaison exacte dépliée")
 				check(scene.map_view.upgrade_preview == future and signature(scene) == state,"Lecture du gain sans paiement ni changement d’état")
 				scene.inspection_numbers_button.pressed.emit();scene.upgrade_button.pressed.emit();scene.upgrade_button.mouse_exited.emit()
 				check(scene.model.get_stats(0) == future,"Paiement réel conforme à l’aperçu dans les deux vues")

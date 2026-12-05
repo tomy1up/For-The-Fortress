@@ -103,8 +103,9 @@ func run_checks() -> void:
 				help_scene.buy_buttons[offer].mouse_entered.emit()
 				var tooltip: String = help_scene.buy_buttons[offer].tooltip_text
 				check(not help_scene.buy_buttons[offer].disabled and tooltip.contains("Cliquez pour acheter"),"L'aide informative ne désactive pas un achat disponible")
-				check(help_scene.details_label.text.contains("Dégâts : "+help_scene._number(expected.damage)) and help_scene.details_label.text.contains("les "+help_scene._number(expected.interval)+" s"),"Dégâts et cadence affichés suivent les bonus effectifs")
-				check(tooltip.contains("Portée : "+help_scene._number(expected.range)) and help_scene.details_label.text.contains("Prix : %d or" % help_scene.model.purchase_cost(type)),"Portée et prix réduits suivent l'aperçu effectif")
+				var chip_texts: Array = help_scene.detail_chips.chips.map(func(chip: Dictionary) -> String: return str(chip.text)) # valeurs en pastilles depuis la v0.296
+				check(chip_texts.has(help_scene._number(expected.damage)) and chip_texts.has(help_scene._number(expected.interval)+" s / tir"),"Dégâts et cadence affichés suivent les bonus effectifs")
+				check(tooltip.contains("Portée : "+help_scene._number(expected.range)) and chip_texts.has(help_scene._number(expected.range)+" unités") and chip_texts.has("%d or" % help_scene.model.purchase_cost(type)),"Portée et prix réduits suivent l'aperçu effectif")
 				check(tooltip.contains(Model.ROSTER[type].name) and (faction == 0 or not tooltip.to_lower().contains("mage")),"L'aide nomme le bon défenseur de la bonne faction")
 				var text_font: Font = help_scene.details_label.get_theme_font("font")
 				var fits: bool = true

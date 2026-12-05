@@ -446,11 +446,16 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 4 décembre 2026 — Claude Code (v0.295 publiée)
+## État au 5 décembre 2026 — Claude Code (v0.296 publiée)
+
+- **v0.296, écran de mission, seconde moitié** (MAJ-154, « Oui, enchaîne », fiche `design/Ecran_mission_v0296.md`) : pastilles (`StatChips` dans `portraits.gd`, `main.gd`), touches et maillon (`valley_view.gd`). Le lot 1 est entièrement branché. Test : `test_mission_screen_v296.gd`, qui retrouve les relevés de Codex (touches 169 / 0 / 36, maillon 250 places sur 252).
+- **Suite prévue** : lots 2 (bonus), 3 (bilan), 4 (menus et campagne, avec les deux erreurs relevées par Codex), 5 (boutique et talents). Ne pas brancher « Aperçu du prochain rang d'un talent » (261cc9d7) sans le porteur.
+- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; habillage des images (v0.292) ; formulation du bandeau du boss, restée à l'ancienne (fiche v0.295).
+- Contrôles v0.296 : régression 180/180 (992 048 contrôles Godot, 17 tests Python) ; 60 défauts introduits exprès, 58 détectés (les deux autres sans effet sur les 200 cartes) ; combat inchangé (134 parties, même empreinte) ; paquet 1 050 cas et 1 059 contrôles de sources sur bureau caché ; 115 captures changées sur 1 049, dans la fiche et la spécialisation (plus un fondu d'ennemi) ; 235 références renouvelées (fiche), 251/251 au recontrôle.
+
+### v0.295 (publiée)
 
 - **v0.295, écran de mission** (MAJ-153, « Oui, commence », fiche `design/Ecran_mission_v0295.md`) : première moitié du lot 1 des maquettes de Codex (portraits, icônes 5A, compteurs, PV/menace/butin, prix et places). Images reprises de `origin/art/codex` (112 fichiers), code dans `portraits.gd` et `main.gd`. Test : `test_mission_panels_v295.gd`.
-- **Suite prévue (v0.296)** : pastilles de caractéristiques (recrutement, fiche, amélioration, spécialisation), touches, maillon décalé ; puis lots 2 (bonus), 3 (bilan), 4 (menus et campagne, avec les deux erreurs relevées par Codex), 5 (boutique et talents). Ne pas brancher « Aperçu du prochain rang d'un talent » (261cc9d7) sans le porteur.
-- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; habillage des images (v0.292) ; formulation du bandeau du boss, restée à l'ancienne (fiche v0.295).
 - Contrôles v0.295 : régression 179/179 (944 594 contrôles Godot, 17 tests Python) ; 43 défauts introduits exprès, tous détectés ; combat inchangé (134 parties, même empreinte) ; paquet 1 050 cas et 1 059 contrôles de sources sur bureau caché ; 978 captures changées sur 1 049, toutes aux places prévues ; références visuelles renouvelées, 251/251 identiques.
 
 ### v0.294 (publiée)

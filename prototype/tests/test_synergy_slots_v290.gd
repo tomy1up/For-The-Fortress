@@ -129,6 +129,6 @@ func verify_source() -> void:
 	var source: String = FileAccess.get_file_as_string("res://scripts/valley_view.gd")
 	var start: int = source.find("func _draw() -> void:")
 	var body: String = source.substr(start,source.find("\nfunc ",start+10)-start)
-	var mark: int = body.find("if index in open_slots: _draw_open_synergy_slot(center,diamond)")
+	var mark: int = body.find("if index in open_slots: _draw_open_synergy_slot(center,diamond,link_spots.get(index,center))")
 	check(mark > body.find("draw_colored_polygon(diamond, SLOT_FILL)") and mark < body.find("for item in _stage: item.draw.call()"),"Maillon posé sur la case, sous les volumes")
 	check(View.OPEN_SLOT_COLOR == Color("8bd5e6"),"Couleur de la maquette")

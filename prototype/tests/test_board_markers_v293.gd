@@ -87,34 +87,17 @@ func verify_map(number: int) -> void:
 	# Jauge de la forteresse : au pied du bâtiment, au-dessus du panneau de la fiche.
 	var gauge: Rect2 = View.fortress_gauge_area(anchor)
 	check(gauge.size == Vector2(70,8) and gauge.position.y == castle.y+27.0 and is_equal_approx(gauge.get_center().x,castle.x) and gauge.end.y < 572.0 and gauge.end.x < 1256.0,tag+" : jauge au pied de la forteresse")
-	# Touches : la première place libre, jamais l'une sur l'autre.
+	# Touches : une place par case, dans la zone de carte, jamais l'une sur l'autre. La règle des places (v0.296) est vérifiée par test_mission_screen_v296.gd.
 	for army in range(4):
 		m.reset();m.select_faction(number%2);m.gold = 90000
 		for slot in range(6): if army == 1 or (army == 2 and slot%2 == 0) or (army == 3 and slot%2 == 1): m.buy(slot,(number%2)*3+slot%3)
 		var places: Array[int] = view.keycap_places()
-		check(places.size() == 6 and (army != 0 or places[0] == 0),tag+" : une place par case")
+		check(places.size() == 6,tag+" : une place par case")
 		for slot in range(6):
 			var area: Rect2 = View.keycap_area(View.project(m.slots[slot]),places[slot])
 			check(area.size == Vector2(18,16) and Rect2(302,60,978,540).encloses(area),tag+" : touche %d dans la zone de carte" % (slot+1))
 			for other in range(slot): check(not area.grow(0.5).intersects(View.keycap_area(View.project(m.slots[other]),places[other])),tag+" : touches %d et %d séparées" % [other+1,slot+1])
-			for place in range(places[slot]): # une place d'avant n'est laissée que si elle est prise
-				var box: Rect2 = View.keycap_area(View.project(m.slots[slot]),place).grow(1.0)
-				var taken: bool = false
-				for other in range(6):
-					if not m.defenders[other].is_empty() and View.defender_footprint(View.project(m.slots[other]),int(m.defenders[other].type)).intersects(box): taken = true
-					if other < slot and View.keycap_area(View.project(m.slots[other]),places[other]).grow(1.0).intersects(box): taken = true
-				check(taken,tag+" : touche %d écartée seulement si sa place est prise" % (slot+1))
-			# une place libre de tout défenseur et de toute touche déjà posée est toujours préférée
-			var open: Array = range(View.KEYCAP_PLACES.size()).filter(func(place: int) -> bool: return keycap_free(m,places,slot,place))
-			check(open.is_empty() or places[slot] == int(open[0]),tag+" : touche %d à la première place libre" % (slot+1))
 	view.free()
-
-func keycap_free(m: RefCounted, places: Array[int], slot: int, place: int) -> bool:
-	var box: Rect2 = View.keycap_area(View.project(m.slots[slot]),place).grow(1.0)
-	for other in range(6):
-		if not m.defenders[other].is_empty() and View.defender_footprint(View.project(m.slots[other]),int(m.defenders[other].type)).intersects(box): return false
-		if other < slot and View.keycap_area(View.project(m.slots[other]),places[other]).grow(1.0).intersects(box): return false
-	return true
 
 func verify_labels() -> void:
 	for case in [[0,0,[],true],[0,-1,[0],true],[0,-1,[1],false],[1,0,[2],false],[2,-1,[0,2],true]]: check(View.entry_label_filled(case[0],case[1],case[2]) == case[3],"Cartouche rempli : survol ou ennemi inspecté")
@@ -229,5 +212,5 @@ func verify_source() -> void:
 	check(body.find("_enemy_bars.clear()") > 0 and body.find("_enemy_bars.clear()") < volumes and body.find("_draw_breach_feedback()") > volumes,"Barres relevées à chaque image, avant la bulle")
 	var slot: String = source.substr(source.find("func _draw_open_synergy_slot("),600)
 	check(slot.find("draw_polyline(rim,SYNERGY_INK,4.0,true)") > 0 and slot.find("draw_polyline(rim,SYNERGY_INK") < slot.find("draw_polyline(rim,OPEN_SLOT_COLOR,2.0,true)") and slot.find("draw_polyline(rim,OPEN_SLOT_COLOR") < slot.find("draw_circle("),"Liseré du losange sous le maillon")
-	check(body.find("_draw_open_synergy_slot(center,diamond)") < volumes,"Liseré sous les volumes")
+	check(body.find("_draw_open_synergy_slot(center,diamond,link_spots.get(index,center))") > 0 and body.find("_draw_open_synergy_slot(center,diamond,") < volumes,"Liseré sous les volumes")
 	check(not source.contains("\"ENTRÉE") and not source.contains("\"FORTERESSE"),"Plus de mot pour l'entrée ni la forteresse sur le plateau")

@@ -65,9 +65,9 @@ func run_checks() -> void:
 		var descriptions_fit: bool = true
 		for label in scene.specialisation_descriptions: descriptions_fit = descriptions_fit and label.get_line_count()*label.get_line_height() <= 100
 		check(descriptions_fit,"Les deux rôles de spécialisation tiennent dans leur carte")
-		check(not scene.specialisation_numbers_visible and not scene.specialisation_stats[0].visible and not scene.specialisation_stats[1].visible,"Spécialisations : compromis lisible avant les chiffres")
+		check(not scene.specialisation_numbers_visible and not scene.specialisation_chips[0].visible and not scene.specialisation_chips[1].visible,"Spécialisations : compromis lisible avant les chiffres")
 		scene.specialisation_numbers_button.pressed.emit()
-		check(scene.specialisation_numbers_visible and scene.specialisation_stats[0].visible and scene.specialisation_stats[1].visible and scene.specialisation_stats[0].text.contains("→"),"Les deux comparaisons exactes restent disponibles sur demande")
+		check(scene.specialisation_numbers_visible and scene.specialisation_chips[0].visible and scene.specialisation_chips[1].visible and scene.specialisation_chips[0].chips.any(func(chip: Dictionary) -> bool: return str(chip.text).contains("→")),"Les deux comparaisons exactes restent disponibles sur demande (pastilles depuis la v0.296)")
 		scene._process(100)
 		check(signature(scene) == before and scene.pending_slot == 0,"Consultation des chiffres sans débit, passage de niveau ou lancement")
 		scene.specialisation_numbers_button.pressed.emit(); scene._cancel_specialisation(); scene._upgrade()

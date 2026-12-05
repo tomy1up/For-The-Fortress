@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.296**. Écran de mission : caractéristiques en pastilles dans la fiche, avant le recrutement, l'amélioration et la spécialisation ; touches 1 à 6 dégagées des défenseurs ; maillon décalé hors d'une case cachée. [Notes](design/essais/v0296_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.296).
+
 **Prototype v0.295**. Écran de mission : portraits cadrés des défenseurs et des attaquants, pictogrammes devant les compteurs, les PV et le butin, prix et places des recrues en losanges. [Notes](design/essais/v0295_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.295).
 
 **Prototype v0.294**. La prévision d'une vague à un seul groupe ne répète plus les effectifs par entrée, déjà sur la carte. [Notes](design/essais/v0294_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.294).
