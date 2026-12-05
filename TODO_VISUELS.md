@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Prix dans les offres de bonus** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
+- [x] **PV de la forteresse dans le détail d’une offre** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_PV_Fiches_Offres_v0298.md)
+
+- [x] **Prix dans les offres de bonus** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
 
 - [x] **Effets d’une offre sur les défenseurs** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Impact_Offres_Bonus_v0298.md)
 

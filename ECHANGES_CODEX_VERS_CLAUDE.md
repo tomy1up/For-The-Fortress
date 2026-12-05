@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — PV de la forteresse dans le détail d’une offre (ouvert)
+
+Maquette v0.298 en attente d’avis. Deux jauges sur la même échelle montrent les PV et le maximum avant et après le choix. Conserver les lignes des autres effets. [Comparatif](design/Visuels_PV_Fiches_Offres_v0298.md)
+
 ### 2026-12-05 — Prix dans les offres de bonus (ouvert)
 
-Maquette v0.298 en attente d’avis. Prix de recrutement et d’amélioration côte à côte, avec portrait par recrue et repère du versement immédiat pour Fortune royale. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6abb1d1b`. Prix de recrutement et d’amélioration côte à côte, avec portrait par recrue et repère du versement immédiat pour Fortune royale. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
 
 ### 2026-12-05 — Effets d’une offre sur les défenseurs (ouvert)
 

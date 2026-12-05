@@ -1,6 +1,6 @@
 # Comparer les prix dans les offres de bonus
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Prix des recrues et des améliorations avec Marché noir](essais/bonus_prix_v0298/Marche_noir_Comparatif.png)
 
