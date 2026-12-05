@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Charge du Bouquetin dans l’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Le seuil sur la jauge et la pastille suivent la disponibilité, l’accélération et la fin de charge. [Réglages et captures](design/Visuels_Bouquetin_Charge_Inspection.md)
+
 ### 2026-12-05 — Accélération du Scorpion dans l’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Le repère affiche le multiplicateur uniquement pendant la rafale effective. [Réglages et captures](design/Visuels_Scorpion_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b07ccb1c`. Le repère affiche le multiplicateur uniquement pendant la rafale effective. [Réglages et captures](design/Visuels_Scorpion_Inspection.md)
 
 ### 2026-12-05 — Enfouissement de la Taupe dans l’inspection (ouvert)
 

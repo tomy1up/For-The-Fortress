@@ -1,6 +1,6 @@
 # Accélération du Scorpion dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 5 décembre 2026, à brancher.
 
 ![Comparatif de la fiche en alerte et en rafale](essais/scorpion_inspection_v0295/Scorpion_avant_apres.png)
 

@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Accélération du Scorpion dans l’inspection.** Maquette v0.295 du repère de rafale. 24 captures et 6 331 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Scorpion_Inspection.md)
+**5 décembre — Charge du Bouquetin dans l’inspection.** Maquette v0.295 avec seuil de vie et trois états de charge. 20 captures et 1 060 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Bouquetin_Charge_Inspection.md)
+
+**5 décembre — Accélération du Scorpion dans l’inspection.** Maquette v0.295 du repère de rafale. 24 captures et 6 331 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Scorpion_Inspection.md)
 
 **5 décembre — Enfouissement de la Taupe dans l’inspection.** Maquette v0.295 de la surface et du passage sous terre. 24 captures et 1 060 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Taupe_Inspection.md)
 
