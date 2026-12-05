@@ -1,6 +1,6 @@
 # Vagues jouées par chaque défenseur au bilan
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Frise de présence par défenseur en Alliance et en Horde](essais/presence_defenseurs_v0296/Presence_par_vague.png)
 

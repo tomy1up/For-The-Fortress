@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Vagues jouées par chaque défenseur** — Maquette v0.296 livrée pour avis le 5 décembre. [Aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
+- [x] **Résultat de chaque vague dans le bilan** — Maquette v0.296 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Resultats_Vagues_Bilan.md)
+
+- [x] **Vagues jouées par chaque défenseur** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
 
 - [x] **Frise des pertes par vague** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu](design/Visuels_Frise_Pertes_Bilan.md)
 

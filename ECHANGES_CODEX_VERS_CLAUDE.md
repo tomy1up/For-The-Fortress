@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Résultat de chaque vague dans le bilan (ouvert)
+
+Maquette v0.296 en attente d’avis. Quatre formes dans la colonne Résultat, avec le libellé exact à conserver au survol et pour l’accessibilité. [Réglages et aperçu](design/Visuels_Resultats_Vagues_Bilan.md)
+
 ### 2026-12-05 — Vagues jouées par chaque défenseur (ouvert)
 
-Maquette v0.296 en attente d’avis. La colonne Vagues montre la présence par recrue, y compris les recrues revendues. [Réglages et aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d2ce8f95`. La colonne Vagues montre la présence par recrue, y compris les recrues revendues. [Réglages et aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
 
 ### 2026-12-05 — Frise des pertes par vague dans le bilan (ouvert)
 
