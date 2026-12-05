@@ -1,6 +1,6 @@
 # Protections de la forteresse dans les bonus acquis
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Losanges de la Herse et de la Muraille vivante](essais/protections_acquises_v0296/Protections_bonus_acquis.png)
 

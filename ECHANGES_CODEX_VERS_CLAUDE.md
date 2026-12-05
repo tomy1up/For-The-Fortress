@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Versements d’or dans les bonus acquis (ouvert)
+
+Maquette v0.296 en attente d’avis. Montant déjà versé sur R-42 et R-59 dans l’inventaire, remise de Fortune royale conservée sur sa ligne. [Réglages et aperçu](design/Visuels_Versements_Bonus_Acquis.md)
+
 ### 2026-12-05 — Protections dans les bonus acquis (ouvert)
 
-Maquette v0.296 en attente d’avis. Les deux cartes partagent les losanges et la source d’état proposés pour le compteur de protections en combat. [Réglages et aperçu](design/Visuels_Protections_Bonus_Acquis.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `408e6724`. Les deux cartes partagent les losanges et la source d’état proposés pour le compteur de protections en combat. [Réglages et aperçu](design/Visuels_Protections_Bonus_Acquis.md)
 
 ### 2026-12-05 — État du Dernier souffle dans les bonus acquis (ouvert)
 

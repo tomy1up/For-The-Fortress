@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Protections dans les bonus acquis** — Maquette v0.296 des losanges sur la Herse et la Muraille vivante, livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Protections_Bonus_Acquis.md)
+- [x] **Versements d’or dans les bonus acquis** — Maquette v0.296 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Versements_Bonus_Acquis.md)
+
+- [x] **Protections dans les bonus acquis** — Maquette v0.296 des losanges sur la Herse et la Muraille vivante, acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Protections_Bonus_Acquis.md)
 
 - [x] **État du Dernier souffle dans les bonus acquis** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Etat_Dernier_Souffle.md)
 
