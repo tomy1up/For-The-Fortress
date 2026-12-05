@@ -1,6 +1,6 @@
 # Protections restantes de la forteresse en combat
 
-Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Herse et Muraille vivante avant et après utilisation](essais/protections_forteresse_v0295/Protections_trois_etats.png)
 
@@ -16,4 +16,4 @@ Lire `B_GATE` et `H_WALL` parmi les bonus acquis. Pour la Herse, la protection e
 
 ## Contrôles
 
-Vingt-huit captures dans les deux factions sur le Gué. Un calendrier d’atelier déclenche des arrivées successives avec la Herse et la Muraille actives. Les premières arrivées consomment les protections avant que les PV baissent. La préparation suivante restaure les losanges. Les paires sans bonus acquis sont identiques. Les autres différences se limitent aux cadres dessinés dans le panneau gauche. Les trois suites ciblées totalisent 272 716 contrôles de référence réussis. La suite de lisibilité signale des avertissements de focus dans la boutique. L’intégration et ses tests restent à faire après validation.
+Vingt-huit captures dans les deux factions sur le Gué. Un calendrier d’atelier déclenche des arrivées successives avec la Herse et la Muraille actives. Les premières arrivées consomment les protections avant que les PV baissent. La préparation suivante restaure les losanges. Les paires sans bonus acquis sont identiques. Les autres différences se limitent aux cadres dessinés dans le panneau gauche. Les trois suites ciblées totalisent 272 716 contrôles de référence réussis. La suite de lisibilité signale des avertissements de focus dans la boutique. L’intégration au jeu et ses tests restent à faire.
