@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.298**. Bilan de partie : pictogrammes et jauge des chiffres clés, frise des pertes, carte du boss final, arrivées par entrée, pertes et soins de la forteresse par vague, vagues jouées et nature des dégâts de chaque défenseur (maquettes de Codex). [Notes](design/essais/v0298_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.298).
+
 **Prototype v0.297**. Bonus : pictogrammes de l'effet, de la condition et de la contrepartie dans les offres et les bonus acquis (icônes 5C de Codex). [Notes](design/essais/v0297_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.297).
 
 **Prototype v0.296**. Écran de mission : caractéristiques en pastilles dans la fiche, avant le recrutement, l'amélioration et la spécialisation ; touches 1 à 6 dégagées des défenseurs ; maillon décalé hors d'une case cachée. [Notes](design/essais/v0296_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.296).
