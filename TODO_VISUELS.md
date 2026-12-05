@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Dernier souffle dans le détail de l’offre** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Dernier_Souffle_Fiche_Offre_v0298.md)
+- [x] **Forge ardente dans le détail de l’offre** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Forge_Fiche_Offre_v0298.md)
+
+- [x] **Dernier souffle dans le détail de l’offre** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Dernier_Souffle_Fiche_Offre_v0298.md)
 
 - [x] **Herse et Muraille vivante dans le détail des offres** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Protections_Fiche_Offre_v0298.md)
 

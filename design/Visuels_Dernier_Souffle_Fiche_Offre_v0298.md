@@ -1,6 +1,6 @@
 # Dernier souffle dans le détail de l’offre
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Aperçu du sauvetage de la forteresse dans les deux factions](essais/bonus_souffle_offre_v0298/Dernier_souffle_Comparatif.png)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Forge ardente dans le détail de l’offre (ouvert)
+
+Maquette v0.298 en attente d’avis. La fiche H-03 montre le défenseur qui recevrait le niveau gratuit et son emplacement sur la miniature. [Comparatif](design/Visuels_Forge_Fiche_Offre_v0298.md)
+
 ### 2026-12-05 — Dernier souffle dans le détail de l’offre (ouvert)
 
-Maquette v0.298 en attente d’avis. La fiche R-53 montre le résultat au coup fatal et les PV rendus selon la faction. Le repère d’usage unique est visible dans l’aperçu. [Comparatif](design/Visuels_Dernier_Souffle_Fiche_Offre_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d2c65029`. La fiche R-53 montre le résultat au coup fatal et les PV rendus selon la faction. Le repère d’usage unique est visible dans l’aperçu. [Comparatif](design/Visuels_Dernier_Souffle_Fiche_Offre_v0298.md)
 
 ### 2026-12-05 — Herse et Muraille vivante dans le détail des offres (ouvert)
 
