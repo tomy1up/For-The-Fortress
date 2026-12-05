@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Zones d’effet dans le détail des offres (ouvert)
+
+Maquette v0.298 en attente d’avis. Les fiches R-29, R-30 et H-15 montrent la zone d’effet sur le trajet, avec sélection d’entrée si plusieurs routes sont possibles. [Comparatif](design/Visuels_Zones_Fiches_Offres_v0298.md)
+
 ### 2026-12-05 — Promotion et Ascension dans le détail des offres (ouvert)
 
-Maquette v0.298 en attente d’avis. Les fiches R-44 et R-55 montrent les défenseurs améliorés avec leurs transitions et leurs emplacements. Les statistiques restent accessibles sous cette liste. [Comparatif](design/Visuels_Niveaux_Fiches_Offres_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `750bfbf9`. Les fiches R-44 et R-55 montrent les défenseurs améliorés avec leurs transitions et leurs emplacements. Les statistiques restent accessibles sous cette liste. [Comparatif](design/Visuels_Niveaux_Fiches_Offres_v0298.md)
 
 ### 2026-12-05 — Forge ardente dans le détail de l’offre (ouvert)
 

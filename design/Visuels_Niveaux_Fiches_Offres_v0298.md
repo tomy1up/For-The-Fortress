@@ -1,6 +1,6 @@
 # Promotion et Ascension dans le détail des offres
 
-Maquette contrôlée sur le Gué et à la Grotte aux Cristaux en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué et à la Grotte aux Cristaux en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Défenseurs améliorés et leurs emplacements avec Promotion et Ascension](essais/bonus_niveaux_offre_v0298/Promotion_Ascension_Comparatif.png)
 
