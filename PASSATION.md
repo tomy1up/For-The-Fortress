@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Réparations dans le détail de l’offre.** Maquette v0.298 de la jauge de soins estimés, 24 captures et douze scénarios. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Reparations_Fiche_Offre_v0298.md)
+**5 décembre — Pacte de sang dans le détail de l’offre.** Maquette v0.298 de la contrepartie en PV maximum, seize captures et huit choix vérifiés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Pacte_Fiche_Offre_v0298.md)
+
+**5 décembre — Réparations dans le détail de l’offre.** Maquette v0.298 de la jauge de soins estimés, 24 captures et douze scénarios. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Reparations_Fiche_Offre_v0298.md)
 
 **5 décembre — Intérêts dans le détail de l’offre.** Maquette v0.298 du gain estimé et de son plafond, 32 captures et seize scénarios. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Interets_Fiche_Offre_v0298.md)
 

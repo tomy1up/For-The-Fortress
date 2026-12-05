@@ -1,6 +1,6 @@
 # Réparations dans le détail de l’offre
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Aperçu des PV récupérés en fin de vague gagnée avec Réparations](essais/bonus_reparations_offre_v0298/Reparations_Comparatif.png)
 
