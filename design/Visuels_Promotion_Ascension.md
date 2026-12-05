@@ -1,6 +1,6 @@
 # Signal de Promotion et d’Ascension au retour sur le plateau
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Montées de niveau simultanées après Promotion ou Ascension](essais/promotions_v0296/Promotions.gif)
 
