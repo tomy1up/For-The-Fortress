@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Signal du Dernier souffle (ouvert)
+
+Maquette v0.295 en attente d’avis. Losange doré au déclenchement effectif du bonus R-53, même zone que le signal des passages bloqués. [Réglages et aperçu](design/Visuels_Dernier_Souffle.md)
+
 ### 2026-12-05 — Signal de passage bloqué (ouvert)
 
-Maquette v0.295 en attente d’avis. Pictogramme de la protection effectivement consommée, brièvement près de la porte. [Réglages et aperçu](design/Visuels_Signal_Protections.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `e06c3792`. Pictogramme de la protection effectivement consommée, brièvement près de la porte. [Réglages et aperçu](design/Visuels_Signal_Protections.md)
 
 ### 2026-12-05 — Protections restantes de la forteresse (ouvert)
 

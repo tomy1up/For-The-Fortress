@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Signal de passage bloqué.** Maquette v0.295 dans les deux factions, 54 captures. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Signal_Protections.md)
+**5 décembre — Signal du Dernier souffle.** Maquette v0.295 dans les deux factions, 42 captures et 450 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Dernier_Souffle.md)
+
+**5 décembre — Signal de passage bloqué.** Maquette v0.295 dans les deux factions, 54 captures. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Signal_Protections.md)
 
 **5 décembre — Protections restantes de la forteresse.** Maquette v0.295 de la Herse et de la Muraille vivante. 28 captures et 272 716 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Protections_Forteresse.md)
 

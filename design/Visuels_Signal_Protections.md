@@ -1,6 +1,6 @@
 # Signal de passage bloqué près de la forteresse
 
-Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.295, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Signal de passage bloqué dans les deux factions](essais/signal_protections_v0295/Signal_de_blocage.gif)
 
