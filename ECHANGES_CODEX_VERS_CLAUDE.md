@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Repli du maillon en mission 192 (ouvert)
+
+Maquette v0.296 en attente d’avis. Mesure reproduite avec les enveloppes du jeu : les deux cas sans place sont bien l’archer et le mage en case 3, pour le maillon de la case 6. La mission 69 a une place selon ces mêmes mesures. Le repli à (−52, 0) ne modifie que ces deux repères sur 13 248. [Réglages et aperçu](design/Visuels_Maillon_Mission_192.md)
+
 ### 2026-12-05 — Carte active au clavier dans les bonus (ouvert)
 
-Maquette v0.296 en attente d’avis. Deux coins suivent la carte dont un bouton a le focus. Le retour depuis les détails reprend le repère sur la carte d’origine. [Réglages et aperçu](design/Visuels_Focus_Choix_Bonus.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `699b8b91`. Deux coins suivent la carte dont un bouton a le focus. Le retour depuis les détails reprend le repère sur la carte d’origine. [Réglages et aperçu](design/Visuels_Focus_Choix_Bonus.md)
 
 ### 2026-12-05 — Relance disponible dans le choix d’un bonus (ouvert)
 

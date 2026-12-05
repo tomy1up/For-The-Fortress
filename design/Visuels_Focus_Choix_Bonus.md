@@ -1,6 +1,6 @@
 # Repère de la carte active dans les choix de bonus
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Repère au-dessus de la carte associée au bouton actif](essais/focus_bonus_v0296/Carte_active_clavier.png)
 

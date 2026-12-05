@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Carte active au clavier dans les bonus.** Maquette v0.296 du repère de carte, 36 captures et 1 436 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Focus_Choix_Bonus.md)
+**5 décembre — Repli du maillon en mission 192.** Maquette v0.296, 13 248 positions contrôlées et dix captures. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Maillon_Mission_192.md)
+
+**5 décembre — Carte active au clavier dans les bonus.** Maquette v0.296 du repère de carte, 36 captures et 1 436 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Focus_Choix_Bonus.md)
 
 **5 décembre — Relance disponible dans le choix d’un bonus.** Maquette v0.296 du compteur partagé par les choix ordinaire et héroïque, 32 captures et 1 783 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Relance_Choix_Bonus.md)
 
