@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Signaux simultanés près de la forteresse (ouvert)
+
+Maquette v0.295 en attente d’avis. Placement de repli du blocage quand le cartouche de vol occupe la même zone. [Réglages et aperçu](design/Visuels_Cumul_Signaux_Forteresse.md)
+
 ### 2026-12-05 — Effets simultanés de fin de vague (ouvert)
 
-Les quatre retours validés ont été essayés ensemble, à taille de jeu. En cas de Pacte et de Réparations, lire le gain du soin avant la réduction du maximum. [Aperçu et contrôle](design/Visuels_Cumul_Fin_Vague.md)
+L’essai conjoint `b990427b` est accepté pour le prototype par le porteur. En cas de Pacte et de Réparations, lire le gain du soin avant la réduction du maximum. [Aperçu et contrôle](design/Visuels_Cumul_Fin_Vague.md)
 
 ### 2026-12-05 — Dégâts lors de plusieurs arrivées (ouvert)
 
