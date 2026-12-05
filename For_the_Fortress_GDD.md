@@ -1,6 +1,8 @@
 # For the Fortress!
 
-Game Design Document — Version 1.41 — 5 décembre 2026
+Game Design Document — Version 1.42 — 5 décembre 2026
+
+Version 0.300 du jeu (5 décembre 2026) : **menus de campagne, faction, progression et chapitres** (MAJ-158) : colonnes et emblèmes des factions, progression illustrée, solde et récompenses en pictogrammes, biomes et cases des missions dans la liste des chapitres, état de l'option de boutique sur sa case.
 
 Version 0.299 du jeu (5 décembre 2026) : **menus de campagne, mission et Héroïque** (MAJ-157) : fiches des Rencontres en pictogrammes et liste défilante, rappels illustrés, pictogrammes de la fiche de chapitre héroïque, nouveautés et unité héroïque dans l'encart ; deux erreurs corrigées (dixième type d'ennemi caché, Vents contraires rappelés annoncés décalés).
 
@@ -1903,6 +1905,7 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-158 | **Menus de campagne, faction, progression et chapitres** (seconde moitié du lot 4 des maquettes de Codex) : choix de faction, colonne aux couleurs de la faction, emblème et contour de focus ; progression de chaque faction, PO, PV au départ, talents et XP vers le prochain point avec une barre, « Plafond de talents atteint », bouton « Placer les points » ; solde de la campagne et récompenses de première victoire en pictogrammes, atténuées si la mission est verrouillée, coche « Récompenses déjà perçues » ; liste des chapitres, biome par paire de chapitres et une case par mission, cadenas, sablier ou tiret selon l'état ; option de boutique, état sur la quatrième case (+, coche, médaille, cadenas), laurier du héros, phrase du pied retirée ; pastille « Lourds » de Perce-armures sur l'effet de dégâts dans les offres et les bonus acquis ; affichage seulement — V | Maquettes acceptées par le porteur du 2 au 4 décembre 2026 (56d60989, 5f668ea7, 76eca11d, ddeaebbc, 4d993c42) et icônes du lot 5B (027a146d, 2 décembre), branchement demandé le 5 décembre (« Oui, v0.300 ») ; pastille « Lourds » alignée à la demande de Codex du 5 décembre ; neuf icônes 5B restent pour des écrans à venir ; habillage de prototype, jugé par le porteur sur la version publiée ; `design/Menus_campagne_v0300.md` |
 | MAJ-157 | **Menus de campagne, mission et Héroïque** (première moitié du lot 4 des maquettes de Codex) : Rencontres, PV (entiers, décision du porteur du 5 décembre 2026), dégâts à la forteresse, effectif et vagues d'apparition en pictogrammes, liste défilante (l'écran cachait le dixième type d'ennemi dans 94 vues sur 8 800) ; rappels de l'Héroïque en lignes illustrées avec leur moment, Vents contraires rappelés annoncés « permanents » sur la fiche, en combat et dans le rapport (ils étaient annoncés décalés de 6 s) ; fiche du chapitre héroïque, pictogrammes des bonus (lot 5C) et repère « Nouveau » ; encart héroïque, nouveautés en lignes illustrées, ligne du laurier retirée, carte de l'unité héroïque au chapitre 20 ; affichage seulement — V | Maquettes acceptées par le porteur le 4 décembre 2026 (6e517f3b, 836e4f72, d2fee275, 1e83bd84), branchement demandé le 5 décembre (« Oui, lot 4 ») ; seconde moitié du lot 4 prévue en v0.300 ; PV entiers appliqués aux seules Rencontres, les autres écrans suivront dans un lot dédié ; « Aperçu du prochain rang d'un talent » (261cc9d7) reste en attente d'avis du porteur ; `design/Menus_campagne_v0299.md` |
 | MAJ-156 | **Bilan de partie** (lot 3 des maquettes de Codex) : Essentiel, pictogrammes et jauge des PV dans les chiffres clés, versement de PO teinté, frise des pertes par vague (un clic ouvre la vague), carte du boss final (portrait, état, PV restants) ; arrivées à la forteresse par entrée en pastilles (Essentiel et Vagues, cartes à plusieurs entrées) ; Vagues, colonne « PV forteresse » avec pertes et soins à la même échelle ; Défenseurs, dix cases de présence et barre partagée entre dégâts directs, explosions et rebonds, dégâts sur la durée ; affichage seulement — V | Maquettes acceptées par le porteur les 3 décembre (72d04170, c4d3ae91, d19edcc8) et 5 décembre 2026 (d2ce8f95, 2b0f26cb, 47de8103, c9b280ff), `po_24` du lot 5B validé le 2 décembre, branchement demandé le 5 décembre (« Oui, lot 3 ») ; « Résultat de chaque vague » (286261e8) reste en attente d'avis du porteur, non branché ; `design/Bilan_v0298.md` |
 | MAJ-155 | **Pictogrammes des bonus** (lot 2 des maquettes de Codex) : icônes 5C (13 effets, 25 pastilles de condition et la flèche de contrepartie) dans les offres, en bande entre le nom et les chiffres, et dans les bonus acquis, en colonne à gauche des chiffres ; pastille de condition sur le premier effet, flèche vers le bas sur chaque contrepartie (Pacte de sang : la flèche seule) ; associations du manifeste de Codex pour les 75 bonus et les deux factions ; affichage seulement — V | Lot 5C validé par le porteur le 2 décembre 2026, maquettes des offres et des bonus acquis acceptées le 3 décembre, branchement demandé le 5 décembre (« Oui, lot 2 ») ; `design/Pictogrammes_bonus_v0297.md` |
@@ -2332,6 +2335,8 @@ Version 1.40 — 5 décembre 2026 : jeu 0.298. **Bilan de partie** (MAJ-156).
 
 Version 1.41 — 5 décembre 2026 : jeu 0.299. **Menus de campagne, mission et Héroïque** (MAJ-157).
 
+Version 1.42 — 5 décembre 2026 : jeu 0.300. **Menus de campagne, faction, progression et chapitres** (MAJ-158).
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2624,7 +2629,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 5 décembre 2026 (GDD 1.41, jeu 0.299)
+### État au 5 décembre 2026 (GDD 1.42, jeu 0.300)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2646,7 +2651,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.41, jeu 0.299 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.42, jeu 0.300 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -3136,5 +3141,6 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.297 | Pictogrammes des bonus : offres et bonus acquis ; GDD 1.39 |
 | 0.298 | Bilan de partie : chiffres clés, frise des pertes, boss, arrivées, PV par vague, défenseurs ; GDD 1.40 |
 | 0.299 | Menus de campagne, mission et Héroïque : Rencontres, rappels, fiche et encart héroïques ; deux erreurs corrigées ; GDD 1.41 |
+| 0.300 | Menus de campagne, faction, progression et chapitres : choix de faction, progression, solde et récompenses, biomes, option de boutique ; GDD 1.42 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

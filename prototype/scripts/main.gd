@@ -42,6 +42,7 @@ const CampaignScreen = preload("res://scripts/campaign_screen.gd")
 const Portraits = preload("res://scripts/portraits.gd")
 const BonusIcons = preload("res://scripts/bonus_icons.gd")
 const SummaryMarks = preload("res://scripts/summary_marks.gd")
+const MenuMarks = preload("res://scripts/menu_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
 var wave_notice_remaining: float = 0.0
@@ -86,6 +87,8 @@ var home_resources: Array[Label] = []
 var home_points: Array[Label] = []
 var home_hp: Array[Label] = []
 var home_hints: Array[Label] = []
+## Synthèse illustrée de chaque faction (v0.300, maquette de Codex 5f668ea7) ; les libellés ci-dessus restent pour une sauvegarde à vérifier ou absente.
+var home_progress: Array[Control] = []
 var home_progress_key: String = ""
 var summary_core_cards: Array[Panel] = []
 var summary_core_titles: Array[Label] = []
@@ -2374,6 +2377,9 @@ func _build_faction_selector(screen: Control) -> void:
 		home_hints.append(_label(panel,"",Vector2(x,392),Vector2(350,44),13,Color("aabbb0")))
 		meta_buttons.append(_button(panel,"Préparer les talents",Rect2(x,442,350,38),_open_meta.bind(camp)))
 		meta_buttons[-1].disabled = meta_profile == null
+		home_progress.append(MenuMarks.HomeProgress.new(Vector2(x,298),camp));panel.add_child(home_progress[-1]);home_progress[-1].hide()
+		# Couleurs, emblème et contour de focus de la faction (v0.300, maquette de Codex 56d60989) ; parcours inchangés.
+		MenuMarks.dress_faction(panel,faction_buttons[camp],meta_buttons[camp],camp)
 	meta_income = _label(panel,"",Vector2(30,498),Vector2(740,26),13,Color("cdb47e"))
 	meta_income.mouse_filter = Control.MOUSE_FILTER_STOP
 	_label(panel,model.map_definition.title+" · Première victoire : 60 PO + 100 XP",Vector2(30,534),Vector2(740,24),13,Color("aabbb0"))
@@ -2384,6 +2390,9 @@ func _refresh_home_progress() -> void:
 	if key == home_progress_key: return
 	home_progress_key = key
 	for camp in range(2):
+		var illustrated: bool = meta_profile != null and not meta_profile.blocked
+		home_progress[camp].visible = illustrated
+		for label in [home_resources[camp],home_points[camp],home_hp[camp],home_hints[camp]]: label.visible = not illustrated # textes gardés pour les autres lectures
 		meta_buttons[camp].disabled = meta_profile == null
 		meta_buttons[camp].text = "Préparer les talents"
 		meta_buttons[camp].tooltip_text = "Répartir les points débloqués par l’XP dans les trois arbres de cette faction."
@@ -2408,8 +2417,10 @@ func _refresh_home_progress() -> void:
 		home_points[camp].text = "%d point%s actif%s · %d à placer" % [active,"s" if active != 1 else "","s" if active != 1 else "",free]
 		home_hp[camp].text = "Forteresse au départ : %d PV" % [Model.INITIAL_HP+Model.MetaTalents.extra_hp(camp,bank.ranks)]
 		var next_xp: int = MetaProfile.Experience.xp_for_points(int(bank.points)+1)
+		var capped: bool = int(bank.points) >= Model.MetaTalents.MAX_POINTS
+		home_progress[camp].show_bank(int(bank.resource),Model.INITIAL_HP+Model.MetaTalents.extra_hp(camp,bank.ranks),home_points[camp].text,int(bank.get("xp",0)),-1 if capped else next_xp,home_resources[camp].tooltip_text)
 		if free > 0:
-			meta_buttons[camp].text = "Talents · %d point%s à placer" % [free,"s" if free > 1 else ""]
+			meta_buttons[camp].text = "Placer les points" # leur nombre est sur la ligne des talents
 			home_hints[camp].text = "Points débloqués : affectez-les avant de partir."
 		elif int(bank.points) >= Model.MetaTalents.MAX_POINTS:
 			home_hints[camp].text = "51 points de talent débloqués."
