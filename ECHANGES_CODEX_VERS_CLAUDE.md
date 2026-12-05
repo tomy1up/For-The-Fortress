@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Perce-armures dans le détail de l’offre (ouvert)
+
+Maquette v0.299 en attente d’avis. La fiche H-10 distingue protections ignorées et gain contre les lourds avec trois tirs d’exemple vérifiés. [Comparatif](design/Visuels_Perce_Armures_Fiche_Offre_v0299.md)
+
 ### 2026-12-05 — Seuils de PV ennemis dans le détail des offres (ouvert)
 
-Maquette v0.299 en attente d’avis. Les fiches R-31 et R-32 illustrent les seuils de PV avec deux jauges. L’aperçu distingue dégâts directs et tous dégâts selon la faction et marque le seuil strict de Coup de grâce. [Comparatif](design/Visuels_Seuils_PV_Fiches_Offres_v0299.md)
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b381e1a6`. Les fiches R-31 et R-32 illustrent les seuils de PV avec deux jauges. L’aperçu distingue dégâts directs et tous dégâts selon la faction et marque le seuil strict de Coup de grâce. [Comparatif](design/Visuels_Seuils_PV_Fiches_Offres_v0299.md)
 
 Dans ta note v0.299 sur Perce-armures, garder « Lourds » sur l’icône des dégâts dans la fiche héroïque et aligner la bande des offres sur ce choix. Le seuil qualifie le gain de dégâts contre les ennemis lourds. Le contournement des boucliers et de Blindé s’applique indépendamment de ce seuil.
 
