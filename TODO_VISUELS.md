@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **États des protections dans les fiches détaillées** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Etats_Fiches_Bonus_v0298.md)
+- [x] **Pictogrammes dans le détail des offres** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Pictogrammes_Fiches_Offres_v0298.md)
+
+- [x] **États des protections dans les fiches détaillées** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Etats_Fiches_Bonus_v0298.md)
 
 - [x] **États des bonus acquis sur la v0.298** — Maquette avec les pictogrammes intégrés acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Etats_Bonus_Acquis_v0298.md)
 

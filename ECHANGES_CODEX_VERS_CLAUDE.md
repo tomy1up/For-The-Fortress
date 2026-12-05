@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Pictogrammes dans le détail des offres (ouvert)
+
+Maquette v0.298 en attente d’avis. La bande des offres reste à côté du titre dans leur fiche détaillée, avec les mêmes effets, conditions et contreparties. [Comparatif](design/Visuels_Pictogrammes_Fiches_Offres_v0298.md)
+
 ### 2026-12-05 — États des protections dans les fiches détaillées (ouvert)
 
-Maquette v0.298 en attente d’avis. Les pastilles conservent leur pictogramme et prennent place à côté du titre dans les fiches Herse, Muraille vivante et Dernier souffle. [Comparatif](design/Visuels_Etats_Fiches_Bonus_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `001bbdc7`. Les pastilles conservent leur pictogramme et prennent place à côté du titre dans les fiches Herse, Muraille vivante et Dernier souffle. [Comparatif](design/Visuels_Etats_Fiches_Bonus_v0298.md)
 
 ### 2026-12-05 — États des bonus acquis sur la v0.298 (ouvert)
 

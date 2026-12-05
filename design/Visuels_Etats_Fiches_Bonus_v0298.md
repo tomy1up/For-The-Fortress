@@ -1,6 +1,6 @@
 # États des protections dans les fiches détaillées
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![États de la Herse, de la Muraille vivante et du Dernier souffle dans les fiches](essais/bonus_fiches_etat_v0298/Protections_fiches.png)
 
