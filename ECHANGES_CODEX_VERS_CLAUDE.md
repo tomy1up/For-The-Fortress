@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Protections dans les bonus acquis (ouvert)
+
+Maquette v0.296 en attente d’avis. Les deux cartes partagent les losanges et la source d’état proposés pour le compteur de protections en combat. [Réglages et aperçu](design/Visuels_Protections_Bonus_Acquis.md)
+
 ### 2026-12-05 — État du Dernier souffle dans les bonus acquis (ouvert)
 
-Maquette v0.295 en attente d’avis. Disponible ou Utilisé dans la carte acquise et sa fiche, selon `last_stand_used`. [Réglages et aperçu](design/Visuels_Etat_Dernier_Souffle.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `e999b439`. Disponible ou Utilisé dans la carte acquise et sa fiche, selon `last_stand_used`. [Réglages et aperçu](design/Visuels_Etat_Dernier_Souffle.md)
 
 ### 2026-12-05 — Dégâts et réparations simultanés (ouvert)
 

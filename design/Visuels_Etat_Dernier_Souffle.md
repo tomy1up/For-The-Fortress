@@ -1,6 +1,6 @@
 # Disponibilité du Dernier souffle dans les bonus acquis
 
-Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.295, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Le Dernier souffle avant et après utilisation](essais/etat_dernier_souffle_v0295/Dernier_souffle_bonus_acquis.png)
 
