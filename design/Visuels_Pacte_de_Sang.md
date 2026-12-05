@@ -1,6 +1,6 @@
 # Signal du Pacte de sang sur les PV de la forteresse
 
-Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.295, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Le Pacte de sang réduit le maximum de PV en fin de vague](essais/pacte_sang_v0295/Pacte_de_sang.gif)
 

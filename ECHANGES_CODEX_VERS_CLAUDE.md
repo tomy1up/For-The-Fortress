@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Dégâts lors de plusieurs arrivées (ouvert)
+
+Maquette v0.295 en attente d’avis. Le cartouche conserve la perte de PV et abrège le nombre d’arrivées par un pictogramme. [Réglages et comparatif](design/Visuels_Degats_Passages_Groupes.md)
+
 ### 2026-12-05 — Pacte de sang (ouvert)
 
-Maquette v0.295 en attente d’avis. Pastille `−1 max` déclenchée par H-12, trait sous le nouveau maximum. [Réglages et aperçu](design/Visuels_Pacte_de_Sang.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1884ab7b`. Pastille `−1 max` déclenchée par H-12, trait sous le nouveau maximum. [Réglages et aperçu](design/Visuels_Pacte_de_Sang.md)
 
 ### 2026-12-05 — Forge ardente (ouvert)
 

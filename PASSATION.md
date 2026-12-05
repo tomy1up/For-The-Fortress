@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Pacte de sang.** Maquette v0.295 de la baisse de PV maximum en fin de vague, 80 captures et 1 783 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Pacte_de_Sang.md)
+**5 décembre — Dégâts lors de plusieurs arrivées.** Maquette v0.295 du cartouche compact, 20 captures et 41 965 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Degats_Passages_Groupes.md)
+
+**5 décembre — Pacte de sang.** Maquette v0.295 de la baisse de PV maximum en fin de vague, 80 captures et 1 783 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Pacte_de_Sang.md)
 
 **5 décembre — Forge ardente.** Maquette v0.295 du signal sur le badge de niveau du défenseur, 46 captures et 1 745 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Forge_Ardente.md)
 

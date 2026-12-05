@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pacte de sang** — Maquette v0.295 de la baisse de PV maximum, livrée pour avis le 5 décembre. [Aperçu animé](design/Visuels_Pacte_de_Sang.md)
+- [x] **Dégâts lors de plusieurs arrivées** — Maquette v0.295 du cartouche compact, livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Degats_Passages_Groupes.md)
+
+- [x] **Pacte de sang** — Maquette v0.295 de la baisse de PV maximum, acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Pacte_de_Sang.md)
 
 - [x] **Forge ardente** — Maquette v0.295 du signal sur le défenseur amélioré, acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Forge_Ardente.md)
 
