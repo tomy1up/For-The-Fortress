@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Relance disponible dans le choix d’un bonus (ouvert)
+
+Maquette v0.296 en attente d’avis. Une réserve 1/1 ou 0/1 sur le bouton et une infobulle valable pour les deux types de choix. [Réglages et aperçu](design/Visuels_Relance_Choix_Bonus.md)
+
 ### 2026-12-05 — Deux choix de bonus avant la reprise (ouvert)
 
-Maquette v0.296 en attente d’avis. Repère des deux étapes dans l’en-tête et précision sur les 30 s après le dernier choix. [Réglages et aperçu](design/Visuels_Double_Choix_Bonus.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `f2877db1`. Repère des deux étapes dans l’en-tête et précision sur les 30 s après le dernier choix. [Réglages et aperçu](design/Visuels_Double_Choix_Bonus.md)
 
 ### 2026-12-05 — PV de la forteresse après le choix d’un bonus (ouvert)
 

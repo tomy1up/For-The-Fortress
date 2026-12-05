@@ -1,6 +1,6 @@
 # Repère de deux choix de bonus avant la reprise
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Premier et second choix avant la reprise](essais/double_choix_v0296/Deux_choix.png)
 
