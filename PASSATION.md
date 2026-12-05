@@ -834,11 +834,21 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 5 décembre 2026 — Claude Code (v0.296 publiée)
+## État au 5 décembre 2026 — Claude Code (v0.298 publiée)
+
+- **v0.298, bilan de partie** (MAJ-156, « Oui, lot 3 », fiche `design/Bilan_v0298.md`) : sept maquettes de Codex dans l'Essentiel, les Vagues et les Défenseurs, et `po_24.png` du lot 5B. Code : `summary_marks.gd` (nouveau, dans les trois listes d'export avec `po_24.png`) et `main.gd` (`_build_run_summary`, `_populate_*`, `_fit_summary_tiles`, `_fill_summary_loss_chart`, `_fill_summary_boss`, `_show_route_badges`). Test : `test_summary_marks_v298.gd` ; `test_pictures_v292.gd` adapté (les barres de pertes de l'onglet Vagues sont remplacées).
+- **Suite prévue** : lots 4 (menus et campagne, avec les deux erreurs relevées par Codex, la fiche de chapitre héroïque d2fee275 et le reste du lot 5B), 5 (boutique et talents). Ne pas brancher sans le porteur : « Aperçu du prochain rang d'un talent » (261cc9d7), versements d'or, « Résultat de chaque vague » (286261e8), tous en attente d'avis.
+- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; habillage des images (v0.292) ; formulation du bandeau du boss, restée à l'ancienne (fiche v0.295) ; place de la ligne d'état après l'export du rapport, serrée sous la légende des dégâts (fiche v0.298).
+- Contrôles v0.298 : régression 182/182 (1 015 820 contrôles Godot, 17 tests Python) ; 57 défauts introduits exprès, 55 détectés (police minimale jamais atteinte ; dessin sans rendu) ; combat inchangé (134 parties, même empreinte) ; paquet 1 050 cas et 1 167 contrôles de sources sur bureau caché ; 49 captures changées dans le bilan (494 par le seul numéro de version, 2 variations d'animation) ; 251/251 références visuelles inchangées ; 82 zones sur 100 identiques au pixel aux captures de Codex (fusion des arrivées, bords d'images importées).
+
+### v0.297 (publiée)
+
+- **v0.297, pictogrammes des bonus** (MAJ-155, « Oui, lot 2 », fiche `design/Pictogrammes_bonus_v0297.md`) : icônes 5C de Codex dans les offres et les bonus acquis. Code : `bonus_icons.gd` (nouveau, dans les trois listes d'export avec les 52 PNG) et `_update_bonus_panel` (`main.gd`). Test : `test_bonus_icons_v297.gd`, qui compare les associations au manifeste de Codex et retrouve ses tailles de police.
+- Contrôles v0.297 : régression 181/181 (1 010 952 contrôles Godot, 17 tests Python) ; 44 défauts introduits exprès, 41 détectés (dessin sans rendu ; deux hauteurs équivalentes sur le catalogue) ; combat inchangé (134 parties, même empreinte) ; paquet 1 050 cas et 1 164 contrôles de sources sur bureau caché ; 9 captures changées dans les cartes de bonus (492 par le seul numéro de version, 4 variations d'animation) ; 251/251 références visuelles inchangées ; écrans identiques à la maquette de Codex hors portraits.
+
+### v0.296 (publiée)
 
 - **v0.296, écran de mission, seconde moitié** (MAJ-154, « Oui, enchaîne », fiche `design/Ecran_mission_v0296.md`) : pastilles (`StatChips` dans `portraits.gd`, `main.gd`), touches et maillon (`valley_view.gd`). Le lot 1 est entièrement branché. Test : `test_mission_screen_v296.gd`, qui retrouve les relevés de Codex (touches 169 / 0 / 36, maillon 250 places sur 252).
-- **Suite prévue** : lots 2 (bonus), 3 (bilan), 4 (menus et campagne, avec les deux erreurs relevées par Codex), 5 (boutique et talents). Ne pas brancher « Aperçu du prochain rang d'un talent » (261cc9d7) sans le porteur.
-- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés, peut-être superflus avec le médaillon) ; habillage des images (v0.292) ; formulation du bandeau du boss, restée à l'ancienne (fiche v0.295).
 - Contrôles v0.296 : régression 180/180 (992 048 contrôles Godot, 17 tests Python) ; 60 défauts introduits exprès, 58 détectés (les deux autres sans effet sur les 200 cartes) ; combat inchangé (134 parties, même empreinte) ; paquet 1 050 cas et 1 059 contrôles de sources sur bureau caché ; 115 captures changées sur 1 049, dans la fiche et la spécialisation (plus un fondu d'ennemi) ; 235 références renouvelées (fiche), 251/251 au recontrôle.
 
 ### v0.295 (publiée)

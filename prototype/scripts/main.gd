@@ -40,6 +40,8 @@ const Linked = Model.MetaTalents.Linked
 const CampaignCatalogue = preload("res://scripts/campaign_catalogue.gd")
 const CampaignScreen = preload("res://scripts/campaign_screen.gd")
 const Portraits = preload("res://scripts/portraits.gd")
+const BonusIcons = preload("res://scripts/bonus_icons.gd")
+const SummaryMarks = preload("res://scripts/summary_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
 var wave_notice_remaining: float = 0.0
@@ -121,11 +123,34 @@ var affix_icons: Array[TextureRect] = []
 var buy_portraits: Array[Control] = []
 var buy_offers: Array[Control] = [] # prix et places de chaque recrue (v0.295)
 var home_portraits: Array[Control] = []
-var summary_loss_bars: Array[Control] = []
 var summary_boss_mark: TextureRect
 var summary_army_portraits: Array[Control] = []
 var performance_portraits: Array[Control] = []
-var performance_bars: Array[Control] = []
+var performance_bars: Array[Control] = [] # composition des dégâts de chaque défenseur (v0.298)
+# Repères dessinés du bilan (v0.298, maquettes de Codex acceptées par le porteur les 3 et 5 décembre 2026).
+var summary_tile_marks: Array[Control] = [] # trois tuiles puis la tuile des PO
+var summary_po_heading: Label
+var summary_tiles_key: String = "" # dernier calage des tuiles
+var summary_health_track: Control
+var summary_route_badges: Control # Essentiel : arrivées de la partie par entrée
+var summary_wave_route_badges: Control # Vagues : arrivées de la vague choisie
+var summary_fortress_heading: Label
+var summary_fortress_icon: TextureRect
+var summary_fortress_marks: Array[Control] = [] # pertes et soins de chaque vague
+var summary_loss_chart: Control
+var summary_loss_total: Label
+var summary_loss_waves: Array[Button] = []
+var summary_loss_wave_bars: Array[Control] = []
+var summary_boss_heading: Label
+var summary_boss_card: Control
+var summary_boss_portrait: TextureRect
+var summary_boss_name: Label
+var summary_boss_badge: Panel
+var summary_boss_status: Label
+var summary_boss_hp_icon: TextureRect
+var summary_boss_hp: Label
+var performance_presence_header: Control
+var performance_legend: Array[Control] = []
 var bonus_audiences: Array[Array] = [] # portraits des bénéficiaires, par carte
 var bonus_unit_portraits: Array[Array] = [] # portraits du détail, par carte
 var impact_slots: Array[int] = [] # défenseurs cités par le dernier détail de bonus calculé
@@ -195,6 +220,7 @@ const HEROIC_CARD_FRAME := preload("res://assets/ui/campaign/cadre_bonus_heroiqu
 var bonus_card_style: StyleBox
 var heroic_card_style: StyleBoxTexture
 var bonus_rarity_labels: Array[Label] = [] # Rareté des bonus rares et épiques (règles v0.233)
+var bonus_icon_strips: Array[Control] = [] # pictogrammes de l'effet, dans chaque carte (v0.297, lot 5C de Codex)
 var bonus_reroll: Button # Relance gratuite des trois offres, une par partie (règles v0.233)
 var bonus_effects: Array[Label] = []
 var bonus_scopes: Array[Label] = []
@@ -1638,7 +1664,15 @@ func _build_run_summary(screen: Control) -> void:
 	var widths: Array[int] = [70,110,108,116,112,152,192]
 	var headings: Array[String] = ["Vague","Éliminés","Passés","PV perdus","Or gagné","Combat","Résultat"]
 	for column in range(headings.size()):
-		_label(summary_wave_content,headings[column],Vector2(24+positions[column],124),Vector2(widths[column],24),13,Color("cdb47e"))
+		var heading: Label = _label(summary_wave_content,headings[column],Vector2(24+positions[column],124),Vector2(widths[column],24),13,Color("cdb47e"))
+		if column == 3: summary_fortress_heading = heading
+	# Colonne des PV de la forteresse (v0.298, maquette d19edcc8) : pictogramme, intitulé décalé, échelle au survol.
+	summary_fortress_icon = _picture(summary_wave_content,Rect2(summary_fortress_heading.position+Vector2(0,2),Vector2(16,16)))
+	summary_fortress_icon.texture = Portraits.icon(SummaryMarks.FORTRESS_ICON)
+	summary_fortress_heading.text = SummaryMarks.FORTRESS_HEADING
+	summary_fortress_heading.position.x += SummaryMarks.FORTRESS_SHIFT
+	summary_fortress_heading.size.x -= SummaryMarks.FORTRESS_SHIFT
+	summary_fortress_heading.mouse_filter = Control.MOUSE_FILTER_STOP
 	for index in range(10):
 		var row := Button.new()
 		row.position = Vector2(24,154+25*index)
@@ -1658,7 +1692,8 @@ func _build_run_summary(screen: Control) -> void:
 		for column in range(headings.size()):
 			cells.append(_label(row,"",Vector2(positions[column],3),Vector2(widths[column],20),13,Color("bbcbbf")))
 		summary_cells.append(cells)
-		var loss := Portraits.Gauge.new(Rect2(positions[3]+30,10,78,6),Color("d98b78"));row.add_child(loss);summary_loss_bars.append(loss)
+		var marks := SummaryMarks.FortressMarks.new();marks.position = SummaryMarks.FORTRESS_AREA.position;marks.size = SummaryMarks.FORTRESS_AREA.size
+		row.add_child(marks);summary_fortress_marks.append(marks)
 		if index == 9: # vague du boss
 			summary_boss_mark = _picture(row,Rect2(positions[0]+22,3,19,19));summary_boss_mark.texture = WAVE_ICONS["finale"]
 	summary_totals = _label(summary_wave_content,"",Vector2(24,414),Vector2(924,26),14,Color("e0dbbf"))
@@ -1676,6 +1711,8 @@ func _build_run_summary(screen: Control) -> void:
 		summary_bonuses[-1].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	summary_wave_arrivals = _label(summary_wave_content,"",Vector2(24,574),Vector2(924,20),13,Color("cdb47e"))
 	summary_wave_arrivals.size.y = 20
+	summary_wave_route_badges = SummaryMarks.RouteBadges.new(true);summary_wave_route_badges.position = summary_wave_arrivals.position
+	summary_wave_content.add_child(summary_wave_route_badges);summary_wave_route_badges.hide()
 	summary_performance_content = Control.new()
 	summary_performance_content.size = Vector2(972,600)
 	summary_performance_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1691,6 +1728,16 @@ func _build_run_summary(screen: Control) -> void:
 	performance_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(performance_list)
 	_label(summary_performance_content,"PV réellement retirés aux ennemis, sans compter les dégâts excédentaires.\nLe total inclut le boss. Survolez un défenseur pour le détail de ses attaques.",Vector2(24,544),Vector2(924,46),13,Color("bbcbbf"))
+	# Numéros des vagues au-dessus des frises de présence (v0.298, maquette d2ce8f95).
+	performance_presence_header = SummaryMarks.Timeline.new(true);performance_presence_header.position = SummaryMarks.PRESENCE_HEADER
+	summary_performance_content.add_child(performance_presence_header)
+	# Légende des trois parts de la barre (v0.298, maquette c4d3ae91), sous les explications.
+	for part in range(SummaryMarks.DAMAGE_NAMES.size()):
+		var x: float = 24+part*SummaryMarks.LEGEND_STEP
+		var swatch := ColorRect.new();swatch.color = SummaryMarks.DAMAGE_TINTS[part];swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		swatch.position = Vector2(x,SummaryMarks.LEGEND_Y+7);swatch.size = Vector2(12,7)
+		summary_performance_content.add_child(swatch);performance_legend.append(swatch)
+		performance_legend.append(_label(summary_performance_content,SummaryMarks.DAMAGE_NAMES[part],Vector2(x+18,SummaryMarks.LEGEND_Y),Vector2(162,22),13,Color("d4ddd3")))
 	summary_essential_content = Control.new()
 	summary_essential_content.size = Vector2(972,600)
 	summary_essential_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1698,21 +1745,54 @@ func _build_run_summary(screen: Control) -> void:
 	for index in range(3):
 		var card: Panel = _panel(summary_essential_content,Rect2(24+314*index,130,296,108))
 		summary_core_cards.append(card)
-		summary_core_titles.append(_label(card,["Forteresse","Ennemis passés","Or gagné au combat"][index],Vector2(16,12),Vector2(264,24),16,Color("bbcbbf")))
-		summary_key_values.append(_label(card,"",Vector2(16,38),Vector2(264,44),30,Color("e6c987")))
+		summary_core_titles.append(_label(card,["Forteresse","Ennemis passés","Or gagné au combat"][index],Vector2(SummaryMarks.TILE_TEXT_X,12),Vector2(216,24),16,Color("bbcbbf")))
+		summary_key_values.append(_label(card,"",Vector2(SummaryMarks.TILE_TEXT_X,38),Vector2(216,44),30,Color("e6c987")))
+		# Pictogramme de la tuile dans son cadre (v0.298, maquette 72d04170).
+		var mark := SummaryMarks.TileMark.new(Portraits.icon(SummaryMarks.TILE_ICONS[index]),SummaryMarks.TILE_TINTS[index])
+		mark.position = SummaryMarks.TILE_MARK.position;mark.size = SummaryMarks.TILE_MARK.size;card.add_child(mark);summary_tile_marks.append(mark)
+	summary_health_track = SummaryMarks.HealthTrack.new();summary_health_track.position = SummaryMarks.HEALTH_TRACK.position
+	summary_health_track.size = Vector2(264,SummaryMarks.HEALTH_TRACK.size.y);summary_core_cards[0].add_child(summary_health_track)
 	summary_arrivals_by_entry = _label(summary_core_cards[1],"",Vector2(16,84),Vector2(264,19),13,Color("bbcbbf"))
+	# Arrivées par entrée (v0.298, maquette c9b280ff) : pastilles à la place de la ligne, libellés complets au survol.
+	summary_arrivals_by_entry.mouse_filter = Control.MOUSE_FILTER_STOP
+	summary_route_badges = SummaryMarks.RouteBadges.new();summary_route_badges.position = summary_arrivals_by_entry.position
+	summary_core_cards[1].add_child(summary_route_badges);summary_route_badges.hide()
 	summary_meta_card = _panel(summary_essential_content,Rect2(726,130,222,108))
-	var po_heading: Label = _label(summary_meta_card,"PO de faction",Vector2(16,12),Vector2(190,24),16,Color("bbcbbf"))
-	po_heading.mouse_filter = Control.MOUSE_FILTER_STOP
-	po_heading.tooltip_text = "Pièces d’or persistantes pour débloquer des unités dans la boutique. Les talents viennent de l’XP de mission ; aucun transfert depuis l’or de combat."
-	summary_meta_value = _label(summary_meta_card,"",Vector2(16,38),Vector2(190,40),30,Color("e6c987"))
+	summary_po_heading = _label(summary_meta_card,"PO de faction",Vector2(SummaryMarks.TILE_TEXT_X,12),Vector2(142,24),16,Color("bbcbbf"))
+	summary_po_heading.mouse_filter = Control.MOUSE_FILTER_STOP
+	summary_po_heading.tooltip_text = "Pièces d’or persistantes pour débloquer des unités dans la boutique. Les talents viennent de l’XP de mission ; aucun transfert depuis l’or de combat."
+	summary_meta_value = _label(summary_meta_card,"",Vector2(SummaryMarks.TILE_TEXT_X,38),Vector2(142,40),30,Color("e6c987"))
+	var po_mark := SummaryMarks.TileMark.new(Portraits.icon(SummaryMarks.PO_ICON),SummaryMarks.PO_TINT)
+	po_mark.position = SummaryMarks.TILE_MARK.position;po_mark.size = SummaryMarks.TILE_MARK.size;summary_meta_card.add_child(po_mark);summary_tile_marks.append(po_mark)
 	summary_meta_status = _label(summary_meta_card,"",Vector2(16,84),Vector2(190,18),12,Color("bbcbbf"))
 	summary_meta_note = _label(summary_essential_content,"",Vector2(24,246),Vector2(924,22),13,Color("cdb47e"))
 	_label(summary_essential_content,"Les pertes de la forteresse",Vector2(24,270),Vector2(924,30),20,Color("e0dbbf"))
 	summary_loss_note = _label(summary_essential_content,"",Vector2(24,314),Vector2(924,100),18,Color("bbcbbf"))
 	summary_loss_button = _button(summary_essential_content,"Examiner les pertes",Rect2(24,426,500,32),_inspect_summary_losses)
-	_label(summary_essential_content,"Boss final",Vector2(24,478),Vector2(924,30),20,Color("e0dbbf"))
+	# Frise des pertes (v0.298, maquette 2b0f26cb) : total, puis une case par vague qui ouvre son détail dans l'onglet Vagues.
+	summary_loss_chart = Control.new();summary_loss_chart.position = SummaryMarks.LOSS_CHART;summary_loss_chart.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	summary_essential_content.add_child(summary_loss_chart)
+	summary_loss_total = _label(summary_loss_chart,"",Vector2.ZERO,Vector2(348,24),17,Color("f0b09e"))
+	for index in range(10):
+		var cell: Button = _button(summary_loss_chart,str(index+1),Rect2(Vector2(index*SummaryMarks.LOSS_STEP,SummaryMarks.LOSS_TOP),SummaryMarks.LOSS_BUTTON),_open_summary_loss_wave.bind(index+1))
+		cell.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.add_theme_constant_override("outline_size",0)
+		cell.add_theme_font_size_override("font_size",13)
+		var bar := SummaryMarks.WaveBar.new();cell.add_child(bar)
+		summary_loss_waves.append(cell);summary_loss_wave_bars.append(bar)
+	summary_boss_heading = _label(summary_essential_content,"Boss final",Vector2(24,478),Vector2(924,30),20,Color("e0dbbf"))
 	summary_boss_note = _label(summary_essential_content,"",Vector2(24,518),Vector2(924,30),18,Color("bbcbbf"))
+	# Sort du boss final (v0.298, maquette 47de8103) : portrait, nom, pastille d'état et PV restants.
+	summary_boss_card = Control.new();summary_boss_card.position = SummaryMarks.BOSS_CARD;summary_boss_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	summary_essential_content.add_child(summary_boss_card)
+	summary_boss_portrait = _picture(summary_boss_card,Rect2(0,0,50,53))
+	summary_boss_name = _label(summary_boss_card,"",Vector2(63,-1),Vector2(520,25),19,Color("e0dbbf"))
+	summary_boss_badge = Panel.new();summary_boss_badge.position = Vector2(63,29);summary_boss_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	summary_boss_card.add_child(summary_boss_badge)
+	summary_boss_status = _label(summary_boss_badge,"",Vector2(10,0),Vector2(0,22),14,Color("bdc9bc"))
+	summary_boss_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	summary_boss_hp_icon = _picture(summary_boss_card,Rect2(0,32,16,16));summary_boss_hp_icon.texture = Portraits.icon("pv_16")
+	summary_boss_hp = _label(summary_boss_card,"",Vector2(0,28),Vector2(170,24),14,Color("dfd6bd"))
 	_label(summary_essential_content,"Vagues : déroulement complet · Défenseurs : contributions réelles, unités vendues incluses.",Vector2(24,562),Vector2(924,26),14,Color("91a799"))
 	summary_loadout_content = Control.new();summary_loadout_content.size = Vector2(972,600)
 	summary_loadout_content.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(summary_loadout_content)
@@ -1774,8 +1854,11 @@ func _populate_essential_summary() -> void:
 	for index in range(model.routes.size()):
 		arrivals.append("Entrée %d : %d" % [index+1, model.arrivals_by_route.get(model.routes[index].id, 0)])
 	summary_arrivals_by_entry.text = " · ".join(arrivals)
-	summary_arrivals_by_entry.visible = not arrivals.is_empty()
+	summary_arrivals_by_entry.visible = model.routes.size() > 1 # une seule entrée : le total de la tuile suffit (v0.298)
+	summary_arrivals_by_entry.tooltip_text = summary_arrivals_by_entry.text
+	_show_route_badges(summary_route_badges,summary_arrivals_by_entry,model.arrivals_by_route)
 	summary_key_values[2].text = "%d or" % model.total_income
+	_fit_summary_tiles()
 	var lost: int = 0
 	var first: int = -1
 	var largest: int = 0
@@ -1796,6 +1879,109 @@ func _populate_essential_summary() -> void:
 	summary_loss_button.tooltip_text = "Aucun relevé de vague disponible." if model.wave_history.is_empty() else "Aucun PV perdu dans les relevés." if largest == 0 else "Voir la défense et les bonus au départ de cette vague. Les autres vagues restent sélectionnables dans le tableau."
 	var boss: Dictionary = RunReport.boss_encounter(model)
 	summary_boss_note.text = {"not_reached":"Vague 10 non atteinte.","not_spawned":"Pas encore apparu à la fin de la partie.","killed":"Boss éliminé.","escaped":"Le boss a atteint la forteresse.","present":"Encore en chemin à la fin de la partie."}.get(boss.status,"Issue non déterminée par le relevé.")
+	_fill_summary_loss_chart()
+	_fill_summary_boss(boss)
+
+## Pastilles des entrées (v0.298, maquette c9b280ff) : sur une carte à plusieurs entrées dont le relevé est détaillé, elles
+## remplacent la ligne écrite, gardée transparente pour son survol ; sinon la ligne reste telle quelle (vide le plus souvent).
+func _show_route_badges(badges: Control, line: Label, source: Dictionary) -> void:
+	var shown: bool = model.routes.size() > 1 and not line.text.is_empty() and line.visible
+	var counts: Array[int] = []
+	if shown:
+		for route in model.routes: counts.append(int(source.get(route.id,0)))
+	badges.show_values(counts)
+	badges.visible = shown
+	line.modulate.a = 0.0 if shown else 1.0
+
+## Tuiles de l'onglet Essentiel (v0.298, maquette 72d04170) : textes à partir de x = 64 avec 16 px de marge à droite,
+## police réduite si besoin ; jauge des PV restants sous le chiffre de la forteresse.
+func _fit_summary_tiles() -> void:
+	var key: String = JSON.stringify([summary_core_cards[0].size.x,summary_meta_card.size.x,summary_core_titles.map(func(label: Label) -> String: return label.text),summary_key_values.map(func(label: Label) -> String: return label.text),summary_po_heading.text,summary_meta_value.text,model.fortress_hp,model.max_hp])
+	if key == summary_tiles_key: return # l'écran est mis à jour à chaque image : rien à refaire sans changement
+	summary_tiles_key = key
+	for index in range(3):
+		var width: float = summary_core_cards[index].size.x-SummaryMarks.TILE_TEXT_MARGIN
+		summary_core_titles[index].size.x = width;summary_key_values[index].size.x = width
+		SummaryMarks.fit(summary_core_titles[index],16);SummaryMarks.fit(summary_key_values[index],30)
+	for label in [summary_po_heading,summary_meta_value]: label.size.x = summary_meta_card.size.x-SummaryMarks.TILE_TEXT_MARGIN
+	SummaryMarks.fit(summary_po_heading,16);SummaryMarks.fit(summary_meta_value,30)
+	summary_health_track.size.x = summary_core_cards[0].size.x-32
+	summary_health_track.show_ratio(float(model.fortress_hp)/maxi(1,model.max_hp))
+
+## Frise des pertes (v0.298, maquette 2b0f26cb) : total des pertes brutes, une barre par vague sur l'échelle de la plus forte.
+## Sans aucun relevé, le message et le bouton d'avant restent affichés.
+func _fill_summary_loss_chart() -> void:
+	var losses: Dictionary = {}
+	var maximum: int = 0
+	var total: int = 0
+	var first: int = -1
+	for record in model.wave_history:
+		var loss: int = RunReport.wave_losses(record)
+		losses[int(record.wave)] = loss
+		if loss > 0 and first < 0: first = int(record.wave)
+		maximum = maxi(maximum,loss);total += loss
+	var charted: bool = not losses.is_empty()
+	summary_loss_chart.visible = charted
+	summary_loss_note.visible = not charted;summary_loss_button.visible = not charted
+	summary_loss_total.text = "%d PV perdus" % total if total > 0 else "Aucun PV perdu"
+	summary_loss_total.add_theme_color_override("font_color",Color("f0b09e") if total > 0 else Color("bedac0"))
+	for index in range(10):
+		var wave: int = index+1
+		var amount: int = losses.get(wave,0)
+		var cell: Button = summary_loss_waves[index]
+		var base := StyleBoxFlat.new()
+		base.bg_color = Color("1b322a") if losses.has(wave) else Color("12241f")
+		base.border_color = Color("4a6558")
+		base.set_border_width_all(1)
+		base.set_corner_radius_all(4)
+		base.content_margin_top = 43.0
+		cell.add_theme_stylebox_override("normal",base)
+		var hover: StyleBoxFlat = base.duplicate()
+		hover.border_color = Color("accab6")
+		hover.bg_color = Color("254136")
+		cell.add_theme_stylebox_override("hover",hover)
+		cell.add_theme_stylebox_override("pressed",hover)
+		cell.add_theme_stylebox_override("disabled",base)
+		cell.disabled = not losses.has(wave)
+		cell.tooltip_text = "Vague %d · %d PV perdus" % [wave,amount] if losses.has(wave) else "Vague %d non relevée" % wave
+		if wave == first: cell.tooltip_text += " · Première perte"
+		if amount > 0 and amount == maximum: cell.tooltip_text += " · Plus forte perte"
+		summary_loss_wave_bars[index].show_wave(amount,maximum,losses.has(wave),wave == first)
+
+## Case de la frise : ouvre la vague dans l'onglet Vagues, focus sur sa ligne.
+func _open_summary_loss_wave(wave: int) -> void:
+	if not summary_open: return
+	_set_summary_tab(0);_select_summary_wave(wave)
+	if summary_selected_wave == wave: summary_rows[wave-1].grab_focus()
+
+## Sort du boss final (v0.298, maquette 47de8103), d'après le relevé du boss et jamais d'après le résultat de la mission.
+func _fill_summary_boss(result: Dictionary) -> void:
+	summary_boss_heading.hide();summary_boss_note.hide()
+	var status: String = str(result.status) if SummaryMarks.BOSS_LABELS.has(str(result.status)) else "unknown"
+	var pending: bool = status in SummaryMarks.BOSS_PENDING
+	summary_boss_portrait.texture = Portraits.enemy(7,model.faction)
+	summary_boss_portrait.modulate.a = 0.48 if pending else 1.0
+	summary_boss_name.text = str(result.get("name",""))
+	var accent: Color = Color("bdc9bc") if pending else Color("bde1a4") if status == "killed" else Color("f1ac99") if status == "escaped" else Color("e6cd91")
+	var text: String = SummaryMarks.BOSS_LABELS[status]
+	var font: Font = summary_boss_status.get_theme_font("font")
+	summary_boss_badge.size = Vector2(ceilf(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x)+20,22)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("1f3630")
+	style.border_color = Color(accent,0.65)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	summary_boss_badge.add_theme_stylebox_override("panel",style)
+	summary_boss_status.text = text
+	summary_boss_status.size = summary_boss_badge.size-Vector2(16,0)
+	summary_boss_status.add_theme_color_override("font_color",accent)
+	var hp_shown: bool = status in ["escaped","present"]
+	summary_boss_hp_icon.visible = hp_shown;summary_boss_hp.visible = hp_shown
+	if not hp_shown: return
+	var x: float = 63+summary_boss_badge.size.x+16.0
+	summary_boss_hp_icon.position.x = x;summary_boss_hp.position.x = x+21
+	var hp: float = float(result.remaining_hp)
+	summary_boss_hp.text = "%d / %d PV" % [maxi(1,roundi(hp)) if hp > 0 else 0,roundi(float(result.max_hp))]
 
 func _capture_summary_wave(context: String) -> void:
 	var before: String = JSON.stringify([RunReport.build(model),str(model.rng.state),meta_profile.data if meta_profile != null else null])
@@ -1836,6 +2022,7 @@ func _select_summary_wave(number: int) -> void:
 		for index in range(model.routes.size()):
 			arrivals.append("Entrée %d · %d" % [index+1, record.arrivals_by_route.get(model.routes[index].id, 0)])
 	summary_wave_arrivals.text = "" if arrivals.is_empty() else "Ennemis ayant atteint la forteresse — " + "   /   ".join(arrivals)
+	_show_route_badges(summary_wave_route_badges,summary_wave_arrivals,record.get("arrivals_by_route",{}))
 	var army: Array = record.get("army",[])
 	var bonuses: Array = record.get("bonuses",[])
 	if number == 0:
@@ -1855,6 +2042,11 @@ func _populate_performance() -> void:
 	performance_portraits.clear();performance_bars.clear()
 	var highest: float = 1.0
 	for data in performance_rows: highest = maxf(highest,data.direct_hp+data.secondary_hp+data.curse_hp)
+	# Vagues relevées (v0.298) : une case par vague dans la colonne Vagues ; numéros et légende seulement s'il y a des lignes.
+	var recorded: Array[int] = []
+	for record in model.wave_history: recorded.append(int(record.wave))
+	performance_presence_header.visible = not performance_rows.is_empty()
+	for item in performance_legend: item.visible = not performance_rows.is_empty()
 	for data in performance_rows:
 		var row := ColorRect.new()
 		row.custom_minimum_size = Vector2(900,56)
@@ -1863,12 +2055,17 @@ func _populate_performance() -> void:
 		performance_list.add_child(row)
 		var total: float = data.direct_hp+data.secondary_hp+data.curse_hp
 		var values: Array[String] = ["%s\n%s" % [data.name,"Présent à la fin" if data.present_at_end else "Vendu"],str(data.waves.size()),str(data.attacks),_number(total),_number(data.boss_hp)]
-		for column in range(5): _label(row,values[column],Vector2([56,360,455,550,720][column],8),Vector2(294 if column == 0 else 145,42),13,Color("bbcbbf"))
+		for column in range(5):
+			var cell: Label = _label(row,values[column],Vector2([56,360,455,550,720][column],8),Vector2(294 if column == 0 else 145,42),13,Color("bbcbbf"))
+			cell.visible = column != 1 # le nombre de vagues laisse place à la frise de présence (v0.298)
 		var portrait := Portraits.Portrait.new(Rect2(6,5,42,46));row.add_child(portrait);performance_portraits.append(portrait)
 		Portraits.show_unit(portrait,int(data.type),int(data.level),int(data.branch))
 		portrait.faded = not data.present_at_end
-		var bar := Portraits.Gauge.new(Rect2(550,34,150,7),Color("e6c987"));row.add_child(bar);performance_bars.append(bar)
-		bar.show_share(total/highest)
+		var presence := SummaryMarks.Timeline.new();presence.position = SummaryMarks.PRESENCE_ROW
+		presence.recorded.assign(recorded);presence.present.assign(data.waves);presence.sold = not data.present_at_end;row.add_child(presence)
+		var bar := SummaryMarks.Composition.new();bar.position = SummaryMarks.DAMAGE_AREA.position;bar.size = SummaryMarks.DAMAGE_AREA.size
+		row.add_child(bar);performance_bars.append(bar)
+		bar.show_parts(SummaryMarks.damage_widths(data,highest),total/highest)
 		var detail: Array[String] = [data.name,"Vagues jouées : " + str(data.waves),"Attaques principales : %d · %s PV retirés" % [data.attacks,_number(data.direct_hp)]]
 		if Model.family(data.type) in [2,3,4]: detail.append("%s : %d impacts · %s PV retirés" % ["Rebonds" if Model.family(data.type) == 3 else "Explosions",data.secondary_hits,_number(data.secondary_hp)])
 		if Model.family(data.type) == 5: detail.append("Malédiction : %d déclenchements · %s PV retirés" % [data.curse_ticks,_number(data.curse_hp)])
@@ -1978,10 +2175,17 @@ func _populate_run_summary() -> void:
 	summary_final_button.disabled = true
 	summary_army_heading.text = "Défense finale";summary_bonus_heading.text = "Bonus choisis"
 	summary_wave_arrivals.text = ""
+	_show_route_badges(summary_wave_route_badges,summary_wave_arrivals,{})
 	summary_icon.texture = SUMMARY_ICONS["defeat" if model.phase == "defeat" else "victory" if _run_finished() else "continue"]
 	summary_title.text = ("Carte terminée" if model.phase == "victory" and not _run_finished() else "Victoire" if model.phase == "victory" else "Défaite") + " · " + ("Alliance" if model.faction == 0 else "Horde")
 	summary_subtitle.text = "Forteresse : %d/%d PV · %d or restants · Survolez une ligne pour les unités et bonus de la vague.\nCombat cumulé : %s s, hors préparation et choix ; la vitesse réduit le temps réel." % [model.fortress_hp,model.max_hp,model.gold,("%.1f" % (model.completed_time+model.elapsed)).replace(".",",")]
 	var lost: int = 0
+	# Échelle commune des pertes et des soins (v0.298) : le plus grand mouvement d'une vague donne un trait complet.
+	var scale_top: int = 1
+	for item in model.wave_history:
+		var movement: Vector2i = SummaryMarks.fortress_movement(item,RunReport.wave_losses(item))
+		scale_top = maxi(scale_top,maxi(movement.x,movement.y))
+	summary_fortress_heading.tooltip_text = "− PV perdus au combat · + PV rendus pendant la vague.\nMême échelle pour toutes les vagues · trait complet : %d PV." % scale_top
 	for index in range(10):
 		var record: Dictionary = {}
 		for item in model.wave_history:
@@ -1992,7 +2196,8 @@ func _populate_run_summary() -> void:
 		normal_style.bg_color = Color(0.4,0.6,0.5,0.07 if index%2 == 0 else 0.02)
 		if not record.is_empty():
 			lost += RunReport.wave_losses(record)
-			summary_loss_bars[index].show_share(float(RunReport.wave_losses(record))/maxf(1.0,float(record.get("max_hp",model.max_hp))))
+			var movement: Vector2i = SummaryMarks.fortress_movement(record,RunReport.wave_losses(record))
+			summary_fortress_marks[index].show_wave(movement.x,movement.y,scale_top)
 			values = [str(record.wave),str(record.killed),str(record.escaped),str(RunReport.wave_losses(record)),str(record.income),("%.1f s" % record.seconds).replace(".",","),"Défaite" if record.result == "defeat" else "Terminée"]
 			if record.result == "defeat": normal_style.bg_color = Color(0.8,0.3,0.2,0.15)
 			var names: Array[String] = []
@@ -2003,7 +2208,9 @@ func _populate_run_summary() -> void:
 			if healed > 0: summary_rows[index].tooltip_text += "\nPV rendus à la forteresse : +%d" % healed
 			if record.wave == 10: summary_rows[index].tooltip_text += "\n\n" + RunReport.boss_description(RunReport.boss_encounter(model))
 		for column in range(values.size()): summary_cells[index][column].text = values[column]
-		summary_loss_bars[index].visible = not record.is_empty() and RunReport.wave_losses(record) > 0
+		# Une vague relevée montre ses traits ; sans relevé, le tiret reste écrit (v0.298).
+		summary_fortress_marks[index].visible = not record.is_empty()
+		summary_cells[index][3].visible = record.is_empty()
 		summary_rows[index].disabled = record.is_empty()
 		summary_rows[index].set_pressed_no_signal(false)
 	summary_totals.text = "Total : %d éliminés · %d passés · %d PV perdus au combat · %d or gagnés au combat" % [model.total_killed,model.total_escaped,lost,model.total_income]
@@ -2294,6 +2501,15 @@ func _meta_reward_summary() -> Dictionary:
 	return {"waves":waves,"bonus":bonus,"expected":waves+bonus,"saved":saved,"pending":maxi(0,waves+bonus-saved),"finished":_run_finished(),"ready":_run_finished() and settled and saved == waves+bonus,"balance":int(bank.resource),"affordable":0,"xp":int(bank.get("xp",0)),"points":int(bank.points),"at_cap":bank.points >= MetaProfile.Talents.MAX_POINTS}
 
 func _update_meta_summary() -> void:
+	_update_meta_summary_text()
+	# Versement de PO (v0.298, maquette 72d04170) : vert clair s'il est positif et confirmé, neutre s'il est nul.
+	if meta_profile != null:
+		var info: Dictionary = _meta_reward_summary()
+		var tone: Color = (SummaryMarks.PO_GAIN if int(info.saved) > 0 else SummaryMarks.PO_NONE) if info.ready else Color("e6c987")
+		if summary_meta_value.get_theme_color("font_color") != tone: summary_meta_value.add_theme_color_override("font_color",tone)
+	_fit_summary_tiles()
+
+func _update_meta_summary_text() -> void:
 	var visible_meta: bool = meta_profile != null
 	summary_campaign_button.visible = visible_meta and campaign_navigation and _run_finished()
 	summary_meta_card.visible = visible_meta;summary_meta_note.visible = visible_meta
@@ -2301,8 +2517,6 @@ func _update_meta_summary() -> void:
 	for index in range(3):
 		summary_core_cards[index].position.x = 24+(234 if visible_meta else 314)*index
 		summary_core_cards[index].size.x = 222 if visible_meta else 296
-		summary_core_titles[index].size.x = 190 if visible_meta else 264
-		summary_key_values[index].size.x = 190 if visible_meta else 264
 	if not visible_meta: return
 	var info: Dictionary = _meta_reward_summary()
 	summary_campaign_button.disabled = not info.ready or meta_profile.blocked
@@ -3482,6 +3696,7 @@ func _build_bonus_selector(screen: Control) -> void:
 		var x: int = 28+index*348
 		bonus_cards.append(_panel(panel,Rect2(x,126,328,464)))
 		if index == 0: bonus_card_style = bonus_cards[0].get_theme_stylebox("panel")
+		var strip := BonusIcons.Strip.new();bonus_cards[-1].add_child(strip);bonus_icon_strips.append(strip) # enfant de la carte : caché avec elle dans le détail
 		bonus_names.append(_label(panel,"",Vector2(x,148),Vector2(328,54),18,Color("e0dbbf")))
 		bonus_rarity_labels.append(_label(panel,"",Vector2(x+210,130),Vector2(100,18),13,Color("8fb8e8")))
 		bonus_rarity_labels[-1].horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -3626,6 +3841,10 @@ func _update_bonus_panel() -> void:
 		bonus_names[index].size = Vector2(inner,56)
 		bonus_names[index].add_theme_font_size_override("font_size",17 if four_columns else 20) # cartes étroites : un nom long tient sur une ligne
 		var rarity: String = Model.Campaign.bonus_rarity(entries[index]) if index < entries.size() else ""
+		# Pictogrammes de l'effet (v0.297, lot 5C de Codex et maquettes acceptées par le porteur le 3 décembre 2026) : dans une offre, une bande de cases
+		# de 32 px entre le nom et les chiffres ; dans les bonus acquis, une colonne de 24 px à gauche des chiffres, qui décale l'effet et sa portée.
+		var icon_code: String = str(Model.Campaign.BONUSES[entries[index]].code) if index < entries.size() else ""
+		var inset: float = 0.0 if choosing or icon_code.is_empty() else BonusIcons.text_inset(icon_code)
 		var card_style: StyleBox = heroic_card_style if rarity == "heroic" else bonus_card_style
 		if bonus_cards[index].get_theme_stylebox("panel") != card_style: bonus_cards[index].add_theme_stylebox_override("panel",card_style)
 		bonus_names[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
@@ -3634,14 +3853,23 @@ func _update_bonus_panel() -> void:
 		bonus_rarity_labels[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
 		bonus_rarity_labels[index].position = Vector2(x+card_width-118,131+dy)
 		bonus_effects[index].visible = listed
-		bonus_effects[index].position = Vector2(x+18,(218 if choosing else 174 if two_rows else 206)+dy)
-		bonus_effects[index].size = Vector2(inner,78 if choosing else 60)
+		bonus_effects[index].position = Vector2(x+18+inset,(230 if choosing else 174 if two_rows else 206)+dy)
 		bonus_scopes[index].visible = listed
-		bonus_scopes[index].position = Vector2(x+18,(310 if choosing else 232 if two_rows else 274)+dy)
-		bonus_scopes[index].size = Vector2(inner,60 if choosing else 48)
+		bonus_scopes[index].position = Vector2(x+18+inset,(310 if choosing else 232 if two_rows else 274)+dy)
+		# Hauteur des chiffres : 74 px sous la bande d'une offre ; jusqu'à 4 px de la portée dans un bonus acquis (maquette de Codex).
+		var effect_height: int = 74 if choosing else int(bonus_scopes[index].position.y-bonus_effects[index].position.y)-4
+		bonus_effects[index].size = Vector2(inner-inset,effect_height)
 		bonus_notes[index].visible = listed and choosing
 		var slots: Array[int] = []
 		if index < entries.size() and _bonus_concerns_units(entries[index]): slots = _beneficiaries(entries[index])
+		# Portée d'un bonus acquis : jusqu'à 3 px des portraits des bénéficiaires, ou du bouton du détail sans portrait.
+		var scope_limit: float = float((284 if two_rows else 328)+dy) if not slots.is_empty() else float((326 if two_rows else 368)+dy)
+		var scope_height: int = 60 if choosing else int(scope_limit-bonus_scopes[index].position.y)-3
+		bonus_scopes[index].size = Vector2(inner-inset,scope_height)
+		bonus_icon_strips[index].visible = listed
+		if listed:
+			bonus_icon_strips[index].show_bonus(icon_code,model.faction,choosing)
+			bonus_icon_strips[index].position = Vector2(18,59) if choosing else bonus_effects[index].position-Vector2(inset,0)-bonus_cards[index].position
 		bonus_notes[index].position = Vector2(x+18,382 if slots.is_empty() else 424)
 		bonus_notes[index].size = Vector2(inner,72 if slots.is_empty() else 40)
 		_show_bonus_audience(index,slots if listed or (selected_detail and not choosing) else [],Vector2(28,228) if selected_detail else Vector2(x+18,376 if choosing else (284 if two_rows else 328)+dy),Vector2(44,44) if choosing or selected_detail else Vector2(30 if four_columns else 44,34))
@@ -3668,8 +3896,11 @@ func _update_bonus_panel() -> void:
 			var card: Dictionary = _bonus_card_content(entries[index])
 			bonus_names[index].text = data.name
 			bonus_effects[index].text = _tie_percent(card.effect)
-			_fit_bonus_label(bonus_effects[index],25 if choosing else 17 if four_columns else 19,78 if choosing else 56 if two_rows else 60)
+			_fit_bonus_label(bonus_effects[index],25 if choosing else 17 if four_columns else 19,effect_height)
 			bonus_scopes[index].text = _tie_percent(card.scope)
+			# Offres : portée à 16 px comme avant ; bonus acquis : police réduite si la portée ne tient pas au-dessus des portraits (v0.297).
+			if choosing: bonus_scopes[index].add_theme_font_size_override("font_size",16)
+			else: _fit_bonus_label(bonus_scopes[index],16,scope_height)
 			bonus_notes[index].text = _tie_percent(card.note if not slots.is_empty() else _bonus_audience_text(entries[index])+"\n"+card.note)
 			bonus_descriptions[index].text = _tie_percent(Model.Campaign.bonus_description(entries[index],model.faction))
 			if choosing and bonus_impact_keys[index] != impact_key:

@@ -259,16 +259,18 @@ func verify_summary(faction: int) -> void:
 		if not s.model.prepare_next_wave(): break
 	s._update_interface();s._show_run_summary();s._set_summary_tab(0);await breathe()
 	var lossy: int = 0
+	# Depuis la v0.298 (maquette d19edcc8), la barre de perte devient la colonne « PV forteresse » : pertes et soins
+	# sur l'échelle commune du bilan (détail vérifié par test_summary_marks_v298.gd).
 	for index in range(10):
-		var bar = s.summary_loss_bars[index]
+		var bar = s.summary_fortress_marks[index]
 		var record: Dictionary = {}
 		for item in s.model.wave_history: if item.wave == index+1: record = item
 		var lost: int = Report.wave_losses(record)
-		check(bar.visible == (lost > 0),"Faction %d, vague %d : une barre quand des PV sont perdus" % [faction,index+1])
-		if bar.visible:
+		check(bar.visible == not record.is_empty(),"Faction %d, vague %d : traits des PV pour une vague relevée" % [faction,index+1])
+		if bar.visible and lost > 0:
 			lossy += 1
-			check(is_equal_approx(bar.share,clampf(float(lost)/float(record.max_hp),0.0,1.0)),"Faction %d, vague %d : barre à l'échelle de la forteresse" % [faction,index+1])
-			check(s.summary_cells[index][3].position.x+s.summary_cells[index][3].get_theme_font("font").get_string_size(s.summary_cells[index][3].text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x <= bar.position.x and bar.get_rect().end.x <= s.summary_cells[index][4].position.x,"Faction %d, vague %d : barre entre les deux colonnes" % [faction,index+1])
+			check(bar.lost == lost and bar.bar_width(lost) > 0.0,"Faction %d, vague %d : perte tracée" % [faction,index+1])
+			check(bar.position.x == s.summary_cells[index][3].position.x and bar.get_rect().end.x <= s.summary_cells[index][4].position.x,"Faction %d, vague %d : traits dans leur colonne" % [faction,index+1])
 	check(lossy > 0,"Faction %d : des pertes à montrer" % faction)
 	check(s.summary_boss_mark.get_parent() == s.summary_rows[9] and s.summary_boss_mark.texture == Main.WAVE_ICONS["finale"],"Vague du boss marquée")
 	for number in [0,1,s.model.wave_history.size()]:
