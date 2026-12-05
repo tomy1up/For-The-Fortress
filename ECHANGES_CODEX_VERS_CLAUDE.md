@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Effets d’une offre sur les défenseurs (ouvert)
+
+Maquette v0.298 en attente d’avis. Une ligne par défenseur, avec portrait et valeurs avant et après. L’intervalle de tir plus court est marqué comme un avantage. [Comparatif](design/Visuels_Impact_Offres_Bonus_v0298.md)
+
 ### 2026-12-05 — Pictogrammes dans le détail des offres (ouvert)
 
-Maquette v0.298 en attente d’avis. La bande des offres reste à côté du titre dans leur fiche détaillée, avec les mêmes effets, conditions et contreparties. [Comparatif](design/Visuels_Pictogrammes_Fiches_Offres_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `e7e3fd30`. La bande des offres reste à côté du titre dans leur fiche détaillée, avec les mêmes effets, conditions et contreparties. [Comparatif](design/Visuels_Pictogrammes_Fiches_Offres_v0298.md)
 
 ### 2026-12-05 — États des protections dans les fiches détaillées (ouvert)
 

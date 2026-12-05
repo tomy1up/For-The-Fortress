@@ -1,6 +1,6 @@
 # Pictogrammes dans le détail d’une offre de bonus
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Effet, condition et contrepartie dans les titres de trois offres](essais/bonus_fiches_offres_v0298/Detail_offres.png)
 
