@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Signaux cumulés près de la forteresse** — Maquette v0.295 de la position de repli du blocage lors d’un vol, livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Cumul_Signaux_Forteresse.md)
+- [x] **Dégâts et réparations lors de la même fin de vague** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Degats_Et_Reparations.md)
+
+- [x] **Signaux cumulés près de la forteresse** — Maquette v0.295 de la position de repli du blocage lors d’un vol, acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Cumul_Signaux_Forteresse.md)
 
 - [x] **Vérification conjointe des effets de fin de vague** — Quatre signaux essayés ensemble dans les deux factions sur la v0.295. Essai accepté pour le prototype le 5 décembre. [Aperçu animé](design/Visuels_Cumul_Fin_Vague.md)
 

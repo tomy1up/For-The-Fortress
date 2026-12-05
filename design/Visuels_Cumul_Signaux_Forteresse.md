@@ -1,6 +1,6 @@
 # Placement simultané des signaux près de la forteresse
 
-Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.295, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Comparaison à taille de jeu du placement de la Herse près du vol d’or](essais/cumul_forteresse_v0295/Signaux_forteresse.gif)
 

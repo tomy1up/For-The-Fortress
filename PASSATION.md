@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Signaux simultanés près de la forteresse.** Maquette v0.295 du placement du blocage avec le vol et les dégâts, 58 captures. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Cumul_Signaux_Forteresse.md)
+**5 décembre — Dégâts et réparations le même instant.** Maquette v0.295 distinguant la perte réelle et le soin, 24 captures et 458 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Degats_Et_Reparations.md)
+
+**5 décembre — Signaux simultanés près de la forteresse.** Maquette v0.295 du placement du blocage avec le vol et les dégâts, 58 captures. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Cumul_Signaux_Forteresse.md)
 
 **5 décembre — Effets de fin de vague simultanés.** Essai de lisibilité conjoint sur le Gué dans les deux factions. 50 captures. Accepté pour le prototype par le porteur. [Aperçu](design/Visuels_Cumul_Fin_Vague.md)
 
