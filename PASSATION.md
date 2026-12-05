@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Champions et boss dans le détail des offres.** Maquette v0.299 des bonus héroïques de champions, seize captures et 48 cas moteur. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Champions_Fiches_Offres_v0299.md)
+**5 décembre — Exécution dans le détail de l’offre.** Maquette v0.299 du seuil de PV et de ses exceptions, quatre captures et 22 cas moteur. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Execution_Fiche_Offre_v0299.md)
+
+**5 décembre — Champions et boss dans le détail des offres.** Maquette v0.299 des bonus héroïques de champions, seize captures et 48 cas moteur. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Champions_Fiches_Offres_v0299.md)
 
 **5 décembre — Ennemis concernés dans le détail des offres.** Maquette v0.299 pour quatre bonus de dégâts, 32 captures et 912 évaluations. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Cibles_Fiches_Offres_v0299.md)
 
