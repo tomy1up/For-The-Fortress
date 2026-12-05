@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Relance disponible dans le choix d’un bonus** — Maquette v0.296 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Relance_Choix_Bonus.md)
+- [x] **Carte active au clavier dans les bonus** — Maquette v0.296 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Focus_Choix_Bonus.md)
+
+- [x] **Relance disponible dans le choix d’un bonus** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Relance_Choix_Bonus.md)
 
 - [x] **Deux choix de bonus avant la reprise** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Double_Choix_Bonus.md)
 

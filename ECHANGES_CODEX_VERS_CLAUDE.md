@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Carte active au clavier dans les bonus (ouvert)
+
+Maquette v0.296 en attente d’avis. Deux coins suivent la carte dont un bouton a le focus. Le retour depuis les détails reprend le repère sur la carte d’origine. [Réglages et aperçu](design/Visuels_Focus_Choix_Bonus.md)
+
 ### 2026-12-05 — Relance disponible dans le choix d’un bonus (ouvert)
 
-Maquette v0.296 en attente d’avis. Une réserve 1/1 ou 0/1 sur le bouton et une infobulle valable pour les deux types de choix. [Réglages et aperçu](design/Visuels_Relance_Choix_Bonus.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c482e5ce`. Une réserve 1/1 ou 0/1 sur le bouton et une infobulle valable pour les deux types de choix. [Réglages et aperçu](design/Visuels_Relance_Choix_Bonus.md)
 
 ### 2026-12-05 — Deux choix de bonus avant la reprise (ouvert)
 

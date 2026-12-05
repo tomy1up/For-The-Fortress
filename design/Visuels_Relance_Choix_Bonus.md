@@ -1,6 +1,6 @@
 # Relance disponible dans le choix d’un bonus
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Le bouton affiche la relance restante](essais/relance_choix_v0296/Relance_offres.png)
 
