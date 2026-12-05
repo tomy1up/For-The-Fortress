@@ -1,6 +1,6 @@
 # Perce-armures dans le détail de l’offre
 
-Maquette contrôlée sur le Gué en v0.299, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.299, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Contournement des protections et bonus contre les lourds](essais/bonus_perce_offre_v0299/Perce_armures_Comparatif.png)
 

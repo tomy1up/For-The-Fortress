@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Perce-armures dans le détail de l’offre.** Maquette v0.299 des protections ignorées et du gain contre les lourds, huit captures et 24 tirs témoins. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Perce_Armures_Fiche_Offre_v0299.md)
+**5 décembre — Ennemis concernés dans le détail des offres.** Maquette v0.299 pour quatre bonus de dégâts, 32 captures et 912 évaluations. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Cibles_Fiches_Offres_v0299.md)
+
+**5 décembre — Perce-armures dans le détail de l’offre.** Maquette v0.299 des protections ignorées et du gain contre les lourds, huit captures et 24 tirs témoins. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Perce_Armures_Fiche_Offre_v0299.md)
 
 **5 décembre — Seuils de PV ennemis dans le détail des offres.** Maquette v0.299 pour Premier sang et Coup de grâce, dix captures et 225 évaluations. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Seuils_PV_Fiches_Offres_v0299.md)
 
