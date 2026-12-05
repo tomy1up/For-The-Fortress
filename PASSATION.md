@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Versements d’or dans les bonus acquis.** Maquette v0.296 du montant déjà versé avec Trésor de guerre et Fortune royale, 20 captures et 487 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Versements_Bonus_Acquis.md)
+**5 décembre — Promotion et Ascension.** Maquette v0.296 du signal sur les défenseurs améliorés au retour sur le plateau, 114 captures. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Promotion_Ascension.md)
+
+**5 décembre — Versements d’or dans les bonus acquis.** Maquette v0.296 du montant déjà versé avec Trésor de guerre et Fortune royale, 20 captures et 487 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Versements_Bonus_Acquis.md)
 
 **5 décembre — Protections dans les bonus acquis.** Maquette v0.296 des losanges sur la Herse et la Muraille vivante, 56 captures. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Protections_Bonus_Acquis.md)
 

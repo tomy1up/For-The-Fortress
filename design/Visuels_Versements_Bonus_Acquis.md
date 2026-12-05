@@ -1,6 +1,6 @@
 # Versements d’or dans les bonus acquis
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Trésor de guerre et Fortune royale après le versement](essais/versements_acquis_v0296/Versements_bonus_acquis.png)
 

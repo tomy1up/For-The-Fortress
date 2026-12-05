@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Signal de Promotion et d’Ascension (ouvert)
+
+Maquette v0.296 en attente d’avis. Anneau de la Forge ardente sur chaque défenseur promu par R-44 ou R-55, déclenché au retour visible sur le plateau. [Réglages et aperçu](design/Visuels_Promotion_Ascension.md)
+
 ### 2026-12-05 — Versements d’or dans les bonus acquis (ouvert)
 
-Maquette v0.296 en attente d’avis. Montant déjà versé sur R-42 et R-59 dans l’inventaire, remise de Fortune royale conservée sur sa ligne. [Réglages et aperçu](design/Visuels_Versements_Bonus_Acquis.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6ad58132`. Montant déjà versé sur R-42 et R-59 dans l’inventaire, remise de Fortune royale conservée sur sa ligne. [Réglages et aperçu](design/Visuels_Versements_Bonus_Acquis.md)
 
 ### 2026-12-05 — Protections dans les bonus acquis (ouvert)
 
