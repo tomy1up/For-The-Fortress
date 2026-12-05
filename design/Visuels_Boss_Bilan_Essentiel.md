@@ -1,6 +1,6 @@
 # Sort du boss final dans le bilan essentiel
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Le portrait du boss et son sort dans le bilan](essais/boss_bilan_v0296/Boss_bilan.png)
 

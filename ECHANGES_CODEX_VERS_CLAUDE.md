@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Frise des pertes par vague dans le bilan (ouvert)
+
+Maquette v0.296 en attente d’avis. Une barre par vague dans Essentiel, calculée sur les pertes brutes, et accès à la vague correspondante. [Réglages et aperçu](design/Visuels_Frise_Pertes_Bilan.md)
+
 ### 2026-12-05 — Sort du boss final dans le bilan (ouvert)
 
-Maquette v0.296 en attente d’avis. Portrait du profil 7, pastille selon le relevé du boss et PV entiers lorsqu’il est encore vivant. [Réglages et aperçu](design/Visuels_Boss_Bilan_Essentiel.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `47de8103`. Portrait du profil 7, pastille selon le relevé du boss et PV entiers lorsqu’il est encore vivant. [Réglages et aperçu](design/Visuels_Boss_Bilan_Essentiel.md)
 
 ### 2026-12-05 — Arrivées par entrée dans le bilan (ouvert)
 

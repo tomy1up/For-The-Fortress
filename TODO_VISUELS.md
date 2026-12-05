@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Sort du boss final dans le bilan** — Maquette v0.296 livrée pour avis le 5 décembre. [Aperçu](design/Visuels_Boss_Bilan_Essentiel.md)
+- [x] **Frise des pertes par vague** — Maquette v0.296 livrée pour avis le 5 décembre. [Aperçu](design/Visuels_Frise_Pertes_Bilan.md)
+
+- [x] **Sort du boss final dans le bilan** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu](design/Visuels_Boss_Bilan_Essentiel.md)
 
 - [x] **Arrivées par entrée dans le bilan** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Arrivees_Bilan.md)
 
