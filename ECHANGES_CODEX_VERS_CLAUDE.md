@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Deux choix de bonus avant la reprise (ouvert)
+
+Maquette v0.296 en attente d’avis. Repère des deux étapes dans l’en-tête et précision sur les 30 s après le dernier choix. [Réglages et aperçu](design/Visuels_Double_Choix_Bonus.md)
+
 ### 2026-12-05 — PV de la forteresse après le choix d’un bonus (ouvert)
 
-Maquette v0.296 en attente d’avis. Pastille de variation du maximum au retour sur le plateau, avec la même mise en évidence du plafond que le Pacte de sang. [Réglages et aperçu](design/Visuels_Bonus_PV_Forteresse.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `a6f23fc6`. Pastille de variation du maximum au retour sur le plateau, avec la même mise en évidence du plafond que le Pacte de sang. [Réglages et aperçu](design/Visuels_Bonus_PV_Forteresse.md)
 
 ### 2026-12-05 — Signal de Promotion et d’Ascension (ouvert)
 

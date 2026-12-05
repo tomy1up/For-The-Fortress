@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **PV de la forteresse après le choix d’un bonus** — Maquette v0.296 livrée pour avis le 5 décembre. [Aperçu animé](design/Visuels_Bonus_PV_Forteresse.md)
+- [x] **Deux choix de bonus avant la reprise** — Maquette v0.296 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Double_Choix_Bonus.md)
+
+- [x] **PV de la forteresse après le choix d’un bonus** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Bonus_PV_Forteresse.md)
 
 - [x] **Signal de Promotion et d’Ascension** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Promotion_Ascension.md)
 

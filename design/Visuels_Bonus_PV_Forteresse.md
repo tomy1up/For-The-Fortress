@@ -1,6 +1,6 @@
 # Variation du maximum de PV après le choix d’un bonus
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Variations de PV maximum au retour sur le plateau](essais/bonus_forteresse_v0296/Bonus_forteresse.gif)
 

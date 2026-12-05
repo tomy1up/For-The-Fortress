@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — PV de la forteresse après le choix d’un bonus.** Maquette v0.296, huit choix, 200 captures et 488 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Bonus_PV_Forteresse.md)
+**5 décembre — Deux choix de bonus avant la reprise.** Maquette v0.296 du repère d’étapes et du début du décompte, 40 captures et 1 436 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Double_Choix_Bonus.md)
+
+**5 décembre — PV de la forteresse après le choix d’un bonus.** Maquette v0.296, huit choix, 200 captures et 488 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Bonus_PV_Forteresse.md)
 
 **5 décembre — Promotion et Ascension.** Maquette v0.296 du signal sur les défenseurs améliorés au retour sur le plateau, 114 captures. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Promotion_Ascension.md)
 
