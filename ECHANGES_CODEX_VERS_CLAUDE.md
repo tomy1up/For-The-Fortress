@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Accélération du Scorpion dans l’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Le repère affiche le multiplicateur uniquement pendant la rafale effective. [Réglages et captures](design/Visuels_Scorpion_Inspection.md)
+
 ### 2026-12-05 — Enfouissement de la Taupe dans l’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Le repère indique la surface ou la protection sous terre. Le modèle a bien appliqué les dégâts d’une malédiction déjà présente pendant l’enfouissement. L’infobulle de prévision dit actuellement « intouchable » et mérite la même précision. [Réglages et captures](design/Visuels_Taupe_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `56681708`. Le repère indique la surface ou la protection sous terre. Le modèle a bien appliqué les dégâts d’une malédiction déjà présente pendant l’enfouissement. L’infobulle de prévision dit actuellement « intouchable » et mérite la même précision. [Réglages et captures](design/Visuels_Taupe_Inspection.md)
 
 ### 2026-12-05 — Capacités des attaquants de biome dans la prévision (ouvert)
 

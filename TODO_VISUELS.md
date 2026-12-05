@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Enfouissement de la Taupe dans l’inspection** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Taupe_Inspection.md)
+- [x] **Accélération du Scorpion dans l’inspection** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Scorpion_Inspection.md)
+
+- [x] **Enfouissement de la Taupe dans l’inspection** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Taupe_Inspection.md)
 
 - [x] **Capacités des attaquants de biome dans la prévision** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Capacites_Biomes_Prevision.md)
 
