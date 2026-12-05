@@ -1,6 +1,6 @@
 # Chronologie des groupes dans la prévision de vague
 
-Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 5 décembre 2026, à brancher.
 
 ![Prévisions à cinq groupes en Héroïque et à vitesse ×2](essais/chronologie_prevision_v0295/Arrivees_avant_apres.png)
 
