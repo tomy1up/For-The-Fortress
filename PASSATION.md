@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Frise des pertes par vague.** Maquette v0.296 du bilan essentiel et de l’accès au détail, 18 captures et 357 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Frise_Pertes_Bilan.md)
+**5 décembre — Vagues jouées par chaque défenseur.** Maquette v0.296 de la colonne Vagues, douze captures et 29 098 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
+
+**5 décembre — Frise des pertes par vague.** Maquette v0.296 du bilan essentiel et de l’accès au détail, 18 captures et 357 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Frise_Pertes_Bilan.md)
 
 **5 décembre — Sort du boss final dans le bilan.** Maquette v0.296 du portrait, de l’état et des PV restants, 24 captures et 62 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Boss_Bilan_Essentiel.md)
 

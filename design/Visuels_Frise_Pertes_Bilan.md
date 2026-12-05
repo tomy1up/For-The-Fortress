@@ -1,6 +1,6 @@
 # Pertes par vague dans le bilan essentiel
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Frise des pertes de la forteresse](essais/frise_pertes_v0296/Pertes_par_vague.png)
 

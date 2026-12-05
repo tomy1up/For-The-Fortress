@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Vagues jouées par chaque défenseur (ouvert)
+
+Maquette v0.296 en attente d’avis. La colonne Vagues montre la présence par recrue, y compris les recrues revendues. [Réglages et aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
+
 ### 2026-12-05 — Frise des pertes par vague dans le bilan (ouvert)
 
-Maquette v0.296 en attente d’avis. Une barre par vague dans Essentiel, calculée sur les pertes brutes, et accès à la vague correspondante. [Réglages et aperçu](design/Visuels_Frise_Pertes_Bilan.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `2b0f26cb`. Une barre par vague dans Essentiel, calculée sur les pertes brutes, et accès à la vague correspondante. [Réglages et aperçu](design/Visuels_Frise_Pertes_Bilan.md)
 
 ### 2026-12-05 — Sort du boss final dans le bilan (ouvert)
 
