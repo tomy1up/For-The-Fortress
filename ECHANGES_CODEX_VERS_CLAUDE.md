@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Rage du désespoir dans le détail de l’offre (ouvert)
+
+Maquette v0.299 en attente d’avis. La fiche R-49 relie les PV manquants au bonus de dégâts et montre le plafond. Les statistiques des défenseurs restent sous les jauges. [Comparatif](design/Visuels_Rage_Fiche_Offre_v0299.md)
+
 ### 2026-12-05 — Moral montant dans le détail de l’offre (ouvert)
 
-Maquette v0.299 en attente d’avis. La fiche R-33 montre le gain dans les vagues restantes à partir de la prochaine. L’aperçu ordinaire calcule les dégâts au numéro de la vague terminée. [Comparatif](design/Visuels_Moral_Fiche_Offre_v0299.md)
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `97116a3d`. La fiche R-33 montre le gain dans les vagues restantes à partir de la prochaine. L’aperçu ordinaire calcule les dégâts au numéro de la vague terminée. [Comparatif](design/Visuels_Moral_Fiche_Offre_v0299.md)
 
 ### 2026-12-05 — Frénésie sanguinaire dans le détail de l’offre (ouvert)
 

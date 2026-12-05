@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Moral montant dans le détail de l’offre.** Maquette v0.299 des gains par vague, seize captures et quarante préparations vérifiées. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Moral_Fiche_Offre_v0299.md)
+**5 décembre — Rage du désespoir dans le détail de l’offre.** Maquette v0.299 des PV manquants et du gain, 24 captures et douze choix vérifiés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Rage_Fiche_Offre_v0299.md)
+
+**5 décembre — Moral montant dans le détail de l’offre.** Maquette v0.299 des gains par vague, seize captures et quarante préparations vérifiées. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Moral_Fiche_Offre_v0299.md)
 
 **5 décembre — Frénésie sanguinaire dans le détail de l’offre.** Maquette v0.299 de la progression et du plafond, 24 captures et douze choix vérifiés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Frenesie_Fiche_Offre_v0299.md)
 

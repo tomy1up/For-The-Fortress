@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Moral montant dans le détail de l’offre** — Maquette v0.299 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Moral_Fiche_Offre_v0299.md)
+- [x] **Rage du désespoir dans le détail de l’offre** — Maquette v0.299 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Rage_Fiche_Offre_v0299.md)
+
+- [x] **Moral montant dans le détail de l’offre** — Maquette v0.299 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Moral_Fiche_Offre_v0299.md)
 
 - [x] **Frénésie sanguinaire dans le détail de l’offre** — Maquette v0.299 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Frenesie_Fiche_Offre_v0299.md)
 
