@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — PV de la forteresse dans le détail d’une offre.** Maquette v0.298 des jauges avant et après, seize captures et huit choix vérifiés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_PV_Fiches_Offres_v0298.md)
+**5 décembre — Or de combat versé au choix d’un bonus.** Maquette v0.298 du solde et du versement, 24 captures et douze choix vérifiés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Or_Fiches_Offres_v0298.md)
+
+**5 décembre — PV de la forteresse dans le détail d’une offre.** Maquette v0.298 des jauges avant et après, seize captures et huit choix vérifiés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_PV_Fiches_Offres_v0298.md)
 
 **5 décembre — Prix dans les offres de bonus.** Maquette v0.298 avec recrutements et améliorations côte à côte, 24 captures et prix vérifiés après choix. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
 

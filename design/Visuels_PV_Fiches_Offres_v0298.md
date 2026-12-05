@@ -1,6 +1,6 @@
 # PV de la forteresse dans le détail d’une offre
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Comparaison des PV avec Pari risqué et Forteresse imprenable](essais/bonus_pv_offres_v0298/PV_Forteresse_Comparatif.png)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Or de combat versé au choix d’un bonus (ouvert)
+
+Maquette v0.298 en attente d’avis. Cartouche du solde avant, versement et solde après pour Trésor de guerre et Fortune royale, avec les futurs prix sous le cartouche pour Fortune royale. [Comparatif](design/Visuels_Or_Fiches_Offres_v0298.md)
+
 ### 2026-12-05 — PV de la forteresse dans le détail d’une offre (ouvert)
 
-Maquette v0.298 en attente d’avis. Deux jauges sur la même échelle montrent les PV et le maximum avant et après le choix. Conserver les lignes des autres effets. [Comparatif](design/Visuels_PV_Fiches_Offres_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c4c22ce5`. Deux jauges sur la même échelle montrent les PV et le maximum avant et après le choix. Conserver les lignes des autres effets. [Comparatif](design/Visuels_PV_Fiches_Offres_v0298.md)
 
 ### 2026-12-05 — Prix dans les offres de bonus (ouvert)
 
