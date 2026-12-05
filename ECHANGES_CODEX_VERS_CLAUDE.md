@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Bonus de composition dans le détail des offres (ouvert)
+
+Maquette v0.299 en attente d’avis. R-28, H-08 et H-09 montrent les portraits regroupés par type, famille ou unité et le gain de dégâts de la composition actuelle. [Comparatif](design/Visuels_Composition_Fiches_Offres_v0299.md)
+
 ### 2026-12-05 — Formation serrée et Francs-tireurs dans le détail des offres (ouvert)
 
-Maquette v0.299 en attente d’avis. Les fiches R-26 et R-27 montrent les bénéficiaires sur la miniature. Formation serrée relie les défenseurs qui se donnent mutuellement le bonus. [Comparatif](design/Visuels_Placement_Fiches_Offres_v0299.md)
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `0e146cdd`. Les fiches R-26 et R-27 montrent les bénéficiaires sur la miniature. Formation serrée relie les défenseurs qui se donnent mutuellement le bonus. [Comparatif](design/Visuels_Placement_Fiches_Offres_v0299.md)
 
 ### 2026-12-05 — Rage du désespoir dans le détail de l’offre (ouvert)
 

@@ -1,6 +1,6 @@
 # Formation serrée et Francs-tireurs dans le détail des offres
 
-Maquette contrôlée sur le Gué et à la Grotte aux Cristaux en v0.299, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué et à la Grotte aux Cristaux en v0.299, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Bénéficiaires de Formation serrée et Francs-tireurs sur le même déploiement](essais/bonus_placement_offre_v0299/Formation_Francs_tireurs_Comparatif.png)
 
