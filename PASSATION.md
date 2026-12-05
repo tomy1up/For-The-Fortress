@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Survol croisé des entrées dans la prévision.** Maquette v0.295 du repère réciproque entre puces et cartouches. 32 captures et 144 599 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Survol_Prevision_Entrees.md)
+**5 décembre — Chronologie des groupes dans la prévision.** Maquette v0.295 avec barres d’apparition sur une échelle commune. 20 captures et 2 099 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Chronologie_Prevision.md)
+
+**5 décembre — Survol croisé des entrées dans la prévision.** Maquette v0.295 du repère réciproque entre puces et cartouches. 32 captures et 144 599 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Survol_Prevision_Entrees.md)
 
 **4 décembre — Effets temporaires dans la fiche d’inspection.** Maquette v0.295 du ralentissement, de la marque, du pillage et de la volatilité. 20 captures et 381 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Effets_Temporaires_Inspection.md)
 

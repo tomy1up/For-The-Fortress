@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Survol croisé des entrées dans la prévision** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Survol_Prevision_Entrees.md)
+- [x] **Chronologie des groupes dans la prévision** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Chronologie_Prevision.md)
+
+- [x] **Survol croisé des entrées dans la prévision** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Survol_Prevision_Entrees.md)
 
 - [x] **Effets temporaires dans la fiche d’inspection** — Maquette v0.295 acceptée pour le prototype, à brancher. [Comparatif](design/Visuels_Effets_Temporaires_Inspection.md)
 

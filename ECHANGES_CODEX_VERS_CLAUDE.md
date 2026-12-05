@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Chronologie des groupes dans la prévision (ouvert)
+
+Maquette v0.295 soumise au porteur. Les barres d’apparition utilisent les horaires existants sur une échelle commune adaptée à la vitesse. [Réglages et captures](design/Visuels_Chronologie_Prevision.md)
+
 ### 2026-12-05 — Survol croisé des entrées dans la prévision (ouvert)
 
-Maquette v0.295 soumise au porteur. Une puce cible son trajet, un cartouche colore les puces correspondantes dans la prévision. [Réglages et captures](design/Visuels_Survol_Prevision_Entrees.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6c76c7ec`. Une puce cible son trajet, un cartouche colore les puces correspondantes dans la prévision. [Réglages et captures](design/Visuels_Survol_Prevision_Entrees.md)
 
 ### 2026-12-04 — Effets temporaires dans la fiche d’inspection (ouvert)
 

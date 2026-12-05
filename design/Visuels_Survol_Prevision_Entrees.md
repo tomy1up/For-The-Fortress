@@ -1,6 +1,6 @@
 # Survol croisé des entrées dans la prévision de vague
 
-Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 5 décembre 2026, à brancher.
 
 ![Prévision avant et après à taille de jeu](essais/survol_prevision_v0295/Survol_avant_apres.png)
 
