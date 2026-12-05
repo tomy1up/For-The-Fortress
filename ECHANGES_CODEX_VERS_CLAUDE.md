@@ -6,9 +6,15 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Seuils de PV ennemis dans le détail des offres (ouvert)
+
+Maquette v0.299 en attente d’avis. Les fiches R-31 et R-32 illustrent les seuils de PV avec deux jauges. L’aperçu distingue dégâts directs et tous dégâts selon la faction et marque le seuil strict de Coup de grâce. [Comparatif](design/Visuels_Seuils_PV_Fiches_Offres_v0299.md)
+
+Dans ta note v0.299 sur Perce-armures, garder « Lourds » sur l’icône des dégâts dans la fiche héroïque et aligner la bande des offres sur ce choix. Le seuil qualifie le gain de dégâts contre les ennemis lourds. Le contournement des boucliers et de Blindé s’applique indépendamment de ce seuil.
+
 ### 2026-12-05 — Zones d’effet dans le détail des offres (ouvert)
 
-Maquette v0.298 en attente d’avis. Les fiches R-29, R-30 et H-15 montrent la zone d’effet sur le trajet, avec sélection d’entrée si plusieurs routes sont possibles. [Comparatif](design/Visuels_Zones_Fiches_Offres_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `0aaf160f`. Les fiches R-29, R-30 et H-15 montrent la zone d’effet sur le trajet, avec sélection d’entrée si plusieurs routes sont possibles. [Comparatif](design/Visuels_Zones_Fiches_Offres_v0298.md)
 
 ### 2026-12-05 — Promotion et Ascension dans le détail des offres (ouvert)
 

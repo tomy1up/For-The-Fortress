@@ -1,6 +1,6 @@
 # Zones d’effet dans le détail des offres
 
-Maquette contrôlée sur le Gué et à la Grotte aux Cristaux en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué et à la Grotte aux Cristaux en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Zones d’effet d’Embuscade et de Dernier rempart](essais/bonus_zones_offre_v0298/Zones_bonus_Comparatif.png)
 

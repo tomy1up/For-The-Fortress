@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Zones d’effet dans le détail des offres** — Maquette v0.298 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Zones_Fiches_Offres_v0298.md)
+- [x] **Seuils de PV ennemis dans le détail des offres** — Maquette v0.299 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Seuils_PV_Fiches_Offres_v0299.md)
+
+- [x] **Zones d’effet dans le détail des offres** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Zones_Fiches_Offres_v0298.md)
 
 - [x] **Promotion et Ascension dans le détail des offres** — Maquette v0.298 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Niveaux_Fiches_Offres_v0298.md)
 
