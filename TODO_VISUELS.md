@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **PV affichés en entiers** — Règle du porteur le 5 décembre. Maquette corrigée, branchement global à faire. [Comparatif](design/Visuels_PV_Entiers.md)
+
 - [x] **Capacités des attaquants dans la prévision** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Capacites_Prevision.md)
 
 - [x] **Chronologie des groupes dans la prévision** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Chronologie_Prevision.md)
