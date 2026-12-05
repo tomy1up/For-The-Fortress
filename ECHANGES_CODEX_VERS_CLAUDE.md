@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Champions et boss dans le détail des offres (ouvert)
+
+Maquette v0.299 en attente d’avis. Les fiches H-01 et H-02 comparent les effets sur un champion et le boss avec des exemples vérifiés. [Comparatif](design/Visuels_Champions_Fiches_Offres_v0299.md)
+
 ### 2026-12-05 — Ennemis concernés dans le détail des offres (ouvert)
 
-Maquette v0.299 en attente d’avis. Les fiches R-12, R-34, R-35 et R-46 montrent les portraits concernés dans les vagues restantes de la mission, avec leur première apparition à venir. R-12 conserve les dégâts par défenseur dans le détail. [Comparatif](design/Visuels_Cibles_Fiches_Offres_v0299.md)
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `479d1833`. Les fiches R-12, R-34, R-35 et R-46 montrent les portraits concernés dans les vagues restantes de la mission, avec leur première apparition à venir. R-12 conserve les dégâts par défenseur dans le détail. [Comparatif](design/Visuels_Cibles_Fiches_Offres_v0299.md)
 
 ### 2026-12-05 — Perce-armures dans le détail de l’offre (ouvert)
 

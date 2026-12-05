@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Ennemis concernés dans le détail des offres** — Maquette v0.299 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Cibles_Fiches_Offres_v0299.md)
+- [x] **Champions et boss dans le détail des offres** — Maquette v0.299 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Champions_Fiches_Offres_v0299.md)
+
+- [x] **Ennemis concernés dans le détail des offres** — Maquette v0.299 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Cibles_Fiches_Offres_v0299.md)
 
 - [x] **Perce-armures dans le détail de l’offre** — Maquette v0.299 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Perce_Armures_Fiche_Offre_v0299.md)
 
