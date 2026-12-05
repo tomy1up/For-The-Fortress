@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.300**. Menus de campagne, faction, progression et chapitres : colonnes et emblèmes des factions, progression illustrée avec une barre d'XP, solde et récompenses en pictogrammes, biome et une case par mission dans la liste des chapitres, état de l'option de boutique sur sa case (maquettes de Codex et icônes du lot 5B). [Notes](design/essais/v0300_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.300).
+
 **Prototype v0.299**. Menus de campagne, mission et Héroïque : fiches des Rencontres en pictogrammes et PV entiers, avec une liste défilante (le dixième type d'ennemi n'est plus caché), rappels de l'Héroïque illustrés (Vents contraires annoncés permanents), pictogrammes des bonus dans la fiche de chapitre, nouveautés et unité héroïque dans l'encart (maquettes de Codex). [Notes](design/essais/v0299_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.299).
 
 **Prototype v0.298**. Bilan de partie : pictogrammes et jauge des chiffres clés, frise des pertes, carte du boss final, arrivées par entrée, pertes et soins de la forteresse par vague, vagues jouées et nature des dégâts de chaque défenseur (maquettes de Codex). [Notes](design/essais/v0298_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.298).

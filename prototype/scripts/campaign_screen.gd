@@ -9,6 +9,7 @@ const Attackers = preload("res://scripts/biome_attackers.gd")
 const Champions = preload("res://scripts/champions.gd")
 const ShopCatalogue = preload("res://scripts/shop_catalogue.gd")
 const Portraits = preload("res://scripts/portraits.gd")
+const MenuMarks = preload("res://scripts/menu_marks.gd")
 signal mission_requested(id: String)
 signal talents_requested(faction: int)
 signal shop_requested(faction: int)
@@ -106,6 +107,19 @@ const RECALL_FILLS: Array[Color] = [Color("152f2c"),Color("252c22")] # attaquant
 const RECALL_EDGES: Array[Color] = [Color("35554c"),Color("615039")]
 const RECALL_TIMINGS: Array[Color] = [Color("b4d2cb"),Color("eacb8a")]
 var army_portraits: Array[Control] = []
+## Option de boutique au pied (v0.300, maquette de Codex 4d993c42) : repère de la quatrième case (+, coche, médaille ou cadenas) et du héros,
+## et clic sur la quatrième case vers la boutique ; le bouton « Boutique » reste l'entrée au clavier.
+var choice_marks: Array[Control] = []
+var shop_pick: Button
+## Solde et récompenses en pictogrammes (v0.300, maquette de Codex 76eca11d) ; les libellés `balance` et `rewards` gardent le texte complet, cachés
+## quand les pictogrammes les remplacent.
+var balance_tags: Array[Control] = []
+var reward_card: Control
+var reward_caption: Label
+var reward_tags: Array[Control] = [] # PO, XP
+var reward_done: Control
+## Biome et missions réussies de chaque chapitre (v0.300, maquette de Codex ddeaebbc) ; le texte du bouton reste, transparent, pour la navigation assistée.
+var chapter_marks: Array[Control] = []
 var profile: RefCounted
 var faction: int = 0
 var chapter: int = 1
@@ -188,6 +202,9 @@ func _ready() -> void:
 		difficulty_marks.append(stripe(tab,Rect2(10,30,96,2),DIFFICULTY_ACCENTS[index]))
 	progress_label = label_at(self,"",Rect2(32,68,830,28),16,Color("aabeb0"))
 	balance = label_at(self,"",Rect2(900,28,348,28),16,Color("e5c779"))
+	for index in range(2):
+		var tag := MenuMarks.Tag.new(balance.position+Vector2(MenuMarks.BALANCE_STEP*index,0),MenuMarks.BALANCE_WIDTHS[index],[MenuMarks.PO_ICON,MenuMarks.XP_ICON][index],false)
+		tag.name = ["BalancePo","BalanceXp"][index];add_child(tag);tag.hide();balance_tags.append(tag)
 	points_label = label_at(self,"",Rect2(900,68,348,28),14,Color("aabeb0"))
 	panel(Rect2(32,116,220,572));panel(Rect2(272,116,558,572));panel(Rect2(850,116,398,572))
 	label_at(self,"Chapitres",Rect2(48,132,188,30),21)
@@ -198,6 +215,8 @@ func _ready() -> void:
 		var button := Button.new();button.custom_minimum_size = Vector2(172,34);button.add_theme_font_size_override("font_size",14)
 		style(button,Color("142f24"),Color("394e40"));button.pressed.connect(_chapter.bind(number))
 		list.add_child(button);chapter_buttons.append(button)
+		for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color","font_hover_pressed_color"]: button.add_theme_color_override(key,Color.TRANSPARENT)
+		var mark := MenuMarks.ChapterMark.new();mark.size = button.custom_minimum_size;button.add_child(mark);chapter_marks.append(mark)
 		var laurel: TextureRect = picture(button,LAUREL_16,Vector2(153,9));laurel.visible = false;chapter_laurels.append(laurel)
 	chapter_label = label_at(self,"",Rect2(292,132,508,32),22)
 	label_at(self,"✓ Réussie · Cadenas : verrouillée",Rect2(292,170,508,22),12,Color("aabeb0"))
@@ -218,6 +237,14 @@ func _ready() -> void:
 	for control in [mission_attacker,mission_affix]: control.mouse_filter = Control.MOUSE_FILTER_STOP
 	mission_detail = label_at(self,"",Rect2(870,384,358,44),14,Color("bbcbbf"))
 	rewards = label_at(self,"",Rect2(870,436,358,50),16,Color("e5c779"))
+	reward_card = Control.new();reward_card.name = "RewardCard";reward_card.position = rewards.position;reward_card.size = rewards.size;reward_card.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(reward_card)
+	reward_caption = MenuMarks.text(reward_card,"Première victoire",MenuMarks.REWARD_CAPTION,MenuMarks.REWARD_CAPTION_FONT,MenuMarks.REWARD_CAPTION_INKS[0]);reward_caption.name = "Caption"
+	reward_caption.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	for index in range(2):
+		var tag := MenuMarks.Tag.new(Vector2(MenuMarks.REWARD_STEP*index,MenuMarks.REWARD_ROW),MenuMarks.REWARD_WIDTH,[MenuMarks.PO_ICON,MenuMarks.XP_ICON][index],true)
+		tag.name = ["RewardPo","RewardXp"][index];reward_card.add_child(tag);reward_tags.append(tag)
+	reward_done = MenuMarks.Tag.new(MenuMarks.REWARD_DONE,MenuMarks.REWARD_DONE_WIDTH,MenuMarks.DONE_ICON,false);reward_done.name = "RewardDone";reward_card.add_child(reward_done)
+	reward_card.hide()
 	start_button = button_at("Jouer",Rect2(870,500,358,44),_launch)
 	talents_button = button_at("Préparer les talents",Rect2(870,556,358,42),_talents)
 	infinite_title = label_at(self,"Mode infini",Rect2(870,608,358,24),16)
@@ -232,8 +259,12 @@ func _ready() -> void:
 	for index in range(5):
 		var portrait := Portraits.Portrait.new(Rect2(32+46*index,694,42,44));add_child(portrait);army_portraits.append(portrait)
 		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
+		if index >= 3:
+			var choice := MenuMarks.ChoiceMark.new();choice.size = portrait.size;portrait.add_child(choice);choice_marks.append(choice)
+	shop_pick = Button.new();shop_pick.name = "ShopPick";shop_pick.flat = true;shop_pick.focus_mode = Control.FOCUS_NONE;shop_pick.size = army_portraits[3].size
+	shop_pick.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND;shop_pick.pressed.connect(_shop);army_portraits[3].add_child(shop_pick)
 	shop_note = label_at(self,"",Rect2(272,706,976,28),14,Color("9eb3a4"))
-	shop_button = button_at("Boutique · Option supplémentaire",Rect2(292,744,330,38),_shop)
+	shop_button = button_at(MenuMarks.SHOP_BUTTON,Rect2(292,744,330,38),_shop);shop_button.tooltip_text = MenuMarks.SHOP_BUTTON_HINT
 	back_button = button_at("Changer de faction · Échap",Rect2(32,744,240,38),close)
 	footer = label_at(self,"",Rect2(646,744,602,42),13,Color("91a799"))
 	scout_button = button_at("Voir les ennemis",Rect2(1080,134,148,30),_scout)
@@ -335,6 +366,13 @@ func _chapter_has_content(number: int) -> bool:
 		if Catalogue.definition(mission).available: return true
 	return false
 
+## État d'une ligne de chapitre (v0.300) : « ready » (cases des missions), « locked » (difficulté verrouillée), « future » (contenu à venir ou
+## difficulté en préparation) ou « unknown » (progression indisponible).
+func chapter_state(number: int) -> String:
+	if status.is_empty(): return "unknown"
+	if not _chapter_has_content(number) or (Catalogue.difficulty_open(difficulty,statuses) and not Catalogue.difficulty_playable(difficulty)): return "future"
+	return "ready" if difficulty_ready() else "locked"
+
 func _mission_state(number: int) -> String:
 	if not Catalogue.definition(number).available: return "future"
 	if status.is_empty(): return "unavailable"
@@ -347,6 +385,7 @@ func refresh() -> void:
 		shop_note.text = ("Option de boutique indisponible" if profile.blocked else "Aucune option de boutique" if extra.is_empty() else str(extra.name))+" · Choix fixé pendant la mission."
 		_show_army({} if profile.blocked else extra)
 		if not extra.is_empty() and not profile.blocked and profile.heroic_upgraded(faction,extra.id): shop_note.text += " Amélioration héroïque : +30 % de dégâts en Héroïque."
+	shop_note.visible = false # le pied s'allège (v0.300) : l'état passe sur la quatrième case, le détail à son survol
 	statuses = profile.campaign_statuses(faction) if profile != null else []
 	status = statuses[difficulty] if not statuses.is_empty() else {}
 	var camp: String = "Alliance" if faction == 0 else "Horde"
@@ -364,6 +403,7 @@ func refresh() -> void:
 		difficulty_buttons[index].tooltip_text = "Progression indisponible" if status.is_empty() else "Ouvert" if ready else "En préparation" if open else "Réussir les 100 premières missions en %s" % Catalogue.DIFFICULTY_NAMES[index-1]
 	if status.is_empty():
 		progress_label.text = "Progression à vérifier";balance.text = "PO et XP : indisponibles";points_label.text = ""
+		balance.show();for tag in balance_tags: tag.hide()
 		talents_button.text = "Consulter les talents"
 	else:
 		var bank: Dictionary = profile.data.banks[faction]
@@ -373,12 +413,18 @@ func refresh() -> void:
 		elif not Catalogue.difficulty_playable(difficulty):
 			progress_label.text = "%s · en préparation (course par chapitre)" % Catalogue.DIFFICULTY_NAMES[difficulty]
 		balance.text = "PO %s : %d · XP : %d" % [camp,bank.resource,bank.xp]
+		balance.hide()
+		for index in range(2):
+			balance_tags[index].show();balance_tags[index].show_tag(["%d PO" % int(bank.resource),"%d XP" % int(bank.xp)][index],MenuMarks.BALANCE_INKS[index])
 		var free: int = maxi(0,mini(int(bank.points),51)-profile.Talents.spent(bank.ranks))
 		points_label.text = "%d/51 points débloqués · %d à placer" % [bank.points,free]
 		talents_button.text = "Talents · %d point%s à placer" % [free,"s" if free > 1 else ""] if free > 0 else "Préparer les talents"
 	for index in range(Catalogue.CHAPTER_COUNT):
 		var detail: String = ("—" if status.is_empty() else str(status.chapters[index]))+"/10" if _chapter_has_content(index+1) else "À venir"
 		chapter_buttons[index].text = "Chapitre %d · %s" % [index+1,detail]
+		var row_state: String = chapter_state(index+1)
+		chapter_marks[index].show_chapter(index+1,row_state,status.missions.slice(index*10,index*10+10) if row_state == "ready" else [])
+		chapter_buttons[index].tooltip_text = MenuMarks.chapter_tooltip(index+1,chapter_buttons[index].text,row_state)
 		style(chapter_buttons[index],Color("254434") if chapter == index+1 else Color("142f24"),Color("d8c481") if chapter == index+1 else Color("394e40"))
 	chapter_label.text = "Chapitre %d · Missions %d–%d" % [chapter,(chapter-1)*10+1,chapter*10]
 	for index in range(chapter_laurels.size()): chapter_laurels[index].visible = heroic_chapter_done(index+1)
@@ -436,11 +482,11 @@ func _refresh_detail() -> void:
 		rewards.text = "%s\nPremière victoire uniquement." % Catalogue.reward_text(Catalogue.reward_po_for(number,difficulty),Catalogue.reward_xp_for(number,difficulty))
 		start_button.text = "Mission verrouillée"
 	elif done:
-		mission_detail.text = "%d vagues · Mission déjà réussie" % definition.waves
+		mission_detail.text = "%d vagues" % definition.waves # la coche des récompenses dit déjà que la mission est réussie (v0.300)
 		rewards.text = "Récompenses déjà perçues.\nRejouer ne donne ni PO ni XP."
 		start_button.text = "Rejouer sans nouveau gain"
 	else:
-		mission_detail.text = "%d vagues · Première victoire" % definition.waves
+		mission_detail.text = "%d vagues" % definition.waves # « Première victoire » titre les récompenses (v0.300)
 		rewards.text = "%s\nUne seule fois pour cette faction%s." % [Catalogue.reward_text(Catalogue.reward_po_for(number,difficulty),Catalogue.reward_xp_for(number,difficulty)),(" en "+Catalogue.DIFFICULTY_NAMES[difficulty]) if difficulty > 0 else ""]
 		start_button.text = "Jouer la mission %d" % number
 	scout_button.disabled = not definition.available
@@ -515,10 +561,28 @@ func _refresh_detail() -> void:
 	elif not status.is_empty() and not Catalogue.difficulty_open(difficulty,statuses):
 		mission_detail.text = "Ouvert après 100 missions réussies en %s.\nPV ennemis : %d %%" % [Catalogue.DIFFICULTY_NAMES[difficulty-1],Catalogue.faction_hp_percent(number,faction,difficulty)]
 		mission_detail.tooltip_text = ""
+	_show_rewards(number)
 	if status.is_empty():
 		mission_detail.text = "La progression n’est pas disponible."
 		rewards.text = profile.error if profile != null and not profile.error.is_empty() else "Revenez au choix de faction pour vérifier votre progression."
 		start_button.text = "Progression indisponible"
+
+## Récompenses de la mission en cases (v0.300, maquette de Codex 76eca11d) : gains de première victoire avec leur signe, atténués si la mission
+## est verrouillée, ou coche « Récompenses déjà perçues ». Sans progression, mission à venir ou difficulté en préparation : le texte reste.
+func _show_rewards(number: int) -> void:
+	var shown: bool = not status.is_empty() and Catalogue.definition(number).available and Catalogue.difficulty_playable(difficulty)
+	reward_card.visible = shown;rewards.visible = not shown
+	if not shown: return
+	var state: String = _mission_state(number)
+	var done: bool = state == "completed"
+	var muted: bool = state == "locked"
+	reward_done.visible = done;reward_caption.visible = not done
+	if done: reward_done.show_tag("Récompenses déjà perçues",MenuMarks.REWARD_DONE_INK)
+	reward_caption.add_theme_color_override("font_color",MenuMarks.REWARD_CAPTION_INKS[int(muted)])
+	var amounts: Array[int] = [Catalogue.reward_po_for(number,difficulty),Catalogue.reward_xp_for(number,difficulty)]
+	for index in range(2):
+		reward_tags[index].visible = not done and amounts[index] > 0
+		reward_tags[index].show_tag("+%d %s" % [amounts[index],["PO","XP"][index]],MenuMarks.REWARD_INKS[int(muted)][index],muted)
 
 ## Nouvel attaquant d'un jeu de rencontres, −1 s'il n'en a pas.
 static func attacker_of(wave_set: String) -> int:
@@ -579,6 +643,19 @@ func _show_army(extra: Dictionary) -> void:
 		Portraits.show_unit(portrait,types[index])
 		portrait.tooltip_text = "Option de boutique : aucune" if types[index] < 0 else str(Portraits.View.Model.ROSTER[types[index]].name)
 	shop_note.position.x = 32+46*types.size()+12;shop_note.size.x = 1248-shop_note.position.x
+	var tile: Control = army_portraits[3]
+	var choice: String = shop_choice(extra)
+	tile.framed = choice not in ["empty","blocked"];tile.queue_redraw()
+	choice_marks[0].show_state(choice);choice_marks[1].show_state("hero")
+	shop_pick.visible = choice != "blocked"
+	if choice in ["empty","blocked"]: tile.tooltip_text = MenuMarks.SHOP_HINTS[choice]
+	shop_pick.tooltip_text = MenuMarks.SHOP_HINTS["empty"] if choice == "empty" else tile.tooltip_text+MenuMarks.FIXED_HINT+(MenuMarks.BOOSTED_HINT if choice == "boosted" else "")
+
+## État de l'option de boutique : « blocked » sans progression, « empty » sans choix, « chosen » ou « boosted » (amélioration héroïque acquise).
+func shop_choice(extra: Dictionary) -> String:
+	if profile == null or profile.blocked: return "blocked"
+	if extra.is_empty(): return "empty"
+	return "boosted" if profile.heroic_upgraded(faction,extra.id) else "chosen"
 
 ## Lignes du bloc des rappels : attaquant puis affixe, ou l'absence de rappel aux chapitres 1 et 2.
 static func recall_lines(number: int) -> String:

@@ -118,7 +118,10 @@ func verify_layout_rules() -> void:
 	check(names(BonusIcons.layout("H-12",0,true)) == ["degats_32","forteresse_32","si_malus_16"],"Pacte de sang : la flèche sur la tour suffit")
 	check(names(BonusIcons.layout("R-22",0,true)) == ["portee_32","degats_32","si_malus_16"],"Tir tendu : flèche rouge avec l'épée")
 	check(names(BonusIcons.layout("R-21",0,false)) == ["cadence_24","portee_24","si_malus_16"],"Cadence effrénée : flèche sur la portée")
-	check(names(BonusIcons.layout("H-10",1,true)) == ["perce_armure_32","si_lourds_16","degats_32"],"Perce-armures : pastille sur le premier effet, comme la maquette des offres")
+	# v0.300 : « Lourds » qualifie le gain de dégâts ; offres et bonus acquis suivent la fiche héroïque (demande de Codex du 5 décembre 2026).
+	check(names(BonusIcons.layout("H-10",1,true)) == ["perce_armure_32","degats_32","si_lourds_16"],"Perce-armures : pastille sur les dégâts dans l'offre")
+	check(BonusIcons.layout("H-10",0,true)[2].rect == Rect2(Vector2(BonusIcons.OFFER_STEP,0)+BonusIcons.OFFER_BADGE,Vector2(16,16)),"Perce-armures : pastille dans la case des dégâts")
+	check(names(BonusIcons.layout("H-10",0,false)) == ["perce_armure_24","degats_24","si_lourds_16"] and BonusIcons.layout("H-10",0,false)[2].rect.position == Vector2(0,BonusIcons.LIST_STEP)+BonusIcons.LIST_BADGE,"Perce-armures : pastille sur les dégâts dans les bonus acquis")
 	check(names(BonusIcons.layout("R-04",0,true)) == ["explosion_32"] and names(BonusIcons.layout("R-04",1,true)) == ["rebond_32"],"Éclats meurtriers : explosion, rebond côté Horde")
 	check(BonusIcons.layout("R-42",0,true) == [{"name":"or_24","rect":Rect2(4,4,24,24)}],"Trésor de guerre : or natif de 24 px centré dans la case")
 	check(BonusIcons.layout("R-43",0,true)[1] == {"name":"si_par_vague_16","rect":Rect2(20,20,16,16)},"Intérêts : pastille à (20, 20) sur l'or centré")

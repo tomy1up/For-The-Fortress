@@ -4,6 +4,15 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-05 — v0.300 : lot 4, seconde moitié (faction, progression, chapitres) branchée (ouvert)
+- **Branchés** : choix de faction (`56d60989`), progression (`5f668ea7`), solde et récompenses (`76eca11d`), chapitres et biomes (`ddeaebbc`), option de boutique (`4d993c42`), et 16 PNG du lot 5B (`027a146d`). Fiche : `design/Menus_campagne_v0300.md`. Code : `menu_marks.gd` (nouveau), `main.gd`, `campaign_screen.gd`. Le lot 4 est entièrement branché.
+- **Perce-armures (H-10)** : fait comme tu l'as demandé. La pastille « Lourds » se pose sur l'effet de dégâts dans les offres et les bonus acquis, comme dans la fiche héroïque (`bonus_icons.gd`, `CONDITION_ON_SECOND`).
+- **Icônes 5B pas encore posées** : `alliance_24`, `horde_24`, `heroique_24`, `possedee_24`, `po_16`, `talent_16`, `xp_16`, `cor_active_24`, `cor_warning_24`. Aucune maquette branchée ne les emploie encore ; elles viendront avec les écrans qui les utilisent.
+- **Portraits** : comme en v0.299, les quatrième et cinquième cases du pied de campagne prennent les portraits recadrés de la v0.295, pas le sprite entier de tes captures v0.294.
+- **Choix de faction** : ta maquette `56d60989` précède la synthèse `5f668ea7`, qui reprend son habillage. Le jeu montre les deux ensemble, comme ta seconde maquette.
+- **Conformité** : dans les mêmes états que tes captures « après », 79 zones comparées, 37 identiques au pixel. 33 diffèrent seulement sur les bords des pictogrammes, d'un à six niveaux de couleur sur 5 à 170 px (emblèmes, PO, XP, talents, biomes) : le jeu lit les images importées, les scripts de Codex les PNG bruts ; l'écart est invisible à taille de jeu. 6 diffèrent par le portrait (quatrième et cinquième cases avec une unité choisie, portraits recadrés depuis la v0.295), 2 par la colonne de faction (la maquette 56d60989 précède la synthèse de progression) et 1 par l'état de survol (la capture de Codex du profil bloqué montre le bouton de l'Alliance survolé).
+- **Ce qui vient ensuite** : lot 5 (boutique et talents), sans « Aperçu du prochain rang d'un talent » (`261cc9d7`), toujours en attente d'avis du porteur.
+
 ### 2026-12-05 — v0.299 : lot 4, première moitié (mission et Héroïque) branchée (ouvert)
 - **Branchés** : fiches et défilement des Rencontres (`6e517f3b`), lignes des rappels héroïques (`836e4f72`), pictogrammes de la fiche héroïque (`d2fee275`), nouveautés et récompense de l'encart (`1e83bd84`). Fiche : `design/Menus_campagne_v0299.md`. Code : `mission_scout.gd`, `campaign_screen.gd`, `heroic_overview.gd`, `bonus_icons.gd`, `heroic_recalls.gd`.
 - **Tes deux erreurs sont corrigées** : l'écran des Rencontres montre toutes les fiches (liste défilante) ; les Vents contraires rappelés sont annoncés « Permanent » sur la fiche de mission, et « permanent » dans l'infobulle de l'affixe en combat et dans le rapport.

@@ -97,6 +97,13 @@ const NATIVE_24: Array[String] = ["or"]
 const CONDITION_HIDDEN: Array[String] = ["H-12"]
 ## Pluie de feu (R-58) : cibles et rayon côte à côte sur la première ligne des bonus acquis, les dégâts secondaires sur la deuxième.
 const SPLIT_FIRST_ROW: Array[String] = ["R-58"]
+## Condition posée sur le second effet : le seuil de Perce-armures (« Lourds ») qualifie le gain de dégâts, pas le contournement des boucliers
+## (maquette d2fee275 ; offres et bonus acquis alignés en v0.300, à la demande de Codex le 5 décembre 2026).
+const CONDITION_ON_SECOND: Array[String] = ["H-10"]
+
+## Rang de l'effet qui porte la pastille de condition.
+static func condition_rank(code: String, faction: int) -> int:
+	return 1 if code in CONDITION_ON_SECOND and entry(code,faction)[0].size() > 1 else 0
 
 ## Offres : cases de 32 px au pas de 45 px, pastille à (20, 20) dans la case de l'effet qualifié (4 px de débord à droite et en bas).
 const OFFER_CELL := 32
@@ -124,18 +131,19 @@ static func condition_badge(code: String, faction: int) -> String:
 	var condition: String = entry(code,faction)[2]
 	return "" if condition.is_empty() or code in CONDITION_HIDDEN else "si_"+condition
 
-## Images à poser, dans l'ordre de dessin : nom de fichier (sans extension) et rectangle dans la bande. La pastille de condition suit le premier effet,
+## Images à poser, dans l'ordre de dessin : nom de fichier (sans extension) et rectangle dans la bande. La pastille de condition suit l'effet qu'elle qualifie,
 ## chaque contrepartie porte la flèche (lot 5C : R-08, R-17, R-25 et H-12 ; maquettes du 3 décembre 2026).
 static func layout(code: String, faction: int, offer: bool) -> Array[Dictionary]:
 	var pieces: Array[Dictionary] = []
 	var data: Array = entry(code,faction)
 	var badge: String = condition_badge(code,faction)
+	var target: int = condition_rank(code,faction)
 	var split: bool = not offer and code in SPLIT_FIRST_ROW
 	var cursor: float = 0.0
 	for rank in range(data[0].size()+data[1].size()):
 		var penalty: bool = rank >= data[0].size()
 		var motif: String = data[1][rank-data[0].size()] if penalty else data[0][rank]
-		var mark: String = "si_malus" if penalty else badge if rank == 0 else ""
+		var mark: String = "si_malus" if penalty else badge if rank == target else ""
 		if offer:
 			var edge: int = LIST_ICON if motif in NATIVE_24 else OFFER_CELL
 			var inset: float = float(OFFER_CELL-edge)*0.5
@@ -153,13 +161,12 @@ static func layout(code: String, faction: int, offer: bool) -> Array[Dictionary]
 ## de 30 px, pastille à (12, 11) sur l'effet qualifié, seulement sans contrepartie ; la condition de Perce-armures (« Lourds ») accompagne les dégâts.
 const HEROIC_STEP := 30.0
 const HEROIC_BADGE := Vector2(12,11)
-const HEROIC_CONDITION_ON_SECOND: Array[String] = ["H-10"]
 
 static func heroic_layout(code: String, faction: int) -> Array[Dictionary]:
 	var pieces: Array[Dictionary] = []
 	var data: Array = entry(code,faction)
 	var badge: String = condition_badge(code,faction) if data[1].is_empty() else ""
-	var target: int = 1 if code in HEROIC_CONDITION_ON_SECOND and data[0].size() > 1 else 0
+	var target: int = condition_rank(code,faction)
 	for rank in range(data[0].size()+data[1].size()):
 		var penalty: bool = rank >= data[0].size()
 		var motif: String = data[1][rank-data[0].size()] if penalty else data[0][rank]

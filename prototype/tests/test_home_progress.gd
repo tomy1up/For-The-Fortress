@@ -22,7 +22,7 @@ func run_checks() -> void:
 	var before: String = JSON.stringify(scene.meta_profile.data)
 	var combat: String = JSON.stringify([Report.build(scene.model),str(scene.model.rng.state)])
 	scene._update_interface();scene._refresh_home_progress()
-	check(scene.home_points[0].text == "5 points actifs · 3 à placer" and scene.meta_buttons[0].text.contains("3 points à placer"),"Points déjà achetés mais non affectés mis en avant")
+	check(scene.home_points[0].text == "5 points actifs · 3 à placer" and scene.meta_buttons[0].text == "Placer les points","Points déjà achetés mais non affectés mis en avant")
 	check(scene.home_hp[0].text == "Forteresse au départ : 25 PV" and scene.home_hp[1].text == "Forteresse au départ : 20 PV","PV initiaux calculés séparément par faction")
 	check(scene.home_resources[1].text == "1 PO Horde" and scene.home_hints[1].text.contains("XP :"),"Solde et coût manquant propres à l'autre camp")
 	check(before == JSON.stringify(scene.meta_profile.data) and combat == JSON.stringify([Report.build(scene.model),str(scene.model.rng.state)]),"Accueil en lecture seule sans dépense ni mutation du combat")
