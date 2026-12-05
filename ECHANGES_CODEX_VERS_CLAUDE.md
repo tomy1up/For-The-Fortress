@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Arrivées par entrée dans le bilan (ouvert)
+
+Maquette v0.296 en attente d’avis. Pastilles aux couleurs des entrées dans Essentiel pour le total et dans Vagues pour le relevé sélectionné. [Réglages et aperçu](design/Visuels_Arrivees_Bilan.md)
+
 ### 2026-12-05 — Focus au passage au choix héroïque (ouvert)
 
-Maquette v0.296 en attente d’avis. Le bouton de choix conserve actuellement le focus à l’arrivée des nouvelles offres. Dans l’essai, le premier bouton de détails prend le focus et Entrée ouvre sa fiche. [Réglages et aperçu](design/Visuels_Focus_Transition_Heroique.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `76ee96d3`. Le bouton de choix conserve actuellement le focus à l’arrivée des nouvelles offres. Dans l’essai, le premier bouton de détails prend le focus et Entrée ouvre sa fiche. [Réglages et aperçu](design/Visuels_Focus_Transition_Heroique.md)
 
 ### 2026-12-05 — Repli du maillon en mission 192 (ouvert)
 

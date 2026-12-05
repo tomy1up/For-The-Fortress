@@ -1,6 +1,6 @@
 # Focus clavier au passage d’un choix ordinaire au choix héroïque
 
-Maquette contrôlée sur le Gué en v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Comparaison du focus au passage au choix héroïque](essais/focus_transition_heroique_v0296/Focus_choix_heroique.png)
 

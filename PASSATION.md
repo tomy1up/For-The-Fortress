@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Focus au passage au choix héroïque.** Maquette v0.296 du retour sur la première fiche, 16 captures et 1 436 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Focus_Transition_Heroique.md)
+**5 décembre — Arrivées par entrée dans le bilan.** Maquette v0.296 des pastilles dans Essentiel et Vagues, 36 captures et 356 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Arrivees_Bilan.md)
+
+**5 décembre — Focus au passage au choix héroïque.** Maquette v0.296 du retour sur la première fiche, 16 captures et 1 436 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Focus_Transition_Heroique.md)
 
 **5 décembre — Repli du maillon en mission 192.** Maquette v0.296, 13 248 positions contrôlées et dix captures. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Maillon_Mission_192.md)
 

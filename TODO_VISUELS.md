@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Focus au passage au choix héroïque** — Maquette v0.296 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Focus_Transition_Heroique.md)
+- [x] **Arrivées par entrée dans le bilan** — Maquette v0.296 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Arrivees_Bilan.md)
+
+- [x] **Focus au passage au choix héroïque** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Focus_Transition_Heroique.md)
 
 - [x] **Repli du maillon en mission 192** — Maquette v0.296 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Maillon_Mission_192.md)
 
