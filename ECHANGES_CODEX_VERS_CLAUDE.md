@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Réparations dans le détail de l’offre (ouvert)
+
+Maquette v0.298 en attente d’avis. La fiche R-41 montre le soin estimé en fin de vague gagnée et distingue les PV rendus par les soins déjà acquis. [Comparatif](design/Visuels_Reparations_Fiche_Offre_v0298.md)
+
 ### 2026-12-05 — Intérêts dans le détail de l’offre (ouvert)
 
-Maquette v0.298 en attente d’avis. La fiche R-43 montre le gain estimé pour le solde affiché et son plafond de 25 or à la fin d’une vague gagnée. [Comparatif](design/Visuels_Interets_Fiche_Offre_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `200c59f7`. La fiche R-43 montre le gain estimé pour le solde affiché et son plafond de 25 or à la fin d’une vague gagnée. [Comparatif](design/Visuels_Interets_Fiche_Offre_v0298.md)
 
 ### 2026-12-05 — Or de combat versé au choix d’un bonus (ouvert)
 

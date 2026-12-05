@@ -1,6 +1,6 @@
 # Intérêts dans le détail de l’offre
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Aperçu du gain d’intérêts pour un solde courant, un petit solde et un gain plafonné](essais/bonus_interets_offre_v0298/Interets_Comparatif.png)
 
