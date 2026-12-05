@@ -1,6 +1,6 @@
 # Forge ardente dans le détail de l’offre
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Aperçu du défenseur qui recevrait le niveau de la Forge ardente](essais/bonus_forge_offre_v0298/Forge_ardente_Comparatif.png)
 

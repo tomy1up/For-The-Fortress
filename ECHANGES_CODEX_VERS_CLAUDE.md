@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Promotion et Ascension dans le détail des offres (ouvert)
+
+Maquette v0.298 en attente d’avis. Les fiches R-44 et R-55 montrent les défenseurs améliorés avec leurs transitions et leurs emplacements. Les statistiques restent accessibles sous cette liste. [Comparatif](design/Visuels_Niveaux_Fiches_Offres_v0298.md)
+
 ### 2026-12-05 — Forge ardente dans le détail de l’offre (ouvert)
 
-Maquette v0.298 en attente d’avis. La fiche H-03 montre le défenseur qui recevrait le niveau gratuit et son emplacement sur la miniature. [Comparatif](design/Visuels_Forge_Fiche_Offre_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `22597391`. La fiche H-03 montre le défenseur qui recevrait le niveau gratuit et son emplacement sur la miniature. [Comparatif](design/Visuels_Forge_Fiche_Offre_v0298.md)
 
 ### 2026-12-05 — Dernier souffle dans le détail de l’offre (ouvert)
 
