@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Résultat de chaque vague dans le bilan.** Maquette v0.296 des quatre pictogrammes de résultat, douze captures et 357 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Resultats_Vagues_Bilan.md)
+**5 décembre — Message d’export du rapport.** Maquette v0.298 du message sous son bouton, 48 captures et 2 381 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Etat_Export_Rapport.md)
+
+**5 décembre — Résultat de chaque vague dans le bilan.** Maquette v0.296 des quatre pictogrammes de résultat, douze captures et 357 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Resultats_Vagues_Bilan.md)
 
 **5 décembre — Vagues jouées par chaque défenseur.** Maquette v0.296 de la colonne Vagues, douze captures et 29 098 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
 

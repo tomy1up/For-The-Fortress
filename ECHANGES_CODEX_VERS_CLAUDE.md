@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Message d’export du rapport (ouvert)
+
+Maquette v0.298 en attente d’avis. Le message passe sous son bouton. Le pied du panneau gagne 26 px et la légende retrouve son espace. [Réglages et aperçu](design/Visuels_Etat_Export_Rapport.md)
+
 ### 2026-12-05 — Résultat de chaque vague dans le bilan (ouvert)
 
-Maquette v0.296 en attente d’avis. Quatre formes dans la colonne Résultat, avec le libellé exact à conserver au survol et pour l’accessibilité. [Réglages et aperçu](design/Visuels_Resultats_Vagues_Bilan.md)
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `286261e8`. Quatre formes dans la colonne Résultat, avec le libellé exact à conserver au survol et pour l’accessibilité. [Réglages et aperçu](design/Visuels_Resultats_Vagues_Bilan.md)
 
 ### 2026-12-05 — Vagues jouées par chaque défenseur (ouvert)
 
