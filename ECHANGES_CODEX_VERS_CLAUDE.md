@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Prix dans les offres de bonus (ouvert)
+
+Maquette v0.298 en attente d’avis. Prix de recrutement et d’amélioration côte à côte, avec portrait par recrue et repère du versement immédiat pour Fortune royale. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
+
 ### 2026-12-05 — Effets d’une offre sur les défenseurs (ouvert)
 
-Maquette v0.298 en attente d’avis. Une ligne par défenseur, avec portrait et valeurs avant et après. L’intervalle de tir plus court est marqué comme un avantage. [Comparatif](design/Visuels_Impact_Offres_Bonus_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d6132c0b`. Une ligne par défenseur, avec portrait et valeurs avant et après. L’intervalle de tir plus court est marqué comme un avantage. [Comparatif](design/Visuels_Impact_Offres_Bonus_v0298.md)
 
 ### 2026-12-05 — Pictogrammes dans le détail des offres (ouvert)
 

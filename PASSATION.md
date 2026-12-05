@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Effets d’une offre sur les défenseurs.** Maquette v0.298 des valeurs avant et après par défenseur, seize captures et 70 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Impact_Offres_Bonus_v0298.md)
+**5 décembre — Prix dans les offres de bonus.** Maquette v0.298 avec recrutements et améliorations côte à côte, 24 captures et prix vérifiés après choix. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
+
+**5 décembre — Effets d’une offre sur les défenseurs.** Maquette v0.298 des valeurs avant et après par défenseur, seize captures et 70 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Impact_Offres_Bonus_v0298.md)
 
 **5 décembre — Pictogrammes dans le détail des offres.** Maquette v0.298, 150 fiches vérifiées et vingt captures. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Pictogrammes_Fiches_Offres_v0298.md)
 
