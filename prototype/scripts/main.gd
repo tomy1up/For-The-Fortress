@@ -40,6 +40,7 @@ const Linked = Model.MetaTalents.Linked
 const CampaignCatalogue = preload("res://scripts/campaign_catalogue.gd")
 const CampaignScreen = preload("res://scripts/campaign_screen.gd")
 const Portraits = preload("res://scripts/portraits.gd")
+const BonusIcons = preload("res://scripts/bonus_icons.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
 var wave_notice_remaining: float = 0.0
@@ -195,6 +196,7 @@ const HEROIC_CARD_FRAME := preload("res://assets/ui/campaign/cadre_bonus_heroiqu
 var bonus_card_style: StyleBox
 var heroic_card_style: StyleBoxTexture
 var bonus_rarity_labels: Array[Label] = [] # Rareté des bonus rares et épiques (règles v0.233)
+var bonus_icon_strips: Array[Control] = [] # pictogrammes de l'effet, dans chaque carte (v0.297, lot 5C de Codex)
 var bonus_reroll: Button # Relance gratuite des trois offres, une par partie (règles v0.233)
 var bonus_effects: Array[Label] = []
 var bonus_scopes: Array[Label] = []
@@ -3482,6 +3484,7 @@ func _build_bonus_selector(screen: Control) -> void:
 		var x: int = 28+index*348
 		bonus_cards.append(_panel(panel,Rect2(x,126,328,464)))
 		if index == 0: bonus_card_style = bonus_cards[0].get_theme_stylebox("panel")
+		var strip := BonusIcons.Strip.new();bonus_cards[-1].add_child(strip);bonus_icon_strips.append(strip) # enfant de la carte : caché avec elle dans le détail
 		bonus_names.append(_label(panel,"",Vector2(x,148),Vector2(328,54),18,Color("e0dbbf")))
 		bonus_rarity_labels.append(_label(panel,"",Vector2(x+210,130),Vector2(100,18),13,Color("8fb8e8")))
 		bonus_rarity_labels[-1].horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -3626,6 +3629,10 @@ func _update_bonus_panel() -> void:
 		bonus_names[index].size = Vector2(inner,56)
 		bonus_names[index].add_theme_font_size_override("font_size",17 if four_columns else 20) # cartes étroites : un nom long tient sur une ligne
 		var rarity: String = Model.Campaign.bonus_rarity(entries[index]) if index < entries.size() else ""
+		# Pictogrammes de l'effet (v0.297, lot 5C de Codex et maquettes acceptées par le porteur le 3 décembre 2026) : dans une offre, une bande de cases
+		# de 32 px entre le nom et les chiffres ; dans les bonus acquis, une colonne de 24 px à gauche des chiffres, qui décale l'effet et sa portée.
+		var icon_code: String = str(Model.Campaign.BONUSES[entries[index]].code) if index < entries.size() else ""
+		var inset: float = 0.0 if choosing or icon_code.is_empty() else BonusIcons.text_inset(icon_code)
 		var card_style: StyleBox = heroic_card_style if rarity == "heroic" else bonus_card_style
 		if bonus_cards[index].get_theme_stylebox("panel") != card_style: bonus_cards[index].add_theme_stylebox_override("panel",card_style)
 		bonus_names[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
@@ -3634,14 +3641,23 @@ func _update_bonus_panel() -> void:
 		bonus_rarity_labels[index].add_theme_color_override("font_color",BONUS_RARITY_COLORS.get(rarity,Color("e0dbbf")))
 		bonus_rarity_labels[index].position = Vector2(x+card_width-118,131+dy)
 		bonus_effects[index].visible = listed
-		bonus_effects[index].position = Vector2(x+18,(218 if choosing else 174 if two_rows else 206)+dy)
-		bonus_effects[index].size = Vector2(inner,78 if choosing else 60)
+		bonus_effects[index].position = Vector2(x+18+inset,(230 if choosing else 174 if two_rows else 206)+dy)
 		bonus_scopes[index].visible = listed
-		bonus_scopes[index].position = Vector2(x+18,(310 if choosing else 232 if two_rows else 274)+dy)
-		bonus_scopes[index].size = Vector2(inner,60 if choosing else 48)
+		bonus_scopes[index].position = Vector2(x+18+inset,(310 if choosing else 232 if two_rows else 274)+dy)
+		# Hauteur des chiffres : 74 px sous la bande d'une offre ; jusqu'à 4 px de la portée dans un bonus acquis (maquette de Codex).
+		var effect_height: int = 74 if choosing else int(bonus_scopes[index].position.y-bonus_effects[index].position.y)-4
+		bonus_effects[index].size = Vector2(inner-inset,effect_height)
 		bonus_notes[index].visible = listed and choosing
 		var slots: Array[int] = []
 		if index < entries.size() and _bonus_concerns_units(entries[index]): slots = _beneficiaries(entries[index])
+		# Portée d'un bonus acquis : jusqu'à 3 px des portraits des bénéficiaires, ou du bouton du détail sans portrait.
+		var scope_limit: float = float((284 if two_rows else 328)+dy) if not slots.is_empty() else float((326 if two_rows else 368)+dy)
+		var scope_height: int = 60 if choosing else int(scope_limit-bonus_scopes[index].position.y)-3
+		bonus_scopes[index].size = Vector2(inner-inset,scope_height)
+		bonus_icon_strips[index].visible = listed
+		if listed:
+			bonus_icon_strips[index].show_bonus(icon_code,model.faction,choosing)
+			bonus_icon_strips[index].position = Vector2(18,59) if choosing else bonus_effects[index].position-Vector2(inset,0)-bonus_cards[index].position
 		bonus_notes[index].position = Vector2(x+18,382 if slots.is_empty() else 424)
 		bonus_notes[index].size = Vector2(inner,72 if slots.is_empty() else 40)
 		_show_bonus_audience(index,slots if listed or (selected_detail and not choosing) else [],Vector2(28,228) if selected_detail else Vector2(x+18,376 if choosing else (284 if two_rows else 328)+dy),Vector2(44,44) if choosing or selected_detail else Vector2(30 if four_columns else 44,34))
@@ -3668,8 +3684,11 @@ func _update_bonus_panel() -> void:
 			var card: Dictionary = _bonus_card_content(entries[index])
 			bonus_names[index].text = data.name
 			bonus_effects[index].text = _tie_percent(card.effect)
-			_fit_bonus_label(bonus_effects[index],25 if choosing else 17 if four_columns else 19,78 if choosing else 56 if two_rows else 60)
+			_fit_bonus_label(bonus_effects[index],25 if choosing else 17 if four_columns else 19,effect_height)
 			bonus_scopes[index].text = _tie_percent(card.scope)
+			# Offres : portée à 16 px comme avant ; bonus acquis : police réduite si la portée ne tient pas au-dessus des portraits (v0.297).
+			if choosing: bonus_scopes[index].add_theme_font_size_override("font_size",16)
+			else: _fit_bonus_label(bonus_scopes[index],16,scope_height)
 			bonus_notes[index].text = _tie_percent(card.note if not slots.is_empty() else _bonus_audience_text(entries[index])+"\n"+card.note)
 			bonus_descriptions[index].text = _tie_percent(Model.Campaign.bonus_description(entries[index],model.faction))
 			if choosing and bonus_impact_keys[index] != impact_key:
