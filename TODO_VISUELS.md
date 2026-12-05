@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Vol d’or du Crabe dans l’inspection** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Crabe_Vol_Inspection.md)
+- [x] **Braises du Golem dans l’inspection** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Golem_Braises_Inspection.md)
+
+- [x] **Vol d’or du Crabe dans l’inspection** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Crabe_Vol_Inspection.md)
 
 - [x] **Charge du Bouquetin dans l’inspection** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Bouquetin_Charge_Inspection.md)
 

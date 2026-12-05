@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Braises du Golem dans l’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Le Golem annonce ses deux Braises à l’élimination. La fiche de la Braise garde son rendu. [Réglages et captures](design/Visuels_Golem_Braises_Inspection.md)
+
 ### 2026-12-05 — Vol d’or du Crabe dans l’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Le repère indique le vol possible selon le solde d’or de combat, en cas de passage réussi. [Réglages et captures](design/Visuels_Crabe_Vol_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `dc8f7e35`. Le repère indique le vol possible selon le solde d’or de combat, en cas de passage réussi. [Réglages et captures](design/Visuels_Crabe_Vol_Inspection.md)
 
 ### 2026-12-05 — Charge du Bouquetin dans l’inspection (ouvert)
 
