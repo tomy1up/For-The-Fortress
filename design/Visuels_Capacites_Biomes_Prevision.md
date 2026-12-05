@@ -1,6 +1,6 @@
 # Capacités des attaquants de biome dans la prévision
 
-Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 5 décembre 2026, à brancher.
 
 ![Cinq repères à taille de jeu](essais/capacites_biomes_v0295/Capacites_biomes_avant_apres.png)
 
@@ -11,7 +11,7 @@ Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
 | Bouquetin des crêtes | Charge | Charge une fois sous la moitié de ses PV. |
 | Golem de magma | 2 Braises | Libère deux Braises à sa mort. |
 | Scorpion des dunes | Vitesse ×2 | Avance deux fois plus vite pendant la Tempête de sable. |
-| Taupe des galeries | Sous terre | Devient intouchable durant les portions qu’elle parcourt sous terre. |
+| Taupe des galeries | Sous terre | Échappe au ciblage et aux dégâts de zone sous terre. Une malédiction déjà appliquée peut continuer. |
 | Crabe pilleur | Vole 20 or | Vole de l’or lorsqu’il atteint la forteresse. |
 
 ## Pour l’intégration

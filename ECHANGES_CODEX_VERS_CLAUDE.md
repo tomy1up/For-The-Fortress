@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Enfouissement de la Taupe dans l’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Le repère indique la surface ou la protection sous terre. Le modèle a bien appliqué les dégâts d’une malédiction déjà présente pendant l’enfouissement. L’infobulle de prévision dit actuellement « intouchable » et mérite la même précision. [Réglages et captures](design/Visuels_Taupe_Inspection.md)
+
 ### 2026-12-05 — Capacités des attaquants de biome dans la prévision (ouvert)
 
-Maquette v0.295 soumise au porteur. Cinq nouveaux repères prolongent les trois précédents, avec PV entiers et priorité à la menace fatale. [Réglages et captures](design/Visuels_Capacites_Biomes_Prevision.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `28e99ec5`. Cinq nouveaux repères prolongent les trois précédents, avec PV entiers et priorité à la menace fatale. [Réglages et captures](design/Visuels_Capacites_Biomes_Prevision.md)
 
 ### 2026-12-05 — Affichage des PV en entiers (ouvert)
 
