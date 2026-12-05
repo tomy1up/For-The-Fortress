@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Braises du Golem dans l’inspection.** Maquette v0.295 du repère d’éclatement et de son portrait. 16 captures et 1 060 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Golem_Braises_Inspection.md)
+**5 décembre — Protections restantes de la forteresse.** Maquette v0.295 de la Herse et de la Muraille vivante. 28 captures et 272 716 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Protections_Forteresse.md)
+
+**5 décembre — Braises du Golem dans l’inspection.** Maquette v0.295 du repère d’éclatement et de son portrait. 16 captures et 1 060 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Golem_Braises_Inspection.md)
 
 **5 décembre — Vol d’or du Crabe dans l’inspection.** Maquette v0.295 du repère de vol selon l’or de combat. 24 captures et 1 060 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Crabe_Vol_Inspection.md)
 

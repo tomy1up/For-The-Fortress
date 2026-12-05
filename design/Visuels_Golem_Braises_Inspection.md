@@ -1,6 +1,6 @@
 # Braises du Golem dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 5 décembre 2026, à brancher.
 
 ![Le Golem avant l’éclatement et une Braise inspectée](essais/golem_inspection_v0295/Golem_et_braises.png)
 

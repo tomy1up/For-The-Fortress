@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Protections restantes de la forteresse (ouvert)
+
+Maquette v0.295 soumise au porteur. Les losanges indiquent l’état par vague de la Herse et de la Muraille vivante. [Réglages et captures](design/Visuels_Protections_Forteresse.md)
+
 ### 2026-12-05 — Braises du Golem dans l’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Le Golem annonce ses deux Braises à l’élimination. La fiche de la Braise garde son rendu. [Réglages et captures](design/Visuels_Golem_Braises_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `28ae5a90`. Le Golem annonce ses deux Braises à l’élimination. La fiche de la Braise garde son rendu. [Réglages et captures](design/Visuels_Golem_Braises_Inspection.md)
 
 ### 2026-12-05 — Vol d’or du Crabe dans l’inspection (ouvert)
 
