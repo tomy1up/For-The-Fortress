@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Réparations de la forteresse en fin de vague** — Maquette v0.295 livrée pour avis le 5 décembre. [Aperçu animé](design/Visuels_Reparations_Forteresse.md)
+- [x] **Intérêts de fin de vague** — Maquette v0.295 livrée pour avis le 5 décembre. [Aperçu animé](design/Visuels_Interets_Fin_Vague.md)
+
+- [x] **Réparations de la forteresse en fin de vague** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Reparations_Forteresse.md)
 
 - [x] **Signal du Dernier souffle** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Dernier_Souffle.md)
 

@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
-**5 décembre — Réparations de la forteresse.** Maquette v0.295 du gain effectif en fin de vague, 74 captures et 488 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Reparations_Forteresse.md)
+**5 décembre — Intérêts de fin de vague.** Maquette v0.295 du versement auprès du solde d’or de combat, 74 captures et 796 contrôles Godot ciblés. Présentée au porteur avant branchement. [Aperçu](design/Visuels_Interets_Fin_Vague.md)
+
+**5 décembre — Réparations de la forteresse.** Maquette v0.295 du gain effectif en fin de vague, 74 captures et 488 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Reparations_Forteresse.md)
 
 **5 décembre — Signal du Dernier souffle.** Maquette v0.295 dans les deux factions, 42 captures et 450 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Dernier_Souffle.md)
 
