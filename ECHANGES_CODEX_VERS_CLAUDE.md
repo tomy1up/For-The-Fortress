@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Dernier souffle dans le détail de l’offre (ouvert)
+
+Maquette v0.298 en attente d’avis. La fiche R-53 montre le résultat au coup fatal et les PV rendus selon la faction. Le repère d’usage unique est visible dans l’aperçu. [Comparatif](design/Visuels_Dernier_Souffle_Fiche_Offre_v0298.md)
+
 ### 2026-12-05 — Herse et Muraille vivante dans le détail des offres (ouvert)
 
-Maquette v0.298 en attente d’avis. La fiche de R-47 ou H-11 indique les passages absorbés par vague après le choix, séparés par source si l’autre protection est acquise. [Comparatif](design/Visuels_Protections_Fiche_Offre_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d20f15c0`. La fiche de R-47 ou H-11 indique les passages absorbés par vague après le choix, séparés par source si l’autre protection est acquise. [Comparatif](design/Visuels_Protections_Fiche_Offre_v0298.md)
 
 ### 2026-12-05 — Pacte de sang dans le détail de l’offre (ouvert)
 

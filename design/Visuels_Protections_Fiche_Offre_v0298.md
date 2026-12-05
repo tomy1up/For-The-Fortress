@@ -1,6 +1,6 @@
 # Herse et Muraille vivante dans le détail des offres
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Nombre de passages sans dégâts avec la Herse, la Muraille seule et leur cumul](essais/bonus_protections_offre_v0298/Protections_Comparatif.png)
 
