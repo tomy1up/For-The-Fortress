@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 5 décembre 2026 — Codex
 
+**5 décembre — Capacités des attaquants de biome dans la prévision.** Maquette v0.295 de cinq repères supplémentaires. 32 captures et 2 392 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Capacites_Biomes_Prevision.md)
+
 **5 décembre — Affichage des points de vie en entiers.** Règle fixée par le porteur. Maquette de la prévision des capacités corrigée, avec vérification de l’inspection et du boss. 32 captures et 1 007 contrôles de référence. Branchement global à faire. [Comparatif et périmètre](design/Visuels_PV_Entiers.md)
 
 **5 décembre — Capacités des attaquants dans la prévision.** Maquette v0.295 pour la Gardienne, Gueule-de-Vase et le Revenant. 24 captures et 2 884 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Capacites_Prevision.md)

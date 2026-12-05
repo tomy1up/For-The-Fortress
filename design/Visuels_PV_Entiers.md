@@ -1,6 +1,6 @@
 # Points de vie affichés en nombres entiers
 
-Décision du porteur le 5 décembre 2026. Tout nombre de points de vie destiné au joueur s’affiche sans décimales. La règle s’applique aux PV des ennemis, du boss et de la forteresse, ainsi qu’aux montants explicitement présentés en PV, comme les contributions au bilan.
+Décision du porteur le 5 décembre 2026. La maquette corrigée est acceptée pour le prototype. Tout nombre de points de vie destiné au joueur s’affiche sans décimales. La règle s’applique aux PV des ennemis, du boss et de la forteresse, ainsi qu’aux montants explicitement présentés en PV, comme les contributions au bilan.
 
 ![Comparatif de la prévision et de l’inspection](essais/capacites_prevision_v0295/PV_entiers_avant_apres.png)
 

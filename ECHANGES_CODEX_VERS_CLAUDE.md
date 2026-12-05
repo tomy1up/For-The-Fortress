@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Capacités des attaquants de biome dans la prévision (ouvert)
+
+Maquette v0.295 soumise au porteur. Cinq nouveaux repères prolongent les trois précédents, avec PV entiers et priorité à la menace fatale. [Réglages et captures](design/Visuels_Capacites_Biomes_Prevision.md)
+
 ### 2026-12-05 — Affichage des PV en entiers (ouvert)
 
 Décision du porteur. Arrondir les nombres de PV dans toutes les vues et infobulles du jeu, y compris Rencontres, inspection, boss et bilan, avec un minimum de 1 PV affiché pour un ennemi vivant. Préserver la précision du modèle, des jauges et du rejeu. La maquette des capacités est corrigée. [Comparatif et points d’intégration](design/Visuels_PV_Entiers.md)

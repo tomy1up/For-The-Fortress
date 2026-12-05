@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Capacités des attaquants de biome dans la prévision** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Capacites_Biomes_Prevision.md)
+
 - [x] **PV affichés en entiers** — Règle du porteur le 5 décembre. Maquette corrigée, branchement global à faire. [Comparatif](design/Visuels_PV_Entiers.md)
 
 - [x] **Capacités des attaquants dans la prévision** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Capacites_Prevision.md)
