@@ -1,6 +1,6 @@
 # Pacte de sang dans le détail de l’offre
 
-Maquette contrôlée sur le Gué en v0.298, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur le Gué en v0.298, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Aperçu de la baisse des PV maximum et des dégâts des défenseurs](essais/bonus_pacte_offre_v0298/Pacte_de_sang_Comparatif.png)
 

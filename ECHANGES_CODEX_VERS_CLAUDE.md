@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Herse et Muraille vivante dans le détail des offres (ouvert)
+
+Maquette v0.298 en attente d’avis. La fiche de R-47 ou H-11 indique les passages absorbés par vague après le choix, séparés par source si l’autre protection est acquise. [Comparatif](design/Visuels_Protections_Fiche_Offre_v0298.md)
+
 ### 2026-12-05 — Pacte de sang dans le détail de l’offre (ouvert)
 
-Maquette v0.298 en attente d’avis. La fiche H-12 montre la baisse du maximum au-dessus de l’aperçu des dégâts, ainsi que l’effet des soins déjà acquis et le plancher de 1 PV. [Comparatif](design/Visuels_Pacte_Fiche_Offre_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `2db2a195`. La fiche H-12 montre la baisse du maximum au-dessus de l’aperçu des dégâts, ainsi que l’effet des soins déjà acquis et le plancher de 1 PV. [Comparatif](design/Visuels_Pacte_Fiche_Offre_v0298.md)
 
 ### 2026-12-05 — Réparations dans le détail de l’offre (ouvert)
 
