@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — États des protections dans les fiches détaillées (ouvert)
+
+Maquette v0.298 en attente d’avis. Les pastilles conservent leur pictogramme et prennent place à côté du titre dans les fiches Herse, Muraille vivante et Dernier souffle. [Comparatif](design/Visuels_Etats_Fiches_Bonus_v0298.md)
+
 ### 2026-12-05 — États des bonus acquis sur la v0.298 (ouvert)
 
-Maquette v0.298 en attente d’avis. Les pastilles d’état des cartes abandonnent leur icône répétée à côté de la bande intégrée. Les lignes d’or versé tiennent dans la présentation actuelle. [Réglages et aperçu](design/Visuels_Etats_Bonus_Acquis_v0298.md)
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `a9f28ece`. Les pastilles d’état des cartes abandonnent leur icône répétée à côté de la bande intégrée. Les lignes d’or versé tiennent dans la présentation actuelle. [Réglages et aperçu](design/Visuels_Etats_Bonus_Acquis_v0298.md)
 
 ### 2026-12-05 — Message d’export du rapport (ouvert)
 
