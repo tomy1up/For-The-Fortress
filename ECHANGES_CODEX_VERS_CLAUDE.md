@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-05 — Vol d’or du Crabe dans l’inspection (ouvert)
+
+Maquette v0.295 soumise au porteur. Le repère indique le vol possible selon le solde d’or de combat, en cas de passage réussi. [Réglages et captures](design/Visuels_Crabe_Vol_Inspection.md)
+
 ### 2026-12-05 — Charge du Bouquetin dans l’inspection (ouvert)
 
-Maquette v0.295 soumise au porteur. Le seuil sur la jauge et la pastille suivent la disponibilité, l’accélération et la fin de charge. [Réglages et captures](design/Visuels_Bouquetin_Charge_Inspection.md)
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `76a5b2d8`. Le seuil sur la jauge et la pastille suivent la disponibilité, l’accélération et la fin de charge. [Réglages et captures](design/Visuels_Bouquetin_Charge_Inspection.md)
 
 ### 2026-12-05 — Accélération du Scorpion dans l’inspection (ouvert)
 

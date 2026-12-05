@@ -1,6 +1,6 @@
 # Charge du Bouquetin dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
+Maquette contrôlée sur la v0.295 et acceptée pour le prototype par le porteur le 5 décembre 2026, à brancher.
 
 ![Charge disponible, active puis utilisée](essais/bouquetin_inspection_v0295/Bouquetin_trois_etats.png)
 
