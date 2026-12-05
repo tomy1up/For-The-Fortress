@@ -1,6 +1,6 @@
 # Arrivées par entrée dans le bilan
 
-Maquette contrôlée sur la v0.296, proposée au porteur le 5 décembre 2026.
+Maquette contrôlée sur la v0.296, acceptée pour le prototype par le porteur le 5 décembre 2026.
 
 ![Totaux par entrée dans le bilan essentiel et dans le détail d’une vague](essais/arrivees_bilan_v0296/Arrivees_par_entree.png)
 
