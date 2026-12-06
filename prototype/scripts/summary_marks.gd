@@ -2,7 +2,8 @@ extends RefCounted
 ## Repères dessinés du bilan de partie (v0.298), repris des maquettes de Codex acceptées pour le prototype par le porteur :
 ## chiffres clés de l'onglet Essentiel (72d04170), composition des dégâts des défenseurs (c4d3ae91) et PV de la forteresse
 ## par vague (d19edcc8) le 3 décembre 2026 ; vagues jouées par chaque défenseur (d2ce8f95), frise des pertes (2b0f26cb),
-## sort du boss final (47de8103) et arrivées par entrée (c9b280ff) le 5 décembre 2026.
+## sort du boss final (47de8103) et arrivées par entrée (c9b280ff) le 5 décembre 2026 ; résultat de chaque vague (286261e8)
+## et message d'export du rapport (5352226a), acceptés le 5 décembre 2026, branchés en v0.304.
 ## Rendu seulement : les chiffres viennent du relevé de la partie, que rien ici ne modifie.
 
 const View = preload("res://scripts/valley_view.gd")
@@ -57,6 +58,19 @@ const BOSS_PENDING: Array[String] = ["not_reached","not_spawned","unknown"]
 const ROUTE_STEP := 66.0
 const ROUTE_HEADING := "À la forteresse"
 const ROUTE_HEADING_WIDTH := 107.0
+
+# Colonne « Résultat » de l'onglet Vagues (v0.304) : coche, croix, tiret ou point d'interrogation dans une réserve de 18 × 18 px.
+const RESULT_STATES: Array[String] = ["Terminée","Défaite","Non relevée","Non jouée"]
+const RESULT_SIZE := Vector2(18,18)
+
+# Message d'export du rapport (v0.304) : sous le bouton d'export, dans le pied commun aux quatre onglets.
+const FOOTER_EXTRA := 26.0 # panneau du bilan agrandi vers le bas
+const REPORT_NOTE_GAP := 6.0 # entre le bas du bouton d'export et le message
+const REPORT_SAVED := "Rapport enregistré"
+const REPORT_FAILED := "Export impossible"
+const REPORT_OPEN_FAILED := "Ouverture impossible"
+const REPORT_SAVED_TINT := Color("bde1a4")
+const REPORT_FAILED_TINT := Color("f1ac99")
 
 ## Police réduite d'un point à la fois, jusqu'à 12 px, pour que le texte tienne sur la largeur du libellé.
 static func fit(label: Label, nominal: int) -> void:
@@ -288,3 +302,31 @@ class RouteBadges extends Control:
 			draw_circle(Vector2(x+12,9.5),6.5,View.entry_color(index),true,-1,true)
 			_label(Vector2(x+2,14),str(index+1),20,Color("142722"))
 			_label(Vector2(x+26,14),str(values[index]),31,Color("eae4cd") if values[index] else Color("adbbb0"))
+
+## Résultat d'une vague : la forme distingue les quatre états sans les couleurs. L'infobulle et le nom accessible gardent le libellé.
+class WaveResult extends Control:
+	var status: String = ""
+
+	func _init() -> void:
+		size = RESULT_SIZE;mouse_filter = Control.MOUSE_FILTER_PASS;focus_mode = Control.FOCUS_NONE
+
+	func show_result(label: String) -> void:
+		status = label;tooltip_text = label;accessibility_name = label;queue_redraw()
+
+	func tint() -> Color:
+		return Color("bddea6") if status == "Terminée" else Color("f6ad99") if status == "Défaite" else Color("e2be86") if status == "Non relevée" else Color("899f94")
+
+	func _draw() -> void:
+		var color: Color = tint()
+		if status == "Non jouée":
+			draw_line(Vector2(5,9),Vector2(13,9),color,1.3,true)
+			return
+		draw_circle(Vector2(9,9),8,Color("263a30") if status == "Terminée" else Color("422a28") if status == "Défaite" else Color("383225"),true,-1,true)
+		draw_arc(Vector2(9,9),7.5,0,TAU,24,color,1,true)
+		if status == "Terminée":
+			draw_polyline(PackedVector2Array([Vector2(5,9),Vector2(8,12),Vector2(13,6)]),color,1.4,true)
+		elif status == "Défaite":
+			draw_line(Vector2(6,6),Vector2(12,12),color,1.4,true)
+			draw_line(Vector2(6,12),Vector2(12,6),color,1.4,true)
+		else:
+			draw_string(ThemeDB.fallback_font,Vector2(0,13),"?",HORIZONTAL_ALIGNMENT_CENTER,18,12,color)

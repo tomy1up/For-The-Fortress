@@ -1,6 +1,8 @@
 # For the Fortress!
 
-Game Design Document — Version 1.45 — 6 décembre 2026
+Game Design Document — Version 1.46 — 6 décembre 2026
+
+Version 0.304 du jeu (6 décembre 2026) : **bilan, résultat de chaque vague et message d'export** (MAJ-162) : pictogrammes de résultat dans l'onglet Vagues ; message d'export raccourci sous son bouton, dans un panneau agrandi de 26 px ; règles et rapport inchangés.
 
 Version 0.303 du jeu (6 décembre 2026) : **PV entiers** (MAJ-161) : prévision, inspection, panneau du boss, bilan et rapport lisible affichent les PV arrondis à l'entier le plus proche, au moins 1 pour un ennemi vivant ; valeurs, jauges, calculs et rapport de rejeu inchangés.
 
@@ -1911,6 +1913,7 @@ For the Fortress! reste un nom de travail. Sa disponibilité juridique doit êtr
 | MAJ-51 | **Orientation par défaut des défenseurs : face au tronçon de route le plus proche** au placement et entre les vagues ; en combat, la dernière cible garde la priorité — V | Décision du porteur, 15 novembre 2026 ; `valley_view.gd` (`road_facing`), `tests/test_defender_facing.gd` |
 | MAJ-52 | **Visée inclinée du Tireur d’élite elfe (type 11)** : sept planches (0°, ±8°, ±16°, ±24°), un seul angle pour la pose, l’origine de la flèche et sa direction de départ ; lâcher à 0,27 s — V (geste validé par le porteur) ; angles et lâcher — rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `a2cdab9` ; `tests/test_marksman_aim.gd` |
 | MAJ-53 | **Estoc du Piquier humain (type 14)** : trois planches (−12°, 0°, +12°), la pique est dessinée dans les planches, éclat de contact à 0,256 s à la pointe donnée par angle — V (geste validé par le porteur) ; rendu seulement | Décision du porteur, 15 novembre 2026 ; lot de Codex `9a7d3d8` ; `tests/test_marksman_aim.gd` |
+| MAJ-162 | **Bilan : résultat de chaque vague et message d'export** : colonne « Résultat » de l'onglet Vagues en pictogrammes de 18 px au début de la cellule (coche verte pour une vague terminée, croix corail pour une défaite, point d'interrogation ambré pour une vague sans relevé, tiret gris pour une vague non jouée ; la forme distingue les états sans les couleurs) ; libellé gardé, transparent, au survol et comme nom accessible ; ligne toujours cliquable, lignes grisées lisibles au survol ; panneau du bilan agrandi de 26 px, message d'export à gauche 6 px sous son bouton, dans le pied commun aux quatre onglets : « Rapport enregistré » (vert), « Export impossible » et « Ouverture impossible » (corail), chemin ou détail de l'erreur au survol ; quatre boutons inchangés ; rendu seulement — V | Décision du porteur du 5 décembre 2026 (maquettes de Codex `286261e8` et `5352226a` acceptées pour le prototype), branchement demandé le 6 décembre ; `design/Bilan_resultats_export_v0304.md` |
 | MAJ-161 | **PV entiers à l'affichage** : tout nombre de PV montré au joueur arrondi à l'entier le plus proche (56,9 → 57) ; au moins 1 PV pour un ennemi ou un boss vivant ; 0 pour une contribution arrondie à zéro ; total d'un défenseur arrondi depuis sa valeur exacte, pas depuis ses parts arrondies ; prévision de vague (ligne et infobulle), inspection et panneau du boss au même format à toute difficulté (fin de l'arrondi au-dessus en campagne à 100 %), onglet des défenseurs du bilan (total, part du boss, détail), issue du boss et tableau des défenseurs du rapport lisible ; secondes, pourcentages et caractéristiques de dégâts inchangés ; PV, jauges, calculs, sauvegarde et rapport de rejeu gardent leur précision ; affichage seulement — V | Décision du porteur du 5 décembre 2026 (maquette corrigée de Codex `323ee7cb`, appliquée aux Rencontres dès la v0.299), branchement demandé le 6 décembre (« les calculs ne changent pas, seule la restitution ») ; `design/PV_entiers_v0303.md` |
 | MAJ-160 | **Boutique** (seconde moitié du lot 5 des maquettes de Codex) : motif devant le statut de chaque carte, statut réservant 32 px (cadenas fermé et « Dès N missions réussies », bourse et « PO insuffisantes », cadenas ouvert et « Débloquée définitivement », médaille et « +30 % de dégâts · Héroïque et Mythique », cadenas fermé devant « Progression indisponible » si la sauvegarde est à vérifier) ; boutons « Améliorer · N PO » avec bourse, ou cadenas tant que l'Héroïque est fermé, puis « Amélioration acquise » ; coche et libellé vert clair sur l'option choisie ; comparatif avec pictogramme de 16 px devant chaque ligne, libellés courts, prix sans « or », pastille + ou − de 18 × 16 px après la valeur de l'unité de boutique à la place des flèches de la v0.292, bourse devant « Déblocage définitif : N PO » ; boutons, infobulles, raccourcis et règles d'achat inchangés ; affichage seulement — V | Maquettes acceptées par le porteur le 3 décembre 2026 (d44c12ec, 1980a4b5), icônes `po_16` et `possedee_24` du lot 5B (validé le 2 décembre), branchement demandé le 6 décembre (« Oui, v0.302 ») ; « Aperçu du prochain rang d'un talent » (261cc9d7) toujours en attente ; habillage de prototype, jugé par le porteur sur la version publiée ; `design/Boutique_v0302.md` |
 | MAJ-159 | **Écran des talents** (première moitié du lot 5 des maquettes de Codex) : pictogrammes du lot 5A dans les nœuds à la place des glyphes tracés, atténués à 64 % hors des talents investis ou disponibles (44 % si la sauvegarde est à vérifier) ; en-tête, emblème de la faction, compteur « à placer » et « débloqués », panneau du prochain point avec l'XP restante, une jauge et l'XP cumulée, « Plafond atteint » au plafond ; capsule « investis/seuil » et jauge sur le premier palier fermé de chaque arbre ; flèche éclaircie et crochets autour du talent à monter quand le talent consulté attend son parent ; fenêtre de réinitialisation illustrée (faction, « Gratuit », points à placer avant et après, points rendus), écran assombri, Annuler par défaut, bouton « Réinitialiser les talents » ; affichage seulement — V | Maquettes acceptées par le porteur les 3 et 4 décembre 2026 (89b89949, ddb37627, cb24e403, 8f820d37, 1ed8b98f), branchement demandé le 5 décembre (« Oui, lot 5 ») ; emblème de la fenêtre en 38 px comme le réglage de Codex (48 px dans ses captures) ; boutique du lot 5 en v0.302 ; « Aperçu du prochain rang d'un talent » (261cc9d7) toujours en attente ; habillage de prototype, jugé par le porteur sur la version publiée ; `design/Talents_v0301.md` |
@@ -2352,6 +2355,8 @@ Version 1.44 — 6 décembre 2026 : jeu 0.302. **Boutique** (MAJ-160).
 
 Version 1.45 — 6 décembre 2026 : jeu 0.303. **PV entiers** (MAJ-161).
 
+Version 1.46 — 6 décembre 2026 : jeu 0.304. **Bilan : résultat de chaque vague et message d'export** (MAJ-162).
+
 <a id="s51"></a>
 
 ## 51 Maintenance du GDD
@@ -2644,7 +2649,7 @@ Les tableaux suivants reprennent le catalogue de référence v0.89, toujours uti
 
 ## 56 État vérifié et prochaines décisions
 
-### État au 6 décembre 2026 (GDD 1.45, jeu 0.303)
+### État au 6 décembre 2026 (GDD 1.46, jeu 0.304)
 Le prototype Windows 0.185 est publié en préversion sur le dépôt privé. Sa régression complète passe 127 suites, 159 855 contrôles Godot et 17 tests Python. Le paquet Windows est vérifié sur des cas ciblés (cartes des chapitres 13 à 20 dans les deux factions), avec comparaison des sources et inspection de captures.
 
 La campagne compte 200 missions jouables (vingt chapitres, dix biomes) : elle est entièrement jouable dans les deux factions, avec des parcours indépendants ; les 100 premières missions donnent 51 points de talent au total, les suivantes uniquement des PO. Cinq affixes de combat sont réalisés (Vents contraires, Éruptions, tempête de sable, éboulement, brume marine) et quatre attaquants propres aux biomes (Gueule-de-Vase, capitaine de garnison, aigle des cimes, revenant). Toutes les valeurs de ces mécaniques sont des réglages de prototype à confirmer (H).
@@ -2666,7 +2671,7 @@ Priorités : recueillir les retours sur le placement du loup, le sanglier, la Ga
 ### Sources et preuves
 Les versions historiques gardent leurs preuves propres. La référence actuelle est reliée aux documents de la Gardienne, des réactions corporelles et des souverains, à `design/Atelier_routes_v0107.md`, `design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md` et `design/Feuille_de_route_long_terme.md`. Les preuves de publication courante sont `design/essais/v0109_regression.json` et `design/Distribution_Windows_v0109.json`. Le dossier `design/essais/sanglier_peau_continue/README.md` décrit séparément une proposition non intégrée au jeu. Les conditions futures des biomes, difficultés, succès et accès à l’infini restent celles des sections 47, 52 et 58.
 
-La documentation est versionnée séparément du binaire : GDD 1.45, jeu 0.303 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
+La documentation est versionnée séparément du binaire : GDD 1.46, jeu 0.304 (les paragraphes ci-dessus décrivent l’état du 2 novembre, conservé pour mémoire). Cette consolidation ne constitue pas un nouvel essai humain ; les chiffres de l’état actuel proviennent des régressions et des exports réellement lancés.
 
 <a id="s57"></a>
 
@@ -3160,5 +3165,6 @@ Moteur Godot 4.7.2 ; Python pour la régression et les contrats du GDD ; `protot
 | 0.301 | Écran des talents : pictogrammes, en-tête, prochain palier, prérequis, confirmation de réinitialisation ; GDD 1.43 |
 | 0.302 | Boutique : états des recrues, avantages et compromis du comparatif ; GDD 1.44 |
 | 0.303 | PV entiers à l'affichage : prévision, inspection, boss, bilan, rapport lisible ; GDD 1.45 |
+| 0.304 | Bilan : pictogrammes du résultat de chaque vague, message d'export sous son bouton ; GDD 1.46 |
 
 Les notes détaillées de chaque version sont dans `design/essais/` et les annonces dans `README.md`.

@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-06 — v0.304 : résultat de chaque vague et message d'export branchés (ouvert)
+- **Branché** : tes maquettes du bilan. « Résultat de chaque vague » (`286261e8`, `Visuels_Resultats_Vagues_Bilan.md`) : ton dessin repris tel quel dans `summary_marks.gd` (`WaveResult`) ; libellé transparent gardé dans la cellule, au survol du pictogramme et comme nom accessible ; ligne cliquable, lignes grisées lisibles au survol. « Message d'export du rapport » (`5352226a`, `Visuels_Etat_Export_Rapport.md`) : panneau +26 px, message court 6 px sous le bouton d'export (« Rapport enregistré » bde1a4, « Export impossible » et « Ouverture impossible » f1ac99), infobulle inchangée. Fiche : `design/Bilan_resultats_export_v0304.md`.
+- **Comparaison à tes images « après »** : tes scénarios rejoués avec le jeu branché (victoire, défaite à la deuxième vague, relevé incomplet ; état initial, export refusé, export réussi sur les quatre onglets ; deux factions) : 192 zones (repères, cellules, message, pied du panneau) identiques au pixel près.
+- **Écarts** : boutons hauts de 31 px (police), le message est donc à y = 659 comme dans ton atelier ; zone de survol du message limitée à la largeur du bouton d'export (240 px) ; infobulle du résultat portée par le pictogramme, le reste de la cellule garde l'infobulle de la vague.
+- **Captures** : sur 1 049 captures du paquet, 59 changent hors numéro de version : 54 bilans, uniquement dans la colonne « Résultat » (17 onglets Vagues) et le pied du panneau (ancien message retiré, bas du panneau descendu de 26 px), plus 5 variations d'animation déjà connues ; planches avant/après dans `design/essais/bilan_v0304/`.
+- Rien à livrer de ton côté pour ce lot.
+
 ### 2026-12-06 — v0.303 : PV entiers branchés (ouvert)
 - **Branché** : ta règle des PV entiers (`323ee7cb`, `Visuels_PV_Entiers.md`) sur la prévision de vague (ligne et infobulle, la tour de menace se place d'après le texte arrondi), l'inspection et le panneau du boss, l'onglet des défenseurs du bilan (total depuis la valeur exacte, part du boss, détail), l'issue du boss et le tableau du rapport lisible. Les Rencontres l'appliquaient déjà (v0.299). Fiche : `design/PV_entiers_v0303.md`. Code : `run_report.gd` (`whole_hp`, `whole_amount`), `main.gd`.
 - **Seul écart** : l'inspection en campagne à 100 % arrondissait au-dessus (16,4 → 17) ; elle suit maintenant le plus proche, comme ta maquette.

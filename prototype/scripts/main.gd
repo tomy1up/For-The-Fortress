@@ -140,6 +140,7 @@ var summary_wave_route_badges: Control # Vagues : arrivées de la vague choisie
 var summary_fortress_heading: Label
 var summary_fortress_icon: TextureRect
 var summary_fortress_marks: Array[Control] = [] # pertes et soins de chaque vague
+var summary_results: Array[Control] = [] # résultat de chaque vague, dessiné à la place du libellé (v0.304)
 var summary_loss_chart: Control
 var summary_loss_total: Label
 var summary_loss_waves: Array[Button] = []
@@ -289,6 +290,8 @@ var performance_rows: Array[Dictionary] = []
 var report_button: Button
 var report_status: Label
 var report_folder: String = ""
+var report_base: String = "user://rapports" # dossier des rapports exportés ; les tests en donnent un autre
+var report_opener: Callable = Callable(OS,"shell_open") # ouverture du dossier ; les tests la remplacent pour ne rien ouvrir
 var forecast_panel: Panel
 var forecast_title: Label
 var forecast_rows: Array[Control] = []
@@ -1654,7 +1657,7 @@ func _build_run_summary(screen: Control) -> void:
 	summary_panel.color = Color(0.02,0.04,0.035,0.95)
 	summary_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	screen.add_child(summary_panel)
-	var panel: Panel = _panel(summary_panel,Rect2(154,70,972,660))
+	var panel: Panel = _panel(summary_panel,Rect2(154,70,972,660+SummaryMarks.FOOTER_EXTRA))
 	summary_icon = _picture(panel,Rect2(24,20,32,32))
 	summary_title = _label(panel,"",Vector2(67,18),Vector2(333,36),26,Color("e0dbbf"))
 	summary_subtitle = _label(panel,"",Vector2(24,64),Vector2(924,48),14,Color("bbcbbf"))
@@ -1695,6 +1698,10 @@ func _build_run_summary(screen: Control) -> void:
 		for column in range(headings.size()):
 			cells.append(_label(row,"",Vector2(positions[column],3),Vector2(widths[column],20),13,Color("bbcbbf")))
 		summary_cells.append(cells)
+		# Résultat : pictogramme dans la réserve de 18 px au début de la cellule ; le libellé reste écrit, transparent (v0.304).
+		var result := SummaryMarks.WaveResult.new();result.position = cells[6].position
+		cells[6].modulate.a = 0.0
+		row.add_child(result);summary_results.append(result)
 		var marks := SummaryMarks.FortressMarks.new();marks.position = SummaryMarks.FORTRESS_AREA.position;marks.size = SummaryMarks.FORTRESS_AREA.size
 		row.add_child(marks);summary_fortress_marks.append(marks)
 		if index == 9: # vague du boss
@@ -1817,10 +1824,11 @@ func _build_run_summary(screen: Control) -> void:
 	summary_loadout_hp = _label(summary_loadout_content,"",Vector2(24,432),Vector2(924,26),16,Color("e6c987"))
 	for unit in range(3): summary_loadout_units.append(_label(summary_loadout_content,"",Vector2(24,470+30*unit),Vector2(924,28),14,Color("bbcbbf")))
 	_label(summary_loadout_content,"Lecture seule · Les niveaux, synergies et bonus obtenus pendant la partie s’ajoutent séparément.",Vector2(24,568),Vector2(924,24),13,Color("91a799"))
-	report_status = _label(panel,"",Vector2(24,600),Vector2(924,18),12,Color("bbcbbf"))
+	report_button = _button(panel,"Exporter le rapport",Rect2(24,622,240,30),_export_run_report)
+	# Message d'export sous son bouton, dans le pied commun aux quatre onglets ; chemin ou détail de l'erreur au survol (v0.304).
+	report_status = _label(panel,"",Vector2(24,report_button.get_rect().end.y+SummaryMarks.REPORT_NOTE_GAP),Vector2(240,18),12,SummaryMarks.REPORT_FAILED_TINT)
 	report_status.size.y = 18
 	report_status.mouse_filter = Control.MOUSE_FILTER_STOP
-	report_button = _button(panel,"Exporter le rapport",Rect2(24,622,240,30),_export_run_report)
 	report_button.tooltip_text = "Enregistrer localement les vagues, bonus proposés et décisions de cette partie."
 	summary_talents_button = _button(panel,"Préparer mes talents",Rect2(284,622,240,30),_summary_to_talents)
 	summary_campaign_button = _button(panel,"Retour au parcours",Rect2(548,622,212,30),_summary_to_campaign)
@@ -2080,19 +2088,23 @@ func _populate_performance() -> void:
 func _export_run_report() -> void:
 	if not summary_open or model.phase not in ["victory","defeat"]: return
 	if not report_folder.is_empty():
-		var error: int = OS.shell_open(report_folder)
-		if error != OK: report_status.text = "Ouverture impossible. Survolez ce message pour lire le chemin du dossier."
+		var error: int = report_opener.call(report_folder)
+		if error != OK: _show_report_status(SummaryMarks.REPORT_OPEN_FAILED,report_folder,SummaryMarks.REPORT_FAILED_TINT)
 		return
-	var result: Dictionary = RunReport.export_local(model)
+	var result: Dictionary = RunReport.export_local(model,report_base)
 	if result.ok:
 		report_folder = result.folder
-		report_status.text = "Rapport enregistré sur ce PC : rapport.md et rapport.json."
-		report_status.tooltip_text = report_folder
+		_show_report_status(SummaryMarks.REPORT_SAVED,report_folder,SummaryMarks.REPORT_SAVED_TINT)
 		report_button.text = "Ouvrir le dossier du rapport"
 		report_button.tooltip_text = "Ouvrir le dossier local contenant rapport.md et rapport.json."
 	else:
-		report_status.text = "Export impossible. Survolez ce message pour lire le détail."
-		report_status.tooltip_text = result.error
+		_show_report_status(SummaryMarks.REPORT_FAILED,result.error,SummaryMarks.REPORT_FAILED_TINT)
+
+## Message court sous le bouton d'export : vert si le rapport est enregistré, corail sinon ; chemin ou détail au survol.
+func _show_report_status(text: String, detail: String, tint: Color) -> void:
+	report_status.text = text
+	report_status.tooltip_text = detail
+	report_status.add_theme_color_override("font_color",tint)
 
 func _show_run_summary() -> void:
 	if model.phase not in ["victory","defeat"] or overview_open or pending_slot >= 0: return
@@ -2211,6 +2223,7 @@ func _populate_run_summary() -> void:
 			if healed > 0: summary_rows[index].tooltip_text += "\nPV rendus à la forteresse : +%d" % healed
 			if record.wave == 10: summary_rows[index].tooltip_text += "\n\n" + RunReport.boss_description(RunReport.boss_encounter(model))
 		for column in range(values.size()): summary_cells[index][column].text = values[column]
+		summary_results[index].show_result(values[6])
 		# Une vague relevée montre ses traits ; sans relevé, le tiret reste écrit (v0.298).
 		summary_fortress_marks[index].visible = not record.is_empty()
 		summary_cells[index][3].visible = record.is_empty()
