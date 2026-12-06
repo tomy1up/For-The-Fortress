@@ -1617,11 +1617,11 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_marks[index].color = MapView.enemy_color(group.type)
 		forecast_names[index].text = "%d × %s%s" % [group.count,group.name," · BOSS" if group.type == 7 else ""]
 		var fatal: bool = group.fortress_damage >= model.fortress_hp
-		forecast_details[index].text = "%s PV" % _number(group.hp)
+		forecast_details[index].text = "%s PV" % RunReport.whole_hp(group.hp) # PV entiers (v0.303) : la menace se replace ensuite sur ce texte
 		forecast_threats[index].text = "−%d PV%s" % [group.fortress_damage," · Défaite" if fatal else ""]
 		forecast_threats[index].add_theme_color_override("font_color",FATAL_INK if fatal else Color("bbcbbf"))
 		_place_forecast_threat(index)
-		forecast_rows[index].tooltip_text = "Groupe %d · %d × %s\n%s PV par ennemi\nPremière apparition : %s s après le départ\nDernière apparition : %s s après le départ\n%s\nSi un ennemi atteint la forteresse, elle perd %d PV.\nÉlimination : +%d or par ennemi" % [index+1,group.count,group.name,_number(group.hp),_number(group.first_at),_number(group.last_at),"Ennemi unique." if group.count == 1 else "Un ennemi toutes les %s s." % _number(group.interval),group.fortress_damage,group.reward]
+		forecast_rows[index].tooltip_text = "Groupe %d · %d × %s\n%s PV par ennemi\nPremière apparition : %s s après le départ\nDernière apparition : %s s après le départ\n%s\nSi un ennemi atteint la forteresse, elle perd %d PV.\nÉlimination : +%d or par ennemi" % [index+1,group.count,group.name,RunReport.whole_hp(group.hp),_number(group.first_at),_number(group.last_at),"Ennemi unique." if group.count == 1 else "Un ennemi toutes les %s s." % _number(group.interval),group.fortress_damage,group.reward]
 		if group.type == Model.Drowned.TYPE: forecast_rows[index].tooltip_text += "\nGueule-de-Vase : régénère %d %% de ses PV maximum par seconde tant qu’il traverse un tronçon inondé." % roundi(Model.Drowned.REGEN_PER_SECOND*100.0)
 		if group.type == Model.Revenant.TYPE: forecast_rows[index].tooltip_text += "\nRevenant : attaquant neutre qui se relève une fois avec la moitié de ses PV maximum."
 		if Model.Attackers.RULES.has(group.type): forecast_rows[index].tooltip_text += "\n"+Model.Attackers.RULES[group.type]
@@ -1984,7 +1984,7 @@ func _fill_summary_boss(result: Dictionary) -> void:
 	var x: float = 63+summary_boss_badge.size.x+16.0
 	summary_boss_hp_icon.position.x = x;summary_boss_hp.position.x = x+21
 	var hp: float = float(result.remaining_hp)
-	summary_boss_hp.text = "%d / %d PV" % [maxi(1,roundi(hp)) if hp > 0 else 0,roundi(float(result.max_hp))]
+	summary_boss_hp.text = "%s / %s PV" % [RunReport.whole_hp(hp),RunReport.whole_hp(float(result.max_hp))]
 
 func _capture_summary_wave(context: String) -> void:
 	var before: String = JSON.stringify([RunReport.build(model),str(model.rng.state),meta_profile.data if meta_profile != null else null])
@@ -2057,7 +2057,7 @@ func _populate_performance() -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		performance_list.add_child(row)
 		var total: float = data.direct_hp+data.secondary_hp+data.curse_hp
-		var values: Array[String] = ["%s\n%s" % [data.name,"Présent à la fin" if data.present_at_end else "Vendu"],str(data.waves.size()),str(data.attacks),_number(total),_number(data.boss_hp)]
+		var values: Array[String] = ["%s\n%s" % [data.name,"Présent à la fin" if data.present_at_end else "Vendu"],str(data.waves.size()),str(data.attacks),RunReport.whole_amount(total),RunReport.whole_amount(data.boss_hp)]
 		for column in range(5):
 			var cell: Label = _label(row,values[column],Vector2([56,360,455,550,720][column],8),Vector2(294 if column == 0 else 145,42),13,Color("bbcbbf"))
 			cell.visible = column != 1 # le nombre de vagues laisse place à la frise de présence (v0.298)
@@ -2069,9 +2069,9 @@ func _populate_performance() -> void:
 		var bar := SummaryMarks.Composition.new();bar.position = SummaryMarks.DAMAGE_AREA.position;bar.size = SummaryMarks.DAMAGE_AREA.size
 		row.add_child(bar);performance_bars.append(bar)
 		bar.show_parts(SummaryMarks.damage_widths(data,highest),total/highest)
-		var detail: Array[String] = [data.name,"Vagues jouées : " + str(data.waves),"Attaques principales : %d · %s PV retirés" % [data.attacks,_number(data.direct_hp)]]
-		if Model.family(data.type) in [2,3,4]: detail.append("%s : %d impacts · %s PV retirés" % ["Rebonds" if Model.family(data.type) == 3 else "Explosions",data.secondary_hits,_number(data.secondary_hp)])
-		if Model.family(data.type) == 5: detail.append("Malédiction : %d déclenchements · %s PV retirés" % [data.curse_ticks,_number(data.curse_hp)])
+		var detail: Array[String] = [data.name,"Vagues jouées : " + str(data.waves),"Attaques principales : %d · %s PV retirés" % [data.attacks,RunReport.whole_amount(data.direct_hp)]]
+		if Model.family(data.type) in [2,3,4]: detail.append("%s : %d impacts · %s PV retirés" % ["Rebonds" if Model.family(data.type) == 3 else "Explosions",data.secondary_hits,RunReport.whole_amount(data.secondary_hp)])
+		if Model.family(data.type) == 5: detail.append("Malédiction : %d déclenchements · %s PV retirés" % [data.curse_ticks,RunReport.whole_amount(data.curse_hp)])
 		detail.append("Niveau %d" % data.level)
 		if data.level == 4: detail.append(Model.stats_for(data.type,4,data.branch).branch_name)
 		detail.append("Tirs simultanés : les PV retirés sont répartis proportionnellement aux dégâts.\nCes mesures ne suffisent pas à juger les synergies ou l’utilité d’une unité.")
@@ -3668,10 +3668,9 @@ func _synergy_tooltip(slot: int) -> String:
 func _enemy_health_text(enemy: Dictionary) -> String:
 	return "PV : "+_enemy_health_value(enemy)
 
-## PV restants sur PV maximum, entiers en campagne ordinaire, avec leurs décimales quand les PV ennemis sont modifiés.
+## PV restants sur PV maximum, entiers à toute difficulté (v0.303) : arrondis au plus proche, au moins 1 pour un ennemi vivant. La jauge lit les valeurs brutes.
 func _enemy_health_value(enemy: Dictionary) -> String:
-	if model.enemy_hp_percent == 100: return "%d / %d" % [ceili(enemy.hp),ceili(enemy.max_hp)]
-	return "%s / %s" % [_number(maxf(0,enemy.hp)),_number(enemy.max_hp)]
+	return "%s / %s" % [RunReport.whole_hp(enemy.hp),RunReport.whole_hp(enemy.max_hp)]
 
 func _number(value: float) -> String:
 	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ",")

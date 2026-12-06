@@ -5,6 +5,16 @@ const Model = preload("res://scripts/valley_model.gd")
 static func _hp(value: float) -> String:
 	return ("%.2f" % value).replace(".",",")
 
+## PV entiers (décision du porteur du 5 décembre 2026, maquette de Codex ; v0.303) : seul l'affichage arrondit, à l'entier le plus proche.
+## PV restants ou maximum d'une entité : au moins 1 tant qu'elle a des PV strictement positifs, 0 sinon. Données, jauges et calculs gardent leur précision.
+static func whole_hp(value: float) -> String:
+	return str(maxi(1,roundi(value))) if value > 0.0 else "0"
+
+## PV retirés (contribution d'un défenseur, part d'une composante ou du boss) : entier le plus proche, 0 si la contribution s'arrondit à zéro.
+## Un total s'arrondit à partir de sa valeur brute, jamais en additionnant des parties déjà arrondies.
+static func whole_amount(value: float) -> String:
+	return str(maxi(0,roundi(value)))
+
 static func boss_encounter(model: RefCounted) -> Dictionary:
 	var result: Dictionary = {"status":"not_reached","wave":10,"name":Model.Enemies.for_profile(7,model.faction).name}
 	if model.wave != 10: return result
@@ -51,11 +61,11 @@ static func boss_description(encounter: Dictionary) -> String:
 		"not_reached": return "Boss final non rencontré : la vague 10 n’a pas été atteinte."
 		"not_spawned": return "Le boss final n’était pas encore apparu à la fin du relevé."
 		"killed":
-			return "Boss final éliminé à %s s de la vague.\n%s s après son apparition.\nPV retirés : %s / %s." % [_hp(encounter.resolved_seconds),_hp(encounter.duration_seconds),_hp(encounter.removed_hp),_hp(encounter.max_hp)]
+			return "Boss final éliminé à %s s de la vague.\n%s s après son apparition.\nPV retirés : %s / %s." % [_hp(encounter.resolved_seconds),_hp(encounter.duration_seconds),whole_amount(encounter.removed_hp),whole_hp(encounter.max_hp)]
 		"escaped":
-			return "Le boss a atteint la forteresse à %s s de la vague.\nIl lui restait %s / %s PV." % [_hp(encounter.resolved_seconds),_hp(encounter.remaining_hp),_hp(encounter.max_hp)]
+			return "Le boss a atteint la forteresse à %s s de la vague.\nIl lui restait %s / %s PV." % [_hp(encounter.resolved_seconds),whole_hp(encounter.remaining_hp),whole_hp(encounter.max_hp)]
 		"present":
-			return ("Boss encore en chemin à la fin de la partie." if encounter.phase in ["victory","defeat"] else "Boss actuellement en chemin.") + "\nPV restants : %s / %s.\nObservation à %s s de la vague." % [_hp(encounter.remaining_hp),_hp(encounter.max_hp),_hp(encounter.observed_seconds)]
+			return ("Boss encore en chemin à la fin de la partie." if encounter.phase in ["victory","defeat"] else "Boss actuellement en chemin.") + "\nPV restants : %s / %s.\nObservation à %s s de la vague." % [whole_hp(encounter.remaining_hp),whole_hp(encounter.max_hp),_hp(encounter.observed_seconds)]
 	return "Issue du boss non déterminée par le relevé."
 
 static func performance(model: RefCounted) -> Array[Dictionary]:
@@ -189,7 +199,7 @@ static func markdown(report: Dictionary) -> String:
 	lines.append("| Recrue | Emplacement | Vagues jouées | Attaques | Coups directs (PV) | Rebonds / explosions (PV) | Malédiction (PV) | Dont boss (PV) | État final |")
 	lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 	for row in report.get("performance",[]):
-		lines.append("| %s (#%d) | E%d | %s | %d | %s | %s | %s | %s | %s |" % [row.name,row.instance_id,row.slot+1,str(row.waves),row.attacks,_hp(row.direct_hp),_hp(row.secondary_hp),_hp(row.curse_hp),_hp(row.boss_hp),"Présente" if row.present_at_end else "Vendue"])
+		lines.append("| %s (#%d) | E%d | %s | %d | %s | %s | %s | %s | %s |" % [row.name,row.instance_id,row.slot+1,str(row.waves),row.attacks,whole_amount(row.direct_hp),whole_amount(row.secondary_hp),whole_amount(row.curse_hp),whole_amount(row.boss_hp),"Présente" if row.present_at_end else "Vendue"])
 	if report.get("performance",[]).is_empty(): lines.append("\nAucun défenseur n’a participé à une vague.")
 	lines.append("\n## Défense finale\n")
 	for unit in report.army:

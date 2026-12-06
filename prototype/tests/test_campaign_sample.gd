@@ -45,9 +45,9 @@ func run_checks() -> void:
 	m.reset();check(m.enemy_hp_percent == 101,"Réessayer sur le même modèle conserve ses règles de mission")
 	var inspected = Main.new();inspected.model = Model.new(true,Model.Maps.for_id("ford_woods"));inspected.model.configure_enemy_hp(101)
 	root.add_child(inspected);inspected.set_process(false);inspected._choose_faction(1);inspected._update_interface()
-	check(inspected.forecast_details[0].text.contains("40,4 PV"),"L’aperçu de vague indique les PV augmentés avec leurs décimales")
+	check(inspected.forecast_details[0].text == "40 PV" and is_equal_approx(inspected.forecast_data.groups[0].hp,40.4),"L’aperçu de vague arrondit à l’affichage les PV augmentés (40,4 → 40, v0.303) et garde la valeur exacte")
 	inspected.model.start();inspected.model.advance(0)
-	check(inspected._enemy_health_text(inspected.model.enemies[0]) == "PV : 40,4 / 40,4","L’inspection utilise les mêmes PV que l’aperçu et le combat")
+	check(inspected._enemy_health_text(inspected.model.enemies[0]) == "PV : 40 / 40" and is_equal_approx(inspected.model.enemies[0].hp,40.4),"L’inspection utilise les mêmes PV que l’aperçu et le combat, arrondis à l’affichage seulement")
 	inspected.free()
 	for faction in range(2):
 		for number in range(1,4):

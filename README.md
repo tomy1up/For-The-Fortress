@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.303**. PV entiers à l'affichage : prévision, inspection, boss, bilan et rapport lisible arrondissent les PV à l'entier le plus proche (au moins 1 pour un ennemi vivant) ; valeurs et calculs inchangés. [Notes](design/essais/v0303_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.303).
+
 **Prototype v0.302**. Boutique : motif et raison sur chaque carte (seuil de missions, PO insuffisantes, unité acquise ou améliorée, option choisie), comparatif avec pictogrammes et pastilles + ou − de l'unité de boutique (maquettes de Codex). [Notes](design/essais/v0302_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.302).
 
 **Prototype v0.301**. Écran des talents : pictogrammes des caractéristiques dans les arbres, en-tête avec emblème, points à placer et prochain point, jauge du prochain palier, prérequis du talent consulté et confirmation de réinitialisation illustrée (maquettes de Codex). [Notes](design/essais/v0301_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.301).

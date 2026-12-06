@@ -401,7 +401,7 @@ for name,state,faction in cases:
         assert snap['points']==51*completed_missions//100 and snap['rank']==(1 if mission>=3 else 0)
         assert (6<=snap['scenery_count']<=22) if mission>=4 else snap['scenery_count']==0
         assert snap['summary']==(stage=='summary') and snap['menu']==(stage=='journey')
-        if stage=='inspection': assert ('40,4' if mission==2 else '40,8') in snap['enemy_health'],snap
+        if stage=='inspection': assert snap['enemy_health'].endswith(' / '+('40' if mission==2 else '41')+' PV') and ',' not in snap['enemy_health'],snap # v0.303 : PV entiers (40,4 → 40 ; 40,8 → 41)
         if stage=='journey': assert snap['selection']==min(mission+1,20)
         if stage=='summary':
             assert ('Mission '+str(mission)) in snap['summary_mission'] and snap['title'].lower() in snap['summary_mission'].lower()
