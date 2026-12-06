@@ -264,7 +264,11 @@ func verify_acquired(side: int, columns: int) -> void:
 			check(card.position.y+strip.position.y+strip.size.y < limit,"%s : colonne au-dessus des portraits et du bouton" % code)
 			check(card.position.x+strip.position.x+strip.size.x < effect.position.x,"%s : colonne à gauche des chiffres" % code)
 			var content: Dictionary = scene._bonus_card_content(codes[slot])
-			check(effect.text == scene._tie_percent(content.effect) and scope.text == scene._tie_percent(content.scope),"%s : textes de la carte inchangés" % code)
+			# Bonus acquis (v0.305) : Trésor de guerre et Fortune royale montrent l'or versé (« N or versés ») sur leur première ligne.
+			var expected: String = scene._tie_percent(content.effect)
+			if code == "R-42": expected = "100 or versés"
+			if code == "R-59": expected = scene._tie_percent("150 or versés\nPrix −20 %")
+			check(effect.text == expected and scope.text == scene._tie_percent(content.scope),"%s : textes de la carte inchangés (or versé pour R-42 et R-59)" % code)
 			var px: int = effect.get_theme_font_size("font_size")
 			list_sizes[px] = list_sizes.get(px,0)+1
 			var scope_px: int = scope.get_theme_font_size("font_size")

@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.305**. Bonus acquis : losanges des protections de la Herse et de la Muraille vivante, état du Dernier souffle, or versé par Trésor de guerre et Fortune royale, et le même état dans les fiches détaillées ; règles inchangées. [Notes](design/essais/v0305_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.305).
+
 **Prototype v0.304**. Bilan : le résultat de chaque vague s'affiche en pictogramme (coche, croix, tiret, point d'interrogation) et le message d'export du rapport passe, raccourci, sous son bouton ; règles et rapport inchangés. [Notes](design/essais/v0304_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.304).
 
 **Prototype v0.303**. PV entiers à l'affichage : prévision, inspection, boss, bilan et rapport lisible arrondissent les PV à l'entier le plus proche (au moins 1 pour un ennemi vivant) ; valeurs et calculs inchangés. [Notes](design/essais/v0303_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.303).

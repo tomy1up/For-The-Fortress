@@ -230,6 +230,8 @@ var bonus_effects: Array[Label] = []
 var bonus_scopes: Array[Label] = []
 var bonus_notes: Array[Label] = []
 var bonus_detail_buttons: Array[Button] = []
+var bonus_states: Array[Control] = [] # état des protections et du Dernier souffle acquis, au-dessus du bouton de détail (v0.305)
+var bonus_detail_state: Control # même état, à côté du titre de la fiche (v0.305)
 var bonus_details_back: Button
 var bonus_detail_index: int = -1
 var bonus_view_context: String = ""
@@ -3734,6 +3736,7 @@ func _build_bonus_selector(screen: Control) -> void:
 			portrait.mouse_filter = Control.MOUSE_FILTER_STOP
 		bonus_audiences.append(audience)
 		bonus_detail_buttons.append(_button(panel,"Voir les détails",Rect2(x+18,468,292,36),_open_bonus_details.bind(index)))
+		var state := BonusIcons.StateChip.new(false);panel.add_child(state);state.hide();bonus_states.append(state)
 		bonus_descriptions.append(_label(panel,"",Vector2(x,216),Vector2(320,108),16,Color("bbcbbf")))
 		bonus_descriptions[-1].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bonus_impact_titles.append(_label(panel,"Avec votre défense actuelle",Vector2(x,318),Vector2(328,24),14,Color("cdb47e")))
@@ -3760,6 +3763,7 @@ func _build_bonus_selector(screen: Control) -> void:
 	bonus_close = _button(panel,"Fermer · Échap",Rect2(442,408,196,36),_close_bonuses)
 	bonus_reroll = _button(panel,"Relancer les offres",Rect2(784,26,268,40),_reroll_bonus)
 	bonus_details_back = _button(panel,"Retour · Échap",Rect2(28,532,240,48),_close_bonus_details)
+	bonus_detail_state = BonusIcons.StateChip.new(true);panel.add_child(bonus_detail_state);bonus_detail_state.hide()
 
 func _show_bonuses() -> void:
 	if choosing_faction or pending_slot >= 0 or model.phase == "bonus" or summary_open: return
@@ -3887,6 +3891,15 @@ func _update_bonus_panel() -> void:
 		if index < entries.size() and _bonus_concerns_units(entries[index]): slots = _beneficiaries(entries[index])
 		# Portée d'un bonus acquis : jusqu'à 3 px des portraits des bénéficiaires, ou du bouton du détail sans portrait.
 		var scope_limit: float = float((284 if two_rows else 328)+dy) if not slots.is_empty() else float((326 if two_rows else 368)+dy)
+		# État de la Herse, de la Muraille vivante et du Dernier souffle acquis (v0.305) : cadre de 22 px à 5 px au-dessus du bouton de détail ;
+		# la portée s'arrête au-dessus du cadre.
+		var state: Dictionary = BonusIcons.acquired_state(icon_code,model) if listed and not choosing and icon_code in BonusIcons.STATE_CODES else {}
+		bonus_states[index].visible = not state.is_empty()
+		if not state.is_empty():
+			var state_top: float = float((326 if two_rows else 368)+dy)-BonusIcons.STATE_ABOVE_BUTTON
+			bonus_states[index].show_state(icon_code,state)
+			bonus_states[index].position = Vector2(x+18,state_top)
+			scope_limit = minf(scope_limit,state_top)
 		var scope_height: int = 60 if choosing else int(scope_limit-bonus_scopes[index].position.y)-3
 		bonus_scopes[index].size = Vector2(inner-inset,scope_height)
 		bonus_icon_strips[index].visible = listed
@@ -3919,6 +3932,12 @@ func _update_bonus_panel() -> void:
 			var card: Dictionary = _bonus_card_content(entries[index])
 			bonus_names[index].text = data.name
 			bonus_effects[index].text = _tie_percent(card.effect)
+			# Trésor de guerre (R-42) et Fortune royale (R-59) acquis : l'or reçu au choix, « N or versés » ; la remise garde sa ligne (v0.305).
+			var paid: int = Model.bonus_gold_change(entries[index])
+			if not choosing and paid > 0:
+				var effect_lines: PackedStringArray = bonus_effects[index].text.split("\n",false)
+				effect_lines[0] = BonusIcons.PAID_GOLD % paid
+				bonus_effects[index].text = "\n".join(effect_lines)
 			_fit_bonus_label(bonus_effects[index],25 if choosing else 17 if four_columns else 19,effect_height)
 			bonus_scopes[index].text = _tie_percent(card.scope)
 			# Offres : portée à 16 px comme avant ; bonus acquis : police réduite si la portée ne tient pas au-dessus des portraits (v0.297).
@@ -3938,6 +3957,13 @@ func _update_bonus_panel() -> void:
 			elif not choosing:
 				_place_unit_portraits(index,[])
 				bonus_impacts[index].text = _tie_percent(card.scope+"\n\n"+("" if not slots.is_empty() else _bonus_audience_text(entries[index])+"\n")+card.note)
+	# Fiche d'un bonus acquis à repère : le même état, à 16 px après le titre (v0.305).
+	var detail_code: String = str(Model.Campaign.BONUSES[entries[bonus_detail_index]].code) if detailed and not choosing else ""
+	bonus_detail_state.visible = detail_code in BonusIcons.STATE_CODES
+	if bonus_detail_state.visible:
+		bonus_detail_state.show_state(detail_code,BonusIcons.acquired_state(detail_code,model))
+		var title_width: float = bonus_title.get_theme_font("font").get_string_size(bonus_title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,bonus_title.get_theme_font_size("font_size")).x
+		bonus_detail_state.position = bonus_title.position+Vector2(ceilf(title_width)+BonusIcons.STATE_TITLE_GAP,BonusIcons.STATE_TITLE_DROP)
 	bonus_close.visible = not choosing and not detailed
 	bonus_close.position = Vector2(784,26) if two_rows else Vector2(442,452)
 	bonus_details_back.visible = detailed
