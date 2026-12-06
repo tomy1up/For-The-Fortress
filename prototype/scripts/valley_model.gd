@@ -136,6 +136,8 @@ var total_escaped: int = 0
 var arrivals_by_route: Dictionary = {}
 var wave_arrivals_by_route: Dictionary = {}
 var total_income: int = 0
+var repaired_total: int = 0 # PV rendus par les réparations de fin de vague, cumulés (v0.307) : lus par le signal de réparation, jamais par le combat
+var pact_cut_total: int = 0 # PV actuels retirés avec le maximum par le Pacte de sang, cumulés (v0.307) : lus par le cartouche des dégâts, jamais par le combat
 var completed_time: float = 0.0
 var bonuses: Array[int] = [] # indices 0..11 du catalogue R
 var bonus_offer: Array[int] = []
@@ -342,6 +344,8 @@ func reset() -> void:
 	total_escaped = 0
 	arrivals_by_route.clear()
 	total_income = 0
+	repaired_total = 0
+	pact_cut_total = 0
 	completed_time = 0.0
 	bonuses.clear()
 	bonus_offer.clear()
@@ -2094,7 +2098,9 @@ func _resolve_instant() -> void:
 func _wave_cleared_bonuses() -> void:
 	var repairs: int = (2 if B_REPAIRS in bonuses else 0)+_horde_repairs()
 	if repairs > 0 and fortress_hp < max_hp:
+		var unrepaired: int = fortress_hp
 		fortress_hp = mini(max_hp,fortress_hp+repairs)
+		repaired_total += fortress_hp-unrepaired # gain effectif, mesuré avant le Pacte (v0.307)
 		event_log.append("%.9f réparations" % elapsed)
 	if B_INTEREST in bonuses:
 		var interest: int = mini(25,int(floor(float(gold)*0.10)))
@@ -2113,6 +2119,7 @@ func _wave_cleared_bonuses() -> void:
 			_refresh_windows()
 	if H_PACT in bonuses and max_hp > 1: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1.
 		max_hp -= 1
+		pact_cut_total += maxi(0,fortress_hp-max_hp) # PV actuels qui suivent le nouveau plafond (v0.307)
 		fortress_hp = mini(fortress_hp,max_hp)
 		event_log.append("%.9f pacte %d" % [elapsed, max_hp])
 

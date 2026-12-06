@@ -35,6 +35,7 @@ const BADGE_FADE := 0.28
 const BADGE_RISE := 0.1
 const BADGE_FLOOR := 0.15
 const BADGE_UNDERLINE := 12.0
+const BADGE_FONT := 13 # après un choix ; le Pacte de sang (v0.307) passe sa propre taille
 
 ## Position des disques : 24 px après la largeur arrondie du titre le plus large, dans le repère du panneau.
 static func steps_position(title: Label) -> Vector2:
@@ -116,13 +117,15 @@ class ChoiceSteps extends Node2D:
 				draw_string(ThemeDB.fallback_font,at+Vector2(-12,5),str(index+1),HORIZONTAL_ALIGNMENT_CENTER,24,14,look.rim)
 
 ## Variation du maximum de PV après un choix : pastille verte pour un gain, cuivrée pour une perte, à la place du libellé de la ligne
-## de la forteresse, et trait sous les chiffres du maximum. Le libellé reprend sa place à la fin du signal.
+## de la forteresse, et trait sous les chiffres du maximum. Le libellé reprend sa place à la fin du signal. Sert aussi au Pacte de sang
+## en fin de vague (v0.307, `wave_cues.gd`), en 14 px comme dans sa maquette.
 class MaxHealthBadge extends Node2D:
 	var age: float = 0.0
 	var amount: int = 0
 	var max_digits := Vector2.ZERO
 	var caption: Label
 	var caption_alpha: float = 1.0
+	var font_size: int = BADGE_FONT
 	func _init() -> void:
 		visible = false
 		set_process(false)
@@ -130,7 +133,7 @@ class MaxHealthBadge extends Node2D:
 	static func alpha(at: float) -> float:
 		return clampf((BADGE_DURATION-at)/BADGE_FADE,0.0,1.0)*clampf(at/BADGE_RISE,BADGE_FLOOR,1.0)
 	## Pose la pastille sur la ligne de `value` (« PV / max PV », alignée à droite) et masque `label` pendant le signal.
-	func start(change: int, value: Label, label: Control) -> void:
+	func start(change: int, value: Label, label: Control, text_size: int = BADGE_FONT) -> void:
 		var font: Font = value.get_theme_font("font")
 		var size: int = value.get_theme_font_size("font_size")
 		var parts: PackedStringArray = value.text.split(" / ")
@@ -144,6 +147,7 @@ class MaxHealthBadge extends Node2D:
 		position = Vector2(label.position.x,value.position.y+value.size.y*0.5)
 		max_digits = Vector2(digit_start,digit_end)-Vector2.ONE*position.x
 		amount = change
+		font_size = text_size
 		age = 0.0
 		visible = true
 		caption.modulate.a = 0.0
@@ -176,5 +180,5 @@ class MaxHealthBadge extends Node2D:
 		card.set_border_width_all(1)
 		card.set_corner_radius_all(5)
 		draw_style_box(card,Rect2(0,-BADGE_SIZE.y*0.5,BADGE_SIZE.x,BADGE_SIZE.y))
-		draw_string(ThemeDB.fallback_font,Vector2(0,5),label(),HORIZONTAL_ALIGNMENT_CENTER,BADGE_SIZE.x,13,Color(colors.text,fade))
+		draw_string(ThemeDB.fallback_font,Vector2(0,5),label(),HORIZONTAL_ALIGNMENT_CENTER,BADGE_SIZE.x,font_size,Color(colors.text,fade))
 		draw_line(Vector2(max_digits.x,BADGE_UNDERLINE),Vector2(max_digits.y,BADGE_UNDERLINE),Color(colors.line,fade),2,true)

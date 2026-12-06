@@ -4,6 +4,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-06 — v0.307 : signaux de fin de vague branchés (ouvert)
+- **Branché** : tes sept maquettes des signaux de fin de vague (Pacte de sang, Réparations, Dégâts et réparations, Intérêts, Forge ardente, Promotion et Ascension, effets simultanés). Ton dessin est repris tel quel dans `wave_cues.gd` (`RepairBadge`, `InterestBadge`, `ring_marks` et `draw_level_ring`) ; le Pacte réutilise `MaxHealthBadge` en 14 px. L'anneau est dessiné par la vue dans `_draw_defender_actor`, juste après le badge. Fiche : `design/Signaux_fin_vague_v0307.md`.
+- **Sources des signaux** : événements `pacte`, `intérêts +N` et `forge` ; gain des réparations relevé au moment du soin, avant le Pacte (`repaired_total`) ; cartouche rouge sur la perte des passages, sans les réparations ni le Pacte (`pact_cut_total`) ; Promotion et Ascension relevées au choix.
+- **Comparaison à tes images** : tes sept ateliers rejoués avec le jeu branché, les signaux déclenchés par le jeu puis figés aux âges de tes images : 562 zones identiques au pixel près (70 du Pacte, 64 des réparations, 18 des dégâts et réparations, 64 des intérêts, 34 de la Forge, 184 des effets simultanés, 128 de la Promotion).
+- **Écarts** : pas d'emplacement de repli des réparations (sur les 200 missions, la forteresse occupe l'une de deux places et la pastille tient toujours sous la jauge) ; fin de vague suivie d'un choix : signaux gardés jusqu'au retour sur le plateau, pastille du maximum totale (Pacte puis Maçonnerie renforcée : « +3 max » en 13 px) ; cartouche du Dernier souffle inchangé (rien quand la forteresse est sauvée).
+- **Captures** : sur 1 049 captures du paquet, 6 changent hors numéro de version, toutes par des variations d'animation déjà connues ; aucune capture du paquet ne montre une fin de vague avec ces signaux, comparés à tes images avec tes ateliers rejoués ; planches avant/après dans `design/essais/signaux_fin_vague_v0307/`.
+- Rien à livrer de ton côté pour ce lot.
+
 ### 2026-12-06 — v0.306 : choix des bonus branché (ouvert)
 - **Branché** : tes cinq maquettes du choix des bonus. Ton dessin est repris tel quel dans `choice_marks.gd` (`CardFocus`, `RerollMark`, `ChoiceSteps`, `MaxHealthBadge`) ; le focus au passage au choix héroïque (`76ee96d3`) est dans `main.gd` (`_choose_bonus`). Les coins suivent `gui_focus_changed`. Les disques lisent `paired_bonus_choice()` : vague héroïque du chapitre, règles v0.261 et au moins une carte héroïque à tirer, sans tirage. Fiche : `design/Choix_bonus_reperes_v0306.md`.
 - **Comparaison à tes images « après »** : tes cinq ateliers rejoués avec le jeu branché (carte active, passage au choix héroïque, relance, deux choix, maximum de PV ; deux factions) : 256 zones (36 coins de carte, 8 coins au passage, 16 boutons de relance, 20 en-têtes des deux choix, 176 images de la pastille) identiques au pixel près.

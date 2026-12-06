@@ -16,6 +16,7 @@ var walking_meshes:=EnemyWalkArt.new()
 var wolf_turn_preview := Callable()
 const ShopArt = preload("res://scripts/shop_art.gd")
 const FortressArt = preload("res://scripts/fortress_art.gd")
+const WaveCues = preload("res://scripts/wave_cues.gd")
 const ORIGIN := Vector2(658, 174)
 const AXIS := Vector2(27, 13.5)
 const INK := Color("d9e4d7")
@@ -46,12 +47,14 @@ var _arm_last_id: int = 0
 var _seen_defenders: Array[Dictionary] = []
 var _defender_events: Dictionary = {}
 var _sold_ghosts: Array[Dictionary] = []
+var level_rings: Dictionary = {} # emplacement -> âge de l'anneau de niveau (Forge ardente, Promotion, Ascension ; v0.307)
 var flag_phase: float = 0.0
 var frozen_ambient: bool = false # captures et vérifications automatiques : le battement du fanion ne dépend plus du nombre d'images écoulées (images reproductibles)
 var model: RefCounted:
 	set(value):
 		model = value
 		reset_royal_animation()
+		level_rings.clear()
 		_badge_blend.clear()
 		terrain_details.assign(scenery_for(model.map_definition) if model != null else [])
 var terrain_details: Array[Dictionary] = []
@@ -83,6 +86,7 @@ func _init() -> void:
 
 func _process(delta: float) -> void:
 	_track_defenders()
+	_age_level_rings(delta)
 	_track_double_arms()
 	_play_sounds()
 	if _sheet_animation_running(): queue_redraw()
@@ -2343,6 +2347,8 @@ func _draw_defender_actor(slot: int, point: Vector2) -> void:
 	var defender: Dictionary = model.defenders[slot]
 	_draw_warlord_rally(slot)
 	_draw_defender(point,defender.type,defender.get("level",1),defender.get("branch",-1),defender_pose(slot))
+	# Anneau de niveau (v0.307, maquettes 21ce9a4a et d4392fb3) : juste après le badge, à la profondeur de l'appui du défenseur.
+	if level_rings.has(slot): _draw_level_ring(point+level_badge_spot(point,project(_map_path()[-1])),float(level_rings[slot]))
 
 ## Marques à plat d'un ennemi : givre, aura de champion, anneau d'inspection et ombre. Sous terre, il ne reste que l'ombre de la pose qui s'enfonce.
 func _draw_enemy_marks(enemy: Dictionary, point: Vector2) -> void:
@@ -2910,6 +2916,21 @@ func _draw_sheet_defender(center: Vector2, id: String, spec: Dictionary, pose: D
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
 	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region)
 	draw_set_transform(Vector2.ZERO)
+
+## Anneaux de niveau (v0.307) : posés au retour visible sur le plateau, ils vieillissent en temps réel comme les autres signaux et s'effacent après 0,8 s.
+func ring_levels(slots: Array) -> void:
+	for slot in slots: level_rings[int(slot)] = 0.0
+	queue_redraw()
+
+func _draw_level_ring(badge: Vector2, age: float) -> void:
+	WaveCues.draw_level_ring(self,badge,age)
+
+func _age_level_rings(delta: float) -> void:
+	if level_rings.is_empty(): return
+	for slot in level_rings.keys():
+		level_rings[slot] = float(level_rings[slot])+maxf(0.0,delta)
+		if float(level_rings[slot]) >= WaveCues.RING_DURATION: level_rings.erase(slot)
+	queue_redraw()
 
 ## Compare les défenseurs du modèle à ceux vus à l'image précédente pour déclencher achat, passage de niveau et revente.
 func _track_defenders() -> void:

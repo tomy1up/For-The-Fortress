@@ -43,6 +43,7 @@ const Portraits = preload("res://scripts/portraits.gd")
 const BonusIcons = preload("res://scripts/bonus_icons.gd")
 const SummaryMarks = preload("res://scripts/summary_marks.gd")
 const ChoiceMarks = preload("res://scripts/choice_marks.gd")
+const WaveCues = preload("res://scripts/wave_cues.gd")
 const MenuMarks = preload("res://scripts/menu_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
@@ -238,6 +239,9 @@ var bonus_reroll_mark: Node2D # flèche et réserve de la relance, sur son bouto
 var bonus_steps: Node2D # progression des deux choix d'une vague, à côté du titre (v0.306)
 var max_health_badge: Node2D # variation du maximum de PV après le choix, sur la ligne de la forteresse (v0.306)
 var pending_max_change: int = 0 # variation du maximum de PV gardée jusqu'à la fermeture du dernier panneau de choix (v0.306)
+var repair_badge: Node2D # PV rendus par les réparations de fin de vague, sous la jauge de la forteresse (v0.307)
+var interest_badge: Node2D # intérêts versés en fin de vague, sur la ligne de l'or (v0.307)
+var pending_wave_cues: Dictionary = {} # signaux de fin de vague gardés pendant les panneaux de choix, joués au retour sur le plateau (v0.307)
 var bonus_details_back: Button
 var bonus_detail_index: int = -1
 var bonus_view_context: String = ""
@@ -1135,10 +1139,16 @@ func _process(delta: float) -> void:
 	var was_active: bool = model.active
 	var hp_before: int = model.fortress_hp
 	var escaped_before: int = model.total_escaped
+	var repaired_before: int = model.repaired_total
+	var cut_before: int = model.pact_cut_total
+	var events_before: int = model.event_log.size()
 	model.advance(delta * speed)
 	_sync_meta_rewards()
 	var passed: int = model.total_escaped-escaped_before
-	var lost: int = hp_before-model.fortress_hp
+	# Perte réellement subie aux passages (v0.307, maquette 2861dbc1) : sans les réparations ni le Pacte de sang de la même fin de vague.
+	var lost: int = hp_before-model.fortress_hp+(model.repaired_total-repaired_before)-(model.pact_cut_total-cut_before)
+	var cues: Dictionary = WaveCues.read_events(model.event_log,events_before)
+	cues.repair = model.repaired_total-repaired_before
 	if passed > 0 and lost > 0:
 		breach_remaining = BREACH_NOTICE_SECONDS
 		map_view.breach_feedback = {"count":passed,"damage":lost}
@@ -1149,6 +1159,7 @@ func _process(delta: float) -> void:
 		if countdown_remaining <= 0.0:
 			_start()
 	_update_interface()
+	_queue_wave_cues(cues)
 	map_view.queue_redraw()
 
 func _input(event: InputEvent) -> void:
@@ -1402,7 +1413,9 @@ func _build_interface() -> void:
 	_build_faction_selector(screen)
 	_build_specialisation_selector(screen)
 	_build_bonus_selector(screen)
+	interest_badge = WaveCues.InterestBadge.new();gold_label.get_parent().add_child(interest_badge) # au-dessus de la ligne de l'or (v0.307)
 	max_health_badge = ChoiceMarks.MaxHealthBadge.new();hp_label.get_parent().add_child(max_health_badge) # au-dessus de la ligne de la forteresse (v0.306)
+	repair_badge = WaveCues.RepairBadge.new();map_view.add_child(repair_badge) # au-dessus du plateau, sous les panneaux (v0.307)
 	_build_shop_pick(screen)
 	_build_run_summary(screen)
 	screen.add_child(campaign_menu)
@@ -3168,6 +3181,7 @@ func _reset() -> void:
 	breach_remaining = 0.0
 	map_view.slot_numbers_remaining = 0.0
 	map_view.breach_feedback = {}
+	_clear_wave_cues()
 	bonus_contexts.assign(["","","","","","","",""])
 	bonus_impact_keys.assign(["","","","","","","",""])
 	bonus_detail_index = -1
@@ -3817,17 +3831,48 @@ func _choose_bonus(index: int) -> void:
 	var from_choice: bool = get_viewport().gui_get_focus_owner() in bonus_buttons
 	var ordinary: bool = not model.heroic_choice
 	var max_before: int = model.max_hp
+	var levels_before: Array = model.defenders.map(func(defender: Dictionary) -> int: return 0 if defender.is_empty() else int(defender.level))
 	model.choose_bonus(model.bonus_offer[index])
 	pending_max_change += model.max_hp-max_before
+	# Promotion et Ascension (v0.307, maquette d4392fb3) : défenseurs montés de niveau par le choix (personne n'achète ni ne vend pendant un choix).
+	var promoted: Array[int] = []
+	for slot in range(levels_before.size()):
+		if not model.defenders[slot].is_empty() and int(model.defenders[slot].level) > levels_before[slot]: promoted.append(slot)
 	bonus_detail_index = -1
 	_update_interface()
 	map_view.queue_redraw()
 	# Passage au choix héroïque (v0.306, maquette 76ee96d3) : depuis un bouton de choix, le focus va au détail de la première nouvelle carte.
 	if from_choice and ordinary and model.heroic_choice and bonus_detail_buttons[0].is_visible_in_tree(): bonus_detail_buttons[0].grab_focus()
-	# Maximum de PV (v0.306, maquette a6f23fc6) : signal au retour visible sur le plateau, après le dernier panneau de choix.
-	if model.phase != "bonus":
-		if pending_max_change != 0: max_health_badge.start(pending_max_change,hp_label,counter_captions[0])
-		pending_max_change = 0
+	# Maximum de PV (v0.306, maquette a6f23fc6) et anneaux de Promotion (v0.307) : signaux au retour visible sur le plateau, après le dernier panneau de choix.
+	_queue_wave_cues({"rings":promoted})
+
+## Signaux de fin de vague (v0.307) : joués dès que le plateau est visible, ou gardés jusqu'à la fermeture du dernier panneau de choix, qui couvre l'écran.
+## Ils s'ajoutent alors aux signaux du choix : variation totale du maximum de PV, une pastille par effet, un anneau par défenseur.
+func _queue_wave_cues(cues: Dictionary) -> void:
+	for key in ["repair","interest","pact"]: pending_wave_cues[key] = int(pending_wave_cues.get(key,0))+int(cues.get(key,0))
+	pending_wave_cues.rings = pending_wave_cues.get("rings",[])+cues.get("rings",[])
+	if model.phase != "bonus": _play_wave_cues()
+
+func _play_wave_cues() -> void:
+	var cues: Dictionary = pending_wave_cues
+	pending_wave_cues = {}
+	# Pacte de sang (maquette 1884ab7b) : « −1 max » en 14 px ; avec un choix qui change aussi le maximum, la pastille du choix montre la variation totale.
+	var max_change: int = pending_max_change+int(cues.get("pact",0))
+	if max_change != 0: max_health_badge.start(max_change,hp_label,counter_captions[0],ChoiceMarks.BADGE_FONT if pending_max_change != 0 else WaveCues.PACT_FONT)
+	pending_max_change = 0
+	# Réparations (maquette 20105d43) : gain effectif, sous la jauge de la forteresse. Intérêts (maquette 9da4013a) : versement, sur la ligne de l'or.
+	if int(cues.get("repair",0)) > 0: repair_badge.start(int(cues.repair),MapView.fortress_center(MapView.project(map_view._map_path()[-1]))+WaveCues.REPAIR_OFFSET)
+	if int(cues.get("interest",0)) > 0: interest_badge.start(int(cues.interest),gold_label,counter_captions[1])
+	# Forge ardente (maquette 21ce9a4a), Promotion et Ascension (d4392fb3) : anneau sur le badge de niveau de chaque défenseur concerné.
+	map_view.ring_levels(cues.rings)
+
+func _clear_wave_cues() -> void:
+	pending_wave_cues = {}
+	pending_max_change = 0
+	max_health_badge.finish()
+	repair_badge.finish()
+	interest_badge.finish()
+	map_view.level_rings.clear()
 
 ## Carte active au clavier (v0.306, maquette 699b8b91) : deux coins sur la carte visible dont « Choisir ce bonus » ou « Voir les détails » a le focus,
 ## dans les offres comme dans les bonus acquis ; rien pour la relance, le retour, la fermeture ni dans la fiche.
