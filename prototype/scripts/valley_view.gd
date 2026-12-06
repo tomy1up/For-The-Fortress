@@ -3862,13 +3862,20 @@ static func theft_area(at: Vector2, width: float, row: int) -> Rect2:
 	if place.x+width > THEFT_RIGHT_EDGE: place.x = bounds.position.x-width-10.0
 	return Rect2(place,Vector2(width,25.0))
 
+## Cadres des pastilles de vol visibles, rangée par rangée (v0.308 : le signal de la porte s'en écarte, maquette cdc81dbd).
+func theft_areas() -> Array[Rect2]:
+	var areas: Array[Rect2] = []
+	for group in theft_groups(model.affix_events,model.elapsed): areas.append(theft_area(group.at,font.get_string_size("−%d or" % int(group.amount),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+40.0,areas.size()))
+	return areas
+
 func _draw_thefts() -> void:
 	var row: int = 0
+	var areas: Array[Rect2] = theft_areas()
 	for group in theft_groups(model.affix_events,model.elapsed):
 		var age: float = model.elapsed-float(group.latest)
 		var alpha: float = 1.0-smoothstep(THEFT_FADE,THEFT_EVENT_DURATION,age)
 		var label: String = "−%d or" % int(group.amount)
-		var area: Rect2 = theft_area(group.at,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+40.0,row)
+		var area: Rect2 = areas[row]
 		var frame := StyleBoxFlat.new()
 		frame.bg_color = Color(Color("291d11"),0.96*alpha);frame.border_color = Color(Color("e0a64d"),alpha)
 		frame.set_corner_radius_all(5);frame.set_border_width_all(1)

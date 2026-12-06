@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.308**. Signaux près de la porte : passage bloqué par la Herse ou la Muraille vivante, Dernier souffle, place à l'écart des pastilles de vol, et protections restantes de la vague dans le panneau gauche ; règles inchangées. [Notes](design/essais/v0308_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.308).
+
 **Prototype v0.307**. Signaux de fin de vague : Pacte de sang, réparations, intérêts, anneau de niveau de la Forge ardente, de la Promotion et de l'Ascension, et cartouche des dégâts séparé du soin ; règles inchangées. [Notes](design/essais/v0307_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.307).
 
 **Prototype v0.306**. Choix des bonus : progression des deux choix d'une vague, réserve de la relance, carte active au clavier, focus sur la première carte héroïque, et pastille de variation du maximum de PV après le choix ; règles inchangées. [Notes](design/essais/v0306_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.306).

@@ -44,6 +44,7 @@ const BonusIcons = preload("res://scripts/bonus_icons.gd")
 const SummaryMarks = preload("res://scripts/summary_marks.gd")
 const ChoiceMarks = preload("res://scripts/choice_marks.gd")
 const WaveCues = preload("res://scripts/wave_cues.gd")
+const GateCues = preload("res://scripts/gate_cues.gd")
 const MenuMarks = preload("res://scripts/menu_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
@@ -241,6 +242,8 @@ var max_health_badge: Node2D # variation du maximum de PV après le choix, sur l
 var pending_max_change: int = 0 # variation du maximum de PV gardée jusqu'à la fermeture du dernier panneau de choix (v0.306)
 var repair_badge: Node2D # PV rendus par les réparations de fin de vague, sous la jauge de la forteresse (v0.307)
 var interest_badge: Node2D # intérêts versés en fin de vague, sur la ligne de l'or (v0.307)
+var gate_mark: Node2D # protection qui a servi ou Dernier souffle, près de la porte de la forteresse (v0.308)
+var protection_rows: Control # protections restantes de la vague, dans le panneau gauche (v0.308)
 var pending_wave_cues: Dictionary = {} # signaux de fin de vague gardés pendant les panneaux de choix, joués au retour sur le plateau (v0.307)
 var bonus_details_back: Button
 var bonus_detail_index: int = -1
@@ -1149,6 +1152,7 @@ func _process(delta: float) -> void:
 	var lost: int = hp_before-model.fortress_hp+(model.repaired_total-repaired_before)-(model.pact_cut_total-cut_before)
 	var cues: Dictionary = WaveCues.read_events(model.event_log,events_before)
 	cues.repair = model.repaired_total-repaired_before
+	cues.merge(GateCues.read_events(model.event_log,events_before))
 	if passed > 0 and lost > 0:
 		breach_remaining = BREACH_NOTICE_SECONDS
 		map_view.breach_feedback = {"count":passed,"damage":lost}
@@ -1349,6 +1353,7 @@ func _build_interface() -> void:
 	combat_numbers_button.size = Vector2(234,24)
 	combat_numbers_button.tooltip_text = "Afficher les apparitions, éliminations, arrivées et le temps de combat.\nCette lecture ne suspend pas le combat ni le départ automatique."
 	time_label = _label(side, "", Vector2(22, 246), Vector2(238, 24), 14, Color("aabbb0"))
+	protection_rows = GateCues.ProtectionRows.new();side.add_child(protection_rows) # sous « Chiffres du combat » ou sous le temps de combat (v0.308)
 	meta_progress_label = _label(side,"",Vector2(22,406),Vector2(238,18),12,Color("cdb47e"))
 	time_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	time_label.tooltip_text = "Temps passé dans les combats, hors préparations et choix.\nEn ×2 ou ×10, ce compteur avance plus vite que le temps réel."
@@ -1416,6 +1421,7 @@ func _build_interface() -> void:
 	interest_badge = WaveCues.InterestBadge.new();gold_label.get_parent().add_child(interest_badge) # au-dessus de la ligne de l'or (v0.307)
 	max_health_badge = ChoiceMarks.MaxHealthBadge.new();hp_label.get_parent().add_child(max_health_badge) # au-dessus de la ligne de la forteresse (v0.306)
 	repair_badge = WaveCues.RepairBadge.new();map_view.add_child(repair_badge) # au-dessus du plateau, sous les panneaux (v0.307)
+	gate_mark = GateCues.GateMark.new();map_view.add_child(gate_mark) # près de la porte, au-dessus du plateau, sous les panneaux (v0.308)
 	_build_shop_pick(screen)
 	_build_run_summary(screen)
 	screen.add_child(campaign_menu)
@@ -3455,6 +3461,9 @@ func _update_interface() -> void:
 	combat_numbers_button.disabled = modal
 	combat_numbers_button.text = "Réduire les détails" if combat_numbers_visible else "Chiffres du combat"
 	time_label.visible = combat_numbers_visible
+	# Protections restantes (v0.308, maquette e6bbb2a5) : celles de la vague en cours, ou de la suivante entre deux vagues ; rien hors du plateau.
+	var protections_shown: bool = not (choosing_faction or overview_open or summary_open or pending_slot >= 0) and model.phase in ["preparation","combat","finished"]
+	protection_rows.refresh(GateCues.protection_state(model) if protections_shown else [],combat_numbers_visible)
 	fortress_bar.max_value = model.max_hp
 	fortress_bar.value = model.fortress_hp
 	var fortress_condition: int = MapView.fortress_condition(model.fortress_hp,model.max_hp)
@@ -3851,6 +3860,8 @@ func _choose_bonus(index: int) -> void:
 func _queue_wave_cues(cues: Dictionary) -> void:
 	for key in ["repair","interest","pact"]: pending_wave_cues[key] = int(pending_wave_cues.get(key,0))+int(cues.get(key,0))
 	pending_wave_cues.rings = pending_wave_cues.get("rings",[])+cues.get("rings",[])
+	if not str(cues.get("blocked","")).is_empty(): pending_wave_cues.blocked = cues.blocked
+	if cues.get("last_stand",false): pending_wave_cues.last_stand = true
 	if model.phase != "bonus": _play_wave_cues()
 
 func _play_wave_cues() -> void:
@@ -3865,6 +3876,11 @@ func _play_wave_cues() -> void:
 	if int(cues.get("interest",0)) > 0: interest_badge.start(int(cues.interest),gold_label,counter_captions[1])
 	# Forge ardente (maquette 21ce9a4a), Promotion et Ascension (d4392fb3) : anneau sur le badge de niveau de chaque défenseur concerné.
 	map_view.ring_levels(cues.rings)
+	# Passage bloqué (v0.308, maquette e06c3792) et Dernier souffle (24707134) : près de la porte, à l'écart des pastilles de vol (cdc81dbd).
+	# Le Dernier souffle passe avant un blocage de la même mise à jour, et un blocage ne l'interrompt pas.
+	var gate: String = "souffle" if cues.get("last_stand",false) else str(cues.get("blocked",""))
+	if gate == "souffle" or (not gate.is_empty() and not (gate_mark.visible and gate_mark.kind == "souffle")):
+		gate_mark.start(gate,GateCues.mark_place(MapView.fortress_center(MapView.project(map_view._map_path()[-1])),map_view.theft_areas()))
 
 func _clear_wave_cues() -> void:
 	pending_wave_cues = {}
@@ -3872,6 +3888,7 @@ func _clear_wave_cues() -> void:
 	max_health_badge.finish()
 	repair_badge.finish()
 	interest_badge.finish()
+	gate_mark.finish()
 	map_view.level_rings.clear()
 
 ## Carte active au clavier (v0.306, maquette 699b8b91) : deux coins sur la carte visible dont « Choisir ce bonus » ou « Voir les détails » a le focus,
