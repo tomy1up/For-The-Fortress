@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.302**. Boutique : motif et raison sur chaque carte (seuil de missions, PO insuffisantes, unité acquise ou améliorée, option choisie), comparatif avec pictogrammes et pastilles + ou − de l'unité de boutique (maquettes de Codex). [Notes](design/essais/v0302_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.302).
+
 **Prototype v0.301**. Écran des talents : pictogrammes des caractéristiques dans les arbres, en-tête avec emblème, points à placer et prochain point, jauge du prochain palier, prérequis du talent consulté et confirmation de réinitialisation illustrée (maquettes de Codex). [Notes](design/essais/v0301_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.301).
 
 **Prototype v0.300**. Menus de campagne, faction, progression et chapitres : colonnes et emblèmes des factions, progression illustrée avec une barre d'XP, solde et récompenses en pictogrammes, biome et une case par mission dans la liste des chapitres, état de l'option de boutique sur sa case (maquettes de Codex et icônes du lot 5B). [Notes](design/essais/v0300_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.300).

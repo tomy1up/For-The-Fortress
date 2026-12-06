@@ -27,8 +27,9 @@ func run_checks() -> void:
 			check(shop.comparison_overlay.visible and scene.campaign_menu.overlay_blocked,"La comparaison est modale, avec le parcours toujours bloqué")
 			var card: Dictionary=shop.cards[index];var base: Dictionary=Model.ROSTER[card.family]
 			check(shop.comparison_title.text.contains(card.name) and shop.comparison_headers[1].text==base.name and shop.comparison_headers[2].text==card.name,"Chaque alternative est comparée à son propre défenseur de départ")
-			check(shop.comparison_rows[0][1].text=="%d or"%base.price and shop.comparison_rows[0][2].text=="%d or"%card.stats.price,"Les recrutements comparés utilisent l'or de combat")
-			check(shop.comparison_note.text.contains("%d PO une seule fois"%card.po) and shop.comparison_note.text.contains("%d or de combat"%card.stats.price),"Le déblocage permanent est distinct du recrutement")
+			# v0.302 (maquette de Codex 1980a4b5) : la pile de pièces précède la ligne et remplace « or » après les prix.
+			check(shop.comparison_rows[0][1].text=="%d"%base.price and shop.comparison_rows[0][2].text=="%d"%card.stats.price and shop.comparison_icons[0].tag=="or_16","Les recrutements comparés utilisent l'or de combat")
+			check(shop.comparison_note.text.begins_with("Déblocage définitif : %d PO\n"%card.po) and shop.comparison_note_mark.tag=="po_16" and not shop.comparison_note.text.contains(" or"),"Le déblocage permanent est distinct du recrutement")
 			check(shop.comparison_rows[4][0].visible==(camp==1),"Les effets secondaires sont présentés seulement aux unités qui en disposent")
 			for foreign in Model.Shop.for_faction(1-camp):
 				check(not shop.comparison_title.text.contains(foreign.name) and not shop.comparison_headers[1].text.contains(foreign.name),"Aucun bénéficiaire étranger")

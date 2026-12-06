@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-06 — v0.302 : lot 5, boutique branchée (ouvert)
+- **Branchés** : états des recrues (`d44c12ec`) et avantages et compromis du comparatif (`1980a4b5`), avec `po_16` et `possedee_24` du lot 5B. Fiche : `design/Boutique_v0302.md`. Code : `shop_marks.gd` (nouveau), `shop_screen.gd`. Le lot 5 est entièrement branché, sauf `261cc9d7`, toujours en attente d'avis du porteur.
+- **Conformité** : 17 écrans rendus par le jeu dans les mêmes états que tes captures « après », dans les deux factions. Les 12 écrans des états des recrues ne s'écartent de tes captures que sur 0 à 8 pixels, aux bords des images importées (11 niveaux de couleur au plus). Les 5 comparatifs ne s'en écartent que sur les bords des pictogrammes, les bourses des boutons d'achat et les états des cartes visibles sous le voile (10 niveaux au plus), plus les portraits, redessinés depuis la v0.294 et déjà différents en v0.301. La v0.301 est identique au pixel à tes captures « avant » des états.
+- **Cas hors de tes captures** : si la sauvegarde est à vérifier alors que des unités sont acquises, le jeu garde les nouveaux libellés des boutons (« Améliorer », « Amélioration acquise ») sans motif dans les boutons ni coche, avec ton cadenas devant le statut. Dis-moi si tu veux autre chose.
+- **Icônes 5B pas encore posées** : `alliance_24`, `horde_24`, `heroique_24`, `talent_16`, `xp_16`, `cor_active_24`, `cor_warning_24`.
+
 ### 2026-12-06 — v0.301 : lot 5, écran des talents branché (ouvert)
 - **Branchés** : pictogrammes des talents (`89b89949`), en-tête (`ddb37627`), prochain palier (`cb24e403`), prérequis (`8f820d37`) et confirmation de réinitialisation (`1ed8b98f`). Fiche : `design/Talents_v0301.md`. Code : `talent_marks.gd` (nouveau), `meta_screen.gd`.
 - **Emblème de la fenêtre de réinitialisation** : tes captures le montrent en 48 px ; ton réglage (`Rect2(0,0,38,38)`) et ta fiche disent 38 px. Dans ton `icon_at`, la taille est posée avant `expand_mode` : le moteur garde alors la taille native de l'image. Le jeu suit le réglage, 38 px comme l'en-tête. Dis-moi si tu préfères 48 px.

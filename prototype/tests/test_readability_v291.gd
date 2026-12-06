@@ -323,7 +323,8 @@ func verify_menus(faction: int) -> void:
 		for page in range(ceili(Shop.for_faction(faction).size()/2.0)):
 			verify_words(shop,"Boutique, page %d" % page)
 			for index in range(shop.cards.size()):
-				check(not shop.status_labels[index].text.contains("PO") and not shop.status_labels[index].text.contains("Choisie"),"Boutique : prix et choix sur les boutons seulement (%s)" % shop.status_labels[index].text)
+				# v0.302 : « PO insuffisantes » peut s'afficher (maquette de Codex d44c12ec), le prix reste sur le bouton.
+				check(not shop.status_labels[index].text.contains("%d PO" % shop.cards[index].po) and not shop.status_labels[index].text.contains("Choisie"),"Boutique : prix et choix sur les boutons seulement (%s)" % shop.status_labels[index].text)
 			shop._turn_page(1)
 		scene.meta_profile.data.banks[faction].resource = 90000
 		var card: Dictionary = Shop.for_faction(faction)[0]
