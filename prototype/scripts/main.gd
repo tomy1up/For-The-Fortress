@@ -42,6 +42,7 @@ const CampaignScreen = preload("res://scripts/campaign_screen.gd")
 const Portraits = preload("res://scripts/portraits.gd")
 const BonusIcons = preload("res://scripts/bonus_icons.gd")
 const SummaryMarks = preload("res://scripts/summary_marks.gd")
+const ChoiceMarks = preload("res://scripts/choice_marks.gd")
 const MenuMarks = preload("res://scripts/menu_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
@@ -232,6 +233,11 @@ var bonus_notes: Array[Label] = []
 var bonus_detail_buttons: Array[Button] = []
 var bonus_states: Array[Control] = [] # état des protections et du Dernier souffle acquis, au-dessus du bouton de détail (v0.305)
 var bonus_detail_state: Control # même état, à côté du titre de la fiche (v0.305)
+var bonus_card_focus: Node2D # deux coins sur la carte dont un bouton a le focus (v0.306)
+var bonus_reroll_mark: Node2D # flèche et réserve de la relance, sur son bouton (v0.306)
+var bonus_steps: Node2D # progression des deux choix d'une vague, à côté du titre (v0.306)
+var max_health_badge: Node2D # variation du maximum de PV après le choix, sur la ligne de la forteresse (v0.306)
+var pending_max_change: int = 0 # variation du maximum de PV gardée jusqu'à la fermeture du dernier panneau de choix (v0.306)
 var bonus_details_back: Button
 var bonus_detail_index: int = -1
 var bonus_view_context: String = ""
@@ -1396,6 +1402,7 @@ func _build_interface() -> void:
 	_build_faction_selector(screen)
 	_build_specialisation_selector(screen)
 	_build_bonus_selector(screen)
+	max_health_badge = ChoiceMarks.MaxHealthBadge.new();hp_label.get_parent().add_child(max_health_badge) # au-dessus de la ligne de la forteresse (v0.306)
 	_build_shop_pick(screen)
 	_build_run_summary(screen)
 	screen.add_child(campaign_menu)
@@ -3764,6 +3771,11 @@ func _build_bonus_selector(screen: Control) -> void:
 	bonus_reroll = _button(panel,"Relancer les offres",Rect2(784,26,268,40),_reroll_bonus)
 	bonus_details_back = _button(panel,"Retour · Échap",Rect2(28,532,240,48),_close_bonus_details)
 	bonus_detail_state = BonusIcons.StateChip.new(true);panel.add_child(bonus_detail_state);bonus_detail_state.hide()
+	# Choix des bonus (v0.306) : réserve de la relance sur son bouton, progression des deux choix, coins de la carte active (dessinés au-dessus des cartes).
+	bonus_reroll_mark = ChoiceMarks.RerollMark.new();bonus_reroll.add_child(bonus_reroll_mark)
+	bonus_steps = ChoiceMarks.ChoiceSteps.new();panel.add_child(bonus_steps)
+	bonus_card_focus = ChoiceMarks.CardFocus.new();panel.add_child(bonus_card_focus)
+	if not get_viewport().gui_focus_changed.is_connected(_bonus_focus_changed): get_viewport().gui_focus_changed.connect(_bonus_focus_changed)
 
 func _show_bonuses() -> void:
 	if choosing_faction or pending_slot >= 0 or model.phase == "bonus" or summary_open: return
@@ -3802,10 +3814,36 @@ func _reroll_bonus() -> void:
 func _choose_bonus(index: int) -> void:
 	if model.phase != "bonus" or index < 0 or index >= model.bonus_offer.size(): return
 	if bonus_detail_index >= 0 and bonus_detail_index != index: return
+	var from_choice: bool = get_viewport().gui_get_focus_owner() in bonus_buttons
+	var ordinary: bool = not model.heroic_choice
+	var max_before: int = model.max_hp
 	model.choose_bonus(model.bonus_offer[index])
+	pending_max_change += model.max_hp-max_before
 	bonus_detail_index = -1
 	_update_interface()
 	map_view.queue_redraw()
+	# Passage au choix héroïque (v0.306, maquette 76ee96d3) : depuis un bouton de choix, le focus va au détail de la première nouvelle carte.
+	if from_choice and ordinary and model.heroic_choice and bonus_detail_buttons[0].is_visible_in_tree(): bonus_detail_buttons[0].grab_focus()
+	# Maximum de PV (v0.306, maquette a6f23fc6) : signal au retour visible sur le plateau, après le dernier panneau de choix.
+	if model.phase != "bonus":
+		if pending_max_change != 0: max_health_badge.start(pending_max_change,hp_label,counter_captions[0])
+		pending_max_change = 0
+
+## Carte active au clavier (v0.306, maquette 699b8b91) : deux coins sur la carte visible dont « Choisir ce bonus » ou « Voir les détails » a le focus,
+## dans les offres comme dans les bonus acquis ; rien pour la relance, le retour, la fermeture ni dans la fiche.
+func _refresh_card_focus() -> void:
+	if bonus_card_focus == null: return
+	var owner: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	var slot: int = -1
+	if owner != null and bonus_panel.visible: # dans une fiche, les cartes et leurs boutons sont masqués
+		slot = bonus_buttons.find(owner)
+		if slot < 0: slot = bonus_detail_buttons.find(owner)
+		if slot >= 0 and not bonus_cards[slot].is_visible_in_tree(): slot = -1
+	if slot < 0: bonus_card_focus.visible = false
+	else: bonus_card_focus.frame(bonus_cards[slot])
+
+func _bonus_focus_changed(_control: Control) -> void:
+	_refresh_card_focus()
 
 ## Espace insécable avant « % » : le signe ne passe jamais seul à la ligne (v0.291).
 static func _tie_percent(text: String) -> String:
@@ -3841,7 +3879,7 @@ func _update_bonus_panel() -> void:
 	bonus_body.position.y = 95 if choosing or detailed else 144
 	bonus_body.size.y = 610 if choosing or detailed else 512
 	bonus_title.text = Model.Campaign.BONUSES[entries[bonus_detail_index]].name if detailed else ("Choisissez un bonus héroïque" if model.heroic_choice else "Choisissez un bonus") if choosing else "Vos bonus de partie"
-	bonus_subtitle.text = "" if detailed else "Vague %d terminée · Prenez votre temps. Après le choix : 30 s de préparation." % model.wave if choosing else "Aucun bonus acquis." if entries.is_empty() else "Actifs jusqu’à la fin de cette partie."
+	bonus_subtitle.text = "" if detailed else (ChoiceMarks.PAIRED_SUBTITLE if not model.heroic_choice and model.paired_bonus_choice() else "Vague %d terminée · Prenez votre temps. Après le choix : 30 s de préparation.") % model.wave if choosing else "Aucun bonus acquis." if entries.is_empty() else "Actifs jusqu’à la fin de cette partie."
 	# Le choix suspend le combat ; recalculer uniquement si une donnée d’aperçu change.
 	var impact_key: String = JSON.stringify([model.faction,model.wave,model.bonus_offer,model.bonuses,model.defenders,model.gold,model.fortress_hp,model.max_hp,model.synergies_enabled]) if choosing else ""
 	# Quatre bonus acquis : cartes plus étroites pour tenir sur une ligne ; cinq ou six (Héroïque, v0.261) : deux rangées de trois ;
@@ -3970,8 +4008,16 @@ func _update_bonus_panel() -> void:
 	var rerolls: int = model.rerolls_available()
 	bonus_reroll.visible = choosing and not detailed and model.rules_v232 and model.rules_v233
 	bonus_reroll.disabled = rerolls <= 0
-	bonus_reroll.text = "Relancer les offres · gratuit" if rerolls > 0 else "Relance déjà utilisée"
-	bonus_reroll.tooltip_text = "Remplace les trois offres par trois autres. Une relance gratuite par partie." if rerolls > 0 else "La relance gratuite de cette partie a déjà servi."
+	# Relance (v0.306, maquette c482e5ce) : libellé court, flèche et réserve de la partie ; même infobulle pour les offres ordinaires et héroïques.
+	bonus_reroll.text = ChoiceMarks.REROLL_READY if rerolls > 0 else ChoiceMarks.REROLL_USED
+	bonus_reroll.tooltip_text = ChoiceMarks.REROLL_TOOLTIP if rerolls > 0 else ChoiceMarks.REROLL_USED_TOOLTIP
+	bonus_reroll_mark.show_left(rerolls)
+	# Deux choix (v0.306, maquette f2877db1) : progression à côté du titre, dans la liste des offres seulement.
+	bonus_steps.visible = choosing and not detailed and model.paired_bonus_choice()
+	if bonus_steps.visible:
+		bonus_steps.position = ChoiceMarks.steps_position(bonus_title)
+		bonus_steps.show_step(model.heroic_choice)
+	_refresh_card_focus()
 
 ## Bonus qui changent les statistiques de défenseurs : leurs bénéficiaires se montrent par des portraits (v0.292).
 func _bonus_concerns_units(code: int) -> bool:

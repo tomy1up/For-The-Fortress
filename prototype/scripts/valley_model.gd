@@ -267,6 +267,13 @@ func heroic_waves() -> Array[int]:
 	if not heroic_offer_waves.is_empty(): return heroic_offer_waves
 	return Campaign.heroic_offer_waves(heroic_bonus_chapter,rules_v264)
 
+## Choix de bonus en deux temps (v0.306, repère de la maquette f2877db1) : vrai pendant le second choix, et pendant le choix ordinaire d'une vague
+## qui ouvre un choix héroïque s'il reste au moins une carte héroïque à tirer. Lecture seule : aucun tirage.
+func paired_bonus_choice() -> bool:
+	if phase != "bonus": return false
+	if heroic_choice: return true
+	return rules_v261 and heroic_bonus_chapter > 0 and wave in heroic_waves() and not _heroic_candidates([],[]).is_empty()
+
 func hv(key: String) -> Variant:
 	return (HEROIC_VALUES if rules_v261 else HEROIC_VALUES_V260)[key]
 
