@@ -137,6 +137,15 @@ func verify_affixes() -> void:
 			var s = game(number,0,-1,heroic == 1);s._update_interface()
 			var expected: Array[String] = []
 			for id in [affix,recalled]: if not id.is_empty(): expected.append(id)
+			if not recalled.is_empty(): # un cadre par affixe quand un rappel est prévu (v0.312, maquette f55e3c03) : la ligne et ses pictogrammes sont cachés
+				var cards: Array = s.affix_cards.get_children() if s.affix_cards != null else []
+				check(cards.size() == expected.size() and not s.affix_label.visible and s.affix_icons.all(func(icon): return not icon.visible),"Mission %d : un cadre par affixe" % number)
+				for index in range(mini(cards.size(),expected.size())):
+					check(cards[index].get_child(0).texture == Portraits.affix(expected[index]),"Mission %d : pictogramme de %s" % [number,expected[index]])
+					for label in s.map_view.entry_label_layouts(): check(not cards[index].get_global_rect().intersects(label.area),"Mission %d : le cadre de l'affixe ne touche pas %s" % [number,str(label.number)])
+				if not cards.is_empty(): check(cards[-1].get_global_rect().end.x <= 560.0,"Mission %d : les cadres tiennent dans l'en-tête" % number)
+				s.free()
+				continue
 			for index in range(2):
 				check(s.affix_icons[index].visible == (index < expected.size()),"Mission %d : un pictogramme par affixe" % number)
 				if index < expected.size(): check(s.affix_icons[index].texture == Portraits.affix(expected[index]),"Mission %d : pictogramme de %s" % [number,expected[index]])
@@ -147,9 +156,9 @@ func verify_affixes() -> void:
 				for label in s.map_view.entry_label_layouts(): check(not Rect2(s.affix_label.global_position,Vector2(font.get_string_size(s.affix_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x,20)).intersects(label.area),"Mission %d : la ligne de l'affixe ne touche pas %s" % [number,str(label.number)])
 			s.free()
 	var plain = game(124,0,-1,true);plain._update_interface()
-	check(plain.affix_icons[1].visible and plain.affix_icons[1].modulate.a == 1.0,"Affixe rappelé actif : pictogramme net")
+	check(plain.affix_cards.get_child_count() == 2 and plain.affix_cards.get_child(1).get_child(0).modulate.a == 1.0,"Affixe rappelé actif : pictogramme net")
 	plain.model.bonuses.append(Model.H_SEAL);plain._update_interface()
-	check(plain.model.active_recalled_affix().is_empty() and plain.affix_icons[1].modulate.a < 1.0 and plain.affix_icons[0].modulate.a == 1.0,"Sceau des anciens : seul le rappel s'estompe")
+	check(plain.model.active_recalled_affix().is_empty() and plain.affix_cards.get_child(1).get_child(0).modulate.a < 1.0 and plain.affix_cards.get_child(0).get_child(0).modulate.a == 1.0,"Sceau des anciens : seul le rappel s'estompe")
 	plain.free()
 
 # ---------------------------------------------------------------- bonus

@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-07 — v0.312 : écran de mission branché (cadres d'affixe, totaux, maillon de la mission 192) (ouvert)
+- **Branché** : tes trois maquettes (affixe et rappel `f55e3c03`, totaux de fin de mission `af76d045`, repli du maillon `ebd7c40f`), dans le nouveau `mission_marks.gd`, `_refresh_affix_cards` et `_refresh_mission_totals` (`main.gd`) et `_link_fallback` (`valley_view.gd`). Fiche : `design/Mission_cadres_totaux_maillon_v0312.md`.
+- **Comparaison à tes images** : tes trois ateliers rejoués avec le jeu branché, dans les deux factions : les 23 images sont identiques au pixel près à tes maquettes rejouées sur la v0.311 (seul le numéro de version change). Par rapport à tes images « après » de la v0.295, 17 sont identiques à l'écran entier ; les 6 autres (totaux) le sont sur la ligne des totaux, leurs écarts venant de la fiche du défenseur et du bilan, changés depuis.
+- **Ton relevé du maillon retrouvé** : 13 248 maillons, seuls les deux cas de la mission 192 changent ; le test le refait à chaque régression.
+- **Hors maquette, à regarder** (habillage de prototype à confirmer) : le panneau du boss commence à x = 460, à la hauteur des cadres. En Héroïque, missions 141 à 160 sous le Sceau des anciens, le cadre du rappel finirait sous ce panneau (x = 460 à 468) : il garde son sceau sans « Scellé » (planche `design/essais/mission_v0312/Affixes_panneau_boss.png`). Une maquette suffit si tu veux un autre rendu.
+- **Captures** : sur 1 049 captures du paquet, 6 montrent ta ligne des totaux (victoire, forteresse détruite et défaite du souverain, deux factions) ; aucune ne montre de rappel héroïque ni le maillon déplacé de la mission 192 (comparés par tes ateliers rejoués, ci-dessus) ; 4 autres changent par des variations d'animation déjà connues ; la régression visuelle montre tes cadres dans l'en-tête de la mission 171 Héroïque ; planches dans `design/essais/mission_v0312/`.
+
 ### 2026-12-07 — v0.311 : prévision branchée (capacités des biomes, chronologie, survol croisé) (ouvert)
 - **Branché** : tes trois maquettes (capacités des biomes `28e99ec5`, chronologie `fa26ce63`, survol croisé `6c76c7ec`), dans le nouveau `forecast_marks.gd` et `_update_wave_forecast`. Fiche : `design/Prevision_capacites_chronologie_survol_v0311.md`.
 - **Comparaison à tes images** : tes trois ateliers rejoués avec le jeu branché, dans les deux factions, les repères des deux autres maquettes masqués : les 42 prévisions sont identiques au pixel près à tes images « après » (panneau entier ; plateau éclairé compris pour le survol, où seul le numéro de version change à l'écran).

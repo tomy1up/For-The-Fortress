@@ -70,7 +70,8 @@ func run_checks() -> void:
 				m.combat_affix = affix.duplicate(true);m.recalled_affix = recalled
 				m.bonuses.assign([Model.H_SEAL] if not recalled.is_empty() else [])
 				scene._update_interface()
-				check(width.call(scene.affix_label.text,13) <= room,"Ligne d'affixe cachée par le panneau du boss, mission %d : %s" % [number,scene.affix_label.text])
+				if scene.affix_cards != null: check(scene.affix_cards.get_children().all(func(card: Control) -> bool: return card.get_global_rect().end.x <= scene.boss_panel.position.x-8),"Cadres d'affixe cachés par le panneau du boss, mission %d : %s" % [number,scene.affix_label.text]) # v0.312
+				else: check(width.call(scene.affix_label.text,13) <= room,"Ligne d'affixe cachée par le panneau du boss, mission %d : %s" % [number,scene.affix_label.text])
 		check(seen.size() > 11,"Affixes et rappels parcourus : %d" % seen.size())
 		scene.free()
 	print("BOSS_STATUS_TESTS checks=%d failures=%d" % [checks,failures])

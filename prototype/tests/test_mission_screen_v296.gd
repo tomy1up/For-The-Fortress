@@ -388,7 +388,7 @@ func verify_links() -> void:
 	check(View.LINK_SHIFTS.size() == 20 and View.LINK_SPOT == Vector2(18,12) and View.LINK_VISIBLE_RUN == 12 and View.LINK_NEAR == 2.0,"Vingt places de maillon de 18 × 12 px")
 	var line: Array = View.link_line(Vector2(100,100),Vector2(132,100))
 	check(line[0].is_equal_approx(Vector2(126,100)) and line[1].is_equal_approx(Vector2(123,100)),"Trait du bord du losange au bord du maillon")
-	var eligible: int = 0;var fragile: int = 0;var blind: int = 0;var found: int = 0;var stuck: Array = []
+	var eligible: int = 0;var fragile: int = 0;var blind: int = 0;var found: int = 0;var stuck: Array = [];var fallback: Array = []
 	for number in range(1,201):
 		if number%25 == 0: await breathe()
 		var m := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(number).map_id)))
@@ -417,9 +417,10 @@ func verify_links() -> void:
 							continue
 						fragile += 1;blind += int(best == 0)
 						var choices: Array = View.LINK_SHIFTS.filter(func(offset: Vector2) -> bool: return link_spot_free(view,obstacles,board,placed,center,other,offset))
-						if spot == center:
-							stuck.append([number,faction,slot,other,unit])
-							check(choices.is_empty(),tag+", case %d : maillon laissé au centre faute de place" % (other+1))
+						if spot == center or spot-center == View.LINK_FALLBACK:
+							# Sans place parmi les vingt essais : place de repli (v0.312, maquette ebd7c40f), sinon le centre.
+							(fallback if spot != center else stuck).append([number,faction,slot,other,unit])
+							check(choices.is_empty(),tag+", case %d : maillon sans place parmi les vingt essais" % (other+1))
 							continue
 						found += 1
 						check(not choices.is_empty() and spot-center == choices[0],tag+", case %d : première place libre" % (other+1))
@@ -427,7 +428,7 @@ func verify_links() -> void:
 		view.free()
 	check(eligible == LINK_ELIGIBLE and fragile == LINK_FRAGILE and blind == LINK_BLIND,"Maillons : %d repères, %d contours fragiles, %d sans point visible" % [eligible,fragile,blind])
 	check(found == LINK_FOUND,"Maillons : %d places trouvées, comme la maquette" % found)
-	check(stuck == [[192,0,2,5,0],[192,0,2,5,2]],"Maillons sans place : %s" % str(stuck))
+	check(fallback == [[192,0,2,5,0],[192,0,2,5,2]] and stuck.is_empty(),"Maillons sans place parmi les vingt essais, sur la place de repli : %s ; restés au centre : %s" % [str(fallback),str(stuck)])
 
 func verify_source() -> void:
 	var view: String = FileAccess.get_file_as_string("res://scripts/valley_view.gd").replace("\r\n","\n")

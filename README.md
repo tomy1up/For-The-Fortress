@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.312**. Écran de mission : affixe du biome et rappel héroïque en deux cadres (rappel scellé marqué d'un sceau), totaux de la mission sous le plateau après le combat et maillon de synergie dégagé en mission 192 ; règles inchangées. [Notes](design/essais/v0312_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.312).
+
 **Prototype v0.311**. Prévision de vague : repères des capacités des attaquants des biomes, chronologie des apparitions de chaque groupe et survol croisé entre les puces d'entrée et le plateau ; règles inchangées. [Notes](design/essais/v0311_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.311).
 
 **Prototype v0.310**. Fiche d'inspection des attaquants des biomes : Braises du Golem, or que le Crabe peut voler, charge du Bouquetin avec son seuil sur la jauge, rafale du Scorpion et Taupe sous terre ; règles inchangées. [Notes](design/essais/v0310_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.310).

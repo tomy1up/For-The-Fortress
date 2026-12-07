@@ -1663,6 +1663,10 @@ const LINK_SPOT := Vector2(18,12)
 const LINK_SIDE_SAMPLES := 30 # un point par pixel environ sur chaque côté du losange
 const LINK_VISIBLE_RUN := 12 # points visibles consécutifs qui suffisent à lire le liseré
 const LINK_NEAR := 2.0 # longueur du trait vérifiée libre au bord du maillon (relevé : 250 places sur 252 cas, comme la maquette)
+## Place de repli (v0.312, maquette ebd7c40f de Codex) : essayée seulement pour un maillon resté au centre faute de place après les vingt essais.
+## Mêmes contrôles, contre tous les autres maillons, trait orienté vers le maillon et dégagé sur ses 6 px près du maillon (deux cas sur 13 248, en mission 192).
+const LINK_FALLBACK := Vector2(-52,0)
+const LINK_FALLBACK_NEAR := 6.0
 
 ## Trait d'un maillon décalé : du bord du losange au bord de l'ellipse du maillon.
 static func link_line(center: Vector2, spot: Vector2) -> Array:
@@ -1693,7 +1697,7 @@ func _board_outline() -> PackedVector2Array:
 
 ## Centre du maillon de chaque case compatible. Il quitte la case quand son centre est caché et qu'aucun côté du losange ne garde douze points visibles d'affilée :
 ## première place de `LINK_SHIFTS` dont la réserve tient sur le plateau sans toucher d'autre losange, de défenseur, de maillon déjà déplacé ni la forteresse,
-## et dont le trait reste libre près du maillon. Sans place, le maillon reste au centre. Les positions ne dépendent que des rectangles de repos : elles ne bougent pas avec les poses.
+## et dont le trait reste libre près du maillon. Sans place, il essaie la place de repli (v0.312), puis reste au centre. Les positions ne dépendent que des rectangles de repos : elles ne bougent pas avec les poses.
 func open_link_spots(open_slots: Array) -> Dictionary:
 	var spots: Dictionary = {}
 	if open_slots.is_empty(): return spots
@@ -1715,7 +1719,26 @@ func open_link_spots(open_slots: Array) -> Dictionary:
 			if range(int(LINK_NEAR)+1).any(func(step: int) -> bool: return link_hidden(line[1].move_toward(line[0],minf(float(step),length)),obstacles)): continue
 			spots[slot] = spot;placed.append(box)
 			break
+	_link_fallback(spots,open_slots,obstacles,board)
 	return spots
+
+## Second passage (v0.312) : un maillon caché resté au centre essaie la place de repli `LINK_FALLBACK`.
+func _link_fallback(spots: Dictionary, open_slots: Array, obstacles: Dictionary, board: PackedVector2Array) -> void:
+	for slot in open_slots:
+		var center: Vector2 = project(_map_slots()[slot])
+		if spots[slot] != center or not link_hidden(center,obstacles): continue
+		var diamond: PackedVector2Array = slot_diamond(center)
+		if range(4).any(func(side: int) -> bool: return longest_visible_run(diamond[side],diamond[(side+1)%4],obstacles) >= LINK_VISIBLE_RUN): continue
+		var spot: Vector2 = center+LINK_FALLBACK;var box := Rect2(spot-LINK_SPOT*0.5,LINK_SPOT)
+		if not Array(box_polygon(box)).all(func(corner: Vector2) -> bool: return Geometry2D.is_point_in_polygon(corner,board)): continue
+		if range(obstacles.diamonds.size()).any(func(other: int) -> bool: return other != slot and box_touches_shape(box,obstacles.diamonds[other])): continue
+		if obstacles.bodies.any(func(body: Rect2) -> bool: return body.intersects(box)): continue
+		if FORTRESS_OUTLINE.any(func(shape: Array) -> bool: return box_touches_shape(Rect2(box.position-obstacles.castle,box.size),PackedVector2Array(shape))): continue
+		if spots.keys().any(func(other: int) -> bool: return other != slot and Rect2(spots[other]-LINK_SPOT*0.5,LINK_SPOT).intersects(box)): continue
+		var line: Array = link_line(center,spot)
+		if (line[1]-line[0]).dot(spot-center) <= 0.0: continue
+		if range(int(LINK_FALLBACK_NEAR)+1).any(func(step: int) -> bool: return link_hidden(line[1].move_toward(line[0],float(step)),obstacles)): continue
+		spots[slot] = spot
 
 ## Lien de synergie (v0.280, dessin de Codex validé) : filet sombre sous un trait plein (actif) ou en tirets (prévu), losange au milieu, disque cerclé chez le partenaire.
 func _draw_synergy_link(start: Vector2, finish: Vector2, color: Color, planned: bool) -> void:

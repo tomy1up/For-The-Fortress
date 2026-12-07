@@ -48,6 +48,7 @@ const GateCues = preload("res://scripts/gate_cues.gd")
 const InspectionMarks = preload("res://scripts/inspection_marks.gd")
 const MenuMarks = preload("res://scripts/menu_marks.gd")
 const ForecastMarks = preload("res://scripts/forecast_marks.gd")
+const MissionMarks = preload("res://scripts/mission_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
 var wave_notice_remaining: float = 0.0
@@ -330,6 +331,10 @@ var forecast_key: String = ""
 var forecast_abilities: Array = [] # capacités des attaquants des biomes, une par ligne (v0.311)
 var forecast_tracks: Array = [] # pistes d'apparition, une par ligne (v0.311)
 var forecast_scale: Label # échelle commune des pistes (v0.311)
+var affix_cards: Control # affixe du biome et rappel en deux cadres (v0.312)
+var affix_cards_key: String = ""
+var mission_totals: Control # totaux de la mission sous le plateau (v0.312)
+var mission_totals_key: String = ""
 var breach_remaining: float = 0.0
 var boss_panel: Panel
 var boss_name: Label
@@ -2211,6 +2216,35 @@ func _refresh_affix_icons() -> void:
 		affix_icons[index].modulate.a = 0.4 if affix_icons[index].visible and ids[index] == str(model.recalled_affix.get("id","")) and model.active_recalled_affix().is_empty() else 1.0
 	affix_label.position.x = 34.0+24.0*(ids.size() if affix_label.visible else 0)
 
+## Affixe du biome et rappel héroïque en deux cadres (v0.312, maquette f55e3c03 de Codex) : dès qu'un rappel est prévu, ils remplacent la ligne
+## et ses pictogrammes (la ligne garde son texte et son infobulle pour les relevés). Reconstruits quand un affixe ou le Sceau des anciens change.
+func _refresh_affix_cards() -> void:
+	var key: String = MissionMarks.affix_key(model) if affix_label.visible else ""
+	if key != affix_cards_key:
+		if affix_cards != null:
+			affix_cards.get_parent().remove_child(affix_cards)
+			affix_cards.queue_free()
+			affix_cards = null
+		affix_cards_key = key
+		if not key.is_empty():
+			affix_cards = MissionMarks.affix_cards(affix_label.get_parent(),model,boss_panel.position.x-MissionMarks.AFFIX_CLEARANCE)
+			affix_label.get_parent().move_child(affix_cards,affix_label.get_index()+1) # même plan que la ligne remplacée
+	if affix_cards != null: affix_label.hide()
+
+## Totaux de la mission sous le plateau (v0.312, maquette af76d045 de Codex) : après une victoire ou une défaite, bilan fermé, ils remplacent
+## le texte de la ligne d'aide, qui garde son infobulle des synergies. Reconstruits quand un total change.
+func _refresh_mission_totals() -> void:
+	var shown: bool = model.phase in ["victory","defeat"] and not summary_open
+	var key: String = JSON.stringify(MissionMarks.totals(model)) if shown else ""
+	if key != mission_totals_key:
+		if mission_totals != null:
+			hint_label.remove_child(mission_totals)
+			mission_totals.queue_free()
+			mission_totals = null
+		mission_totals_key = key
+		if shown: mission_totals = MissionMarks.mission_totals(hint_label,MissionMarks.totals(model))
+	if shown: hint_label.text = ""
+
 func _refresh_loadout_label() -> void:
 	var key: String = JSON.stringify([model.faction,model.meta_ranks])
 	if key != loadout_key:
@@ -3465,6 +3499,7 @@ func _update_interface() -> void:
 			affix_label.text += " (scellé)"
 			affix_label.tooltip_text += "\nSceau des anciens : cet affixe rappelé n'a plus d'effet."
 	affix_label.visible = not choosing_faction and not (model.combat_affix.is_empty() and model.recalled_affix.is_empty())
+	_refresh_affix_cards()
 	_refresh_affix_icons()
 	_refresh_loadout_label()
 	_refresh_home_progress()
@@ -3653,6 +3688,7 @@ func _update_interface() -> void:
 		hint_label.tooltip_text = ""
 	if model.phase in ["victory","defeat"]:
 		hint_label.text = "%d éliminés · %d passés · %d or gagnés · Survolez pour les synergies" % [model.total_killed,model.total_escaped,model.total_income] if occupied else "%d éliminés · %d passés · %d or gagnés au combat." % [model.total_killed,model.total_escaped,model.total_income]
+	_refresh_mission_totals()
 	_refresh_purchase_preview()
 	_refresh_upgrade_preview()
 	_update_enemy_inspector()
