@@ -2375,14 +2375,15 @@ func _update_enemy_inspector() -> void:
 		for curse in model.curses:
 			if curse.enemy_id == id: cursed = true; break
 		# Statuts en cadres (v0.309, maquettes de Codex b3ad0fbd, b5f5a18b, 7055ce9e, 3a40a7e1, d100ac1f et 7ae98509) : traits du champion, bouclier, relève,
-		# Gardienne et Gueule-de-Vase ; les autres ennemis gardent la ligne écrite (origine, malédiction). Effets temporaires sur une rangée à part.
+		# Gardienne et Gueule-de-Vase ; capacités des attaquants des biomes (v0.310, maquettes 28ae5a90, dc8f7e35, 76a5b2d8, b07ccb1c et 56681708), avec le seuil
+		# de charge du Bouquetin sur la jauge ; les autres ennemis gardent la ligne écrite (origine, malédiction). Effets temporaires sur une rangée à part.
 		var marks: Dictionary = InspectionMarks.status(model,enemy,map_view.inspected_protection_links(),map_view._shield_ratio(enemy))
 		var written: bool = marks.family.is_empty()
 		enemy_status.text = InspectionMarks.origin(model,enemy)+(" · Malédiction active" if cursed else "") if written else InspectionMarks.summary(marks)
 		enemy_status.visible = written
 		enemy_status.add_theme_color_override("font_color",Color("d3afe4") if cursed else Color("aabbb0"))
 		inspection_sheet.position = enemy_status.position
-		enemy_inspector.size.y = inspection_sheet.refresh(marks,InspectionMarks.effects(model,map_view,enemy),enemy_inspector.size.y,enemy_inspector.size.x)
+		enemy_inspector.size.y = inspection_sheet.refresh(marks,InspectionMarks.effects(model,map_view,enemy),enemy_inspector.size.y,enemy_inspector.size.x,Rect2(enemy_health_bar.position,enemy_health_bar.size))
 		return
 
 func _build_faction_selector(screen: Control) -> void:

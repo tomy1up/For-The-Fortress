@@ -1,7 +1,9 @@
 extends RefCounted
 ## Statuts de la fiche d'inspection (v0.309), repris des maquettes de Codex acceptées pour le prototype par le porteur le 4 décembre 2026 :
 ## traits des champions (b3ad0fbd), protection de la Gardienne (b5f5a18b), régénération de Gueule-de-Vase (7055ce9e), relève (3a40a7e1),
-## bouclier restant (d100ac1f) et effets temporaires (7ae98509). Rendu seulement : la fiche lit l'ennemi inspecté sans le modifier.
+## bouclier restant (d100ac1f) et effets temporaires (7ae98509). Attaquants des biomes (v0.310, maquettes acceptées le 5 décembre 2026) : Braises du Golem
+## (28ae5a90), vol d'or du Crabe (dc8f7e35), charge du Bouquetin (76a5b2d8), rafale du Scorpion (b07ccb1c) et enfouissement de la Taupe (56681708).
+## Rendu seulement : la fiche lit l'ennemi inspecté sans le modifier.
 const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
 const Portraits = preload("res://scripts/portraits.gd")
@@ -20,9 +22,22 @@ const FAMILIES: Dictionary = {
 	"revival":{"height":22.0,"gap":4.0,"pitch":26.0},
 	"shield":{"height":24.0,"gap":5.0,"pitch":28.0},
 	"effects":{"height":22.0,"gap":5.0,"pitch":26.0},
+	"attacker":{"height":22.0,"gap":5.0,"pitch":26.0},
 }
 ## Gueule-de-Vase : fond, bord et texte de chaque état.
 const DROWNED_TONES: Dictionary = {"dry":["1b2926","406255","c4d2c8"],"heal":["18362a","507b56","d4edba"],"water":["192f34","4b6873","c3e2e4"],"curse":["28273a","646280","d3afe4"]}
+## Attaquants des biomes : fond, bord et texte de chaque état (v0.310).
+const ATTACKER_TONES: Dictionary = {
+	"ember":["362b1e","936d46","f1d29e"],
+	"idle":["282b27","506457","c6d6c6"],
+	"ready":["222d26","647252","e9dfba"],
+	"boost":["392d1e","9d7542","f6d69d"],
+	"surface":["1b2926","406255","c4d2c8"],
+	"burrowed":["282738","676382","e0d5f1"],
+	"curse":["28273a","646280","d3afe4"],
+}
+const EMBER_TILE: Array[String] = ["252a24","6c563f"] # vignette de la Braise du Golem
+const TICK_TINTS: Array[String] = ["142820","e9cf95"] # seuil de charge du Bouquetin : soutien sombre, trait clair
 const EFFECT_WORDS: Dictionary = {"slow":"Ralenti","mark":"Marqué","loot":"Pillage","volatile":"Volatile"}
 const EFFECT_CLOCKS: Dictionary = {"slow":"slow_until","mark":"marked_until","loot":"loot_until","volatile":"volatile_until"}
 const GUARD_TIPS: Dictionary = {
@@ -34,7 +49,8 @@ const GUARD_TIPS: Dictionary = {
 const CURSE_TIP := "Malédiction active."
 
 ## Statuts de l'ennemi inspecté : famille de la maquette qui s'applique et cadres dans l'ordre. Priorité : bouclier, relève, traits du champion,
-## protection de la Gardienne, régénération de Gueule-de-Vase. Famille vide : la ligne écrite d'avant reste (origine, malédiction).
+## protection de la Gardienne, régénération de Gueule-de-Vase, capacité d'un attaquant des biomes. Famille vide : la ligne écrite d'avant reste (origine, malédiction).
+## Bouquetin avant sa charge : `tick` donne la part des PV où la jauge reçoit le trait du seuil.
 static func status(model, enemy: Dictionary, links: Array, shield_ratio: float) -> Dictionary:
 	var id: int = int(enemy.id)
 	var cursed: bool = model.curses.any(func(curse: Dictionary) -> bool: return int(curse.enemy_id) == id)
@@ -54,7 +70,7 @@ static func status(model, enemy: Dictionary, links: Array, shield_ratio: float) 
 		for id_trait in traits:
 			if id_trait != "shield": cards.append(trait_card(enemy,id_trait,native))
 		if not champion: # statuts propres de l'ennemi, ou son origine
-			var specials: Array = guard_cards(enemy,links)+drowned_cards(model,enemy)
+			var specials: Array = guard_cards(enemy,links)+drowned_cards(model,enemy)+attacker_cards(model,enemy).filter(func(entry: Dictionary) -> bool: return not str(entry.icon).begins_with("portrait:"))
 			if specials.is_empty() and not native: specials.append(card(origin(model,enemy),"",ORIGIN_TINT))
 			for special in specials: cards.append(card(special.text,"",ORIGIN_TINT,special.tip))
 	elif "revenant" in traits:
@@ -69,8 +85,13 @@ static func status(model, enemy: Dictionary, links: Array, shield_ratio: float) 
 	elif int(enemy.type) == Model.Drowned.TYPE:
 		family = "drowned"
 		cards.append_array(drowned_cards(model,enemy))
-	if not family.is_empty() and cursed: cards.append(card("Maudite" if guard else "Maudit","curse",CURSE_TINT,CURSE_TIP,false,-1.0,"curse"))
-	return {"family":family,"cards":cards}
+	elif not attacker_cards(model,enemy).is_empty():
+		family = "attacker"
+		cards.append_array(attacker_cards(model,enemy))
+	if not family.is_empty() and cursed: cards.append(card("Maudite" if guard or int(enemy.type) == Model.Attackers.MOLE else "Maudit","curse",CURSE_TINT,CURSE_TIP,false,-1.0,"curse"))
+	var result: Dictionary = {"family":family,"cards":cards}
+	if int(enemy.type) == Model.Attackers.IBEX and not enemy.get("charged",false): result.tick = Model.Attackers.CHARGE_THRESHOLD
+	return result
 
 static func card(text: String, icon: String, tint: Color, tip: String = "", spent: bool = false, fill: float = -1.0, tone: String = "") -> Dictionary:
 	return {"text":text,"icon":icon,"tint":tint,"tip":tip,"spent":spent,"fill":fill,"tone":tone}
@@ -100,12 +121,37 @@ static func drowned_cards(model, enemy: Dictionary) -> Array:
 	if in_water: return [card("Dans l’eau · PV au max.","marsh",ORIGIN_TINT,"",false,-1.0,"water")]
 	return [card("Au sec · Soin inactif","marsh",ORIGIN_TINT,"",false,-1.0,"dry")]
 
+## Attaquants des biomes (v0.310) : Braises du Golem, vol possible du Crabe, charge du Bouquetin, rafale du Scorpion (seulement avec la Tempête de sable),
+## Taupe en surface ou sous terre. Un état sans effet en cours est atténué (`spent`).
+static func attacker_cards(model, enemy: Dictionary) -> Array:
+	var at: float = model.elapsed
+	var boosted: bool = enemy.has("boost_until") and float(enemy.boost_until) > at and float(enemy.get("boost_start",INF)) <= at
+	match int(enemy.type):
+		Model.Attackers.GOLEM:
+			return [card("%d Braises à l’élimination" % Model.Attackers.EMBERS,"explosion_mort_24",ORIGIN_TINT,"",false,-1.0,"ember"),card("","portrait:%d:%d" % [Model.Attackers.EMBER,model.faction],ORIGIN_TINT)]
+		Model.Attackers.CRAB:
+			var theft: int = mini(int(model.gold),Model.Attackers.CRAB_THEFT)
+			if theft <= 0: return [card("Aucun or à voler","or_16",ORIGIN_TINT,"",true,-1.0,"idle")]
+			return [card("−%d or si passage réussi" % theft,"or_16",ORIGIN_TINT,"",false,-1.0,"ember")]
+		Model.Attackers.IBEX:
+			if not enemy.get("charged",false): return [card("Charge sous %d %% de vie" % roundi(Model.Attackers.CHARGE_THRESHOLD*100.0),"si_rapides_16",ORIGIN_TINT,"",false,-1.0,"ready")]
+			if boosted: return [card("Charge · Vitesse +%d %%" % roundi(float(enemy.boost_rate)*100.0),"si_rapides_16",ORIGIN_TINT,"",false,-1.0,"boost")]
+			return [card("Charge utilisée","si_rapides_16",ORIGIN_TINT,"",true,-1.0,"idle")]
+		Model.Attackers.SCORPION:
+			if not model.storm_enabled(): return []
+			if boosted and model.storm_active_now(): return [card("Rafale · Vitesse ×%s" % number(1.0+float(enemy.boost_rate)),"affix:sandstorm",ORIGIN_TINT,"",false,-1.0,"boost")]
+			return [card("Vitesse normale","affix:sandstorm",ORIGIN_TINT,"",true,-1.0,"idle")]
+		Model.Attackers.MOLE:
+			if model.enemy_underground(enemy): return [card("Sous terre · À couvert","biome_mines_24",ORIGIN_TINT,"",false,-1.0,"burrowed")]
+			return [card("En surface","biome_mines_24",ORIGIN_TINT,"",true,-1.0,"surface")]
+	return []
+
 static func origin(model, enemy: Dictionary) -> String:
 	return Model.Enemies.origin_label(Model.Enemies.for_profile(enemy.type,model.faction).origin)
 
 ## Texte des cadres, dans l'ordre (ligne de statut lue par les captures de contrôle).
 static func summary(state: Dictionary) -> String:
-	return " · ".join(state.cards.map(func(entry: Dictionary) -> String: return entry.text))
+	return " · ".join(state.cards.map(func(entry: Dictionary) -> String: return entry.text).filter(func(text: String) -> bool: return not text.is_empty()))
 
 ## Effets temporaires visibles sur le plateau, avec les secondes de combat restantes arrondies à l'entier supérieur. Le ralentissement attend l'arrivée
 ## du projectile, comme son repère ; la marque, le pillage et la volatilité suivent les badges du plateau.
@@ -127,18 +173,22 @@ class Sheet extends Control:
 	var shown: String = ""
 	var extent: float = 0.0
 	var cards: Array[Panel] = []
+	var ticks: Array[ColorRect] = [] # seuil de charge du Bouquetin sur la jauge de vie (v0.310)
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		visible = false
 
-	## Pose les cadres de `state` et de `effects` ; rend la hauteur de la fiche (`base` sans cadre replié).
-	func refresh(state: Dictionary, effects: Array, base: float, width: float) -> float:
-		var key: String = var_to_str([state,effects,base,width,position])
+	## Pose les cadres de `state` et de `effects` ; rend la hauteur de la fiche (`base` sans cadre replié). `bar` : jauge de vie, dans la fiche.
+	func refresh(state: Dictionary, effects: Array, base: float, width: float, bar: Rect2 = Rect2()) -> float:
+		var key: String = var_to_str([state,effects,base,width,position,bar])
 		if key == shown: return extent
 		shown = key
 		for item in cards: item.free()
 		cards.clear()
+		for item in ticks: item.free()
+		ticks.clear()
+		if state.has("tick") and bar.size.x > 0.0: threshold(bar,float(state.tick))
 		var limit: float = width-position.x-RIGHT_MARGIN
 		var family: String = state.family
 		var height: float = base
@@ -163,6 +213,18 @@ class Sheet extends Control:
 			item.position = cursor
 			cursor.x += item.size.x+float(FAMILIES[family].gap)
 		return cursor.y
+
+	## Trait du seuil sur la jauge de vie (maquette 76a5b2d8) : 2 px clairs sur un soutien sombre qui déborde d'un pixel.
+	func threshold(bar: Rect2, share: float) -> void:
+		var limit: float = bar.position.x+roundf(bar.size.x*share)
+		for extra in [false,true]:
+			var part := ColorRect.new()
+			part.position = Vector2(limit-(1 if extra else 2),bar.position.y-(0 if extra else 1))-position
+			part.size = Vector2(2,bar.size.y) if extra else Vector2(4,bar.size.y+2)
+			part.color = Color(TICK_TINTS[int(extra)])
+			part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(part)
+			ticks.append(part)
 
 	func frame(tip: String, fill: Color, edge: Color) -> Panel:
 		var item := Panel.new()
@@ -244,6 +306,18 @@ class Sheet extends Control:
 				item = frame(entry.tip,Color("27302c") if spent else Color("222637"),Color("46584d") if spent else Color("4c6455").lerp(tint,0.42))
 				picture(item,Rect2(1,0,22,22) if texture is AtlasTexture else Rect2(4,3,16,16),texture,true,0.53 if spent else 1.0)
 				item.size = Vector2(29+measure(words(item,entry.text,Vector2(25,0),Vector2(0,22),Color("d4ded2") if spent else Color("ece4ef"))),22)
+			"attacker": # attaquants des biomes, maquettes 28ae5a90, dc8f7e35, 76a5b2d8, b07ccb1c et 56681708
+				if icon.begins_with("portrait:"): # vignette de la Braise
+					var parts: PackedStringArray = icon.split(":")
+					item = frame(entry.tip,Color(EMBER_TILE[0]),Color(EMBER_TILE[1]))
+					picture(item,Rect2(3,1,20,20),Portraits.enemy(int(parts[1]),int(parts[2])),false)
+					item.size = Vector2(26,22)
+				else:
+					var tone: Array = ATTACKER_TONES[entry.tone]
+					item = frame(entry.tip,Color(tone[0]),Color(tone[1]))
+					var art: Texture2D = texture if icon == "curse" else Portraits.affix(icon.trim_prefix("affix:")) if icon.begins_with("affix:") else Portraits.icon(icon)
+					picture(item,Rect2(5,3,16,16),art,false,0.62 if spent else 1.0)
+					item.size = Vector2(32+measure(words(item,entry.text,Vector2(25,0),Vector2(0,22),Color(tone[2]))),22)
 			_: # bouclier, maquette d100ac1f
 				item = frame(entry.tip,Color("27302c") if spent else Color("192e32"),Color("46584d") if spent else Color("49665d").lerp(tint,0.42))
 				if texture != null: picture(item,Rect2(1,1,22,22) if texture is AtlasTexture else Rect2(4,4,16,16),texture,true,0.53 if spent else 1.0)

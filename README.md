@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.310**. Fiche d'inspection des attaquants des biomes : Braises du Golem, or que le Crabe peut voler, charge du Bouquetin avec son seuil sur la jauge, rafale du Scorpion et Taupe sous terre ; règles inchangées. [Notes](design/essais/v0310_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.310).
+
 **Prototype v0.309**. Fiche d'inspection : statuts en cadres pour les traits des champions, la Gardienne, Gueule-de-Vase, la relève et le bouclier restant, et effets temporaires avec leurs secondes restantes ; règles inchangées. [Notes](design/essais/v0309_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.309).
 
 **Prototype v0.308**. Signaux près de la porte : passage bloqué par la Herse ou la Muraille vivante, Dernier souffle, place à l'écart des pastilles de vol, et protections restantes de la vague dans le panneau gauche ; règles inchangées. [Notes](design/essais/v0308_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.308).
