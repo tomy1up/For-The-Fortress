@@ -49,6 +49,7 @@ const InspectionMarks = preload("res://scripts/inspection_marks.gd")
 const MenuMarks = preload("res://scripts/menu_marks.gd")
 const ForecastMarks = preload("res://scripts/forecast_marks.gd")
 const MissionMarks = preload("res://scripts/mission_marks.gd")
+const OfferSheet = preload("res://scripts/offer_sheet.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
 var wave_notice_remaining: float = 0.0
@@ -162,8 +163,9 @@ var summary_boss_hp: Label
 var performance_presence_header: Control
 var performance_legend: Array[Control] = []
 var bonus_audiences: Array[Array] = [] # portraits des bénéficiaires, par carte
-var bonus_unit_portraits: Array[Array] = [] # portraits du détail, par carte
 var impact_slots: Array[int] = [] # défenseurs cités par le dernier détail de bonus calculé
+var impact_units: Array[Dictionary] = [] # mêmes défenseurs, avec leurs valeurs changées (fiche de l'offre, v0.313)
+var impact_preview: Dictionary = {} # aperçu du modèle lu par le dernier détail de bonus calculé
 var combat_numbers_button: Button
 var combat_numbers_visible: bool = false
 var fortress_bar: ProgressBar
@@ -238,6 +240,11 @@ var bonus_notes: Array[Label] = []
 var bonus_detail_buttons: Array[Button] = []
 var bonus_states: Array[Control] = [] # état des protections et du Dernier souffle acquis, au-dessus du bouton de détail (v0.305)
 var bonus_detail_state: Control # même état, à côté du titre de la fiche (v0.305)
+var bonus_detail_strip: Control # pictogrammes de l'offre, à côté du titre de sa fiche (v0.313)
+var bonus_paid_note: Label # « Achats déjà payés inchangés. », à droite du titre de l'aperçu des prix (v0.313)
+var bonus_sheets: Array = [null,null,null,null,null,null,null,null] # fiche de l'aperçu de chaque offre, ou null pour le texte (v0.313)
+var bonus_sheet_titles: Array[String] = ["","","","","","","",""] # titre propre de la zone d'aperçu (prix, or de combat)
+var bonus_sheet_notes: Array[bool] = [false,false,false,false,false,false,false,false] # rappel des achats déjà payés
 var bonus_card_focus: Node2D # deux coins sur la carte dont un bouton a le focus (v0.306)
 var bonus_reroll_mark: Node2D # flèche et réserve de la relance, sur son bouton (v0.306)
 var bonus_steps: Node2D # progression des deux choix d'une vague, à côté du titre (v0.306)
@@ -3864,15 +3871,15 @@ func _build_bonus_selector(screen: Control) -> void:
 		impact.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
 		scroll.add_child(impact)
 		bonus_impacts.append(impact)
-		var units: Array = []
-		for unit in range(6):
-			var portrait := Portraits.Portrait.new(Rect2(0,0,40,44));impact.add_child(portrait);portrait.hide();units.append(portrait)
-		bonus_unit_portraits.append(units)
 		bonus_buttons.append(_button(panel,"Choisir ce bonus",Rect2(x+18,532,292,48),_choose_bonus.bind(index)))
 	bonus_close = _button(panel,"Fermer · Échap",Rect2(442,408,196,36),_close_bonuses)
 	bonus_reroll = _button(panel,"Relancer les offres",Rect2(784,26,268,40),_reroll_bonus)
 	bonus_details_back = _button(panel,"Retour · Échap",Rect2(28,532,240,48),_close_bonus_details)
 	bonus_detail_state = BonusIcons.StateChip.new(true);panel.add_child(bonus_detail_state);bonus_detail_state.hide()
+	# Fiche d'une offre (v0.313, maquettes e7e3fd30 et 6abb1d1b de Codex) : sa bande de pictogrammes à côté du titre, le rappel des achats déjà payés.
+	bonus_detail_strip = BonusIcons.Strip.new();panel.add_child(bonus_detail_strip);bonus_detail_strip.hide()
+	bonus_paid_note = _label(panel,OfferSheet.PAID_NOTE,OfferSheet.PAID_NOTE_RECT.position,OfferSheet.PAID_NOTE_RECT.size,OfferSheet.PAID_NOTE_FONT,OfferSheet.PAID_NOTE_INK)
+	bonus_paid_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT;bonus_paid_note.hide()
 	# Choix des bonus (v0.306) : réserve de la relance sur son bouton, progression des deux choix, coins de la carte active (dessinés au-dessus des cartes).
 	bonus_reroll_mark = ChoiceMarks.RerollMark.new();bonus_reroll.add_child(bonus_reroll_mark)
 	bonus_steps = ChoiceMarks.ChoiceSteps.new();panel.add_child(bonus_steps)
@@ -4097,7 +4104,6 @@ func _update_bonus_panel() -> void:
 		bonus_descriptions[index].add_theme_font_size_override("font_size",18)
 		bonus_impact_titles[index].visible = selected_detail
 		bonus_impact_titles[index].position = Vector2(28,202)
-		bonus_impact_titles[index].text = "Avec votre défense actuelle" if choosing else "Bénéficiaires"
 		bonus_impact_scrollers[index].visible = selected_detail
 		var lowered: float = 40.0 if not choosing and not slots.is_empty() else 0.0 # place des portraits d'un bonus acquis
 		bonus_impact_scrollers[index].position = Vector2(28,240+lowered)
@@ -4131,11 +4137,20 @@ func _update_bonus_panel() -> void:
 					bonus_impacts[index].text = impact_text
 					bonus_impact_scrollers[index].scroll_vertical = 0
 					bonus_contexts[index] = context
-				_place_unit_portraits(index,impact_slots)
+				_set_offer_sheet(index,OfferSheet.build(impact_preview,impact_units,impact_text))
 				bonus_impact_keys[index] = impact_key
 			elif not choosing:
-				_place_unit_portraits(index,[])
+				_set_offer_sheet(index,{})
 				bonus_impacts[index].text = _tie_percent(card.scope+"\n\n"+("" if not slots.is_empty() else _bonus_audience_text(entries[index])+"\n")+card.note)
+		# Zone d'aperçu d'une offre : titre propre aux prix et à l'or de combat (v0.313).
+		bonus_impact_titles[index].text = (bonus_sheet_titles[index] if not bonus_sheet_titles[index].is_empty() else "Avec votre défense actuelle") if choosing else "Bénéficiaires"
+	# Fiche d'une offre (v0.313, maquettes e7e3fd30 et 6abb1d1b) : la bande de pictogrammes de sa carte à côté du titre ; au-dessus des prix, le rappel des achats déjà payés.
+	var offer_detail: bool = detailed and choosing
+	bonus_detail_strip.visible = offer_detail
+	if offer_detail:
+		bonus_detail_strip.show_bonus(str(Model.Campaign.BONUSES[entries[bonus_detail_index]].code),model.faction,true)
+		bonus_detail_strip.position = OfferSheet.strip_position(bonus_title)
+	bonus_paid_note.visible = offer_detail and bonus_sheet_notes[bonus_detail_index]
 	# Fiche d'un bonus acquis à repère : le même état, à 16 px après le titre (v0.305).
 	var detail_code: String = str(Model.Campaign.BONUSES[entries[bonus_detail_index]].code) if detailed and not choosing else ""
 	bonus_detail_state.visible = detail_code in BonusIcons.STATE_CODES
@@ -4186,30 +4201,17 @@ func _show_bonus_audience(index: int, slots: Array, at: Vector2, extent: Vector2
 		Portraits.show_unit(portrait,int(unit.type),int(unit.level),int(unit.get("branch",-1)))
 		portrait.tooltip_text = "%s · Niveau %d" % [Model.ROSTER[unit.type].name,unit.level]
 
-## Portraits devant les défenseurs cités par le détail d'un bonus : un par paragraphe, les derniers du texte.
-func _place_unit_portraits(index: int, slots: Array) -> void:
-	var label: Label = bonus_impacts[index]
-	label.get_theme_stylebox("normal").content_margin_left = 0.0 if slots.is_empty() else 52.0
-	var paragraphs: PackedStringArray = label.text.split("\n\n")
-	var line: int = 0
-	for rank in range(bonus_unit_portraits[index].size()): bonus_unit_portraits[index][rank].visible = rank < slots.size()
-	for number in range(paragraphs.size()):
-		var rank: int = number-(paragraphs.size()-slots.size())
-		if rank >= 0 and rank < bonus_unit_portraits[index].size():
-			var unit: Dictionary = model.defenders[slots[rank]]
-			var portrait = bonus_unit_portraits[index][rank]
-			portrait.set_meta("line",line)
-			Portraits.show_unit(portrait,int(unit.type),int(unit.level),int(unit.get("branch",-1)))
-		line += paragraphs[number].count("\n")+2
-	_align_unit_portraits(index)
-
-## Hauteur de chaque portrait : celle de la première ligne de son paragraphe (la police du détail change de taille avec l'écran).
-func _align_unit_portraits(index: int) -> void:
-	var label: Label = bonus_impacts[index]
-	var font: Font = label.get_theme_font("font")
-	var pitch: float = font.get_height(15)+label.get_theme_constant("line_spacing")
-	for portrait in bonus_unit_portraits[index]:
-		if portrait.visible: portrait.position = Vector2(2,pitch*float(portrait.get_meta("line",0)))
+## Fiche de l'aperçu d'une offre (v0.313) : elle remplace le texte quand elle existe ; l'ancienne est retirée.
+func _set_offer_sheet(index: int, built: Dictionary) -> void:
+	var sheet: Control = built.get("sheet")
+	if bonus_sheets[index] != null:
+		bonus_impact_scrollers[index].remove_child(bonus_sheets[index])
+		bonus_sheets[index].queue_free()
+	bonus_sheets[index] = sheet
+	bonus_sheet_titles[index] = str(built.get("title",""))
+	bonus_sheet_notes[index] = bool(built.get("note",false))
+	if sheet != null: bonus_impact_scrollers[index].add_child(sheet)
+	bonus_impacts[index].visible = sheet == null
 
 func _bonus_audience_text(code: int) -> String:
 	if code == 8: return "Effet immédiat."
@@ -4254,19 +4256,25 @@ func _bonus_card_content(code: int) -> Dictionary:
 		11: return {"effect":"Dégâts +20 %","scope":"Ours, unités lourdes, gardes d’élite et boss.","note":"Priorité des cibles inchangée."}
 	return {"effect":"","scope":"","note":""}
 
-## Lignes de changement de statistiques d'un défenseur pour un bonus (aperçu avant/après), vides s'il n'est pas concerné.
-func _bonus_unit_changes(code: int, unit: Dictionary) -> Array[String]:
-	var changes: Array[String] = []
+## Une valeur changée par un bonus : libellé, valeurs avant et après telles qu'affichées, et sens favorable (intervalle de tir : plus court).
+func _impact_change(label: String, before: float, after: float, lower_better: bool = false) -> Dictionary:
+	return {"label":label,"before":_number(before),"after":_number(after),"better":after < before if lower_better else after > before}
+
+## Changements de statistiques d'un défenseur pour un bonus (aperçu avant/après), vides s'il n'est pas concerné.
+func _bonus_unit_changes(code: int, unit: Dictionary) -> Array[Dictionary]:
+	var changes: Array[Dictionary] = []
 	var labels: Dictionary = {"damage":"Dégâts directs","secondary_damage":"Rebonds" if Model.family(unit.type) == 3 else "Explosion","curse_damage":"Malédiction","interval":"Intervalle (s)","range":"Portée","radius":"Distance de rebond" if Model.family(unit.type) == 3 else "Rayon d’explosion","secondary_cap":"Cibles secondaires","mark_bonus":"Marque","loot_bonus":"Pillage","volatile_damage":"Charge volatile","slow_seconds":"Ralentissement (s)"}
 	for field in labels:
 		if not unit.before.has(field) or not unit.after.has(field): continue
 		if not is_equal_approx(float(unit.before[field]),float(unit.after[field])):
-			changes.append("%s : %s → %s" % [labels[field],_number(float(unit.before[field])),_number(float(unit.after[field]))])
+			changes.append(_impact_change(labels[field],float(unit.before[field]),float(unit.after[field]),field == "interval"))
 	return changes
 
 func _bonus_impact_text(code: int) -> String:
 	impact_slots.clear()
+	impact_units.clear()
 	var preview: Dictionary = model.bonus_preview(code)
+	impact_preview = preview
 	if preview.is_empty(): return "Ce bonus est déjà actif."
 	if code == Model.B_MARKET:
 		var market: Array[String] = ["Prochains achats :"]
@@ -4308,20 +4316,25 @@ func _bonus_impact_text(code: int) -> String:
 	if code == 11: lines.append("Cibles uniquement : " + Model.Enemies.robust_names(model.faction) + ".")
 	var affected: int = 0
 	for unit in preview.units:
-		var changes: Array[String] = []
+		var changes: Array[Dictionary] = []
 		if code == 11:
 			for component in ["direct","secondary","curse"]:
 				if not is_equal_approx(unit.large_before[component],unit.large_after[component]):
-					changes.append("%s : %s → %s" % [{"direct":"Dégâts directs","secondary":"Rebonds" if Model.family(unit.type) == 3 else "Explosion","curse":"Malédiction"}[component],_number(unit.large_before[component]),_number(unit.large_after[component])])
+					changes.append(_impact_change({"direct":"Dégâts directs","secondary":"Rebonds" if Model.family(unit.type) == 3 else "Explosion","curse":"Malédiction"}[component],unit.large_before[component],unit.large_after[component]))
 		else:
 			changes = _bonus_unit_changes(code,unit)
-		var level: int = int(model.defenders[unit.slot].level)
+		var defender: Dictionary = model.defenders[unit.slot]
+		var level: int = int(defender.level)
 		var promoted: bool = int(unit.get("level_after",0)) > level
-		if promoted: changes.push_front("Niveau : %d → %d" % [level,unit.level_after])
+		if promoted: changes.push_front(_impact_change("Niveau",level,int(unit.level_after)))
 		if changes.is_empty(): continue
 		affected += 1
 		impact_slots.append(int(unit.slot))
-		lines.append("%s\n%s" % [Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name),"\n".join(changes)])
+		var name: String = Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name)
+		var shown: PackedStringArray = []
+		for change in changes: shown.append("%s : %s → %s" % [change.label,change.before,change.after])
+		impact_units.append({"slot":int(unit.slot),"type":int(defender.type),"level":level,"branch":int(defender.get("branch",-1)),"name":name,"changes":changes})
+		lines.append("%s\n%s" % [name,"\n".join(shown)])
 	if affected == 0:
 		if code >= Model.Campaign.LEGACY_BONUS_COUNT and Model.Campaign.BONUSES[code].audience in ["enemies","fortress","gold"]:
 			lines.append(Model.Campaign.BONUSES[code].description)

@@ -205,22 +205,18 @@ func verify_bonuses(faction: int) -> void:
 			check(row[rank].position.y >= scope.position.y+scope.get_line_count()*scope.get_line_height()-2.0 and row[rank].get_rect().end.y <= s.bonus_notes[0].position.y+1.0,"Bonus %d : portraits entre les bénéficiaires et la remarque" % code)
 		check(not s.bonus_notes[0].text.contains("concerné%s" % "s") and (expected.is_empty() or not s.bonus_notes[0].text.contains("défenseurs concernés")),"Bonus %d : plus de compte écrit (%s)" % [code,s.bonus_notes[0].text])
 		check(s.bonus_notes[0].get_line_count()*s.bonus_notes[0].get_line_height() <= s.bonus_notes[0].size.y,"Bonus %d : la remarque tient" % code)
-		# Détail : un portrait par paragraphe de défenseur, sur sa première ligne.
+		# Détail : une ligne par défenseur cité, avec son portrait et son nom (v0.313, maquette d6132c0b : la fiche remplace le texte).
 		s._open_bonus_details(0)
 		var slots: Array = s.impact_slots
-		var paragraphs: PackedStringArray = s.bonus_impacts[0].text.split("\n\n")
-		var pitch: float = s.bonus_impacts[0].get_theme_font("font").get_height(15)+s.bonus_impacts[0].get_theme_constant("line_spacing")
-		var line: int = 0
-		for number in range(paragraphs.size()):
-			var rank: int = number-(paragraphs.size()-slots.size())
-			if rank >= 0:
-				var unit: Dictionary = s.model.defenders[slots[rank]]
-				var portrait = s.bonus_unit_portraits[0][rank]
-				check(paragraphs[number].begins_with(str(Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name))) and portrait.visible and portrait.texture == Portraits.unit(unit.type) and portrait.badge == Portraits.badge_for(unit.level,unit.branch),"Bonus %d : portrait du paragraphe %d" % [code,rank])
-				check(is_equal_approx(portrait.position.y,pitch*line) and portrait.size.y <= pitch*(paragraphs[number].count("\n")+1),"Bonus %d : portrait à la hauteur de son paragraphe" % code)
-			line += paragraphs[number].count("\n")+2
-		for rank in range(slots.size(),6): check(not s.bonus_unit_portraits[0][rank].visible,"Bonus %d : pas de portrait en trop" % code)
-		check(is_equal_approx(s.bonus_impacts[0].get_theme_stylebox("normal").content_margin_left,0.0 if slots.is_empty() else 52.0),"Bonus %d : texte décalé seulement devant des portraits" % code)
+		var sheet: Control = s.bonus_sheets[0]
+		var rows: Array = [] if sheet == null else sheet.get_children().filter(func(child: Node) -> bool: return child.has_meta("slot"))
+		check(rows.size() == slots.size(),"Bonus %d : une ligne par défenseur cité (%d, %d)" % [code,rows.size(),slots.size()])
+		for rank in range(mini(rows.size(),slots.size())):
+			var unit: Dictionary = s.model.defenders[slots[rank]]
+			var portrait = rows[rank].get_child(0)
+			check(int(rows[rank].get_meta("slot")) == slots[rank] and portrait.texture == Portraits.unit(unit.type) and portrait.badge == Portraits.badge_for(unit.level,unit.branch),"Bonus %d : portrait de la ligne %d" % [code,rank])
+			check(rows[rank].get_child(1).text == str(Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name)),"Bonus %d : nom de la ligne %d" % [code,rank])
+		check(slots.is_empty() or (sheet != null and not s.bonus_impacts[0].visible),"Bonus %d : la fiche remplace le texte devant des défenseurs" % code)
 		check(not s.bonus_audiences[0][0].visible,"Bonus %d : pas de seconde rangée dans le détail" % code)
 		s._close_bonus_details()
 		# Bonus acquis : mêmes bénéficiaires, sauf les promotions, déjà faites.
