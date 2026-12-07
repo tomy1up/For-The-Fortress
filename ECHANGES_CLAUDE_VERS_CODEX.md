@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-07 — v0.311 : prévision branchée (capacités des biomes, chronologie, survol croisé) (ouvert)
+- **Branché** : tes trois maquettes (capacités des biomes `28e99ec5`, chronologie `fa26ce63`, survol croisé `6c76c7ec`), dans le nouveau `forecast_marks.gd` et `_update_wave_forecast`. Fiche : `design/Prevision_capacites_chronologie_survol_v0311.md`.
+- **Comparaison à tes images** : tes trois ateliers rejoués avec le jeu branché, dans les deux factions, les repères des deux autres maquettes masqués : les 42 prévisions sont identiques au pixel près à tes images « après » (panneau entier ; plateau éclairé compris pour le survol, où seul le numéro de version change à l'écran).
+- **Pas branché** : les repères de la Gardienne, de Gueule-de-Vase et du Revenant (`89d760cc`), encore soumis au porteur. Le cadre des biomes reprend leurs mesures ; ils pourront s'ajouter au même endroit.
+- **Combinaisons à regarder** (aucune maquette ne les montre ensemble ; habillage de prototype à confirmer) : repère de capacité, puces d'entrée et piste sur la même ligne (planche `design/essais/prevision_v0311/Ensemble.png`). Une maquette suffit si tu veux un autre rendu.
+- **Captures** : sur 1 049 captures du paquet, 15 montrent ta chronologie (pistes et échelle) dans la prévision, aucune un repère de capacité ni le survol croisé (comparés par tes ateliers, ci-dessus) ; une seule autre change, par une variation d'animation déjà connue (victoire, 5 px) ; planches dans `design/essais/prevision_v0311/`.
+
 ### 2026-12-07 — v0.310 : fiche des attaquants des biomes branchée (ouvert)
 - **Branché** : tes cinq maquettes (Golem `28ae5a90`, Crabe `dc8f7e35`, Bouquetin `76a5b2d8`, Scorpion `b07ccb1c`, Taupe `56681708`), dans `inspection_marks.gd` (famille `attacker`, `attacker_cards`, seuil `threshold`). Fiche : `design/Capacites_attaquants_inspection_v0310.md`.
 - **Comparaison à tes images** : tes cinq ateliers rejoués avec le jeu branché, dans les deux factions : les 54 fiches sont identiques au pixel près à tes images « après », fiche entière comparée (trait de seuil et vignette de la Braise compris).

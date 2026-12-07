@@ -75,6 +75,9 @@ func verify_layout(scene: Node, where: String) -> void:
 		for other in nodes:
 			if other == item or other.get_parent() != item.get_parent(): continue
 			if other is Label and (other.text.strip_edges().is_empty() or other.get_instance_id() < item.get_instance_id()): continue
+			# Échelle de la chronologie (v0.311, maquette fa26ce63) : sa ligne entre dans la zone des jambages du titre de la prévision ; les lettres
+			# ne se touchent pas (échelle sous la ligne de base, aucun jambage du titre au-dessus d'elle), contrôlé dans test_forecast_marks_v311.gd.
+			if scene.get("forecast_scale") != null and [item,other].has(scene.forecast_title) and [item,other].has(scene.forecast_scale): continue
 			var shared: Rect2 = rect.grow(-1.0).intersection(area(other).grow(-1.0)) if other is Label else rect.intersection(other.get_global_rect())
 			check(shared.size.x <= 2.0 or shared.size.y <= (2.0 if other is Label else 0.5),"%s : « %s » touche « %s » (%s)" % [where,item.text.replace("\n"," / ").left(40),str(other.text).replace("\n"," / ").left(40),shared.size])
 

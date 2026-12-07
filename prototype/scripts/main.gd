@@ -47,6 +47,7 @@ const WaveCues = preload("res://scripts/wave_cues.gd")
 const GateCues = preload("res://scripts/gate_cues.gd")
 const InspectionMarks = preload("res://scripts/inspection_marks.gd")
 const MenuMarks = preload("res://scripts/menu_marks.gd")
+const ForecastMarks = preload("res://scripts/forecast_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
 var wave_notice_remaining: float = 0.0
@@ -326,6 +327,9 @@ var forecast_note: Label
 var forecast_wave: int = -1
 var forecast_data: Dictionary = {}
 var forecast_key: String = ""
+var forecast_abilities: Array = [] # capacités des attaquants des biomes, une par ligne (v0.311)
+var forecast_tracks: Array = [] # pistes d'apparition, une par ligne (v0.311)
+var forecast_scale: Label # échelle commune des pistes (v0.311)
 var breach_remaining: float = 0.0
 var boss_panel: Panel
 var boss_name: Label
@@ -1580,10 +1584,21 @@ func _build_wave_forecast(screen: Control) -> void:
 		forecast_threats.append(_label(row,"",Vector2(70+FORECAST_THREAT_X,22),Vector2(212-FORECAST_THREAT_X,18),12,Color("bbcbbf")))
 		forecast_routes.append(_label(row,"",Vector2(50,39),Vector2(232,16),11,Color("cdb47e")))
 		_build_forecast_chips(row)
+		# Capacité du groupe et piste d'apparition (v0.311, maquettes 28e99ec5 et fa26ce63) : posées après le reste de la ligne, comme dans les maquettes.
+		var ability := ForecastMarks.Ability.new()
+		row.add_child(ability)
+		forecast_abilities.append(ability)
+		var track := ForecastMarks.Track.new()
+		row.add_child(track)
+		forecast_tracks.append(track)
 	forecast_reward_icon = _picture(forecast_panel,Rect2(14,109,16,16))
 	forecast_reward_icon.texture = Portraits.icon("or_16")
 	forecast_reward = _label(forecast_panel,"",Vector2(34,106),Vector2(262,22),13,Color("e5c779"))
 	forecast_note = _label(forecast_panel,"Survolez les groupes pour les détails.",Vector2(14,128),Vector2(282,18),11,Color("aabbb0"))
+	forecast_scale = _label(forecast_panel,"",ForecastMarks.SCALE_LABEL.position,ForecastMarks.SCALE_LABEL.size,ForecastMarks.SCALE_FONT,ForecastMarks.SCALE_INK)
+	forecast_scale.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	forecast_scale.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	forecast_scale.size = ForecastMarks.SCALE_LABEL.size # redonnée après la police de 10 px, comme dans la maquette (la hauteur suit sinon la police par défaut)
 	forecast_panel.visible = false
 
 ## Tour de la menace à 92 px du cœur ; plus loin seulement si des PV exceptionnels la toucheraient.
@@ -1632,17 +1647,21 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 	# Un seul groupe : les cartouches de la carte disent déjà combien d'ennemis arrivent par chaque entrée (v0.294, décision du porteur, 2 décembre 2026 : « Oui, allège-la »).
 	var split_routes: bool = not map_view.entry_forecast.is_empty() and forecast_data.groups.size() > 1
 	var row_step := 60 if split_routes else 44
+	# Point survolé, le même pour les lignes, les cartouches du plateau et le survol croisé (v0.311) : celui donné, sinon la souris (sans caméra, mêmes coordonnées pour la prévision et le plateau).
+	var at: Vector2 = pointer if pointer.is_finite() else forecast_panel.get_global_mouse_position()
 	for index in range(forecast_rows.size()):
 		forecast_rows[index].position.y = FORECAST_TOP+row_step*index
 		forecast_rows[index].size.y = row_step-4
 		forecast_routes[index].visible = split_routes
 		forecast_rows[index].visible = index < forecast_data.groups.size()
 		_show_forecast_chips(index,[])
+		forecast_abilities[index].hide()
+		forecast_tracks[index].hide()
 		if index >= forecast_data.groups.size():
 			forecast_portraits[index].texture = null
 			continue
 		var group: Dictionary = forecast_data.groups[index]
-		if not model.routes.is_empty() and forecast_rows[index].get_global_rect().has_point(pointer if pointer.is_finite() else forecast_panel.get_global_mouse_position()):
+		if not model.routes.is_empty() and forecast_rows[index].get_global_rect().has_point(at):
 			for entry in group.get("entries", []):
 				map_view.highlighted_entries.append(int(entry.number)-1)
 		forecast_portraits[index].texture = _forecast_portrait(group.type)
@@ -1654,6 +1673,7 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_threats[index].text = "−%d PV%s" % [group.fortress_damage," · Défaite" if fatal else ""]
 		forecast_threats[index].add_theme_color_override("font_color",FATAL_INK if fatal else Color("bbcbbf"))
 		_place_forecast_threat(index)
+		forecast_abilities[index].place(ForecastMarks.ability(model,group.type),group.type,forecast_rows[index].size.x,forecast_threats[index])
 		forecast_rows[index].tooltip_text = "Groupe %d · %d × %s\n%s PV par ennemi\nPremière apparition : %s s après le départ\nDernière apparition : %s s après le départ\n%s\nSi un ennemi atteint la forteresse, elle perd %d PV.\nÉlimination : +%d or par ennemi" % [index+1,group.count,group.name,RunReport.whole_hp(group.hp),_number(group.first_at),_number(group.last_at),"Ennemi unique." if group.count == 1 else "Un ennemi toutes les %s s." % _number(group.interval),group.fortress_damage,group.reward]
 		if group.type == Model.Drowned.TYPE: forecast_rows[index].tooltip_text += "\nGueule-de-Vase : régénère %d %% de ses PV maximum par seconde tant qu’il traverse un tronçon inondé." % roundi(Model.Drowned.REGEN_PER_SECOND*100.0)
 		if group.type == Model.Revenant.TYPE: forecast_rows[index].tooltip_text += "\nRevenant : attaquant neutre qui se relève une fois avec la moitié de ses PV maximum."
@@ -1668,6 +1688,13 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_routes[index].text = " / ".join(routes_text)
 		if split_routes: _show_forecast_chips(index,group.get("entries",[]))
 		forecast_rows[index].tooltip_text += "\nHoraires et intervalles à vitesse ×1 ; divisés par 2 en ×2 et par 10 en ×10 debug."
+	# Chronologie (v0.311, maquette fa26ce63) : dès deux groupes, une piste par ligne sur une échelle commune, libellée à la vitesse choisie.
+	forecast_scale.visible = forecast_data.groups.size() > 1
+	if forecast_scale.visible:
+		var end: float = ForecastMarks.scale_end(forecast_data.groups)
+		forecast_scale.text = ForecastMarks.scale_text(forecast_data.groups,speed)
+		for index in range(forecast_data.groups.size()):
+			forecast_tracks[index].place(ForecastMarks.span(forecast_data.groups[index],end),ForecastMarks.track_color(forecast_data.groups[index].type),forecast_rows[index].size.y)
 	var footer: int = FORECAST_TOP+4+forecast_data.groups.size()*row_step
 	forecast_reward.position.y = footer
 	forecast_reward_icon.position.y = footer+3
@@ -1675,12 +1702,35 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 	forecast_note.position.y = footer+22
 	forecast_note.visible = model.wave == 1 and model.phase == "preparation" # aide de la première vague (v0.291)
 	forecast_panel.size.y = footer+(50 if forecast_note.visible else 30)
-	var map_pointer: Vector2 = map_view.to_local(pointer if pointer.is_finite() else get_global_mouse_position())
+	var map_pointer: Vector2 = map_view.to_local(at)
 	var labels: Array[Dictionary] = map_view.entry_label_layouts()
 	for index in range(labels.size()):
 		if labels[index].area.has_point(map_pointer):
 			map_view.highlighted_entries.assign([index])
 			break
+	_focus_forecast_chips(at)
+
+## Survol croisé (v0.311, maquette 6c76c7ec), dès deux groupes : une puce survolée cible son seul trajet ; puis les puces des entrées ciblées
+## se remplissent, dans le groupe survolé, ou dans tous les groupes depuis un cartouche du plateau. Le style de repos revient à la mise à jour suivante.
+func _focus_forecast_chips(pointer: Vector2) -> void:
+	if forecast_data.groups.size() < 2: return
+	var hovered := -1
+	for index in range(forecast_data.groups.size()):
+		if not forecast_rows[index].get_global_rect().has_point(pointer): continue
+		hovered = index
+		var entries: Array = forecast_data.groups[index].get("entries",[])
+		for rank in range(mini(entries.size(),FORECAST_CHIPS)):
+			var chip: Dictionary = forecast_chips[index][rank]
+			if chip.panel.visible and chip.panel.get_global_rect().has_point(pointer):
+				map_view.highlighted_entries.assign([int(entries[rank].number)-1])
+				break
+		break
+	for index in range(forecast_data.groups.size()):
+		if hovered >= 0 and index != hovered: continue
+		var entries: Array = forecast_data.groups[index].get("entries",[])
+		for rank in range(mini(entries.size(),FORECAST_CHIPS)):
+			var route: int = int(entries[rank].number)-1
+			if forecast_chips[index][rank].panel.visible and route in map_view.highlighted_entries: ForecastMarks.fill_chip(forecast_chips[index][rank],route)
 
 func _build_run_summary(screen: Control) -> void:
 	summary_panel = ColorRect.new()

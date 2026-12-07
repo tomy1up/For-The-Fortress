@@ -1,0 +1,179 @@
+extends RefCounted
+## Prévision de vague (v0.311), reprise de trois maquettes de Codex acceptées pour le prototype par le porteur le 5 décembre 2026 :
+## capacités des attaquants des biomes (28e99ec5), chronologie des groupes (fa26ce63) et survol croisé des entrées (6c76c7ec).
+## Rendu seulement : la prévision lit la partie sans la modifier.
+const Model = preload("res://scripts/valley_model.gd")
+const View = preload("res://scripts/valley_view.gd")
+const Portraits = preload("res://scripts/portraits.gd")
+
+## Capacités : cadre de 18 px à y = 20 de la ligne, collé à son bord droit ; pictogramme 14 × 14 en (3, 2), texte en 10 px à x = 20
+## et 6 px après lui. Pictogramme seul (20 px) quand le cadre entier laisserait moins de 6 px après la menace ; rien s'il ne tient pas non plus.
+const ABILITY_TOP := 20.0
+const ABILITY_HEIGHT := 18.0
+const ABILITY_TEXT_X := 20.0
+const ABILITY_PADDING := 26.0
+const ABILITY_ICON_ONLY := 20.0
+const ABILITY_CLEARANCE := 6.0
+const ABILITY_FONT := 10
+const ABILITY_ICON := Rect2(3,2,14,14)
+const THREAT_FONT := 12
+## Teinte de chaque attaquant ; le fond et le bord partent de ABILITY_BASE et prennent 10 % et 35 % de la teinte.
+const ABILITY_TINTS: Dictionary = {
+	Model.Attackers.IBEX:"edd8a8",
+	Model.Attackers.GOLEM:"edb38d",
+	Model.Attackers.SCORPION:"eccf9a",
+	Model.Attackers.MOLE:"c6bdf0",
+	Model.Attackers.CRAB:"edcf88",
+}
+const ABILITY_BASE: Array[String] = ["172b26","3d594f"]
+const ABILITY_MIX: Array[float] = [0.10,0.35]
+
+## Chronologie : échelle commune arrondie aux 5 s supérieures (5 s au moins) ; libellé en 10 px aligné à droite en (64, 28) ;
+## piste de 229 × 4 px à x = 51, au bas de chaque ligne (y = hauteur de la ligne − 1), fond de 2 px, intervalle en 4 px, apparition en 4 × 4.
+const SCALE_STEP := 5.0
+const SCALE_LABEL := Rect2(64,28,227,13)
+const SCALE_FONT := 10
+const SCALE_INK := Color("a8c0b5")
+const TRACK := Rect2(51,0,229,4)
+const TRACK_BED := Color("2d4740")
+const TRACK_LIGHT := Color("f0deaa")
+const TRACK_LIGHTEN := 0.38
+const MARK := 4.0
+
+## Survol croisé : puce remplie de la couleur de son entrée, filet éclairci de 20 %, texte sombre.
+const CHIP_LIGHTEN := 0.20
+const CHIP_INK := Color("10271f")
+
+## Nombre au format de la prévision (deux décimales au plus, virgule).
+static func number(value: float) -> String:
+	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ",")
+
+## Repère d'un groupe : texte, pictogramme et teinte, lus dans le modèle ; vide pour un attaquant sans capacité signalée,
+## et pour le Scorpion sur une carte sans Tempête de sable.
+static func ability(model: Model, type: int) -> Dictionary:
+	var text := ""
+	var icon: Texture2D = null
+	match type:
+		Model.Attackers.IBEX:
+			text = "Charge"; icon = Portraits.icon("si_rapides_16")
+		Model.Attackers.GOLEM:
+			text = "%d Braises" % Model.Attackers.EMBERS; icon = Portraits.icon("explosion_mort_24")
+		Model.Attackers.SCORPION:
+			if not model.storm_enabled(): return {}
+			text = "Vitesse ×%s" % number(1.0+Model.Attackers.STORM_RATE); icon = Portraits.affix("sandstorm")
+		Model.Attackers.MOLE:
+			text = "Sous terre"; icon = Portraits.icon("biome_mines_24")
+		Model.Attackers.CRAB:
+			text = "Vole %d or" % Model.Attackers.CRAB_THEFT; icon = Portraits.icon("or_16")
+		_:
+			return {}
+	return {"text":text,"icon":icon,"tint":Color(str(ABILITY_TINTS[type]))}
+
+## Borne de l'échelle commune, en secondes de combat.
+static func scale_end(groups: Array) -> float:
+	var end := 0.0
+	for group in groups: end = maxf(end,float(group.last_at))
+	return maxf(SCALE_STEP,ceilf(end/SCALE_STEP)*SCALE_STEP)
+
+## Libellé de l'échelle à la vitesse choisie.
+static func scale_text(groups: Array, speed: float) -> String:
+	return "Apparitions · 0–%s s" % number(scale_end(groups)/speed)
+
+## Première et dernière apparition projetées sur la piste (pixels depuis son bord gauche).
+static func span(group: Dictionary, end: float) -> Vector2:
+	var last_x: float = TRACK.size.x-MARK
+	return Vector2(roundf(float(group.first_at)/end*last_x),roundf(float(group.last_at)/end*last_x))
+
+## Couleur de la piste d'un groupe : la couleur du groupe éclaircie vers le sable.
+static func track_color(type: int) -> Color:
+	return View.enemy_color(type).lerp(TRACK_LIGHT,TRACK_LIGHTEN)
+
+## Puce remplie par le survol croisé.
+static func fill_chip(chip: Dictionary, route: int) -> void:
+	var accent: Color = View.entry_color(route)
+	chip.style.bg_color = accent
+	chip.style.border_color = accent.lightened(CHIP_LIGHTEN)
+	chip.text.add_theme_color_override("font_color",CHIP_INK)
+
+## Repère de capacité posé dans une ligne de la prévision.
+class Ability extends Panel:
+	var style := StyleBoxFlat.new()
+	var text := Label.new()
+	var icon := TextureRect.new()
+	var type: int = -1
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		focus_mode = Control.FOCUS_NONE
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(4)
+		add_theme_stylebox_override("panel",style)
+		text.position = Vector2(ABILITY_TEXT_X,0)
+		text.size = Vector2(0,ABILITY_HEIGHT)
+		text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		text.add_theme_font_size_override("font_size",ABILITY_FONT)
+		add_child(text)
+		icon.position = ABILITY_ICON.position
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.focus_mode = Control.FOCUS_NONE
+		add_child(icon)
+		icon.size = ABILITY_ICON.size
+		hide()
+
+	## Pose le repère au bord droit de la ligne, après la menace ; `threat` est le libellé de menace de la ligne.
+	func place(entry: Dictionary, group_type: int, row_width: float, threat: Label) -> void:
+		type = group_type
+		if entry.is_empty():
+			hide()
+			return
+		var tint: Color = entry.tint
+		style.bg_color = Color(ABILITY_BASE[0]).lerp(tint,ABILITY_MIX[0])
+		style.border_color = Color(ABILITY_BASE[1]).lerp(tint,ABILITY_MIX[1])
+		text.text = entry.text
+		text.add_theme_color_override("font_color",tint)
+		icon.texture = entry.icon
+		var font: Font = text.get_theme_font("font")
+		var threat_end: float = threat.position.x+threat.get_theme_font("font").get_string_size(threat.text,HORIZONTAL_ALIGNMENT_LEFT,-1,THREAT_FONT).x
+		var available: float = row_width-threat_end-ABILITY_CLEARANCE
+		var width: float = ABILITY_PADDING+ceilf(font.get_string_size(entry.text,HORIZONTAL_ALIGNMENT_LEFT,-1,ABILITY_FONT).x)
+		text.visible = width <= available
+		if not text.visible: width = ABILITY_ICON_ONLY
+		visible = width <= available
+		position = Vector2(row_width-width,ABILITY_TOP)
+		size = Vector2(width,ABILITY_HEIGHT)
+
+## Piste d'apparition d'un groupe, au bas de sa ligne.
+class Track extends Control:
+	var bed := ColorRect.new()
+	var marks: Array[ColorRect] = [] # intervalle, dernière puis première apparition, dans l'ordre de la maquette
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		size = TRACK.size
+		bed.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(bed)
+		bed.position = Vector2(0,1)
+		bed.size = Vector2(TRACK.size.x,2)
+		bed.color = TRACK_BED
+		for index in range(3):
+			var mark := ColorRect.new()
+			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(mark)
+			marks.append(mark)
+		hide()
+
+	func place(points: Vector2, color: Color, row_height: float) -> void:
+		position = Vector2(TRACK.position.x,row_height-1.0)
+		var first: float = points.x
+		var last: float = points.y
+		marks[0].visible = last > first
+		marks[1].visible = last > first
+		marks[0].position = Vector2(first+2.0,0); marks[0].size = Vector2(maxf(last-first,0.0),MARK)
+		marks[1].position = Vector2(last,0); marks[1].size = Vector2(MARK,MARK)
+		marks[2].position = Vector2(first,0); marks[2].size = Vector2(MARK,MARK)
+		for mark in marks: mark.color = color
+		show()
