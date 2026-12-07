@@ -45,6 +45,7 @@ const SummaryMarks = preload("res://scripts/summary_marks.gd")
 const ChoiceMarks = preload("res://scripts/choice_marks.gd")
 const WaveCues = preload("res://scripts/wave_cues.gd")
 const GateCues = preload("res://scripts/gate_cues.gd")
+const InspectionMarks = preload("res://scripts/inspection_marks.gd")
 const MenuMarks = preload("res://scripts/menu_marks.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
@@ -244,6 +245,7 @@ var repair_badge: Node2D # PV rendus par les réparations de fin de vague, sous 
 var interest_badge: Node2D # intérêts versés en fin de vague, sur la ligne de l'or (v0.307)
 var gate_mark: Node2D # protection qui a servi ou Dernier souffle, près de la porte de la forteresse (v0.308)
 var protection_rows: Control # protections restantes de la vague, dans le panneau gauche (v0.308)
+var inspection_sheet: Control # statuts et effets temporaires en cadres dans la fiche d'inspection (v0.309)
 var pending_wave_cues: Dictionary = {} # signaux de fin de vague gardés pendant les panneaux de choix, joués au retour sur le plateau (v0.307)
 var bonus_details_back: Button
 var bonus_detail_index: int = -1
@@ -2332,6 +2334,7 @@ func _build_enemy_inspector(screen: Control) -> void:
 	enemy_status = _label(enemy_inspector,"",Vector2(14,160),Vector2(282,18),12,Color("aabbb0"))
 	enemy_entry = _label(enemy_inspector,"",Vector2(14,160),Vector2(282,18),12,Color("cdb47e"))
 	enemy_entry.visible = false
+	inspection_sheet = InspectionMarks.Sheet.new();enemy_inspector.add_child(inspection_sheet) # sur la ligne de statut (v0.309)
 	enemy_inspector.visible = false
 
 func _update_enemy_inspector() -> void:
@@ -2371,26 +2374,15 @@ func _update_enemy_inspector() -> void:
 		var cursed: bool = false
 		for curse in model.curses:
 			if curse.enemy_id == id: cursed = true; break
-		var origin: String = Model.Enemies.origin_label(Model.Enemies.for_profile(enemy.type,model.faction).origin)
-		var links: Array[Dictionary] = map_view.inspected_protection_links()
-		var absorbed_percent := roundi(Model.Banks.SHARE*100.0)
-		if enemy.type == Model.Banks.GUARD_TYPE:
-			enemy_status.text = "Aucun voisin protégé" if links.is_empty() else "Absorbe %d %% · %d voisin%s" % [absorbed_percent,links.size(),"" if links.size()==1 else "s"]
-			if cursed: enemy_status.text += " · Maudite"
-		elif enemy.type == Model.Drowned.TYPE:
-			enemy_status.text = origin + (" · Dans l’eau : régénère" if model.enemy_in_water(enemy) else " · Régénère dans l’eau") + (" · Maudit" if cursed else "")
-		elif not links.is_empty():
-			enemy_status.text = "%d %% des dégâts transférés" % absorbed_percent + (" · Maudit" if cursed else "")
-		else:
-			enemy_status.text = origin + (" · Malédiction active" if cursed else "")
+		# Statuts en cadres (v0.309, maquettes de Codex b3ad0fbd, b5f5a18b, 7055ce9e, 3a40a7e1, d100ac1f et 7ae98509) : traits du champion, bouclier, relève,
+		# Gardienne et Gueule-de-Vase ; les autres ennemis gardent la ligne écrite (origine, malédiction). Effets temporaires sur une rangée à part.
+		var marks: Dictionary = InspectionMarks.status(model,enemy,map_view.inspected_protection_links(),map_view._shield_ratio(enemy))
+		var written: bool = marks.family.is_empty()
+		enemy_status.text = InspectionMarks.origin(model,enemy)+(" · Malédiction active" if cursed else "") if written else InspectionMarks.summary(marks)
+		enemy_status.visible = written
 		enemy_status.add_theme_color_override("font_color",Color("d3afe4") if cursed else Color("aabbb0"))
-		enemy_status.tooltip_text = ""
-		if enemy.get("champion",false): # Champion mutant (v0.258) : traits en clair, règles au survol.
-			var names: Array[String] = []
-			for id_trait in enemy.get("traits",[]): names.append(Model.Champions.NAMES.get(id_trait,id_trait))
-			enemy_status.text = "Champion · " + " · ".join(names) + (" · Maudit" if cursed else "")
-			enemy_status.tooltip_text = Model.Champions.describe(enemy.get("traits",[]))
-			enemy_status.add_theme_color_override("font_color",Color("e5c779"))
+		inspection_sheet.position = enemy_status.position
+		enemy_inspector.size.y = inspection_sheet.refresh(marks,InspectionMarks.effects(model,map_view,enemy),enemy_inspector.size.y,enemy_inspector.size.x)
 		return
 
 func _build_faction_selector(screen: Control) -> void:
