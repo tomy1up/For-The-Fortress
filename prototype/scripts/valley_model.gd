@@ -1258,6 +1258,29 @@ func last_stand_outcome() -> Dictionary:
 	if _horde_v271(): return {"hp":max_hp+HORDE_LASTSTAND_MAX,"max":max_hp+HORDE_LASTSTAND_MAX} # version Horde (v0.271) : +6 PV maximum et soin complet
 	return {"hp":mini(max_hp,LASTSTAND_HP),"max":max_hp}
 
+## Défenseur que la Forge ardente (H-03) ferait monter d'un niveau à la fin de la prochaine vague gagnée, déploiement inchangé (v0.315, détail des offres) :
+## le plus bas niveau sous 3, premier emplacement à égalité ; −1 sans défenseur éligible. Lecture seule ; `_wave_cleared_bonuses` applique ce même choix.
+func forge_target() -> int:
+	var lowest: int = -1
+	for slot in range(defenders.size()):
+		if defenders[slot].is_empty() or int(defenders[slot].level) >= 3: continue
+		if lowest < 0 or int(defenders[slot].level) < int(defenders[lowest].level): lowest = slot
+	return lowest
+
+const RAMPART_FROM := 0.65 # Dernier rempart (R-29) : au-delà de 65 % de la route
+const AMBUSH_BEFORE := 0.35 # Embuscade (R-30) : en deçà de 35 % de la route (Horde v0.271 : `HORDE_AMBUSH_FRACTION`)
+const ZONE_BONUS := 0.25 # Dernier rempart et Embuscade : +25 % de dégâts dans leur zone
+func ambush_fraction() -> float:
+	return HORDE_AMBUSH_FRACTION if _horde_v271() else AMBUSH_BEFORE
+
+## Zone d'effet d'un bonus de dégâts sur la route (v0.315, détail des offres) : {"near_entry" (début de la route), "threshold" (part de la route), "bonus"} ;
+## {} pour les autres offres. Lecture seule ; `_victim_bonus` applique ces mêmes valeurs.
+func zone_rule(code: int) -> Dictionary:
+	if code == B_LAST: return {"near_entry":false,"threshold":RAMPART_FROM,"bonus":ZONE_BONUS}
+	if code == B_AMBUSH: return {"near_entry":true,"threshold":ambush_fraction(),"bonus":ZONE_BONUS}
+	if code == H_LAST_SQUARE: return {"near_entry":false,"threshold":float(hv("last_from")),"bonus":float(hv("last_bonus"))} # Dernier carré (v0.260)
+	return {}
+
 ## Effets des bonus R-13 à R-36 sur un défenseur (règles v0.232) : gain commun à tous les dégâts, gain de malédiction, portée, cadence (facteur), cibles secondaires et force des soutiens.
 ## Les rôles se lisent sur les valeurs de base du roster, jamais sur les valeurs déjà modifiées.
 func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bonuses: Array) -> Dictionary:
@@ -1440,8 +1463,9 @@ func _victim_bonus(component: String, victim: Dictionary, active_bonuses: Array)
 		var length: float = enemy_route_length(victim) if victim.has("route_id") or routes.is_empty() else path_length
 		if length > 0.0:
 			var fraction: float = float(victim.distance)/length
-			if B_LAST in active_bonuses and fraction > 0.65: extra += 0.25
-			if B_AMBUSH in active_bonuses and fraction < (HORDE_AMBUSH_FRACTION if _horde_v271() else 0.35): extra += 0.25 # Embuscade, version Horde (v0.271) : première moitié de la route
+			# Zones d'effet : mêmes valeurs que `zone_rule`, lue par le détail des offres (v0.315).
+			if B_LAST in active_bonuses and fraction > RAMPART_FROM: extra += ZONE_BONUS
+			if B_AMBUSH in active_bonuses and fraction < ambush_fraction(): extra += ZONE_BONUS # Embuscade, version Horde (v0.271) : première moitié de la route
 			if H_LAST_SQUARE in active_bonuses and fraction > float(hv("last_from")): extra += float(hv("last_bonus")) # Dernier carré (v0.260)
 	if H_HUNTER in active_bonuses and (victim.get("champion",false) or int(victim.get("type",-1)) == 7): extra += float(hv("hunter")) # Chasseur de champions (v0.260)
 	if H_PIERCE in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += float(hv("pierce_heavy")) # Perce-armures (v0.260)
@@ -2143,10 +2167,7 @@ func _wave_cleared_bonuses() -> void:
 			total_income += interest
 			event_log.append("%.9f intérêts +%d" % [elapsed, interest])
 	if H_FORGE in bonuses: # Forge ardente (v0.260) : le défenseur de plus bas niveau (premier emplacement à égalité) gagne un niveau, jusqu'au niveau 3.
-		var lowest: int = -1
-		for slot in range(defenders.size()):
-			if defenders[slot].is_empty() or int(defenders[slot].level) >= 3: continue
-			if lowest < 0 or int(defenders[slot].level) < int(defenders[lowest].level): lowest = slot
+		var lowest: int = forge_target() # même choix que l'aperçu de l'offre (v0.315)
 		if lowest >= 0:
 			defenders[lowest].level = int(defenders[lowest].level)+1
 			event_log.append("%.9f forge %d niveau %d" % [elapsed, lowest, int(defenders[lowest].level)])

@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.315**. Détail des offres : aperçus sur la miniature pour la Forge ardente (défenseur qui gagnera le niveau), Promotion et Ascension (défenseurs améliorés) et les zones de Dernier rempart, Embuscade et Dernier carré (trajet concerné, une entrée au choix) ; règles inchangées. [Notes](design/essais/v0315_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.315).
+
 **Prototype v0.314**. Détail des offres : encarts de forteresse et d'économie pour Intérêts, Réparations, Pacte de sang, Herse, Muraille vivante et Dernier souffle, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0314_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.314).
 
 **Prototype v0.313**. Détail d'une offre de bonus : pictogrammes de la carte à côté du titre, une ligne par défenseur avec ses valeurs avant et après, prix des prochains achats en colonnes, jauges des PV de la forteresse et cartouche de l'or de combat ; règles inchangées. [Notes](design/essais/v0313_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.313).

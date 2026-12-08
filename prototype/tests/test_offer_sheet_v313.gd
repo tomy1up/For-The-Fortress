@@ -19,6 +19,11 @@ const GAUGE_CODES := [8,19,23,56] # Maçonnerie renforcée, Pari risqué, Forter
 ## vérifiés en détail par `test_offer_sheet_v314.gd` ; ici, leur place dans la fiche.
 const Cartouches = preload("res://scripts/offer_cartouches.gd")
 const CARTOUCHE_CODES := [40,42,46,52,70]
+## v0.315 : aperçus sur la miniature, vérifiés en détail par `test_offer_sheet_v315.gd` ; ici, leur place dans la fiche.
+## Seuls : Dernier rempart, Embuscade, Forge ardente, Dernier carré ; Promotion et Ascension au-dessus des lignes des défenseurs.
+const OfferMaps = preload("res://scripts/offer_maps.gd")
+const MAP_CODES := [28,29,62,74]
+const LEVEL_CODES := [43,54]
 var checks: int = 0
 var failures: int = 0
 var tally: Dictionary = {}
@@ -48,7 +53,7 @@ func run() -> void:
 		await verify_rebuild(side)
 		verify_acquired(side)
 	await verify_wheel()
-	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text"]:
+	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("OFFER_SHEET_V313_TESTS checks=%d failures=%d" % [checks,failures])
@@ -293,14 +298,31 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(s.bonus_impact_titles[cell].text == Cartouches.TITLES[facts.kind] and not s.bonus_paid_note.visible,"%s : titre de l'encart" % tag)
 		note("cartouche")
 		return
+	if code in MAP_CODES:
+		var values: Dictionary = OfferMaps.facts(code,m)
+		var buttons: int = 0
+		for child in sheet.get_children() if sheet != null else []:
+			if child is Button: buttons += 1
+		var expected: int = (1 if int(values.get("target",-1)) < 0 else 2) if values.kind == OfferMaps.FORGE else 3+buttons
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and sheet.get_child_count() == expected and sheet.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : aperçu seul à la place du texte" % tag)
+		check(s.bonus_impact_titles[cell].text == OfferMaps.TITLES[values.kind] and not s.bonus_paid_note.visible,"%s : titre de l'aperçu" % tag)
+		note("map_alone")
+		return
+	var levels: bool = code in LEVEL_CODES
+	var targets: int = OfferMaps.facts(code,m).targets.size() if levels else 0
+	if levels and targets == 0:
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and sheet.get_child_count() == 1 and all_ignore(sheet) and units.is_empty(),"%s : explication seule, sans bénéficiaire" % tag)
+		check(s.bonus_impact_titles[cell].text == "Aucun défenseur éligible","%s : titre sans bénéficiaire" % tag)
+		note("levels_none")
+		return
 	var pact: bool = code == Model.H_PACT
-	if not (paid or recruits or upgrades or gauges or pact or not units.is_empty()):
+	if not (paid or recruits or upgrades or gauges or pact or levels or not units.is_empty()):
 		check(sheet == null and s.bonus_impacts[cell].visible and s.bonus_impact_titles[cell].text == "Avec votre défense actuelle" and not s.bonus_paid_note.visible,"%s : texte seul" % tag)
 		note("text_only")
 		return
 	check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : fiche à la place du texte, souris laissée au défilement" % tag)
 	if sheet == null: return
-	check(s.bonus_impact_titles[cell].text == ("Or de combat" if paid else "Prix des prochains achats" if recruits or upgrades else "Avec votre défense actuelle"),"%s : titre de la zone" % tag)
+	check(s.bonus_impact_titles[cell].text == ("Or de combat" if paid else "Prix des prochains achats" if recruits or upgrades else OfferMaps.levels_title(OfferMaps.facts(code,m)) if levels else "Avec votre défense actuelle"),"%s : titre de la zone" % tag)
 	check(s.bonus_paid_note.visible == (recruits or upgrades),"%s : rappel des achats seulement avec les prix" % tag)
 	var children: Array = sheet.get_children()
 	var top: float = 0.0
@@ -329,7 +351,12 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(children[0] is Panel and children[0].position == Vector2(0,top) and children[0].size == Vector2(704,63),"%s : encart du Pacte en tête" % tag)
 		top += 82.0
 		note("pact_rows" if not units.is_empty() else "pact_text")
-	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0))
+	if levels:
+		# Promotion et Ascension (v0.315) : une ligne de 498 × 35 px par bénéficiaire, la miniature, la légende, puis les lignes des défenseurs à y = 278.
+		check(children[targets] is Control and children[targets].position == Vector2(525,0) and children[targets+1] is Label and children[targets+1].position == Vector2(0,248),"%s : miniature et légende des niveaux" % tag)
+		top = 278.0
+		note("levels_rows")
+	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0)+(targets+2 if levels else 0))
 	if units.is_empty():
 		if gauges: note("gauges_text")
 		if head.is_empty(): check(others.is_empty(),"%s : rien sous les jauges" % tag)

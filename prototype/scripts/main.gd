@@ -3903,6 +3903,7 @@ func _open_bonus_details(index: int) -> void:
 	var entries: Array[int] = model.bonus_offer if model.phase == "bonus" else model.bonuses
 	if index < 0 or index >= entries.size(): return
 	bonus_detail_index = index
+	bonus_impact_scrollers[index].scroll_vertical = 0 # l'aperçu repart du haut à chaque ouverture (v0.315, maquette 750bfbf9)
 	_update_interface()
 
 func _close_bonus_details() -> void:
@@ -4138,13 +4139,13 @@ func _update_bonus_panel() -> void:
 					bonus_impacts[index].text = impact_text
 					bonus_impact_scrollers[index].scroll_vertical = 0
 					bonus_contexts[index] = context
-				# Encarts de forteresse et d'économie (v0.314) : valeurs lues sur les règles du modèle, sans rien changer.
+				# Encarts de forteresse et d'économie (v0.314) et aperçus sur la miniature (v0.315) : valeurs lues sur les règles du modèle, sans rien changer.
 				_set_offer_sheet(index,OfferSheet.build(impact_preview,impact_units,impact_text,OfferCartouches.facts(entries[index],model)))
 				bonus_impact_keys[index] = impact_key
 			elif not choosing:
 				_set_offer_sheet(index,{})
 				bonus_impacts[index].text = _tie_percent(card.scope+"\n\n"+("" if not slots.is_empty() else _bonus_audience_text(entries[index])+"\n")+card.note)
-		# Zone d'aperçu d'une offre : titre propre aux prix et à l'or de combat (v0.313), et aux encarts de forteresse et d'économie (v0.314).
+		# Zone d'aperçu d'une offre : titre propre aux prix et à l'or de combat (v0.313), aux encarts de forteresse et d'économie (v0.314) et aux aperçus sur la miniature (v0.315).
 		bonus_impact_titles[index].text = (bonus_sheet_titles[index] if not bonus_sheet_titles[index].is_empty() else "Avec votre défense actuelle") if choosing else "Bénéficiaires"
 	# Fiche d'une offre (v0.313, maquettes e7e3fd30 et 6abb1d1b) : la bande de pictogrammes de sa carte à côté du titre ; au-dessus des prix, le rappel des achats déjà payés.
 	var offer_detail: bool = detailed and choosing

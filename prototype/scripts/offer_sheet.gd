@@ -3,11 +3,13 @@ extends RefCounted
 ## pictogrammes à côté du titre (e7e3fd30), une ligne par défenseur (d6132c0b), prix des prochains achats (6abb1d1b), PV de la forteresse (c4c22ce5)
 ## et or de combat versé au choix (1d671b4d). Rendu seulement : la fiche lit l'aperçu du modèle (`bonus_preview`) sans rien changer.
 ## v0.314 : encarts de forteresse et d'économie (Intérêts, Réparations, Pacte de sang, Herse, Muraille vivante, Dernier souffle) dans `offer_cartouches.gd`.
+## v0.315 : aperçus sur la miniature (Forge ardente, Promotion, Ascension, zones d'effet) dans `offer_maps.gd`.
 ## Valeurs reprises des ateliers de Codex ; libellés construits dans l'ordre de `_label` de `main.gd` (taille posée avant la police).
 const Model = preload("res://scripts/valley_model.gd")
 const Portraits = preload("res://scripts/portraits.gd")
 const Parts = preload("res://scripts/mission_marks.gd")
 const Cartouches = preload("res://scripts/offer_cartouches.gd")
+const OfferMaps = preload("res://scripts/offer_maps.gd")
 
 ## Pictogrammes de l'offre (bande de cases de 32 px des cartes) : 20 px après la largeur mesurée du titre, 2 px plus bas.
 const STRIP_GAP := 20.0
@@ -136,20 +138,23 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 	var result: Dictionary = {"sheet":null,"title":"","note":false}
 	if preview.is_empty(): return result
 	var kind: String = str(facts.get("kind",""))
-	if kind in Cartouches.ALONE:
-		# Intérêts, Réparations, Herse, Muraille vivante, Dernier souffle (v0.314) : l'encart remplace la description, déjà écrite au-dessus.
+	if kind in Cartouches.ALONE or kind in OfferMaps.ALONE:
+		# Intérêts, Réparations, Herse, Muraille vivante, Dernier souffle (v0.314), Forge ardente et zones d'effet (v0.315) :
+		# l'encart remplace la description, déjà écrite au-dessus.
 		var alone := Control.new()
 		alone.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		alone.custom_minimum_size = Vector2(SHEET_WIDTH,Cartouches.draw(alone,facts))
+		var mapped: bool = kind in OfferMaps.ALONE
+		alone.custom_minimum_size = Vector2(SHEET_WIDTH,OfferMaps.draw(alone,facts) if mapped else Cartouches.draw(alone,facts))
 		result.sheet = alone
-		result.title = Cartouches.TITLES[kind]
+		result.title = OfferMaps.TITLES[kind] if mapped else Cartouches.TITLES[kind]
 		return result
+	var levels: bool = kind == OfferMaps.LEVELS
 	var pact: bool = kind == Cartouches.PACT
 	var paid: bool = gold_paid(preview) > 0
 	var recruits: bool = prices_change(preview.get("purchases",[]))
 	var upgrades: bool = prices_change(preview.get("upgrades",[]))
 	var gauges: bool = fortress_changes(preview)
-	if not (paid or recruits or upgrades or gauges or pact or not units.is_empty()): return result
+	if not (paid or recruits or upgrades or gauges or pact or levels or not units.is_empty()): return result
 	var sheet := Control.new()
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sheet.custom_minimum_size = Vector2(SHEET_WIDTH,0)
@@ -174,6 +179,13 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 		Cartouches.pact(sheet,facts,top)
 		sheet.custom_minimum_size.y = top+Cartouches.PACT_TILE.y
 		top += Cartouches.PACT_SPACE
+	if levels:
+		# Promotion et Ascension (v0.315, maquette 750bfbf9) : défenseurs améliorés et leurs emplacements, puis leurs lignes sous la légende des statistiques ;
+		# sans bénéficiaire, la phrase d'explication remplace le texte.
+		result.title = OfferMaps.levels_title(facts)
+		top = OfferMaps.levels(sheet,facts)
+		sheet.custom_minimum_size.y = OfferMaps.LEVELS_HEIGHT
+		if facts.targets.is_empty(): return result
 	var paragraphs: Array[String] = []
 	for paragraph in text.split("\n\n"): paragraphs.append(paragraph)
 	var head: Array[String] = []

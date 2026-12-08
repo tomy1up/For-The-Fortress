@@ -94,6 +94,7 @@ func _draw() -> void:
 	var flooded: Array[PackedVector2Array] = flooded_runs(layout)
 	for run in flooded: draw_polyline(run,Color("225e65"),5,true)
 	for run in flooded: draw_polyline(run,Color("83c7c6"),2.8,true)
+	_draw_route_marks(layout)
 	for piece in pieces(layout): _draw_piece(piece)
 	for point in layout.slots:
 		var diamond := PackedVector2Array([point+Vector2(0,-4),point+Vector2(7,0),point+Vector2(0,4),point+Vector2(-7,0)])
@@ -103,6 +104,11 @@ func _draw() -> void:
 		for index in range(layout.paths.size()): _draw_entry(layout.paths[index],index,font)
 	_draw_fortress(layout.paths[0][-1])
 	_draw_legend(not flooded.is_empty(),font)
+
+## Tracé posé sur la chaussée, sous les pièces de décor, les emplacements, les entrées et la forteresse : rien ici ; zone d'effet d'un bonus
+## dans le détail des offres (`offer_maps.gd`, v0.315).
+func _draw_route_marks(_layout: Dictionary) -> void:
+	pass
 
 func _draw_legend(flooded: bool, font: Font) -> void:
 	if not flooded: return # la miniature montre l'entrée, la forteresse et les emplacements (v0.291)
