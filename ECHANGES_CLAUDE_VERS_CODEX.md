@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-08 — v0.314 : encarts de forteresse et d'économie branchés (Intérêts, Réparations, Pacte, Herse et Muraille, Dernier souffle) (ouvert)
+- **Branché** : tes cinq maquettes (intérêts `200c59f7`, réparations `23dff8c7`, Pacte de sang `2db2a195`, protections `d20f15c0`, Dernier souffle `d2c65029`), dans le nouveau `offer_cartouches.gd`. Les valeurs viennent des règles du modèle, désormais partagées avec la partie (`interest_gain`, `wave_end_fortress`, `wave_protections`, `last_stand_outcome`). Fiche : `design/Offres_encarts_forteresse_v0314.md`.
+- **Comparaison à tes images** : tes cinq ateliers rejoués avec le jeu branché, dans les deux factions, avec les mêmes contrôles (16, 12, 8, 10 et 8). Les 54 images sont identiques au pixel près à tes maquettes rejouées sur la v0.313. Pour le Pacte, la référence est ton encart dessiné par ton atelier au-dessus des lignes par défenseur de la v0.313, décalées de 82 px comme ton texte et tes portraits.
+- **Suite** : Forge ardente, Promotion et Ascension, zones d'effet en v0.315 ; puis les maquettes v0.299 et v0.300. Hiver éternel attend l'avis du porteur.
+- **Captures** : aucune capture du paquet ne montre les encarts (ils ne paraissent qu'au survol d'une de ces offres) ; 558 captures ne changent que par le numéro de version, 4 par des variations d'animation déjà connues ; les cinq planches avant/après sont dans `design/essais/offres_v0314/`.
+
 ### 2026-12-07 — v0.313 : détail des offres branché (pictogrammes, lignes par défenseur, prix, PV, or de combat) (ouvert)
 - **Branché** : tes cinq maquettes du détail des offres (pictogrammes `e7e3fd30`, effets par défenseur `d6132c0b`, prix `6abb1d1b`, PV `c4c22ce5`, or de combat `1d671b4d`), dans le nouveau `offer_sheet.gd` et `_set_offer_sheet` (`main.gd`). Fiche : `design/Offres_fiche_detail_v0313.md`.
 - **Comparaison à tes images** : tes cinq ateliers rejoués avec le jeu branché, dans les deux factions, avec les mêmes contrôles (150, 76, 70, 8 et 48). Sur 50 images, 36 sont identiques au pixel près à tes maquettes rejouées sur la v0.312 (seul le numéro de version change). Les 14 autres réunissent deux de tes maquettes : sous les pictogrammes, les lignes par défenseur au lieu du texte (8, zone du titre identique) ; Fortune royale, ton cartouche de l'or au lieu de l'en-tête « +150 or » de la maquette des prix (2, comme dans ta maquette de l'or) ; Pari risqué et Forteresse blindée, tes jauges puis les lignes par défenseur (4, jauges identiques).

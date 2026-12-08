@@ -50,6 +50,7 @@ const MenuMarks = preload("res://scripts/menu_marks.gd")
 const ForecastMarks = preload("res://scripts/forecast_marks.gd")
 const MissionMarks = preload("res://scripts/mission_marks.gd")
 const OfferSheet = preload("res://scripts/offer_sheet.gd")
+const OfferCartouches = preload("res://scripts/offer_cartouches.gd")
 const WAVE_NOTICE_SECONDS: float = 2.0
 const WAVE_COUNTDOWN_NOTICE_SECONDS: float = 5.0
 var wave_notice_remaining: float = 0.0
@@ -4137,12 +4138,13 @@ func _update_bonus_panel() -> void:
 					bonus_impacts[index].text = impact_text
 					bonus_impact_scrollers[index].scroll_vertical = 0
 					bonus_contexts[index] = context
-				_set_offer_sheet(index,OfferSheet.build(impact_preview,impact_units,impact_text))
+				# Encarts de forteresse et d'économie (v0.314) : valeurs lues sur les règles du modèle, sans rien changer.
+				_set_offer_sheet(index,OfferSheet.build(impact_preview,impact_units,impact_text,OfferCartouches.facts(entries[index],model)))
 				bonus_impact_keys[index] = impact_key
 			elif not choosing:
 				_set_offer_sheet(index,{})
 				bonus_impacts[index].text = _tie_percent(card.scope+"\n\n"+("" if not slots.is_empty() else _bonus_audience_text(entries[index])+"\n")+card.note)
-		# Zone d'aperçu d'une offre : titre propre aux prix et à l'or de combat (v0.313).
+		# Zone d'aperçu d'une offre : titre propre aux prix et à l'or de combat (v0.313), et aux encarts de forteresse et d'économie (v0.314).
 		bonus_impact_titles[index].text = (bonus_sheet_titles[index] if not bonus_sheet_titles[index].is_empty() else "Avec votre défense actuelle") if choosing else "Bénéficiaires"
 	# Fiche d'une offre (v0.313, maquettes e7e3fd30 et 6abb1d1b) : la bande de pictogrammes de sa carte à côté du titre ; au-dessus des prix, le rappel des achats déjà payés.
 	var offer_detail: bool = detailed and choosing

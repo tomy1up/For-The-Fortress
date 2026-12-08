@@ -15,6 +15,10 @@ const UPGRADES := ["Niveau 2","Niveau 3","Spécialisation"]
 const PAID_CODES := [41,58] # Trésor de guerre, Fortune royale
 const PRICE_CODES := [9,10,22,49,58,72] # Ateliers efficaces, Recrutement organisé, Marché noir, Levée en masse, Fortune royale, Arsenal royal
 const GAUGE_CODES := [8,19,23,56] # Maçonnerie renforcée, Pari risqué, Forteresse blindée, Forteresse imprenable
+## v0.314 : encarts seuls (Réparations, Intérêts, Herse, Dernier souffle, Muraille vivante) et encart du Pacte de sang au-dessus des lignes,
+## vérifiés en détail par `test_offer_sheet_v314.gd` ; ici, leur place dans la fiche.
+const Cartouches = preload("res://scripts/offer_cartouches.gd")
+const CARTOUCHE_CODES := [40,42,46,52,70]
 var checks: int = 0
 var failures: int = 0
 var tally: Dictionary = {}
@@ -44,7 +48,7 @@ func run() -> void:
 		await verify_rebuild(side)
 		verify_acquired(side)
 	await verify_wheel()
-	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared"]:
+	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("OFFER_SHEET_V313_TESTS checks=%d failures=%d" % [checks,failures])
@@ -283,7 +287,14 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 	var sheet: Control = s.bonus_sheets[cell]
 	var scroller: ScrollContainer = s.bonus_impact_scrollers[cell]
 	check(s.bonus_impacts[cell].text == text,"%s : texte de l'aperçu gardé" % tag)
-	if not (paid or recruits or upgrades or gauges or not units.is_empty()):
+	if code in CARTOUCHE_CODES:
+		var facts: Dictionary = Cartouches.facts(code,m)
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.get_child_count() == (3 if code == Model.B_LASTSTAND else 1),"%s : encart seul à la place du texte" % tag)
+		check(s.bonus_impact_titles[cell].text == Cartouches.TITLES[facts.kind] and not s.bonus_paid_note.visible,"%s : titre de l'encart" % tag)
+		note("cartouche")
+		return
+	var pact: bool = code == Model.H_PACT
+	if not (paid or recruits or upgrades or gauges or pact or not units.is_empty()):
 		check(sheet == null and s.bonus_impacts[cell].visible and s.bonus_impact_titles[cell].text == "Avec votre défense actuelle" and not s.bonus_paid_note.visible,"%s : texte seul" % tag)
 		note("text_only")
 		return
@@ -313,7 +324,12 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 	for number in range(paragraphs.size()-units.size()):
 		if not (gauges and paragraphs[number].begins_with("PV actuels : ")): head.append(paragraphs[number])
 	check(not gauges or paragraphs[0].begins_with("PV actuels : "),"%s : PV en tête du texte" % tag)
-	var others: Array = children.slice(3 if gauges else 0)
+	if pact:
+		# Encart du Pacte de sang (v0.314) : 704 × 63 en haut, 82 px réservés avant les lignes ou le texte.
+		check(children[0] is Panel and children[0].position == Vector2(0,top) and children[0].size == Vector2(704,63),"%s : encart du Pacte en tête" % tag)
+		top += 82.0
+		note("pact_rows" if not units.is_empty() else "pact_text")
+	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0))
 	if units.is_empty():
 		if gauges: note("gauges_text")
 		if head.is_empty(): check(others.is_empty(),"%s : rien sous les jauges" % tag)

@@ -1218,10 +1218,45 @@ func _discount_factor(discount_code: int, active_bonuses: Array) -> float:
 	if discount_code not in active_bonuses: return 1.0
 	return HORDE_WORKSHOP_FACTOR if discount_code == 9 and _horde_v271() else 0.9
 
-## PV regagnés à la fin d'une vague gagnée par les versions Horde (v0.271) de Maçonnerie renforcée et de Forteresse imprenable (en plus de Réparations).
-func _horde_repairs() -> int:
+## PV regagnés à la fin d'une vague gagnée par les versions Horde (v0.271) de Maçonnerie renforcée et de Forteresse imprenable (en plus de Réparations), avec les bonus `owned`.
+func _horde_repairs(owned: Array) -> int:
 	if not _horde_v271(): return 0
-	return (HORDE_MASONRY_REPAIRS if 8 in bonuses else 0)+(HORDE_FORTRESS_REPAIRS if B_FORTRESS in bonuses else 0)+(HORDE_BASTION_REPAIRS if B_BASTION in bonuses else 0)
+	return (HORDE_MASONRY_REPAIRS if 8 in owned else 0)+(HORDE_FORTRESS_REPAIRS if B_FORTRESS in owned else 0)+(HORDE_BASTION_REPAIRS if B_BASTION in owned else 0)
+
+const REPAIRS_PER_WAVE := 2 # Réparations (R-41) : +2 PV à la fin de chaque vague gagnée, sans dépasser le maximum
+const INTEREST_RATE := 0.10 # Intérêts (R-43) : +10 % de l'or possédé à la fin de chaque vague gagnée…
+const INTEREST_CAP := 25 # … 25 or au plus, arrondi inférieur
+const LASTSTAND_HP := 11 # Dernier souffle (R-53) : la forteresse reste debout à 1 PV et regagne 10 PV, sans dépasser son maximum
+
+## PV regagnés à la fin de chaque vague gagnée avec les bonus `owned` : Réparations (R-41) et versions Horde (v0.271). Lecture seule.
+func repairs_per_wave(owned: Array) -> int:
+	return (REPAIRS_PER_WAVE if B_REPAIRS in owned else 0)+_horde_repairs(owned)
+
+## Or rapporté par Intérêts (R-43) à la fin d'une vague gagnée, pour ce solde.
+static func interest_gain(balance: int) -> int:
+	return mini(INTEREST_CAP,int(floor(float(balance)*INTEREST_RATE)))
+
+## Forteresse à la fin de la prochaine vague gagnée avec les bonus `owned`, à partir des PV actuels (v0.314, détail des offres) : PV après les réparations
+## (« repaired »), puis PV et maximum après le Pacte de sang (« hp », « max »). Lecture seule ; `_wave_cleared_bonuses` applique ce même calcul.
+func wave_end_fortress(owned: Array) -> Dictionary:
+	var repairs: int = repairs_per_wave(owned)
+	var hp: int = fortress_hp
+	if repairs > 0 and hp < max_hp: hp = mini(max_hp,hp+repairs)
+	var repaired: int = hp
+	var cap: int = max_hp
+	if H_PACT in owned and cap > 1: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1 ; les PV actuels suivent.
+		cap -= 1
+		hp = mini(hp,cap)
+	return {"repaired":repaired,"hp":hp,"max":cap}
+
+## Passages sans dégâts au début de chaque vague avec les bonus `owned` (v0.314) : Herse (R-47) puis Muraille vivante (H-11, `hv("wall")`). Lecture seule.
+func wave_protections(owned: Array) -> Dictionary:
+	return {"gate":1 if B_GATE in owned else 0,"wall":int(hv("wall")) if H_WALL in owned else 0}
+
+## Forteresse relevée par Dernier souffle (R-53) si elle tombait maintenant (v0.314) : {"hp", "max"}. Lecture seule ; l'arrivée des ennemis applique ce même calcul.
+func last_stand_outcome() -> Dictionary:
+	if _horde_v271(): return {"hp":max_hp+HORDE_LASTSTAND_MAX,"max":max_hp+HORDE_LASTSTAND_MAX} # version Horde (v0.271) : +6 PV maximum et soin complet
+	return {"hp":mini(max_hp,LASTSTAND_HP),"max":max_hp}
 
 ## Effets des bonus R-13 à R-36 sur un défenseur (règles v0.232) : gain commun à tous les dégâts, gain de malédiction, portée, cadence (facteur), cibles secondaires et force des soutiens.
 ## Les rôles se lisent sur les valeurs de base du roster, jamais sur les valeurs déjà modifiées.
@@ -2076,10 +2111,9 @@ func _resolve_instant() -> void:
 	if fortress_hp == 0 and B_LASTSTAND in bonuses and not last_stand_used:
 		# Dernier souffle (R-53) : une fois par partie, la forteresse reste debout à 1 PV et regagne 10 PV.
 		last_stand_used = true
-		if _horde_v271(): # version Horde (v0.271) : +6 PV maximum et soin complet
-			max_hp += HORDE_LASTSTAND_MAX
-			fortress_hp = max_hp
-		else: fortress_hp = mini(max_hp,1+10)
+		var saved: Dictionary = last_stand_outcome() # version Horde (v0.271) : +6 PV maximum et soin complet
+		max_hp = int(saved.max)
+		fortress_hp = int(saved.hp)
 		event_log.append("%.9f dernier souffle" % elapsed)
 	# 5. Défaite prioritaire sur le choix, la fin et la victoire.
 	if fortress_hp == 0:
@@ -2096,14 +2130,14 @@ func _resolve_instant() -> void:
 
 ## Effets de fin de vague gagnée : Réparations (R-41, +2 PV sans dépasser le maximum) et Intérêts (R-43, +10 % de l'or possédé, 25 au plus, arrondi inférieur, compté dans les gains).
 func _wave_cleared_bonuses() -> void:
-	var repairs: int = (2 if B_REPAIRS in bonuses else 0)+_horde_repairs()
-	if repairs > 0 and fortress_hp < max_hp:
-		var unrepaired: int = fortress_hp
-		fortress_hp = mini(max_hp,fortress_hp+repairs)
-		repaired_total += fortress_hp-unrepaired # gain effectif, mesuré avant le Pacte (v0.307)
+	# Réparations et Pacte de sang : même calcul que l'aperçu des offres (`wave_end_fortress`, v0.314) ; la Forge ne touche pas la forteresse.
+	var outcome: Dictionary = wave_end_fortress(bonuses)
+	if int(outcome.repaired) != fortress_hp:
+		repaired_total += int(outcome.repaired)-fortress_hp # gain effectif, mesuré avant le Pacte (v0.307)
+		fortress_hp = int(outcome.repaired)
 		event_log.append("%.9f réparations" % elapsed)
 	if B_INTEREST in bonuses:
-		var interest: int = mini(25,int(floor(float(gold)*0.10)))
+		var interest: int = interest_gain(gold)
 		if interest > 0:
 			gold += interest
 			total_income += interest
@@ -2117,8 +2151,8 @@ func _wave_cleared_bonuses() -> void:
 			defenders[lowest].level = int(defenders[lowest].level)+1
 			event_log.append("%.9f forge %d niveau %d" % [elapsed, lowest, int(defenders[lowest].level)])
 			_refresh_windows()
-	if H_PACT in bonuses and max_hp > 1: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1.
-		max_hp -= 1
+	if int(outcome.max) != max_hp: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1.
+		max_hp = int(outcome.max)
 		pact_cut_total += maxi(0,fortress_hp-max_hp) # PV actuels qui suivent le nouveau plafond (v0.307)
 		fortress_hp = mini(fortress_hp,max_hp)
 		event_log.append("%.9f pacte %d" % [elapsed, max_hp])
