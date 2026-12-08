@@ -24,6 +24,9 @@ const CARTOUCHE_CODES := [40,42,46,52,70]
 const OfferMaps = preload("res://scripts/offer_maps.gd")
 const MAP_CODES := [28,29,62,74]
 const LEVEL_CODES := [43,54]
+## Exemples calculés par le jeu (v0.316) : Premier sang, Coup de grâce, Perce-armures, Chasseur et Prime des champions, Exécution.
+const OfferExamples = preload("res://scripts/offer_examples.gd")
+const EXAMPLE_CODES := [30,31,69,60,61,44]
 var checks: int = 0
 var failures: int = 0
 var tally: Dictionary = {}
@@ -53,7 +56,7 @@ func run() -> void:
 		await verify_rebuild(side)
 		verify_acquired(side)
 	await verify_wheel()
-	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none"]:
+	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("OFFER_SHEET_V313_TESTS checks=%d failures=%d" % [checks,failures])
@@ -307,6 +310,12 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and sheet.get_child_count() == expected and sheet.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : aperçu seul à la place du texte" % tag)
 		check(s.bonus_impact_titles[cell].text == OfferMaps.TITLES[values.kind] and not s.bonus_paid_note.visible,"%s : titre de l'aperçu" % tag)
 		note("map_alone")
+		return
+	if code in EXAMPLE_CODES:
+		var example: Dictionary = OfferExamples.facts(code,m)
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.get_child_count() == (4 if code == Model.B_EXECUTE else 2),"%s : exemples seuls à la place du texte" % tag)
+		check(s.bonus_impact_titles[cell].text == OfferExamples.TITLES[example.kind] and not s.bonus_paid_note.visible,"%s : titre des exemples" % tag)
+		note("example_alone")
 		return
 	var levels: bool = code in LEVEL_CODES
 	var targets: int = OfferMaps.facts(code,m).targets.size() if levels else 0

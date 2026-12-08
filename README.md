@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.316**. Détail des offres : exemples calculés par le jeu pour Premier sang et Coup de grâce (seuils de PV), Perce-armures (bouclier, Blindé, lourds), Chasseur et Prime des champions (champion mutant et boss) et Exécution (quatre cibles) ; règles inchangées. [Notes](design/essais/v0316_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.316).
+
 **Prototype v0.315**. Détail des offres : aperçus sur la miniature pour la Forge ardente (défenseur qui gagnera le niveau), Promotion et Ascension (défenseurs améliorés) et les zones de Dernier rempart, Embuscade et Dernier carré (trajet concerné, une entrée au choix) ; règles inchangées. [Notes](design/essais/v0315_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.315).
 
 **Prototype v0.314**. Détail des offres : encarts de forteresse et d'économie pour Intérêts, Réparations, Pacte de sang, Herse, Muraille vivante et Dernier souffle, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0314_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.314).

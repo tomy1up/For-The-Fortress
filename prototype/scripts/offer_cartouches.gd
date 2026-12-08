@@ -7,6 +7,7 @@ const Model = preload("res://scripts/valley_model.gd")
 const Portraits = preload("res://scripts/portraits.gd")
 const Parts = preload("res://scripts/mission_marks.gd")
 const OfferMaps = preload("res://scripts/offer_maps.gd")
+const OfferExamples = preload("res://scripts/offer_examples.gd")
 
 const INTEREST := "interest"
 const REPAIRS := "repairs"
@@ -104,6 +105,7 @@ const STAND_STYLES: Array = [["302927","775547","63483e","f5b09f","pv_24","Coup 
 ## Forge ardente, Promotion, Ascension et zones d'effet : aperçus sur la miniature (`offer_maps.gd`, v0.315).
 static func facts(code: int, model: RefCounted) -> Dictionary:
 	if code in OfferMaps.CODES: return OfferMaps.facts(code,model)
+	if code in OfferExamples.CODES: return OfferExamples.facts(code,model) # exemples calculés par le jeu (v0.316)
 	var owned: Array = model.bonuses.duplicate()
 	owned.append(code)
 	var hp: int = int(model.fortress_hp)

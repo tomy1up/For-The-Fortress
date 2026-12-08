@@ -10,6 +10,7 @@ const Portraits = preload("res://scripts/portraits.gd")
 const Parts = preload("res://scripts/mission_marks.gd")
 const Cartouches = preload("res://scripts/offer_cartouches.gd")
 const OfferMaps = preload("res://scripts/offer_maps.gd")
+const OfferExamples = preload("res://scripts/offer_examples.gd")
 
 ## Pictogrammes de l'offre (bande de cases de 32 px des cartes) : 20 px après la largeur mesurée du titre, 2 px plus bas.
 const STRIP_GAP := 20.0
@@ -138,15 +139,16 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 	var result: Dictionary = {"sheet":null,"title":"","note":false}
 	if preview.is_empty(): return result
 	var kind: String = str(facts.get("kind",""))
-	if kind in Cartouches.ALONE or kind in OfferMaps.ALONE:
-		# Intérêts, Réparations, Herse, Muraille vivante, Dernier souffle (v0.314), Forge ardente et zones d'effet (v0.315) :
-		# l'encart remplace la description, déjà écrite au-dessus.
+	if kind in Cartouches.ALONE or kind in OfferMaps.ALONE or kind in OfferExamples.ALONE:
+		# Intérêts, Réparations, Herse, Muraille vivante, Dernier souffle (v0.314), Forge ardente et zones d'effet (v0.315),
+		# exemples calculés par le jeu (v0.316) : l'encart remplace la description, déjà écrite au-dessus.
 		var alone := Control.new()
 		alone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var mapped: bool = kind in OfferMaps.ALONE
-		alone.custom_minimum_size = Vector2(SHEET_WIDTH,OfferMaps.draw(alone,facts) if mapped else Cartouches.draw(alone,facts))
+		var example: bool = kind in OfferExamples.ALONE
+		alone.custom_minimum_size = Vector2(SHEET_WIDTH,OfferMaps.draw(alone,facts) if mapped else OfferExamples.draw(alone,facts) if example else Cartouches.draw(alone,facts))
 		result.sheet = alone
-		result.title = OfferMaps.TITLES[kind] if mapped else Cartouches.TITLES[kind]
+		result.title = OfferMaps.TITLES[kind] if mapped else OfferExamples.TITLES[kind] if example else Cartouches.TITLES[kind]
 		return result
 	var levels: bool = kind == OfferMaps.LEVELS
 	var pact: bool = kind == Cartouches.PACT
