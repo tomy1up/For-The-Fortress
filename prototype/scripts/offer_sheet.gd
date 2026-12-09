@@ -4,6 +4,7 @@ extends RefCounted
 ## et or de combat versé au choix (1d671b4d). Rendu seulement : la fiche lit l'aperçu du modèle (`bonus_preview`) sans rien changer.
 ## v0.314 : encarts de forteresse et d'économie (Intérêts, Réparations, Pacte de sang, Herse, Muraille vivante, Dernier souffle) dans `offer_cartouches.gd`.
 ## v0.315 : aperçus sur la miniature (Forge ardente, Promotion, Ascension, zones d'effet) dans `offer_maps.gd`.
+## v0.316 : exemples calculés par le jeu dans `offer_examples.gd` ; v0.317 : Frénésie sanguinaire, Moral montant et Rage du désespoir dans `offer_growth.gd`.
 ## Valeurs reprises des ateliers de Codex ; libellés construits dans l'ordre de `_label` de `main.gd` (taille posée avant la police).
 const Model = preload("res://scripts/valley_model.gd")
 const Portraits = preload("res://scripts/portraits.gd")
@@ -11,6 +12,7 @@ const Parts = preload("res://scripts/mission_marks.gd")
 const Cartouches = preload("res://scripts/offer_cartouches.gd")
 const OfferMaps = preload("res://scripts/offer_maps.gd")
 const OfferExamples = preload("res://scripts/offer_examples.gd")
+const OfferGrowth = preload("res://scripts/offer_growth.gd")
 
 ## Pictogrammes de l'offre (bande de cases de 32 px des cartes) : 20 px après la largeur mesurée du titre, 2 px plus bas.
 const STRIP_GAP := 20.0
@@ -139,24 +141,26 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 	var result: Dictionary = {"sheet":null,"title":"","note":false}
 	if preview.is_empty(): return result
 	var kind: String = str(facts.get("kind",""))
-	if kind in Cartouches.ALONE or kind in OfferMaps.ALONE or kind in OfferExamples.ALONE:
+	if kind in Cartouches.ALONE or kind in OfferMaps.ALONE or kind in OfferExamples.ALONE or kind in OfferGrowth.ALONE:
 		# Intérêts, Réparations, Herse, Muraille vivante, Dernier souffle (v0.314), Forge ardente et zones d'effet (v0.315),
-		# exemples calculés par le jeu (v0.316) : l'encart remplace la description, déjà écrite au-dessus.
+		# exemples calculés par le jeu (v0.316), Moral montant (v0.317) : l'encart remplace la description, déjà écrite au-dessus.
 		var alone := Control.new()
 		alone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var mapped: bool = kind in OfferMaps.ALONE
 		var example: bool = kind in OfferExamples.ALONE
-		alone.custom_minimum_size = Vector2(SHEET_WIDTH,OfferMaps.draw(alone,facts) if mapped else OfferExamples.draw(alone,facts) if example else Cartouches.draw(alone,facts))
+		var growth: bool = kind in OfferGrowth.ALONE
+		alone.custom_minimum_size = Vector2(SHEET_WIDTH,OfferMaps.draw(alone,facts) if mapped else OfferExamples.draw(alone,facts) if example else OfferGrowth.draw(alone,facts) if growth else Cartouches.draw(alone,facts))
 		result.sheet = alone
-		result.title = OfferMaps.TITLES[kind] if mapped else OfferExamples.TITLES[kind] if example else Cartouches.TITLES[kind]
+		result.title = OfferMaps.TITLES[kind] if mapped else OfferExamples.TITLES[kind] if example else OfferGrowth.TITLES[kind] if growth else Cartouches.TITLES[kind]
 		return result
 	var levels: bool = kind == OfferMaps.LEVELS
 	var pact: bool = kind == Cartouches.PACT
+	var above: bool = kind in OfferGrowth.ABOVE
 	var paid: bool = gold_paid(preview) > 0
 	var recruits: bool = prices_change(preview.get("purchases",[]))
 	var upgrades: bool = prices_change(preview.get("upgrades",[]))
 	var gauges: bool = fortress_changes(preview)
-	if not (paid or recruits or upgrades or gauges or pact or levels or not units.is_empty()): return result
+	if not (paid or recruits or upgrades or gauges or pact or above or levels or not units.is_empty()): return result
 	var sheet := Control.new()
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sheet.custom_minimum_size = Vector2(SHEET_WIDTH,0)
@@ -181,6 +185,11 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 		Cartouches.pact(sheet,facts,top)
 		sheet.custom_minimum_size.y = top+Cartouches.PACT_TILE.y
 		top += Cartouches.PACT_SPACE
+	if above:
+		# Frénésie sanguinaire et Rage du désespoir (v0.317, maquettes c95fe853 et 8a40f08c) : encart au-dessus des défenseurs, 124 et 155 px réservés.
+		OfferGrowth.draw_above(sheet,facts,top)
+		sheet.custom_minimum_size.y = top+OfferGrowth.HEIGHTS[kind]
+		top += OfferGrowth.SPACES[kind]
 	if levels:
 		# Promotion et Ascension (v0.315, maquette 750bfbf9) : défenseurs améliorés et leurs emplacements, puis leurs lignes sous la légende des statistiques ;
 		# sans bénéficiaire, la phrase d'explication remplace le texte.
@@ -196,7 +205,7 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 		if (gauges and paragraph.begins_with(HP_PARAGRAPH)) or (paid and paragraph.begins_with(GOLD_PARAGRAPH)): continue
 		head.append(paragraph)
 	if units.is_empty():
-		# Sans défenseur concerné : le reste du texte de l'aperçu, sous les jauges ou l'encart du Pacte.
+		# Sans défenseur concerné : le reste du texte de l'aperçu, sous les jauges ou l'encart du Pacte, de Frénésie ou de Rage.
 		if not head.is_empty():
 			var rest: Label = wrapped_label(sheet,"\n\n".join(head),Rect2(0,top,SHEET_WIDTH,0),PARAGRAPH_FONT,PARAGRAPH_INK)
 			# Hauteur du libellé : calculée hors de l'arbre, elle couvre toujours ses lignes une fois affiché (au pixel près, jamais moins).

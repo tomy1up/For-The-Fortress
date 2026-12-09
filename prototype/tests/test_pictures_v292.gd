@@ -210,7 +210,9 @@ func verify_bonuses(faction: int) -> void:
 		var slots: Array = s.impact_slots
 		var sheet: Control = s.bonus_sheets[0]
 		var rows: Array = [] if sheet == null else sheet.get_children().filter(func(child: Node) -> bool: return child.has_meta("slot"))
-		check(rows.size() == slots.size(),"Bonus %d : une ligne par défenseur cité (%d, %d)" % [code,rows.size(),slots.size()])
+		# Moral montant (v0.317, maquette 97116a3d) : la frise des vagues restantes remplace les lignes des défenseurs.
+		var frieze: bool = code == Model.B_MORALE
+		check(rows.size() == (0 if frieze else slots.size()),"Bonus %d : une ligne par défenseur cité (%d, %d)" % [code,rows.size(),slots.size()])
 		for rank in range(mini(rows.size(),slots.size())):
 			var unit: Dictionary = s.model.defenders[slots[rank]]
 			var portrait = rows[rank].get_child(0)

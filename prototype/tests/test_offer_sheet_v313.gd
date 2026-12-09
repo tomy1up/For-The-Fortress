@@ -27,6 +27,11 @@ const LEVEL_CODES := [43,54]
 ## Exemples calculés par le jeu (v0.316) : Premier sang, Coup de grâce, Perce-armures, Chasseur et Prime des champions, Exécution.
 const OfferExamples = preload("res://scripts/offer_examples.gd")
 const EXAMPLE_CODES := [30,31,69,60,61,44]
+## Bonus de dégâts qui grandissent (v0.317), vérifiés en détail par `test_offer_sheet_v317.gd` : Moral montant seul,
+## Frénésie sanguinaire et Rage du désespoir au-dessus des lignes des défenseurs.
+const OfferGrowth = preload("res://scripts/offer_growth.gd")
+const GROWTH_ALONE := [32]
+const GROWTH_ABOVE := [55,48]
 var checks: int = 0
 var failures: int = 0
 var tally: Dictionary = {}
@@ -56,7 +61,7 @@ func run() -> void:
 		await verify_rebuild(side)
 		verify_acquired(side)
 	await verify_wheel()
-	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone"]:
+	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone","growth_alone","growth_rows","growth_text"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("OFFER_SHEET_V313_TESTS checks=%d failures=%d" % [checks,failures])
@@ -317,6 +322,12 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(s.bonus_impact_titles[cell].text == OfferExamples.TITLES[example.kind] and not s.bonus_paid_note.visible,"%s : titre des exemples" % tag)
 		note("example_alone")
 		return
+	if code in GROWTH_ALONE:
+		var growth: Dictionary = OfferGrowth.facts(code,m)
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.get_child_count() == growth.waves.size()+2,"%s : frise seule à la place du texte" % tag)
+		check(s.bonus_impact_titles[cell].text == OfferGrowth.TITLES[growth.kind] and not s.bonus_paid_note.visible,"%s : titre de la frise" % tag)
+		note("growth_alone")
+		return
 	var levels: bool = code in LEVEL_CODES
 	var targets: int = OfferMaps.facts(code,m).targets.size() if levels else 0
 	if levels and targets == 0:
@@ -325,7 +336,9 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		note("levels_none")
 		return
 	var pact: bool = code == Model.H_PACT
-	if not (paid or recruits or upgrades or gauges or pact or levels or not units.is_empty()):
+	var above: bool = code in GROWTH_ABOVE
+	var bloodlust: bool = code == Model.B_BLOODLUST
+	if not (paid or recruits or upgrades or gauges or pact or above or levels or not units.is_empty()):
 		check(sheet == null and s.bonus_impacts[cell].visible and s.bonus_impact_titles[cell].text == "Avec votre défense actuelle" and not s.bonus_paid_note.visible,"%s : texte seul" % tag)
 		note("text_only")
 		return
@@ -360,12 +373,17 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(children[0] is Panel and children[0].position == Vector2(0,top) and children[0].size == Vector2(704,63),"%s : encart du Pacte en tête" % tag)
 		top += 82.0
 		note("pact_rows" if not units.is_empty() else "pact_text")
+	if above:
+		# Frénésie sanguinaire (640 × 110, 124 px réservés) et Rage du désespoir (deux cadres de 446 × 110, flèche et rappel des soins, 155 px réservés), v0.317.
+		check(children[0] is Panel and children[0].position == Vector2(0,top) and children[0].size == (Vector2(640,110) if bloodlust else Vector2(446,110)),"%s : encart en tête" % tag)
+		top += 124.0 if bloodlust else 155.0
+		note("growth_rows" if not units.is_empty() else "growth_text")
 	if levels:
 		# Promotion et Ascension (v0.315) : une ligne de 498 × 35 px par bénéficiaire, la miniature, la légende, puis les lignes des défenseurs à y = 278.
 		check(children[targets] is Control and children[targets].position == Vector2(525,0) and children[targets+1] is Label and children[targets+1].position == Vector2(0,248),"%s : miniature et légende des niveaux" % tag)
 		top = 278.0
 		note("levels_rows")
-	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0)+(targets+2 if levels else 0))
+	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0)+((1 if bloodlust else 4) if above else 0)+(targets+2 if levels else 0))
 	if units.is_empty():
 		if gauges: note("gauges_text")
 		if head.is_empty(): check(others.is_empty(),"%s : rien sous les jauges" % tag)

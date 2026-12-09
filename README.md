@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.317**. Détail des offres : Frénésie sanguinaire (éliminations et chemin jusqu'au plafond), Moral montant (bonus de chaque vague restante) et Rage du désespoir (PV manquants et bonus de dégâts), avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0317_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.317).
+
 **Prototype v0.316**. Détail des offres : exemples calculés par le jeu pour Premier sang et Coup de grâce (seuils de PV), Perce-armures (bouclier, Blindé, lourds), Chasseur et Prime des champions (champion mutant et boss) et Exécution (quatre cibles) ; règles inchangées. [Notes](design/essais/v0316_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.316).
 
 **Prototype v0.315**. Détail des offres : aperçus sur la miniature pour la Forge ardente (défenseur qui gagnera le niveau), Promotion et Ascension (défenseurs améliorés) et les zones de Dernier rempart, Embuscade et Dernier carré (trajet concerné, une entrée au choix) ; règles inchangées. [Notes](design/essais/v0315_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.315).

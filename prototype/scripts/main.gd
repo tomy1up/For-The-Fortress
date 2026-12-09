@@ -4030,8 +4030,8 @@ func _update_bonus_panel() -> void:
 	bonus_body.size.y = 610 if choosing or detailed else 512
 	bonus_title.text = Model.Campaign.BONUSES[entries[bonus_detail_index]].name if detailed else ("Choisissez un bonus héroïque" if model.heroic_choice else "Choisissez un bonus") if choosing else "Vos bonus de partie"
 	bonus_subtitle.text = "" if detailed else (ChoiceMarks.PAIRED_SUBTITLE if not model.heroic_choice and model.paired_bonus_choice() else "Vague %d terminée · Prenez votre temps. Après le choix : 30 s de préparation.") % model.wave if choosing else "Aucun bonus acquis." if entries.is_empty() else "Actifs jusqu’à la fin de cette partie."
-	# Le choix suspend le combat ; recalculer uniquement si une donnée d’aperçu change.
-	var impact_key: String = JSON.stringify([model.faction,model.wave,model.bonus_offer,model.bonuses,model.defenders,model.gold,model.fortress_hp,model.max_hp,model.synergies_enabled]) if choosing else ""
+	# Le choix suspend le combat ; recalculer uniquement si une donnée d’aperçu change (éliminations de la partie : Frénésie sanguinaire, v0.317).
+	var impact_key: String = JSON.stringify([model.faction,model.wave,model.bonus_offer,model.bonuses,model.defenders,model.gold,model.fortress_hp,model.max_hp,model.synergies_enabled,model.total_killed]) if choosing else ""
 	# Quatre bonus acquis : cartes plus étroites pour tenir sur une ligne ; cinq ou six (Héroïque, v0.261) : deux rangées de trois ;
 	# sept ou huit (Héroïque, chapitres 11 à 20, v0.264) : deux rangées de quatre cartes étroites ; sinon trois colonnes.
 	var two_rows: bool = not choosing and entries.size() > 4
