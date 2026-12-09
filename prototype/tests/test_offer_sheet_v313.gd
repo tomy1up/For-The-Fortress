@@ -35,6 +35,9 @@ const GROWTH_ABOVE := [55,48]
 ## Placement et composition de la défense (v0.318), vérifiés en détail par `test_offer_sheet_v318.gd` : Formation serrée et Francs-tireurs sur la miniature,
 ## lignes des défenseurs concernés en dessous ; Armée variée, Doctrine unique et Supériorité numérique au-dessus des lignes des défenseurs.
 const OfferDeployment = preload("res://scripts/offer_deployment.gd")
+## Ennemis visés et ralentis (v0.319), vérifiés en détail par `test_offer_sheet_v319.gd` : liste des ennemis prévus seule (R-34, R-35, R-46) ou au-dessus
+## des lignes des défenseurs (R-12), frise du premier tir seule (R-40, R-60).
+const OfferEnemies = preload("res://scripts/offer_enemies.gd")
 const PLACEMENT_CODES := [25,26]
 const COMPOSITION_CODES := [27,67,68]
 var checks: int = 0
@@ -66,7 +69,7 @@ func run() -> void:
 		await verify_rebuild(side)
 		verify_acquired(side)
 	await verify_wheel()
-	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone","growth_alone","growth_rows","growth_text","placement_none","placement_rows","composition_rows","composition_text"]:
+	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone","growth_alone","growth_rows","growth_text","placement_none","placement_rows","composition_rows","composition_text","enemy_alone","aimed_rows"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("OFFER_SHEET_V313_TESTS checks=%d failures=%d" % [checks,failures])
@@ -333,6 +336,18 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(s.bonus_impact_titles[cell].text == OfferGrowth.TITLES[growth.kind] and not s.bonus_paid_note.visible,"%s : titre de la frise" % tag)
 		note("growth_alone")
 		return
+	var enemy: Dictionary = OfferEnemies.facts(code,m) if code in OfferEnemies.CODES else {}
+	if str(enemy.get("kind","")) in OfferEnemies.ALONE:
+		# Ennemis visés (R-34, R-35, R-46 : en-tête, pictogramme, une carte par ennemi ou la phrase sans ennemi) et frise du premier tir (R-40 ; R-60 : portrait, nom
+		# et durées par défenseur qui ralentit, puis l'allongement), v0.319 : à la place du texte.
+		var slowed: int = enemy.get("units",[]).size()
+		var expected: int = (2+maxi(1,enemy.enemies.size())) if enemy.kind == OfferEnemies.TARGETS else 1 if code != Model.B_STASIS else 1+2*slowed+1
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.get_child_count() == expected,"%s : aperçu des ennemis seul à la place du texte" % tag)
+		check(s.bonus_impact_titles[cell].text == OfferEnemies.TITLES[enemy.kind] and not s.bonus_paid_note.visible,"%s : titre de l'aperçu des ennemis" % tag)
+		note("enemy_alone")
+		return
+	var aimed: bool = str(enemy.get("kind","")) == OfferEnemies.DAMAGE_TARGETS
+	var aimed_count: int = enemy.enemies.size() if aimed else 0
 	var levels: bool = code in LEVEL_CODES
 	var targets: int = OfferMaps.facts(code,m).targets.size() if levels else 0
 	if levels and targets == 0:
@@ -353,13 +368,13 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 	var bloodlust: bool = code == Model.B_BLOODLUST
 	var composed: bool = code in COMPOSITION_CODES
 	var groups: int = OfferDeployment.facts(code,m).groups.size() if composed else 0
-	if not (paid or recruits or upgrades or gauges or pact or above or placed or composed or levels or not units.is_empty()):
+	if not (paid or recruits or upgrades or gauges or pact or above or placed or composed or aimed or levels or not units.is_empty()):
 		check(sheet == null and s.bonus_impacts[cell].visible and s.bonus_impact_titles[cell].text == "Avec votre défense actuelle" and not s.bonus_paid_note.visible,"%s : texte seul" % tag)
 		note("text_only")
 		return
 	check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : fiche à la place du texte, souris laissée au défilement" % tag)
 	if sheet == null: return
-	check(s.bonus_impact_titles[cell].text == ("Or de combat" if paid else "Prix des prochains achats" if recruits or upgrades else OfferMaps.levels_title(OfferMaps.facts(code,m)) if levels else OfferDeployment.TITLES[OfferDeployment.PLACEMENT] if placed else OfferDeployment.TITLES[OfferDeployment.COMPOSITION] if composed else "Avec votre défense actuelle"),"%s : titre de la zone" % tag)
+	check(s.bonus_impact_titles[cell].text == ("Or de combat" if paid else "Prix des prochains achats" if recruits or upgrades else OfferMaps.levels_title(OfferMaps.facts(code,m)) if levels else OfferDeployment.TITLES[OfferDeployment.PLACEMENT] if placed else OfferDeployment.TITLES[OfferDeployment.COMPOSITION] if composed else OfferEnemies.TITLES[OfferEnemies.DAMAGE_TARGETS] if aimed else "Avec votre défense actuelle"),"%s : titre de la zone" % tag)
 	check(s.bonus_paid_note.visible == (recruits or upgrades),"%s : rappel des achats seulement avec les prix" % tag)
 	var children: Array = sheet.get_children()
 	var top: float = 0.0
@@ -398,6 +413,13 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(children[0] is TextureRect and children[0].position == Vector2(0,top) and children[5].position.y == top+(72.0 if groups > 0 else 82.0),"%s : composition en tête" % tag)
 		top += 157.0
 		note("composition_rows" if not units.is_empty() else "composition_text")
+	if aimed:
+		# Chasse aux colosses (v0.319) : en-tête, pictogramme, une carte de 315 × 55 px par ennemi prévu (ou la phrase sans ennemi), « Dégâts par défenseur »,
+		# puis les lignes ou le texte 40 px sous la liste.
+		var listed: float = 88.0 if aimed_count == 0 else 39.0+61.0*ceilf(aimed_count/3.0)
+		check(children[0] is Label and children[0].position == Vector2.ZERO and children[2+maxi(1,aimed_count)] is Label and children[2+maxi(1,aimed_count)].position == Vector2(0,listed+8.0),"%s : ennemis visés en tête" % tag)
+		top = listed+40.0
+		note("aimed_rows" if not units.is_empty() else "aimed_text")
 	if placed:
 		# Formation serrée et Francs-tireurs (v0.318) : miniature, trois libellés, un portrait par bénéficiaire, la légende, puis les lignes des défenseurs à y = 278.
 		check(children[0] is Control and children[0].position == Vector2.ZERO and children[0].size == Vector2(539,230) and children[4+beneficiaries] is Label and children[4+beneficiaries].position == Vector2(0,248),"%s : miniature et légende du placement" % tag)
@@ -409,7 +431,7 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(children[targets] is Control and children[targets].position == Vector2(525,0) and children[targets+1] is Label and children[targets+1].position == Vector2(0,248),"%s : miniature et légende des niveaux" % tag)
 		top = 278.0
 		note("levels_rows")
-	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0)+((1 if bloodlust else 4) if above else 0)+(5+maxi(1,groups) if composed else 0)+(beneficiaries+5 if placed else 0)+(targets+2 if levels else 0))
+	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0)+((1 if bloodlust else 4) if above else 0)+(5+maxi(1,groups) if composed else 0)+(beneficiaries+5 if placed else 0)+(targets+2 if levels else 0)+(3+maxi(1,aimed_count) if aimed else 0))
 	if units.is_empty():
 		if gauges: note("gauges_text")
 		if head.is_empty(): check(others.is_empty(),"%s : rien sous les jauges" % tag)

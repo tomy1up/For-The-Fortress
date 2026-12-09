@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.319**. Détail des offres : ennemis visés par Chasse aux colosses, Chasseurs de rapides, Briseurs de hordes et Tueur de géants dans les vagues restantes, durée du ralentissement au premier tir de Chausse-trappes et Temps suspendu et défenseurs dont le ralentissement s'allonge, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0319_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.319).
+
 **Prototype v0.318**. Détail des offres : bénéficiaires de Formation serrée et de Francs-tireurs sur la miniature de la carte, types, familles ou défenseurs comptés par Armée variée, Doctrine unique et Supériorité numérique, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0318_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.318).
 
 **Prototype v0.317**. Détail des offres : Frénésie sanguinaire (éliminations et chemin jusqu'au plafond), Moral montant (bonus de chaque vague restante) et Rage du désespoir (PV manquants et bonus de dégâts), avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0317_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.317).

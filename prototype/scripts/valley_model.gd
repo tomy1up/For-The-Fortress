@@ -187,6 +187,7 @@ var rules_v253: bool = true
 var rules_v254: bool = true
 const CALTROPS_HIT_SECONDS := 3.0
 const STASIS_HIT_SECONDS := 8.0
+const STASIS_SLOW := 1.5 # Temps suspendu (R-60) : durée des ralentissements des défenseurs ×1,5 ; valeur nommée pour le détail des offres (v0.319), règle inchangée
 const B_RUNIC := 36
 const B_ECHO := 37
 const B_TENACIOUS := 38
@@ -1359,7 +1360,7 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 		result.cap += 2
 		result.radius += 0.5
 		if group: result.secondary += 0.40
-	if B_STASIS in active_bonuses: result.slow = 1.5
+	if B_STASIS in active_bonuses: result.slow = STASIS_SLOW
 	# Bonus héroïques (v0.260).
 	if H_HERO in active_bonuses and slot >= 0 and slot == hero_slot():
 		common += HERO_BONUS
@@ -1429,6 +1430,13 @@ func damage_for(stats: Dictionary, component: String, victim: Dictionary) -> flo
 const HEAVY_ENEMY_TYPES: Array[int] = [3,5,6,7,10,14]
 const SMALL_ENEMY_TYPES: Array[int] = [0,1,2,4,11,15,17]
 const FAST_ENEMY_TYPES: Array[int] = [0,2,4,11,15]
+## Chasse aux colosses (R-12), Chasseurs de rapides (R-34), Briseurs de hordes (R-35) et Tueur de géants (R-46) : cibles et gains nommés pour le détail des offres (v0.319), règles inchangées.
+const B_COLOSSUS := 11
+const COLOSSUS_TYPES := [3,5,6,7] # ours, unités lourdes, gardes d'élite et boss
+const COLOSSUS_BONUS := 0.20
+const FASTHUNT_BONUS := 0.30
+const SMALLHUNT_BONUS := 0.25
+const GIANTS_BONUS := 0.40
 
 ## Multiplicateur propre à l'unité selon la cible, sur le tir direct : ennemi déjà blessé, lourd, petit ou rapide.
 static func target_multiplier(stats: Dictionary, victim: Dictionary) -> float:
@@ -1453,7 +1461,7 @@ func progress_multiplier(stats: Dictionary, victim: Dictionary) -> float:
 
 func _damage_with_bonuses(stats: Dictionary, component: String, victim: Dictionary, active_bonuses: Array) -> float:
 	var reference: float = stats[{"direct":"reference_damage","secondary":"reference_secondary","curse":"reference_curse"}[component]]
-	var extra: float = 0.20 if 11 in active_bonuses and victim.type in [3,5,6,7] else 0.0
+	var extra: float = COLOSSUS_BONUS if B_COLOSSUS in active_bonuses and victim.type in COLOSSUS_TYPES else 0.0
 	extra += _victim_bonus(component,victim,active_bonuses)
 	var marked: float = 1.0+float(victim.get("mark_bonus",0.0)) if float(victim.get("marked_until",-1.0)) > elapsed+EPS and float(stats.get("mark_seconds",0.0)) <= 0.0 else 1.0
 	return reference * (1.0+stats[component+"_bonus"]+extra) * ((target_multiplier(stats,victim)*progress_multiplier(stats,victim)) if component == "direct" else 1.0) * marked
@@ -1480,9 +1488,9 @@ func _victim_bonus(component: String, victim: Dictionary, active_bonuses: Array)
 	if victim.has("hp") and victim.has("max_hp"):
 		if B_FIRST in active_bonuses and (component == "direct" or _horde_v271()) and float(victim.hp) >= float(victim.max_hp)-EPS: extra += HORDE_FIRST_BONUS if _horde_v271() else 0.25 # Premier sang, version Horde (v0.271) : rebonds, explosions et malédictions aussi
 		if B_FINISH in active_bonuses and float(victim.hp) < 0.5*float(victim.max_hp)-EPS: extra += 0.30
-	if B_FASTHUNT in active_bonuses and int(victim.get("type",-1)) in FAST_ENEMY_TYPES: extra += 0.30
-	if B_SMALLHUNT in active_bonuses and int(victim.get("type",-1)) in SMALL_ENEMY_TYPES: extra += 0.25
-	if B_GIANTS in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += 0.40 # Tueur de géants (R-46), boss compris
+	if B_FASTHUNT in active_bonuses and int(victim.get("type",-1)) in FAST_ENEMY_TYPES: extra += FASTHUNT_BONUS
+	if B_SMALLHUNT in active_bonuses and int(victim.get("type",-1)) in SMALL_ENEMY_TYPES: extra += SMALLHUNT_BONUS
+	if B_GIANTS in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += GIANTS_BONUS # Tueur de géants (R-46), boss compris
 	return extra
 
 func _refresh_windows() -> void:
