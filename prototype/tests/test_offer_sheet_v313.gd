@@ -32,6 +32,11 @@ const EXAMPLE_CODES := [30,31,69,60,61,44]
 const OfferGrowth = preload("res://scripts/offer_growth.gd")
 const GROWTH_ALONE := [32]
 const GROWTH_ABOVE := [55,48]
+## Placement et composition de la défense (v0.318), vérifiés en détail par `test_offer_sheet_v318.gd` : Formation serrée et Francs-tireurs sur la miniature,
+## lignes des défenseurs concernés en dessous ; Armée variée, Doctrine unique et Supériorité numérique au-dessus des lignes des défenseurs.
+const OfferDeployment = preload("res://scripts/offer_deployment.gd")
+const PLACEMENT_CODES := [25,26]
+const COMPOSITION_CODES := [27,67,68]
 var checks: int = 0
 var failures: int = 0
 var tally: Dictionary = {}
@@ -61,7 +66,7 @@ func run() -> void:
 		await verify_rebuild(side)
 		verify_acquired(side)
 	await verify_wheel()
-	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone","growth_alone","growth_rows","growth_text"]:
+	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone","growth_alone","growth_rows","growth_text","placement_none","placement_rows","composition_rows","composition_text"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("OFFER_SHEET_V313_TESTS checks=%d failures=%d" % [checks,failures])
@@ -335,16 +340,26 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(s.bonus_impact_titles[cell].text == "Aucun défenseur éligible","%s : titre sans bénéficiaire" % tag)
 		note("levels_none")
 		return
+	var placed: bool = code in PLACEMENT_CODES
+	var beneficiaries: int = OfferDeployment.facts(code,m).targets.size() if placed else 0
+	if placed and beneficiaries == 0:
+		# Formation serrée et Francs-tireurs sans bénéficiaire (v0.318) : la miniature et ses trois libellés, sans texte ni ligne.
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and sheet.get_child_count() == 4 and all_ignore(sheet) and units.is_empty(),"%s : miniature seule, sans bénéficiaire" % tag)
+		check(s.bonus_impact_titles[cell].text == OfferDeployment.TITLES[OfferDeployment.PLACEMENT] and not s.bonus_paid_note.visible,"%s : titre du placement" % tag)
+		note("placement_none")
+		return
 	var pact: bool = code == Model.H_PACT
 	var above: bool = code in GROWTH_ABOVE
 	var bloodlust: bool = code == Model.B_BLOODLUST
-	if not (paid or recruits or upgrades or gauges or pact or above or levels or not units.is_empty()):
+	var composed: bool = code in COMPOSITION_CODES
+	var groups: int = OfferDeployment.facts(code,m).groups.size() if composed else 0
+	if not (paid or recruits or upgrades or gauges or pact or above or placed or composed or levels or not units.is_empty()):
 		check(sheet == null and s.bonus_impacts[cell].visible and s.bonus_impact_titles[cell].text == "Avec votre défense actuelle" and not s.bonus_paid_note.visible,"%s : texte seul" % tag)
 		note("text_only")
 		return
 	check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : fiche à la place du texte, souris laissée au défilement" % tag)
 	if sheet == null: return
-	check(s.bonus_impact_titles[cell].text == ("Or de combat" if paid else "Prix des prochains achats" if recruits or upgrades else OfferMaps.levels_title(OfferMaps.facts(code,m)) if levels else "Avec votre défense actuelle"),"%s : titre de la zone" % tag)
+	check(s.bonus_impact_titles[cell].text == ("Or de combat" if paid else "Prix des prochains achats" if recruits or upgrades else OfferMaps.levels_title(OfferMaps.facts(code,m)) if levels else OfferDeployment.TITLES[OfferDeployment.PLACEMENT] if placed else OfferDeployment.TITLES[OfferDeployment.COMPOSITION] if composed else "Avec votre défense actuelle"),"%s : titre de la zone" % tag)
 	check(s.bonus_paid_note.visible == (recruits or upgrades),"%s : rappel des achats seulement avec les prix" % tag)
 	var children: Array = sheet.get_children()
 	var top: float = 0.0
@@ -378,12 +393,23 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(children[0] is Panel and children[0].position == Vector2(0,top) and children[0].size == (Vector2(640,110) if bloodlust else Vector2(446,110)),"%s : encart en tête" % tag)
 		top += 124.0 if bloodlust else 155.0
 		note("growth_rows" if not units.is_empty() else "growth_text")
+	if composed:
+		# Armée variée, Doctrine unique et Supériorité numérique (v0.318) : en-tête, gain, règle et un cadre de 70 px par groupe (ou « Aucun défenseur déployé »), 157 px réservés.
+		check(children[0] is TextureRect and children[0].position == Vector2(0,top) and children[5].position.y == top+(72.0 if groups > 0 else 82.0),"%s : composition en tête" % tag)
+		top += 157.0
+		note("composition_rows" if not units.is_empty() else "composition_text")
+	if placed:
+		# Formation serrée et Francs-tireurs (v0.318) : miniature, trois libellés, un portrait par bénéficiaire, la légende, puis les lignes des défenseurs à y = 278.
+		check(children[0] is Control and children[0].position == Vector2.ZERO and children[0].size == Vector2(539,230) and children[4+beneficiaries] is Label and children[4+beneficiaries].position == Vector2(0,248),"%s : miniature et légende du placement" % tag)
+		check(slots == OfferDeployment.facts(code,m).targets,"%s : lignes des bénéficiaires" % tag)
+		top = 278.0
+		note("placement_rows")
 	if levels:
 		# Promotion et Ascension (v0.315) : une ligne de 498 × 35 px par bénéficiaire, la miniature, la légende, puis les lignes des défenseurs à y = 278.
 		check(children[targets] is Control and children[targets].position == Vector2(525,0) and children[targets+1] is Label and children[targets+1].position == Vector2(0,248),"%s : miniature et légende des niveaux" % tag)
 		top = 278.0
 		note("levels_rows")
-	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0)+((1 if bloodlust else 4) if above else 0)+(targets+2 if levels else 0))
+	var others: Array = children.slice((3 if gauges else 0)+(1 if pact else 0)+((1 if bloodlust else 4) if above else 0)+(5+maxi(1,groups) if composed else 0)+(beneficiaries+5 if placed else 0)+(targets+2 if levels else 0))
 	if units.is_empty():
 		if gauges: note("gauges_text")
 		if head.is_empty(): check(others.is_empty(),"%s : rien sous les jauges" % tag)

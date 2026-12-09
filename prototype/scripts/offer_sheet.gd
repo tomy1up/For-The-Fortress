@@ -5,6 +5,7 @@ extends RefCounted
 ## v0.314 : encarts de forteresse et d'économie (Intérêts, Réparations, Pacte de sang, Herse, Muraille vivante, Dernier souffle) dans `offer_cartouches.gd`.
 ## v0.315 : aperçus sur la miniature (Forge ardente, Promotion, Ascension, zones d'effet) dans `offer_maps.gd`.
 ## v0.316 : exemples calculés par le jeu dans `offer_examples.gd` ; v0.317 : Frénésie sanguinaire, Moral montant et Rage du désespoir dans `offer_growth.gd`.
+## v0.318 : placement (Formation serrée, Francs-tireurs) et composition de la défense (Armée variée, Doctrine unique, Supériorité numérique) dans `offer_deployment.gd`.
 ## Valeurs reprises des ateliers de Codex ; libellés construits dans l'ordre de `_label` de `main.gd` (taille posée avant la police).
 const Model = preload("res://scripts/valley_model.gd")
 const Portraits = preload("res://scripts/portraits.gd")
@@ -13,6 +14,7 @@ const Cartouches = preload("res://scripts/offer_cartouches.gd")
 const OfferMaps = preload("res://scripts/offer_maps.gd")
 const OfferExamples = preload("res://scripts/offer_examples.gd")
 const OfferGrowth = preload("res://scripts/offer_growth.gd")
+const OfferDeployment = preload("res://scripts/offer_deployment.gd")
 
 ## Pictogrammes de l'offre (bande de cases de 32 px des cartes) : 20 px après la largeur mesurée du titre, 2 px plus bas.
 const STRIP_GAP := 20.0
@@ -156,11 +158,13 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 	var levels: bool = kind == OfferMaps.LEVELS
 	var pact: bool = kind == Cartouches.PACT
 	var above: bool = kind in OfferGrowth.ABOVE
+	var placed: bool = kind == OfferDeployment.PLACEMENT
+	var composed: bool = kind in OfferDeployment.ABOVE
 	var paid: bool = gold_paid(preview) > 0
 	var recruits: bool = prices_change(preview.get("purchases",[]))
 	var upgrades: bool = prices_change(preview.get("upgrades",[]))
 	var gauges: bool = fortress_changes(preview)
-	if not (paid or recruits or upgrades or gauges or pact or above or levels or not units.is_empty()): return result
+	if not (paid or recruits or upgrades or gauges or pact or above or placed or composed or levels or not units.is_empty()): return result
 	var sheet := Control.new()
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sheet.custom_minimum_size = Vector2(SHEET_WIDTH,0)
@@ -190,6 +194,19 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 		OfferGrowth.draw_above(sheet,facts,top)
 		sheet.custom_minimum_size.y = top+OfferGrowth.HEIGHTS[kind]
 		top += OfferGrowth.SPACES[kind]
+	if composed:
+		# Armée variée, Doctrine unique et Supériorité numérique (v0.318, maquette 743c0097) : ce que le bonus compte, au-dessus des défenseurs, 157 px réservés.
+		result.title = OfferDeployment.TITLES[kind]
+		OfferDeployment.composition(sheet,facts,top)
+		sheet.custom_minimum_size.y = top+OfferDeployment.COMPOSITION_HEIGHT
+		top += OfferDeployment.COMPOSITION_SPACE
+	if placed:
+		# Formation serrée et Francs-tireurs (v0.318, maquette 0e146cdd) : miniature, bénéficiaires et gain, puis les lignes des défenseurs concernés
+		# sous la légende des statistiques ; sans bénéficiaire, la miniature seule.
+		result.title = OfferDeployment.TITLES[kind]
+		top = OfferDeployment.placement(sheet,facts)
+		sheet.custom_minimum_size.y = OfferDeployment.PLACEMENT_HEIGHT
+		if facts.targets.is_empty(): return result
 	if levels:
 		# Promotion et Ascension (v0.315, maquette 750bfbf9) : défenseurs améliorés et leurs emplacements, puis leurs lignes sous la légende des statistiques ;
 		# sans bénéficiaire, la phrase d'explication remplace le texte.
@@ -205,7 +222,7 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 		if (gauges and paragraph.begins_with(HP_PARAGRAPH)) or (paid and paragraph.begins_with(GOLD_PARAGRAPH)): continue
 		head.append(paragraph)
 	if units.is_empty():
-		# Sans défenseur concerné : le reste du texte de l'aperçu, sous les jauges ou l'encart du Pacte, de Frénésie ou de Rage.
+		# Sans défenseur concerné : le reste du texte de l'aperçu, sous les jauges ou l'encart du Pacte, de Frénésie, de Rage ou de la composition.
 		if not head.is_empty():
 			var rest: Label = wrapped_label(sheet,"\n\n".join(head),Rect2(0,top,SHEET_WIDTH,0),PARAGRAPH_FONT,PARAGRAPH_INK)
 			# Hauteur du libellé : calculée hors de l'arbre, elle couvre toujours ses lignes une fois affiché (au pixel près, jamais moins).

@@ -1,6 +1,6 @@
 param(
     [string]$EnginePath = '',
-    [ValidatePattern('^\d+\.\d+(\.\d+)?$')][string]$Version = '0.317',
+    [ValidatePattern('^\d+\.\d+(\.\d+)?$')][string]$Version = '0.318',
     [string]$OutputRoot = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -82,6 +82,8 @@ $sourcePaths += @('scripts\offer_maps.gd')
 $sourcePaths += @('scripts\offer_examples.gd')
 # Bonus de degats qui grandissent dans le detail des offres : Frenesie sanguinaire, Moral montant, Rage du desespoir (v0.317, maquettes de Codex acceptees par le porteur le 5 decembre 2026).
 $sourcePaths += @('scripts\offer_growth.gd')
+# Placement et composition de la defense dans le detail des offres : Formation serree, Francs-tireurs, Armee variee, Doctrine unique, Superiorite numerique (v0.318, maquettes de Codex acceptees par le porteur le 5 decembre 2026).
+$sourcePaths += @('scripts\offer_deployment.gd')
 # Menus de campagne, seconde moitie du lot 4 (v0.300, maquettes de Codex acceptees par le porteur du 2 au 4 decembre 2026 ; icones du lot 5B).
 $sourcePaths += @('scripts\menu_marks.gd','assets\ui\icons\alliance_48.png','assets\ui\icons\alliance_48.png.import','assets\ui\icons\horde_48.png','assets\ui\icons\horde_48.png.import','assets\ui\icons\talent_24.png','assets\ui\icons\talent_24.png.import','assets\ui\icons\xp_24.png','assets\ui\icons\xp_24.png.import','assets\ui\icons\choisie_24.png','assets\ui\icons\choisie_24.png.import','assets\ui\icons\heroique_16.png','assets\ui\icons\heroique_16.png.import','assets\ui\icons\biome_gue_24.png','assets\ui\icons\biome_gue_24.png.import','assets\ui\icons\biome_ardoises_24.png','assets\ui\icons\biome_ardoises_24.png.import','assets\ui\icons\biome_marais_24.png','assets\ui\icons\biome_marais_24.png.import','assets\ui\icons\biome_volcan_24.png','assets\ui\icons\biome_volcan_24.png.import','assets\ui\icons\biome_citadelle_24.png','assets\ui\icons\biome_citadelle_24.png.import','assets\ui\icons\biome_desert_24.png','assets\ui\icons\biome_desert_24.png.import','assets\ui\icons\biome_mines_24.png','assets\ui\icons\biome_mines_24.png.import','assets\ui\icons\biome_iles_24.png','assets\ui\icons\biome_iles_24.png.import','assets\ui\icons\biome_cotes_24.png','assets\ui\icons\biome_cotes_24.png.import','assets\ui\icons\biome_necropole_24.png','assets\ui\icons\biome_necropole_24.png.import')
 # Ecran des talents, premiere moitie du lot 5 (v0.301, maquettes de Codex acceptees par le porteur les 3 et 4 decembre 2026 ; icones des lots 5A et 5B deja declarees).

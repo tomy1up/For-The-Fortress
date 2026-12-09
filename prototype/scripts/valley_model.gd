@@ -284,6 +284,14 @@ func max_bonuses() -> int:
 	return bonus_waves().size()+(heroic_waves().size() if heroic_bonus_chapter > 0 and rules_v261 else 0)
 const AURA_RADIUS := 4.2 # plus petit rayon qui garantit un voisin sur chacune des 181 cartes de la campagne (distance maximale entre deux emplacements voisins : 4,12)
 const LEGACY_AURA_RADIUS := 3.6
+## Formation serrée, Francs-tireurs et Armée variée : valeurs nommées pour le détail des offres (v0.318), règles inchangées.
+const TIGHT_REACH := 3.0 # Formation serrée : un autre défenseur à cette distance ou moins
+const TIGHT_BONUS := 0.15
+const LONE_REACH := 4.2 # Francs-tireurs : aucun autre défenseur à cette distance ou moins
+const LONE_BONUS := 0.25
+const LONE_RANGE := 0.5
+const MIXED_STEP := 0.05 # Armée variée : par type de défenseur déployé
+const MIXED_TYPES := 4 # types comptés au plus
 ## Brûlure des unités à `curse_damage` hors famille du chaman (Pyromancien humain), appliquée depuis la v0.221 (décision du porteur, 16 novembre 2026) ; faux pour rejouer un ancien rapport.
 var burn_for_all_curse_units: bool = true
 var talent_rules: int = MetaTalents.Expanded.RULES_CURRENT # Jeu de règles des arbres de talents ; un autre jeu sert à rejouer un ancien rapport.
@@ -1324,11 +1332,11 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 			if other == slot or defenders[other].is_empty(): continue
 			nearest = minf(nearest,slots[slot].distance_to(slots[other]))
 			if int(defenders[other].type) not in types: types.append(int(defenders[other].type))
-		if B_TIGHT in active_bonuses and nearest <= 3.0+EPS: common += 0.15
-		if B_LONE in active_bonuses and nearest > 4.2+EPS:
-			common += 0.25
-			result.range += 0.5
-		if B_MIXED in active_bonuses: common += 0.05*float(mini(4,types.size()))
+		if B_TIGHT in active_bonuses and nearest <= TIGHT_REACH+EPS: common += TIGHT_BONUS
+		if B_LONE in active_bonuses and nearest > LONE_REACH+EPS:
+			common += LONE_BONUS
+			result.range += LONE_RANGE
+		if B_MIXED in active_bonuses: common += MIXED_STEP*float(mini(MIXED_TYPES,types.size()))
 	# Rares et épiques (règles v0.233).
 	var group: bool = int(reference.get("secondary_cap",0)) > 0
 	if B_RUNIC in active_bonuses:
@@ -1767,7 +1775,7 @@ func bonus_useful(code: int) -> bool:
 			var nearest: float = INF
 			for other in deployed:
 				if other != slot: nearest = minf(nearest,slots[slot].distance_to(slots[other]))
-			useful = nearest <= 3.0+EPS if code == B_TIGHT else nearest > 4.2+EPS
+			useful = nearest <= TIGHT_REACH+EPS if code == B_TIGHT else nearest > LONE_REACH+EPS
 		elif code in [B_PROMOTION,B_ASCENSION]: useful = promoted_level(code,defender) > 0
 		if useful: return true
 	return false

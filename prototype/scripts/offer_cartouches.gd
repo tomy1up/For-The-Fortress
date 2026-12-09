@@ -9,6 +9,7 @@ const Parts = preload("res://scripts/mission_marks.gd")
 const OfferMaps = preload("res://scripts/offer_maps.gd")
 const OfferExamples = preload("res://scripts/offer_examples.gd")
 const OfferGrowth = preload("res://scripts/offer_growth.gd")
+const OfferDeployment = preload("res://scripts/offer_deployment.gd")
 
 const INTEREST := "interest"
 const REPAIRS := "repairs"
@@ -108,6 +109,7 @@ static func facts(code: int, model: RefCounted) -> Dictionary:
 	if code in OfferMaps.CODES: return OfferMaps.facts(code,model)
 	if code in OfferExamples.CODES: return OfferExamples.facts(code,model) # exemples calculés par le jeu (v0.316)
 	if code in OfferGrowth.CODES: return OfferGrowth.facts(code,model) # Frénésie sanguinaire, Moral montant, Rage du désespoir (v0.317)
+	if code in OfferDeployment.CODES: return OfferDeployment.facts(code,model) # placement et composition de la défense (v0.318)
 	var owned: Array = model.bonuses.duplicate()
 	owned.append(code)
 	var hp: int = int(model.fortress_hp)
