@@ -2,6 +2,8 @@
 
 Maquette contrôlée sur la v0.295 et présentée le 5 décembre 2026 pour avis.
 
+Acceptée pour le prototype le 9 décembre et intégrée en v0.320. [Fiche de branchement](Reperes_v0320.md)
+
 ![Trois capacités visibles avant le départ et cas d’une menace fatale](essais/capacites_prevision_v0295/Capacites_avant_apres.png)
 
 [Voir le Revenant dans la prévision héroïque à trois entrées](essais/capacites_prevision_v0295/Capacites_taille_native.png)

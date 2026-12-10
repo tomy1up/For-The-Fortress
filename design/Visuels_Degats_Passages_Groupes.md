@@ -2,6 +2,8 @@
 
 Maquette contrôlée sur le Gué en v0.295, proposée au porteur le 5 décembre 2026.
 
+Acceptée pour le prototype le 9 décembre et intégrée en v0.320. [Fiche de branchement](Reperes_v0320.md)
+
 ![Comparaison des cartouches à taille de jeu](essais/passages_v0295/Degats_groupes.png)
 
 Lorsque plusieurs ennemis arrivent ensemble, l’écu fendu et la perte en PV restent à gauche. À droite, les silhouettes du compteur d’ennemis et un nombre précédé de × indiquent combien d’ennemis ont atteint la forteresse, protections comprises. Une arrivée isolée conserve son cartouche « −N PV ». La teinte fatale reste celle du jeu.

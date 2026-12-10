@@ -2,6 +2,8 @@
 
 Maquette contrôlée sur le Gué en v0.300, proposée au porteur le 5 décembre 2026.
 
+Acceptée pour le prototype le 9 décembre et intégrée en v0.320. [Fiche de branchement](Reperes_v0320.md)
+
 ![Distance parcourue en cinq secondes avec Hiver éternel et un ralentissement](essais/bonus_hiver_offre_v0300/Hiver_eternel_Comparatif.png)
 
 [Voir la fiche complète côté Horde](essais/bonus_hiver_offre_v0300/Hiver_eternel_Horde.png)

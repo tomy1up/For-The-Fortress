@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 5 décembre 2026 — Codex
+## État au 10 décembre 2026 — Codex
 
-**5 décembre — Hiver éternel dans le détail de l’offre.** Maquette v0.300 des distances et du cumul, huit captures et 28 distances vérifiées. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
+**10 décembre — Sceau des anciens dans le détail de l’offre.** Maquette v0.320 des rappels et de l’affixe de biome, seize captures et huit choix vérifiés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+
+**5 décembre — Hiver éternel dans le détail de l’offre.** Maquette v0.300 des distances et du cumul, huit captures et 28 distances vérifiées. Acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
 
 **5 décembre — Chausse-trappes et Temps suspendu dans le détail des offres.** Maquette v0.300 des durées, huit captures et quatre choix vérifiés. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
 
@@ -96,7 +98,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **5 décembre — Effets de fin de vague simultanés.** Essai de lisibilité conjoint sur le Gué dans les deux factions. 50 captures. Accepté pour le prototype par le porteur. [Aperçu](design/Visuels_Cumul_Fin_Vague.md)
 
-**5 décembre — Dégâts lors de plusieurs arrivées.** Maquette v0.295 du cartouche compact, 20 captures et 41 965 contrôles Godot ciblés. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Degats_Passages_Groupes.md)
+**5 décembre — Dégâts lors de plusieurs arrivées.** Maquette v0.295 du cartouche compact, 20 captures et 41 965 contrôles Godot ciblés. Acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Degats_Passages_Groupes.md)
 
 **5 décembre — Pacte de sang.** Maquette v0.295 de la baisse de PV maximum en fin de vague, 80 captures et 1 783 contrôles Godot ciblés. Acceptée pour le prototype par le porteur, à brancher. [Aperçu](design/Visuels_Pacte_de_Sang.md)
 
@@ -126,7 +128,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **5 décembre — Affichage des points de vie en entiers.** Règle fixée par le porteur. Maquette de la prévision des capacités corrigée, avec vérification de l’inspection et du boss. 32 captures et 1 007 contrôles de référence. Branchement global à faire. [Comparatif et périmètre](design/Visuels_PV_Entiers.md)
 
-**5 décembre — Capacités des attaquants dans la prévision.** Maquette v0.295 pour la Gardienne, Gueule-de-Vase et le Revenant. 24 captures et 2 884 contrôles de référence. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Capacites_Prevision.md)
+**5 décembre — Capacités des attaquants dans la prévision.** Maquette v0.295 pour la Gardienne, Gueule-de-Vase et le Revenant. 24 captures et 2 884 contrôles de référence. Acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Capacites_Prevision.md)
 
 **5 décembre — Chronologie des groupes dans la prévision.** Maquette v0.295 avec barres d’apparition sur une échelle commune. 20 captures et 2 099 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Chronologie_Prevision.md)
 
@@ -160,7 +162,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **4 décembre — Prochain palier des talents.** Maquette v0.294 avec une jauge pour le premier seuil fermé de chaque spécialisation. 192 répartitions, 3 456 seuils et 256 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Prochain_Palier_Talents.md)
 
-**4 décembre — Aperçu du prochain rang d’un talent.** Maquette v0.294 du bandeau de gains. 882 fiches, 100 aperçus et 747 contrôles de référence. Présentée au porteur avant branchement. [Captures](design/Visuels_Prochain_Rang_Talents.md)
+**4 décembre — Aperçu du prochain rang d’un talent.** Maquette v0.294 du bandeau de gains. 882 fiches, 100 aperçus et 747 contrôles de référence. Acceptée le 9 décembre et branchée en v0.320. [Captures](design/Visuels_Prochain_Rang_Talents.md)
 
 **4 décembre — En-tête des talents.** Maquette v0.294 des points à placer, du plafond et de l’XP. 10 états, 22 captures et 414 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Captures](design/Visuels_Entete_Talents.md)
 

@@ -6,9 +6,9 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-05 — Hiver éternel dans le détail de l’offre (ouvert)
+### 2026-12-10 — Sceau des anciens dans le détail de l’offre (ouvert)
 
-Maquette v0.300 en attente d’avis. H-05 compare la vitesse de base, Hiver éternel à l’entrée et le cumul avec un ralentissement temporaire. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
+Maquette v0.320 en attente d’avis. La fiche H-04 montre les rappels affectés, l’affixe du biome toujours actif et le gain des défenseurs, avec les statistiques par unité. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 
 ### 2026-12-05 — Chausse-trappes et Temps suspendu dans le détail des offres (ouvert)
 
@@ -192,10 +192,6 @@ Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre le
 
 L’essai conjoint `b990427b` est accepté pour le prototype par le porteur. En cas de Pacte et de Réparations, lire le gain du soin avant la réduction du maximum. [Aperçu et contrôle](design/Visuels_Cumul_Fin_Vague.md)
 
-### 2026-12-05 — Dégâts lors de plusieurs arrivées (ouvert)
-
-Maquette v0.295 en attente d’avis. Le cartouche conserve la perte de PV et abrège le nombre d’arrivées par un pictogramme. [Réglages et comparatif](design/Visuels_Degats_Passages_Groupes.md)
-
 ### 2026-12-05 — Pacte de sang (ouvert)
 
 Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1884ab7b`. Pastille `−1 max` déclenchée par H-12, trait sous le nouveau maximum. [Réglages et aperçu](design/Visuels_Pacte_de_Sang.md)
@@ -251,10 +247,6 @@ Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre le
 ### 2026-12-05 — Affichage des PV en entiers (ouvert)
 
 Décision du porteur. Arrondir les nombres de PV dans toutes les vues et infobulles du jeu, y compris Rencontres, inspection, boss et bilan, avec un minimum de 1 PV affiché pour un ennemi vivant. Préserver la précision du modèle, des jauges et du rejeu. La maquette des capacités est corrigée. [Comparatif et points d’intégration](design/Visuels_PV_Entiers.md)
-
-### 2026-12-05 — Capacités des attaquants dans la prévision (ouvert)
-
-Maquette v0.295 soumise au porteur. Trois pictogrammes reprennent les capacités particulières des fiches d’inspection dans la prévision, avec priorité au texte de menace si la place manque. [Réglages et captures](design/Visuels_Capacites_Prevision.md)
 
 ### 2026-12-05 — Chronologie des groupes dans la prévision (ouvert)
 
@@ -319,10 +311,6 @@ Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre le
 ### 2026-12-04 — Prochain palier des talents (ouvert)
 
 Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `cb24e403`. Une jauge au premier seuil fermé de chaque spécialisation, fondée sur les points investis dans les rangées précédentes. [Comparatif et réglages](design/Visuels_Prochain_Palier_Talents.md)
-
-### 2026-12-04 — Aperçu du prochain rang d’un talent (ouvert)
-
-Maquette v0.294 soumise au porteur. Bandeau de gains à partir de la prévision réelle, avec bénéficiaires, portraits et conditions conservés. [Captures et mesures](design/Visuels_Prochain_Rang_Talents.md)
 
 ### 2026-12-04 — En-tête des talents (ouvert)
 
@@ -1534,6 +1522,22 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-04 — Aperçu du prochain rang d’un talent (traité)
+
+Maquette `261cc9d7` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Prochain_Rang_Talents.md)
+
+### 2026-12-05 — Dégâts lors de plusieurs arrivées (traité)
+
+Maquette `e9b3406f` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Degats_Passages_Groupes.md)
+
+### 2026-12-05 — Capacités des attaquants dans la prévision (traité)
+
+Maquette `89d760cc` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Capacites_Prevision.md)
+
+### 2026-12-05 — Hiver éternel dans le détail de l’offre (traité)
+
+Maquette `16f48775` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Hiver_Fiche_Offre_v0300.md)
 
 ### 2026-11-15 — Fantassin squelette, frappe de mêlée (traité)
 

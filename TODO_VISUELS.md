@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Hiver éternel dans le détail de l’offre** — Maquette v0.300 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
+- [x] **Sceau des anciens dans le détail de l’offre** — Maquette v0.320 livrée pour avis le 10 décembre. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+
+- [x] **Hiver éternel dans le détail de l’offre** — Maquette v0.300 acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
 
 - [x] **Chausse-trappes et Temps suspendu dans le détail des offres** — Maquette v0.300 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
 
@@ -100,7 +102,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Vérification conjointe des effets de fin de vague** — Quatre signaux essayés ensemble dans les deux factions sur la v0.295. Essai accepté pour le prototype le 5 décembre. [Aperçu animé](design/Visuels_Cumul_Fin_Vague.md)
 
-- [x] **Dégâts lors de plusieurs arrivées** — Maquette v0.295 du cartouche compact, livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Degats_Passages_Groupes.md)
+- [x] **Dégâts lors de plusieurs arrivées** — Maquette v0.295 du cartouche compact, acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Degats_Passages_Groupes.md)
 
 - [x] **Pacte de sang** — Maquette v0.295 de la baisse de PV maximum, acceptée pour le prototype le 5 décembre, à brancher. [Aperçu animé](design/Visuels_Pacte_de_Sang.md)
 
@@ -130,7 +132,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **PV affichés en entiers** — Règle du porteur le 5 décembre. Maquette corrigée, branchement global à faire. [Comparatif](design/Visuels_PV_Entiers.md)
 
-- [x] **Capacités des attaquants dans la prévision** — Maquette v0.295 livrée pour avis le 5 décembre. [Comparatif](design/Visuels_Capacites_Prevision.md)
+- [x] **Capacités des attaquants dans la prévision** — Maquette v0.295 acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Capacites_Prevision.md)
 
 - [x] **Chronologie des groupes dans la prévision** — Maquette v0.295 acceptée pour le prototype le 5 décembre, à brancher. [Comparatif](design/Visuels_Chronologie_Prevision.md)
 
@@ -164,7 +166,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Prochain palier des talents** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Une jauge au premier seuil fermé de chaque spécialisation. [Comparatif](design/Visuels_Prochain_Palier_Talents.md)
 
-- [x] **Aperçu du prochain rang d’un talent** — Maquette v0.294 livrée pour avis le 4 décembre. Gains de rang, bénéficiaires et conditions d’investissement. [Captures](design/Visuels_Prochain_Rang_Talents.md)
+- [x] **Aperçu du prochain rang d’un talent** — Maquette v0.294 acceptée le 9 décembre et branchée en v0.320. Gains de rang, bénéficiaires et conditions d’investissement. [Captures](design/Visuels_Prochain_Rang_Talents.md)
 
 - [x] **En-tête des talents** — Maquette v0.294 acceptée pour le prototype le 4 décembre, à brancher. Emblème, points à placer et XP jusqu’au prochain seuil. [Captures](design/Visuels_Entete_Talents.md)
 
