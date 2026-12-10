@@ -137,6 +137,15 @@ func verify_affixes() -> void:
 			var s = game(number,0,-1,heroic == 1);s._update_interface()
 			var expected: Array[String] = []
 			for id in [affix,recalled]: if not id.is_empty(): expected.append(id)
+			if not recalled.is_empty(): # un cadre par affixe quand un rappel est prévu (v0.312, maquette f55e3c03) : la ligne et ses pictogrammes sont cachés
+				var cards: Array = s.affix_cards.get_children() if s.affix_cards != null else []
+				check(cards.size() == expected.size() and not s.affix_label.visible and s.affix_icons.all(func(icon): return not icon.visible),"Mission %d : un cadre par affixe" % number)
+				for index in range(mini(cards.size(),expected.size())):
+					check(cards[index].get_child(0).texture == Portraits.affix(expected[index]),"Mission %d : pictogramme de %s" % [number,expected[index]])
+					for label in s.map_view.entry_label_layouts(): check(not cards[index].get_global_rect().intersects(label.area),"Mission %d : le cadre de l'affixe ne touche pas %s" % [number,str(label.number)])
+				if not cards.is_empty(): check(cards[-1].get_global_rect().end.x <= 560.0,"Mission %d : les cadres tiennent dans l'en-tête" % number)
+				s.free()
+				continue
 			for index in range(2):
 				check(s.affix_icons[index].visible == (index < expected.size()),"Mission %d : un pictogramme par affixe" % number)
 				if index < expected.size(): check(s.affix_icons[index].texture == Portraits.affix(expected[index]),"Mission %d : pictogramme de %s" % [number,expected[index]])
@@ -147,9 +156,9 @@ func verify_affixes() -> void:
 				for label in s.map_view.entry_label_layouts(): check(not Rect2(s.affix_label.global_position,Vector2(font.get_string_size(s.affix_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x,20)).intersects(label.area),"Mission %d : la ligne de l'affixe ne touche pas %s" % [number,str(label.number)])
 			s.free()
 	var plain = game(124,0,-1,true);plain._update_interface()
-	check(plain.affix_icons[1].visible and plain.affix_icons[1].modulate.a == 1.0,"Affixe rappelé actif : pictogramme net")
+	check(plain.affix_cards.get_child_count() == 2 and plain.affix_cards.get_child(1).get_child(0).modulate.a == 1.0,"Affixe rappelé actif : pictogramme net")
 	plain.model.bonuses.append(Model.H_SEAL);plain._update_interface()
-	check(plain.model.active_recalled_affix().is_empty() and plain.affix_icons[1].modulate.a < 1.0 and plain.affix_icons[0].modulate.a == 1.0,"Sceau des anciens : seul le rappel s'estompe")
+	check(plain.model.active_recalled_affix().is_empty() and plain.affix_cards.get_child(1).get_child(0).modulate.a < 1.0 and plain.affix_cards.get_child(0).get_child(0).modulate.a == 1.0,"Sceau des anciens : seul le rappel s'estompe")
 	plain.free()
 
 # ---------------------------------------------------------------- bonus
@@ -196,22 +205,20 @@ func verify_bonuses(faction: int) -> void:
 			check(row[rank].position.y >= scope.position.y+scope.get_line_count()*scope.get_line_height()-2.0 and row[rank].get_rect().end.y <= s.bonus_notes[0].position.y+1.0,"Bonus %d : portraits entre les bénéficiaires et la remarque" % code)
 		check(not s.bonus_notes[0].text.contains("concerné%s" % "s") and (expected.is_empty() or not s.bonus_notes[0].text.contains("défenseurs concernés")),"Bonus %d : plus de compte écrit (%s)" % [code,s.bonus_notes[0].text])
 		check(s.bonus_notes[0].get_line_count()*s.bonus_notes[0].get_line_height() <= s.bonus_notes[0].size.y,"Bonus %d : la remarque tient" % code)
-		# Détail : un portrait par paragraphe de défenseur, sur sa première ligne.
+		# Détail : une ligne par défenseur cité, avec son portrait et son nom (v0.313, maquette d6132c0b : la fiche remplace le texte).
 		s._open_bonus_details(0)
 		var slots: Array = s.impact_slots
-		var paragraphs: PackedStringArray = s.bonus_impacts[0].text.split("\n\n")
-		var pitch: float = s.bonus_impacts[0].get_theme_font("font").get_height(15)+s.bonus_impacts[0].get_theme_constant("line_spacing")
-		var line: int = 0
-		for number in range(paragraphs.size()):
-			var rank: int = number-(paragraphs.size()-slots.size())
-			if rank >= 0:
-				var unit: Dictionary = s.model.defenders[slots[rank]]
-				var portrait = s.bonus_unit_portraits[0][rank]
-				check(paragraphs[number].begins_with(str(Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name))) and portrait.visible and portrait.texture == Portraits.unit(unit.type) and portrait.badge == Portraits.badge_for(unit.level,unit.branch),"Bonus %d : portrait du paragraphe %d" % [code,rank])
-				check(is_equal_approx(portrait.position.y,pitch*line) and portrait.size.y <= pitch*(paragraphs[number].count("\n")+1),"Bonus %d : portrait à la hauteur de son paragraphe" % code)
-			line += paragraphs[number].count("\n")+2
-		for rank in range(slots.size(),6): check(not s.bonus_unit_portraits[0][rank].visible,"Bonus %d : pas de portrait en trop" % code)
-		check(is_equal_approx(s.bonus_impacts[0].get_theme_stylebox("normal").content_margin_left,0.0 if slots.is_empty() else 52.0),"Bonus %d : texte décalé seulement devant des portraits" % code)
+		var sheet: Control = s.bonus_sheets[0]
+		var rows: Array = [] if sheet == null else sheet.get_children().filter(func(child: Node) -> bool: return child.has_meta("slot"))
+		# Moral montant (v0.317, maquette 97116a3d) : la frise des vagues restantes remplace les lignes des défenseurs.
+		var frieze: bool = code == Model.B_MORALE
+		check(rows.size() == (0 if frieze else slots.size()),"Bonus %d : une ligne par défenseur cité (%d, %d)" % [code,rows.size(),slots.size()])
+		for rank in range(mini(rows.size(),slots.size())):
+			var unit: Dictionary = s.model.defenders[slots[rank]]
+			var portrait = rows[rank].get_child(0)
+			check(int(rows[rank].get_meta("slot")) == slots[rank] and portrait.texture == Portraits.unit(unit.type) and portrait.badge == Portraits.badge_for(unit.level,unit.branch),"Bonus %d : portrait de la ligne %d" % [code,rank])
+			check(rows[rank].get_child(1).text == str(Model.ROSTER[unit.type].get("short_name",Model.ROSTER[unit.type].name)),"Bonus %d : nom de la ligne %d" % [code,rank])
+		check(slots.is_empty() or (sheet != null and not s.bonus_impacts[0].visible),"Bonus %d : la fiche remplace le texte devant des défenseurs" % code)
 		check(not s.bonus_audiences[0][0].visible,"Bonus %d : pas de seconde rangée dans le détail" % code)
 		s._close_bonus_details()
 		# Bonus acquis : mêmes bénéficiaires, sauf les promotions, déjà faites.

@@ -1,5 +1,45 @@
 # For the Fortress!
 
+**Prototype v0.320**. Distance parcourue avec Hiver éternel dans le détail de l'offre, capacités de la Gardienne, de Gueule-de-Vase et du Revenant dans la prévision de vague, nombre d'arrivées en pictogramme dans la bulle des dégâts de passage et bandeau du prochain rang dans la fiche d'un talent ; règles inchangées. [Notes](design/essais/v0320_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.320).
+
+**Prototype v0.319**. Détail des offres : ennemis visés par Chasse aux colosses, Chasseurs de rapides, Briseurs de hordes et Tueur de géants dans les vagues restantes, durée du ralentissement au premier tir de Chausse-trappes et Temps suspendu et défenseurs dont le ralentissement s'allonge, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0319_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.319).
+
+**Prototype v0.318**. Détail des offres : bénéficiaires de Formation serrée et de Francs-tireurs sur la miniature de la carte, types, familles ou défenseurs comptés par Armée variée, Doctrine unique et Supériorité numérique, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0318_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.318).
+
+**Prototype v0.317**. Détail des offres : Frénésie sanguinaire (éliminations et chemin jusqu'au plafond), Moral montant (bonus de chaque vague restante) et Rage du désespoir (PV manquants et bonus de dégâts), avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0317_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.317).
+
+**Prototype v0.316**. Détail des offres : exemples calculés par le jeu pour Premier sang et Coup de grâce (seuils de PV), Perce-armures (bouclier, Blindé, lourds), Chasseur et Prime des champions (champion mutant et boss) et Exécution (quatre cibles) ; règles inchangées. [Notes](design/essais/v0316_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.316).
+
+**Prototype v0.315**. Détail des offres : aperçus sur la miniature pour la Forge ardente (défenseur qui gagnera le niveau), Promotion et Ascension (défenseurs améliorés) et les zones de Dernier rempart, Embuscade et Dernier carré (trajet concerné, une entrée au choix) ; règles inchangées. [Notes](design/essais/v0315_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.315).
+
+**Prototype v0.314**. Détail des offres : encarts de forteresse et d'économie pour Intérêts, Réparations, Pacte de sang, Herse, Muraille vivante et Dernier souffle, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0314_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.314).
+
+**Prototype v0.313**. Détail d'une offre de bonus : pictogrammes de la carte à côté du titre, une ligne par défenseur avec ses valeurs avant et après, prix des prochains achats en colonnes, jauges des PV de la forteresse et cartouche de l'or de combat ; règles inchangées. [Notes](design/essais/v0313_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.313).
+
+**Prototype v0.312**. Écran de mission : affixe du biome et rappel héroïque en deux cadres (rappel scellé marqué d'un sceau), totaux de la mission sous le plateau après le combat et maillon de synergie dégagé en mission 192 ; règles inchangées. [Notes](design/essais/v0312_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.312).
+
+**Prototype v0.311**. Prévision de vague : repères des capacités des attaquants des biomes, chronologie des apparitions de chaque groupe et survol croisé entre les puces d'entrée et le plateau ; règles inchangées. [Notes](design/essais/v0311_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.311).
+
+**Prototype v0.310**. Fiche d'inspection des attaquants des biomes : Braises du Golem, or que le Crabe peut voler, charge du Bouquetin avec son seuil sur la jauge, rafale du Scorpion et Taupe sous terre ; règles inchangées. [Notes](design/essais/v0310_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.310).
+
+**Prototype v0.309**. Fiche d'inspection : statuts en cadres pour les traits des champions, la Gardienne, Gueule-de-Vase, la relève et le bouclier restant, et effets temporaires avec leurs secondes restantes ; règles inchangées. [Notes](design/essais/v0309_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.309).
+
+**Prototype v0.308**. Signaux près de la porte : passage bloqué par la Herse ou la Muraille vivante, Dernier souffle, place à l'écart des pastilles de vol, et protections restantes de la vague dans le panneau gauche ; règles inchangées. [Notes](design/essais/v0308_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.308).
+
+**Prototype v0.307**. Signaux de fin de vague : Pacte de sang, réparations, intérêts, anneau de niveau de la Forge ardente, de la Promotion et de l'Ascension, et cartouche des dégâts séparé du soin ; règles inchangées. [Notes](design/essais/v0307_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.307).
+
+**Prototype v0.306**. Choix des bonus : progression des deux choix d'une vague, réserve de la relance, carte active au clavier, focus sur la première carte héroïque, et pastille de variation du maximum de PV après le choix ; règles inchangées. [Notes](design/essais/v0306_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.306).
+
+**Prototype v0.305**. Bonus acquis : losanges des protections de la Herse et de la Muraille vivante, état du Dernier souffle, or versé par Trésor de guerre et Fortune royale, et le même état dans les fiches détaillées ; règles inchangées. [Notes](design/essais/v0305_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.305).
+
+**Prototype v0.304**. Bilan : le résultat de chaque vague s'affiche en pictogramme (coche, croix, tiret, point d'interrogation) et le message d'export du rapport passe, raccourci, sous son bouton ; règles et rapport inchangés. [Notes](design/essais/v0304_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.304).
+
+**Prototype v0.303**. PV entiers à l'affichage : prévision, inspection, boss, bilan et rapport lisible arrondissent les PV à l'entier le plus proche (au moins 1 pour un ennemi vivant) ; valeurs et calculs inchangés. [Notes](design/essais/v0303_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.303).
+
+**Prototype v0.302**. Boutique : motif et raison sur chaque carte (seuil de missions, PO insuffisantes, unité acquise ou améliorée, option choisie), comparatif avec pictogrammes et pastilles + ou − de l'unité de boutique (maquettes de Codex). [Notes](design/essais/v0302_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.302).
+
+**Prototype v0.301**. Écran des talents : pictogrammes des caractéristiques dans les arbres, en-tête avec emblème, points à placer et prochain point, jauge du prochain palier, prérequis du talent consulté et confirmation de réinitialisation illustrée (maquettes de Codex). [Notes](design/essais/v0301_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.301).
+
 **Prototype v0.300**. Menus de campagne, faction, progression et chapitres : colonnes et emblèmes des factions, progression illustrée avec une barre d'XP, solde et récompenses en pictogrammes, biome et une case par mission dans la liste des chapitres, état de l'option de boutique sur sa case (maquettes de Codex et icônes du lot 5B). [Notes](design/essais/v0300_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.300).
 
 **Prototype v0.299**. Menus de campagne, mission et Héroïque : fiches des Rencontres en pictogrammes et PV entiers, avec une liste défilante (le dixième type d'ennemi n'est plus caché), rappels de l'Héroïque illustrés (Vents contraires annoncés permanents), pictogrammes des bonus dans la fiche de chapitre, nouveautés et unité héroïque dans l'encart (maquettes de Codex). [Notes](design/essais/v0299_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.299).

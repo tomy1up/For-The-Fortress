@@ -401,7 +401,7 @@ for name,state,faction in cases:
         assert snap['points']==51*completed_missions//100 and snap['rank']==(1 if mission>=3 else 0)
         assert (6<=snap['scenery_count']<=22) if mission>=4 else snap['scenery_count']==0
         assert snap['summary']==(stage=='summary') and snap['menu']==(stage=='journey')
-        if stage=='inspection': assert ('40,4' if mission==2 else '40,8') in snap['enemy_health'],snap
+        if stage=='inspection': assert snap['enemy_health'].endswith(' / '+('40' if mission==2 else '41')+' PV') and ',' not in snap['enemy_health'],snap # v0.303 : PV entiers (40,4 → 40 ; 40,8 → 41)
         if stage=='journey': assert snap['selection']==min(mission+1,20)
         if stage=='summary':
             assert ('Mission '+str(mission)) in snap['summary_mission'] and snap['title'].lower() in snap['summary_mission'].lower()
@@ -702,10 +702,10 @@ for name,state,faction in cases:
         assert all(abs(a-b)<0.000001 for a,b in zip(guardian['victims'],[35,20.4]))
         inspection=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('GUARDIAN_INSPECTION_SNAPSHOT=')))
         if name.endswith('_protected'):
-            assert inspection=={'inspected':2,'status':'25 % des dégâts transférés','links':1,'visible':True},inspection
+            assert inspection=={'inspected':2,'status':'25 % des dégâts redirigés','links':1,'visible':True},inspection
         else:
             assert inspection['inspected']==0 and inspection['links']==2 and inspection['visible'],inspection
-            assert inspection['status']==('Absorbe 25 % · 2 voisins · Maudite' if name.endswith('_cursed') else 'Absorbe 25 % · 2 voisins'),inspection
+            assert inspection['status']==('25 % absorbés · 2 protégés · Maudite' if name.endswith('_cursed') else '25 % absorbés · 2 protégés'),inspection
     if name.endswith('_enemy_hit_motion'):
         motion=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('HIT_MOTION_SNAPSHOT=')))
         assert motion['faction']==(0 if faction=='alliance' else 1) and motion['moving'] and motion['observations']>0
@@ -808,11 +808,11 @@ for name,state,faction in cases:
                 index=int(name[-1]);assert snapshot['comparison'] and snapshot['index']==index
                 base,alternative=[('Archer elfe','Rôdeur elfe'),('Arbalétrier nain','Mousquetaire nain'),('Lanceur de haches troll','Traqueur troll'),('Sapeur gobelin','Grenadier gobelin')][camp*2+index]
                 assert snapshot['headers']==['Au niveau 1',base,alternative]
-                expected=[
-                    [['50 or','60 or'],['8','6'],['1 s','0,7 s'],['4','3,5']],
-                    [['75 or','90 or'],['24','38'],['2,5 s','4 s'],['5','6']],
-                    [['50 or','65 or'],['16','10'],['2 s','1,25 s'],['3,5','4'],['8','4'],['1 maximum','1 maximum'],['1','1']],
-                    [['75 or','75 or'],['24','18'],['2,5 s','2 s'],['3','2,7'],['9,6','6'],['3 maximum','4 maximum'],['1','1,15']]][camp*2+index]
+                expected=[ # v0.302 (maquette de Codex 1980a4b5) : prix de recrutement sans « or », la pile de pièces le dit
+                    [['50','60'],['8','6'],['1 s','0,7 s'],['4','3,5']],
+                    [['75','90'],['24','38'],['2,5 s','4 s'],['5','6']],
+                    [['50','65'],['16','10'],['2 s','1,25 s'],['3,5','4'],['8','4'],['1 maximum','1 maximum'],['1','1']],
+                    [['75','75'],['24','18'],['2,5 s','2 s'],['3','2,7'],['9,6','6'],['3 maximum','4 maximum'],['1','1,15']]][camp*2+index]
                 assert [row[1:] for row in snapshot['rows']]==expected,snapshot['rows']
             else: assert not snapshot['comparison'] and snapshot['index']==-1
         assert 'CAPTURE_RESULT=0' in text,(name,text)

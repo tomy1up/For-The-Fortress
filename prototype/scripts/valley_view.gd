@@ -16,6 +16,7 @@ var walking_meshes:=EnemyWalkArt.new()
 var wolf_turn_preview := Callable()
 const ShopArt = preload("res://scripts/shop_art.gd")
 const FortressArt = preload("res://scripts/fortress_art.gd")
+const WaveCues = preload("res://scripts/wave_cues.gd")
 const ORIGIN := Vector2(658, 174)
 const AXIS := Vector2(27, 13.5)
 const INK := Color("d9e4d7")
@@ -46,12 +47,14 @@ var _arm_last_id: int = 0
 var _seen_defenders: Array[Dictionary] = []
 var _defender_events: Dictionary = {}
 var _sold_ghosts: Array[Dictionary] = []
+var level_rings: Dictionary = {} # emplacement -> âge de l'anneau de niveau (Forge ardente, Promotion, Ascension ; v0.307)
 var flag_phase: float = 0.0
 var frozen_ambient: bool = false # captures et vérifications automatiques : le battement du fanion ne dépend plus du nombre d'images écoulées (images reproductibles)
 var model: RefCounted:
 	set(value):
 		model = value
 		reset_royal_animation()
+		level_rings.clear()
 		_badge_blend.clear()
 		terrain_details.assign(scenery_for(model.map_definition) if model != null else [])
 var terrain_details: Array[Dictionary] = []
@@ -83,6 +86,7 @@ func _init() -> void:
 
 func _process(delta: float) -> void:
 	_track_defenders()
+	_age_level_rings(delta)
 	_track_double_arms()
 	_play_sounds()
 	if _sheet_animation_running(): queue_redraw()
@@ -1659,6 +1663,10 @@ const LINK_SPOT := Vector2(18,12)
 const LINK_SIDE_SAMPLES := 30 # un point par pixel environ sur chaque côté du losange
 const LINK_VISIBLE_RUN := 12 # points visibles consécutifs qui suffisent à lire le liseré
 const LINK_NEAR := 2.0 # longueur du trait vérifiée libre au bord du maillon (relevé : 250 places sur 252 cas, comme la maquette)
+## Place de repli (v0.312, maquette ebd7c40f de Codex) : essayée seulement pour un maillon resté au centre faute de place après les vingt essais.
+## Mêmes contrôles, contre tous les autres maillons, trait orienté vers le maillon et dégagé sur ses 6 px près du maillon (deux cas sur 13 248, en mission 192).
+const LINK_FALLBACK := Vector2(-52,0)
+const LINK_FALLBACK_NEAR := 6.0
 
 ## Trait d'un maillon décalé : du bord du losange au bord de l'ellipse du maillon.
 static func link_line(center: Vector2, spot: Vector2) -> Array:
@@ -1689,7 +1697,7 @@ func _board_outline() -> PackedVector2Array:
 
 ## Centre du maillon de chaque case compatible. Il quitte la case quand son centre est caché et qu'aucun côté du losange ne garde douze points visibles d'affilée :
 ## première place de `LINK_SHIFTS` dont la réserve tient sur le plateau sans toucher d'autre losange, de défenseur, de maillon déjà déplacé ni la forteresse,
-## et dont le trait reste libre près du maillon. Sans place, le maillon reste au centre. Les positions ne dépendent que des rectangles de repos : elles ne bougent pas avec les poses.
+## et dont le trait reste libre près du maillon. Sans place, il essaie la place de repli (v0.312), puis reste au centre. Les positions ne dépendent que des rectangles de repos : elles ne bougent pas avec les poses.
 func open_link_spots(open_slots: Array) -> Dictionary:
 	var spots: Dictionary = {}
 	if open_slots.is_empty(): return spots
@@ -1711,7 +1719,26 @@ func open_link_spots(open_slots: Array) -> Dictionary:
 			if range(int(LINK_NEAR)+1).any(func(step: int) -> bool: return link_hidden(line[1].move_toward(line[0],minf(float(step),length)),obstacles)): continue
 			spots[slot] = spot;placed.append(box)
 			break
+	_link_fallback(spots,open_slots,obstacles,board)
 	return spots
+
+## Second passage (v0.312) : un maillon caché resté au centre essaie la place de repli `LINK_FALLBACK`.
+func _link_fallback(spots: Dictionary, open_slots: Array, obstacles: Dictionary, board: PackedVector2Array) -> void:
+	for slot in open_slots:
+		var center: Vector2 = project(_map_slots()[slot])
+		if spots[slot] != center or not link_hidden(center,obstacles): continue
+		var diamond: PackedVector2Array = slot_diamond(center)
+		if range(4).any(func(side: int) -> bool: return longest_visible_run(diamond[side],diamond[(side+1)%4],obstacles) >= LINK_VISIBLE_RUN): continue
+		var spot: Vector2 = center+LINK_FALLBACK;var box := Rect2(spot-LINK_SPOT*0.5,LINK_SPOT)
+		if not Array(box_polygon(box)).all(func(corner: Vector2) -> bool: return Geometry2D.is_point_in_polygon(corner,board)): continue
+		if range(obstacles.diamonds.size()).any(func(other: int) -> bool: return other != slot and box_touches_shape(box,obstacles.diamonds[other])): continue
+		if obstacles.bodies.any(func(body: Rect2) -> bool: return body.intersects(box)): continue
+		if FORTRESS_OUTLINE.any(func(shape: Array) -> bool: return box_touches_shape(Rect2(box.position-obstacles.castle,box.size),PackedVector2Array(shape))): continue
+		if spots.keys().any(func(other: int) -> bool: return other != slot and Rect2(spots[other]-LINK_SPOT*0.5,LINK_SPOT).intersects(box)): continue
+		var line: Array = link_line(center,spot)
+		if (line[1]-line[0]).dot(spot-center) <= 0.0: continue
+		if range(int(LINK_FALLBACK_NEAR)+1).any(func(step: int) -> bool: return link_hidden(line[1].move_toward(line[0],float(step)),obstacles)): continue
+		spots[slot] = spot
 
 ## Lien de synergie (v0.280, dessin de Codex validé) : filet sombre sous un trait plein (actif) ou en tirets (prévu), losange au milieu, disque cerclé chez le partenaire.
 func _draw_synergy_link(start: Vector2, finish: Vector2, color: Color, planned: bool) -> void:
@@ -2343,6 +2370,8 @@ func _draw_defender_actor(slot: int, point: Vector2) -> void:
 	var defender: Dictionary = model.defenders[slot]
 	_draw_warlord_rally(slot)
 	_draw_defender(point,defender.type,defender.get("level",1),defender.get("branch",-1),defender_pose(slot))
+	# Anneau de niveau (v0.307, maquettes 21ce9a4a et d4392fb3) : juste après le badge, à la profondeur de l'appui du défenseur.
+	if level_rings.has(slot): _draw_level_ring(point+level_badge_spot(point,project(_map_path()[-1])),float(level_rings[slot]))
 
 ## Marques à plat d'un ennemi : givre, aura de champion, anneau d'inspection et ombre. Sous terre, il ne reste que l'ombre de la pose qui s'enfonce.
 func _draw_enemy_marks(enemy: Dictionary, point: Vector2) -> void:
@@ -2637,9 +2666,29 @@ static func separate_entry_labels(areas: Array[Rect2]) -> Array[Rect2]:
 static func entry_color(index: int) -> Color:
 	return [Color("e5c779"),Color("83c4c6"),Color("c8a6e3")][index%3]
 
-## Texte de la bulle (v0.293, dessin d0a23898 de Codex, accepté par le porteur le 1er décembre 2026) : le nombre d'ennemis n'est écrit que s'il y en a plusieurs.
-static func breach_text(count: int, damage: int) -> String:
-	return "−%d PV" % damage if count <= 1 else "−%d PV · %d passés" % [damage,count]
+## Texte de la bulle (v0.293, dessin d0a23898 de Codex, accepté par le porteur le 1er décembre 2026) : la perte de PV, seule à gauche.
+## Plusieurs arrivées (v0.320, maquette de Codex acceptée pour le prototype par le porteur le 9 décembre 2026) : « ×N » à droite, après le pictogramme des ennemis,
+## à la place de « · N passés » ; N compte les arrivées bloquées, comme avant.
+static func breach_text(_count: int, damage: int) -> String:
+	return "−%d PV" % damage
+
+static func breach_group(count: int) -> String:
+	return "" if count <= 1 else "×%d" % count
+
+## Largeur de la bulle : écu et perte (48 px de marges), puis pour un groupe 31 px autour du pictogramme et 10 px après « ×N » en 14 px.
+const BREACH_GROUP_ICON := preload("res://assets/ui/icons/ennemis_24.png")
+const BREACH_GROUP_INKS: Array[Color] = [Color("e1dbcd"),Color("eddfd6")] # pictogramme, nombre
+static func breach_width(face: Font, count: int, damage: int) -> float:
+	var loss: float = ceilf(face.get_string_size(breach_text(count,damage),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)
+	var group: String = breach_group(count)
+	return loss+48.0 if group.is_empty() else 36.0+loss+31.0+ceilf(face.get_string_size(group,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x)+10.0
+
+## Partie droite d'une bulle de groupe dont le coin est `corner` : filet 8 px après la perte, pictogramme 18 × 18, « ×N » ; vide pour une seule arrivée.
+static func breach_group_layout(face: Font, count: int, damage: int, corner: Vector2) -> Dictionary:
+	var group: String = breach_group(count)
+	if group.is_empty(): return {}
+	var split: Vector2 = corner+Vector2(44.0+ceilf(face.get_string_size(breach_text(count,damage),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x),0)
+	return {"line":[split+Vector2(0,6),split+Vector2(0,24)],"icon":Rect2(split+Vector2(5,6),Vector2(18,18)),"text":group,"text_at":split+Vector2(24,20)}
 
 ## Place de la bulle (v0.293, dessin 86ab4ed6 de Codex, accepté par le porteur le 1er décembre 2026) : choisie à son apparition parmi sept décalages, la première qui ne couvre aucune barre
 ## d'ennemi, ou la moins couvrante ; elle ne bouge plus ensuite, et sa pointe vise toujours la forteresse.
@@ -2662,7 +2711,7 @@ func _draw_breach_feedback() -> void:
 	# Cartouche à l'écu fendu (v0.280, dessin de Codex validé) : pointe vers la forteresse, teintes renforcées quand l'arrivée est fatale.
 	var fatal: bool = model.fortress_hp <= 0
 	var text: String = breach_text(breach_feedback.count,breach_feedback.damage)
-	var width: float = ceilf(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)+48.0
+	var width: float = breach_width(font,breach_feedback.count,breach_feedback.damage)
 	if is_nan(_breach_shift): _breach_shift = breach_shift(center,width,area.position.y-36,_enemy_bars)
 	var box := Rect2(Vector2(clampf(center.x-width/2.0+_breach_shift,330.0,1256.0-width),area.position.y-36),Vector2(width,30))
 	var accent := Color("ed8b77") if fatal else Color("dda18f")
@@ -2679,6 +2728,12 @@ func _draw_breach_feedback() -> void:
 	draw_polyline(PackedVector2Array([icon+Vector2(2,-6),icon+Vector2(-2,-1),icon+Vector2(1,0),icon+Vector2(-1,5)]),style.bg_color,1.75,true)
 	draw_line(box.position+Vector2(28,6),box.position+Vector2(28,24),Color(accent,0.32),1.0,true)
 	draw_string(font,box.position+Vector2(36,21),text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("f6dbcd"))
+	# Groupe (v0.320) : filet, pictogramme des ennemis en 18 px et « ×N » en 14 px, après la perte.
+	var group: Dictionary = breach_group_layout(font,breach_feedback.count,breach_feedback.damage,box.position)
+	if group.is_empty(): return
+	draw_line(group.line[0],group.line[1],Color(accent,0.32),1.0,true)
+	draw_texture_rect(BREACH_GROUP_ICON,group.icon,false,BREACH_GROUP_INKS[0])
+	draw_string(font,group.text_at,group.text,HORIZONTAL_ALIGNMENT_LEFT,-1,14,BREACH_GROUP_INKS[1])
 
 ## Repères de l'ennemi inspecté (v0.280, dessins de Codex validés), par-dessus les acteurs : chevron doré sur sa barre, bouclier bleu à côté de la barre de la Tortue gardienne qui le protège.
 const GUARDIAN_SHIELD: Array[Vector2] = [Vector2(-5,-15),Vector2(0,-17),Vector2(5,-15),Vector2(4,-10),Vector2(0,-6),Vector2(-4,-10)]
@@ -2910,6 +2965,21 @@ func _draw_sheet_defender(center: Vector2, id: String, spec: Dictionary, pose: D
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
 	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),region)
 	draw_set_transform(Vector2.ZERO)
+
+## Anneaux de niveau (v0.307) : posés au retour visible sur le plateau, ils vieillissent en temps réel comme les autres signaux et s'effacent après 0,8 s.
+func ring_levels(slots: Array) -> void:
+	for slot in slots: level_rings[int(slot)] = 0.0
+	queue_redraw()
+
+func _draw_level_ring(badge: Vector2, age: float) -> void:
+	WaveCues.draw_level_ring(self,badge,age)
+
+func _age_level_rings(delta: float) -> void:
+	if level_rings.is_empty(): return
+	for slot in level_rings.keys():
+		level_rings[slot] = float(level_rings[slot])+maxf(0.0,delta)
+		if float(level_rings[slot]) >= WaveCues.RING_DURATION: level_rings.erase(slot)
+	queue_redraw()
 
 ## Compare les défenseurs du modèle à ceux vus à l'image précédente pour déclencher achat, passage de niveau et revente.
 func _track_defenders() -> void:
@@ -3841,13 +3911,20 @@ static func theft_area(at: Vector2, width: float, row: int) -> Rect2:
 	if place.x+width > THEFT_RIGHT_EDGE: place.x = bounds.position.x-width-10.0
 	return Rect2(place,Vector2(width,25.0))
 
+## Cadres des pastilles de vol visibles, rangée par rangée (v0.308 : le signal de la porte s'en écarte, maquette cdc81dbd).
+func theft_areas() -> Array[Rect2]:
+	var areas: Array[Rect2] = []
+	for group in theft_groups(model.affix_events,model.elapsed): areas.append(theft_area(group.at,font.get_string_size("−%d or" % int(group.amount),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+40.0,areas.size()))
+	return areas
+
 func _draw_thefts() -> void:
 	var row: int = 0
+	var areas: Array[Rect2] = theft_areas()
 	for group in theft_groups(model.affix_events,model.elapsed):
 		var age: float = model.elapsed-float(group.latest)
 		var alpha: float = 1.0-smoothstep(THEFT_FADE,THEFT_EVENT_DURATION,age)
 		var label: String = "−%d or" % int(group.amount)
-		var area: Rect2 = theft_area(group.at,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+40.0,row)
+		var area: Rect2 = areas[row]
 		var frame := StyleBoxFlat.new()
 		frame.bg_color = Color(Color("291d11"),0.96*alpha);frame.border_color = Color(Color("e0a64d"),alpha)
 		frame.set_corner_radius_all(5);frame.set_border_width_all(1)

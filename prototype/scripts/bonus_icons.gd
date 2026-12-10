@@ -194,6 +194,47 @@ static func extent(code: String, faction: int, offer: bool) -> Vector2:
 	return Vector2(LIST_SPLIT_WIDTH if split else LIST_WIDTH,LIST_STEP*rows+1.0 if rows > 0 else 0.0)
 
 ## Décalage du texte d'un bonus acquis vers la droite, pour laisser la place à la colonne.
+# États des bonus acquis (v0.305) : maquettes de Codex acceptées pour le prototype par le porteur le 5 décembre 2026 : Dernier souffle (e999b439),
+# protections de la forteresse (408e6724), versements d'or (6ad58132), états avec les pictogrammes intégrés (a9f28ece) et états dans les fiches (001bbdc7).
+# Dans la liste, cadre de 22 px à 5 px au-dessus du bouton de détail, sans pictogramme (la colonne de la carte le montre déjà) ; dans la fiche,
+# à 16 px après le titre, avec le pictogramme de l'effet à 16 px. Losanges de 10 px au pas de 13 px : plein = protection encore disponible.
+const STATE_CODES: Array[String] = ["R-47","H-11","R-53"] # Herse, Muraille vivante, Dernier souffle
+const STATE_ICONS: Dictionary = {"R-47":"herse_24","H-11":"forteresse_16","R-53":"dernier_souffle_24"}
+const STATE_HEIGHT := 22.0
+const STATE_ABOVE_BUTTON := 27.0 # cadre de 22 px, 5 px au-dessus du bouton de détail
+const STATE_TITLE_GAP := 16.0 # après la fin du titre de la fiche
+const STATE_TITLE_DROP := 9.0
+const DIAMOND_STEP := 13.0
+const DIAMOND_LIST_X := 11.0 # centre du premier losange, liste
+const DIAMOND_DETAIL_X := 28.0 # centre du premier losange, fiche (après le pictogramme)
+const LAST_STAND_LIST_WIDTH := 90.0
+const LAST_STAND_DETAIL_WIDTH := 102.0
+const PAID_GOLD := "%d or versés" # première ligne de l'effet de Trésor de guerre (R-42) et de Fortune royale (R-59) acquis
+
+## État d'un bonus acquis à repère, vide pour les autres : protections {total, remaining} ou Dernier souffle {used}. Même source que le compteur
+## de combat proposé par Codex : la Herse est disponible si `gate_wave` diffère de la vague affichée ; la Muraille retire `wall_blocked` de
+## `hv("wall")` si `wall_wave` est la vague affichée ; entre deux vagues, la vague affichée est la suivante. Lecture seule.
+static func acquired_state(code: String, model: RefCounted) -> Dictionary:
+	var wave: int = int(model.wave)+int(model.phase == "finished")
+	if code == "R-47":
+		return {"total":1,"remaining":int(int(model.gate_wave) != wave)}
+	if code == "H-11":
+		var capacity: int = int(model.hv("wall"))
+		return {"total":capacity,"remaining":maxi(0,capacity-(int(model.wall_blocked) if int(model.wall_wave) == wave else 0))}
+	if code == "R-53":
+		return {"used":bool(model.last_stand_used)}
+	return {}
+
+## Texte du survol d'un repère d'état.
+static func state_tooltip(state: Dictionary) -> String:
+	if state.has("used"): return "Dernier souffle utilisé dans cette mission." if state.used else "Dernier souffle disponible dans cette mission."
+	return "Protections restantes : %d / %d · Réserve par vague." % [state.remaining,state.total]
+
+## Largeur du repère : losanges ou libellé, et la place du pictogramme dans la fiche.
+static func state_width(state: Dictionary, detail: bool) -> float:
+	if state.has("used"): return LAST_STAND_DETAIL_WIDTH if detail else LAST_STAND_LIST_WIDTH
+	return (29.0 if detail else 10.0)+DIAMOND_STEP*int(state.total)
+
 static func text_inset(code: String) -> float:
 	return LIST_SPLIT_TEXT_INSET if code in SPLIT_FIRST_ROW else LIST_TEXT_INSET
 
@@ -225,3 +266,75 @@ class Strip extends Control:
 		for piece in pieces:
 			var picture: Texture2D = Portraits.icon(piece.name)
 			if picture != null: draw_texture_rect(picture,piece.rect,false)
+
+## Repère d'état d'un bonus acquis (v0.305), dans la liste ou dans la fiche. Laisse passer le clic ; le survol donne l'état en toutes lettres.
+class StateChip extends Panel:
+	var code: String = ""
+	var state: Dictionary = {}
+	var detail: bool = false
+
+	func _init(in_detail: bool = false) -> void:
+		detail = in_detail;mouse_filter = Control.MOUSE_FILTER_PASS;focus_mode = Control.FOCUS_NONE
+
+	## Appelé à chaque image tant que le panneau est ouvert : rien à refaire sans changement.
+	func show_state(key: String, value: Dictionary) -> void:
+		if key == code and value == state: return
+		code = key;state = value.duplicate()
+		for child in get_children(): remove_child(child);child.queue_free()
+		var used: bool = bool(state.used) if state.has("used") else int(state.get("remaining",0)) == 0
+		var last_stand: bool = state.has("used")
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("292b30") if used and last_stand else Color("172e27") if used else Color("20382b")
+		style.border_color = Color("76777d") if used and last_stand else Color("49665a") if used else Color("748f65")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(4)
+		add_theme_stylebox_override("panel",style)
+		size = Vector2(BonusIcons.state_width(state,detail),BonusIcons.STATE_HEIGHT)
+		tooltip_text = BonusIcons.state_tooltip(state)
+		accessibility_name = tooltip_text
+		if detail:
+			var picture := TextureRect.new()
+			picture.position = Vector2(5,3)
+			picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			picture.focus_mode = Control.FOCUS_NONE
+			picture.texture = Portraits.icon(BonusIcons.STATE_ICONS[key])
+			picture.modulate.a = 0.6 if used else 1.0
+			add_child(picture)
+			picture.size = Vector2(16,16)
+		if last_stand:
+			var caption := Label.new()
+			caption.text = "Utilisé" if used else "Disponible"
+			caption.position = Vector2(27,0) if detail else Vector2(7,0)
+			caption.size = Vector2(75,22) if detail else Vector2(76,22)
+			caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			caption.add_theme_font_size_override("font_size",13)
+			caption.add_theme_color_override("font_color",Color("d4d1dc") if used else Color("dcebc9"))
+			caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			add_child(caption)
+		else:
+			for cell in range(int(state.total)):
+				var anchor := Vector2((BonusIcons.DIAMOND_DETAIL_X if detail else BonusIcons.DIAMOND_LIST_X)+BonusIcons.DIAMOND_STEP*cell,11)
+				var ready: bool = cell < int(state.remaining)
+				var shape := PackedVector2Array([anchor+Vector2(-5,0),anchor+Vector2(0,-5),anchor+Vector2(5,0),anchor+Vector2(0,5),anchor+Vector2(-5,0)])
+				var polygon := Polygon2D.new()
+				polygon.polygon = shape
+				polygon.color = Color("c1dba3") if ready else Color("20332b")
+				add_child(polygon)
+				var edge := Line2D.new()
+				edge.points = shape
+				edge.width = 1.0
+				edge.antialiased = true
+				edge.default_color = Color("91ae78") if ready else Color("577066")
+				add_child(edge)
+
+	## Nombre de losanges pleins et vides, pour les tests.
+	func diamonds() -> Vector2i:
+		var full: int = 0;var empty: int = 0
+		for child in get_children():
+			if child is Polygon2D:
+				if child.color == Color("c1dba3"): full += 1
+				else: empty += 1
+		return Vector2i(full,empty)

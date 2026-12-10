@@ -172,7 +172,7 @@ func verify_forecast(s: Node, tag: String) -> void:
 		var hp: Label = s.forecast_details[index];var threat: Label = s.forecast_threats[index]
 		var fatal: bool = group.fortress_damage >= s.model.fortress_hp
 		check(icons[0].texture == Portraits.icon("pv_16") and icons[1].texture == Portraits.icon("forteresse_16") and icons[0].position == Vector2(50,23),"%s, groupe %d : cœur au début de la ligne des statistiques" % [tag,index+1])
-		check(hp.text == "%s PV" % s._number(group.hp) and hp.position.x == icons[0].position.x+20,"%s, groupe %d : PV d'un ennemi, 20 px après le cœur (%s)" % [tag,index+1,hp.text])
+		check(hp.text == "%s PV" % Report.whole_hp(group.hp) and hp.position.x == icons[0].position.x+20,"%s, groupe %d : PV d'un ennemi, 20 px après le cœur (%s)" % [tag,index+1,hp.text])
 		check(threat.text == "−%d PV%s" % [group.fortress_damage," · Défaite" if fatal else ""] and threat.get_theme_color("font_color") == (Main.FATAL_INK if fatal else Color("bbcbbf")) and hp.get_theme_color("font_color") == Color("d9e3d8"),"%s, groupe %d : menace, corail seulement si fatale" % [tag,index+1])
 		var tower: float = icons[1].position.x
 		check(threat.position.x == tower+20.0 and (tower == 50.0+TOWER or tower == 50.0+20.0+text_width(hp)+6.0),"%s, groupe %d : tour à 92 px du cœur, plus loin seulement si les PV l'exigent" % [tag,index+1])
@@ -212,7 +212,8 @@ func verify_inspector() -> void:
 						check(false,"%s : inspection ouverte" % tag);continue
 					var fatal: bool = enemy.fortress_damage >= hp
 					check(s.enemy_health.text == s._enemy_health_value(enemy)+" PV" and s._enemy_health_text(enemy) == "PV : "+s._enemy_health_value(enemy),"%s : PV au format de la campagne (%s)" % [tag,s.enemy_health.text])
-					check(s.enemy_health.text.contains(",") == (percent != 100 and not is_equal_approx(enemy.hp,roundf(enemy.hp))),"%s : décimales seulement si les PV sont modifiés" % tag)
+					# v0.303 (PV entiers, décision du porteur du 5 décembre 2026) : plus aucune décimale, quels que soient les PV ennemis.
+					check(not s.enemy_health.text.contains(",") and s.enemy_health.text == "%s / %s PV" % [Report.whole_hp(enemy.hp),Report.whole_hp(enemy.max_hp)],"%s : PV entiers à toute difficulté" % tag)
 					check(s.enemy_health_bar.value == enemy.hp and s.enemy_health_bar.max_value == enemy.max_hp,"%s : jauge aux valeurs exactes" % tag)
 					check(s.enemy_threat.text == "−%d PV à la forteresse" % enemy.fortress_damage and s.enemy_threat.get_theme_color("font_color") == (Main.FATAL_INK if fatal else Color("e0dbbf")),"%s : menace" % tag)
 					check(s.enemy_defeat.visible == fatal and s.enemy_defeat.text == "Défaite si cet ennemi passe","%s : « Défaite » seulement si l'arrivée est fatale" % tag)

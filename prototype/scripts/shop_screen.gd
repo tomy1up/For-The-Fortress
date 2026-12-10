@@ -4,6 +4,7 @@ const Art = preload("res://scripts/shop_art.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const MapView = preload("res://scripts/valley_view.gd")
 const Portraits = preload("res://scripts/portraits.gd")
+const ShopMarks = preload("res://scripts/shop_marks.gd") # repères de la v0.302 (maquettes de Codex d44c12ec et 1980a4b5)
 signal closed
 var profile: RefCounted
 var faction: int = 0
@@ -23,6 +24,9 @@ var card_panels: Array[Panel] = []
 var portraits: Array[TextureRect] = []
 var buy_buttons: Array[Button] = []
 var select_buttons: Array[Button] = []
+var status_marks: Array[Control] = [] # motif devant le statut de chaque carte (v0.302)
+var buy_marks: Array[Control] = [] # bourse ou cadenas dans le bouton d'achat
+var select_marks: Array[Control] = [] # coche de l'option choisie
 var none_button: Button
 var back_button: Button
 var compare_buttons: Array[Button] = []
@@ -31,7 +35,10 @@ var comparison_panel: Panel
 var comparison_title: Label
 var comparison_headers: Array[Label] = []
 var comparison_rows: Array[Array] = []
-var comparison_trends: Array[Control] = [] # flèches de la troisième colonne (v0.292)
+var comparison_trends: Array[Control] = [] # sens de chaque écart (v0.292) ; la flèche cède la place aux pastilles de la v0.302
+var comparison_icons: Array[Control] = [] # pictogramme de chaque ligne (v0.302)
+var comparison_badges: Array[Control] = [] # + ou − de l'unité de boutique (v0.302)
+var comparison_note_mark: Control
 var comparison_portraits: Array[Control] = []
 var comparison_note: Label
 var comparison_close: Button
@@ -67,9 +74,12 @@ func _ready() -> void:
 		label_at(panel,"",Rect2(24,204,544,84),15).name = "Stats"
 		compare_buttons.append(button_at("Comparer les chiffres",Rect2(x+24,474,300,34),_compare.bind(index)))
 		label_at(panel,"",Rect2(24,340,544,44),14).name = "Talents"
-		status_labels.append(label_at(panel,"",Rect2(24,392,544,28),16))
+		status_labels.append(label_at(panel,"",ShopMarks.STATUS_AREA,16))
+		status_marks.append(ShopMarks.Mark.new());panel.add_child(status_marks[-1])
 		buy_buttons.append(button_at("",Rect2(x,628,280,42),_buy.bind(index)))
+		buy_marks.append(ShopMarks.Mark.new());buy_buttons[-1].add_child(buy_marks[-1])
 		select_buttons.append(button_at("",Rect2(x+296,628,296,42),_select.bind(index)))
+		select_marks.append(ShopMarks.Mark.new());select_buttons[-1].add_child(select_marks[-1])
 	notice = label_at(self,"",Rect2(32,686,1216,44),16)
 	none_button = button_at("Sans unité supplémentaire",Rect2(32,744,350,38),_none)
 	previous_button = button_at("◀ Précédentes",Rect2(400,744,150,38),_turn_page.bind(-1))
@@ -89,13 +99,21 @@ func _build_comparison() -> void:
 	for column in range(3): comparison_headers.append(label_at(comparison_panel,"",Rect2(24+column*300,110,285,30),17))
 	for row in range(8):
 		var labels: Array=[]
-		for column in range(3): labels.append(label_at(comparison_panel,"",Rect2(24+column*300,154+row*42,285,36),16))
+		for column in range(3):
+			var indent: float = ShopMarks.LABEL_INDENT if column == 0 else 0.0 # le libellé suit son pictogramme (v0.302)
+			labels.append(label_at(comparison_panel,"",Rect2(24+column*300+indent,154+row*42,285-indent,36),16))
 		comparison_rows.append(labels)
-		var trend := Portraits.Trend.new(Vector2(24+2*300-20,160+row*42));comparison_panel.add_child(trend);comparison_trends.append(trend)
+		var trend := Portraits.Trend.new(Vector2(24+2*300-20,160+row*42));trend.visible=false;comparison_panel.add_child(trend);comparison_trends.append(trend)
 	for index in range(2):
 		var portrait := Portraits.Portrait.new(Rect2(24+(index+1)*300,56,46,50),false);comparison_panel.add_child(portrait);comparison_portraits.append(portrait)
-	comparison_note=label_at(comparison_panel,"",Rect2(24,466,892,54),15)
+	comparison_note=label_at(comparison_panel,"",Rect2(24+ShopMarks.LABEL_INDENT,466,892-ShopMarks.LABEL_INDENT,54),15)
 	comparison_close=button_at("Retour à la boutique · Échap",Rect2(560,536,356,38),_close_comparison,comparison_panel)
+	# Avantages et compromis (v0.302, maquette de Codex 1980a4b5) : pictogramme devant chaque libellé, pastille + ou − après la valeur de
+	# l'unité de boutique, bourse devant le coût de déblocage.
+	for row in range(8):
+		comparison_icons.append(ShopMarks.Mark.new());comparison_panel.add_child(comparison_icons[-1])
+		comparison_badges.append(ShopMarks.Benefit.new());comparison_panel.add_child(comparison_badges[-1])
+	comparison_note_mark=ShopMarks.Mark.new();comparison_panel.add_child(comparison_note_mark)
 	comparison_overlay.hide()
 static func _number(value: float) -> String: return str(value).trim_suffix(".0").replace(".",",")
 ## Dégâts sur la durée (v0.278), nommés comme dans le panneau de mission : brûlure des unités de feu, malédiction des autres.
@@ -116,15 +134,16 @@ func _compare(index: int) -> void:
 	comparison_title.text="Comparer · "+card.name
 	comparison_headers[0].text="Au niveau 1";comparison_headers[1].text=base.name;comparison_headers[2].text=card.name
 	var rows: Array=[
-		["Recruter pendant la mission","%d or"%base.price,"%d or"%alternative.price],
-		["Dégâts du tir principal",_number(base.damage),_number(alternative.damage)],
-		["Temps entre deux tirs",_number(base.interval)+" s",_number(alternative.interval)+" s"],
-		["Portée sur la carte",_number(base.range),_number(alternative.range)]]
+		["Recrutement","%d"%base.price,"%d"%alternative.price,"or_16"],
+		["Dégâts directs",_number(base.damage),_number(alternative.damage),"degats_16"],
+		["Intervalle de tir",_number(base.interval)+" s",_number(alternative.interval)+" s","cadence_16"],
+		["Portée",_number(base.range),_number(alternative.range),"portee_16"]]
 	if base.has("secondary_damage") or alternative.has("secondary_damage"):
 		var titles: Array[String]=["Dégâts du rebond" if card.family==3 else "Dégâts sur chaque voisin","Autres ennemis touchés","Distance du rebond" if card.family==3 else "Rayon de l’explosion"]
 		var base_cells: Array[String]=_area_cells(base);var alternative_cells: Array[String]=_area_cells(alternative)
-		for row in range(3): rows.append([titles[row],base_cells[row],alternative_cells[row]])
-	if float(alternative.get("curse_damage",0.0)) > 0.0: rows.append(["Dégâts après 1 s, puis après 2 s",_curse_cell(base,card.family),_curse_cell(alternative,card.type)])
+		var icons: Array[String]=ShopMarks.area_icons(card.family)
+		for row in range(3): rows.append([titles[row],base_cells[row],alternative_cells[row],icons[row]])
+	if float(alternative.get("curse_damage",0.0)) > 0.0: rows.append(["Dégâts après 1 s, puis après 2 s",_curse_cell(base,card.family),_curse_cell(alternative,card.type),ShopMarks.curse_icon(card.type)])
 	# Sens de chaque écart : vert si l'unité de boutique y gagne (prix et délai plus bas, le reste plus haut).
 	var pairs: Array = [[base.price,alternative.price,false],[base.damage,alternative.damage,true],[base.interval,alternative.interval,false],[base.range,alternative.range,true]]
 	if base.has("secondary_damage") and alternative.has("secondary_damage"):
@@ -137,10 +156,14 @@ func _compare(index: int) -> void:
 		for column in range(3):
 			comparison_rows[row][column].visible=row<rows.size()
 			comparison_rows[row][column].text=rows[row][column] if row<rows.size() else ""
-	comparison_note.text="Le déblocage coûte %d PO une seule fois. Chaque recrue coûte ensuite %d or de combat.\nLes talents de cette famille s’appliquent aux deux unités."%[card.po,alternative.price]
+		var top: float=comparison_rows[row][0].position.y
+		comparison_icons[row].show_tag(rows[row][3] if row<rows.size() else "",Vector2(24,top+ShopMarks.ROW_ICON_DROP))
+		comparison_badges[row].show_change(comparison_trends[row].direction if row<rows.size() else 0,comparison_trends[row].good,top)
+	comparison_note.text="Déblocage définitif : %d PO\nLes talents de cette famille s’appliquent aux deux unités."%card.po
 	# Le tableau reste compact : trois lignes de plus si l'une des deux unités a une explosion ou un rebond, une de plus pour les dégâts sur la durée.
 	var footer: float=154+rows.size()*42+12
 	comparison_note.position.y=footer;comparison_close.position.y=footer+70
+	comparison_note_mark.show_tag("po_16",Vector2(24,footer+ShopMarks.NOTE_ICON_DROP))
 	comparison_panel.size.y=footer+124;comparison_panel.position.y=(800-comparison_panel.size.y)/2
 	for button in buy_buttons+select_buttons+compare_buttons+[none_button,back_button]: button.focus_mode=Control.FOCUS_NONE
 	comparison_overlay.show();comparison_close.grab_focus()
@@ -183,15 +206,24 @@ func refresh() -> void:
 		var owned: bool = bank.shop_owned.has(card.id)
 		var selected: bool = bank.shop_selected == card.id
 		var upgraded: bool = profile.heroic_upgraded(faction,card.id)
-		status_labels[index].text = "Progression indisponible" if profile.blocked else "Débloquée définitivement" if owned else "" # prix et choix sur les boutons (v0.291)
-		if upgraded and not profile.blocked: status_labels[index].text += " · Héroïque : +30 % de dégâts"
+		# États des recrues (v0.302, maquette de Codex d44c12ec) : un motif devant le statut dit pourquoi l'achat attend ; prix et choix
+		# restent sur les boutons (v0.291). Le statut cède 32 px à son motif.
+		var state: Dictionary = ShopMarks.card_state(profile,faction,card)
+		var indent: float = ShopMarks.STATUS_INDENT if not state.status_tag.is_empty() else 0.0
+		status_labels[index].text = state.status
+		status_labels[index].position.x = ShopMarks.STATUS_AREA.position.x+indent;status_labels[index].size.x = ShopMarks.STATUS_AREA.size.x-indent
+		status_marks[index].show_tag(state.status_tag,ShopMarks.status_mark_at(state.status_tag))
 		# Amélioration héroïque (v0.268) : une unité acquise s'améliore au prix de son achat, une fois l'Héroïque ouvert ; effet en Héroïque et en Mythique.
 		var heroic_problem: String = profile.heroic_upgrade_error(faction,card.id) if owned else ""
-		buy_buttons[index].text = ("Améliorée · Héroïque" if upgraded else "Amélioration héroïque · %d PO" % card.po) if owned else "Débloquer · %d PO" % card.po
+		buy_buttons[index].text = state.buy
 		buy_buttons[index].disabled = not (heroic_problem if owned else profile.shop_error(faction,card.id)).is_empty()
 		buy_buttons[index].tooltip_text = ("+30 % à tous les dégâts de cette unité en Héroïque et en Mythique. " if owned and not upgraded else "")+(heroic_problem if owned else profile.shop_error(faction,card.id))
+		buy_marks[index].show_tag(state.buy_tag,ShopMarks.BUY_MARK_AT)
 		select_buttons[index].text = "Option choisie" if selected else "Choisir pour la mission"
 		select_buttons[index].disabled = profile.blocked or profile.shop_locked or not owned or selected
+		select_marks[index].show_tag("choisie_24" if state.chosen else "",ShopMarks.CHOSEN_AT)
+		if state.chosen: select_buttons[index].add_theme_color_override("font_disabled_color",ShopMarks.CHOSEN_INK)
+		else: select_buttons[index].remove_theme_color_override("font_disabled_color")
 	none_button.disabled = profile.blocked or profile.shop_locked or bank.shop_selected.is_empty()
 	notice.text = profile.error if not profile.error.is_empty() else profile.shop_notice
 func _turn_page(direction: int) -> void:

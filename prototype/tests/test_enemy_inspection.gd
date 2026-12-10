@@ -31,7 +31,7 @@ func run_checks() -> void:
 		var before: Array = snapshot(scene)
 		hover(scene,MapView.enemy_bounds(enemy).get_center())
 		check(scene.enemy_inspector.visible and scene.map_view.inspected_enemy_id == enemy.id,"Le survol détecte chaque profil à son échelle réelle")
-		check(scene.enemy_name.text.contains(Model.Enemies.for_profile(type,scene.model.faction).name) and scene.enemy_health.text == "%d / %d PV" % [ceili(enemy.hp),enemy.max_hp],"Nom et PV lus depuis l'ennemi actuel")
+		check(scene.enemy_name.text.contains(Model.Enemies.for_profile(type,scene.model.faction).name) and scene.enemy_health.text == "%d / %d PV" % [maxi(1,roundi(enemy.hp)),roundi(enemy.max_hp)],"Nom et PV lus depuis l'ennemi actuel, arrondis au plus proche (v0.303, PV entiers)")
 		check(scene.enemy_health_bar.value == enemy.hp and scene.enemy_health_bar.max_value == enemy.max_hp,"La jauge conserve la précision réelle des PV")
 		check(scene.enemy_reward.text == "+%d or si éliminé" % enemy.reward and scene.enemy_threat.text == "−%d PV à la forteresse" % enemy.fortress_damage and scene.enemy_defeat.visible == (enemy.fortress_damage >= scene.model.fortress_hp),"Récompense et dégâts à la forteresse explicités depuis le modèle")
 		check(scene.enemy_threat.get_rect().end.y < scene.enemy_reward.position.y and scene.enemy_reward.get_rect().end.y < scene.enemy_status.position.y,"Les deux lignes de danger restent séparées de la récompense et du statut")

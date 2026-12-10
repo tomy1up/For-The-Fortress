@@ -27,7 +27,9 @@ func run_checks() -> void:
 			check(quote.price == 0 and quote.next_price == 0,"Gratuité indépendante du compteur historique")
 			check(quote.balance_after == 40-quote.price and quote.active == 6 and quote.free_before == 3 and quote.free_after == 9,"Aperçu du solde et des points réellement récupérés")
 			ui._request_reset()
-			check(ui.confirm.visible and ui.confirm.dialog_text.contains("3 → 9 (+6 rendus)") and ui.confirm.dialog_text.contains("Réinitialisation gratuite") and ui.confirm.ok_button_text == "Réinitialiser gratuitement","Confirmation présente les conséquences sans perdre les points achetés")
+			check(ui.confirm.visible and ui.confirm.dialog_text.contains("3 → 9 (+6 rendus)") and ui.confirm.dialog_text.contains("Réinitialisation gratuite") and ui.confirm.ok_button_text == "Réinitialiser les talents","Confirmation présente les conséquences sans perdre les points achetés")
+			# v0.301 (maquette de Codex 1ed8b98f) : la fiche illustrée montre les mêmes nombres, Annuler a le focus.
+			check(ui.reset_sheet.before_value.text == "3" and ui.reset_sheet.after_value.text == "9" and ui.reset_sheet.returned.text == "+6 points rendus" and ui.confirm.get_cancel_button().has_focus(),"La fiche de confirmation reprend l’aperçu, Annuler par défaut")
 			check(before == JSON.stringify(p.data),"Ouvrir et relire l'aperçu ne réalise aucune transaction")
 			ui.confirm.canceled.emit()
 			check(before == JSON.stringify(p.data) and ui.reset_quote.is_empty() and not ui.confirm.visible,"Annulation sans coût ni compteur et aperçu effacé")

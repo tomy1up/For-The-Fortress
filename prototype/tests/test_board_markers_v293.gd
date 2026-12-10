@@ -125,7 +125,8 @@ func verify_gauge() -> void:
 	view.free()
 
 func verify_bubble() -> void:
-	check(View.breach_text(1,1) == "−1 PV" and View.breach_text(1,20) == "−20 PV" and View.breach_text(2,3) == "−3 PV · 2 passés" and View.breach_text(12,40) == "−40 PV · 12 passés","Bulle courte")
+	# v0.320 : le nombre d'arrivées passe à droite, « ×N » après le pictogramme des ennemis (vérifié en détail par test_breach_groups_v320.gd).
+	check(View.breach_text(1,1) == "−1 PV" and View.breach_text(1,20) == "−20 PV" and View.breach_text(2,3) == "−3 PV" and View.breach_group(2) == "×2" and View.breach_group(12) == "×12" and View.breach_group(1) == "","Bulle courte")
 	var center := Vector2(800,300)
 	var none: Array[Rect2] = []
 	check(View.breach_shift(center,90.0,200.0,none) == 0.0,"Sans barre : bulle centrée")

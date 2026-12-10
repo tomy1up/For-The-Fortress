@@ -136,6 +136,8 @@ var total_escaped: int = 0
 var arrivals_by_route: Dictionary = {}
 var wave_arrivals_by_route: Dictionary = {}
 var total_income: int = 0
+var repaired_total: int = 0 # PV rendus par les réparations de fin de vague, cumulés (v0.307) : lus par le signal de réparation, jamais par le combat
+var pact_cut_total: int = 0 # PV actuels retirés avec le maximum par le Pacte de sang, cumulés (v0.307) : lus par le cartouche des dégâts, jamais par le combat
 var completed_time: float = 0.0
 var bonuses: Array[int] = [] # indices 0..11 du catalogue R
 var bonus_offer: Array[int] = []
@@ -185,6 +187,7 @@ var rules_v253: bool = true
 var rules_v254: bool = true
 const CALTROPS_HIT_SECONDS := 3.0
 const STASIS_HIT_SECONDS := 8.0
+const STASIS_SLOW := 1.5 # Temps suspendu (R-60) : durée des ralentissements des défenseurs ×1,5 ; valeur nommée pour le détail des offres (v0.319), règle inchangée
 const B_RUNIC := 36
 const B_ECHO := 37
 const B_TENACIOUS := 38
@@ -267,6 +270,13 @@ func heroic_waves() -> Array[int]:
 	if not heroic_offer_waves.is_empty(): return heroic_offer_waves
 	return Campaign.heroic_offer_waves(heroic_bonus_chapter,rules_v264)
 
+## Choix de bonus en deux temps (v0.306, repère de la maquette f2877db1) : vrai pendant le second choix, et pendant le choix ordinaire d'une vague
+## qui ouvre un choix héroïque s'il reste au moins une carte héroïque à tirer. Lecture seule : aucun tirage.
+func paired_bonus_choice() -> bool:
+	if phase != "bonus": return false
+	if heroic_choice: return true
+	return rules_v261 and heroic_bonus_chapter > 0 and wave in heroic_waves() and not _heroic_candidates([],[]).is_empty()
+
 func hv(key: String) -> Variant:
 	return (HEROIC_VALUES if rules_v261 else HEROIC_VALUES_V260)[key]
 
@@ -275,6 +285,14 @@ func max_bonuses() -> int:
 	return bonus_waves().size()+(heroic_waves().size() if heroic_bonus_chapter > 0 and rules_v261 else 0)
 const AURA_RADIUS := 4.2 # plus petit rayon qui garantit un voisin sur chacune des 181 cartes de la campagne (distance maximale entre deux emplacements voisins : 4,12)
 const LEGACY_AURA_RADIUS := 3.6
+## Formation serrée, Francs-tireurs et Armée variée : valeurs nommées pour le détail des offres (v0.318), règles inchangées.
+const TIGHT_REACH := 3.0 # Formation serrée : un autre défenseur à cette distance ou moins
+const TIGHT_BONUS := 0.15
+const LONE_REACH := 4.2 # Francs-tireurs : aucun autre défenseur à cette distance ou moins
+const LONE_BONUS := 0.25
+const LONE_RANGE := 0.5
+const MIXED_STEP := 0.05 # Armée variée : par type de défenseur déployé
+const MIXED_TYPES := 4 # types comptés au plus
 ## Brûlure des unités à `curse_damage` hors famille du chaman (Pyromancien humain), appliquée depuis la v0.221 (décision du porteur, 16 novembre 2026) ; faux pour rejouer un ancien rapport.
 var burn_for_all_curse_units: bool = true
 var talent_rules: int = MetaTalents.Expanded.RULES_CURRENT # Jeu de règles des arbres de talents ; un autre jeu sert à rejouer un ancien rapport.
@@ -335,6 +353,8 @@ func reset() -> void:
 	total_escaped = 0
 	arrivals_by_route.clear()
 	total_income = 0
+	repaired_total = 0
+	pact_cut_total = 0
 	completed_time = 0.0
 	bonuses.clear()
 	bonus_offer.clear()
@@ -1207,10 +1227,68 @@ func _discount_factor(discount_code: int, active_bonuses: Array) -> float:
 	if discount_code not in active_bonuses: return 1.0
 	return HORDE_WORKSHOP_FACTOR if discount_code == 9 and _horde_v271() else 0.9
 
-## PV regagnés à la fin d'une vague gagnée par les versions Horde (v0.271) de Maçonnerie renforcée et de Forteresse imprenable (en plus de Réparations).
-func _horde_repairs() -> int:
+## PV regagnés à la fin d'une vague gagnée par les versions Horde (v0.271) de Maçonnerie renforcée et de Forteresse imprenable (en plus de Réparations), avec les bonus `owned`.
+func _horde_repairs(owned: Array) -> int:
 	if not _horde_v271(): return 0
-	return (HORDE_MASONRY_REPAIRS if 8 in bonuses else 0)+(HORDE_FORTRESS_REPAIRS if B_FORTRESS in bonuses else 0)+(HORDE_BASTION_REPAIRS if B_BASTION in bonuses else 0)
+	return (HORDE_MASONRY_REPAIRS if 8 in owned else 0)+(HORDE_FORTRESS_REPAIRS if B_FORTRESS in owned else 0)+(HORDE_BASTION_REPAIRS if B_BASTION in owned else 0)
+
+const REPAIRS_PER_WAVE := 2 # Réparations (R-41) : +2 PV à la fin de chaque vague gagnée, sans dépasser le maximum
+const INTEREST_RATE := 0.10 # Intérêts (R-43) : +10 % de l'or possédé à la fin de chaque vague gagnée…
+const INTEREST_CAP := 25 # … 25 or au plus, arrondi inférieur
+const LASTSTAND_HP := 11 # Dernier souffle (R-53) : la forteresse reste debout à 1 PV et regagne 10 PV, sans dépasser son maximum
+
+## PV regagnés à la fin de chaque vague gagnée avec les bonus `owned` : Réparations (R-41) et versions Horde (v0.271). Lecture seule.
+func repairs_per_wave(owned: Array) -> int:
+	return (REPAIRS_PER_WAVE if B_REPAIRS in owned else 0)+_horde_repairs(owned)
+
+## Or rapporté par Intérêts (R-43) à la fin d'une vague gagnée, pour ce solde.
+static func interest_gain(balance: int) -> int:
+	return mini(INTEREST_CAP,int(floor(float(balance)*INTEREST_RATE)))
+
+## Forteresse à la fin de la prochaine vague gagnée avec les bonus `owned`, à partir des PV actuels (v0.314, détail des offres) : PV après les réparations
+## (« repaired »), puis PV et maximum après le Pacte de sang (« hp », « max »). Lecture seule ; `_wave_cleared_bonuses` applique ce même calcul.
+func wave_end_fortress(owned: Array) -> Dictionary:
+	var repairs: int = repairs_per_wave(owned)
+	var hp: int = fortress_hp
+	if repairs > 0 and hp < max_hp: hp = mini(max_hp,hp+repairs)
+	var repaired: int = hp
+	var cap: int = max_hp
+	if H_PACT in owned and cap > 1: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1 ; les PV actuels suivent.
+		cap -= 1
+		hp = mini(hp,cap)
+	return {"repaired":repaired,"hp":hp,"max":cap}
+
+## Passages sans dégâts au début de chaque vague avec les bonus `owned` (v0.314) : Herse (R-47) puis Muraille vivante (H-11, `hv("wall")`). Lecture seule.
+func wave_protections(owned: Array) -> Dictionary:
+	return {"gate":1 if B_GATE in owned else 0,"wall":int(hv("wall")) if H_WALL in owned else 0}
+
+## Forteresse relevée par Dernier souffle (R-53) si elle tombait maintenant (v0.314) : {"hp", "max"}. Lecture seule ; l'arrivée des ennemis applique ce même calcul.
+func last_stand_outcome() -> Dictionary:
+	if _horde_v271(): return {"hp":max_hp+HORDE_LASTSTAND_MAX,"max":max_hp+HORDE_LASTSTAND_MAX} # version Horde (v0.271) : +6 PV maximum et soin complet
+	return {"hp":mini(max_hp,LASTSTAND_HP),"max":max_hp}
+
+## Défenseur que la Forge ardente (H-03) ferait monter d'un niveau à la fin de la prochaine vague gagnée, déploiement inchangé (v0.315, détail des offres) :
+## le plus bas niveau sous 3, premier emplacement à égalité ; −1 sans défenseur éligible. Lecture seule ; `_wave_cleared_bonuses` applique ce même choix.
+func forge_target() -> int:
+	var lowest: int = -1
+	for slot in range(defenders.size()):
+		if defenders[slot].is_empty() or int(defenders[slot].level) >= 3: continue
+		if lowest < 0 or int(defenders[slot].level) < int(defenders[lowest].level): lowest = slot
+	return lowest
+
+const RAMPART_FROM := 0.65 # Dernier rempart (R-29) : au-delà de 65 % de la route
+const AMBUSH_BEFORE := 0.35 # Embuscade (R-30) : en deçà de 35 % de la route (Horde v0.271 : `HORDE_AMBUSH_FRACTION`)
+const ZONE_BONUS := 0.25 # Dernier rempart et Embuscade : +25 % de dégâts dans leur zone
+func ambush_fraction() -> float:
+	return HORDE_AMBUSH_FRACTION if _horde_v271() else AMBUSH_BEFORE
+
+## Zone d'effet d'un bonus de dégâts sur la route (v0.315, détail des offres) : {"near_entry" (début de la route), "threshold" (part de la route), "bonus"} ;
+## {} pour les autres offres. Lecture seule ; `_victim_bonus` applique ces mêmes valeurs.
+func zone_rule(code: int) -> Dictionary:
+	if code == B_LAST: return {"near_entry":false,"threshold":RAMPART_FROM,"bonus":ZONE_BONUS}
+	if code == B_AMBUSH: return {"near_entry":true,"threshold":ambush_fraction(),"bonus":ZONE_BONUS}
+	if code == H_LAST_SQUARE: return {"near_entry":false,"threshold":float(hv("last_from")),"bonus":float(hv("last_bonus"))} # Dernier carré (v0.260)
+	return {}
 
 ## Effets des bonus R-13 à R-36 sur un défenseur (règles v0.232) : gain commun à tous les dégâts, gain de malédiction, portée, cadence (facteur), cibles secondaires et force des soutiens.
 ## Les rôles se lisent sur les valeurs de base du roster, jamais sur les valeurs déjà modifiées.
@@ -1255,11 +1333,11 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 			if other == slot or defenders[other].is_empty(): continue
 			nearest = minf(nearest,slots[slot].distance_to(slots[other]))
 			if int(defenders[other].type) not in types: types.append(int(defenders[other].type))
-		if B_TIGHT in active_bonuses and nearest <= 3.0+EPS: common += 0.15
-		if B_LONE in active_bonuses and nearest > 4.2+EPS:
-			common += 0.25
-			result.range += 0.5
-		if B_MIXED in active_bonuses: common += 0.05*float(mini(4,types.size()))
+		if B_TIGHT in active_bonuses and nearest <= TIGHT_REACH+EPS: common += TIGHT_BONUS
+		if B_LONE in active_bonuses and nearest > LONE_REACH+EPS:
+			common += LONE_BONUS
+			result.range += LONE_RANGE
+		if B_MIXED in active_bonuses: common += MIXED_STEP*float(mini(MIXED_TYPES,types.size()))
 	# Rares et épiques (règles v0.233).
 	var group: bool = int(reference.get("secondary_cap",0)) > 0
 	if B_RUNIC in active_bonuses:
@@ -1282,7 +1360,7 @@ func _extra_bonus_effects(slot: int, defender: Dictionary, level: int, active_bo
 		result.cap += 2
 		result.radius += 0.5
 		if group: result.secondary += 0.40
-	if B_STASIS in active_bonuses: result.slow = 1.5
+	if B_STASIS in active_bonuses: result.slow = STASIS_SLOW
 	# Bonus héroïques (v0.260).
 	if H_HERO in active_bonuses and slot >= 0 and slot == hero_slot():
 		common += HERO_BONUS
@@ -1352,6 +1430,13 @@ func damage_for(stats: Dictionary, component: String, victim: Dictionary) -> flo
 const HEAVY_ENEMY_TYPES: Array[int] = [3,5,6,7,10,14]
 const SMALL_ENEMY_TYPES: Array[int] = [0,1,2,4,11,15,17]
 const FAST_ENEMY_TYPES: Array[int] = [0,2,4,11,15]
+## Chasse aux colosses (R-12), Chasseurs de rapides (R-34), Briseurs de hordes (R-35) et Tueur de géants (R-46) : cibles et gains nommés pour le détail des offres (v0.319), règles inchangées.
+const B_COLOSSUS := 11
+const COLOSSUS_TYPES := [3,5,6,7] # ours, unités lourdes, gardes d'élite et boss
+const COLOSSUS_BONUS := 0.20
+const FASTHUNT_BONUS := 0.30
+const SMALLHUNT_BONUS := 0.25
+const GIANTS_BONUS := 0.40
 
 ## Multiplicateur propre à l'unité selon la cible, sur le tir direct : ennemi déjà blessé, lourd, petit ou rapide.
 static func target_multiplier(stats: Dictionary, victim: Dictionary) -> float:
@@ -1376,7 +1461,7 @@ func progress_multiplier(stats: Dictionary, victim: Dictionary) -> float:
 
 func _damage_with_bonuses(stats: Dictionary, component: String, victim: Dictionary, active_bonuses: Array) -> float:
 	var reference: float = stats[{"direct":"reference_damage","secondary":"reference_secondary","curse":"reference_curse"}[component]]
-	var extra: float = 0.20 if 11 in active_bonuses and victim.type in [3,5,6,7] else 0.0
+	var extra: float = COLOSSUS_BONUS if B_COLOSSUS in active_bonuses and victim.type in COLOSSUS_TYPES else 0.0
 	extra += _victim_bonus(component,victim,active_bonuses)
 	var marked: float = 1.0+float(victim.get("mark_bonus",0.0)) if float(victim.get("marked_until",-1.0)) > elapsed+EPS and float(stats.get("mark_seconds",0.0)) <= 0.0 else 1.0
 	return reference * (1.0+stats[component+"_bonus"]+extra) * ((target_multiplier(stats,victim)*progress_multiplier(stats,victim)) if component == "direct" else 1.0) * marked
@@ -1394,17 +1479,18 @@ func _victim_bonus(component: String, victim: Dictionary, active_bonuses: Array)
 		var length: float = enemy_route_length(victim) if victim.has("route_id") or routes.is_empty() else path_length
 		if length > 0.0:
 			var fraction: float = float(victim.distance)/length
-			if B_LAST in active_bonuses and fraction > 0.65: extra += 0.25
-			if B_AMBUSH in active_bonuses and fraction < (HORDE_AMBUSH_FRACTION if _horde_v271() else 0.35): extra += 0.25 # Embuscade, version Horde (v0.271) : première moitié de la route
+			# Zones d'effet : mêmes valeurs que `zone_rule`, lue par le détail des offres (v0.315).
+			if B_LAST in active_bonuses and fraction > RAMPART_FROM: extra += ZONE_BONUS
+			if B_AMBUSH in active_bonuses and fraction < ambush_fraction(): extra += ZONE_BONUS # Embuscade, version Horde (v0.271) : première moitié de la route
 			if H_LAST_SQUARE in active_bonuses and fraction > float(hv("last_from")): extra += float(hv("last_bonus")) # Dernier carré (v0.260)
 	if H_HUNTER in active_bonuses and (victim.get("champion",false) or int(victim.get("type",-1)) == 7): extra += float(hv("hunter")) # Chasseur de champions (v0.260)
 	if H_PIERCE in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += float(hv("pierce_heavy")) # Perce-armures (v0.260)
 	if victim.has("hp") and victim.has("max_hp"):
 		if B_FIRST in active_bonuses and (component == "direct" or _horde_v271()) and float(victim.hp) >= float(victim.max_hp)-EPS: extra += HORDE_FIRST_BONUS if _horde_v271() else 0.25 # Premier sang, version Horde (v0.271) : rebonds, explosions et malédictions aussi
 		if B_FINISH in active_bonuses and float(victim.hp) < 0.5*float(victim.max_hp)-EPS: extra += 0.30
-	if B_FASTHUNT in active_bonuses and int(victim.get("type",-1)) in FAST_ENEMY_TYPES: extra += 0.30
-	if B_SMALLHUNT in active_bonuses and int(victim.get("type",-1)) in SMALL_ENEMY_TYPES: extra += 0.25
-	if B_GIANTS in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += 0.40 # Tueur de géants (R-46), boss compris
+	if B_FASTHUNT in active_bonuses and int(victim.get("type",-1)) in FAST_ENEMY_TYPES: extra += FASTHUNT_BONUS
+	if B_SMALLHUNT in active_bonuses and int(victim.get("type",-1)) in SMALL_ENEMY_TYPES: extra += SMALLHUNT_BONUS
+	if B_GIANTS in active_bonuses and int(victim.get("type",-1)) in HEAVY_ENEMY_TYPES: extra += GIANTS_BONUS # Tueur de géants (R-46), boss compris
 	return extra
 
 func _refresh_windows() -> void:
@@ -1697,7 +1783,7 @@ func bonus_useful(code: int) -> bool:
 			var nearest: float = INF
 			for other in deployed:
 				if other != slot: nearest = minf(nearest,slots[slot].distance_to(slots[other]))
-			useful = nearest <= 3.0+EPS if code == B_TIGHT else nearest > 4.2+EPS
+			useful = nearest <= TIGHT_REACH+EPS if code == B_TIGHT else nearest > LONE_REACH+EPS
 		elif code in [B_PROMOTION,B_ASCENSION]: useful = promoted_level(code,defender) > 0
 		if useful: return true
 	return false
@@ -2065,10 +2151,9 @@ func _resolve_instant() -> void:
 	if fortress_hp == 0 and B_LASTSTAND in bonuses and not last_stand_used:
 		# Dernier souffle (R-53) : une fois par partie, la forteresse reste debout à 1 PV et regagne 10 PV.
 		last_stand_used = true
-		if _horde_v271(): # version Horde (v0.271) : +6 PV maximum et soin complet
-			max_hp += HORDE_LASTSTAND_MAX
-			fortress_hp = max_hp
-		else: fortress_hp = mini(max_hp,1+10)
+		var saved: Dictionary = last_stand_outcome() # version Horde (v0.271) : +6 PV maximum et soin complet
+		max_hp = int(saved.max)
+		fortress_hp = int(saved.hp)
 		event_log.append("%.9f dernier souffle" % elapsed)
 	# 5. Défaite prioritaire sur le choix, la fin et la victoire.
 	if fortress_hp == 0:
@@ -2085,27 +2170,27 @@ func _resolve_instant() -> void:
 
 ## Effets de fin de vague gagnée : Réparations (R-41, +2 PV sans dépasser le maximum) et Intérêts (R-43, +10 % de l'or possédé, 25 au plus, arrondi inférieur, compté dans les gains).
 func _wave_cleared_bonuses() -> void:
-	var repairs: int = (2 if B_REPAIRS in bonuses else 0)+_horde_repairs()
-	if repairs > 0 and fortress_hp < max_hp:
-		fortress_hp = mini(max_hp,fortress_hp+repairs)
+	# Réparations et Pacte de sang : même calcul que l'aperçu des offres (`wave_end_fortress`, v0.314) ; la Forge ne touche pas la forteresse.
+	var outcome: Dictionary = wave_end_fortress(bonuses)
+	if int(outcome.repaired) != fortress_hp:
+		repaired_total += int(outcome.repaired)-fortress_hp # gain effectif, mesuré avant le Pacte (v0.307)
+		fortress_hp = int(outcome.repaired)
 		event_log.append("%.9f réparations" % elapsed)
 	if B_INTEREST in bonuses:
-		var interest: int = mini(25,int(floor(float(gold)*0.10)))
+		var interest: int = interest_gain(gold)
 		if interest > 0:
 			gold += interest
 			total_income += interest
 			event_log.append("%.9f intérêts +%d" % [elapsed, interest])
 	if H_FORGE in bonuses: # Forge ardente (v0.260) : le défenseur de plus bas niveau (premier emplacement à égalité) gagne un niveau, jusqu'au niveau 3.
-		var lowest: int = -1
-		for slot in range(defenders.size()):
-			if defenders[slot].is_empty() or int(defenders[slot].level) >= 3: continue
-			if lowest < 0 or int(defenders[slot].level) < int(defenders[lowest].level): lowest = slot
+		var lowest: int = forge_target() # même choix que l'aperçu de l'offre (v0.315)
 		if lowest >= 0:
 			defenders[lowest].level = int(defenders[lowest].level)+1
 			event_log.append("%.9f forge %d niveau %d" % [elapsed, lowest, int(defenders[lowest].level)])
 			_refresh_windows()
-	if H_PACT in bonuses and max_hp > 1: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1.
-		max_hp -= 1
+	if int(outcome.max) != max_hp: # Pacte de sang (v0.260) : −1 PV maximum par vague gagnée, jamais sous 1.
+		max_hp = int(outcome.max)
+		pact_cut_total += maxi(0,fortress_hp-max_hp) # PV actuels qui suivent le nouveau plafond (v0.307)
 		fortress_hp = mini(fortress_hp,max_hp)
 		event_log.append("%.9f pacte %d" % [elapsed, max_hp])
 

@@ -200,12 +200,14 @@ func verify_screen_and_launch() -> void:
 	menu._launch()
 	var model = game.model
 	check(not game.choosing_faction and model.difficulty == 1 and model.combat_affix.get("id","") == "sandstorm" and model.recalled_affix.get("id","") == "eruptions" and model.recalled_attackers == Recalls.attacker_groups(2),"Mission héroïque 101 lancée avec ses rappels")
-	check(game.affix_label.visible and game.affix_label.text == "Tempête de sable · rappel : Éruptions" and game.affix_label.tooltip_text.contains("décalé de 6 s"),"Ligne d'affixe : affixe du biome et rappel")
+	# Deux cadres à la place de la ligne (v0.312, maquette f55e3c03) ; la ligne garde son texte pour les relevés.
+	var cards: Array = game.affix_cards.get_children() if game.affix_cards != null else []
+	check(not game.affix_label.visible and game.affix_label.text == "Tempête de sable · rappel : Éruptions" and cards.size() == 2 and cards[1].tooltip_text.contains("décalé de 6 s") and not cards[0].tooltip_text.contains("décalé"),"Cadres d'affixe : affixe du biome et rappel")
 	game.free()
 	# Normal : aucune trace du cumul.
 	var normal = Main.new();root.add_child(normal);normal.set_process(false)
 	normal.meta_profile = winner(0,100,0)
 	normal._open_campaign(0,11)
 	normal.campaign_menu._launch()
-	check(not normal.choosing_faction and normal.model.recalled_affix.is_empty() and normal.model.recalled_attackers.is_empty() and normal.affix_label.text == normal.model.affix_description(),"Normal : pas de rappel")
+	check(not normal.choosing_faction and normal.model.recalled_affix.is_empty() and normal.model.recalled_attackers.is_empty() and normal.affix_label.text == normal.model.affix_description() and normal.affix_label.visible and normal.affix_cards == null,"Normal : pas de rappel")
 	normal.free()

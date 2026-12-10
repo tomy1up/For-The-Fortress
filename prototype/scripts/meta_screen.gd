@@ -2,6 +2,7 @@ extends ColorRect
 const Talents = preload("res://scripts/meta_talents.gd")
 const Expanded = Talents.Linked
 const Portraits = preload("res://scripts/portraits.gd")
+const TalentMarks = preload("res://scripts/talent_marks.gd")
 const TREE_ROLES: Array = [["Forteresse et portée","Tirs à distance","Magie et explosions"],["Haches et rebonds","Malédictions","Explosifs"]]
 signal closed
 
@@ -13,53 +14,37 @@ class TalentButton extends Button:
 	var state: String = "locked"
 	var major: bool = false
 	var highlighted: bool = false
-	func _draw() -> void:
-		draw_set_transform(Vector2.ZERO,0,Vector2(42.0/52.0,42.0/52.0))
+	## Nœud dessiné en liste (rendue par `TalentMarks.paint`, lue par les tests) : rang, pictogramme du lot 5A à sa taille native (v0.301,
+	## maquette de Codex 89b89949, au lieu des glyphes tracés), étoile du talent majeur, pastille d'état et coins de la sélection.
+	func plan() -> Array:
 		var font: Font = get_theme_font("font")
+		var steps: Array = [["transform",Vector2.ZERO,0.0,TalentMarks.BUTTON_SCALE]]
 		var width: float = font.get_string_size(rank_text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
-		draw_string(font,Vector2((52-width)/2,48),rank_text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("efdfae"))
-		var ink: Color = accent if lit else accent.darkened(0.55)
-		var c := Vector2(26,19)
-		match glyph:
-			0:
-				draw_colored_polygon(PackedVector2Array([c+Vector2(-10,-10),c+Vector2(10,-10),c+Vector2(8,4),c+Vector2(0,12),c+Vector2(-8,4)]),ink)
-				draw_line(c+Vector2(0,-7),c+Vector2(0,7),Color("17251e"),2)
-			1,3:
-				draw_line(c+Vector2(-9,10),c+Vector2(9,-10),ink,5,true)
-				draw_line(c+Vector2(-11,1),c+Vector2(-1,10),ink,2,true)
-				if glyph == 3: draw_arc(c+Vector2(5,-5),10,-1.8,0.8,12,ink,5,true)
-			2:
-				for ray in range(8):
-					var v: Vector2 = Vector2.RIGHT.rotated(ray*TAU/8)
-					draw_line(c+v*4,c+v*12,ink,2,true)
-				draw_circle(c,4,ink)
-			4:
-				draw_polyline(PackedVector2Array([c+Vector2(0,-12),c+Vector2(9,0),c+Vector2(0,12),c+Vector2(-9,0),c+Vector2(0,-12)]),ink,2,true)
-				draw_circle(c,3,ink)
-			6:
-				draw_arc(c,11,0,PI,16,ink,2,true)
-				draw_arc(c,11,PI,TAU,16,ink,2,true)
-				draw_circle(c,4,ink)
-			5:
-				draw_circle(c+Vector2(0,3),9,ink)
-				draw_polyline(PackedVector2Array([c+Vector2(0,-6),c+Vector2(2,-11),c+Vector2(8,-10)]),ink,2,true)
+		steps.append(["text",font,Vector2((52-width)/2,48),rank_text,15,Color("efdfae")])
+		if TalentMarks.EFFECT_ICONS.has(glyph):
+			steps.append(["transform",Vector2.ZERO,0.0,Vector2.ONE])
+			steps.append(["texture",TalentMarks.EFFECT_ICONS[glyph],TalentMarks.ICON_AT,Color(1,1,1,TalentMarks.icon_strength(lit,state))])
+			steps.append(["transform",Vector2.ZERO,0.0,TalentMarks.BUTTON_SCALE])
 		if major:
 			var star := Vector2(9,9)
-			draw_colored_polygon(PackedVector2Array([star+Vector2(0,-6),star+Vector2(2,-2),star+Vector2(6,0),star+Vector2(2,2),star+Vector2(0,6),star+Vector2(-2,2),star+Vector2(-6,0),star+Vector2(-2,-2)]),Color("f0d38b") if lit else Color("84734e"))
+			steps.append(["polygon",PackedVector2Array([star+Vector2(0,-6),star+Vector2(2,-2),star+Vector2(6,0),star+Vector2(2,2),star+Vector2(0,6),star+Vector2(-2,2),star+Vector2(-6,0),star+Vector2(-2,-2)]),Color("f0d38b") if lit else Color("84734e")])
 		var badge := Vector2(44,8)
 		var color: Color = Color("a9d48a") if state == "available" else Color("e5c779") if state in ["maximum","unfunded","capped"] else Color("9ba89f")
-		draw_circle(badge,8,Color("101b16"));draw_arc(badge,8,0,TAU,24,color,1,true)
+		steps.append(["circle",badge,8.0,Color("101b16"),true,-1.0,false]);steps.append(["arc",badge,8.0,0.0,TAU,24,color,1.0,true])
 		if state in ["locked","blocked","prerequisite"]:
-			draw_arc(badge+Vector2(0,-1),3,PI,TAU,10,color,1.5,true)
-			draw_rect(Rect2(badge+Vector2(-4,-1),Vector2(8,6)),color,false,1.5)
+			steps.append(["arc",badge+Vector2(0,-1),3.0,PI,TAU,10,color,1.5,true])
+			steps.append(["rect",Rect2(badge+Vector2(-4,-1),Vector2(8,6)),color,false,1.5])
 		else:
 			var symbol: String = {"available":"+","maximum":"✓","exclusive":"×","unfunded":"!","capped":"!"}.get(state,"?")
 			var symbol_width: float = font.get_string_size(symbol,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
-			draw_string(font,badge+Vector2(-symbol_width/2,4),symbol,HORIZONTAL_ALIGNMENT_LEFT,-1,13,color)
+			steps.append(["text",font,badge+Vector2(-symbol_width/2,4),symbol,13,color])
 		if highlighted:
 			for pair in [[Vector2(-3,-3),Vector2(1,1)],[Vector2(55,-3),Vector2(-1,1)],[Vector2(55,55),Vector2(-1,-1)],[Vector2(-3,55),Vector2(1,-1)]]:
-				draw_line(pair[0],pair[0]+Vector2(pair[1].x*7,0),Color("f0e6bf"),2,true)
-				draw_line(pair[0],pair[0]+Vector2(0,pair[1].y*7),Color("f0e6bf"),2,true)
+				steps.append(["line",pair[0],pair[0]+Vector2(pair[1].x*7,0),Color("f0e6bf"),2.0,true])
+				steps.append(["line",pair[0],pair[0]+Vector2(0,pair[1].y*7),Color("f0e6bf"),2.0,true])
+		return steps
+	func _draw() -> void:
+		TalentMarks.paint(self,plan())
 
 class TreeBoard extends Control:
 	var tree: int = 0
@@ -116,9 +101,17 @@ var tier_labels: Array[Label] = []
 var detail_title: Label
 var detail_text: Label
 var detail_portraits: Array[Control] = [] # familles concernées, ou forteresse (v0.292)
+var next_rank: Control = null # bandeau du prochain rang (v0.320), à la place du texte de la fiche
 var inspected: int = 0
 var confirm: ConfirmationDialog
 var reset_quote: Dictionary = {}
+## Repères de la v0.301 (maquettes de Codex) : en-tête (ddb37627), jauge du prochain palier par arbre (cb24e403), prérequis du talent consulté
+## (8f820d37), contenu et voile de la confirmation de réinitialisation (1ed8b98f).
+var header: Control
+var tier_chips: Array[Control] = []
+var prerequisites: Array[Control] = []
+var reset_sheet: Control
+var shield: ColorRect
 
 func label_at(parent: Control, text: String, rect: Rect2, font_size: int = 16) -> Label:
 	var label := Label.new();label.text = text;label.position = rect.position;label.size = rect.size
@@ -151,6 +144,8 @@ func _ready() -> void:
 		var xp_style := StyleBoxFlat.new();xp_style.bg_color = Color("8aa4ba") if part == "fill" else Color("1c302a")
 		xp_style.set_corner_radius_all(4);xp_style.set_content_margin_all(0)
 		xp_bar.add_theme_stylebox_override(part,xp_style)
+	heading.position.x = TalentMarks.HEADING_X # l'emblème de la faction précède le titre
+	header = TalentMarks.Header.new();add_child(header)
 	var help := label_at(self,"Survol ou clavier : lire un talent · + Rang disponible · ✓ Rang maximum · ★ Talent majeur",Rect2(32,112,1216,30),14)
 	help.tooltip_text = "Cadenas : palier ou parent à terminer. Croix : autre spécialité choisie.\nFlèche grise : parent à terminer ; dorée : prérequis rempli.\nLa description du talent indique la condition exacte."
 	help.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -176,6 +171,8 @@ func _ready() -> void:
 			var label: Label = label_at(content,"",Rect2(pos+Vector2(-22,58),Vector2(96,44)),12)
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER;label.mouse_filter = Control.MOUSE_FILTER_STOP
 			label.mouse_entered.connect(_inspect.bind(index));label.hide();descriptions[index] = label
+		var chip := TalentMarks.TierChip.new();chip.hide();content.add_child(chip);tier_chips.append(chip)
+		var mark := TalentMarks.Prerequisite.new();content.add_child(mark);prerequisites.append(mark)
 	var info := Panel.new();info.position = Vector2(32,616);info.size = Vector2(1216,110);add_child(info)
 	var box := StyleBoxFlat.new();box.bg_color = Color("132820");box.set_corner_radius_all(6);info.add_theme_stylebox_override("panel",box)
 	detail_title = label_at(info,"",Rect2(16,4,1184,26),18)
@@ -188,8 +185,15 @@ func _ready() -> void:
 	button_at(self,"Retour · Échap",Rect2(940,730,308,42),close)
 	notice = label_at(self,"",Rect2(370,730,550,58),12)
 	confirm = ConfirmationDialog.new();confirm.title = "Réinitialiser les talents"
-	confirm.ok_button_text = "Réinitialiser gratuitement";confirm.cancel_button_text = "Annuler"
-	confirm.confirmed.connect(_reset);confirm.canceled.connect(_cancel_reset);add_child(confirm);_style_confirm();hide()
+	confirm.ok_button_text = TalentMarks.RESET_OK;confirm.cancel_button_text = "Annuler"
+	confirm.confirmed.connect(_reset);confirm.canceled.connect(_cancel_reset);add_child(confirm);_style_confirm()
+	# Le texte d'origine reste, transparent ; la fiche illustrée prend sa place dans la zone intérieure de la fenêtre.
+	confirm.get_label().self_modulate.a = 0.0
+	reset_sheet = TalentMarks.ResetSheet.new();confirm.add_child(reset_sheet)
+	shield = ColorRect.new();shield.color = Color(TalentMarks.SHIELD);shield.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shield.mouse_filter = Control.MOUSE_FILTER_IGNORE;shield.hide();add_child(shield)
+	confirm.visibility_changed.connect(func() -> void: shield.visible = confirm.visible)
+	hide()
 
 ## Fenêtre de réinitialisation aux couleurs du jeu (v0.292), au lieu de la fenêtre grise du moteur.
 func _style_confirm() -> void:
@@ -245,18 +249,17 @@ func refresh() -> void:
 	balance.add_theme_color_override("font_color",Color("e5c779") if free > 0 and not profile.blocked else Color("e0dbbf"))
 	balance.tooltip_text = "51 points maximum à répartir entre les trois arbres de cette faction. Un point augmente un rang de talent.\nPO %s : %d, utilisables dans la boutique de cette faction ; elles ne servent pas à acheter des talents." % [camp,bank.resource]
 	if profile.blocked: balance.tooltip_text = "Progression indisponible. Vérifiez la sauvegarde avant de modifier les talents."
-	balance.mouse_filter = Control.MOUSE_FILTER_STOP
 	var experience: Dictionary = profile.Experience.progress(int(bank.get("xp",0)))
 	var at_cap: bool = bank.points >= Expanded.MAX_POINTS
 	var lower_xp: int = profile.Experience.xp_for_points(mini(int(bank.points),Expanded.MAX_POINTS))
 	var next_xp: int = 0 if at_cap else profile.Experience.xp_for_points(int(bank.points)+1)
 	xp_label.text = "51 points de talent débloqués" if at_cap else "Prochain point : encore %d XP" % maxi(0,next_xp-experience.xp)
 	xp_label.tooltip_text = "L’XP est conservée dans cette faction. Seule la première victoire d’une mission rapporte de l’XP.\nObjectif de campagne : 51 points sur les 100 premières missions."
-	xp_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	xp_bar.max_value = 1 if at_cap else next_xp-lower_xp
 	xp_bar.value = 1 if at_cap else maxi(0,experience.xp-lower_xp)
 	if profile.blocked:
 		xp_label.text = "XP indisponible";xp_bar.max_value = 1;xp_bar.value = 0
+	_dress_header(bank,free,-1 if at_cap else maxi(0,next_xp-experience.xp))
 	buy.disabled = true;buy.hide()
 	for tree in range(3):
 		names[tree].text = Talents.TREES[faction][tree][0]
@@ -277,6 +280,7 @@ func refresh() -> void:
 			tier_labels[tree*7+row].tooltip_text = ("Palier : %d/%d points dans les lignes précédentes de cet arbre." % [invested_below,Expanded.THRESHOLDS[row]])+(" Les deux rangées accolées appartiennent au même palier de 20 points." if row == 4 else "")
 			tier_labels[tree*7+row].mouse_filter = Control.MOUSE_FILTER_STOP
 			tier_labels[tree*7+row].add_theme_color_override("font_color",Color("dab868") if missing == 0 else Color("7c8c82"))
+		_place_tier_chip(tree)
 		boards[tree].queue_redraw();tracks[tree].queue_redraw()
 		for local in range(21):
 			var index: int = Expanded.index_for(tree,local)
@@ -299,6 +303,27 @@ func refresh() -> void:
 	if profile.blocked: guidance = "Progression indisponible : vérifiez la sauvegarde avant de modifier les talents."
 	notice.text = profile.error if not profile.error.is_empty() else profile.migration_notice if not profile.migration_notice.is_empty() else guidance
 	_inspect(inspected)
+
+## En-tête illustré (v0.301, maquette de Codex ddb37627) : les libellés d'origine gardent leur texte, transparents ; ils reviennent seuls,
+## avec leur alerte, si la progression est indisponible. `remaining` négatif au plafond de talents.
+func _dress_header(bank: Dictionary, free: int, remaining: int) -> void:
+	var blocked: bool = profile.blocked
+	header.show_bank(faction,blocked,free,int(bank.points),int(bank.get("xp",0)),remaining,float(xp_bar.value)/float(xp_bar.max_value),balance.tooltip_text,xp_label.tooltip_text)
+	for item in [balance,xp_label,xp_bar]: item.self_modulate.a = 1.0 if blocked else 0.0
+	for item in [balance,xp_label]: item.mouse_filter = Control.MOUSE_FILTER_STOP if blocked else Control.MOUSE_FILTER_IGNORE
+
+## Jauge du premier palier fermé de l'arbre (v0.301, maquette de Codex cb24e403), à la place de son chiffre ; aucune si tous les paliers sont
+## ouverts ou si la progression est indisponible. Le chiffre garde son infobulle.
+func _place_tier_chip(tree: int) -> void:
+	var row: int = -1
+	if not profile.blocked:
+		for tier in range(1,7):
+			if not boards[tree].opened[tier]:
+				row = tier;break
+	for tier in range(7): tier_labels[tree*7+tier].self_modulate.a = 0.0 if tier == row else 1.0
+	if row < 0:
+		tier_chips[tree].hide();return
+	tier_chips[tree].show_tier(tier_labels[tree*7+row].position.y,boards[tree].progress[row],Expanded.THRESHOLDS[row])
 
 static func _glyph_for(effect: Dictionary) -> int:
 	if effect.has("hp"): return 0
@@ -333,7 +358,13 @@ func _inspect(index: int) -> void:
 		nodes[selected].highlighted = selected == index;nodes[selected].queue_redraw()
 	var bank: Dictionary = profile.data.banks[faction]
 	var definition: Dictionary = Expanded.node(faction,index)
-	var state_text: String = {"available":"1 point pour ce rang","maximum":"Rang maximum","locked":"Palier fermé","prerequisite":"Parent à terminer","exclusive":"Autre spécialité choisie","unfunded":"XP à gagner","capped":"Plafond atteint","blocked":"Sauvegarde à vérifier"}[_node_state(index,ranks)]
+	var state: String = _node_state(index,ranks)
+	var state_text: String = {"available":"1 point pour ce rang","maximum":"Rang maximum","locked":"Palier fermé","prerequisite":"Parent à terminer","exclusive":"Autre spécialité choisie","unfunded":"XP à gagner","capped":"Plafond atteint","blocked":"Sauvegarde à vérifier"}[state]
+	# Prérequis à terminer (v0.301, maquette de Codex 8f820d37) : flèche éclaircie et crochets autour du talent requis.
+	for tree in range(3):
+		if tree == Expanded.coordinates(index).x and state == "prerequisite":
+			prerequisites[tree].point_to(TreeTracks.link_route(index),nodes[Expanded.parent_index(index)].get_rect())
+		else: prerequisites[tree].clear()
 	detail_title.text = "%s · Rang %d/%d · %s" % [("★ " if definition.major else "")+definition.name,ranks[index],definition.maximum,state_text]
 	if profile.blocked: detail_title.text = "%s · Rang inconnu · %s" % [definition.name,state_text]
 	var reason: String = Expanded.allocation_error(ranks,index,int(bank.points),faction)
@@ -349,6 +380,7 @@ func _inspect(index: int) -> void:
 	for font_size in [14,13,12,11]:
 		detail_text.add_theme_font_size_override("font_size",font_size)
 		if detail_text.get_line_count()*(detail_text.get_line_height()+detail_text.get_theme_constant("line_spacing")) <= 75.0: break
+	_show_next_rank(gain,state == "available")
 	scrollers[definition.tree].ensure_control_visible(nodes[index])
 	if descriptions[index].visible: scrollers[definition.tree].ensure_control_visible(descriptions[index])
 
@@ -364,6 +396,86 @@ func _show_detail_portraits(effect: Dictionary) -> void:
 		portrait.position.x = 1206-64*(pictures.size()-index)
 		portrait.set_picture(pictures[index][0]);portrait.tooltip_text = pictures[index][1]
 	detail_text.size = Vector2(1184-64*pictures.size(),72)
+
+## Aperçu du prochain rang (v0.320, maquette 261cc9d7 de Codex, acceptée pour le prototype par le porteur le 9 décembre 2026) : la description, puis un bandeau
+## « Prochain rang » avec les gains (« et ses alternatives » abrégé, la description les nomme), puis le coût ou ce qui bloque l'investissement, dans la place du texte (75 px).
+## Fond plus clair pour un rang disponible. Taille 14 px, réduite à 13, 12 ou 11 px seulement si les trois parties ne tiennent pas ; coût en 13 px au plus.
+## Sans gain (rang maximum, sauvegarde à vérifier) : la fiche d'origine. Le texte d'origine reste dans `detail_text`, transparent sous le bandeau.
+const NEXT_RANK_HEIGHT := 75.0
+const NEXT_RANK_TITLE := "Prochain rang"
+const NEXT_RANK_TITLE_WIDTH := 108.0
+const NEXT_RANK_GAIN_X := 118.0
+const NEXT_RANK_INNER := Vector2(8,3) # titre dans le bandeau ; le gain est à la même hauteur
+const NEXT_RANK_GAP := 3.0 # entre la description, le bandeau et le coût
+const NEXT_RANK_PADDING := 6.0 # hauteur du bandeau au-delà de ses lignes
+const NEXT_RANK_SIZES: Array[int] = [14,13,12,11]
+const NEXT_RANK_NOTE_MAX := 13
+const NEXT_RANK_FILLS: Array[String] = ["1b322b","1e382b"] # rang inaccessible, disponible
+const NEXT_RANK_EDGE := "4a6b55"
+const NEXT_RANK_INKS: Dictionary = {"description":"e0dbbf","title":"e7d19c","gain":["c3d6c6","d5ebc7"],"note":["e8d0a6","bccfc1"]}
+const NEXT_RANK_SHORTEN := " et ses alternatives"
+
+func _show_next_rank(gain: String, available: bool) -> void:
+	if next_rank != null:
+		next_rank.free()
+		next_rank = null
+	detail_text.self_modulate.a = 1.0
+	if gain.is_empty(): return
+	var lines: PackedStringArray = detail_text.text.split("\n")
+	if lines.size() != 3: return
+	var width: float = detail_text.size.x
+	var body := Control.new()
+	body.position = detail_text.position
+	body.size = Vector2(width,NEXT_RANK_HEIGHT)
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail_text.get_parent().add_child(body)
+	var description: Label = _next_rank_label(body,lines[0],width,NEXT_RANK_INKS.description)
+	var band := Panel.new()
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(NEXT_RANK_FILLS[int(available)])
+	style.border_color = Color(NEXT_RANK_EDGE)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	band.add_theme_stylebox_override("panel",style)
+	body.add_child(band)
+	var title: Label = _next_rank_label(band,NEXT_RANK_TITLE,NEXT_RANK_TITLE_WIDTH,NEXT_RANK_INKS.title)
+	var figures: Label = _next_rank_label(band,gain.replace(NEXT_RANK_SHORTEN,""),width-NEXT_RANK_GAIN_X-10.0,NEXT_RANK_INKS.gain[int(available)])
+	var note: Label = _next_rank_label(body,lines[2],width,NEXT_RANK_INKS.note[int(available)])
+	for size in NEXT_RANK_SIZES:
+		var description_height: float = _wrapped_height(description,size)
+		var title_height: float = _wrapped_height(title,size)
+		var figures_height: float = _wrapped_height(figures,size)
+		var note_height: float = _wrapped_height(note,mini(size,NEXT_RANK_NOTE_MAX))
+		var band_height: float = maxf(figures_height,title_height)+NEXT_RANK_PADDING
+		if description_height+band_height+note_height+2.0*NEXT_RANK_GAP > NEXT_RANK_HEIGHT: continue
+		description.size.y = description_height
+		band.position = Vector2(0,description_height+NEXT_RANK_GAP)
+		band.size = Vector2(width,band_height)
+		title.position = NEXT_RANK_INNER
+		title.size.y = title_height
+		figures.position = Vector2(NEXT_RANK_GAIN_X,NEXT_RANK_INNER.y)
+		figures.size.y = figures_height
+		note.position = Vector2(0,band.get_rect().end.y+NEXT_RANK_GAP)
+		note.size.y = note_height
+		next_rank = body
+		detail_text.self_modulate.a = 0.0
+		return
+	body.free() # rien ne tient même en 11 px : la fiche d'origine
+
+## Libellé du bandeau, créé comme `label_at` (14 px, retour à la ligne) puis élargi à `width`.
+func _next_rank_label(parent: Control, text: String, width: float, ink: String) -> Label:
+	var item: Label = label_at(parent,text,Rect2(0,0,width,1),14)
+	item.size.x = width
+	item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	item.add_theme_color_override("font_color",Color(ink))
+	return item
+
+## Hauteur des lignes d'un libellé à la taille `size`, sans la marge sous la dernière.
+static func _wrapped_height(item: Label, size: int) -> float:
+	item.add_theme_font_size_override("font_size",size)
+	item.size.y = 1
+	return float(item.get_line_count()*item.get_line_height()+maxi(0,item.get_line_count()-1)*item.get_theme_constant("line_spacing"))
 
 func _number(value: float) -> String:
 	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".",",")
@@ -412,7 +524,9 @@ func _request_reset() -> void:
 	if reset_quote.is_empty(): return
 	var camp: String = "Alliance" if faction == 0 else "Horde"
 	confirm.dialog_text = "%s · Réinitialisation gratuite\n\nPoints à placer : %d → %d (+%d rendus)\nTous les talents seront retirés ; les points débloqués sont conservés.\nAucune PO n’est débitée. Répartissez ensuite vos points autrement.\n\nL’autre faction conserve sa progression." % [camp,reset_quote.free_before,reset_quote.free_after,reset_quote.active]
+	reset_sheet.show_quote(reset_quote) # fiche illustrée (v0.301, maquette de Codex 1ed8b98f) ; le texte ci-dessus reste, transparent
 	confirm.popup_centered(Vector2i(650,300))
+	confirm.get_cancel_button().grab_focus() # Annuler par défaut
 
 func _cancel_reset() -> void:
 	reset_quote = {}
