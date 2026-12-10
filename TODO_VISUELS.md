@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Sceau des anciens dans le détail de l’offre** — Maquette v0.320 livrée pour avis le 10 décembre. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+- [x] **Sceau des anciens dans le détail de l’offre** — Maquette v0.320 acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+
+- [x] **Sceau des anciens près du panneau du boss** — Maquette v0.320 du rappel compact, livrée pour avis le 10 décembre. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
 
 - [x] **Hiver éternel dans le détail de l’offre** — Maquette v0.300 acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
 

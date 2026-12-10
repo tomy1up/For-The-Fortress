@@ -1,6 +1,6 @@
 # Sceau des anciens dans le détail de l’offre
 
-Maquette contrôlée en v0.320 sur les missions héroïques 31, 32 et 113, proposée au porteur le 10 décembre 2026.
+Maquette contrôlée en v0.320 sur les missions héroïques 31, 32 et 113, acceptée pour le prototype par le porteur le 10 décembre 2026, à intégrer.
 
 ![Aperçu des effets sur les rappels et l’affixe du biome](essais/bonus_sceau_offre_v0320/Sceau_des_anciens_Comparatif.png)
 

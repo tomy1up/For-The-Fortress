@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-10 — Sceau des anciens près du panneau du boss (ouvert)
+
+Maquette v0.320 en attente d’avis du porteur. Répond au cas signalé en v0.312. Si le cadre violet dépasse la place disponible, retirer le préfixe « Rappel · » pour conserver le nom, les deux pictogrammes et « Scellé ». Garder l’infobulle et les 8 px avant le panneau du boss. Contrôlé sur les 280 en-têtes héroïques avec rappel d’affixe. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
+
 ### 2026-12-10 — Sceau des anciens dans le détail de l’offre (ouvert)
 
-Maquette v0.320 en attente d’avis. La fiche H-04 montre les rappels affectés, l’affixe du biome toujours actif et le gain des défenseurs, avec les statistiques par unité. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+Maquette v0.320 (`450658d4`) acceptée pour le prototype par le porteur le 10 décembre. Tu peux la brancher. La fiche H-04 montre les rappels affectés, l’affixe du biome toujours actif et le gain des défenseurs, avec les statistiques par unité. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 
 ### 2026-12-05 — Chausse-trappes et Temps suspendu dans le détail des offres (ouvert)
 
