@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 10 décembre 2026 — Codex
 
-**10 décembre — Sceau des anciens à côté du boss.** Maquette v0.320 du rappel compact qui conserve « Scellé ». 280 en-têtes et huit captures contrôlés. Deux suites ciblées OK, 12 445 contrôles Godot et 17 Python. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
+**10 décembre — Noms des défenseurs dans les offres.** Maquette v0.320 à 15 px, sur une ligne pour les sept noms concernés. Quatorze captures et 3 638 mesures vérifiées. Suite des offres OK, 38 919 contrôles Godot. Attente de l’avis du porteur. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
+
+**10 décembre — Sceau des anciens à côté du boss.** Maquette v0.320 du rappel compact qui conserve « Scellé ». 280 en-têtes et huit captures contrôlés. Deux suites ciblées OK, 12 445 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
 
 **10 décembre — Sceau des anciens dans le détail de l’offre.** Maquette v0.320 des rappels et de l’affixe de biome, seize captures et huit choix vérifiés. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 

@@ -1,6 +1,6 @@
 # Sceau des anciens près du panneau du boss
 
-Maquette sur la v0.320, proposée au porteur le 10 décembre 2026.
+Maquette sur la v0.320, acceptée pour le prototype par le porteur le 10 décembre 2026. À intégrer.
 
 ![Comparatif Alliance et Horde à taille native](essais/sceau_boss_v0320/Sceau_pres_du_boss.png)
 
