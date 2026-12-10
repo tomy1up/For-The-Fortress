@@ -73,7 +73,7 @@ Sur les 882 fiches de l'atelier (deux factions, sept profils, huit états), 100 
 
 ## Écarts avec les maquettes et limites
 
-- **Hiver éternel avec les règles d'avant la v0.261** : la fiche montre ×0,8 et ×0,48, mais la description du bonus dit toujours « 30 % moins vite ». La fiche de Codex demandait d'harmoniser la description ; les descriptions des bonus ne sont adaptées aux anciennes règles pour aucun bonus héroïque. Non fait : à décider par le porteur.
+- **Hiver éternel avec les règles d'avant la v0.261** : la fiche montre ×0,8 et ×0,48, mais la description du bonus dit toujours « 30 % moins vite ». La fiche de Codex demandait d'harmoniser la description ; les descriptions des bonus ne sont adaptées aux anciennes règles pour aucun bonus héroïque. Décision du porteur, 10 décembre 2026 : garder en l'état (O-032).
 - **Hiver éternel** : la fiche illustre un ennemi ordinaire. Les attaquants qui accélèrent (Charge du Bouquetin, Tempête de sable) ou s'enfouissent ne sont pas représentés ; le facteur s'applique à leur vitesse de base, comme pour tous les ennemis.
 - **Bulle de groupe** : Codex demandait de vérifier, après branchement, le recouvrement par les barres ennemies sur carte dense et le passage au bilan en cas de défaite. La place est choisie avec la nouvelle largeur et le cas fatal de l'atelier est identique au pixel ; aucun essai en partie réelle sur carte dense à ce stade.
 - **Prochain rang** : un texte qui ne tiendrait pas même en 11 px garderait la fiche d'origine ; aucun cas parmi les 882 fiches.
