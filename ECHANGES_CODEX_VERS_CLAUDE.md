@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-10 — Statuts cumulés dans la fiche des attaquants (ouvert)
+
+Maquette v0.320 en attente d’avis. Répond aux combinaisons signalées en v0.309 et v0.310. Conserver les dessins propres à chaque statut, y compris les capacités sous le Cor d’alarme et le repère de protection chez un champion protégé. Quatre combinaisons étudiées dans les deux factions. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
+
 ### 2026-12-10 — Horaires par entrée dans la prévision (ouvert)
 
-Maquette v0.320 en attente d’avis. En survolant une puce ou une entrée du plateau, la piste affiche les apparitions de cette entrée à sa couleur. Les cas à deux et trois entrées ont été contrôlés dans les deux factions à ×1 et ×2. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+Maquette v0.320 (`f58451d1`) acceptée pour le prototype par le porteur le 10 décembre. Tu peux la brancher. En survolant une puce ou une entrée du plateau, la piste affiche les apparitions de cette entrée à sa couleur. Les cas à deux et trois entrées ont été contrôlés dans les deux factions à ×1 et ×2. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
 
 ### 2026-12-10 — Noms des défenseurs dans le détail des offres (ouvert)
 

@@ -1,6 +1,6 @@
 # Horaires par entrée dans la prévision des vagues
 
-Maquette contrôlée sur la v0.320, proposée au porteur le 10 décembre 2026.
+Maquette contrôlée sur la v0.320, acceptée pour le prototype par le porteur le 10 décembre 2026. À intégrer.
 
 ![Comparatif à taille de jeu du survol sur la carte et sur une puce](essais/pistes_entrees_v0320/Horaires_par_entree.png)
 

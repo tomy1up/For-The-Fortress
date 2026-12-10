@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 10 décembre 2026 — Codex
 
-**10 décembre — Horaires par entrée dans la prévision.** Maquette v0.320 des apparitions au survol d’une entrée. 174 apparitions contrôlées et 40 comparaisons avant/après. Deux suites ciblées OK, 404 031 contrôles Godot. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+**10 décembre — Statuts cumulés dans la fiche des attaquants.** Maquette v0.320 des capacités, protections et effets temporaires. 20 captures, deux factions. Deux suites ciblées OK, 4 494 contrôles Godot et 17 Python. Attente de l’avis du porteur. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
+
+**10 décembre — Horaires par entrée dans la prévision.** Maquette v0.320 des apparitions au survol d’une entrée. 174 apparitions contrôlées et 40 comparaisons avant/après. Deux suites ciblées OK, 404 031 contrôles Godot. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
 
 **10 décembre — Noms des défenseurs dans les offres.** Maquette v0.320 à 15 px, sur une ligne pour les sept noms concernés. Quatorze captures et 3 638 mesures vérifiées. Suite des offres OK, 38 919 contrôles Godot. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
 
