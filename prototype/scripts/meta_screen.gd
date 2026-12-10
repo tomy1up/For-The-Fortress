@@ -101,6 +101,7 @@ var tier_labels: Array[Label] = []
 var detail_title: Label
 var detail_text: Label
 var detail_portraits: Array[Control] = [] # familles concernées, ou forteresse (v0.292)
+var next_rank: Control = null # bandeau du prochain rang (v0.320), à la place du texte de la fiche
 var inspected: int = 0
 var confirm: ConfirmationDialog
 var reset_quote: Dictionary = {}
@@ -379,6 +380,7 @@ func _inspect(index: int) -> void:
 	for font_size in [14,13,12,11]:
 		detail_text.add_theme_font_size_override("font_size",font_size)
 		if detail_text.get_line_count()*(detail_text.get_line_height()+detail_text.get_theme_constant("line_spacing")) <= 75.0: break
+	_show_next_rank(gain,state == "available")
 	scrollers[definition.tree].ensure_control_visible(nodes[index])
 	if descriptions[index].visible: scrollers[definition.tree].ensure_control_visible(descriptions[index])
 
@@ -394,6 +396,86 @@ func _show_detail_portraits(effect: Dictionary) -> void:
 		portrait.position.x = 1206-64*(pictures.size()-index)
 		portrait.set_picture(pictures[index][0]);portrait.tooltip_text = pictures[index][1]
 	detail_text.size = Vector2(1184-64*pictures.size(),72)
+
+## Aperçu du prochain rang (v0.320, maquette 261cc9d7 de Codex, acceptée pour le prototype par le porteur le 9 décembre 2026) : la description, puis un bandeau
+## « Prochain rang » avec les gains (« et ses alternatives » abrégé, la description les nomme), puis le coût ou ce qui bloque l'investissement, dans la place du texte (75 px).
+## Fond plus clair pour un rang disponible. Taille 14 px, réduite à 13, 12 ou 11 px seulement si les trois parties ne tiennent pas ; coût en 13 px au plus.
+## Sans gain (rang maximum, sauvegarde à vérifier) : la fiche d'origine. Le texte d'origine reste dans `detail_text`, transparent sous le bandeau.
+const NEXT_RANK_HEIGHT := 75.0
+const NEXT_RANK_TITLE := "Prochain rang"
+const NEXT_RANK_TITLE_WIDTH := 108.0
+const NEXT_RANK_GAIN_X := 118.0
+const NEXT_RANK_INNER := Vector2(8,3) # titre dans le bandeau ; le gain est à la même hauteur
+const NEXT_RANK_GAP := 3.0 # entre la description, le bandeau et le coût
+const NEXT_RANK_PADDING := 6.0 # hauteur du bandeau au-delà de ses lignes
+const NEXT_RANK_SIZES: Array[int] = [14,13,12,11]
+const NEXT_RANK_NOTE_MAX := 13
+const NEXT_RANK_FILLS: Array[String] = ["1b322b","1e382b"] # rang inaccessible, disponible
+const NEXT_RANK_EDGE := "4a6b55"
+const NEXT_RANK_INKS: Dictionary = {"description":"e0dbbf","title":"e7d19c","gain":["c3d6c6","d5ebc7"],"note":["e8d0a6","bccfc1"]}
+const NEXT_RANK_SHORTEN := " et ses alternatives"
+
+func _show_next_rank(gain: String, available: bool) -> void:
+	if next_rank != null:
+		next_rank.free()
+		next_rank = null
+	detail_text.self_modulate.a = 1.0
+	if gain.is_empty(): return
+	var lines: PackedStringArray = detail_text.text.split("\n")
+	if lines.size() != 3: return
+	var width: float = detail_text.size.x
+	var body := Control.new()
+	body.position = detail_text.position
+	body.size = Vector2(width,NEXT_RANK_HEIGHT)
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail_text.get_parent().add_child(body)
+	var description: Label = _next_rank_label(body,lines[0],width,NEXT_RANK_INKS.description)
+	var band := Panel.new()
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(NEXT_RANK_FILLS[int(available)])
+	style.border_color = Color(NEXT_RANK_EDGE)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	band.add_theme_stylebox_override("panel",style)
+	body.add_child(band)
+	var title: Label = _next_rank_label(band,NEXT_RANK_TITLE,NEXT_RANK_TITLE_WIDTH,NEXT_RANK_INKS.title)
+	var figures: Label = _next_rank_label(band,gain.replace(NEXT_RANK_SHORTEN,""),width-NEXT_RANK_GAIN_X-10.0,NEXT_RANK_INKS.gain[int(available)])
+	var note: Label = _next_rank_label(body,lines[2],width,NEXT_RANK_INKS.note[int(available)])
+	for size in NEXT_RANK_SIZES:
+		var description_height: float = _wrapped_height(description,size)
+		var title_height: float = _wrapped_height(title,size)
+		var figures_height: float = _wrapped_height(figures,size)
+		var note_height: float = _wrapped_height(note,mini(size,NEXT_RANK_NOTE_MAX))
+		var band_height: float = maxf(figures_height,title_height)+NEXT_RANK_PADDING
+		if description_height+band_height+note_height+2.0*NEXT_RANK_GAP > NEXT_RANK_HEIGHT: continue
+		description.size.y = description_height
+		band.position = Vector2(0,description_height+NEXT_RANK_GAP)
+		band.size = Vector2(width,band_height)
+		title.position = NEXT_RANK_INNER
+		title.size.y = title_height
+		figures.position = Vector2(NEXT_RANK_GAIN_X,NEXT_RANK_INNER.y)
+		figures.size.y = figures_height
+		note.position = Vector2(0,band.get_rect().end.y+NEXT_RANK_GAP)
+		note.size.y = note_height
+		next_rank = body
+		detail_text.self_modulate.a = 0.0
+		return
+	body.free() # rien ne tient même en 11 px : la fiche d'origine
+
+## Libellé du bandeau, créé comme `label_at` (14 px, retour à la ligne) puis élargi à `width`.
+func _next_rank_label(parent: Control, text: String, width: float, ink: String) -> Label:
+	var item: Label = label_at(parent,text,Rect2(0,0,width,1),14)
+	item.size.x = width
+	item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	item.add_theme_color_override("font_color",Color(ink))
+	return item
+
+## Hauteur des lignes d'un libellé à la taille `size`, sans la marge sous la dernière.
+static func _wrapped_height(item: Label, size: int) -> float:
+	item.add_theme_font_size_override("font_size",size)
+	item.size.y = 1
+	return float(item.get_line_count()*item.get_line_height()+maxi(0,item.get_line_count()-1)*item.get_theme_constant("line_spacing"))
 
 func _number(value: float) -> String:
 	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".",",")

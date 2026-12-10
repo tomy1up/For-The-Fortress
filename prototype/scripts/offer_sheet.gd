@@ -7,6 +7,7 @@ extends RefCounted
 ## v0.316 : exemples calculés par le jeu dans `offer_examples.gd` ; v0.317 : Frénésie sanguinaire, Moral montant et Rage du désespoir dans `offer_growth.gd`.
 ## v0.318 : placement (Formation serrée, Francs-tireurs) et composition de la défense (Armée variée, Doctrine unique, Supériorité numérique) dans `offer_deployment.gd`.
 ## v0.319 : ennemis visés (Chasse aux colosses, Chasseurs de rapides, Briseurs de hordes, Tueur de géants) et ralentis (Chausse-trappes, Temps suspendu) dans `offer_enemies.gd`.
+## v0.320 : Hiver éternel (distance parcourue en 5 s) dans `offer_enemies.gd`.
 ## Valeurs reprises des ateliers de Codex ; libellés construits dans l'ordre de `_label` de `main.gd` (taille posée avant la police).
 const Model = preload("res://scripts/valley_model.gd")
 const Portraits = preload("res://scripts/portraits.gd")
@@ -147,7 +148,7 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 	var kind: String = str(facts.get("kind",""))
 	if kind in Cartouches.ALONE or kind in OfferMaps.ALONE or kind in OfferExamples.ALONE or kind in OfferGrowth.ALONE or kind in OfferEnemies.ALONE:
 		# Intérêts, Réparations, Herse, Muraille vivante, Dernier souffle (v0.314), Forge ardente et zones d'effet (v0.315),
-		# exemples calculés par le jeu (v0.316), Moral montant (v0.317), ennemis visés et ralentissements (v0.319) : l'encart remplace la description, déjà écrite au-dessus.
+		# exemples calculés par le jeu (v0.316), Moral montant (v0.317), ennemis visés et ralentissements (v0.319), Hiver éternel (v0.320) : l'encart remplace la description, déjà écrite au-dessus.
 		var alone := Control.new()
 		alone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var mapped: bool = kind in OfferMaps.ALONE

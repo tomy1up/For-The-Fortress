@@ -145,9 +145,10 @@ func scrollbar(s: Node) -> bool:
 
 # ---------------------------------------------------------------- constantes
 func verify_constants() -> void:
-	check(OfferEnemies.CODES == [11,33,34,45,39,59] and OfferEnemies.TARGET_CODES == TARGET_CODES and OfferEnemies.SLOW_CODES == SLOW_CODES,"Six offres concernées")
+	# v0.320 : Hiver éternel (H-05) s'ajoute à la fin, vérifié par test_offer_sheet_v320.gd.
+	check(OfferEnemies.CODES == [11,33,34,45,39,59,Model.H_WINTER] and OfferEnemies.TARGET_CODES == TARGET_CODES and OfferEnemies.SLOW_CODES == SLOW_CODES,"Six offres concernées, puis Hiver éternel")
 	check(Model.B_COLOSSUS == 11 and Model.B_FASTHUNT == 33 and Model.B_SMALLHUNT == 34 and Model.B_GIANTS == 45 and Model.B_CALTROPS == 39 and Model.B_STASIS == 59,"Codes des bonus")
-	check(OfferEnemies.ALONE == ["cibles","ralentissements"] and OfferEnemies.TITLES == {"cibles":TITLE_TARGETS,"cibles_et_degats":TITLE_TARGETS,"ralentissements":TITLE_SLOWS},"Places et titres des aperçus")
+	check(OfferEnemies.ALONE == ["cibles","ralentissements","hiver"] and OfferEnemies.TITLES.size() == 4 and OfferEnemies.TITLES.cibles == TITLE_TARGETS and OfferEnemies.TITLES.cibles_et_degats == TITLE_TARGETS and OfferEnemies.TITLES.ralentissements == TITLE_SLOWS,"Places et titres des aperçus")
 	# Règles du combat (inchangées en v0.319) : valeurs nommées, égales aux descriptions des bonus.
 	check(Model.COLOSSUS_TYPES == [3,5,6,7] and Model.HEAVY_ENEMY_TYPES == [3,5,6,7,10,14] and Model.SMALL_ENEMY_TYPES == [0,1,2,4,11,15,17] and Model.FAST_ENEMY_TYPES == [0,2,4,11,15],"Ennemis visés")
 	check(Model.COLOSSUS_BONUS == 0.20 and Model.FASTHUNT_BONUS == 0.30 and Model.SMALLHUNT_BONUS == 0.25 and Model.GIANTS_BONUS == 0.40,"Gains des bonus de cibles")

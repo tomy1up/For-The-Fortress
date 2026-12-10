@@ -1,6 +1,7 @@
 extends RefCounted
 ## Prévision de vague (v0.311), reprise de trois maquettes de Codex acceptées pour le prototype par le porteur le 5 décembre 2026 :
 ## capacités des attaquants des biomes (28e99ec5), chronologie des groupes (fa26ce63) et survol croisé des entrées (6c76c7ec).
+## v0.320 : capacités de la Gardienne, de Gueule-de-Vase et du Revenant (maquette 89d760cc, acceptée pour le prototype par le porteur le 9 décembre 2026), dans le même cadre.
 ## Rendu seulement : la prévision lit la partie sans la modifier.
 const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
@@ -24,9 +25,16 @@ const ABILITY_TINTS: Dictionary = {
 	Model.Attackers.SCORPION:"eccf9a",
 	Model.Attackers.MOLE:"c6bdf0",
 	Model.Attackers.CRAB:"edcf88",
+	Model.Banks.GUARD_TYPE:"bde4e9",
+	Model.Drowned.TYPE:"c4e6ad",
+	Model.Revenant.TYPE:"d3afe4",
 }
 const ABILITY_BASE: Array[String] = ["172b26","3d594f"]
 const ABILITY_MIX: Array[float] = [0.10,0.35]
+## Bouclier de la Gardienne (89d760cc) : dessin du repère du plateau et de la fiche d'inspection, à la place du pictogramme ; trait de 1,5 px et filet central de 1 px.
+const GUARD_SHIELD: Array[Vector2] = [Vector2(5,6),Vector2(10,4),Vector2(15,6),Vector2(14,11),Vector2(10,15),Vector2(6,11),Vector2(5,6)]
+const GUARD_SHIELD_LINE: Array[Vector2] = [Vector2(10,7),Vector2(10,12)]
+const GUARD_SHIELD_INKS: Array[String] = ["bde4e9","172b33","467482"]
 
 ## Chronologie : échelle commune arrondie aux 5 s supérieures (5 s au moins) ; libellé en 10 px aligné à droite en (64, 28) ;
 ## piste de 229 × 4 px à x = 51, au bas de chaque ligne (y = hauteur de la ligne − 1), fond de 2 px, intervalle en 4 px, apparition en 4 × 4.
@@ -65,9 +73,23 @@ static func ability(model: Model, type: int) -> Dictionary:
 			text = "Sous terre"; icon = Portraits.icon("biome_mines_24")
 		Model.Attackers.CRAB:
 			text = "Vole %d or" % Model.Attackers.CRAB_THEFT; icon = Portraits.icon("or_16")
+		Model.Banks.GUARD_TYPE:
+			text = "Protège" # le bouclier remplace le pictogramme
+		Model.Drowned.TYPE:
+			text = "Soin · eau"; icon = Portraits.icon("soin_24")
+		Model.Revenant.TYPE:
+			text = "Relève"; icon = trait_glyph("revenant")
 		_:
 			return {}
-	return {"text":text,"icon":icon,"tint":Color(str(ABILITY_TINTS[type]))}
+	return {"text":text,"icon":icon,"tint":Color(str(ABILITY_TINTS[type])),"shield":type == Model.Banks.GUARD_TYPE}
+
+## Pictogramme d'un trait, tiré de la planche des champions du plateau, comme dans la fiche d'inspection.
+static func trait_glyph(id_trait: String) -> Texture2D:
+	var texture := AtlasTexture.new()
+	texture.atlas = View.CHAMPION_TRAITS_TEXTURE
+	texture.region = Rect2(Model.Champions.TRAITS.find(id_trait)*View.CHAMPION_ICON_STEP,0,View.CHAMPION_ICON_SIZE,View.CHAMPION_ICON_SIZE)
+	texture.filter_clip = true
+	return texture
 
 ## Borne de l'échelle commune, en secondes de combat.
 static func scale_end(groups: Array) -> float:
@@ -100,6 +122,7 @@ class Ability extends Panel:
 	var style := StyleBoxFlat.new()
 	var text := Label.new()
 	var icon := TextureRect.new()
+	var shield: Array[Node2D] = [] # bouclier de la Gardienne : remplissage, contour, filet
 	var type: int = -1
 
 	func _init() -> void:
@@ -122,6 +145,22 @@ class Ability extends Panel:
 		icon.focus_mode = Control.FOCUS_NONE
 		add_child(icon)
 		icon.size = ABILITY_ICON.size
+		var fill := Polygon2D.new()
+		fill.polygon = PackedVector2Array(GUARD_SHIELD)
+		fill.color = Color(GUARD_SHIELD_INKS[0])
+		var outline := Line2D.new()
+		outline.points = PackedVector2Array(GUARD_SHIELD)
+		outline.width = 1.5
+		outline.default_color = Color(GUARD_SHIELD_INKS[1])
+		outline.antialiased = true
+		var detail := Line2D.new()
+		detail.points = PackedVector2Array(GUARD_SHIELD_LINE)
+		detail.width = 1.0
+		detail.default_color = Color(GUARD_SHIELD_INKS[2])
+		shield.assign([fill,outline,detail])
+		for part in shield:
+			part.hide()
+			add_child(part)
 		hide()
 
 	## Pose le repère au bord droit de la ligne, après la menace ; `threat` est le libellé de menace de la ligne.
@@ -136,6 +175,7 @@ class Ability extends Panel:
 		text.text = entry.text
 		text.add_theme_color_override("font_color",tint)
 		icon.texture = entry.icon
+		for part in shield: part.visible = bool(entry.get("shield",false))
 		var font: Font = text.get_theme_font("font")
 		var threat_end: float = threat.position.x+threat.get_theme_font("font").get_string_size(threat.text,HORIZONTAL_ALIGNMENT_LEFT,-1,THREAT_FONT).x
 		var available: float = row_width-threat_end-ABILITY_CLEARANCE

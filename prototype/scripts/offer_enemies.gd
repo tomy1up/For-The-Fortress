@@ -4,6 +4,8 @@ extends RefCounted
 ##   les ennemis prévus dans les vagues restantes que le bonus vise, chacun avec la première vague où il revient ; dégâts par défenseur conservés sous la liste pour R-12.
 ## - Chausse-trappes (R-40) et Temps suspendu (R-60), maquette 993e260c : durée du ralentissement au premier tir direct sur l'échelle de 8 s,
 ##   et l'allongement des ralentissements des défenseurs pour Temps suspendu.
+## - Hiver éternel (H-05), maquette 16f48775 acceptée le 9 décembre 2026 (v0.320) : distance parcourue en 5 s par le même ennemi à vitesse de base, avec Hiver éternel dès l'entrée
+##   et avec Hiver éternel et un ralentissement, aux facteurs des règles en cours.
 ## Rendu seulement : la prévision des vagues, les cibles et les gains sont lus sur le modèle et sur la règle du combat, sans rien changer.
 ## Valeurs reprises des ateliers de Codex ; libellés construits comme `_label` de `main.gd`. Habillage de prototype à confirmer.
 const Model = preload("res://scripts/valley_model.gd")
@@ -14,11 +16,13 @@ const OfferMaps = preload("res://scripts/offer_maps.gd")
 const TARGETS := "cibles" # liste seule, à la place du texte (R-34, R-35, R-46)
 const DAMAGE_TARGETS := "cibles_et_degats" # liste au-dessus des dégâts par défenseur (R-12)
 const SLOWS := "ralentissements" # frise seule, à la place du texte (R-40, R-60)
+const WINTER := "hiver" # trois distances parcourues, seules, à la place du texte (H-05)
 const TARGET_CODES: Array[int] = [Model.B_COLOSSUS,Model.B_FASTHUNT,Model.B_SMALLHUNT,Model.B_GIANTS]
 const SLOW_CODES: Array[int] = [Model.B_CALTROPS,Model.B_STASIS]
-const CODES: Array[int] = [Model.B_COLOSSUS,Model.B_FASTHUNT,Model.B_SMALLHUNT,Model.B_GIANTS,Model.B_CALTROPS,Model.B_STASIS]
-const ALONE: Array[String] = [TARGETS,SLOWS]
-const TITLES: Dictionary = {TARGETS:"Ennemis concernés dans les vagues restantes",DAMAGE_TARGETS:"Ennemis concernés dans les vagues restantes",SLOWS:"Premier tir direct reçu · Une fois par ennemi"}
+const CODES: Array[int] = [Model.B_COLOSSUS,Model.B_FASTHUNT,Model.B_SMALLHUNT,Model.B_GIANTS,Model.B_CALTROPS,Model.B_STASIS,Model.H_WINTER]
+const ALONE: Array[String] = [TARGETS,SLOWS,WINTER]
+const TITLES: Dictionary = {TARGETS:"Ennemis concernés dans les vagues restantes",DAMAGE_TARGETS:"Ennemis concernés dans les vagues restantes",SLOWS:"Premier tir direct reçu · Une fois par ennemi",
+	WINTER:"Distance parcourue en 5 s · Même ennemi"}
 ## Ennemis visés et gain de chaque bonus : ceux de la règle du combat (`_damage_with_bonuses`, `_victim_bonus`).
 const CATEGORIES: Dictionary = {Model.B_COLOSSUS:Model.COLOSSUS_TYPES,Model.B_FASTHUNT:Model.FAST_ENEMY_TYPES,Model.B_SMALLHUNT:Model.SMALL_ENEMY_TYPES,Model.B_GIANTS:Model.HEAVY_ENEMY_TYPES}
 const GAINS: Dictionary = {Model.B_COLOSSUS:Model.COLOSSUS_BONUS,Model.B_FASTHUNT:Model.FASTHUNT_BONUS,Model.B_SMALLHUNT:Model.SMALLHUNT_BONUS,Model.B_GIANTS:Model.GIANTS_BONUS}
@@ -84,12 +88,38 @@ const STRETCH_NOTE_ALONE := Rect2(0,133,590,23) # sans défenseur qui ralentit :
 const STRETCH_NOTE_TEXT := "+%d %% à la durée des ralentissements de vos défenseurs"
 const STRETCH_STEP := 50.0
 
+## Hiver éternel (16f48775) : trois rangées de 929 × 49 px au pas de 59 px (fond des tuiles, bord `4b6154`) ; libellé en 17 px ; trait de 492 px pour la distance
+## à vitesse de base, rempli selon le facteur de vitesse, portrait de l'ennemi au point atteint ; « Vitesse ×N » en 16 px aligné à droite ; rappel des champions Insensibles en 15 px.
+const WINTER_SECONDS := 5 # durée illustrée ; le ralentissement est supposé actif pendant tout l'intervalle
+const WINTER_ROW := Vector2(929,49)
+const WINTER_STEP := 59.0
+const WINTER_FILL := "1d3028"
+const WINTER_EDGE := "4b6154"
+const WINTER_CAPTIONS: Array[String] = ["Vitesse de base","Hiver éternel dès l’entrée","Hiver éternel + ralentissement"]
+const WINTER_INKS: Array[Color] = [Color("b1c5b9"),Color("a7e4f0"),Color("94b6e2")]
+const WINTER_CAPTION := Rect2(12,13,285,24)
+const WINTER_TRAIL := Rect2(283,23,492,7)
+const WINTER_PORTRAIT := Rect2(-14,-12,26,29) # placé au bout du remplissage : x = 269 + remplissage, y = 11
+const WINTER_PORTRAIT_TYPE := 0 # même ennemi sur les trois rangées
+const WINTER_VALUE := Rect2(791,13,124,23)
+const WINTER_VALUE_TEXT := "Vitesse ×%s"
+const WINTER_NOTE := Rect2(0,186,910,25)
+const WINTER_NOTE_TEXT := "Hiver éternel s’applique aussi aux champions Insensibles."
+const WINTER_HEIGHT := 223.0
+
 ## Valeurs de l'aperçu, lues sans rien changer ; {} pour une autre offre, ou pour les ralentissements des règles d'avant la v0.254 (ralentis à l'apparition) :
 ## le détail garde alors sa présentation précédente.
 static func facts(code: int, model: RefCounted) -> Dictionary:
 	if code in TARGET_CODES: return target_facts(code,model)
 	if code in SLOW_CODES and model.rules_v254: return slow_facts(code,model)
+	if code == Model.H_WINTER: return winter_facts(model)
 	return {}
+
+## Facteurs de vitesse de l'ennemi par rapport à sa vitesse de base : Hiver éternel dès l'entrée (`hv("winter")`, ×0,7, ou ×0,8 avec les règles d'avant la v0.261),
+## puis avec un ralentissement temporaire (×0,6) ; le combat multiplie les deux (`_heroic_spawn`, `distance_at`).
+static func winter_facts(model: RefCounted) -> Dictionary:
+	var rate: float = float(model.hv("winter"))
+	return {"kind":WINTER,"code":Model.H_WINTER,"faction":int(model.faction),"seconds":WINTER_SECONDS,"rates":[1.0,rate,rate*Model.SLOW_FACTOR]}
 
 ## Ennemis prévus dans les vagues restantes que le bonus vise, un par type, avec la première vague où il revient (ordre de la prévision).
 static func target_facts(code: int, model: RefCounted) -> Dictionary:
@@ -126,9 +156,27 @@ static func slow_facts(code: int, model: RefCounted) -> Dictionary:
 static func number(value: float) -> String:
 	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".",",")
 
-## Aperçu seul (cibles des R-34, R-35 et R-46, ralentissements) ; rend la hauteur de la fiche.
+## Aperçu seul (cibles des R-34, R-35 et R-46, ralentissements, Hiver éternel) ; rend la hauteur de la fiche.
 static func draw(sheet: Control, values: Dictionary) -> float:
-	return slows(sheet,values) if str(values.kind) == SLOWS else targets(sheet,values)
+	match str(values.kind):
+		SLOWS: return slows(sheet,values)
+		WINTER: return winter(sheet,values)
+	return targets(sheet,values)
+
+## Hiver éternel : une rangée par facteur de vitesse, puis le rappel des champions Insensibles ; rend la hauteur.
+static func winter(sheet: Control, values: Dictionary) -> float:
+	var rates: Array = values.rates
+	for rank in range(rates.size()):
+		var rate: float = float(rates[rank])
+		var box: Panel = OfferMaps.panel(sheet,Rect2(Vector2(0,WINTER_STEP*rank),WINTER_ROW),WINTER_FILL,WINTER_EDGE)
+		Parts.label(box,WINTER_CAPTIONS[rank],WINTER_CAPTION.position,WINTER_CAPTION.size,17,LABEL_INK)
+		strip(box,WINTER_TRAIL,TRACK_INK)
+		var filled: ColorRect = strip(box,Rect2(WINTER_TRAIL.position,Vector2(roundf(WINTER_TRAIL.size.x*rate),WINTER_TRAIL.size.y)),WINTER_INKS[rank])
+		Parts.picture(box,Rect2(WINTER_TRAIL.position+Vector2(filled.size.x,0)+WINTER_PORTRAIT.position,WINTER_PORTRAIT.size),Portraits.enemy(WINTER_PORTRAIT_TYPE,int(values.faction)))
+		var value: Label = Parts.label(box,WINTER_VALUE_TEXT % number(rate),WINTER_VALUE.position,WINTER_VALUE.size,16,WINTER_INKS[rank])
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	Parts.label(sheet,WINTER_NOTE_TEXT,WINTER_NOTE.position,WINTER_NOTE.size,15,SAME_INK)
+	return WINTER_HEIGHT
 
 ## Liste des ennemis visés, à partir de y = 0 ; rend sa hauteur.
 static func targets(sheet: Control, values: Dictionary) -> float:

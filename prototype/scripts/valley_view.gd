@@ -2666,9 +2666,29 @@ static func separate_entry_labels(areas: Array[Rect2]) -> Array[Rect2]:
 static func entry_color(index: int) -> Color:
 	return [Color("e5c779"),Color("83c4c6"),Color("c8a6e3")][index%3]
 
-## Texte de la bulle (v0.293, dessin d0a23898 de Codex, accepté par le porteur le 1er décembre 2026) : le nombre d'ennemis n'est écrit que s'il y en a plusieurs.
-static func breach_text(count: int, damage: int) -> String:
-	return "−%d PV" % damage if count <= 1 else "−%d PV · %d passés" % [damage,count]
+## Texte de la bulle (v0.293, dessin d0a23898 de Codex, accepté par le porteur le 1er décembre 2026) : la perte de PV, seule à gauche.
+## Plusieurs arrivées (v0.320, maquette de Codex acceptée pour le prototype par le porteur le 9 décembre 2026) : « ×N » à droite, après le pictogramme des ennemis,
+## à la place de « · N passés » ; N compte les arrivées bloquées, comme avant.
+static func breach_text(_count: int, damage: int) -> String:
+	return "−%d PV" % damage
+
+static func breach_group(count: int) -> String:
+	return "" if count <= 1 else "×%d" % count
+
+## Largeur de la bulle : écu et perte (48 px de marges), puis pour un groupe 31 px autour du pictogramme et 10 px après « ×N » en 14 px.
+const BREACH_GROUP_ICON := preload("res://assets/ui/icons/ennemis_24.png")
+const BREACH_GROUP_INKS: Array[Color] = [Color("e1dbcd"),Color("eddfd6")] # pictogramme, nombre
+static func breach_width(face: Font, count: int, damage: int) -> float:
+	var loss: float = ceilf(face.get_string_size(breach_text(count,damage),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)
+	var group: String = breach_group(count)
+	return loss+48.0 if group.is_empty() else 36.0+loss+31.0+ceilf(face.get_string_size(group,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x)+10.0
+
+## Partie droite d'une bulle de groupe dont le coin est `corner` : filet 8 px après la perte, pictogramme 18 × 18, « ×N » ; vide pour une seule arrivée.
+static func breach_group_layout(face: Font, count: int, damage: int, corner: Vector2) -> Dictionary:
+	var group: String = breach_group(count)
+	if group.is_empty(): return {}
+	var split: Vector2 = corner+Vector2(44.0+ceilf(face.get_string_size(breach_text(count,damage),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x),0)
+	return {"line":[split+Vector2(0,6),split+Vector2(0,24)],"icon":Rect2(split+Vector2(5,6),Vector2(18,18)),"text":group,"text_at":split+Vector2(24,20)}
 
 ## Place de la bulle (v0.293, dessin 86ab4ed6 de Codex, accepté par le porteur le 1er décembre 2026) : choisie à son apparition parmi sept décalages, la première qui ne couvre aucune barre
 ## d'ennemi, ou la moins couvrante ; elle ne bouge plus ensuite, et sa pointe vise toujours la forteresse.
@@ -2691,7 +2711,7 @@ func _draw_breach_feedback() -> void:
 	# Cartouche à l'écu fendu (v0.280, dessin de Codex validé) : pointe vers la forteresse, teintes renforcées quand l'arrivée est fatale.
 	var fatal: bool = model.fortress_hp <= 0
 	var text: String = breach_text(breach_feedback.count,breach_feedback.damage)
-	var width: float = ceilf(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)+48.0
+	var width: float = breach_width(font,breach_feedback.count,breach_feedback.damage)
 	if is_nan(_breach_shift): _breach_shift = breach_shift(center,width,area.position.y-36,_enemy_bars)
 	var box := Rect2(Vector2(clampf(center.x-width/2.0+_breach_shift,330.0,1256.0-width),area.position.y-36),Vector2(width,30))
 	var accent := Color("ed8b77") if fatal else Color("dda18f")
@@ -2708,6 +2728,12 @@ func _draw_breach_feedback() -> void:
 	draw_polyline(PackedVector2Array([icon+Vector2(2,-6),icon+Vector2(-2,-1),icon+Vector2(1,0),icon+Vector2(-1,5)]),style.bg_color,1.75,true)
 	draw_line(box.position+Vector2(28,6),box.position+Vector2(28,24),Color(accent,0.32),1.0,true)
 	draw_string(font,box.position+Vector2(36,21),text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("f6dbcd"))
+	# Groupe (v0.320) : filet, pictogramme des ennemis en 18 px et « ×N » en 14 px, après la perte.
+	var group: Dictionary = breach_group_layout(font,breach_feedback.count,breach_feedback.damage,box.position)
+	if group.is_empty(): return
+	draw_line(group.line[0],group.line[1],Color(accent,0.32),1.0,true)
+	draw_texture_rect(BREACH_GROUP_ICON,group.icon,false,BREACH_GROUP_INKS[0])
+	draw_string(font,group.text_at,group.text,HORIZONTAL_ALIGNMENT_LEFT,-1,14,BREACH_GROUP_INKS[1])
 
 ## Repères de l'ennemi inspecté (v0.280, dessins de Codex validés), par-dessus les acteurs : chevron doré sur sa barre, bouclier bleu à côté de la barre de la Tortue gardienne qui le protège.
 const GUARDIAN_SHIELD: Array[Vector2] = [Vector2(-5,-15),Vector2(0,-17),Vector2(5,-15),Vector2(4,-10),Vector2(0,-6),Vector2(-4,-10)]

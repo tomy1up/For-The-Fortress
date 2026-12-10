@@ -341,7 +341,8 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		# Ennemis visés (R-34, R-35, R-46 : en-tête, pictogramme, une carte par ennemi ou la phrase sans ennemi) et frise du premier tir (R-40 ; R-60 : portrait, nom
 		# et durées par défenseur qui ralentit, puis l'allongement), v0.319 : à la place du texte.
 		var slowed: int = enemy.get("units",[]).size()
-		var expected: int = (2+maxi(1,enemy.enemies.size())) if enemy.kind == OfferEnemies.TARGETS else 1 if code != Model.B_STASIS else 1+2*slowed+1
+		# Hiver éternel (H-05, v0.320) : trois bandes de distance et la note sur les champions.
+		var expected: int = (2+maxi(1,enemy.enemies.size())) if enemy.kind == OfferEnemies.TARGETS else 4 if enemy.kind == OfferEnemies.WINTER else 1 if code != Model.B_STASIS else 1+2*slowed+1
 		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.get_child_count() == expected,"%s : aperçu des ennemis seul à la place du texte" % tag)
 		check(s.bonus_impact_titles[cell].text == OfferEnemies.TITLES[enemy.kind] and not s.bonus_paid_note.visible,"%s : titre de l'aperçu des ennemis" % tag)
 		note("enemy_alone")

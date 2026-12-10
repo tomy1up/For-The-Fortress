@@ -5,6 +5,8 @@ extends SceneTree
 ## - Chronologie des groupes (fa26ce63) : dès deux groupes, une piste d'apparition par ligne sur une échelle commune libellée à la vitesse choisie.
 ## - Survol croisé (6c76c7ec) : une puce cible son trajet ; un groupe ou un cartouche du plateau remplit les puces de ses entrées.
 ## Valeurs écrites telles quelles d'après les maquettes ; prévisions réelles des 200 missions. Rendu seulement : la partie ne change pas.
+## v0.320 (maquette 89d760cc, acceptée le 9 décembre 2026) : même cadre pour la Gardienne (« Protège », bouclier dessiné), Gueule-de-Vase
+## (« Soin · eau ») et le Revenant (« Relève », pictogramme du trait) ; détails du bouclier dans test_marks_v320.gd.
 const Main = preload("res://scripts/main.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
@@ -20,7 +22,12 @@ const EXPECTED := {
 	16:["Vitesse ×2","sandstorm","eccf9a"],
 	17:["Sous terre","biome_mines_24","c6bdf0"],
 	18:["Vole 20 or","or_16","edcf88"],
+	8:["Protège","","bde4e9"],
+	9:["Soin · eau","soin_24","c4e6ad"],
+	12:["Relève","revenant","d3afe4"],
 }
+## Règle de la ligne au survol, pour les profils qui ne sont pas des attaquants des biomes.
+const RULE_TEXT := {8:"Gardienne : encaisse 25 %",9:"Gueule-de-Vase : régénère",12:"Revenant : attaquant neutre qui se relève"}
 const FILLED_INK := Color("10271f")
 var checks: int = 0
 var failures: int = 0
@@ -54,7 +61,7 @@ func run() -> void:
 		verify_focus(side)
 		verify_combined(side)
 	await verify_sweep()
-	for key in ["ability_13","ability_14","ability_16","ability_17","ability_18","scorpion_calm","timeline","single","icon_only","filled_chip","filled_group","filled_map","split_track","title_over_scale"]:
+	for key in ["ability_13","ability_14","ability_16","ability_17","ability_18","ability_8","ability_9","ability_12","scorpion_calm","timeline","single","icon_only","filled_chip","filled_group","filled_map","split_track","title_over_scale"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("FORECAST_MARKS_V311_TESTS checks=%d failures=%d" % [checks,failures])
@@ -93,6 +100,13 @@ func text_width(label: Label, text: String, size: int) -> float:
 func expected_icon(type: int) -> Texture2D:
 	return Portraits.affix("sandstorm") if type == A.SCORPION else Portraits.icon(EXPECTED[type][1])
 
+## Pictogramme attendu : aucun pour la Gardienne (bouclier dessiné), découpe de la planche des traits pour le Revenant.
+func same_icon(texture: Texture2D, type: int) -> bool:
+	if type == Model.Banks.GUARD_TYPE: return texture == null
+	if type == Model.Revenant.TYPE:
+		return texture is AtlasTexture and texture.atlas == View.CHAMPION_TRAITS_TEXTURE and texture.region == Rect2(Model.Champions.TRAITS.find("revenant")*View.CHAMPION_ICON_STEP,0,View.CHAMPION_ICON_SIZE,View.CHAMPION_ICON_SIZE)
+	return texture == expected_icon(type) and texture != null
+
 # ---------------------------------------------------------------- constantes et outils de forecast_marks
 func verify_constants() -> void:
 	check(Marks.ABILITY_TOP == 20.0 and Marks.ABILITY_HEIGHT == 18.0 and Marks.ABILITY_TEXT_X == 20.0 and Marks.ABILITY_PADDING == 26.0,"Capacités : cadre de 18 px à y = 20, texte à x = 20, 26 px autour du texte")
@@ -100,7 +114,7 @@ func verify_constants() -> void:
 	check(Marks.ABILITY_ICON == Rect2(3,2,14,14),"Capacités : pictogramme 14 × 14 en (3, 2)")
 	check(Marks.ABILITY_BASE == ["172b26","3d594f"] and Marks.ABILITY_MIX == [0.10,0.35],"Capacités : fond et bord de base, 10 % et 35 % de la teinte")
 	for type in EXPECTED: check(Color(str(Marks.ABILITY_TINTS[type])) == Color(EXPECTED[type][2]),"Teinte du profil %d" % type)
-	check(Marks.ABILITY_TINTS.size() == 5,"Cinq teintes de capacité")
+	check(Marks.ABILITY_TINTS.size() == 8,"Huit teintes de capacité : cinq attaquants des biomes, trois de la v0.320")
 	check(Marks.SCALE_STEP == 5.0 and Marks.SCALE_LABEL == Rect2(64,28,227,13) and Marks.SCALE_FONT == 10 and Marks.SCALE_INK == Color("a8c0b5"),"Échelle : pas de 5 s, libellé 10 px en (64, 28), 227 × 13")
 	check(Marks.TRACK == Rect2(51,0,229,4) and Marks.TRACK_BED == Color("2d4740") and Marks.TRACK_LIGHT == Color("f0deaa") and Marks.TRACK_LIGHTEN == 0.38 and Marks.MARK == 4.0,"Pistes : 229 × 4 à x = 51, fond 2d4740, couleur éclaircie de 38 % vers f0deaa")
 	check(Marks.CHIP_LIGHTEN == 0.20 and Marks.CHIP_INK == FILLED_INK,"Survol : filet éclairci de 20 %, texte 10271f")
@@ -114,7 +128,7 @@ func verify_helpers() -> void:
 		if not EXPECTED.has(type):
 			check(entry.is_empty(),"Profil %d : aucun repère" % type)
 			continue
-		check(entry.text == EXPECTED[type][0] and entry.icon == expected_icon(type) and entry.icon != null and entry.tint == Color(EXPECTED[type][2]),"Profil %d : %s" % [type,EXPECTED[type][0]])
+		check(entry.text == EXPECTED[type][0] and same_icon(entry.icon,type) and entry.tint == Color(EXPECTED[type][2]) and entry.shield == (type == Model.Banks.GUARD_TYPE),"Profil %d : %s" % [type,EXPECTED[type][0]])
 	var calm := Model.new(true,Model.Maps.for_id(Catalogue.runtime(Catalogue.id_for(111,0)).map_id))
 	check(not calm.storm_enabled() and Marks.ability(calm,A.SCORPION).is_empty() and Marks.ability(calm,A.CRAB).text == "Vole 20 or","Sans Tempête de sable : pas de repère du Scorpion, les autres restent")
 	for pair in [[[],5.0],[[0.0],5.0],[[4.9],5.0],[[5.0],5.0],[[5.01],10.0],[[17.5,3.0],20.0],[[0.0,39.2],40.0]]:
@@ -187,13 +201,14 @@ func check_card(s: Node, index: int, tag: String) -> void:
 	check(card.position.y+card.size.y < 39.0,tag+" : au-dessus des puces d'entrée")
 	check(card.text.visible == (width == full) and card.text.text == expected[0],tag+" : « %s »%s" % [expected[0],"" if width == full else " (pictogramme seul)"])
 	check(card.text.get_theme_color("font_color") == tint and card.text.get_theme_font_size("font_size") == 10 and card.text.position == Vector2(20,0) and card.text.vertical_alignment == VERTICAL_ALIGNMENT_CENTER,tag+" : texte 10 px à x = 20, teinte %s" % expected[2])
-	check(card.icon.texture == expected_icon(type) and card.icon.texture != null and card.icon.position == Vector2(3,2) and card.icon.size == Vector2(14,14),tag+" : pictogramme %s en 14 × 14" % expected[1])
+	check(same_icon(card.icon.texture,type) and card.icon.position == Vector2(3,2) and card.icon.size == Vector2(14,14),tag+" : pictogramme %s en 14 × 14" % expected[1])
+	check(card.shield.size() == 3 and card.shield.all(func(part: Node2D) -> bool: return part.visible == (type == Model.Banks.GUARD_TYPE)),tag+" : bouclier %s" % ("dessiné" if type == Model.Banks.GUARD_TYPE else "masqué"))
 	check(card.icon.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR and card.icon.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and card.icon.expand_mode == TextureRect.EXPAND_IGNORE_SIZE,tag+" : pictogramme lissé et centré")
 	var style: StyleBoxFlat = card.get_theme_stylebox("panel")
 	check(style.bg_color == Color("172b26").lerp(tint,0.10) and style.border_color == Color("3d594f").lerp(tint,0.35),tag+" : fond et bord teintés")
 	check(style.border_width_left == 1 and style.border_width_top == 1 and style.border_width_right == 1 and style.border_width_bottom == 1 and style.corner_radius_top_left == 4 and style.corner_radius_bottom_right == 4,tag+" : bord de 1 px, coins de 4 px")
 	check(card.mouse_filter == Control.MOUSE_FILTER_IGNORE and card.text.mouse_filter == Control.MOUSE_FILTER_IGNORE and card.icon.mouse_filter == Control.MOUSE_FILTER_IGNORE,tag+" : le survol reste à la ligne")
-	check(row.tooltip_text.contains(A.RULES[type]),tag+" : règle complète au survol")
+	check(row.tooltip_text.contains(A.RULES[type] if A.RULES.has(type) else RULE_TEXT[type]),tag+" : règle complète au survol")
 
 func check_rows(s: Node, tag: String) -> void:
 	for index in range(s.forecast_rows.size()):
