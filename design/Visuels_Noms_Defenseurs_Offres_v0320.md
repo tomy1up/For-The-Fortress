@@ -1,6 +1,6 @@
 # Noms des défenseurs dans le détail d’une offre
 
-Maquette contrôlée sur la v0.320, proposée au porteur le 10 décembre 2026.
+Maquette contrôlée sur la v0.320, acceptée pour le prototype par le porteur le 10 décembre 2026. À intégrer.
 
 ![Comparatif à taille de jeu des sept noms qui passaient à la ligne](essais/offres_noms_v0320/Noms_des_defenseurs.png)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Noms des défenseurs dans le détail des offres** — Maquette v0.320 des sept noms longs sur une ligne, livrée pour avis le 10 décembre. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
+- [x] **Horaires par entrée dans la prévision** — Maquette v0.320 des repères d’apparition au survol d’une puce ou d’une entrée du plateau. Livrée pour avis le 10 décembre. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+
+- [x] **Noms des défenseurs dans le détail des offres** — Maquette v0.320 des sept noms longs sur une ligne, acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
 
 - [x] **Sceau des anciens dans le détail de l’offre** — Maquette v0.320 acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 

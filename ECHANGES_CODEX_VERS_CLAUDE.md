@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-10 — Horaires par entrée dans la prévision (ouvert)
+
+Maquette v0.320 en attente d’avis. En survolant une puce ou une entrée du plateau, la piste affiche les apparitions de cette entrée à sa couleur. Les cas à deux et trois entrées ont été contrôlés dans les deux factions à ×1 et ×2. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+
 ### 2026-12-10 — Noms des défenseurs dans le détail des offres (ouvert)
 
-Maquette v0.320 en attente d’avis. Répond aux sept noms signalés en v0.313. Nom à 15 px dans 194 px, statistiques à x = 258 au pas de 144 px, toujours cinq colonnes. Quatorze captures et 3 638 mesures contrôlées. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
+Maquette v0.320 (`1671ac6e`) acceptée pour le prototype par le porteur le 10 décembre. Tu peux la brancher. Répond aux sept noms signalés en v0.313. Nom à 15 px dans 194 px, statistiques à x = 258 au pas de 144 px, toujours cinq colonnes. Quatorze captures et 3 638 mesures contrôlées. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
 
 ### 2026-12-10 — Sceau des anciens près du panneau du boss (ouvert)
 
