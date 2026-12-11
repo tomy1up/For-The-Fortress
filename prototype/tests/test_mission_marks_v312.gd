@@ -48,7 +48,7 @@ func run() -> void:
 	verify_total_widths()
 	verify_link_cases()
 	await verify_link_audit()
-	for key in ["two_cards","recall_only","sealed","compact","kept","rebuilt","victory","defeat","summary","reset","wide_total","fallback","fallback_blocked"]:
+	for key in ["two_cards","recall_only","sealed","compact","bare","kept","rebuilt","victory","defeat","summary","reset","wide_total","fallback","fallback_blocked"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("MISSION_MARKS_V312_TESTS checks=%d failures=%d" % [checks,failures])
@@ -102,7 +102,8 @@ func verify_constants() -> void:
 
 # ---------------------------------------------------------------- cadres d'affixe
 ## Vérifie un cadre tel que la maquette le pose ; rend sa largeur.
-## Un rappel scellé qui dépasserait `limit` (8 px avant le panneau du boss) garde son sceau sans « Scellé » (v0.312, hors maquette).
+## Un rappel scellé qui dépasserait `limit` (8 px avant le panneau du boss) perd « Rappel · » et garde le sceau et « Scellé » (v0.322, maquette 5516b622) ;
+## s'il dépassait encore, le sceau resterait seul, sans « Scellé ».
 func expect_card(card: Node, affix: Dictionary, recall: bool, sealed: bool, x: float, tag: String, limit: float) -> float:
 	if not card is Panel:
 		check(false,tag+" : cadre absent")
@@ -111,10 +112,15 @@ func expect_card(card: Node, affix: Dictionary, recall: bool, sealed: bool, x: f
 	check(card.position == Vector2(x,96) and card.size.y == 22.0 and style_ok(card,colors),tag+" : cadre en (%d, 96), 22 px, couleurs de la maquette" % int(x))
 	check(card.mouse_filter == Control.MOUSE_FILTER_STOP and all_ignore(card),tag+" : le cadre seul capte la souris (infobulle)")
 	var parts: Array = card.get_children()
-	var name: String = ("Rappel · " if recall else "")+str(Catalogue.AFFIX_NAMES[str(affix.id)])
-	var compact: bool = false
-	if recall and sealed and parts.size() >= 2: compact = x+27.0+ceilf(width(parts[1],name,13))+25.0+ceilf(width(parts[1],"Scellé",12))+8.0 > limit
-	check(parts.size() == (2 if not (recall and sealed) else (3 if compact else 4)),tag+" : %d éléments" % parts.size())
+	var short: String = str(Catalogue.AFFIX_NAMES[str(affix.id)])
+	var full: String = ("Rappel · " if recall else "")+short
+	var compact: bool = false # nom sans « Rappel · »
+	var bare: bool = false # sceau sans « Scellé »
+	if recall and sealed and parts.size() >= 2:
+		compact = x+27.0+ceilf(width(parts[1],full,13))+25.0+ceilf(width(parts[1],"Scellé",12))+8.0 > limit
+		bare = compact and x+27.0+ceilf(width(parts[1],short,13))+25.0+ceilf(width(parts[1],"Scellé",12))+8.0 > limit
+	var name: String = short if compact else full
+	check(parts.size() == (2 if not (recall and sealed) else (3 if bare else 4)),tag+" : %d éléments" % parts.size())
 	if parts.size() < 2: return card.size.x
 	var icon: TextureRect = parts[0] as TextureRect
 	check(icon != null and icon.position == Vector2(5,2) and icon.size == Vector2(18,18) and icon.texture == Portraits.affix(str(affix.id)) and icon.texture != null,tag+" : pictogramme de l'affixe 18 px en (5, 2)")
@@ -124,9 +130,10 @@ func expect_card(card: Node, affix: Dictionary, recall: bool, sealed: bool, x: f
 	if recall and sealed and parts.size() >= 3:
 		var seal: TextureRect = parts[2] as TextureRect
 		check(seal != null and seal.position == Vector2(end+5,3) and seal.size == Vector2(16,16) and seal.texture == Portraits.icon("sceau_24"),tag+" : sceau 16 px à 5 px du nom")
-		if compact:
+		if compact: note("compact")
+		if bare:
 			end += 21.0
-			note("compact")
+			note("bare")
 		elif parts.size() == 4:
 			check(label_ok(parts[3],"Scellé",Vector2(end+25,0),12,Color("d4c7e7")),tag+" : « Scellé » en 12 px à 25 px du nom")
 			end += 25.0+ceilf(width(parts[3],"Scellé",12))
@@ -179,12 +186,17 @@ func verify_affix_cards(side: int) -> void:
 	check(s.affix_cards != first and first.get_parent() == null,tag+" : cadres refaits sous le Sceau, anciens retirés");note("rebuilt")
 	check(expect_cards(s,tag+", scellé") == 2 and m.active_recalled_affix().is_empty() and not m.combat_affix.is_empty(),tag+" : rappel scellé, tempête active");note("sealed")
 	var sealed_group: Control = s.affix_cards
-	# Limite du panneau du boss : rappel scellé entier quand il finit 8 px avant le panneau, sceau seul 1 px plus près (cadres refaits exprès).
+	# Limite du panneau du boss : rappel scellé entier quand il finit 8 px avant le panneau ; 1 px plus près, nom sans « Rappel · », sceau et « Scellé » gardés (v0.322) ;
+	# encore plus près de la largeur de « Rappel · », sceau seul (cadres refaits exprès).
 	var full_end: float = sealed_group.get_child(1).get_global_rect().end.x
+	var title: Label = sealed_group.get_child(1).get_child(1)
+	var cut: float = ceilf(width(title,title.text,13))-ceilf(width(title,title.text.trim_prefix("Rappel · "),13))
 	var boss_x: float = s.boss_panel.position.x
-	for room in [8.0,7.0]:
+	for room in [8.0,7.0,8.0-cut,7.0-cut]:
 		s.boss_panel.position.x = full_end+room;s.affix_cards_key = "";s._update_interface()
-		check(expect_cards(s,tag+", panneau du boss à %d px" % int(room)) == 2 and s.affix_cards.get_child(1).get_child_count() == (4 if room == 8.0 else 3),tag+" : « Scellé » gardé à 8 px du panneau du boss, retiré à 7 px")
+		var card: Panel = s.affix_cards.get_child(1)
+		check(expect_cards(s,tag+", panneau du boss à %d px" % int(room)) == 2 and card.get_child_count() == (3 if room == 7.0-cut else 4),tag+" : « Scellé » gardé jusqu'à 8 px moins « Rappel · », retiré au-delà")
+		check(card.get_child(1).text.begins_with("Rappel · ") == (room == 8.0),tag+" : « Rappel · » gardé seulement s'il tient (%d px)" % int(room))
 	s.boss_panel.position.x = boss_x;s.affix_cards_key = "";s._update_interface()
 	sealed_group = s.affix_cards
 	check(m.start(),tag+" : combat lancé")

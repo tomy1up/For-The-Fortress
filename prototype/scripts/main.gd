@@ -338,6 +338,7 @@ var forecast_data: Dictionary = {}
 var forecast_key: String = ""
 var forecast_abilities: Array = [] # capacités des attaquants des biomes, une par ligne (v0.311)
 var forecast_tracks: Array = [] # pistes d'apparition, une par ligne (v0.311)
+var forecast_times: Array = [] # horaires de chaque groupe par entrée, pour le survol d'une entrée (v0.322)
 var forecast_scale: Label # échelle commune des pistes (v0.311)
 var affix_cards: Control # affixe du biome et rappel en deux cadres (v0.312)
 var affix_cards_key: String = ""
@@ -1661,6 +1662,7 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 		forecast_wave = number
 		forecast_key = key
 		forecast_data = model.forecast_for_routes(number)
+		forecast_times = [] if forecast_data.is_empty() else ForecastMarks.entry_times(model,number,forecast_data.groups)
 	if forecast_data.is_empty(): return
 	forecast_panel.visible = true
 	map_view.entry_forecast.assign(forecast_data.get("entries",[]))
@@ -1725,17 +1727,22 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 	forecast_panel.size.y = footer+(50 if forecast_note.visible else 30)
 	var map_pointer: Vector2 = map_view.to_local(at)
 	var labels: Array[Dictionary] = map_view.entry_label_layouts()
+	var map_route: int = -1
 	for index in range(labels.size()):
 		if labels[index].area.has_point(map_pointer):
 			map_view.highlighted_entries.assign([index])
+			map_route = index
 			break
-	_focus_forecast_chips(at)
+	_focus_forecast_chips(at,map_route)
 
 ## Survol croisé (v0.311, maquette 6c76c7ec), dès deux groupes : une puce survolée cible son seul trajet ; puis les puces des entrées ciblées
 ## se remplissent, dans le groupe survolé, ou dans tous les groupes depuis un cartouche du plateau. Le style de repos revient à la mise à jour suivante.
-func _focus_forecast_chips(pointer: Vector2) -> void:
+## Horaires par entrée (v0.322, maquette f58451d1) : une puce survolée montre les apparitions de son entrée sur la piste de sa ligne ; un cartouche
+## du plateau (`map_route`), sur toutes les pistes. Le survol simple d'une ligne garde les pistes de repos.
+func _focus_forecast_chips(pointer: Vector2, map_route: int = -1) -> void:
 	if forecast_data.groups.size() < 2: return
 	var hovered := -1
+	var chip_route := -1
 	for index in range(forecast_data.groups.size()):
 		if not forecast_rows[index].get_global_rect().has_point(pointer): continue
 		hovered = index
@@ -1743,9 +1750,15 @@ func _focus_forecast_chips(pointer: Vector2) -> void:
 		for rank in range(mini(entries.size(),FORECAST_CHIPS)):
 			var chip: Dictionary = forecast_chips[index][rank]
 			if chip.panel.visible and chip.panel.get_global_rect().has_point(pointer):
-				map_view.highlighted_entries.assign([int(entries[rank].number)-1])
+				chip_route = int(entries[rank].number)-1
+				map_view.highlighted_entries.assign([chip_route])
 				break
 		break
+	var focused: int = chip_route if chip_route >= 0 else map_route if hovered < 0 else -1
+	if focused >= 0 and forecast_times.size() == forecast_data.groups.size():
+		var end: float = ForecastMarks.scale_end(forecast_data.groups)
+		for index in range(forecast_data.groups.size()):
+			if chip_route < 0 or index == hovered: forecast_tracks[index].focus(forecast_times[index].get(focused+1,[]),end,focused)
 	for index in range(forecast_data.groups.size()):
 		if hovered >= 0 and index != hovered: continue
 		var entries: Array = forecast_data.groups[index].get("entries",[])
