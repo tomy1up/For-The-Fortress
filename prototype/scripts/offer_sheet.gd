@@ -18,6 +18,7 @@ const OfferExamples = preload("res://scripts/offer_examples.gd")
 const OfferGrowth = preload("res://scripts/offer_growth.gd")
 const OfferDeployment = preload("res://scripts/offer_deployment.gd")
 const OfferEnemies = preload("res://scripts/offer_enemies.gd")
+const OfferSeal = preload("res://scripts/offer_seal.gd")
 
 ## Pictogrammes de l'offre (bande de cases de 32 px des cartes) : 20 px après la largeur mesurée du titre, 2 px plus bas.
 const STRIP_GAP := 20.0
@@ -41,22 +42,24 @@ const TILE_COLOR := Color("172e27")
 
 ## Une ligne par défenseur : 58 px au pas de 64 px (48 px de plus par rangée de valeurs au-delà de cinq), fonds alternés ;
 ## portrait 40 × 44, nom en 15 px ; valeurs au pas de 154 px : libellé en 13 px, « avant → » en 16 px, nouvelle valeur verte ou corail.
+## Noms des défenseurs (v0.322, maquette 1671ac6e de Codex acceptée pour le prototype par le porteur le 10 décembre 2026) : 194 px pour le nom
+## à x = 56, valeurs à partir de x = 258 au pas de 144 px, 140 px utiles par colonne ; le nom le plus long (191 px) tient sur une ligne.
 const ROW_WIDTH := 988.0
 const ROW_HEIGHT := 58.0
 const ROW_GAP := 6.0
 const ROW_COLORS: Array[String] = ["172e27","142920"]
 const ROW_PORTRAIT := Rect2(7,7,40,44)
-const ROW_NAME := Rect2(56,8,149,42)
+const ROW_NAME := Rect2(56,8,194,42)
 const ROW_NAME_FONT := 15
-const METRIC_X := 211.0
-const METRIC_STEP := 154.0
+const METRIC_X := 258.0
+const METRIC_STEP := 144.0
 const METRIC_COLUMNS := 5
 const METRIC_LINE := 48.0
 const METRIC_TOP := 8.0
-const METRIC_WIDTH := 152.0
+const METRIC_WIDTH := 140.0
 const METRIC_NAME_HEIGHT := 19.0
 const METRIC_NAME_FONT := 13
-const METRIC_VALUE_WIDTH := 150.0
+const METRIC_VALUE_WIDTH := 140.0
 const METRIC_VALUE_HEIGHT := 23.0
 const METRIC_VALUE_FONT := 16
 const METRIC_ARROW := "  →  "
@@ -165,11 +168,12 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 	var placed: bool = kind == OfferDeployment.PLACEMENT
 	var composed: bool = kind in OfferDeployment.ABOVE
 	var aimed: bool = kind == OfferEnemies.DAMAGE_TARGETS
+	var sealed: bool = kind == OfferSeal.SEAL
 	var paid: bool = gold_paid(preview) > 0
 	var recruits: bool = prices_change(preview.get("purchases",[]))
 	var upgrades: bool = prices_change(preview.get("upgrades",[]))
 	var gauges: bool = fortress_changes(preview)
-	if not (paid or recruits or upgrades or gauges or pact or above or placed or composed or aimed or levels or not units.is_empty()): return result
+	if not (paid or recruits or upgrades or gauges or pact or above or placed or composed or aimed or sealed or levels or not units.is_empty()): return result
 	var sheet := Control.new()
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sheet.custom_minimum_size = Vector2(SHEET_WIDTH,0)
@@ -210,6 +214,13 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 		# (ou le reste du texte, toujours présent) 40 px sous la liste, qui donnent la hauteur de la fiche.
 		result.title = OfferEnemies.TITLES[kind]
 		top = OfferEnemies.damage_targets(sheet,facts)
+	if sealed:
+		# Sceau des anciens (v0.322, maquette 450658d4) : cadres des rappels et du gain, affixe du biome, puis les lignes des défenseurs dont les dégâts changent,
+		# 196 px au moins ; sans ligne, les cadres seuls (la description est déjà écrite au-dessus).
+		result.title = OfferSeal.TITLE
+		top = OfferSeal.draw(sheet,facts)
+		sheet.custom_minimum_size.y = OfferSeal.HEIGHT
+		if units.is_empty() or int(facts.gain) <= 0: return result
 	if placed:
 		# Formation serrée et Francs-tireurs (v0.318, maquette 0e146cdd) : miniature, bénéficiaires et gain, puis les lignes des défenseurs concernés
 		# sous la légende des statistiques ; sans bénéficiaire, la miniature seule.
@@ -238,7 +249,7 @@ static func build(preview: Dictionary, units: Array, text: String, facts: Dictio
 			# Hauteur du libellé : calculée hors de l'arbre, elle couvre toujours ses lignes une fois affiché (au pixel près, jamais moins).
 			sheet.custom_minimum_size.y = top+rest.size.y
 		return result
-	sheet.custom_minimum_size.y = unit_rows(sheet,head,units,top)
+	sheet.custom_minimum_size.y = maxf(unit_rows(sheet,head,units,top),OfferSeal.HEIGHT if sealed else 0.0)
 	return result
 
 ## Paragraphes puis une ligne par défenseur, à partir de `top` ; rend la hauteur occupée.
@@ -269,8 +280,7 @@ static func unit_rows(sheet: Control, head: Array[String], units: Array, top: fl
 	return top
 
 ## Libellé à la ligne dans `area` : le retour à la ligne est posé avant la taille, sinon la largeur resterait celle du texte sur une ligne
-## (fiche construite hors de l'arbre). Noms de plus de 149 px (7 défenseurs sur 50) : deux lignes de 22 px et 3 px d'interligne, le cadre de 42 px
-## descend à 47 px dans la ligne de 58 px, sans toucher les valeurs (habillage de prototype à confirmer) ; un nom qui tient garde le rendu de la maquette.
+## (fiche construite hors de l'arbre). Depuis la v0.322, les 194 px du nom suffisent à tous les défenseurs ; un nom plus long passerait encore à la ligne.
 static func wrapped_label(parent: Control, text: String, area: Rect2, font_size: int, color: Color) -> Label:
 	var result := Label.new()
 	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

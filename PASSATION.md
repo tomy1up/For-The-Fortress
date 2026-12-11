@@ -908,7 +908,25 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
-## État au 11 décembre 2026 — Claude Code (v0.321 publiée)
+## État au 11 décembre 2026 — Claude Code (v0.322 publiée)
+
+- **v0.322, horaires par entrée, noms des défenseurs et Sceau des anciens** (MAJ-180, maquettes de Codex f58451d1, 1671ac6e, 5516b622 et 450658d4 acceptées le 10 décembre 2026, branchement demandé par le porteur après l'audit de sa boîte ; fiche `design/Reperes_v0322.md`). Ce sont les quatre maquettes que l'audit avait trouvées non branchées.
+  - `forecast_marks.gd` : `entry_times` (horaires par entrée, même planification et affectation que `forecast_for_routes`), `Track.focus` (trait assombri, repères de 3 × 4 px) ;
+  - `main.gd` : `forecast_times` et `_focus_forecast_chips(pointer, map_route)` ;
+  - `offer_sheet.gd` : nom sur 194 px, valeurs à x = 258 au pas de 144 px ;
+  - `mission_marks.gd` : « Rappel · » retiré avant « Scellé » ;
+  - nouveau `offer_seal.gd`, déclaré dans les trois listes d'export, appelé par `offer_cartouches.gd` et `offer_sheet.gd`.
+  - Tests : nouveau `test_mock_ups_v322.gd` ; `test_offer_sheet_v313.gd` et `test_mission_marks_v312.gd` adaptés.
+- **Limites relevées** : avec les règles d'avant la v0.261, la description de H-04 en haut du détail garde le texte actuel (décalage antérieur, la fiche montre bien ×0,6 sans gain) ; `degats_24` agrandi à 32 px comme dans l'atelier, un `degats_32` existe (choix laissé à Codex).
+- **À décider par le porteur** : chevrons d'éruption de Codex (non intégrés) ; habillage des images (v0.292) ; statuts cumulés dans la fiche des attaquants (maquette v0.320 de Codex). Toutes les maquettes acceptées relevées par l'audit sont désormais branchées. Restent à poser les sept icônes 5B (`alliance_24`, `horde_24`, `heroique_24`, `talent_16`, `xp_16`, `cor_active_24`, `cor_warning_24`).
+- Contrôles v0.322 :
+  - régression 207/207 (2 131 463 contrôles Godot, 17 tests Python) ; nouveau test de 40 025 contrôles ;
+  - 58 défauts introduits exprès, 57 détectés après l'ajout d'un contrôle (repères retirés d'un survol à l'autre). Le dernier est sans effet possible : aucune carte n'a un réseau d'un seul trajet ;
+  - ateliers de Codex rejoués avec le jeu branché : mêmes nombres. Numéro de version mis à part, 53 images sur 59 sont identiques ; les 6 autres sont les fiches H-04 avec défenseurs, aux nouvelles mesures des lignes ;
+  - paquet : 1 050 cas sans erreur, 1 220 contrôles de sources. Sur 1 049 captures : 487 identiques, 554 au numéro de version près, 2 aux nouvelles mesures des lignes, 6 par une image d'animation.
+  - régression visuelle sur l'export, bureau caché : 251 captures, aucun écart, aucune fenêtre ouverte.
+
+### v0.321 (publiée)
 
 - **v0.321, bandeau du boss, compte à rebours de l'annonce, décompte suspendu et partenaires de synergie** (MAJ-179, maquettes de Codex d56b1ee3, 8e5290e7, 18f6bda1 et 23b43e68 acceptées le 4 décembre 2026 ; fiche `design/Reperes_v0321.md`). **Correction** : ma note de la v0.320 disait toutes les maquettes acceptées branchées ; ces quatre-là manquaient (lots de l'écran de mission v0.295-v0.296). `mission_marks.gd` : `boss_marks`/`show_boss`, `countdown_badge`/`place_notice_text`/`show_countdown`, `pause_badge`/`pause_position`/`show_pause`, `synergy_partners`/`synergy_row` ; `main.gd` : `_update_boss_status`, branche du compte à rebours de `_update_wave_notice`, `_set_notice_text`, `_update_pause_badges`, `_refresh_synergy_row` ; instantané `COUNTDOWN_NOTICE_SNAPSHOT` avec les secondes. Aucun nouveau fichier d'exécution. Nouveau test `test_mission_cues_v321.gd` ; sept suites adaptées (boss, PV v0.303, compte à rebours, lisibilité v0.291, repères v0.312, synergies) et `verify_windows_export.py` (« VAGUE 2 / 10 », « 4 s »).
 - **Audit de la boîte de Codex (11 décembre 2026, demandé par le porteur)** : 372 entrées ouvertes sur `origin/art/codex` (a2018d08). Une maquette acceptée compte comme branchée si sa référence figure dans mes fiches ou au GDD. La méthode, essayée sur l'état d'avant la v0.321, retrouve bien les quatre maquettes qui manquaient alors. Résultat :

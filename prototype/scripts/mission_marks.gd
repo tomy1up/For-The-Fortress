@@ -25,8 +25,9 @@ const SEAL_FONT := 12
 const SEAL_TEXT := "Scellé"
 const SEAL_INK := Color("d4c7e7")
 const SEALED_ALPHA := 0.62
-## Place (v0.312, habillage de prototype à confirmer, hors maquette) : les cadres s'arrêtent 8 px avant le panneau du boss, comme l'ancienne ligne ;
-## un rappel scellé trop long garde son sceau sans « Scellé » (missions 141 à 160 en Héroïque, sous le Sceau des anciens).
+## Place (v0.312) : les cadres s'arrêtent 8 px avant le panneau du boss, comme l'ancienne ligne. Rappel scellé trop long (v0.322, maquette 5516b622
+## de Codex acceptée pour le prototype par le porteur le 10 décembre 2026) : le nom perd « Rappel · » et garde le sceau et « Scellé » (missions 142,
+## 145, 148, 149, 152, 155, 156 et 158 en Héroïque) ; s'il manquait encore de la place, le sceau resterait seul (aucun cas aujourd'hui).
 const AFFIX_CLEARANCE := 8.0
 ## Fond, bord et encre : affixe du biome (brun doré) puis rappel (violet).
 const AFFIX_COLORS: Array = [["25251c","5e5439","e5c777"],["232637","555575","cdc9ee"]]
@@ -140,6 +141,10 @@ static func affix_cards(parent: Control, model: RefCounted, limit: float = INF) 
 		name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		var end: float = AFFIX_TEXT_X+text_width(name,AFFIX_FONT)
 		if recall and sealed:
+			var seal_width: int = ceili(name.get_theme_font("font").get_string_size(SEAL_TEXT,HORIZONTAL_ALIGNMENT_LEFT,-1,SEAL_FONT).x)
+			if x+end+SEAL_TEXT_X+seal_width+AFFIX_MARGIN > limit:
+				name.text = str(Catalogue.AFFIX_NAMES.get(str(affix.id),""))
+				end = AFFIX_TEXT_X+text_width(name,AFFIX_FONT)
 			picture(card,Rect2(end+SEAL_ICON.position.x,SEAL_ICON.position.y,SEAL_ICON.size.x,SEAL_ICON.size.y),Portraits.icon("sceau_24"))
 			var status: Label = label(card,SEAL_TEXT,Vector2(end+SEAL_TEXT_X,0),Vector2(0,AFFIX_HEIGHT),SEAL_FONT,SEAL_INK)
 			status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

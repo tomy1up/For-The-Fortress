@@ -52,6 +52,12 @@ const MARK := 4.0
 const CHIP_LIGHTEN := 0.20
 const CHIP_INK := Color("10271f")
 
+## Horaires par entrée (v0.322, maquette f58451d1 de Codex acceptée pour le prototype par le porteur le 10 décembre 2026) : au survol d'une puce
+## (sa ligne) ou d'un cartouche d'entrée du plateau (toutes les lignes), le trait du groupe s'assombrit à 70 % vers le fond de piste et chaque
+## apparition par cette entrée prend un repère de 3 × 4 px à la couleur de l'entrée, sur la projection de la piste (même échelle commune).
+const ENTRY_DIM := 0.70
+const ENTRY_MARK := Vector2(3,4)
+
 ## Nombre au format de la prévision (deux décimales au plus, virgule).
 static func number(value: float) -> String:
 	return ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ",")
@@ -105,6 +111,25 @@ static func scale_text(groups: Array, speed: float) -> String:
 static func span(group: Dictionary, end: float) -> Vector2:
 	var last_x: float = TRACK.size.x-MARK
 	return Vector2(roundf(float(group.first_at)/end*last_x),roundf(float(group.last_at)/end*last_x))
+
+## Horaires des apparitions de chaque groupe, rangés par numéro d'entrée (1, 2, 3) : même planification et même affectation des trajets que
+## `forecast_for_routes`. Vide avec moins de deux entrées (prévision sans puce ni cartouche à survoler).
+static func entry_times(model: Model, number: int, groups: Array) -> Array:
+	var result: Array = []
+	if model.routes.size() < 2: return result
+	var numbers: Dictionary = {}
+	for index in range(model.routes.size()): numbers[model.routes[index].id] = index+1
+	var schedule: Array[Dictionary] = Model.Campaign.schedule(number,model.wave_set_id,model.extra_groups())
+	var offset: int = 0
+	for group in groups:
+		var times: Dictionary = {}
+		for index in range(offset,mini(offset+int(group.count),schedule.size())):
+			var entry: int = int(numbers.get(model.spawn_route_id(index,schedule[index],number),0))
+			if not times.has(entry): times[entry] = []
+			times[entry].append(float(schedule[index].time))
+		result.append(times)
+		offset += int(group.count)
+	return result
 
 ## Couleur de la piste d'un groupe : la couleur du groupe éclaircie vers le sable.
 static func track_color(type: int) -> Color:
@@ -190,6 +215,7 @@ class Ability extends Panel:
 class Track extends Control:
 	var bed := ColorRect.new()
 	var marks: Array[ColorRect] = [] # intervalle, dernière puis première apparition, dans l'ordre de la maquette
+	var spawns: Array[ColorRect] = [] # apparitions par l'entrée survolée (v0.322), au-dessus du trait
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -216,4 +242,21 @@ class Track extends Control:
 		marks[1].position = Vector2(last,0); marks[1].size = Vector2(MARK,MARK)
 		marks[2].position = Vector2(first,0); marks[2].size = Vector2(MARK,MARK)
 		for mark in marks: mark.color = color
+		for spawn in spawns: spawn.hide()
 		show()
+
+	## Entrée survolée : trait assombri, puis un repère par apparition de cette entrée (aucun si le groupe ne l'emprunte pas).
+	func focus(times: Array, end: float, route: int) -> void:
+		var dim: Color = marks[0].color.lerp(TRACK_BED,ENTRY_DIM)
+		for mark in marks: mark.color = dim
+		for index in range(times.size()):
+			if index >= spawns.size():
+				var spawn := ColorRect.new()
+				spawn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				add_child(spawn)
+				spawns.append(spawn)
+			spawns[index].position = Vector2(roundf(float(times[index])/end*(TRACK.size.x-MARK)),0) # même projection que `span`
+			spawns[index].size = ENTRY_MARK
+			spawns[index].color = View.entry_color(route)
+			spawns[index].show()
+		for index in range(times.size(),spawns.size()): spawns[index].hide()

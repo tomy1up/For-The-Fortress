@@ -4,6 +4,19 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-11 — v0.322 : horaires par entrée, noms des défenseurs et Sceau des anciens branchés (ouvert)
+- **Décision du porteur** : il a accepté le 10 décembre 2026 tes quatre maquettes, horaires par entrée (`f58451d1`), noms des défenseurs dans les offres (`1671ac6e`), Sceau près du panneau du boss (`5516b622`) et Sceau dans la fiche H-04 (`450658d4`). Le 11 décembre, il a demandé leur branchement dans la v0.322. Tu peux passer tes quatre entrées en `traité`. Fiche : `design/Reperes_v0322.md`.
+- **Branché** :
+  - les horaires dans `forecast_marks.gd` (`entry_times`, `Track.focus`) et `main.gd` (`_focus_forecast_chips`), avec la même planification et la même affectation des trajets que la prévision ;
+  - les mesures des lignes dans `offer_sheet.gd` (nom sur 194 px, valeurs à 258 au pas de 144) ;
+  - « Rappel · » retiré avant « Scellé » dans `mission_marks.gd` ;
+  - la fiche du Sceau dans le nouveau `offer_seal.gd`. Les PV de l'attaquant viennent de `scaled_enemy_hp` × `hv("seal_hp")`, le gain de `hv("seal_damage")`. Les valeurs suivent donc aussi les règles d'avant la v0.261 : ×0,6, et aucun cadre « Vos défenseurs ».
+- **Comparaison à tes images** : tes quatre ateliers rejoués avec le jeu branché, en vérification seule, contre tes maquettes rejouées sur la v0.321. Toutes les vérifications passent avec tes nombres : 174 horaires et 52 retours au repos, 3 638 valeurs de défenseurs, 280 scènes du Sceau dont 16 compactes, 8 fiches du Sceau. Les images ne diffèrent que par le numéro de version, sauf les six fiches H-04 avec des défenseurs : leurs valeurs suivent ta maquette des noms (x = 258) et non plus x = 211.
+- **Écarts** :
+  - `degats_24` est agrandi à 32 px, comme dans ton atelier. Un `degats_32` existe : dis-moi si tu le préfères ;
+  - sans défenseur concerné, la fiche s'arrête aux cadres, sans répéter la description.
+- **Captures** : planches avant/après dans `design/essais/reperes_v0322/` (`Horaires_par_entree.png`, `Noms_defenseurs.png`, `Sceau_panneau_boss.png`, `Sceau_fiche_offre.png`).
+
 ### 2026-12-11 — v0.321 : bandeau du boss, compte à rebours, décompte suspendu et portraits des synergies branchés (ouvert)
 - **Rattrapage** : tes quatre maquettes acceptées par le porteur le 4 décembre 2026 n'avaient pas été branchées avec l'écran de mission (v0.295, v0.296), et ma note de la v0.320 disait à tort que tout était branché. Elles le sont dans la v0.321 : bandeau du boss (`d56b1ee3`), compte à rebours de l'annonce (`8e5290e7`), décompte suspendu (`18f6bda1`), portraits des partenaires de synergie (`23b43e68`). Tu peux passer tes quatre entrées du 4 décembre en `traité`. Fiche : `design/Reperes_v0321.md`.
 - **Branché** dans `mission_marks.gd` (`boss_marks`/`show_boss`, `countdown_badge`/`place_notice_text`/`show_countdown`, `pause_badge`/`pause_position`/`show_pause`, `synergy_partners`/`synergy_row`), raccordé dans `main.gd`. Tes valeurs sont reprises telles quelles ; la ligne de perte du boss est construite à ta place (73, 47), pour que les libellés tombent au même pixel.

@@ -38,6 +38,7 @@ const OfferDeployment = preload("res://scripts/offer_deployment.gd")
 ## Ennemis visés et ralentis (v0.319), vérifiés en détail par `test_offer_sheet_v319.gd` : liste des ennemis prévus seule (R-34, R-35, R-46) ou au-dessus
 ## des lignes des défenseurs (R-12), frise du premier tir seule (R-40, R-60).
 const OfferEnemies = preload("res://scripts/offer_enemies.gd")
+const OfferSeal = preload("res://scripts/offer_seal.gd")
 const PLACEMENT_CODES := [25,26]
 const COMPOSITION_CODES := [27,67,68]
 var checks: int = 0
@@ -69,7 +70,7 @@ func run() -> void:
 		await verify_rebuild(side)
 		verify_acquired(side)
 	await verify_wheel()
-	for key in ["rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone","growth_alone","growth_rows","growth_text","placement_none","placement_rows","composition_rows","composition_text","enemy_alone","aimed_rows"]:
+	for key in ["seal_rows","seal_alone","rows","prices","paid","gauges","gauges_rows","gauges_text","text_only","wrapped_name","price_five","kept","rebuilt","wheel","text_lines","level_first","acquired_cleared","cartouche","pact_rows","pact_text","map_alone","levels_rows","levels_none","example_alone","growth_alone","growth_rows","growth_text","placement_none","placement_rows","composition_rows","composition_text","enemy_alone","aimed_rows"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("OFFER_SHEET_V313_TESTS checks=%d failures=%d" % [checks,failures])
@@ -157,9 +158,10 @@ func verify_constants() -> void:
 	check(Sheet.TITLE_PRICES == "Prix des prochains achats" and Sheet.TITLE_GOLD == "Or de combat" and Sheet.PAID_NOTE == "Achats déjà payés inchangés.","Titres et rappel des achats")
 	check(Sheet.PAID_NOTE_RECT == Rect2(636,202,416,24) and Sheet.PAID_NOTE_FONT == 14 and Sheet.PAID_NOTE_INK == Color("a8bdb0"),"Rappel des achats : (636, 202), 416 × 24, 14 px")
 	check(Sheet.BETTER_INK == Color("c1dba3") and Sheet.WORSE_INK == Color("f5b09f") and Sheet.SAME_INK == Color("b1c5b9") and Sheet.ARROW_INK == Color("c7d0c4") and Sheet.LABEL_INK == Color("e0dbbf") and Sheet.CAPTION_INK == Color("d4c195") and Sheet.TILE_COLOR == Color("172e27"),"Encres des maquettes")
-	check(Sheet.ROW_WIDTH == 988.0 and Sheet.ROW_HEIGHT == 58.0 and Sheet.ROW_GAP == 6.0 and Sheet.ROW_COLORS == ["172e27","142920"] and Sheet.ROW_PORTRAIT == Rect2(7,7,40,44) and Sheet.ROW_NAME == Rect2(56,8,149,42) and Sheet.ROW_NAME_FONT == 15,"Lignes : 988 × 58 au pas de 64, portrait 40 × 44, nom en 15 px")
-	check(Sheet.METRIC_X == 211.0 and Sheet.METRIC_STEP == 154.0 and Sheet.METRIC_COLUMNS == 5 and Sheet.METRIC_LINE == 48.0 and Sheet.METRIC_TOP == 8.0 and Sheet.METRIC_WIDTH == 152.0,"Valeurs : à x = 211, pas de 154 px, cinq par rangée, 48 px par rangée")
-	check(Sheet.METRIC_NAME_HEIGHT == 19.0 and Sheet.METRIC_NAME_FONT == 13 and Sheet.METRIC_VALUE_WIDTH == 150.0 and Sheet.METRIC_VALUE_HEIGHT == 23.0 and Sheet.METRIC_VALUE_FONT == 16 and Sheet.METRIC_ARROW == "  →  ","Valeurs : libellé en 13 px, chiffres en 16 px")
+	check(Sheet.ROW_WIDTH == 988.0 and Sheet.ROW_HEIGHT == 58.0 and Sheet.ROW_GAP == 6.0 and Sheet.ROW_COLORS == ["172e27","142920"] and Sheet.ROW_PORTRAIT == Rect2(7,7,40,44) and Sheet.ROW_NAME == Rect2(56,8,194,42) and Sheet.ROW_NAME_FONT == 15,"Lignes : 988 × 58 au pas de 64, portrait 40 × 44, nom en 15 px")
+	# Noms des défenseurs (v0.322, maquette 1671ac6e) : nom sur 194 px, valeurs à x = 258 au pas de 144 px, 140 px utiles par colonne.
+	check(Sheet.METRIC_X == 258.0 and Sheet.METRIC_STEP == 144.0 and Sheet.METRIC_COLUMNS == 5 and Sheet.METRIC_LINE == 48.0 and Sheet.METRIC_TOP == 8.0 and Sheet.METRIC_WIDTH == 140.0,"Valeurs : à x = 258, pas de 144 px, cinq par rangée, 48 px par rangée")
+	check(Sheet.METRIC_NAME_HEIGHT == 19.0 and Sheet.METRIC_NAME_FONT == 13 and Sheet.METRIC_VALUE_WIDTH == 140.0 and Sheet.METRIC_VALUE_HEIGHT == 23.0 and Sheet.METRIC_VALUE_FONT == 16 and Sheet.METRIC_ARROW == "  →  ","Valeurs : libellé en 13 px, chiffres en 16 px")
 	check(Sheet.PARAGRAPH_FONT == 15 and Sheet.PARAGRAPH_INK == Color("bbcbbf") and Sheet.PARAGRAPH_SIZE == Vector2(994,100) and Sheet.PARAGRAPH_GAP == 14.0 and Sheet.SHEET_WIDTH == 994.0,"Paragraphes en 15 px, 14 px entre eux")
 	check(Sheet.PRICE_COLUMN == 501.0 and Sheet.PRICE_TILE == Vector2(476,34) and Sheet.PRICE_ROWS_TOP == 29.0 and Sheet.PRICE_PITCH == 37.0 and Sheet.PRICE_PITCH_UNDER_GOLD == 35.0,"Prix : cadres de 476 × 34 au pas de 501 et 37 px (35 sous l'or)")
 	check(Sheet.PRICE_ICON == 24.0 and Sheet.PRICE_HEADER_X == 34.0 and Sheet.PRICE_HEADER_SIZE == Vector2(445,24) and Sheet.PRICE_HEADER_FONT == 17 and Sheet.PRICE_PORTRAIT == Rect2(5,2,28,30),"Prix : en-têtes en 17 px, portraits 28 × 30")
@@ -189,7 +191,7 @@ func verify_static() -> void:
 	if row != null:
 		check(row.size == Vector2(988,106) and row.get_meta("slot") == 3 and row.get_child_count() == 2+21,"Sept valeurs : ligne de 106 px, 21 libellés")
 		var sixth: Label = row.get_child(2+5*3)
-		check(sixth.text == "V5" and sixth.position == Vector2(211,56),"Sixième valeur : seconde rangée, à (211, 56)")
+		check(sixth.text == "V5" and sixth.position == Vector2(258,56),"Sixième valeur : seconde rangée, à (258, 56)")
 		check(row.get_child(2+5*3+2).get_theme_color("font_color") == Sheet.WORSE_INK and row.get_child(2+4*3+2).get_theme_color("font_color") == Sheet.BETTER_INK,"Sens favorable de chaque valeur")
 		check(sheet.custom_minimum_size == Vector2(994,row.position.y+106+6),"Hauteur : dernière ligne et son écart")
 		sheet.free()
@@ -232,7 +234,7 @@ func verify_static() -> void:
 		check(faces[2].position.x == 501.0 and faces[2].get_child(0).text == "Niveau 2","Prix : colonne des améliorations à 501 px")
 	if sheet != null: sheet.free()
 
-## Noms des 50 défenseurs dans leur cadre de 149 × 42 : une ligne s'ils tiennent, deux sinon, jamais sur les valeurs.
+## Noms des 50 défenseurs dans leur cadre de 194 × 42 (v0.322) : tous sur une ligne, jamais sur les valeurs ; un nom plus long passerait à la ligne.
 func verify_names() -> void:
 	var quiet: Dictionary = {"purchases":[],"upgrades":[],"gold_before":0,"gold_after":0}
 	var wrapped: int = 0
@@ -242,15 +244,24 @@ func verify_names() -> void:
 		root.add_child(built.sheet) # comme dans le jeu : construite hors de l'arbre, puis posée dans la zone d'aperçu
 		var title: Label = built.sheet.get_child(0).get_child(1)
 		var lines: int = title.get_line_count()
-		# Un nom sur une ligne garde le cadre de 149 × 42 de la maquette ; sur deux lignes, il peut descendre de quelques pixels, toujours dans sa ligne de 58 px.
+		# Depuis la v0.322 (maquette 1671ac6e), tous les noms tiennent sur une ligne dans le cadre de 194 × 42.
 		var tall: float = lines*title.get_line_height()+(lines-1)*title.get_theme_constant("line_spacing")
-		check(title.text == name and title.size.x == 149.0 and title.size.y == maxf(42.0,tall) and title.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART,"%s : cadre de 149 × %d" % [name,int(title.size.y)])
-		check(lines == (1 if width(title,name,15) <= 149.0 else 2) and title.position.y+tall <= Sheet.ROW_HEIGHT-2.0,"%s : %d ligne(s) de %.1f px dans la ligne" % [name,lines,title.get_line_height()])
+		check(title.text == name and title.size.x == 194.0 and title.size.y == maxf(42.0,tall) and title.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART,"%s : cadre de 194 × %d" % [name,int(title.size.y)])
+		check(lines == 1 and width(title,name,15) <= 194.0 and title.position.y+tall <= Sheet.ROW_HEIGHT-2.0,"%s : une ligne de %.1f px dans la ligne" % [name,title.get_line_height()])
 		check(title.position.x+title.size.x <= Sheet.METRIC_X,"%s : nom avant les valeurs" % name)
 		check(width(title,str(Model.ROSTER[type].name),15) <= Sheet.PRICE_NAME.size.x,"%s : nom complet dans le cadre des prix" % name)
 		if lines == 2: wrapped += 1;note("wrapped_name")
 		built.sheet.free()
-	check(wrapped == 7,"Sept noms sur deux lignes (%d)" % wrapped)
+	check(wrapped == 0,"Aucun nom sur deux lignes depuis la v0.322 (%d)" % wrapped)
+	# Un nom plus long que 194 px passerait encore à la ligne, dans sa ligne de 58 px.
+	var long_name := "Chef de guerre vétéran des Cendres"
+	var long_built: Dictionary = Sheet.build(quiet,[{"slot":0,"type":0,"level":1,"branch":-1,"name":long_name,"changes":[{"label":"Portée","before":"3","after":"3,5","better":true}]}],long_name+"\nPortée : 3 → 3,5")
+	root.add_child(long_built.sheet)
+	var long_title: Label = long_built.sheet.get_child(0).get_child(1)
+	var long_tall: float = 2*long_title.get_line_height()+long_title.get_theme_constant("line_spacing")
+	check(width(long_title,long_name,15) > 194.0 and long_title.get_line_count() == 2 and long_title.size == Vector2(194.0,maxf(42.0,long_tall)) and long_title.position.y+long_tall <= Sheet.ROW_HEIGHT-2.0,"Nom de plus de 194 px : deux lignes dans la ligne")
+	note("wrapped_name")
+	long_built.sheet.free()
 
 # ---------------------------------------------------------------- pictogrammes
 func verify_strip(side: int) -> void:
@@ -346,6 +357,15 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and sheet.get_child_count() == expected,"%s : aperçu des ennemis seul à la place du texte" % tag)
 		check(s.bonus_impact_titles[cell].text == OfferEnemies.TITLES[enemy.kind] and not s.bonus_paid_note.visible,"%s : titre de l'aperçu des ennemis" % tag)
 		note("enemy_alone")
+		return
+	if code == Model.H_SEAL:
+		# Sceau des anciens (v0.322) : cadres des rappels et du gain, affixe du biome, puis les lignes des défenseurs (détail vérifié par test_mock_ups_v322).
+		var seal: Dictionary = OfferSeal.facts(code,m)
+		var tiles: int = int(not str(seal.affix).is_empty())+int(int(seal.attacker) >= 0)+int(int(seal.gain) > 0)
+		var rows: Array = sheet.get_children().filter(func(child: Node) -> bool: return child is Panel and child.has_meta("slot")) if sheet != null else []
+		check(sheet != null and sheet.get_parent() == scroller and not s.bonus_impacts[cell].visible and all_ignore(sheet) and rows.size() == units.size() and sheet.get_child_count() == tiles+rows.size()+(0 if str(seal.native).is_empty() else 2),"%s : fiche du Sceau à la place du texte" % tag)
+		check(s.bonus_impact_titles[cell].text == OfferSeal.TITLE and not s.bonus_paid_note.visible,"%s : titre de la fiche du Sceau" % tag)
+		note("seal_rows" if not rows.is_empty() else "seal_alone")
 		return
 	var aimed: bool = str(enemy.get("kind","")) == OfferEnemies.DAMAGE_TARGETS
 	var aimed_count: int = enemy.enemies.size() if aimed else 0
@@ -461,24 +481,24 @@ func expect_offer(s: Node, cell: int, code: int, tag: String) -> void:
 		var portrait = row.get_child(0)
 		check(portrait is Portraits.Portrait and portrait.position == Vector2(7,7) and portrait.size == Vector2(40,44) and portrait.texture == Portraits.unit(defender.type) and portrait.badge == Portraits.badge_for(defender.level,defender.get("branch",-1)),"%s : portrait de la ligne %d" % [tag,rank])
 		var name: String = Model.ROSTER[defender.type].get("short_name",Model.ROSTER[defender.type].name)
-		check(label_ok(row.get_child(1),name,Vector2(56,8),Vector2(149,42),15,Color("e0dbbf")),"%s : nom de la ligne %d" % [tag,rank])
+		check(label_ok(row.get_child(1),name,Vector2(56,8),Vector2(194,42),15,Color("e0dbbf")),"%s : nom de la ligne %d" % [tag,rank])
 		check(row.get_child_count() == 2+3*count,"%s : trois libellés par valeur" % tag)
 		var shown: PackedStringArray = [name]
 		for index in range(count):
-			var at := Vector2(211+154*(index%5),8+48*floorf(float(index)/5.0))
+			var at := Vector2(258+144*(index%5),8+48*floorf(float(index)/5.0))
 			var caption: Label = row.get_child(2+3*index)
 			var lead: Label = row.get_child(3+3*index)
 			var value: Label = row.get_child(4+3*index)
 			var before: String = lead.text.trim_suffix("  →  ")
 			var measured: float = width(lead,lead.text,16)
-			check(label_ok(caption,caption.text,at,Vector2(152,19),13,Color("d4c195")) and width(caption,caption.text,13) <= 152.0,"%s : libellé %s" % [tag,caption.text])
-			check(lead.text.ends_with("  →  ") and label_ok(lead,lead.text,at+Vector2(0,19),Vector2(150,23),16,Color("b1c5b9")),"%s : valeur avant de %s" % [tag,caption.text])
+			check(label_ok(caption,caption.text,at,Vector2(140,19),13,Color("d4c195")) and width(caption,caption.text,13) <= 140.0,"%s : libellé %s" % [tag,caption.text])
+			check(lead.text.ends_with("  →  ") and label_ok(lead,lead.text,at+Vector2(0,19),Vector2(140,23),16,Color("b1c5b9")),"%s : valeur avant de %s" % [tag,caption.text])
 			var lower_better: bool = caption.text == "Intervalle (s)"
 			var better: bool = number(value.text) < number(before) if lower_better else number(value.text) > number(before)
 			if is_equal_approx(number(value.text),number(before)): note("same_shown")
 			else: check(value.get_theme_color("font_color") == (Color("c1dba3") if better else Color("f5b09f")),"%s : %s %s → %s en %s" % [tag,caption.text,before,value.text,"vert" if better else "corail"])
-			check(value.position.is_equal_approx(at+Vector2(measured,19)) and is_equal_approx(value.size.x,152.0-measured) and value.size.y >= 23.0 and value.get_theme_font_size("font_size") == 16,"%s : nouvelle valeur après la flèche, jusqu'au bout de sa case" % tag)
-			check(measured+width(value,value.text,16) <= 152.0,"%s : %s tient dans sa case" % [tag,caption.text])
+			check(value.position.is_equal_approx(at+Vector2(measured,19)) and is_equal_approx(value.size.x,140.0-measured) and value.size.y >= 23.0 and value.get_theme_font_size("font_size") == 16,"%s : nouvelle valeur après la flèche, jusqu'au bout de sa case" % tag)
+			check(measured+width(value,value.text,16) <= 140.0,"%s : %s tient dans sa case" % [tag,caption.text])
 			if lower_better and better: note("interval_green")
 			if not lower_better and not better: note("coral")
 			shown.append("%s : %s → %s" % [caption.text,before,value.text])
