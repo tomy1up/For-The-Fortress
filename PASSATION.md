@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 11 décembre 2026 — Codex
 
-**11 décembre — Points à placer sur le bouton Talents de campagne.** Maquette v0.321 avec le pictogramme du lot 5B. Douze paires, dix ouvertures clavier, 73 963 contrôles Godot et 17 Python. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
+**11 décembre — XP gagnée dans le bilan de campagne.** Maquette v0.322 avec le pictogramme à 16 px. Douze paires, 1 055 contrôles Godot et 17 Python. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
+
+**11 décembre — Points à placer sur le bouton Talents de campagne.** Maquette v0.321 avec le pictogramme du lot 5B. Douze paires, dix ouvertures clavier, 73 963 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
 
 **11 décembre — Pictogrammes du Cor d’alarme dans le bandeau.** Maquette v0.321 des deux phases avec les icônes du lot 5B. Huit paires de captures, 5 271 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
 
@@ -14,13 +16,13 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **10 décembre — Statuts cumulés dans la fiche des attaquants.** Maquette v0.320 des capacités, protections et effets temporaires. 20 captures, deux factions. Deux suites ciblées OK, 4 494 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
 
-**10 décembre — Horaires par entrée dans la prévision.** Maquette v0.320 des apparitions au survol d’une entrée. 174 apparitions contrôlées et 40 comparaisons avant/après. Deux suites ciblées OK, 404 031 contrôles Godot. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+**10 décembre — Horaires par entrée dans la prévision.** Maquette v0.320 des apparitions au survol d’une entrée. 174 apparitions contrôlées et 40 comparaisons avant/après. Deux suites ciblées OK, 404 031 contrôles Godot. Acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
 
-**10 décembre — Noms des défenseurs dans les offres.** Maquette v0.320 à 15 px, sur une ligne pour les sept noms concernés. Quatorze captures et 3 638 mesures vérifiées. Suite des offres OK, 38 919 contrôles Godot. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
+**10 décembre — Noms des défenseurs dans les offres.** Maquette v0.320 à 15 px, sur une ligne pour les sept noms concernés. Quatorze captures et 3 638 mesures vérifiées. Suite des offres OK, 38 919 contrôles Godot. Acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
 
-**10 décembre — Sceau des anciens à côté du boss.** Maquette v0.320 du rappel compact qui conserve « Scellé ». 280 en-têtes et huit captures contrôlés. Deux suites ciblées OK, 12 445 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
+**10 décembre — Sceau des anciens à côté du boss.** Maquette v0.320 du rappel compact qui conserve « Scellé ». 280 en-têtes et huit captures contrôlés. Deux suites ciblées OK, 12 445 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
 
-**10 décembre — Sceau des anciens dans le détail de l’offre.** Maquette v0.320 des rappels et de l’affixe de biome, seize captures et huit choix vérifiés. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+**10 décembre — Sceau des anciens dans le détail de l’offre.** Maquette v0.320 des rappels et de l’affixe de biome, seize captures et huit choix vérifiés. Acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 
 **5 décembre — Hiver éternel dans le détail de l’offre.** Maquette v0.300 des distances et du cumul, huit captures et 28 distances vérifiées. Acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
 

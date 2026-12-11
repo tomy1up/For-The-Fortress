@@ -1,6 +1,6 @@
 # Points à placer sur le bouton Talents
 
-Maquette contrôlée sur la v0.321 et proposée au porteur le 11 décembre 2026.
+Maquette contrôlée sur la v0.321 et acceptée pour le prototype par le porteur le 11 décembre 2026. À intégrer.
 
 ![Comparatif du bouton Talents en quatre états](essais/bouton_talents_v0321/Points_sur_bouton_talents.png)
 

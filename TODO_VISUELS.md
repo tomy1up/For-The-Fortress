@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Points à placer sur le bouton Talents de campagne** — Maquette v0.321 avec le pictogramme à 16 px et une pastille sur l’action concernée. Livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
+- [x] **XP gagnée dans le bilan de campagne** — Maquette v0.322 du gain et de la progression, livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
+
+- [x] **Points à placer sur le bouton Talents de campagne** — Maquette v0.321 avec le pictogramme à 16 px et une pastille sur l’action concernée. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
 
 - [x] **Pictogrammes du Cor d’alarme dans le bandeau** — Maquette v0.321 de l’annonce et de l’impulsion, acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
 
@@ -18,13 +20,13 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Statuts cumulés dans la fiche des attaquants** — Maquette v0.320 des protections et capacités affichées avec leurs pictogrammes. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
 
-- [x] **Horaires par entrée dans la prévision** — Maquette v0.320 des repères d’apparition au survol d’une puce ou d’une entrée du plateau. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+- [x] **Horaires par entrée dans la prévision** — Maquette v0.320 des repères d’apparition au survol d’une puce ou d’une entrée du plateau. Acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
 
-- [x] **Noms des défenseurs dans le détail des offres** — Maquette v0.320 des sept noms longs sur une ligne, acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
+- [x] **Noms des défenseurs dans le détail des offres** — Maquette v0.320 des sept noms longs sur une ligne, acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
 
-- [x] **Sceau des anciens dans le détail de l’offre** — Maquette v0.320 acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+- [x] **Sceau des anciens dans le détail de l’offre** — Maquette v0.320 acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 
-- [x] **Sceau des anciens près du panneau du boss** — Maquette v0.320 du rappel compact, acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
+- [x] **Sceau des anciens près du panneau du boss** — Maquette v0.320 du rappel compact, acceptée pour le prototype par le porteur le 10 décembre et branchée en v0.322. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
 
 - [x] **Hiver éternel dans le détail de l’offre** — Maquette v0.300 acceptée le 9 décembre et branchée en v0.320. [Comparatif](design/Visuels_Hiver_Fiche_Offre_v0300.md)
 

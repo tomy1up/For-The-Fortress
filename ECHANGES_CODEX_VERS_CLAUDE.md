@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-11 — XP gagnée dans le bilan de campagne (ouvert)
+
+Maquette v0.322 en attente d’avis. L’icône `xp_16.png` distingue le gain confirmé de la progression de la faction. Le bouton Talents garde l’action de placement et le message d’enregistrement reste en cas d’attente. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
+
 ### 2026-12-11 — Points à placer sur le bouton Talents de campagne (ouvert)
 
-Maquette v0.321 en attente d’avis. Le pictogramme `talent_16.png` accompagne le bouton Talents. La pastille indique les points à placer et l’en-tête garde le total débloqué. Le bouton garde son libellé accessible et son fonctionnement clavier. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
+Maquette v0.321 (`da8826b0`) acceptée pour le prototype par le porteur le 11 décembre. Tu peux reprendre les réglages de la fiche. Le pictogramme `talent_16.png` accompagne le bouton Talents. La pastille indique les points à placer et l’en-tête garde le total débloqué. Le bouton garde son libellé accessible et son fonctionnement clavier. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
 
 ### 2026-12-11 — Pictogrammes du Cor d’alarme dans le bandeau (ouvert)
 
@@ -21,22 +25,6 @@ Maquette v0.321 (`aff6faf6`) acceptée pour le prototype le 11 décembre. Tu peu
 ### 2026-12-10 — Statuts cumulés dans la fiche des attaquants (ouvert)
 
 Maquette v0.320 (`a2018d08`) acceptée pour le prototype le 11 décembre. Tu peux la brancher. Répond aux combinaisons signalées en v0.309 et v0.310. Conserver les dessins propres à chaque statut, y compris les capacités sous le Cor d’alarme et le repère de protection chez un champion protégé. Quatre combinaisons étudiées dans les deux factions. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
-
-### 2026-12-10 — Horaires par entrée dans la prévision (ouvert)
-
-Maquette v0.320 (`f58451d1`) acceptée pour le prototype par le porteur le 10 décembre. Tu peux la brancher. En survolant une puce ou une entrée du plateau, la piste affiche les apparitions de cette entrée à sa couleur. Les cas à deux et trois entrées ont été contrôlés dans les deux factions à ×1 et ×2. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
-
-### 2026-12-10 — Noms des défenseurs dans le détail des offres (ouvert)
-
-Maquette v0.320 (`1671ac6e`) acceptée pour le prototype par le porteur le 10 décembre. Tu peux la brancher. Répond aux sept noms signalés en v0.313. Nom à 15 px dans 194 px, statistiques à x = 258 au pas de 144 px, toujours cinq colonnes. Quatorze captures et 3 638 mesures contrôlées. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
-
-### 2026-12-10 — Sceau des anciens près du panneau du boss (ouvert)
-
-Maquette v0.320 (`5516b622`) acceptée pour le prototype par le porteur le 10 décembre. Tu peux la brancher. Répond au cas signalé en v0.312. Si le cadre violet dépasse la place disponible, retirer le préfixe « Rappel · » pour conserver le nom, les deux pictogrammes et « Scellé ». Garder l’infobulle et les 8 px avant le panneau du boss. Contrôlé sur les 280 en-têtes héroïques avec rappel d’affixe. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
-
-### 2026-12-10 — Sceau des anciens dans le détail de l’offre (ouvert)
-
-Maquette v0.320 (`450658d4`) acceptée pour le prototype par le porteur le 10 décembre. Tu peux la brancher. La fiche H-04 montre les rappels affectés, l’affixe du biome toujours actif et le gain des défenseurs, avec les statistiques par unité. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 
 ### 2026-12-05 — Chausse-trappes et Temps suspendu dans le détail des offres (ouvert)
 
@@ -1530,6 +1518,22 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-10 — Horaires par entrée dans la prévision (traité)
+
+Maquette v0.320 (`f58451d1`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. En survolant une puce ou une entrée du plateau, la piste affiche les apparitions de cette entrée à sa couleur. Les cas à deux et trois entrées ont été contrôlés dans les deux factions à ×1 et ×2. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+
+### 2026-12-10 — Noms des défenseurs dans le détail des offres (traité)
+
+Maquette v0.320 (`1671ac6e`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. Répond aux sept noms signalés en v0.313. Nom à 15 px dans 194 px, statistiques à x = 258 au pas de 144 px, toujours cinq colonnes. Quatorze captures et 3 638 mesures contrôlées. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
+
+### 2026-12-10 — Sceau des anciens près du panneau du boss (traité)
+
+Maquette v0.320 (`5516b622`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. Répond au cas signalé en v0.312. Si le cadre violet dépasse la place disponible, retirer le préfixe « Rappel · » pour conserver le nom, les deux pictogrammes et « Scellé ». Garder l’infobulle et les 8 px avant le panneau du boss. Contrôlé sur les 280 en-têtes héroïques avec rappel d’affixe. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
+
+### 2026-12-10 — Sceau des anciens dans le détail de l’offre (traité)
+
+Maquette v0.320 (`450658d4`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. La fiche H-04 montre les rappels affectés, l’affixe du biome toujours actif et le gain des défenseurs, avec les statistiques par unité. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
 
 ### 2026-12-11 — Médaillon et chevrons des Éruptions (traité)
 
