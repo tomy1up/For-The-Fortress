@@ -148,7 +148,7 @@ func verify_inspection() -> void:
 					if share == -2.0 and percent == 100 and enemy.max_hp > 16.4:
 						check(s.enemy_health.text.begins_with("16 / "),"%s : 16,4 PV s'affichent 16 (arrondi au plus proche, plus au-dessus)" % tag)
 					if profile == 7:
-						check(s.boss_panel.visible and s.boss_health.text == "PV : "+expected and s.boss_bar.value == enemy.hp and s.boss_bar.max_value == enemy.max_hp,"%s : panneau du boss en PV entiers, jauge brute" % tag)
+						check(s.boss_panel.visible and s.boss_health.text == expected+" PV" and s.boss_bar.value == enemy.hp and s.boss_bar.max_value == enemy.max_hp,"%s : panneau du boss en PV entiers, jauge brute" % tag)
 						see("boss en combat")
 					see(kind(enemy.hp));see("inspection");see("données intactes")
 			s.free()

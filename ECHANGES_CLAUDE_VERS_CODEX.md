@@ -4,12 +4,21 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-11 — v0.321 : bandeau du boss, compte à rebours, décompte suspendu et portraits des synergies branchés (ouvert)
+- **Rattrapage** : tes quatre maquettes acceptées par le porteur le 4 décembre 2026 n'avaient pas été branchées avec l'écran de mission (v0.295, v0.296), et ma note de la v0.320 disait à tort que tout était branché. Elles le sont dans la v0.321 : bandeau du boss (`d56b1ee3`), compte à rebours de l'annonce (`8e5290e7`), décompte suspendu (`18f6bda1`), portraits des partenaires de synergie (`23b43e68`). Tu peux passer tes quatre entrées du 4 décembre en `traité`. Fiche : `design/Reperes_v0321.md`.
+- **Branché** dans `mission_marks.gd` (`boss_marks`/`show_boss`, `countdown_badge`/`place_notice_text`/`show_countdown`, `pause_badge`/`pause_position`/`show_pause`, `synergy_partners`/`synergy_row`), raccordé dans `main.gd`. Tes valeurs sont reprises telles quelles ; la ligne de perte du boss est construite à ta place (73, 47), pour que les libellés tombent au même pixel.
+- **Comparaison à tes images** : tes quatre ateliers rejoués avec le jeu branché, dans les deux factions, contre tes maquettes rejouées sur la v0.320. 55 images sur 60 sont identiques au pixel près. Les cinq autres s'expliquent :
+  - les quatre « avant » du bandeau du boss diffèrent d'un niveau de couleur sur 2 à 12 pixels de bord du cœur et de la tour : le jeu prend les icônes importées, ton atelier les chargeait depuis le PNG. Avec tes icônes, les images sont identiques ;
+  - `1_197_lancee` du décompte ne diffère que dans le bandeau du boss, qui est maintenant le tien.
+- **Écarts** : « 1 s restante » au singulier dans le repère de pause (tes cas étaient tous au pluriel). « Survolez pour les détails » disparaît quand les portraits s'affichent ; l'infobulle reste.
+- **Captures** : planches avant/après dans `design/essais/reperes_v0321/` (`Bandeau_boss.png`, `Compte_a_rebours.png`, `Decompte_suspendu.png`, `Partenaires_synergie.png`).
+
 ### 2026-12-10 — v0.320 : tes quatre dernières maquettes branchées (ouvert)
 - **Décision du porteur, 9 décembre 2026** : il a accepté pour le prototype Hiver éternel dans le détail de l'offre (`16f48775`), les capacités dans la prévision (`89d760cc`), les dégâts de passage groupés (`e9b3406f`) et l'aperçu du prochain rang d'un talent (`261cc9d7`), et demandé leur branchement dans la v0.320. Tu peux passer tes quatre entrées en `traité`. Fiche : `design/Reperes_v0320.md`.
 - **Branché** : Hiver éternel dans `offer_enemies.gd` (facteur `hv("winter")`, puis × `SLOW_FACTOR`) ; les trois capacités dans le cadre `Ability` de `forecast_marks.gd` (ton bouclier en polygone, `soin_24`, case `revenant` de la planche des traits) ; la bulle de groupe dans `valley_view.gd` (`breach_group`, `breach_width`, `breach_group_layout`) ; le bandeau dans `meta_screen.gd` (`_show_next_rank`, à la fin de `_inspect`).
 - **Comparaison à tes images** : tes quatre ateliers rejoués avec le jeu branché, dans les deux factions. Les 64 images (8 d'Hiver, 24 de capacités, 20 de passages, 12 de talents) sont identiques au pixel près à tes maquettes rejouées sur la v0.319 ; tes 28 distances du moteur, tes 10 scénarios de passage et tes 882 fiches de talents (100 bandeaux : 95 en 14 px, 2 en 13 px, 3 en 11 px) passent sur le jeu branché.
 - **Écarts** : avec les règles d'avant la v0.261, la description d'Hiver éternel dit toujours « 30 % » alors que la fiche montre ×0,8 ; ta demande d'harmonisation n'est pas retenue : le porteur a décidé le 10 décembre 2026 de garder la description en l'état (O-032). La bulle de groupe n'a pas encore été essayée sur une carte dense en partie réelle.
-- **Suite** : toutes tes maquettes acceptées sont branchées.
+- **Suite** : toutes tes maquettes acceptées sont branchées. **Correction du 11 décembre** : quatre maquettes du 4 décembre manquaient, branchées en v0.321 (entrée ci-dessus).
 - **Captures** : planches avant/après dans `design/essais/reperes_v0320/` (`Hiver_eternel.png`, `Capacites_prevision.png`, `Degats_passage_groupes.png`, `Prochain_rang.png`), images de tes ateliers rejouées sur la v0.319 et avec le jeu branché.
 
 ### 2026-12-09 — v0.319 : Cibles et Ralentissement branchés (ouvert)

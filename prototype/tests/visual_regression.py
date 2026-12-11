@@ -3,7 +3,10 @@
 Les images de référence sont des vignettes 320 x 200 dans design/essais/captures_reference/. Elles se créent avec --update et doivent être regardées avant d'être
 acceptées : le test ne dit pas qu'une image est belle, seulement qu'elle n'a pas changé sans qu'on le sache.
 
-Usage (écran de droite, sans fenêtre minimisée) :
+Les captures tournent sur un bureau Windows caché (hidden_desktop.py) : aucune fenêtre du jeu n'apparaît ni ne prend le clavier ou la souris.
+--visible les ouvre à l'écran de droite, sans fenêtre minimisée.
+
+Usage :
     python prototype/tests/visual_regression.py                     # tout comparer
     python prototype/tests/visual_regression.py --only unit46_pose  # une capture
     python prototype/tests/visual_regression.py --update            # créer ou remplacer les références
@@ -19,6 +22,9 @@ import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageStat
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hidden_desktop  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "prototype"
@@ -200,7 +206,11 @@ def main():
     parser.add_argument("--types", default="0-47", help="types de défenseurs, ex. 0-47 ou 3,21,46")
     parser.add_argument("--group", action="append", choices=GROUPS, help="groupe de scénarios (répétable) ; tous par défaut")
     parser.add_argument("--exe", help="jeu exporté à contrôler à la place des sources (For_the_Fortress.exe) : détecte les écarts propres à l'export")
+    parser.add_argument("--visible", action="store_true", help="ouvrir les fenêtres du jeu à l'écran ; sinon tout tourne sur un bureau Windows caché")
     arguments = parser.parse_args()
+    if not arguments.visible and not hidden_desktop.on_hidden_desktop():
+        # Les captures ouvrent de vraies fenêtres qui prendraient le clavier et la souris du joueur : bureau caché par défaut.
+        raise SystemExit(hidden_desktop.run([sys.executable, str(Path(__file__).resolve()), *sys.argv[1:]]))
     global EXECUTABLE
     EXECUTABLE = arguments.exe
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

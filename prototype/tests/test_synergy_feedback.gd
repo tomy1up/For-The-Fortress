@@ -58,7 +58,7 @@ func run_checks() -> void:
 		check(scene.hint_label.text == ("Partenaire à recruter · Arbalétrier nain ou Mage humain" if faction == 0 else "Partenaire à recruter · Sapeur gobelin ou Chaman orc"),"Partenaires à recruter nommés avant toute association (%s)" % scene.hint_label.text)
 		check(scene.hint_label.tooltip_text.contains("Inactive") and scene.hint_label.tooltip_text.contains("Partenaire à 5 cases au plus.") and scene.hint_label.tooltip_text.contains("un maillon marque les cases libres"),"Règle de distance expliquée, cases montrées sur le plateau")
 		scene.selected = 1; scene._buy(1); scene.selected = 0; scene._update_interface()
-		check(scene.hint_label.text == ("Partenaire à recruter · Mage humain" if faction == 0 else "Partenaire à recruter · Chaman orc"),"Le partenaire restant est nommé, sans code (%s)" % scene.hint_label.text)
+		check(scene.synergy_row != null and scene.synergy_row.get_child(-1) is Label and scene.synergy_row.get_child(-1).text == ("Partenaire à recruter · Mage humain" if faction == 0 else "Partenaire à recruter · Chaman orc"),"Le partenaire restant est nommé, sans code, après le portrait du partenaire actif (v0.321)")
 		check(scene.hint_label.tooltip_text.contains("Active avec") and not scene.hint_label.tooltip_text.contains("E2"),"Famille du partenaire actif, sans numéro d'emplacement")
 		check(scene.hint_label.tooltip_text.contains("+8 % aux dégâts directs" if faction == 0 else "+8 % aux dégâts des rebonds"),"Gain propre au défenseur sélectionné")
 		if faction == 1:

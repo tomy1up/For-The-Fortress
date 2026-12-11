@@ -252,7 +252,7 @@ func verify_mission(number: int, faction: int, aux: int, heroic: bool) -> void:
 	verify_layout(s,tag+", entre deux vagues");verify_words(s,tag+", entre deux vagues")
 	print("MOTS %s : %d" % [tag,words(texts(s))])
 	s.countdown_remaining = 4.0;s._update_interface()
-	check(s.wave_notice.visible and s.wave_notice_title.text == "VAGUE 2 DANS 4 S" and s.wave_notice_detail.text.is_empty(),"%s : avertissement au titre seul" % tag)
+	check(s.wave_notice.visible and s.wave_notice_title.text == "VAGUE 2 / 10" and s.countdown_badge.get_child(0).text == "4 s" and s.wave_notice_detail.text.is_empty(),"%s : avertissement au titre seul" % tag)
 	for label in s.map_view.entry_label_layouts(): check(not s.wave_notice.get_global_rect().intersects(label.area),"%s : l'avertissement ne recouvre pas %s" % [tag,str(label.number)])
 	s._start();s.wave_notice_remaining = 0.0;s.model.advance(6.0);s._update_interface()
 	check(s.model.wave == 2 and s.guidance_label.text.is_empty() and not s.enemy_prompt.visible and s.hint_label.text != "Les tirs sont automatiques. Vous pouvez inspecter les unités et changer la vitesse.","%s : aucune consigne à la deuxième vague" % tag)

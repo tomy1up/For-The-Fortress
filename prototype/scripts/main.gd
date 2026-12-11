@@ -351,6 +351,11 @@ var boss_bar: ProgressBar
 var boss_threat: Label
 var boss_portrait: TextureRect
 var boss_styles: Array[StyleBoxFlat] = [] # arrivée ordinaire, arrivée fatale (v0.280, habillage de Codex validé)
+var boss_marks: Dictionary = {} # cœur, tour et badge « Défaite » du bandeau (v0.321)
+var countdown_badge: Panel # secondes restantes dans l'annonce de vague (v0.321)
+var pause_badges: Array[Panel] = [null,null] # décompte suspendu : spécialisation, bonus (v0.321)
+var synergy_row: Control # partenaires de synergie sous le plateau (v0.321)
+var synergy_row_key: String = ""
 var keyboard_focus_context: String = ""
 var syncing_keyboard_focus: bool = false
 
@@ -604,7 +609,7 @@ func _ready() -> void:
 			if "--capture-countdown-final" in OS.get_cmdline_user_args(): model.wave = 9;model.spawn_schedule = Model.Campaign.schedule(9)
 			model.phase = "finished";autoplay_started = true;countdown_wave = model.wave;countdown_remaining = 3.2
 			_update_interface()
-			print("COUNTDOWN_NOTICE_SNAPSHOT=",JSON.stringify({"visible":wave_notice.visible,"wave":model.wave,"title":wave_notice_title.text,"detail":wave_notice_detail.text,"remaining":countdown_remaining,"active":model.active}))
+			print("COUNTDOWN_NOTICE_SNAPSHOT=",JSON.stringify({"visible":wave_notice.visible,"wave":model.wave,"title":wave_notice_title.text,"detail":wave_notice_detail.text,"seconds":countdown_badge.get_child(0).text if countdown_badge.visible else "","remaining":countdown_remaining,"active":model.active}))
 		if capture_state == "breach":
 			model.reset()
 			model.select_faction(capture_faction)
@@ -1332,6 +1337,7 @@ func _build_interface() -> void:
 		frame_style.set_border_width_all(1);frame_style.set_corner_radius_all(5)
 		wave_notice_styles.append(frame_style)
 	wave_notice_icon = _picture(wave_notice_frame,Rect2(6,6,24,24))
+	countdown_badge = MissionMarks.countdown_badge(wave_notice)
 	wave_notice.visible = false
 	faction_label = _label(screen, "CHOIX DE FACTION", Vector2(898, 33), Vector2(350, 25), 13, Color("cdb47e"))
 	loadout_label = _label(screen,"",Vector2(948,64),Vector2(300,26),12,Color("b6c3b7"))
@@ -1478,7 +1484,9 @@ func _build_boss_status(screen: Control) -> void:
 		boss_bar.add_theme_stylebox_override(key,style)
 	boss_panel.add_child(boss_bar)
 	boss_bar.size = Vector2(397,8)
-	boss_threat = _label(boss_panel,"",Vector2(51,48),Vector2(397,18),13,Color("e0dbbf"))
+	# Perte de la forteresse à droite de la tour (v0.321) : libellé construit à sa place, comme dans la maquette (hauteur prise avant la police).
+	boss_threat = _label(boss_panel,"",MissionMarks.BOSS_THREAT_RECT.position,MissionMarks.BOSS_THREAT_RECT.size,13,MissionMarks.BOSS_THREAT_INKS[0])
+	boss_marks = MissionMarks.boss_marks(boss_panel,boss_health,boss_threat) # v0.321 : PV et perte replacés à côté de leur pictogramme
 	boss_panel.visible = false
 
 const VETERAN_TYPES: Array[int] = [40,45]
@@ -1518,14 +1526,14 @@ func _update_boss_status() -> void:
 		if enemy.type != 7 or enemy.hp <= 0.0: continue
 		boss_panel.visible = true
 		boss_name.text = "BOSS · " + Model.Enemies.for_profile(enemy.type,model.faction).name
-		boss_health.text = _enemy_health_text(enemy)
 		boss_bar.max_value = enemy.max_hp
 		boss_bar.value = enemy.hp
 		var fatal: bool = enemy.fortress_damage >= model.fortress_hp
 		boss_portrait.texture = _forecast_portrait(7)
 		boss_panel.add_theme_stylebox_override("panel",boss_styles[int(fatal)])
-		boss_threat.text = "S’il atteint la forteresse, elle perd %d PV%s" % [enemy.fortress_damage," · Défaite" if fatal else ""]
-		boss_threat.add_theme_color_override("font_color",Color("ed9989") if fatal else Color("e0dbbf"))
+		# Bandeau du boss (v0.321, maquette d56b1ee3 de Codex acceptée par le porteur le 4 décembre 2026) : cœur et PV entiers, tour et perte de la forteresse,
+		# badge « Défaite » seulement si l'arrivée est fatale.
+		MissionMarks.show_boss(boss_marks,boss_health,boss_threat,_enemy_health_value(enemy),int(enemy.fortress_damage),fatal)
 		return
 
 ## Groupes affichés au plus : la campagne en compte cinq au maximum (contrôle de Codex sur les 8 000 prévisions) ; quatre lignes cachaient le cinquième avant la v0.280.
@@ -2253,6 +2261,40 @@ func _refresh_mission_totals() -> void:
 		if shown: mission_totals = MissionMarks.mission_totals(hint_label,MissionMarks.totals(model))
 	if shown: hint_label.text = ""
 
+## Partenaires de synergie sous le plateau (v0.321, maquette 23b43e68 de Codex acceptée par le porteur le 4 décembre 2026) : pour le défenseur sélectionné,
+## hors fenêtres, aperçu d'amélioration et fin de mission, un portrait par partenaire réellement lié remplace le texte de la ligne d'aide ; le partenaire
+## encore à recruter reste écrit à la suite, et l'infobulle des synergies reste sur la ligne. Reconstruits quand un partenaire ou le texte change.
+func _refresh_synergy_row() -> void:
+	var partners: Dictionary = {}
+	if selected >= 0 and not model.defenders[selected].is_empty() and pending_slot < 0 and not overview_open and map_view.upgrade_preview.is_empty() and model.phase not in ["victory","defeat"]:
+		partners = MissionMarks.synergy_partners(model,selected)
+	var detail: String = hint_label.text if not partners.is_empty() and not MapView.missing_proximity(model,selected).is_empty() else ""
+	var parts: Array = []
+	for partner in partners: parts.append([partner,model.defenders[partner].type,partners[partner]])
+	var key: String = "" if partners.is_empty() else str([parts,detail])
+	if key != synergy_row_key:
+		if synergy_row != null:
+			hint_label.remove_child(synergy_row)
+			synergy_row.queue_free()
+			synergy_row = null
+		synergy_row_key = key
+		if not key.is_empty(): synergy_row = MissionMarks.synergy_row(hint_label,model,partners,detail)
+	if synergy_row != null: hint_label.text = ""
+
+## Décompte suspendu entre deux vagues (v0.321, maquette 18f6bda1 de Codex acceptée par le porteur le 4 décembre 2026) : dans la fenêtre de spécialisation
+## ou dans les bonus (liste et détail), tant que le délai avant la vague suivante est en pause. Le choix obligatoire d'un bonus n'est pas concerné.
+func _update_pause_badges() -> void:
+	var paused: bool = model.phase == "finished" and countdown_remaining > 0.0 and _countdown_paused()
+	var hosts: Array[bool] = [pending_slot >= 0,pending_slot < 0 and overview_open]
+	for index in range(pause_badges.size()):
+		var badge: Panel = pause_badges[index]
+		if badge == null: continue # fenêtre pas encore construite
+		if not (paused and hosts[index]):
+			badge.hide()
+			continue
+		if index == 1: badge.position = MissionMarks.pause_position(bonus_close)
+		MissionMarks.show_pause(badge,model.wave+1,ceili(countdown_remaining))
+
 func _refresh_loadout_label() -> void:
 	var key: String = JSON.stringify([model.faction,model.meta_ranks])
 	if key != loadout_key:
@@ -2889,6 +2931,7 @@ func _build_specialisation_selector(screen: Control) -> void:
 	specialisation_numbers_button = _button(panel,"Voir les chiffres",Rect2(18,568,362,28),_toggle_specialisation_numbers)
 	specialisation_numbers_button.add_theme_font_size_override("font_size",14)
 	specialisation_cancel = _button(panel, "Annuler · Échap", Rect2(117, 604, 164, 32), _cancel_specialisation)
+	pause_badges[0] = MissionMarks.pause_badge(panel,false) # décompte suspendu (v0.321)
 
 func _upgrade() -> void:
 	if choosing_faction or overview_open or pending_slot >= 0 or selected < 0 or model.defenders[selected].is_empty():
@@ -3227,13 +3270,11 @@ func _announce_wave() -> void:
 	wave_notice.add_theme_stylebox_override("panel",style)
 
 ## Annonce sur une seule ligne (v0.291 : l'effectif se lit dans la prévision) : le titre, et le nom du boss à sa droite pour la dernière vague. Le bandeau, plus bas, ne recouvre plus les
-## étiquettes d'entrée.
-func _set_notice_text(title: String, finale: bool) -> void:
+## étiquettes d'entrée. Pendant le compte à rebours (v0.321), titre et boss centrés sur la hauteur du bandeau, arrêtés avant le cartouche des secondes.
+func _set_notice_text(title: String, finale: bool, countdown: bool = false) -> void:
 	wave_notice_title.text = title
 	wave_notice_detail.text = "Boss : "+Model.Enemies.for_profile(7,model.faction).name if finale else ""
-	var width: float = wave_notice_title.get_theme_font("font").get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x
-	wave_notice_detail.position.x = wave_notice_title.position.x+width+16.0
-	wave_notice_detail.size.x = wave_notice.size.x-14.0-wave_notice_detail.position.x
+	MissionMarks.place_notice_text(wave_notice,wave_notice_title,wave_notice_detail,countdown)
 
 func _update_wave_notice() -> void:
 	var permitted: bool = not choosing_faction and not meta_menu.visible and not overview_open and not summary_open and pending_slot < 0
@@ -3243,8 +3284,11 @@ func _update_wave_notice() -> void:
 		var warning_style: StyleBoxFlat = wave_notice.get_theme_stylebox("panel")
 		if warning_style.border_color != Color("b99b59"):
 			warning_style = warning_style.duplicate();warning_style.border_color = Color("b99b59");wave_notice.add_theme_stylebox_override("panel",warning_style)
-		_set_notice_text("FINALE DANS %d S" % ceili(countdown_remaining) if model.wave == 9 else "VAGUE %d DANS %d S" % [model.wave+1,ceili(countdown_remaining)],model.wave == 9)
+		# Compte à rebours (v0.321, maquette 8e5290e7 de Codex acceptée par le porteur le 4 décembre 2026) : la vague à gauche, les secondes à droite.
+		_set_notice_text("VAGUE FINALE" if model.wave == 9 else "VAGUE %d / 10" % (model.wave+1),model.wave == 9,true)
+		MissionMarks.show_countdown(countdown_badge,ceili(countdown_remaining))
 		return
+	countdown_badge.hide()
 	wave_notice.visible = permitted and wave_notice_remaining > 0.0 and wave_notice_wave == model.wave and model.active
 	var age: float = WAVE_NOTICE_SECONDS-wave_notice_remaining
 	wave_notice.modulate.a = clampf(minf(age/0.12,wave_notice_remaining/0.4),0.0,1.0)
@@ -3699,10 +3743,12 @@ func _update_interface() -> void:
 	_refresh_mission_totals()
 	_refresh_purchase_preview()
 	_refresh_upgrade_preview()
+	_refresh_synergy_row()
 	_update_enemy_inspector()
 	_update_wave_forecast()
 	_update_boss_status()
 	_update_wave_notice()
+	_update_pause_badges()
 	map_view.top_notice_visible = wave_notice.visible # Le bandeau d'affixe partage la bande du haut avec l'annonce de vague (v0.241).
 	_sync_keyboard_focus()
 
@@ -3885,6 +3931,7 @@ func _build_bonus_selector(screen: Control) -> void:
 	bonus_reroll_mark = ChoiceMarks.RerollMark.new();bonus_reroll.add_child(bonus_reroll_mark)
 	bonus_steps = ChoiceMarks.ChoiceSteps.new();panel.add_child(bonus_steps)
 	bonus_card_focus = ChoiceMarks.CardFocus.new();panel.add_child(bonus_card_focus)
+	pause_badges[1] = MissionMarks.pause_badge(panel,true) # décompte suspendu (v0.321)
 	if not get_viewport().gui_focus_changed.is_connected(_bonus_focus_changed): get_viewport().gui_focus_changed.connect(_bonus_focus_changed)
 
 func _show_bonuses() -> void:
