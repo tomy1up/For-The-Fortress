@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 10 décembre 2026 — Codex
+## État au 11 décembre 2026 — Codex
 
-**10 décembre — Statuts cumulés dans la fiche des attaquants.** Maquette v0.320 des capacités, protections et effets temporaires. 20 captures, deux factions. Deux suites ciblées OK, 4 494 contrôles Godot et 17 Python. Attente de l’avis du porteur. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
+**11 décembre — Bulle des arrivées rapprochées.** Maquette v0.321 des pertes cumulées sur une fenêtre d’essai de 0,40 s de combat. 120 vagues balayées et huit comparaisons sur les missions 194 et 198. Deux suites ciblées OK, 20 646 contrôles Godot et 17 Python. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
+
+**10 décembre — Statuts cumulés dans la fiche des attaquants.** Maquette v0.320 des capacités, protections et effets temporaires. 20 captures, deux factions. Deux suites ciblées OK, 4 494 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
 
 **10 décembre — Horaires par entrée dans la prévision.** Maquette v0.320 des apparitions au survol d’une entrée. 174 apparitions contrôlées et 40 comparaisons avant/après. Deux suites ciblées OK, 404 031 contrôles Godot. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
 
@@ -158,13 +160,13 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **4 décembre — Totaux de fin de mission.** Maquette v0.295 du bandeau sous le plateau. 16 captures et 346 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Totaux_Fin_Mission.md)
 
-**4 décembre — Portraits des partenaires de synergie.** Maquette v0.295 sous le plateau, contrôlée dans les deux factions. 24 captures et 9 219 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Portraits_Synergies.md)
+**4 décembre — Portraits des partenaires de synergie.** Maquette v0.295 sous le plateau, contrôlée dans les deux factions. 24 captures et 9 219 contrôles de référence. Acceptée pour le prototype par le porteur, branchée en v0.321. [Comparatif](design/Visuels_Portraits_Synergies.md)
 
-**4 décembre — Décompte suspendu entre deux vagues.** Maquette v0.295 des fenêtres de spécialisation et de bonus acquis. 20 captures et 183 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
+**4 décembre — Décompte suspendu entre deux vagues.** Maquette v0.295 des fenêtres de spécialisation et de bonus acquis. 20 captures et 183 contrôles de référence. Acceptée pour le prototype par le porteur, branchée en v0.321. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
 
-**4 décembre — Compte à rebours de l’annonce de vague.** Maquette v0.295 avec cartouche de secondes à droite. 90 états et 78 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Decompte_Vague.md)
+**4 décembre — Compte à rebours de l’annonce de vague.** Maquette v0.295 avec cartouche de secondes à droite. 90 états et 78 contrôles de référence. Acceptée pour le prototype par le porteur, branchée en v0.321. [Comparatif](design/Visuels_Decompte_Vague.md)
 
-**4 décembre — Bandeau du boss.** Maquette v0.295 des PV, dégâts de passage et badge de défaite. Quatre essais en jeu et 250 contrôles ciblés réussis. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Bandeau_Boss.md)
+**4 décembre — Bandeau du boss.** Maquette v0.295 des PV, dégâts de passage et badge de défaite. Quatre essais en jeu et 250 contrôles ciblés réussis. Acceptée pour le prototype par le porteur, branchée en v0.321. [Comparatif](design/Visuels_Bandeau_Boss.md)
 
 **4 décembre — Prérequis visuel des talents.** Maquette v0.295 du repère sur le talent requis et sa flèche. 756 fiches et 303 contrôles de référence. Acceptée pour le prototype par le porteur, à brancher. [Comparatif](design/Visuels_Prerequis_Talents.md)
 

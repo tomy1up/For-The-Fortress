@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Statuts cumulés dans la fiche des attaquants** — Maquette v0.320 des protections et capacités affichées avec leurs pictogrammes. Livrée pour avis le 10 décembre. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
+- [x] **Bulle des arrivées rapprochées** — Maquette v0.321 des pertes sur une courte fenêtre. Livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
+
+- [x] **Statuts cumulés dans la fiche des attaquants** — Maquette v0.320 des protections et capacités affichées avec leurs pictogrammes. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
 
 - [x] **Horaires par entrée dans la prévision** — Maquette v0.320 des repères d’apparition au survol d’une puce ou d’une entrée du plateau. Acceptée pour le prototype par le porteur le 10 décembre, à brancher. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
 
@@ -162,13 +164,13 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Totaux de fin de mission** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. [Comparatif](design/Visuels_Totaux_Fin_Mission.md)
 
-- [x] **Portraits des partenaires de synergie** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. [Comparatif](design/Visuels_Portraits_Synergies.md)
+- [x] **Portraits des partenaires de synergie** — Maquette v0.295 acceptée pour le prototype le 4 décembre, branchée en v0.321. [Comparatif](design/Visuels_Portraits_Synergies.md)
 
-- [x] **Décompte suspendu entre deux vagues** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Repère de pause sur les fenêtres de spécialisation et de bonus. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
+- [x] **Décompte suspendu entre deux vagues** — Maquette v0.295 acceptée pour le prototype le 4 décembre, branchée en v0.321. Repère de pause sur les fenêtres de spécialisation et de bonus. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
 
-- [x] **Compte à rebours de l’annonce de vague** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Cartouche de secondes séparé du nom de la vague. [Comparatif](design/Visuels_Decompte_Vague.md)
+- [x] **Compte à rebours de l’annonce de vague** — Maquette v0.295 acceptée pour le prototype le 4 décembre, branchée en v0.321. Cartouche de secondes séparé du nom de la vague. [Comparatif](design/Visuels_Decompte_Vague.md)
 
-- [x] **Bandeau du boss** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Cœur, tour et badge de défaite conditionnel. [Comparatif](design/Visuels_Bandeau_Boss.md)
+- [x] **Bandeau du boss** — Maquette v0.295 acceptée pour le prototype le 4 décembre, branchée en v0.321. Cœur, tour et badge de défaite conditionnel. [Comparatif](design/Visuels_Bandeau_Boss.md)
 
 - [x] **Prérequis visuel des talents** — Maquette v0.295 acceptée pour le prototype le 4 décembre, à brancher. Repère sur le talent requis et sa flèche. [Comparatif](design/Visuels_Prerequis_Talents.md)
 

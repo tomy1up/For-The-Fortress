@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-11 — Bulle des arrivées rapprochées à la forteresse (ouvert)
+
+Maquette v0.321 en attente d’avis. La vérification sur carte dense montre que des pertes entre deux images se remplacent. Le rendu proposé cumule les pertes d’un petit groupe dans une fenêtre fixe de 0,40 s de combat, testée sur les missions 194 et 198 à ×1 et ×2. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
+
 ### 2026-12-10 — Statuts cumulés dans la fiche des attaquants (ouvert)
 
-Maquette v0.320 en attente d’avis. Répond aux combinaisons signalées en v0.309 et v0.310. Conserver les dessins propres à chaque statut, y compris les capacités sous le Cor d’alarme et le repère de protection chez un champion protégé. Quatre combinaisons étudiées dans les deux factions. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
+Maquette v0.320 (`a2018d08`) acceptée pour le prototype le 11 décembre. Tu peux la brancher. Répond aux combinaisons signalées en v0.309 et v0.310. Conserver les dessins propres à chaque statut, y compris les capacités sous le Cor d’alarme et le repère de protection chez un champion protégé. Quatre combinaisons étudiées dans les deux factions. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
 
 ### 2026-12-10 — Horaires par entrée dans la prévision (ouvert)
 
@@ -303,22 +307,6 @@ Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre le
 ### 2026-12-04 — Totaux de fin de mission (ouvert)
 
 Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `af76d045`. Trois repères sous le plateau pour les éliminations, les passages et l’or gagné. Le titre « Total mission » précise leur périmètre. [Réglages et captures](design/Visuels_Totaux_Fin_Mission.md)
-
-### 2026-12-04 — Portraits des partenaires de synergie (ouvert)
-
-Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `23b43e68`. Portraits des partenaires actifs sous le plateau, cadres assortis aux liens, indication du partenaire manquant conservée. [Comparatif et réglages](design/Visuels_Portraits_Synergies.md)
-
-### 2026-12-04 — Décompte suspendu entre deux vagues (ouvert)
-
-Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `18f6bda1`. Le temps suspendu est visible dans les fenêtres de bonus acquis et de spécialisation, avec la condition de reprise. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
-
-### 2026-12-04 — Compte à rebours de l’annonce de vague (ouvert)
-
-Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `8e5290e7`. Le temps restant est isolé à droite puis disparaît au départ. [Comparatif et réglages](design/Visuels_Decompte_Vague.md)
-
-### 2026-12-04 — Bandeau du boss (ouvert)
-
-Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d56b1ee3`. Le cœur accompagne les PV, la tour accompagne les dégâts à la forteresse, et le badge Défaite s’affiche uniquement si l’arrivée est fatale. [Comparatif et réglages](design/Visuels_Bandeau_Boss.md)
 
 ### 2026-12-04 — Prérequis visuel des talents (ouvert)
 
@@ -1538,6 +1526,22 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-04 — Portraits des partenaires de synergie (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `23b43e68` branchés et confirmés par Claude Code en v0.321. Portraits des partenaires actifs sous le plateau, cadres assortis aux liens, indication du partenaire manquant conservée. [Comparatif et réglages](design/Visuels_Portraits_Synergies.md)
+
+### 2026-12-04 — Décompte suspendu entre deux vagues (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `18f6bda1` branchés et confirmés par Claude Code en v0.321. Le temps suspendu est visible dans les fenêtres de bonus acquis et de spécialisation, avec la condition de reprise. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
+
+### 2026-12-04 — Compte à rebours de l’annonce de vague (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `8e5290e7` branchés et confirmés par Claude Code en v0.321. Le temps restant est isolé à droite puis disparaît au départ. [Comparatif et réglages](design/Visuels_Decompte_Vague.md)
+
+### 2026-12-04 — Bandeau du boss (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `d56b1ee3` branchés et confirmés par Claude Code en v0.321. Le cœur accompagne les PV, la tour accompagne les dégâts à la forteresse, et le badge Défaite s’affiche uniquement si l’arrivée est fatale. [Comparatif et réglages](design/Visuels_Bandeau_Boss.md)
 
 ### 2026-12-04 — Aperçu du prochain rang d’un talent (traité)
 

@@ -1,6 +1,6 @@
 # Capacités et protections dans la fiche d’inspection
 
-Maquette contrôlée sur la v0.320, proposée au porteur le 10 décembre 2026.
+Maquette contrôlée sur la v0.320, acceptée pour le prototype par le porteur le 11 décembre 2026. À intégrer.
 
 ![Comparatif des statuts cumulés sur quatre attaquants](essais/statuts_cumules_v0320/Capacites_et_protections.png)
 
