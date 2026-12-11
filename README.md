@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.321**. Cœur devant les PV du boss, tour devant la perte de la forteresse et badge « Défaite » si son arrivée est fatale, secondes du compte à rebours dans un cartouche à droite de l'annonce, repère du décompte suspendu dans la spécialisation et les bonus, portraits des partenaires de synergie sous le plateau ; règles inchangées. [Notes](design/essais/v0321_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.321).
+
 **Prototype v0.320**. Distance parcourue avec Hiver éternel dans le détail de l'offre, capacités de la Gardienne, de Gueule-de-Vase et du Revenant dans la prévision de vague, nombre d'arrivées en pictogramme dans la bulle des dégâts de passage et bandeau du prochain rang dans la fiche d'un talent ; règles inchangées. [Notes](design/essais/v0320_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.320).
 
 **Prototype v0.319**. Détail des offres : ennemis visés par Chasse aux colosses, Chasseurs de rapides, Briseurs de hordes et Tueur de géants dans les vagues restantes, durée du ralentissement au premier tir de Chausse-trappes et Temps suspendu et défenseurs dont le ralentissement s'allonge, avec les valeurs des règles du jeu ; règles inchangées. [Notes](design/essais/v0319_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.319).

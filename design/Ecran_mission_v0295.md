@@ -41,7 +41,7 @@ Images reprises de la branche de Codex sans retouche. Places, tailles et couleur
 
 ## Limites
 
-- **Bandeau du boss** : inchangé (« S'il atteint la forteresse, elle perd 20 PV · Défaite »), alors que l'inspection dit maintenant « −20 PV à la forteresse ». Hors des maquettes de ce lot.
+- **Bandeau du boss** : inchangé (« S'il atteint la forteresse, elle perd 20 PV · Défaite »), alors que l'inspection dit maintenant « −20 PV à la forteresse ». Hors des maquettes de ce lot. Repris en v0.321 d'après la maquette `d56b1ee3` (« Forteresse −20 PV si le boss passe », badge « Défaite ») : `design/Reperes_v0321.md`.
 - **Losanges** : 9,5 px de large, lisibles mais petits à taille de jeu.
 - **Détail d'un talent** : il utilise aussi les portraits cadrés, mais aucune capture ne le montre ; non regardé.
 

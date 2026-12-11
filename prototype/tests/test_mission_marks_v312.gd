@@ -288,7 +288,7 @@ func verify_totals(side: int) -> void:
 	var m: RefCounted = s.model
 	m.rng.seed = 42;m.rules_v232 = false;m.rules_v271 = false
 	check(m.buy(0,side*3) and m.buy(1,side*3+1) and s._select_slot(0),tag+" : deux recrues")
-	check(s.mission_totals == null and not s.hint_label.text.is_empty(),tag+" : préparation, ligne d'aide comme avant")
+	check(s.mission_totals == null and (not s.hint_label.text.is_empty() or s.synergy_row != null),tag+" : préparation, ligne d'aide comme avant (portraits des partenaires depuis la v0.321)")
 	for wave in range(1,11):
 		if wave >= 4 and m.defenders[2].is_empty(): m.buy(2,side*3+2)
 		if wave >= 5:

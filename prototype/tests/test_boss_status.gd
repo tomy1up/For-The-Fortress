@@ -1,5 +1,6 @@
 extends SceneTree
 const Main = preload("res://scripts/main.gd")
+const MissionMarks = preload("res://scripts/mission_marks.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 # Les nettoyages de nouvelle partie sont testés après une défaite simulée ; les verrous de parcours sont couverts séparément.
@@ -28,14 +29,14 @@ func run_checks() -> void:
 		var before: String = JSON.stringify([m.enemies,m.gold,m.fortress_hp,m.action_history,str(m.rng.state),m.elapsed])
 		scene._update_interface()
 		check(scene.boss_panel.visible and not scene.enemy_inspector.visible,"Jauge visible sans survol de l’ennemi")
-		check(scene.boss_name.text == "BOSS · " + Model.Enemies.for_profile(7,m.faction).name and scene.boss_health.text == "PV : 123 / 600","Nom et PV vivants lus dans le modèle, arrondis au plus proche (v0.303, PV entiers)")
+		check(scene.boss_name.text == "BOSS · " + Model.Enemies.for_profile(7,m.faction).name and scene.boss_health.text == "123 / 600 PV","Nom et PV vivants lus dans le modèle, arrondis au plus proche (v0.303, PV entiers ; cœur devant depuis la v0.321)")
 		check(scene.boss_bar.value == 123.125 and scene.boss_bar.max_value == 600 and scene.boss_bar.step == 0,"Jauge conservant la précision de la simulation")
-		check(scene.boss_threat.text.contains("elle perd 20 PV") and scene.boss_threat.text.ends_with("Défaite"),"Conséquence fatale explicite contre 20 PV")
+		check(scene.boss_threat.text == "Forteresse −20 PV si le boss passe" and scene.boss_marks.defeat.visible,"Conséquence fatale explicite contre 20 PV (badge « Défaite » depuis la v0.321)")
 		check(JSON.stringify([m.enemies,m.gold,m.fortress_hp,m.action_history,str(m.rng.state),m.elapsed]) == before,"Affichage sans mutation, délai, attaque ou tirage")
 		m.fortress_hp = 24; scene._update_interface()
-		check(not scene.boss_threat.text.contains("Défaite"),"Pas de fausse défaite annoncée contre 24 PV")
+		check(scene.boss_threat.text == "Forteresse −20 PV si le boss passe" and not scene.boss_marks.defeat.visible,"Pas de fausse défaite annoncée contre 24 PV")
 		boss.hp = 0.001; scene._update_interface()
-		check(scene.boss_health.text == "PV : 1 / 600" and scene.boss_bar.value == 0.001,"Pas d’affichage zéro pour un boss vivant")
+		check(scene.boss_health.text == "1 / 600 PV" and scene.boss_bar.value == 0.001,"Pas d’affichage zéro pour un boss vivant")
 		boss.hp = 0; scene._update_interface()
 		check(not scene.boss_panel.visible,"Mort : jauge retirée immédiatement")
 		boss.hp = 600; m.enemies.assign([boss]); scene._update_interface()
@@ -55,8 +56,8 @@ func run_checks() -> void:
 		var font: Font = scene.boss_name.get_theme_font("font")
 		var width := func(text: String, size: int) -> float: return font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
 		check(width.call("BOSS · "+Model.Enemies.for_profile(7,faction).name,18) <= scene.boss_health.position.x-scene.boss_name.position.x,"Nom du boss séparé de ses PV")
-		check(width.call("PV : 9999,99 / 9999,99",14) <= scene.boss_health.size.x and scene.boss_health.position.x+scene.boss_health.size.x <= scene.boss_panel.size.x,"PV du boss dans le panneau")
-		check(scene.boss_bar.position.x+scene.boss_bar.size.x <= scene.boss_panel.size.x and width.call("S’il atteint la forteresse, elle perd 20 PV · Défaite",13) <= scene.boss_threat.size.x,"Jauge et menace dans le panneau")
+		check(width.call("9999 / 9999 PV",MissionMarks.boss_value_size(font,"9999 / 9999 PV")) <= MissionMarks.BOSS_VALUE_MAX and scene.boss_health.position.x+scene.boss_health.size.x <= scene.boss_panel.size.x,"PV du boss dans le panneau")
+		check(scene.boss_bar.position.x+scene.boss_bar.size.x <= scene.boss_panel.size.x and width.call("Forteresse −999 PV si le boss passe",13) <= scene.boss_threat.size.x and scene.boss_threat.get_rect().end.x < scene.boss_marks.defeat.position.x,"Jauge, menace et badge dans le panneau")
 		# v0.273 : la ligne d'affixe reste entière pendant la vague du boss, sur les 200 missions et pour tous les rappels de l'Héroïque.
 		var room: float = scene.boss_panel.position.x-scene.affix_label.position.x-8
 		var seen: Dictionary = {}

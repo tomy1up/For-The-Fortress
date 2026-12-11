@@ -112,12 +112,12 @@ func verify_screen(faction: int) -> void:
 	check(scene.hint_label.tooltip_text.contains("Partenaire à 5 cases au plus.") and number.search(scene.hint_label.tooltip_text) == null,"Infobulle : règle de distance, aucun numéro")
 	var place: int = scene.map_view.open_synergy_slots()[0]
 	scene.model.buy(place,faction*3+1);scene._update_interface()
-	check(scene.hint_label.text == "Partenaire à recruter · "+str(Model.ROSTER[faction*3+2].name),"Le partenaire restant (%s)" % scene.hint_label.text)
+	check(scene.synergy_row != null and scene.hint_label.text.is_empty() and scene.synergy_row.get_child(-1) is Label and scene.synergy_row.get_child(-1).text == "Partenaire à recruter · "+str(Model.ROSTER[faction*3+2].name),"Le partenaire restant, après le portrait du partenaire actif (v0.321)")
 	check(scene.hint_label.tooltip_text.contains("Active avec") and number.search(scene.hint_label.tooltip_text) == null,"Infobulle : synergie active sans numéro")
 	var places: Array = scene.map_view.open_synergy_slots()
 	if not places.is_empty():
 		scene.model.buy(places[0],faction*3+2);scene._update_interface()
-		check(scene.hint_label.text.begins_with("Synergies actives : 2"),"Tout est formé : le nombre de synergies (%s)" % scene.hint_label.text)
+		check(scene.synergy_row != null and scene.synergy_row.get_child_count() == 3 and scene.synergy_row.get_child(-1) is Panel,"Tout est formé : un portrait par partenaire, plus rien à recruter (v0.321)")
 	var free_slot: int = -1
 	for slot in range(6): if scene.model.defenders[slot].is_empty(): free_slot = slot
 	check(number.search(scene._preview_synergy_tooltip(free_slot,{"type":faction*3+1,"level":1,"branch":-1})) == null,"Infobulle d'aperçu : aucun numéro")

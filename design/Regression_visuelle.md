@@ -8,7 +8,7 @@ Fait partie de `run_regression.py`. 120 parties complètes reproductibles (grain
 
 ## Régression visuelle (`prototype/tests/visual_regression.py`)
 
-Hors `run_regression.py` : elle ouvre le jeu sur l'écran de droite (`--screen 1`, pas de fenêtre minimisée). 251 captures en tout, environ vingt-cinq minutes. Pour ne rien afficher chez le porteur, la lancer sur un bureau caché : `python prototype/tests/hidden_desktop.py python prototype/tests/visual_regression.py`.
+Hors `run_regression.py`. 251 captures en tout, environ vingt-cinq minutes. Depuis la v0.321, elle se relance d'elle-même sur un bureau Windows caché (`hidden_desktop.py`) : aucune fenêtre du jeu n'apparaît chez le porteur. `--visible` ouvre le jeu sur l'écran de droite (`--screen 1`, pas de fenêtre minimisée).
 
 ```
 python prototype/tests/visual_regression.py                      # compare tout aux références

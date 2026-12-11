@@ -750,7 +750,7 @@ for name,state,faction in cases:
     if state=='countdown_warning':
         notice=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('COUNTDOWN_NOTICE_SNAPSHOT=')))
         assert notice['visible'] and not notice['active'] and abs(notice['remaining']-3.2)<0.000001
-        assert notice['title']==('FINALE DANS 4 S' if name.endswith('_countdown_final') else 'VAGUE 2 DANS 4 S')
+        assert notice['title']==('VAGUE FINALE' if name.endswith('_countdown_final') else 'VAGUE 2 / 10') and notice['seconds']=='4 s',(name,notice)
         if name.endswith('_countdown_final'): assert ('Chef de guerre orc' if faction=='alliance' else 'Maréchal de l’Alliance') in notice['detail']
     if name=='boss_without_hover': assert 'BOSS_STATUS_WITHOUT_HOVER=true' in text,(name,text)
     if name in ['alliance_run_report','horde_run_report','horde_defender_summary'] or name.endswith('_loadout_summary'):
