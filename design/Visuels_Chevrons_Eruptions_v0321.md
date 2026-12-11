@@ -1,6 +1,6 @@
 # Médaillon et chevrons des Éruptions
 
-Comparaison sur la v0.321 proposée au porteur le 11 décembre 2026.
+Comparaison sur la v0.321. Le 11 décembre 2026, le porteur a décidé de conserver le médaillon actuel, sans ajouter les chevrons.
 
 ![Trois scènes à taille de jeu pendant la naissance des Braises](essais/chevrons_eruptions_v0321/Medaillon_et_chevrons.png)
 

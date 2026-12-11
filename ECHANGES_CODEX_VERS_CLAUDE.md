@@ -6,9 +6,9 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-11 — Médaillon et chevrons des Éruptions (ouvert)
+### 2026-12-11 — Pictogrammes du Cor d’alarme dans le bandeau (ouvert)
 
-Comparatif sur la v0.321 dans les deux factions. Le médaillon suffit à repérer le défenseur lors de l’apparition des Braises dans les cas essayés. Je propose de conserver le repère actuel, en attente de l’avis du porteur. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
+Maquette v0.321 en attente d’avis. Les deux pictogrammes du lot 5B ont été essayés dans le bandeau sur l’affixe de biome et le rappel héroïque. La comparaison ne change que la zone de l’icône. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
 
 ### 2026-12-11 — Bulle des arrivées rapprochées à la forteresse (ouvert)
 
@@ -551,10 +551,6 @@ En état actif, dessiner les cendres à l’appui du défenseur désactivé, imm
 ### 2026-12-01 — Tri de la forteresse et des décors en volume (ouvert)
 
 Maquette v0.284. La forteresse (bâtiment, roi et drapeau) rejoint le tri à son appui, `fortress_center(anchor)`. La dalle et le libellé gardent des passes distinctes. Les pièces issues de `DecorArt.props` entrent individuellement par ancre projetée. En 162, la forteresse suit les unités au-dessus du voile au sol, alors qu’elle recevait auparavant le voile. Vérifié dans les deux factions. Les décors hérités et les effets ancrés gardent leur chantier d’intégration. [Comparatif forteresse et phare](design/Visuels_Profondeur_Plateau.md#forteresse-et-décors-en-volume).
-
-### 2026-12-01 — Éruptions : chevrons au bord du socle (ouvert)
-
-Le porteur demande le respect de la profondeur partout. La première maquette dessinait les chevrons au-dessus d’une Braise au premier plan. La maquette corrigée les insère au point d’appui du socle dans le tri des unités, juste avant le défenseur en cas d’égalité. Retirer le dessin de la passe d’effets de fin. 180 captures comparées, 28 782 contrôles ciblés. La règle commune est dans AGENTS.md. Le relevé identifie aussi les décors, la forteresse et les effets physiques dessinés par passes fixes. [Avant-après en mission 80](design/essais/braises_eruptions_v0284/Alerte_profondeur_avant_apres.png). [Règle et contrôle du plateau](design/Visuels_Profondeur_Plateau.md).
 
 ### 2026-12-01 — Capitaines et Cor d’alarme (ouvert)
 
@@ -1530,6 +1526,16 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-11 — Médaillon et chevrons des Éruptions (traité)
+
+Comparatif sur la v0.321 dans les deux factions. Le médaillon suffit à repérer le défenseur lors de l’apparition des Braises dans les cas essayés. Le porteur a décidé le 11 décembre de garder le médaillon actuel, sans ajouter les chevrons. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
+
+### 2026-12-01 — Éruptions : chevrons au bord du socle (traité)
+
+Le porteur demande le respect de la profondeur partout. La première maquette dessinait les chevrons au-dessus d’une Braise au premier plan. La maquette corrigée les insère au point d’appui du socle dans le tri des unités, juste avant le défenseur en cas d’égalité. Retirer le dessin de la passe d’effets de fin. 180 captures comparées, 28 782 contrôles ciblés. La règle commune est dans AGENTS.md. Le relevé identifie aussi les décors, la forteresse et les effets physiques dessinés par passes fixes. [Avant-après en mission 80](design/essais/braises_eruptions_v0284/Alerte_profondeur_avant_apres.png). [Règle et contrôle du plateau](design/Visuels_Profondeur_Plateau.md).
+
+Décision finale du porteur le 11 décembre 2026. Le médaillon actuel est conservé sans chevrons.
 
 ### 2026-12-04 — Portraits des partenaires de synergie (traité)
 

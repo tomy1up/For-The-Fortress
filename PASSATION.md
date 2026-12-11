@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 11 décembre 2026 — Codex
 
-**11 décembre — Médaillon et chevrons des Éruptions.** Comparatif sur trois missions et deux factions. 18 paires et deux suites ciblées (53 615 contrôles Godot, 17 Python). Conserver le repère actuel est proposé au porteur. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
+**11 décembre — Pictogrammes du Cor d’alarme dans le bandeau.** Maquette v0.321 des deux phases avec les icônes du lot 5B. Huit paires de captures, 5 271 contrôles Godot et 17 Python. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
+
+**11 décembre — Médaillon et chevrons des Éruptions.** Comparatif sur trois missions et deux factions. 18 paires et deux suites ciblées (53 615 contrôles Godot, 17 Python). Le porteur a retenu le médaillon actuel le 11 décembre, sans ajout des chevrons. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
 
 **11 décembre — Bulle des arrivées rapprochées.** Maquette v0.321 des pertes cumulées sur une fenêtre d’essai de 0,40 s de combat. 120 vagues balayées et huit comparaisons sur les missions 194 et 198. Deux suites ciblées OK, 20 646 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
 

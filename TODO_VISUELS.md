@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Médaillon et chevrons des Éruptions** — Comparatif v0.321 sur 77, 80 et 113, livré pour avis le 11 décembre. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
+- [x] **Pictogrammes du Cor d’alarme dans le bandeau** — Maquette v0.321 de l’annonce et de l’impulsion, livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
+
+- [x] **Médaillon et chevrons des Éruptions** — Comparatif v0.321 sur 77, 80 et 113. Le porteur a retenu le médaillon actuel le 11 décembre, sans ajout des chevrons. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
 
 - [x] **Bulle des arrivées rapprochées** — Maquette v0.321 des pertes sur une courte fenêtre. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
 
@@ -390,7 +392,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Jauges des ennemis ordinaires indemnes** — Maquette v0.291 en groupe, après impact et au survol. Accepté pour le prototype par le porteur le 1er décembre (96a0b974), à intégrer. [Comparatif](design/Visuels_Jauges_Ennemis.md)
 
-- [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, corrigée pour respecter le plan du socle, à brancher par Claude Code après validation. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
+- [x] **Alerte d’éruption pendant l’éclatement du Golem** — Maquette de deux chevrons pendant la dernière seconde de l’avertissement, corrigée pour respecter le plan du socle. Le porteur conserve le médaillon actuel sans chevrons, décision du 11 décembre 2026. [Comparatif avec les Braises](design/Visuels_Golem_Braise.md#alerte-déruption-et-naissance-des-braises-en-v0284).
 
 - [x] **Séparation des Braises au virage** — Écart d’affichage commun à l’éclatement du Golem, validé pour le prototype le 29 novembre 2026 (aeb387ff). [Fiche et captures](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
 
