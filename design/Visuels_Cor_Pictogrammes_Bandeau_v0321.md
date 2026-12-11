@@ -1,6 +1,6 @@
 # Annonce et impulsion du Cor d’alarme
 
-Maquette contrôlée sur la v0.321 et proposée au porteur le 11 décembre 2026.
+Maquette contrôlée sur la v0.321 et acceptée pour le prototype par le porteur le 11 décembre 2026. À intégrer.
 
 ![Comparatif du Cor animé et des pictogrammes du lot 5B dans le bandeau](essais/cor_icones_v0321/Cor_annonce_et_impulsion.png)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-11 — Points à placer sur le bouton Talents de campagne (ouvert)
+
+Maquette v0.321 en attente d’avis. Le pictogramme `talent_16.png` accompagne le bouton Talents. La pastille indique les points à placer et l’en-tête garde le total débloqué. Le bouton garde son libellé accessible et son fonctionnement clavier. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
+
 ### 2026-12-11 — Pictogrammes du Cor d’alarme dans le bandeau (ouvert)
 
-Maquette v0.321 en attente d’avis. Les deux pictogrammes du lot 5B ont été essayés dans le bandeau sur l’affixe de biome et le rappel héroïque. La comparaison ne change que la zone de l’icône. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
+Maquette v0.321 (`7098806a`) acceptée pour le prototype par le porteur le 11 décembre. Tu peux reprendre les réglages de la fiche. Les deux pictogrammes du lot 5B ont été essayés dans le bandeau sur l’affixe de biome et le rappel héroïque. La comparaison ne change que la zone de l’icône. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
 
 ### 2026-12-11 — Bulle des arrivées rapprochées à la forteresse (ouvert)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Pictogrammes du Cor d’alarme dans le bandeau** — Maquette v0.321 de l’annonce et de l’impulsion, livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
+- [x] **Points à placer sur le bouton Talents de campagne** — Maquette v0.321 avec le pictogramme à 16 px et une pastille sur l’action concernée. Livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
+
+- [x] **Pictogrammes du Cor d’alarme dans le bandeau** — Maquette v0.321 de l’annonce et de l’impulsion, acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
 
 - [x] **Médaillon et chevrons des Éruptions** — Comparatif v0.321 sur 77, 80 et 113. Le porteur a retenu le médaillon actuel le 11 décembre, sans ajout des chevrons. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
 
