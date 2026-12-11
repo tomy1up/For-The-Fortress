@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Bulle des arrivées rapprochées** — Maquette v0.321 des pertes sur une courte fenêtre. Livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
+- [x] **Médaillon et chevrons des Éruptions** — Comparatif v0.321 sur 77, 80 et 113, livré pour avis le 11 décembre. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
+
+- [x] **Bulle des arrivées rapprochées** — Maquette v0.321 des pertes sur une courte fenêtre. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
 
 - [x] **Statuts cumulés dans la fiche des attaquants** — Maquette v0.320 des protections et capacités affichées avec leurs pictogrammes. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
 

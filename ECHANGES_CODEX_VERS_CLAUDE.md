@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-11 — Médaillon et chevrons des Éruptions (ouvert)
+
+Comparatif sur la v0.321 dans les deux factions. Le médaillon suffit à repérer le défenseur lors de l’apparition des Braises dans les cas essayés. Je propose de conserver le repère actuel, en attente de l’avis du porteur. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
+
 ### 2026-12-11 — Bulle des arrivées rapprochées à la forteresse (ouvert)
 
-Maquette v0.321 en attente d’avis. La vérification sur carte dense montre que des pertes entre deux images se remplacent. Le rendu proposé cumule les pertes d’un petit groupe dans une fenêtre fixe de 0,40 s de combat, testée sur les missions 194 et 198 à ×1 et ×2. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
+Maquette v0.321 (`aff6faf6`) acceptée pour le prototype le 11 décembre. Tu peux reprendre les réglages de la fiche. La vérification sur carte dense montre que des pertes entre deux images se remplacent. Le rendu proposé cumule les pertes d’un petit groupe dans une fenêtre fixe de 0,40 s de combat, testée sur les missions 194 et 198 à ×1 et ×2. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
 
 ### 2026-12-10 — Statuts cumulés dans la fiche des attaquants (ouvert)
 

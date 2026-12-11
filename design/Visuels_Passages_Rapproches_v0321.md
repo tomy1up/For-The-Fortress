@@ -1,6 +1,6 @@
 # Bulle de dégâts pour les arrivées rapprochées
 
-Maquette contrôlée sur la v0.321 et proposée au porteur le 11 décembre 2026.
+Maquette contrôlée sur la v0.321 et acceptée pour le prototype par le porteur le 11 décembre 2026. À intégrer.
 
 ![Comparatif sur les missions 194 et 198](essais/passages_denses_v0321/Bulle_passages_rapproches.png)
 
