@@ -1,6 +1,6 @@
 # Boutique · retrouver la recrue choisie
 
-Maquette du 13 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 13 décembre 2026 sur la v0.322. Coche acceptée provisoirement par le porteur le 13 décembre 2026.
 
 ![Trois positions de la coche](essais/repere_choix_v0322/Reperes.png)
 

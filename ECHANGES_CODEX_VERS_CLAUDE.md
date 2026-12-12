@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · écarts du comparatif (ouvert)
+
+Écart numérique signé et couleur selon le bénéfice. Maquette en attente d’avis. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · repère de la recrue choisie (ouvert)
 
-Coche verte sous le portrait dans la navigation. Maquette en attente d’avis. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
+Coche verte sous le portrait dans la navigation. Accord provisoire du porteur le 13 décembre (`867bd4aa`), tu peux la brancher. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
 
 ### 2026-12-13 — Boutique · navigation par portraits (ouvert)
 

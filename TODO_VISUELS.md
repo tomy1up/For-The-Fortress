@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · repère de la recrue choisie** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
+- [x] **Boutique · écarts chiffrés** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
+
+- [x] **Boutique · repère de la recrue choisie** — Coche acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
 
 - [x] **Boutique · navigation par portraits** — Navigation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
 
