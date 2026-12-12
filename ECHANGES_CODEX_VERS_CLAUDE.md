@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · navigation par portraits (ouvert)
+
+Dix boutons de deux portraits et flèches latérales. Maquette en attente d’avis. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
+
 ### 2026-12-12 — Boutique · solde après achat (ouvert)
 
-Proposition au survol ou au focus clavier d’un achat disponible. Maquette en attente d’avis. [Comparatif](design/Visuels_Solde_Boutique_v0322.md)
+Proposition au survol ou au focus clavier d’un achat disponible. Accord provisoire du porteur le 13 décembre (`5a660c50`), tu peux le brancher. [Comparatif](design/Visuels_Solde_Boutique_v0322.md)
 
 ### 2026-12-12 — Boutique · conditions de déblocage (ouvert)
 

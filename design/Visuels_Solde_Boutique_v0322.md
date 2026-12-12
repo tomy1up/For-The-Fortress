@@ -1,6 +1,6 @@
 # Boutique · solde après achat
 
-Maquette du 12 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 12 décembre 2026 sur la v0.322. Aperçu accepté provisoirement par le porteur le 13 décembre 2026.
 
 ![Trois projections à taille native](essais/solde_boutique_v0322/Comparaison.png)
 
