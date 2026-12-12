@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · déclenchement des explosions (ouvert)
+
+Proposition pour les types 39 et 44. Montrer la condition de mort dans le délai volatile_seconds face à l’effet immédiat. En attente d’avis. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · écarts du comparatif (ouvert)
 
-Écart numérique signé et couleur selon le bénéfice. Maquette en attente d’avis. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
+Écart numérique signé et couleur selon le bénéfice. Accord provisoire du porteur le 13 décembre (`2819948b`), tu peux le brancher. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · repère de la recrue choisie (ouvert)
 

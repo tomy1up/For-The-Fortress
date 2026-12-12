@@ -1,6 +1,6 @@
 # Boutique · écarts dans le comparatif
 
-Maquette du 13 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 13 décembre 2026 sur la v0.322. Écarts acceptés provisoirement par le porteur le 13 décembre 2026.
 
 ![Écarts à taille native](essais/ecarts_boutique_v0322/Ecarts.png)
 
