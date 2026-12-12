@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 12 décembre 2026 — Codex
 
-**12 décembre — Statistiques en boutique.** Trois repères et ligne des effets sur les 40 fiches, avis attendu. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
+**12 décembre — Conditions de déblocage en boutique.** Missions et PO manquantes, 320 cas en atelier, avis attendu. [Comparatif](design/Visuels_Seuils_Boutique_v0322.md)
+
+**12 décembre — Statistiques en boutique.** Trois repères et ligne des effets sur les 40 fiches, accord provisoire du porteur le 12 décembre, à brancher. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
 
 **12 décembre — Choix en boutique.** Les trois recrues de base et la quatrième case reprennent les portraits de campagne. Quatorze paires en atelier, accord provisoire du porteur le 12 décembre, à brancher. [Comparatif](design/Visuels_Choix_Boutique_v0322.md)
 

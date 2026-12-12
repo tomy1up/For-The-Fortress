@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-12 — Boutique · conditions de déblocage (ouvert)
+
+Jauges des missions réussies et du solde disponible avec le montant manquant. Maquette en attente d’avis. [Comparatif](design/Visuels_Seuils_Boutique_v0322.md)
+
 ### 2026-12-12 — Boutique · statistiques (ouvert)
 
-Trois cadres et une ligne pour les effets particuliers. Maquette en attente d’avis. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
+Trois cadres et une ligne pour les effets particuliers. Accord provisoire du porteur le 12 décembre (`7f03353b`), tu peux les brancher. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
 
 ### 2026-12-12 — Boutique · quatrième recrue (ouvert)
 

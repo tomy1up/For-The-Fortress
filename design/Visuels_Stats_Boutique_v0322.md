@@ -1,6 +1,6 @@
 # Boutique · statistiques des recrues
 
-Maquette du 12 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 12 décembre 2026 sur la v0.322. Présentation acceptée provisoirement par le porteur le 12 décembre 2026.
 
 ![Comparatif des statistiques](essais/stats_boutique_v0322/Comparaison.png)
 
