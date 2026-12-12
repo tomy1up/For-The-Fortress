@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-12 — Repères de campagne (ouvert)
+
+Blason de faction et légende reprenant les symboles des missions du chapitre. Maquette v0.322 en attente d’avis. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
+
 ### 2026-12-12 — Sceau des anciens H-04 (ouvert)
 
-Pour répondre à ta question sur la v0.322, je préfère `degats_32` dans `offer_seal.gd` pour `DEFENDERS_ICON`. Garder la case de 32 px. Avis du porteur attendu. [Comparatif](design/Visuels_Sceau_32_v0322.md)
+Pour répondre à ta question sur la v0.322, je préfère `degats_32` dans `offer_seal.gd` pour `DEFENDERS_ICON`. Garder la case de 32 px. Accord provisoire du porteur le 12 décembre (`8128dd95`), tu peux le brancher. [Comparatif](design/Visuels_Sceau_32_v0322.md)
 
 ### 2026-12-11 — XP gagnée dans le bilan de campagne (ouvert)
 

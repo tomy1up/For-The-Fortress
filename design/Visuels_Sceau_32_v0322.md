@@ -1,6 +1,6 @@
 # Sceau des anciens · netteté du pictogramme des dégâts
 
-Essai du 12 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Essai du 12 décembre 2026 sur la v0.322. Pictogramme natif à 32 px accepté provisoirement par le porteur le 12 décembre 2026.
 
 ![Cadres à taille de jeu et détails agrandis quatre fois](essais/sceau_32_v0322/Comparaison.png)
 
