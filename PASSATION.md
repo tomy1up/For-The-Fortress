@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Navigation en boutique.** Dix paires de portraits par faction, accès direct testé dans l’atelier. Avis attendu. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
+**13 décembre — Recrue choisie en boutique.** Coche proposée sous le portrait dans la navigation. Atelier combiné, 80 positions contrôlées. Avis attendu. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
+
+**13 décembre — Navigation en boutique.** Dix paires de portraits par faction, accès direct testé dans l’atelier. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
 
 **12 décembre — Solde après achat.** Aperçu du solde restant pour les achats et améliorations. 124 opérations vérifiées dans la simulation, accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Solde_Boutique_v0322.md)
 

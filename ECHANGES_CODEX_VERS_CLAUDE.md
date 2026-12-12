@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · repère de la recrue choisie (ouvert)
+
+Coche verte sous le portrait dans la navigation. Maquette en attente d’avis. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
+
 ### 2026-12-13 — Boutique · navigation par portraits (ouvert)
 
-Dix boutons de deux portraits et flèches latérales. Maquette en attente d’avis. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
+Dix boutons de deux portraits et flèches latérales. Accord provisoire du porteur le 13 décembre (`9983bb49`), tu peux les brancher. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
 
 ### 2026-12-12 — Boutique · solde après achat (ouvert)
 
