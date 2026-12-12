@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · cible marquée** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
+- [x] **Boutique · or de combat** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
+
+- [x] **Boutique · cible marquée** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
 
 - [x] **Boutique · ralentissement** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
 
