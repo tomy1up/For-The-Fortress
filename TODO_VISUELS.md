@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · aura de soutien** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Aura_Boutique_v0322.md)
+- [x] **Boutique · cible blessée** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Blessure_Boutique_v0322.md)
+
+- [x] **Boutique · aura de soutien** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Aura_Boutique_v0322.md)
 
 - [x] **Boutique · or de combat** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
 
