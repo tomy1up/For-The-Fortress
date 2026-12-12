@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-12 — Boutique · aperçu de l’amélioration héroïque (ouvert)
+
+Sur une unité débloquée, annoncer le gain et les difficultés avant achat. Distinguer Aperçu et Acquis. Maquette en attente d’avis. [Comparatif](design/Visuels_Bonus_Boutique_v0322.md)
+
 ### 2026-12-12 — Repères de campagne (ouvert)
 
-Blason de faction et légende reprenant les symboles des missions du chapitre. Maquette v0.322 en attente d’avis. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
+Blason de faction et légende reprenant les symboles des missions du chapitre. Accord provisoire du porteur le 12 décembre (`3e5f4d7a`), tu peux brancher les deux. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
 
 ### 2026-12-12 — Sceau des anciens H-04 (ouvert)
 

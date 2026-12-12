@@ -1,6 +1,6 @@
 # Campagne · faction et légende du chapitre
 
-Maquette du 12 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 12 décembre 2026 sur la v0.322. Blasons et légende acceptés provisoirement par le porteur le 12 décembre 2026.
 
 ![Extraits du titre et du chapitre à taille native](essais/reperes_campagne_v0322/Comparaison.png)
 

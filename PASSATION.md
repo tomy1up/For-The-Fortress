@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 12 décembre 2026 — Codex
 
-**12 décembre — Repères de campagne.** Blason et légende selon les états du chapitre, maquette à confirmer. Douze paires sur la v0.322. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
+**12 décembre — Boutique.** Aperçu du bonus héroïque sur les cartes des unités débloquées. Quatorze paires sur la v0.322, avis attendu. [Comparatif](design/Visuels_Bonus_Boutique_v0322.md)
+
+**12 décembre — Repères de campagne.** Blason et légende selon les états du chapitre, accord provisoire du porteur le 12 décembre, à brancher. Douze paires sur la v0.322. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
 
 **12 décembre — Sceau des anciens.** Je recommande le pictogramme de dégâts natif à 32 px pour H-04. Huit comparaisons sur la v0.322, accord provisoire du porteur le 12 décembre, à brancher. [Comparatif](design/Visuels_Sceau_32_v0322.md)
 
