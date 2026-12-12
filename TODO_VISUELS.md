@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Boutique · choix de la quatrième recrue** — Bandeau proposé le 12 décembre, à confirmer. [Comparatif](design/Visuels_Choix_Boutique_v0322.md)
+
 - [x] **Boutique · amélioration héroïque** — Aperçu avant achat et bonus acquis proposés le 12 décembre. [Comparatif](design/Visuels_Bonus_Boutique_v0322.md)
 
 - [x] **Repères de campagne** — Blason de faction et légende du chapitre acceptés provisoirement le 12 décembre. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
