@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · conditions de déblocage** — Jauges de missions et de PO proposées le 12 décembre. [Comparatif](design/Visuels_Seuils_Boutique_v0322.md)
+- [x] **Boutique · solde après achat** — Maquette du 12 décembre à confirmer. [Comparatif](design/Visuels_Solde_Boutique_v0322.md)
+
+- [x] **Boutique · conditions de déblocage** — Jauges de missions et de PO acceptées provisoirement le 12 décembre. [Comparatif](design/Visuels_Seuils_Boutique_v0322.md)
 
 - [x] **Boutique · statistiques** — Comparatif sur les 40 recrues accepté provisoirement le 12 décembre. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
 

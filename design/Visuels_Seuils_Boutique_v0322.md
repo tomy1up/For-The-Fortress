@@ -1,6 +1,6 @@
 # Boutique · conditions de déblocage
 
-Maquette du 12 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 12 décembre 2026 sur la v0.322. Jauges acceptées provisoirement par le porteur le 12 décembre 2026.
 
 ![Comparaison à taille de jeu](essais/seuils_boutique_v0322/Comparaison.png)
 
