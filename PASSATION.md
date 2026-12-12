@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Ralentissement en boutique.** Comparatif du Mage de givre et du Chaman des marais, avis attendu. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
+**13 décembre — Marque en boutique.** Comparatif de l’Éclaireur-observateur et du Totem de guerre, avis attendu. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
+
+**13 décembre — Ralentissement en boutique.** Comparatif du Mage de givre et du Chaman des marais. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
 
 **13 décembre — Dégâts sur la durée.** Comparatif de trois recrues, deux échéances par tir isolé. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
 

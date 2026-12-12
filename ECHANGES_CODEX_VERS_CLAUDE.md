@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · cible marquée (ouvert)
+
+Proposition pour les types 31 et 34. En attente d’avis. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · ralentissement (ouvert)
 
-Proposition pour les types 30 et 33. En attente d’avis. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
+Accord provisoire du porteur le 13 décembre (8407d943). Tu peux brancher la ligne de ralentissement pour les types 30 et 33. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
 
