@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-12 — Boutique · statistiques (ouvert)
+
+Trois cadres et une ligne pour les effets particuliers. Maquette en attente d’avis. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
+
 ### 2026-12-12 — Boutique · quatrième recrue (ouvert)
 
-Maquette indépendante du bonus héroïque. Reprendre les portraits de campagne dans le bandeau de choix, y compris si la recrue est hors page. En attente d’avis. [Comparatif](design/Visuels_Choix_Boutique_v0322.md)
+Maquette indépendante du bonus héroïque. Reprendre les portraits de campagne dans le bandeau de choix, y compris si la recrue est hors page. Accord provisoire du porteur le 12 décembre (`4594c35c`), tu peux brancher le bandeau. [Comparatif](design/Visuels_Choix_Boutique_v0322.md)
 
 ### 2026-12-12 — Boutique · aperçu de l’amélioration héroïque (ouvert)
 

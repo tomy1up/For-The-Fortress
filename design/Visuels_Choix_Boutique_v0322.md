@@ -1,6 +1,6 @@
 # Boutique · choix de la quatrième recrue
 
-Maquette du 12 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 12 décembre 2026 sur la v0.322. Bandeau accepté provisoirement par le porteur le 12 décembre 2026.
 
 ![Bandeau à taille native](essais/choix_boutique_v0322/Comparaison.png)
 
