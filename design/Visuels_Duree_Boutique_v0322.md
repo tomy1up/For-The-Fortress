@@ -1,6 +1,6 @@
 # Boutique · dégâts sur la durée
 
-Maquette du 13 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 13 décembre 2026 sur la v0.322. Présentation acceptée provisoirement par le porteur le 13 décembre 2026.
 
 ![Comparaison à taille native](essais/duree_boutique_v0322/Comparaison.png)
 

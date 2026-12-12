@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · ralentissement (ouvert)
+
+Proposition pour les types 30 et 33. En attente d’avis. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
 
-Un pictogramme par effet et les deux échéances d’un tir isolé sur les comparatifs 15, 21 et 33. Maquette en attente d’avis. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
+Un pictogramme par effet et les deux échéances d’un tir isolé sur les comparatifs 15, 21 et 33. Accord provisoire du porteur le 13 décembre (76cbbc7d), tu peux les brancher. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · déclenchement des explosions (ouvert)
 
