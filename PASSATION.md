@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Butin en boutique.** Comparatif du Marchand mercenaire et du Pillard gobelin, avis attendu. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
+**13 décembre — Aura en boutique.** Comparatif du Prêtre guerrier et de l’Ancien des tribus, avis attendu. Rayon vérifié à 4,2 cases en combat, valeur de 3,6 dans les statistiques du catalogue signalée à Claude. [Comparatif](design/Visuels_Aura_Boutique_v0322.md)
+
+**13 décembre — Butin en boutique.** Comparatif du Marchand mercenaire et du Pillard gobelin. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
 
 **13 décembre — Marque en boutique.** Comparatif de l’Éclaireur-observateur et du Totem de guerre. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
 

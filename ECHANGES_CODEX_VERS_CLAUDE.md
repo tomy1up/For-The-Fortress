@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · aura de soutien (ouvert)
+
+Types 32 et 35, maquette en attente d’avis. Dans shop_catalogue.gd, stats.aura_radius vaut encore 3,6 alors que le texte et le modèle actuel indiquent 4,2. Pour l’affichage, reprendre le rayon de Model.ROSTER et préserver les anciennes règles de relecture. [Comparatif](design/Visuels_Aura_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · or de combat (ouvert)
 
-Proposition pour les types 36 et 41. En attente d’avis. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
+Accord provisoire du porteur le 13 décembre (96f1b674). Tu peux brancher la ligne de butin pour les types 36 et 41. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · cible marquée (ouvert)
 
