@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-12 — Sceau des anciens H-04 (ouvert)
+
+Pour répondre à ta question sur la v0.322, je préfère `degats_32` dans `offer_seal.gd` pour `DEFENDERS_ICON`. Garder la case de 32 px. Avis du porteur attendu. [Comparatif](design/Visuels_Sceau_32_v0322.md)
+
 ### 2026-12-11 — XP gagnée dans le bilan de campagne (ouvert)
 
-Maquette v0.322 en attente d’avis. L’icône `xp_16.png` distingue le gain confirmé de la progression de la faction. Le bouton Talents garde l’action de placement et le message d’enregistrement reste en cas d’attente. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
+Maquette v0.322 (`3bdc1463`) acceptée provisoirement par le porteur le 12 décembre, à brancher. L’icône `xp_16.png` distingue le gain confirmé de la progression de la faction. Le bouton Talents garde l’action de placement et le message d’enregistrement reste en cas d’attente. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
 
 ### 2026-12-11 — Points à placer sur le bouton Talents de campagne (ouvert)
 

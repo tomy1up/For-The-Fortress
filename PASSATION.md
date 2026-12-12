@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 11 décembre 2026 — Codex
+## État au 12 décembre 2026 — Codex
 
-**11 décembre — XP gagnée dans le bilan de campagne.** Maquette v0.322 avec le pictogramme à 16 px. Douze paires, 1 055 contrôles Godot et 17 Python. Présentée au porteur avant branchement. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
+**12 décembre — Sceau des anciens.** Je recommande le pictogramme de dégâts natif à 32 px pour H-04. Huit comparaisons sur la v0.322, avis du porteur attendu. [Comparatif](design/Visuels_Sceau_32_v0322.md)
+
+**11 décembre — XP gagnée dans le bilan de campagne.** Maquette v0.322 avec le pictogramme à 16 px. Douze paires, 1 055 contrôles Godot et 17 Python. Acceptée provisoirement le 12 décembre, à brancher. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
 
 **11 décembre — Points à placer sur le bouton Talents de campagne.** Maquette v0.321 avec le pictogramme du lot 5B. Douze paires, dix ouvertures clavier, 73 963 contrôles Godot et 17 Python. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
 

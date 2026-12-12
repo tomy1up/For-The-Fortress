@@ -1,6 +1,6 @@
 # XP gagnée dans le bilan de campagne
 
-Maquette contrôlée sur la v0.322 et proposée au porteur le 11 décembre 2026.
+Maquette contrôlée sur la v0.322 et acceptée provisoirement par le porteur le 12 décembre 2026. Branchement à venir.
 
 ![Comparatif des gains d’XP dans le bilan](essais/xp_bilan_v0322/Bilan_experience.png)
 

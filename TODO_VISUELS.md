@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **XP gagnée dans le bilan de campagne** — Maquette v0.322 du gain et de la progression, livrée pour avis le 11 décembre. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
+- [x] **Sceau des anciens · pictogramme des dégâts** — Comparaison en jeu des deux tailles livrée le 12 décembre. [Comparatif](design/Visuels_Sceau_32_v0322.md)
+
+- [x] **XP gagnée dans le bilan de campagne** — Maquette v0.322 du gain et de la progression, acceptée provisoirement le 12 décembre. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
 
 - [x] **Points à placer sur le bouton Talents de campagne** — Maquette v0.321 avec le pictogramme à 16 px et une pastille sur l’action concernée. Acceptée pour le prototype par le porteur le 11 décembre, à brancher. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
 
