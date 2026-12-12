@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Déclenchement des explosions.** Maquette du comparatif de l’Alchimiste et du Gobelin des braises, avis attendu. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
+**13 décembre — Dégâts sur la durée.** Comparatif de trois recrues, deux échéances par tir isolé. Avis attendu. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
+
+**13 décembre — Déclenchement des explosions.** Maquette du comparatif de l’Alchimiste et du Gobelin des braises, accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
 
 **13 décembre — Écarts du comparatif.** 165 écarts vérifiés sur les 40 fiches en atelier. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
 

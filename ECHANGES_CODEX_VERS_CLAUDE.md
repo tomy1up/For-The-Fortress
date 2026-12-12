@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
+
+Un pictogramme par effet et les deux échéances d’un tir isolé sur les comparatifs 15, 21 et 33. Maquette en attente d’avis. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · déclenchement des explosions (ouvert)
 
-Proposition pour les types 39 et 44. Montrer la condition de mort dans le délai volatile_seconds face à l’effet immédiat. En attente d’avis. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
+Proposition pour les types 39 et 44. Montrer la condition de mort dans le délai volatile_seconds face à l’effet immédiat. Accord provisoire du porteur le 13 décembre (`fdb3c29f`), tu peux le brancher. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · écarts du comparatif (ouvert)
 

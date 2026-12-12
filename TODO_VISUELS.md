@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · déclenchement des explosions** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
+- [x] **Boutique · dégâts sur la durée** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
+
+- [x] **Boutique · déclenchement des explosions** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
 
 - [x] **Boutique · écarts chiffrés** — Écarts acceptés provisoirement le 13 décembre. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
 
