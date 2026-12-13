@@ -97,14 +97,15 @@ func verify_panels(faction: int) -> void:
 	scene.free()
 
 func verify_icons() -> void:
-	var expected: Dictionary = {"flood":2,"headwinds":1,"miasma":2,"eruptions":2,"sandstorm":2,"rockfall":2,"updraft":2,"seamist":2,"souldrain":2}
-	check(View.AFFIX_ICONS.size() == expected.size(),"Neuf affixes à pictogramme fixe ; le Cor d'alarme garde son cor animé")
+	# Depuis la v0.323, le Cor d'alarme a aussi ses deux pictogrammes dans le bandeau (maquette de Codex 7098806a).
+	var expected: Dictionary = {"flood":2,"headwinds":1,"miasma":2,"eruptions":2,"sandstorm":2,"rockfall":2,"updraft":2,"seamist":2,"souldrain":2,"alarm":2}
+	check(View.AFFIX_ICONS.size() == expected.size(),"Dix affixes à pictogramme fixe, Cor d'alarme compris")
 	for id in expected:
 		check(View.AFFIX_ICONS[id].size() == expected[id],"%s : %d image(s)" % [id,expected[id]])
 		var warning: Texture2D = View.affix_icon({"id":id,"state":"permanent" if expected[id] == 1 else "warning"})
 		var active: Texture2D = View.affix_icon({"id":id,"state":"permanent" if expected[id] == 1 else "active"})
 		check(warning != null and active != null and (warning == active) == (expected[id] == 1) and warning.get_size() == Vector2(24,24),"%s : annonce et activité distinctes, 24 px" % id)
-	check(View.affix_icon({"id":"alarm","state":"warning"}) == null and View.affix_icon({}) == null,"Cor d'alarme et bandeau inconnu : pas de pictogramme fixe")
+	check(View.affix_icon({}) == null and View.affix_icon({"id":"inconnu","state":"warning"}) == null,"Bandeau inconnu : pas de pictogramme fixe")
 	# Chaque affixe de la campagne donne un bandeau identifié ; annonce courte des Courants ascendants rappelés.
 	for number in range(1,201):
 		var definition: Dictionary = Catalogue.definition(number)
@@ -112,7 +113,7 @@ func verify_icons() -> void:
 		var m := Model.new(true,Model.Maps.for_id(str(definition.map_id)))
 		m.configure_wave_set(definition.get("wave_set_id",""));m.configure_combat_affix(definition.combat_affix);m.select_faction(0)
 		var id: String = str(definition.combat_affix.id)
-		check(id == "alarm" or View.AFFIX_ICONS.has(id),"Mission %d : %s a son pictogramme" % [number,id])
+		check(View.AFFIX_ICONS.has(id),"Mission %d : %s a son pictogramme" % [number,id])
 		m.start()
 		var banner: Dictionary = {}
 		for step in range(60):

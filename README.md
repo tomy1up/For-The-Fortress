@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.323**. Pastille des points à placer sur le bouton Talents, pictogrammes du Cor d'alarme dans le bandeau, pertes des arrivées rapprochées additionnées dans la bulle de la forteresse, XP gagnée en cadres dans le bilan, blason de faction et légende du chapitre sur la campagne, pictogramme natif de 32 px dans la fiche du Sceau ; règles inchangées. [Notes](design/essais/v0323_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.323).
+
 **Prototype v0.322**. Horaires d'apparition de l'entrée survolée sur les pistes de la prévision, noms des défenseurs sur une ligne dans le détail des offres, « Scellé » gardé près du panneau du boss et effets du Sceau des anciens dans la fiche de l'offre H-04 ; règles inchangées. [Notes](design/essais/v0322_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.322).
 
 **Prototype v0.321**. Cœur devant les PV du boss, tour devant la perte de la forteresse et badge « Défaite » si son arrivée est fatale, secondes du compte à rebours dans un cartouche à droite de l'annonce, repère du décompte suspendu dans la spécialisation et les bonus, portraits des partenaires de synergie sous le plateau ; règles inchangées. [Notes](design/essais/v0321_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.321).

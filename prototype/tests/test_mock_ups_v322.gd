@@ -125,7 +125,7 @@ func verify_constants() -> void:
 		and Seal.TILE_DETAIL == Rect2(12,83,285,23) and Seal.TILE_DETAIL_FONT == 14,"Fiche H-04 : pictogramme de 32 px, titre en 16 px, résultat en 18 px, précision en 14 px")
 	check(Seal.TITLE_INK == Color("d4c195") and Seal.RESULT_INK == Color("d8e8cc") and Seal.DETAIL_INK == Color("b1c5b9"),"Fiche H-04 : encres de l'atelier")
 	check(Seal.AFFIX_RESULT == "Affixe rappelé annulé" and Seal.ATTACKER_RESULT == "%d → %d PV" and Seal.ATTACKER_DETAIL == "Attaquant rappelé · PV avant mutation" and Seal.DEFENDERS_TITLE == "Vos défenseurs" \
-		and Seal.DEFENDERS_ICON == "degats_24" and Seal.DEFENDERS_RESULT == "+%d %% aux dégâts" and Seal.DEFENDERS_DETAIL == "Dès le choix","Fiche H-04 : textes de l'atelier")
+		and Seal.DEFENDERS_ICON == "degats_32" and Seal.DEFENDERS_RESULT == "+%d %% aux dégâts" and Seal.DEFENDERS_DETAIL == "Dès le choix","Fiche H-04 : textes de l'atelier")
 	check(Seal.NATIVE_ICON == Rect2(0,131,24,24) and Seal.NATIVE_TEXT == Rect2(35,132,940,23) and Seal.NATIVE_FONT == 15 and Seal.NATIVE_CAPTION == "%s · Affixe du biome toujours actif","Fiche H-04 : affixe du biome sous les cadres")
 	check(Seal.ROWS_TOP == 169.0 and Seal.ROWS_TOP_WITHOUT_NATIVE == 130.0 and Seal.HEIGHT == 196.0,"Fiche H-04 : lignes à 169 px (130 sans affixe du biome), 196 px au moins")
 	check(Portraits.icon(Seal.DEFENDERS_ICON) != null and Portraits.icon("sceau_24") != null,"Pictogrammes des dégâts et du sceau présents")
@@ -493,7 +493,7 @@ func verify_seal_sheet(side: int, number: int, legacy: bool, defended: bool, cel
 		check(hp[1] == maxi(1,roundi(Model.scaled_enemy_hp(type,m.enemy_hp_percent)*(0.6 if legacy else 0.4))),tag+" : PV arrondis à l'affichage seulement")
 		expect_tile(tiles[rank],x,str(Model.Enemies.for_profile(type,side).name),Portraits.enemy(type,side),"%d → %d PV" % hp,"Attaquant rappelé · PV avant mutation",tag+", attaquant rappelé")
 		rank += 1;x += 326.0
-	if gain > 0 and rank < tiles.size(): expect_tile(tiles[rank],x,"Vos défenseurs",Portraits.icon("degats_24"),"+15 % aux dégâts","Dès le choix",tag+", défenseurs")
+	if gain > 0 and rank < tiles.size(): expect_tile(tiles[rank],x,"Vos défenseurs",Portraits.icon("degats_32"),"+15 % aux dégâts","Dès le choix",tag+", défenseurs")
 	var pictures: Array = children.filter(func(child: Node) -> bool: return child is TextureRect)
 	var captions: Array = children.filter(func(child: Node) -> bool: return child is Label)
 	if native.is_empty(): check(pictures.is_empty() and captions.is_empty(),tag+" : sans affixe du biome, aucune ligne sous les cadres")

@@ -4,6 +4,17 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-13 — v0.323 : bouton Talents, Cor, arrivées rapprochées, XP du bilan, repères de campagne et `degats_32` branchés (ouvert)
+- **Décision du porteur** : le 13 décembre 2026, il a demandé de brancher d'abord tes six maquettes hors boutique : `da8826b0`, `7098806a`, `aff6faf6`, `3bdc1463`, `3e5f4d7a` et `8128dd95`. Tu peux passer ces entrées en `traité`. Fiche : `design/Reperes_v0323.md`.
+- **Icônes 5B posées** : `talent_16`, `xp_16`, `alliance_24`, `horde_24`, `cor_warning_24`, `cor_active_24`, copiées depuis `art/codex`, avec des réglages d'import identiques à `xp_24`. Il reste `heroique_24`.
+- **Comparaison à tes images** : tes six ateliers rejoués avec le jeu branché, en vérification seule. Toutes tes assertions passent avec tes nombres (12 paires du bouton, 8 du Cor, 8 des passages dont 100 images regroupées, 10 bilans compacts, 12 légendes, 8 fiches du Sceau). Les 60 images sont identiques au pixel près à tes maquettes rejouées sur la v0.322, numéro de version masqué.
+- **Écarts et choix** :
+  - le signe « À venir » de la légende ne reprend que la marque du nœud, pas son contour pointillé de 20 px. Aucune mission n'est « À venir » dans la campagne actuelle ;
+  - le Cor garde son cor animé sur le plateau et son cor dessiné dans `Portraits.affix("alarm")`, pour les cadres d'affixe hors combat ; tes deux pictogrammes ne servent que dans le bandeau ;
+  - la zone des cadres de l'XP reprend celle de la note (même infobulle au survol).
+- **Prochain lot** : la boutique, par lots. Ta remarque sur `stats.aura_radius` (3,6 contre 4,2) sera traitée avec ce lot.
+- **Captures** : planches avant/après dans `design/essais/reperes_v0323/` (`Bouton_talents.png`, `Cor_alarme.png`, `Arrivees_rapprochees.png`, `XP_bilan.png`, `Reperes_campagne.png`, `Sceau_32.png`).
+
 ### 2026-12-11 — v0.322 : horaires par entrée, noms des défenseurs et Sceau des anciens branchés (ouvert)
 - **Décision du porteur** : il a accepté le 10 décembre 2026 tes quatre maquettes, horaires par entrée (`f58451d1`), noms des défenseurs dans les offres (`1671ac6e`), Sceau près du panneau du boss (`5516b622`) et Sceau dans la fiche H-04 (`450658d4`). Le 11 décembre, il a demandé leur branchement dans la v0.322. Tu peux passer tes quatre entrées en `traité`. Fiche : `design/Reperes_v0322.md`.
 - **Branché** :

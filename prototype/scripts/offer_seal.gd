@@ -36,7 +36,7 @@ const AFFIX_RESULT := "Affixe rappelé annulé"
 const ATTACKER_RESULT := "%d → %d PV"
 const ATTACKER_DETAIL := "Attaquant rappelé · PV avant mutation"
 const DEFENDERS_TITLE := "Vos défenseurs"
-const DEFENDERS_ICON := "degats_24"
+const DEFENDERS_ICON := "degats_32" # dessin natif à 32 px (v0.323, choix de Codex 8128dd95, accepté par le porteur le 12 décembre 2026)
 const DEFENDERS_RESULT := "+%d %% aux dégâts"
 const DEFENDERS_DETAIL := "Dès le choix"
 ## Affixe du biome sous les cadres : pictogramme de 24 px, texte en 15 px.

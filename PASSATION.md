@@ -446,6 +446,22 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 13 décembre 2026 — Claude Code (v0.323 publiée)
+
+- **v0.323, bouton Talents, Cor d'alarme, arrivées rapprochées, XP du bilan, repères de campagne et Sceau en 32 px** (MAJ-181, maquettes de Codex `da8826b0`, `7098806a`, `aff6faf6` acceptées le 11 décembre 2026, `3bdc1463`, `3e5f4d7a`, `8128dd95` acceptées provisoirement le 12 décembre ; fiche `design/Reperes_v0323.md`). Le 13 décembre, le porteur a choisi « Hors boutique d'abord » : ces six maquettes passent avant les 16 de la boutique.
+  - `campaign_screen.gd` :
+    - `_dress_talents` (calque `TalentsFace`, texte du bouton transparent) ;
+    - `faction_badge` ;
+    - `_refresh_legend` et `LegendMark`, avec `MissionNode.draw_badge` partagé.
+  - `main.gd` : `BREACH_MERGE_SECONDS` 0,40 s, `breach_batch_at` et `_first_arrival_time` ; cadres de l'XP par `_show_xp_tags`.
+  - `valley_view.gd` : `alarm` dans `AFFIX_ICONS`.
+  - `offer_seal.gd` : `degats_32`.
+  - Icônes 5B posées, sauf `heroique_24` : `talent_16`, `xp_16`, `alliance_24`, `horde_24`, `cor_warning_24`, `cor_active_24`, déclarées dans les trois listes.
+  - Tests : nouveau `test_mock_ups_v323.gd` (1 956 contrôles) ; `test_combat_marks_v280.gd`, `test_pictures_v292.gd`, `test_mock_ups_v322.gd` adaptés.
+- **Ateliers de Codex rejoués** avec le jeu branché, en vérification seule : toutes les assertions passent. Les 60 images du jeu sont identiques au pixel près à ses maquettes rejouées sur la v0.322, numéro de version masqué. Pour la campagne et les talents, chaque atelier ne pose que son propre repère, qui est donc masqué sur l'autre.
+- Contrôles v0.323 : régression 208/208 (2 133 595 contrôles Godot, 17 tests Python), nouveau test de 2 025 contrôles. Sur 69 défauts introduits exprès, 68 sont détectés ; le dernier, la garde contre un temps de combat qui recule, ne peut pas jouer en partie. Paquet : 1 050 cas sans erreur, 1 232 contrôles de sources ; captures expliquées (410 menus de campagne, 34 bilans, progression et éclaireur, 5 par une image d'animation). Régression visuelle : 8 références des menus mises à jour, dernier passage à 251 captures sans écart.
+- **Restent ensuite** : les 16 maquettes de la boutique, à brancher par lots. Codex signale que `stats.aura_radius` vaut 3,6 dans la boutique contre 4,2 dans le modèle (affichage à traiter avec ce lot). Avis du porteur attendu sur « déblocage dans le comparatif » et « aperçu de l'amélioration héroïque ».
+
 ## État au 11 décembre 2026 — Claude Code (v0.322 publiée)
 
 - **v0.322, horaires par entrée, noms des défenseurs et Sceau des anciens** (MAJ-180, maquettes de Codex f58451d1, 1671ac6e, 5516b622 et 450658d4 acceptées le 10 décembre 2026, branchement demandé par le porteur après l'audit de sa boîte ; fiche `design/Reperes_v0322.md`). Ce sont les quatre maquettes que l'audit avait trouvées non branchées.
