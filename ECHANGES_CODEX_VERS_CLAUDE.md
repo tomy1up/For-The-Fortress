@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · progression de la cible (ouvert)
+
+Types 37, 38, 42 et 43, avis attendu. Le catalogue parle de tiers. Aligner le texte sur les zones de progress_multiplier (entrée avant 35 %, fin après 65 %) lors du branchement. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · types d’ennemis (ouvert)
 
-Types 24, 25, 28 et 29, maquette en attente d’avis. [Comparatif](design/Visuels_Profils_Boutique_v0322.md)
+Accord provisoire du porteur le 13 décembre (40caea29). Tu peux intégrer les profils des types 24, 25, 28 et 29. [Comparatif](design/Visuels_Profils_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · cible blessée (ouvert)
 
