@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
+
+Total à deux secondes après un tir isolé, avis attendu. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · dégâts secondaires (ouvert)
 
-Barres par voisin et échelle commune à 80, avis attendu. Conserver la borne de 65 en attendant. [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
+Accord provisoire du porteur le 13 décembre (4bbac051). Tu peux intégrer les barres par voisin et passer les dégâts directs et secondaires à la même échelle de 0 à 80. [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · rayon et rebonds (ouvert)
 
