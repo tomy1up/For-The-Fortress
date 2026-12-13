@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · trajet de la cible (ouvert)
+
+Flèches de déplacement sur trois secondes, avis attendu. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
 
-Total à deux secondes après un tir isolé, avis attendu. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
+Accord provisoire du porteur le 13 décembre (6e81cacb). Tu peux intégrer les totaux de brûlure et de malédiction après un tir isolé. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · dégâts secondaires (ouvert)
 

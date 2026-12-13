@@ -1,6 +1,6 @@
 # Boutique · dégâts sur la durée
 
-Maquette du 13 décembre 2026 sur la v0.323. Avis attendu.
+Maquette du 13 décembre 2026 sur la v0.323. Présentation acceptée provisoirement le 13 décembre 2026.
 
 ![Brûlure et malédiction](essais/duree_comparatif_v0323/Bruleur.png)
 

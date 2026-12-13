@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Dégâts sur la durée.** Total par effet, avis attendu. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
+**13 décembre — Ralentissement.** Trajet en trois secondes, avis attendu. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
+
+**13 décembre — Dégâts sur la durée.** Total par effet. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
 
 **13 décembre — Dégâts secondaires.** Échelle commune à 80. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
 
