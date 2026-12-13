@@ -1,6 +1,6 @@
 # Boutique · cadence sur six secondes
 
-Maquette du 13 décembre 2026 sur la v0.323. Habillage de prototype à confirmer.
+Maquette du 13 décembre 2026 sur la v0.323. Présentation acceptée provisoirement le 13 décembre 2026.
 
 ![Comparaison au renfort choisi](essais/cadence_comparatif_v0323/Renfort.png)
 

@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · coût de recrutement (ouvert)
+
+Barres en or de combat sur une échelle commune, avis attendu. [Comparatif](design/Visuels_Prix_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · cadence sur six secondes (ouvert)
 
-Un trait par tir théorique dans les deux vues, avis attendu. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
+Accord provisoire du porteur le 13 décembre (73dcb7cb). Tu peux intégrer les repères de cadence dans les deux vues. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · portée en cases (ouvert)
 

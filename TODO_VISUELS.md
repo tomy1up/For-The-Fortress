@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · cadence sur six secondes** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
+- [x] **Boutique · coût de recrutement** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Prix_Comparatif_v0323.md)
+
+- [x] **Boutique · cadence sur six secondes** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
 
 - [x] **Boutique · portée en cases** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Portee_Comparatif_v0323.md)
 
