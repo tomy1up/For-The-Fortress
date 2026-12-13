@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · comparer au renfort choisi (ouvert)
+
+Vue synthétique facultative, avis attendu. [Comparatif](design/Visuels_Renfort_Comparatif_v0322.md)
+
 ### 2026-12-13 — Boutique · navigation dans le comparatif (ouvert)
 
-Portraits précédent et suivant à hauteur fixe, flèches du clavier et retour sur la dernière fiche consultée. Avis attendu. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
+Portraits précédent et suivant à hauteur fixe, flèches du clavier et retour sur la dernière fiche consultée. Accord provisoire du porteur le 13 décembre (3212e59b), tu peux intégrer cette navigation. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
 
 ### 2026-12-13 — Boutique · déblocage dans le comparatif (ouvert)
 

@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Navigation dans le comparatif.** Portraits latéraux et clavier en atelier, avis attendu. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
+**13 décembre — Comparer au renfort choisi.** Vue synthétique en atelier, avis attendu. [Comparatif](design/Visuels_Renfort_Comparatif_v0322.md)
+
+**13 décembre — Navigation dans le comparatif.** Portraits latéraux et clavier en atelier. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
 
 **13 décembre — Déblocage dans le comparatif.** Conditions, solde et état du renfort. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Etat_Comparatif_v0322.md)
 

@@ -1,6 +1,6 @@
 # Boutique · parcourir les comparatifs
 
-Maquette du 13 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 13 décembre 2026 sur la v0.322. Présentation acceptée provisoirement par le porteur le 13 décembre 2026.
 
 ![Fronde elfe entre deux fiches](essais/navigation_comparatif_v0322/Fronde.png)
 
