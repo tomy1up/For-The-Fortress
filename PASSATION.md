@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Trajet en boutique.** Dégâts selon la progression de la cible, avis attendu. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
+**13 décembre — Vétérans en boutique.** Dégâts selon les vagues terminées depuis le recrutement, avis attendu. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
+
+**13 décembre — Trajet en boutique.** Dégâts selon la progression de la cible. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
 
 **13 décembre — Types d’ennemis en boutique.** Comparatif de quatre recrues spécialisées. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Profils_Boutique_v0322.md)
 

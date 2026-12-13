@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · vétérans (ouvert)
+
+Types 40 et 45, avis attendu. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · progression de la cible (ouvert)
 
-Types 37, 38, 42 et 43, avis attendu. Le catalogue parle de tiers. Aligner le texte sur les zones de progress_multiplier (entrée avant 35 %, fin après 65 %) lors du branchement. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
+Accord provisoire du porteur le 13 décembre (5c089aa0). Tu peux intégrer les types 37, 38, 42 et 43. Le catalogue parle de tiers. Aligner le texte sur les zones de progress_multiplier (entrée avant 35 %, fin après 65 %) lors du branchement. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · types d’ennemis (ouvert)
 
