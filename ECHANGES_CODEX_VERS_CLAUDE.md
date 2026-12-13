@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · rayon et rebonds (ouvert)
+
+Ellipse et flèche dans les fiches détaillées, avis attendu. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · cibles secondaires (ouvert)
 
-Silhouettes par cible supplémentaire, avis attendu. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
+Accord provisoire du porteur le 13 décembre (18c47560). Tu peux intégrer les silhouettes des cibles secondaires dans les fiches détaillées. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · dégâts par tir (ouvert)
 

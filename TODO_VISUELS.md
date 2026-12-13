@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · cibles secondaires** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
+- [x] **Boutique · rayon et rebonds** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
+
+- [x] **Boutique · cibles secondaires** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
 
 - [x] **Boutique · dégâts par tir** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Barres_Degats_Comparatif_v0323.md)
 
