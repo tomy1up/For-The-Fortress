@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · cibles secondaires (ouvert)
+
+Silhouettes par cible supplémentaire, avis attendu. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · dégâts par tir (ouvert)
 
-Barres corail sur les dégâts directs, avis attendu. [Comparatif](design/Visuels_Barres_Degats_Comparatif_v0323.md)
+Accord provisoire du porteur le 13 décembre (7092ca61). Tu peux intégrer les barres de dégâts directs dans les deux vues. [Comparatif](design/Visuels_Barres_Degats_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · coût de recrutement (ouvert)
 

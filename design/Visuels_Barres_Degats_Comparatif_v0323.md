@@ -1,6 +1,6 @@
 # Boutique · dégâts par tir
 
-Maquette du 13 décembre 2026 sur la v0.323. Avis attendu.
+Maquette du 13 décembre 2026 sur la v0.323. Présentation acceptée provisoirement le 13 décembre 2026.
 
 ![Comparaison dans la famille](essais/degats_comparatif_v0323/Balliste.png)
 
