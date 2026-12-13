@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · cadence sur six secondes (ouvert)
+
+Un trait par tir théorique dans les deux vues, avis attendu. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · portée en cases (ouvert)
 
-Échelle commune aux deux modes de comparaison, avis attendu. [Comparatif](design/Visuels_Portee_Comparatif_v0323.md)
+Accord provisoire du porteur le 13 décembre (70a7baf2). Tu peux intégrer les jauges de portée dans les deux modes. [Comparatif](design/Visuels_Portee_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · comparer au renfort choisi (ouvert)
 

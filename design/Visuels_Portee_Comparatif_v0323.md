@@ -1,6 +1,6 @@
 # Boutique · portée en cases
 
-Maquette du 13 décembre 2026 sur la v0.323. Habillage de prototype à confirmer.
+Maquette du 13 décembre 2026 sur la v0.323. Présentation acceptée provisoirement par le porteur le 13 décembre 2026.
 
 ![Portée de l’archer et de la sentinelle](essais/portee_comparatif_v0323/Sentinelle.png)
 
