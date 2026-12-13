@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · types d’ennemis (ouvert)
+
+Types 24, 25, 28 et 29, maquette en attente d’avis. [Comparatif](design/Visuels_Profils_Boutique_v0322.md)
+
 ### 2026-12-13 — Boutique · cible blessée (ouvert)
 
-Types 23 et 27, maquette en attente d’avis. [Comparatif](design/Visuels_Blessure_Boutique_v0322.md)
+Accord provisoire du porteur le 13 décembre (7f2e3255). Tu peux brancher les dégâts sur cible blessée pour les types 23 et 27. [Comparatif](design/Visuels_Blessure_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · aura de soutien (ouvert)
 
