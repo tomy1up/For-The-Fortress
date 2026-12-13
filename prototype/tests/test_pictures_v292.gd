@@ -52,7 +52,10 @@ func verify_pictures() -> void:
 		for profile in range(19): check(Portraits.enemy(profile,faction) != null,"Attaquant %d face à la faction %d : une image" % [profile,faction])
 		check(Portraits.fortress(faction) != null,"Forteresse de la faction %d" % faction)
 	for id in Catalogue.AFFIX_NAMES: check(Portraits.affix(str(id)) != null,"Affixe %s : un pictogramme" % id)
-	for id in View.AFFIX_ICONS: check(Portraits.affix(str(id)) == View.AFFIX_ICONS[id][-1],"Affixe %s : le pictogramme de son effet en cours" % id)
+	for id in View.AFFIX_ICONS:
+		if id == "alarm": continue # hors du bandeau de combat, le Cor garde son cor dessiné (v0.323)
+		check(Portraits.affix(str(id)) == View.AFFIX_ICONS[id][-1],"Affixe %s : le pictogramme de son effet en cours" % id)
+	check(Portraits.affix("alarm") not in View.AFFIX_ICONS.alarm,"Cor d'alarme : son cor dessiné hors du bandeau")
 	check(Portraits.affix("") == null and Portraits.affix("inconnu") == null,"Aucun pictogramme sans affixe")
 	for case in [[1,-1,""],[2,-1,"2"],[3,-1,"3"],[4,0,"4A"],[4,1,"4B"]]: check(Portraits.badge_for(case[0],case[1]) == case[2],"Pastille du niveau %d : « %s »" % [case[0],case[2]])
 	# L'image garde ses proportions, reste dans son cadre, pieds posés en bas.

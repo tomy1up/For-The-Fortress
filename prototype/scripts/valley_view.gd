@@ -4427,8 +4427,10 @@ static func affix_banner_area() -> Rect2:
 func affix_banner_shown() -> bool:
 	return not top_notice_visible and not affix_banner(model).is_empty()
 
-## Pictogrammes du bandeau (v0.280, dessins de Codex validés) : annonce puis activité, ou une seule image pour un affixe permanent. Le Cor d'alarme garde son cor animé.
+## Pictogrammes du bandeau (v0.280, dessins de Codex validés) : annonce puis activité, ou une seule image pour un affixe permanent. Le Cor d'alarme garde son cor animé sur le plateau ;
+## dans le bandeau, ses deux pictogrammes du lot 5B (v0.323, maquette de Codex 7098806a, acceptée par le porteur le 11 décembre 2026).
 const AFFIX_ICONS: Dictionary = {
+	"alarm":[preload("res://assets/ui/combat/affixes/cor_warning_24.png"),preload("res://assets/ui/combat/affixes/cor_active_24.png")],
 	"flood":[preload("res://assets/ui/combat/affixes/crue_warning_24.png"),preload("res://assets/ui/combat/affixes/crue_active_24.png")],
 	"headwinds":[preload("res://assets/ui/combat/affixes/vents_permanent_24.png")],
 	"miasma":[preload("res://assets/ui/combat/affixes/vapeurs_warning_24.png"),preload("res://assets/ui/combat/affixes/vapeurs_active_24.png")],

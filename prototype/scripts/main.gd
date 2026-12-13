@@ -104,10 +104,27 @@ var summary_meta_card: Panel
 var summary_meta_value: Label
 var summary_meta_status: Label
 var summary_meta_note: Label
+## XP gagnée dans le bilan de campagne (v0.323, maquette de Codex 3bdc1463, acceptée provisoirement par le porteur le 12 décembre 2026) : une fois le
+## résultat enregistré, des cadres de 22 px remplacent la note : gain de la mission (pictogramme xp_16), mission déjà réussie, total de la faction,
+## puis le prochain point ou le plafond. Le bouton Talents porte l'invitation quand des points restent à placer.
+const XP_TAG_ICON := preload("res://assets/ui/icons/xp_16.png")
+const XP_TAG_HEIGHT := 22.0
+const XP_TAG_GAP := 8.0
+const XP_TAG_PAD := 8.0
+const XP_TAG_ICON_LEFT := 26.0 # début du libellé après le pictogramme
+const XP_TAG_FONT := 13
+const XP_TAG_FILL := Color("182c26")
+const XP_TAG_EDGE := Color("3d584b")
+const XP_TAG_INKS: Dictionary = {"gain":Color("afe0f1"),"none":Color("b8c5bd"),"replay":Color("c7d0c0"),"total":Color("c7d8d1"),"next":Color("c7d0c0")}
+var summary_xp_tags: Control
+var summary_xp_key: String = ""
 var summary_talents_button: Button
 var summary_campaign_button: Button
 const INTER_WAVE_SECONDS: float = 30.0
 const BREACH_NOTICE_SECONDS: float = 2.5
+## Arrivées rapprochées (v0.323, maquette de Codex aff6faf6, acceptée par le porteur le 11 décembre 2026) : les pertes des arrivées qui suivent la première
+## de moins de 0,40 s de combat s'additionnent dans la même bulle ; une arrivée plus tardive ouvre un nouveau groupe. Réglage de prototype à confirmer.
+const BREACH_MERGE_SECONDS: float = 0.40
 # Temporaire, demandé pour le débogage. Retirer 10.0 après les essais.
 const COMBAT_SPEEDS: Array[float] = [1.0,2.0,10.0]
 var model = Model.new()
@@ -345,6 +362,7 @@ var affix_cards_key: String = ""
 var mission_totals: Control # totaux de la mission sous le plateau (v0.312)
 var mission_totals_key: String = ""
 var breach_remaining: float = 0.0
+var breach_batch_at: float = -INF # temps de combat de la première arrivée du groupe affiché (v0.323)
 var boss_panel: Panel
 var boss_name: Label
 var boss_health: Label
@@ -1179,8 +1197,13 @@ func _process(delta: float) -> void:
 	cues.repair = model.repaired_total-repaired_before
 	cues.merge(GateCues.read_events(model.event_log,events_before))
 	if passed > 0 and lost > 0:
+		var first: float = _first_arrival_time(events_before)
+		if not map_view.breach_feedback.is_empty() and first >= breach_batch_at and first-breach_batch_at <= BREACH_MERGE_SECONDS+0.000001:
+			map_view.breach_feedback = {"count":int(map_view.breach_feedback.count)+passed,"damage":int(map_view.breach_feedback.damage)+lost}
+		else:
+			breach_batch_at = first
+			map_view.breach_feedback = {"count":passed,"damage":lost}
 		breach_remaining = BREACH_NOTICE_SECONDS
-		map_view.breach_feedback = {"count":passed,"damage":lost}
 	_sync_countdown()
 	# Une fin de combat arme le délai complet, même après une image très longue.
 	if not was_active and model.phase == "finished" and countdown_remaining >= 0.0 and not _countdown_paused():
@@ -1190,6 +1213,13 @@ func _process(delta: float) -> void:
 	_update_interface()
 	_queue_wave_cues(cues)
 	map_view.queue_redraw()
+
+## Temps de combat de la première arrivée à la forteresse parmi les événements récents (le moteur journalise chaque arrivée, bloquée ou non).
+func _first_arrival_time(from: int) -> float:
+	for index in range(from,model.event_log.size()):
+		var event: String = model.event_log[index]
+		if " arrivee " in event: return float(event.get_slice(" ",0))
+	return model.elapsed
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -1890,6 +1920,8 @@ func _build_run_summary(screen: Control) -> void:
 	po_mark.position = SummaryMarks.TILE_MARK.position;po_mark.size = SummaryMarks.TILE_MARK.size;summary_meta_card.add_child(po_mark);summary_tile_marks.append(po_mark)
 	summary_meta_status = _label(summary_meta_card,"",Vector2(16,84),Vector2(190,18),12,Color("bbcbbf"))
 	summary_meta_note = _label(summary_essential_content,"",Vector2(24,246),Vector2(924,22),13,Color("cdb47e"))
+	summary_xp_tags = Control.new();summary_xp_tags.name = "XpTags";summary_xp_tags.position = summary_meta_note.position;summary_xp_tags.size = summary_meta_note.size
+	summary_xp_tags.mouse_filter = Control.MOUSE_FILTER_STOP;summary_essential_content.add_child(summary_xp_tags);summary_xp_tags.hide()
 	_label(summary_essential_content,"Les pertes de la forteresse",Vector2(24,270),Vector2(924,30),20,Color("e0dbbf"))
 	summary_loss_note = _label(summary_essential_content,"",Vector2(24,314),Vector2(924,100),18,Color("bbcbbf"))
 	summary_loss_button = _button(summary_essential_content,"Examiner les pertes",Rect2(24,426,500,32),_inspect_summary_losses)
@@ -2705,6 +2737,7 @@ func _update_meta_summary_text() -> void:
 	var visible_meta: bool = meta_profile != null
 	summary_campaign_button.visible = visible_meta and campaign_navigation and _run_finished()
 	summary_meta_card.visible = visible_meta;summary_meta_note.visible = visible_meta
+	summary_xp_tags.visible = false
 	summary_talents_button.visible = visible_meta
 	for index in range(3):
 		summary_core_cards[index].position.x = 24+(234 if visible_meta else 314)*index
@@ -2731,6 +2764,7 @@ func _update_meta_summary_text() -> void:
 		else: summary_meta_note.text = "XP : +%d · Total : %d XP · %s" % [info.xp_earned,info.xp,progress]
 		summary_meta_note.mouse_filter = Control.MOUSE_FILTER_STOP
 		summary_meta_note.tooltip_text = meta_profile.error if not meta_profile.error.is_empty() else "Solde : %d PO %s · %d/51 points débloqués · %d investis · %d à placer." % [info.balance,camp,info.points,invested,available]
+		if info.finished and info.ready: _show_xp_tags(info,available)
 		summary_talents_button.visible = info.finished
 		summary_talents_button.text = "Réessayer la sauvegarde" if not info.ready else "Placer mon point de talent" if available == 1 else "Placer mes %d points" % available if available > 1 else "Consulter mes talents"
 		summary_talents_button.disabled = meta_profile.blocked
@@ -2752,6 +2786,38 @@ func _update_meta_summary_text() -> void:
 	summary_meta_note.mouse_filter = Control.MOUSE_FILTER_STOP
 	summary_talents_button.text = "Préparer mes talents" if info.ready else "Réessayer la sauvegarde"
 	summary_talents_button.disabled = meta_profile.blocked
+
+## Cadres de l'XP (v0.323) : à la place de la note, avec son infobulle ; reconstruits seulement quand leur contenu change.
+func _show_xp_tags(info: Dictionary, available: int) -> void:
+	var bank: Dictionary = meta_profile.data.banks[model.faction]
+	var tags: Array = []
+	var gained: int = int(info.xp_earned)
+	if gained > 0: tags.append(["+%d XP" % gained,"gain",true])
+	else:
+		tags.append(["0 XP gagné","none",true])
+		if not info.first: tags.append(["Mission déjà réussie","replay",false])
+	tags.append(["%d XP au total" % int(info.xp),"total",false])
+	if info.at_cap: tags.append(["51/51 points débloqués","next",false])
+	elif available == 0: tags.append(["%d XP avant le prochain point" % (MetaProfile.Experience.xp_for_points(int(bank.points)+1)-int(bank.xp)),"next",false])
+	summary_meta_note.hide()
+	summary_xp_tags.show()
+	summary_xp_tags.position = summary_meta_note.position;summary_xp_tags.size = summary_meta_note.size # même zone de survol que la note
+	summary_xp_tags.tooltip_text = summary_meta_note.tooltip_text
+	var key: String = JSON.stringify(tags)
+	if key == summary_xp_key and summary_xp_tags.get_child_count() > 0: return
+	summary_xp_key = key
+	for child in summary_xp_tags.get_children(): summary_xp_tags.remove_child(child);child.queue_free()
+	var x: float = 0.0
+	for tag in tags:
+		var tile := Panel.new();tile.name = "Tag_"+str(tag[1]);tile.mouse_filter = Control.MOUSE_FILTER_IGNORE;tile.position = Vector2(x,0)
+		tile.add_theme_stylebox_override("panel",MenuMarks.flat(XP_TAG_FILL,XP_TAG_EDGE,4));summary_xp_tags.add_child(tile)
+		var left: float = XP_TAG_ICON_LEFT if tag[2] else XP_TAG_PAD
+		if tag[2]: MenuMarks.icon(tile,XP_TAG_ICON,Rect2(5,3,16,16)).name = "Icon"
+		var words: Label = MenuMarks.text(tile,tag[0],Rect2(left,0,0,XP_TAG_HEIGHT),XP_TAG_FONT,XP_TAG_INKS[tag[1]]);words.name = "Text"
+		var width: float = ceilf(words.get_theme_font("font").get_string_size(tag[0],HORIZONTAL_ALIGNMENT_LEFT,-1,XP_TAG_FONT).x)
+		words.size.x = width
+		tile.size = Vector2(left+width+XP_TAG_PAD,XP_TAG_HEIGHT)
+		x = tile.get_rect().end.x+XP_TAG_GAP
 
 func _summary_to_campaign() -> void:
 	if not summary_open or not campaign_navigation or not _run_finished() or meta_profile == null: return

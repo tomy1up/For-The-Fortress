@@ -52,18 +52,29 @@ class MissionNode extends Button:
 		if state == "future":
 			for segment in range(12):
 				draw_arc(Vector2(21,21),20,TAU*segment/12,TAU*(segment+0.55)/12,5,Color("8fa397"),1.5,true)
-			draw_circle(Vector2(38,4),8,Color("24352b"))
-			for x in [35,38,41]: draw_circle(Vector2(x,4),1,Color("bcc9bf"))
-		elif state == "unavailable":
-			draw_circle(Vector2(38,4),8,Color("3c3421"))
-			draw_string(ThemeDB.fallback_font,Vector2(35,8),"!",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("e5cd91"))
-		elif completed:
-			draw_circle(Vector2(38,4),8,Color("203c29"))
-			draw_polyline(PackedVector2Array([Vector2(34,4),Vector2(37,7),Vector2(42,0)]),Color("b1d39b"),2,true)
-		elif locked:
-			draw_circle(Vector2(38,4),8,Color("182a22"))
-			draw_arc(Vector2(38,2),3,PI,TAU,12,Color("9ba89f"),1.5,true)
-			draw_rect(Rect2(34,2,8,6),Color("9ba89f"),false,1.5)
+		draw_badge(self,state if state in ["future","unavailable"] else "completed" if completed else "locked" if locked else "")
+	## Marque d'état en haut à droite du nœud (centre (38, 4), rayon 8), reprise par la légende du chapitre (v0.323).
+	static func draw_badge(canvas: CanvasItem, mark: String) -> void:
+		match mark:
+			"future":
+				canvas.draw_circle(Vector2(38,4),8,Color("24352b"))
+				for x in [35,38,41]: canvas.draw_circle(Vector2(x,4),1,Color("bcc9bf"))
+			"unavailable":
+				canvas.draw_circle(Vector2(38,4),8,Color("3c3421"))
+				canvas.draw_string(ThemeDB.fallback_font,Vector2(35,8),"!",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("e5cd91"))
+			"completed":
+				canvas.draw_circle(Vector2(38,4),8,Color("203c29"))
+				canvas.draw_polyline(PackedVector2Array([Vector2(34,4),Vector2(37,7),Vector2(42,0)]),Color("b1d39b"),2,true)
+			"locked":
+				canvas.draw_circle(Vector2(38,4),8,Color("182a22"))
+				canvas.draw_arc(Vector2(38,2),3,PI,TAU,12,Color("9ba89f"),1.5,true)
+				canvas.draw_rect(Rect2(34,2,8,6),Color("9ba89f"),false,1.5)
+
+## Signe de la légende du chapitre : la marque d'un nœud seule, sans son contour (v0.323).
+class LegendMark extends Control:
+	var mark: String = ""
+	func _draw() -> void:
+		MissionNode.draw_badge(self,mark)
 
 var scout: ColorRect
 ## Encart « Héroïque · chapitre N » (v0.267, choix du porteur du 28 novembre 2026) : à droite du chemin des missions, dans l'onglet Héroïque seulement.
@@ -152,6 +163,40 @@ var infinite_label: Label
 var infinite_title: Label # « Mode infini », ou « Rappels de l'Héroïque » en Héroïque (v0.259).
 var start_button: Button
 var talents_button: Button
+## Bouton Talents (v0.323, maquette de Codex da8826b0, acceptée par le porteur le 11 décembre 2026) : pictogramme, libellé et pastille ambrée des points
+## à placer, centrés ensemble ; le texte du bouton reste entier (nom accessible), rendu transparent sous ce calque.
+const TALENT_ICON_16 := preload("res://assets/ui/icons/talent_16.png")
+const TALENT_ICON_SIZE := 16.0
+const TALENT_ICON_GAP := 8.0 # du pictogramme au libellé
+const TALENT_BADGE_GAP := 10.0 # du libellé à la pastille
+const TALENT_BADGE_HEIGHT := 22.0
+const TALENT_BADGE_MIN := 24.0
+const TALENT_BADGE_PAD := 12.0 # largeur ajoutée au nombre
+const TALENT_BADGE_FONT := 13
+const TALENT_BADGE_FILL := Color("453922")
+const TALENT_BADGE_EDGE := Color("aa8c54")
+const TALENT_BADGE_INK := Color("f7dea0")
+const TALENT_INK := Color("e4e6d9")
+const TALENT_INK_DISABLED := Color("a6afa4")
+const TALENT_CAPTION := "Talents" # quand des points restent à placer ; sinon le texte du bouton
+var talents_face: Control
+## Repères de campagne (v0.323, maquette de Codex 3e5f4d7a, acceptée par le porteur le 12 décembre 2026) : blason de la faction à sa taille native avant le titre,
+## et, sous le titre du chapitre, une légende des seules marques visibles sur ses dix missions (Réussie, Verrouillée, Progression indisponible, À venir).
+const FACTION_BADGES: Array[Texture2D] = [preload("res://assets/ui/icons/alliance_24.png"),preload("res://assets/ui/icons/horde_24.png")]
+const FACTION_BADGE_AT := Vector2(32,28)
+const HEADING_X := 66.0
+const HEADING_WIDTH := 380.0
+const LEGEND_ORDER: Array[String] = ["completed","locked","unavailable","future"]
+const LEGEND_NAMES: Dictionary = {"completed":"Réussie","locked":"Verrouillée","unavailable":"Progression indisponible","future":"À venir"}
+const LEGEND_X := 292 # bord gauche du premier signe (centre à x = 300)
+const LEGEND_MARK_Y := 175 # nœud fictif : marque centrée à y = 179
+const LEGEND_TEXT := Rect2(21,170,215,22) # libellé, x compté depuis le bord du signe
+const LEGEND_GAP := 40 # du début du libellé au signe suivant, moins 21 px : 19 px entre groupes
+const LEGEND_FONT := 13
+const LEGEND_INK := Color("bdd0c2")
+var faction_badge: TextureRect
+var legend: Control
+var talents_free: int = 0 # points à placer affichés sur le bouton
 var back_button: Button
 var footer: Label
 
@@ -193,7 +238,8 @@ func panel(rect: Rect2) -> void:
 
 func _ready() -> void:
 	color = Color("080f0c");set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	heading = label_at(self,"Campagne",Rect2(32,20,830,40),28)
+	heading = label_at(self,"Campagne",Rect2(HEADING_X,20,HEADING_WIDTH,40),28)
+	faction_badge = picture(self,FACTION_BADGES[0],FACTION_BADGE_AT);faction_badge.name = "FactionBadge"
 	for index in range(Catalogue.DIFFICULTY_NAMES.size()):
 		var tab: Button = button_at(Catalogue.DIFFICULTY_NAMES[index],Rect2(454+index*123,24,116,34),_difficulty.bind(index))
 		tab.add_theme_font_size_override("font_size",14);difficulty_buttons.append(tab)
@@ -219,7 +265,7 @@ func _ready() -> void:
 		var mark := MenuMarks.ChapterMark.new();mark.size = button.custom_minimum_size;button.add_child(mark);chapter_marks.append(mark)
 		var laurel: TextureRect = picture(button,LAUREL_16,Vector2(153,9));laurel.visible = false;chapter_laurels.append(laurel)
 	chapter_label = label_at(self,"",Rect2(292,132,508,32),22)
-	label_at(self,"✓ Réussie · Cadenas : verrouillée",Rect2(292,170,508,22),12,Color("aabeb0"))
+	legend = Control.new();legend.name = "Legend";legend.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(legend)
 	path_drawing = PathDrawing.new();path_drawing.position = Vector2(292,200);path_drawing.size = Vector2(508,478)
 	path_drawing.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(path_drawing)
 	var columns: Array[int] = [200,270,200,130,200,270,200,130,200,270]
@@ -247,6 +293,8 @@ func _ready() -> void:
 	reward_card.hide()
 	start_button = button_at("Jouer",Rect2(870,500,358,44),_launch)
 	talents_button = button_at("Préparer les talents",Rect2(870,556,358,42),_talents)
+	talents_face = Control.new();talents_face.name = "TalentsFace";talents_face.mouse_filter = Control.MOUSE_FILTER_IGNORE;talents_face.size = talents_button.size;talents_button.add_child(talents_face)
+	for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color","font_hover_pressed_color"]: talents_button.add_theme_color_override(key,Color.TRANSPARENT)
 	infinite_title = label_at(self,"Mode infini",Rect2(870,608,358,24),16)
 	infinite_label = label_at(self,"",Rect2(870,636,358,40),13,Color("aabeb0"))
 	for index in range(2):
@@ -304,6 +352,28 @@ func open(for_profile: RefCounted, for_faction: int, for_chapter: int = 0) -> vo
 		var number: int = Catalogue.suggested_mission(profile.campaign_status(faction,difficulty) if profile != null else {})
 		chapter = (number-1)/Catalogue.CHAPTER_SIZE+1;selected = (number-1)%Catalogue.CHAPTER_SIZE
 	set_overlay_blocked(false);show();refresh();initial_focus().grab_focus()
+
+## Face du bouton Talents : pictogramme de 16 px, libellé (« Talents » s'il reste des points, sinon le texte du bouton) et pastille du nombre de points.
+func _dress_talents() -> void:
+	for child in talents_face.get_children(): talents_face.remove_child(child);child.queue_free()
+	var caption: String = TALENT_CAPTION if talents_free > 0 else talents_button.text
+	var font: Font = talents_button.get_theme_font("font")
+	var font_size: int = talents_button.get_theme_font_size("font_size")
+	var width: float = ceilf(font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x)
+	var badge_width: float = maxf(TALENT_BADGE_MIN,TALENT_BADGE_PAD+ceilf(font.get_string_size(str(talents_free),HORIZONTAL_ALIGNMENT_LEFT,-1,TALENT_BADGE_FONT).x)) if talents_free > 0 else 0.0
+	var combined: float = TALENT_ICON_SIZE+TALENT_ICON_GAP+width+(TALENT_BADGE_GAP+badge_width if talents_free > 0 else 0.0)
+	var left: float = floorf((talents_button.size.x-combined)*0.5)
+	var height: float = talents_button.size.y
+	var ink: Color = TALENT_INK_DISABLED if talents_button.disabled else TALENT_INK
+	var icon: TextureRect = MenuMarks.icon(talents_face,TALENT_ICON_16,Rect2(left,floorf((height-TALENT_ICON_SIZE)*0.5),TALENT_ICON_SIZE,TALENT_ICON_SIZE))
+	icon.name = "Icon";icon.modulate = ink if talents_button.disabled else Color.WHITE
+	var text: Label = MenuMarks.text(talents_face,caption,Rect2(left+TALENT_ICON_SIZE+TALENT_ICON_GAP,0,width,height),font_size,ink);text.name = "Caption"
+	if talents_free <= 0: return
+	var pill := Panel.new();pill.name = "Badge";pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.position = Vector2(text.get_rect().end.x+TALENT_BADGE_GAP,floorf((height-TALENT_BADGE_HEIGHT)*0.5));pill.size = Vector2(badge_width,TALENT_BADGE_HEIGHT)
+	pill.add_theme_stylebox_override("panel",MenuMarks.flat(TALENT_BADGE_FILL,TALENT_BADGE_EDGE,5));talents_face.add_child(pill)
+	var number: Label = MenuMarks.text(pill,str(talents_free),Rect2(Vector2.ZERO,pill.size),TALENT_BADGE_FONT,TALENT_BADGE_INK)
+	number.name = "Number";number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 func close() -> void:
 	if scout.visible: scout.close()
@@ -390,6 +460,7 @@ func refresh() -> void:
 	status = statuses[difficulty] if not statuses.is_empty() else {}
 	var camp: String = "Alliance" if faction == 0 else "Horde"
 	heading.text = "Campagne · "+camp
+	faction_badge.texture = FACTION_BADGES[faction]
 	for index in range(difficulty_buttons.size()):
 		var open: bool = not statuses.is_empty() and Catalogue.difficulty_open(index,statuses)
 		var active: bool = index == difficulty
@@ -405,6 +476,7 @@ func refresh() -> void:
 		progress_label.text = "Progression à vérifier";balance.text = "PO et XP : indisponibles";points_label.text = ""
 		balance.show();for tag in balance_tags: tag.hide()
 		talents_button.text = "Consulter les talents"
+		talents_free = 0
 	else:
 		var bank: Dictionary = profile.data.banks[faction]
 		progress_label.text = "%s · %d / %d missions réussies" % [Catalogue.DIFFICULTY_NAMES[difficulty],status.completed,Catalogue.TOTAL_MISSIONS] if difficulty > 0 else "%d / %d missions réussies" % [status.completed,Catalogue.TOTAL_MISSIONS]
@@ -417,8 +489,9 @@ func refresh() -> void:
 		for index in range(2):
 			balance_tags[index].show();balance_tags[index].show_tag(["%d PO" % int(bank.resource),"%d XP" % int(bank.xp)][index],MenuMarks.BALANCE_INKS[index])
 		var free: int = maxi(0,mini(int(bank.points),51)-profile.Talents.spent(bank.ranks))
-		points_label.text = "%d/51 points débloqués · %d à placer" % [bank.points,free]
+		points_label.text = "%d/51 points débloqués" % bank.points if free > 0 else "%d/51 points débloqués · %d à placer" % [bank.points,free] # la pastille du bouton porte les points à placer (v0.323)
 		talents_button.text = "Talents · %d point%s à placer" % [free,"s" if free > 1 else ""] if free > 0 else "Préparer les talents"
+		talents_free = free
 	for index in range(Catalogue.CHAPTER_COUNT):
 		var detail: String = ("—" if status.is_empty() else str(status.chapters[index]))+"/10" if _chapter_has_content(index+1) else "À venir"
 		chapter_buttons[index].text = "Chapitre %d · %s" % [index+1,detail]
@@ -431,6 +504,8 @@ func refresh() -> void:
 	if difficulty == Catalogue.HEROIC and not status.is_empty() and Catalogue.difficulty_open(difficulty,statuses):
 		progress_label.text += " · Chapitres héroïques : %d/%d" % [heroic_chapters_done(),Catalogue.CHAPTER_COUNT]
 	talents_button.disabled = profile == null
+	if profile == null: talents_free = 0
+	_dress_talents()
 	footer.text = ""
 	if profile != null:
 		if not profile.error.is_empty(): footer.text = profile.error
@@ -438,6 +513,18 @@ func refresh() -> void:
 	_refresh_nodes();_refresh_detail();_refresh_heroic_box()
 	if not chapter_reveal_pending:
 		chapter_reveal_pending = true;_reveal_chapter.call_deferred()
+
+func _refresh_legend() -> void:
+	for child in legend.get_children(): legend.remove_child(child);child.queue_free()
+	var present: Array[String] = []
+	for node in nodes: present.append(node.state)
+	var x: int = LEGEND_X
+	for mark in LEGEND_ORDER:
+		if mark not in present: continue
+		var sign := LegendMark.new();sign.name = "Mark_"+mark;sign.mark = mark;sign.position = Vector2(x-30,LEGEND_MARK_Y);sign.mouse_filter = Control.MOUSE_FILTER_IGNORE;legend.add_child(sign)
+		var title: Label = label_at(legend,LEGEND_NAMES[mark],Rect2(x+LEGEND_TEXT.position.x,LEGEND_TEXT.position.y,LEGEND_TEXT.size.x,LEGEND_TEXT.size.y),LEGEND_FONT,LEGEND_INK)
+		title.name = "Text_"+mark
+		x += int(title.get_theme_font("font").get_string_size(title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,LEGEND_FONT).x)+LEGEND_GAP
 
 func _refresh_nodes() -> void:
 	path_drawing.completed.clear()
@@ -456,6 +543,7 @@ func _refresh_nodes() -> void:
 		nodes[index].tooltip_text = "%s · %s" % [definition.title,description]
 		path_drawing.completed.append(done)
 	path_drawing.queue_redraw()
+	_refresh_legend()
 
 func _refresh_detail() -> void:
 	var number: int = (chapter-1)*10+selected+1
