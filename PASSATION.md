@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Coût de recrutement.** Barres en or de combat, avis attendu. [Comparatif](design/Visuels_Prix_Comparatif_v0323.md)
+**13 décembre — Dégâts par tir.** Barres corail, avis attendu. [Comparatif](design/Visuels_Barres_Degats_Comparatif_v0323.md)
+
+**13 décembre — Coût de recrutement.** Barres en or de combat. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Prix_Comparatif_v0323.md)
 
 **13 décembre — Cadence dans le comparatif.** Tirs théoriques sur six secondes. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
 
