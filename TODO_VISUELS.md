@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · déblocage dans le comparatif** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Etat_Comparatif_v0322.md)
+- [x] **Boutique · navigation dans le comparatif** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
+
+- [x] **Boutique · déblocage dans le comparatif** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Etat_Comparatif_v0322.md)
 
 - [x] **Boutique · vétérans** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
 
