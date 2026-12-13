@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · dégâts secondaires (ouvert)
+
+Barres par voisin et échelle commune à 80, avis attendu. Conserver la borne de 65 en attendant. [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · rayon et rebonds (ouvert)
 
-Ellipse et flèche dans les fiches détaillées, avis attendu. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
+Accord provisoire du porteur le 13 décembre (93839c34). Tu peux intégrer les repères de rayon et de rebond dans les fiches détaillées. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · cibles secondaires (ouvert)
 

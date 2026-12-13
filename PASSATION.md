@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 13 décembre 2026 — Codex
 
-**13 décembre — Rayon et rebonds.** Repères en cases, avis attendu. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
+**13 décembre — Dégâts secondaires.** Échelle commune à 80, avis attendu. [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
+
+**13 décembre — Rayon et rebonds.** Repères en cases. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
 
 **13 décembre — Cibles secondaires.** Silhouettes. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
 

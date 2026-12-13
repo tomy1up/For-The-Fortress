@@ -1,6 +1,6 @@
 # Boutique · rayon et rebonds
 
-Maquette du 13 décembre 2026 sur la v0.323. Avis attendu.
+Maquette du 13 décembre 2026 sur la v0.323. Présentation acceptée provisoirement le 13 décembre 2026.
 
 ![Explosion](essais/rayon_comparatif_v0323/Catapulte.png)
 
