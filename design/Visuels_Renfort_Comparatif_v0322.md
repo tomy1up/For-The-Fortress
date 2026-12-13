@@ -1,6 +1,6 @@
 # Boutique · comparer au renfort choisi
 
-Maquette du 13 décembre 2026 sur la v0.322. Habillage de prototype à confirmer.
+Maquette du 13 décembre 2026 sur la v0.322. Présentation acceptée provisoirement par le porteur le 13 décembre 2026.
 
 ![Comparaison dans la Horde](essais/renfort_comparatif_v0322/Horde.png)
 

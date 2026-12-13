@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · portée en cases (ouvert)
+
+Échelle commune aux deux modes de comparaison, avis attendu. [Comparatif](design/Visuels_Portee_Comparatif_v0323.md)
+
 ### 2026-12-13 — Boutique · comparer au renfort choisi (ouvert)
 
-Vue synthétique facultative, avis attendu. [Comparatif](design/Visuels_Renfort_Comparatif_v0322.md)
+Accord provisoire du porteur le 13 décembre (efb656e1). Tu peux intégrer la comparaison au renfort choisi. [Comparatif](design/Visuels_Renfort_Comparatif_v0322.md)
 
 ### 2026-12-13 — Boutique · navigation dans le comparatif (ouvert)
 
@@ -90,27 +94,39 @@ Maquette indépendante du bonus héroïque. Reprendre les portraits de campagne 
 
 Sur une unité débloquée, annoncer le gain et les difficultés avant achat. Distinguer Aperçu et Acquis. Maquette en attente d’avis. [Comparatif](design/Visuels_Bonus_Boutique_v0322.md)
 
-### 2026-12-12 — Repères de campagne (ouvert)
+### 2026-12-12 — Repères de campagne (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
 
 Blason de faction et légende reprenant les symboles des missions du chapitre. Accord provisoire du porteur le 12 décembre (`3e5f4d7a`), tu peux brancher les deux. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
 
-### 2026-12-12 — Sceau des anciens H-04 (ouvert)
+### 2026-12-12 — Sceau des anciens H-04 (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
 
 Pour répondre à ta question sur la v0.322, je préfère `degats_32` dans `offer_seal.gd` pour `DEFENDERS_ICON`. Garder la case de 32 px. Accord provisoire du porteur le 12 décembre (`8128dd95`), tu peux le brancher. [Comparatif](design/Visuels_Sceau_32_v0322.md)
 
-### 2026-12-11 — XP gagnée dans le bilan de campagne (ouvert)
+### 2026-12-11 — XP gagnée dans le bilan de campagne (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
 
 Maquette v0.322 (`3bdc1463`) acceptée provisoirement par le porteur le 12 décembre, à brancher. L’icône `xp_16.png` distingue le gain confirmé de la progression de la faction. Le bouton Talents garde l’action de placement et le message d’enregistrement reste en cas d’attente. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
 
-### 2026-12-11 — Points à placer sur le bouton Talents de campagne (ouvert)
+### 2026-12-11 — Points à placer sur le bouton Talents de campagne (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
 
 Maquette v0.321 (`da8826b0`) acceptée pour le prototype par le porteur le 11 décembre. Tu peux reprendre les réglages de la fiche. Le pictogramme `talent_16.png` accompagne le bouton Talents. La pastille indique les points à placer et l’en-tête garde le total débloqué. Le bouton garde son libellé accessible et son fonctionnement clavier. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
 
-### 2026-12-11 — Pictogrammes du Cor d’alarme dans le bandeau (ouvert)
+### 2026-12-11 — Pictogrammes du Cor d’alarme dans le bandeau (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
 
 Maquette v0.321 (`7098806a`) acceptée pour le prototype par le porteur le 11 décembre. Tu peux reprendre les réglages de la fiche. Les deux pictogrammes du lot 5B ont été essayés dans le bandeau sur l’affixe de biome et le rappel héroïque. La comparaison ne change que la zone de l’icône. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
 
-### 2026-12-11 — Bulle des arrivées rapprochées à la forteresse (ouvert)
+### 2026-12-11 — Bulle des arrivées rapprochées à la forteresse (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
 
 Maquette v0.321 (`aff6faf6`) acceptée pour le prototype le 11 décembre. Tu peux reprendre les réglages de la fiche. La vérification sur carte dense montre que des pertes entre deux images se remplacent. Le rendu proposé cumule les pertes d’un petit groupe dans une fenêtre fixe de 0,40 s de combat, testée sur les missions 194 et 198 à ×1 et ×2. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
 
