@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-13 — Boutique · déblocage dans le comparatif (ouvert)
+
+Pied du comparatif pour les 40 recrues, avis attendu. [Comparatif](design/Visuels_Etat_Comparatif_v0322.md)
+
 ### 2026-12-13 — Boutique · vétérans (ouvert)
 
-Types 40 et 45, avis attendu. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
+Accord provisoire du porteur le 13 décembre (037f20fc). Tu peux intégrer la progression des types 40 et 45. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
 
 ### 2026-12-13 — Boutique · progression de la cible (ouvert)
 
