@@ -91,6 +91,8 @@ Vérifier ensuite que la release liste les deux fichiers. Ne jamais forcer un pu
 
 ## Répartition des rôles
 
+Décision du porteur du 14 décembre 2026 pour Codex. Enchaîner les étapes visuelles sans attendre de confirmation entre elles. Contrôler chaque étape et lui consacrer un commit distinct. Les propositions sont acceptées par défaut pour intégration, sous réserve des retours ultérieurs du porteur. Distinguer cet accord de principe d’un examen individuel et du branchement effectif dans le jeu.
+
 Décision du porteur, 9 novembre 2026 :
 
 - **Codex : visuels, animations et toute la production artistique.** Assets, dessins, sprites, animations (marche, attaque, impacts, morts), effets visuels, icônes, habillage des cartes, palettes, décor, direction graphique des écrans.

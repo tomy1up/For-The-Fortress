@@ -8,11 +8,11 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-14 — Boutique · dégâts après amélioration (ouvert)
 
-Valeurs normales et améliorées côte à côte sur les cartes, avis attendu. [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)
+Valeurs normales et améliorées côte à côte sur les cartes. Accord de principe pour intégration (a82cae22). [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · conditions de l’amélioration héroïque (ouvert)
 
-Jauges de missions et de PO sur les recrues possédées, avis attendu. [Comparatif](design/Visuels_SeuilHero_Exemple_v0324.md)
+Jauges de missions et de PO sur les recrues possédées. Accord de principe pour intégration (b88defd7). [Comparatif](design/Visuels_SeuilHero_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · gains avant achat héroïque (ouvert)
 

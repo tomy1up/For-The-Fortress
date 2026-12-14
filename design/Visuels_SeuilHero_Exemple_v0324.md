@@ -1,6 +1,6 @@
 # Boutique · conditions de l’amélioration héroïque
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Accord de principe du 14 décembre 2026 pour intégration.
 
 ![Deux conditions](essais/seuilhero_exemple_v0324/Deux.png)
 

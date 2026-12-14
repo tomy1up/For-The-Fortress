@@ -1,6 +1,6 @@
 # Boutique · dégâts après amélioration
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Accord de principe du 14 décembre 2026 pour intégration.
 
 ![Pyromancien](essais/apresboost_exemple_v0324/Pyromancien.png)
 
