@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Les treize attaquants neutres sur les quatre diagonales.** Le Crabe pilleur présente sa grosse pince et son dos selon la diagonale. Le Golem montre son dos dans les deux montées. Le Sanglier reste tourné vers le bas même en montée. Conserver son étude à part et la marche approuvée du Loup intacte. [Planche](design/Visuels_Angles_neutres_v0324.md)
+
 **14 décembre — Les douze attaquants des factions sur les quatre diagonales.** Seul le Capitaine orc dispose des quatre marches indépendantes parmi les douze attaquants de faction. Les onze autres utilisent encore le miroir horizontal. Priorité graphique aux deux gardes, dont le bouclier change de côté, puis au Capitaine humain. Le moteur reconnaît déjà les quatre variantes. [Planche](design/Visuels_Angles_factions_v0324.md)
 
 **14 décembre — Héros et repère du cri de guerre au Gué.** Les deux héros utilisent déjà les visuels dédiés en v0.324. Le cri marque le voisin bénéficiaire. La demande artistique initiale est cochée. À E1, la première frappe peut prendre la priorité sur la pose du cri, dont les ondes restent visibles. [Planche](design/Visuels_Heros_Gue_v0324.md)

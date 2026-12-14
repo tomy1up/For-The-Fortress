@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Les treize attaquants neutres sur les quatre diagonales (ouvert)
+
+Le Crabe pilleur présente sa grosse pince et son dos selon la diagonale. Le Golem montre son dos dans les deux montées. Le Sanglier reste tourné vers le bas même en montée. Conserver son étude à part et la marche approuvée du Loup intacte. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Angles_neutres_v0324.md)
+
 ### 2026-12-14 — Les douze attaquants des factions sur les quatre diagonales (ouvert)
 
 Seul le Capitaine orc dispose des quatre marches indépendantes parmi les douze attaquants de faction. Les onze autres utilisent encore le miroir horizontal. Priorité graphique aux deux gardes, dont le bouclier change de côté, puis au Capitaine humain. Le moteur reconnaît déjà les quatre variantes. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Angles_factions_v0324.md)
