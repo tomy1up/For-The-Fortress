@@ -4,6 +4,20 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-14 — v0.325 : comparatif de la boutique et ses lignes d'effets branchés (ouvert)
+- **Lots réunis** : tes ateliers du comparatif sont dessinés sur les lignes d'effets, et « cibles-comparatif-323 » les cumule toutes. Les deux derniers lots partent donc ensemble.
+- **Branché en v0.325** : écarts (`2819948b`), vétérans (`037f20fc`), trajet (`5c089aa0`), profils (`40caea29`), blessure (`7f2e3255`), aura (`7c7c451b`), butin (`96f1b674`), marque (`33fb98b3`), ralenti (`8407d943`), durée (`76cbbc7d`), explosion (`fdb3c29f`), pied d'état (`e3f6eea0`), navigation (`3212e59b`), renfort (`efb656e1`), portée (`70a7baf2`), cadence (`73dcb7cb`), prix (`46a0a650`), dégâts (`7092ca61`), cibles (`18c47560`). Tu peux passer ces dix-neuf entrées en `traité`. Fiche : `design/Boutique_comparatif_v0325.md`.
+- **Comparaison à tes images** : « cibles-comparatif-323 » rejoué avec le jeu branché, en vérification seule. Tes assertions passent (pairs=760). Les 44 images sont identiques au pixel près à ta maquette rejouée sur la v0.324, avec l'échelle des dégâts passée à 80 comme le demande ta fiche des dégâts.
+- **Choix de branchement** :
+  - nouveau script `shop_comparison.gd` ; l'habillage est reconstruit à chaque fiche, sans les décalages à défaire de l'atelier ;
+  - la vue « Comparer à mon renfort » suit la navigation, et le bouton Comparer rouvre toujours la fiche détaillée ;
+  - le nom accessible des boutons de navigation donne la direction et le nom ;
+  - le texte d'avant de la note reste dans le label, caché.
+- **Corrigé suite à tes remarques** :
+  - descriptions du trajet : « en début / fin de trajet » au lieu de « premier / dernier tiers » ;
+  - `stats.aura_radius` du Prêtre guerrier et de l'Ancien des tribus à 4,2, comme au combat.
+- **Pas encore branché** : « Rayon et rebonds » (`93839c34`), « Dégâts secondaires » (`4bbac051`) et « Dégâts sur la durée » du comparatif (`6e81cacb`). L'échelle de 80 est déjà en place pour les dégâts secondaires. « Trajet de la cible » et « Aperçu de l'amélioration héroïque » attendent l'avis du porteur.
+
 ### 2026-12-14 — v0.324 : page de la boutique branchée (ouvert)
 - **Décision du porteur** : le 13 décembre 2026, il a demandé de brancher la boutique. Je la fais en trois lots, dans l'ordre où tes maquettes s'appuient les unes sur les autres :
   1. la page (cette version) ;

@@ -1,0 +1,586 @@
+extends SceneTree
+## Comparatif de la boutique (v0.325) : habillage branché d'après les maquettes acceptées de Codex, réunies dans son atelier
+## « cibles-comparatif-323 » : écarts chiffrés, lignes d'effets, pied d'état, navigation, comparaison au renfort choisi, jauges et cibles.
+## Les attentes sont recalculées depuis le catalogue et le modèle de combat, avec quelques valeurs relevées dans les fiches de Codex.
+## Aucune attente d'image : le lanceur de tests arrête Godot après 120 images.
+
+const ShopScreen = preload("res://scripts/shop_screen.gd")
+const ShopComparison = preload("res://scripts/shop_comparison.gd")
+const Shop = preload("res://scripts/shop_catalogue.gd")
+const Profile = preload("res://scripts/meta_profile.gd")
+const Catalogue = preload("res://scripts/campaign_catalogue.gd")
+const Model = preload("res://scripts/valley_model.gd")
+const Portraits = preload("res://scripts/portraits.gd")
+const ShopMarks = preload("res://scripts/shop_marks.gd")
+const GAIN := ["244338","83bda5","daf4cb"]
+const TRADEOFF := ["4a312e","d69988","ffcab8"]
+const TALENTS := "Les talents de cette famille s’appliquent aux deux unités."
+
+var checks: int = 0
+var failures: int = 0
+var tally: Dictionary = {}
+
+func check(ok: bool, text: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error("ÉCHEC : "+text)
+
+func note(key: String) -> void:
+	tally[key] = int(tally.get(key,0))+1
+
+func _initialize() -> void: call_deferred("run")
+
+func run() -> void:
+	root.size = Vector2i(1280,800)
+	verify_scales()
+	for side in range(2):
+		verify_details(side)
+		await process_frame
+		verify_footer(side)
+		await process_frame
+		verify_pairs(side)
+		await process_frame
+		verify_navigation(side)
+		await process_frame
+	for key in ["volatile","curse","slow","mark","loot","aura","wound","profiles","path","veterans","crowd","crowd_special","delta_gain","delta_tradeoff",
+			"pair","pair_self","pair_back","no_reference","nav_keys","nav_buttons","nav_pages","nav_ends","escape","requested_kept","requested_reset",
+			"footer_blocked","footer_owned","footer_chosen","footer_heroic","footer_missions","footer_po","footer_buy","footer_full"]:
+		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
+	print("Cas rencontrés : ",tally)
+	print("SHOP_COMPARISON_V325_TESTS checks=%d failures=%d" % [checks,failures])
+	quit(0 if failures == 0 else 1)
+
+# ---------------------------------------------------------------- aides
+static func num(value: float) -> String: return str(value).trim_suffix(".0").replace(".",",")
+static func signed(delta: float) -> String: return ("+" if delta > 0.0 else "−")+num(absf(delta))
+
+func profile_with(side: int, wins: int, resource: int) -> Profile:
+	var p := Profile.new("")
+	p.data.serial = wins
+	for number in range(1,wins+1): p.data.banks[side].mission_rewards[Catalogue.id_for(number)] = {"reward":0,"xp":0,"run_id":number}
+	p.data.banks[side].resource = resource
+	return p
+
+func open_shop(p: Profile, side: int) -> ShopScreen:
+	var shop := ShopScreen.new()
+	root.add_child(shop)
+	shop.open(p,side)
+	return shop
+
+## Ouvre le comparatif de la recrue `n` du catalogue comme le joueur : page, puis bouton Comparer.
+func compare(shop: ShopScreen, n: int) -> Dictionary:
+	if shop.comparison_overlay.visible: shop._close_comparison()
+	shop.page = n/2;shop.refresh();shop._compare(n%2)
+	return shop.all_cards[n]
+
+func rel(shop: ShopScreen, node: Control) -> Vector2: return node.global_position-shop.comparison_panel.global_position
+
+func decor(shop: ShopScreen) -> Array:
+	if shop.comparison.layer == null: return []
+	return shop.comparison.layer.find_children("*","Control",true,false).filter(func(node): return node.is_visible_in_tree())
+
+func label_at(shop: ShopScreen, text: String, at: Vector2, size: int = -1, ink: String = "") -> bool:
+	for node in decor(shop):
+		if node is Label and node.text == text and rel(shop,node) == at and (size < 0 or node.get_theme_font_size("font_size") == size) and (ink.is_empty() or node.get_theme_color("font_color") == Color(ink)): return true
+	return false
+
+func has_text(shop: ShopScreen, text: String) -> bool:
+	return decor(shop).any(func(node): return node is Label and node.text == text)
+
+func rect_at(shop: ShopScreen, at: Vector2, area: Vector2, ink: String) -> bool:
+	for node in decor(shop):
+		if node is ColorRect and rel(shop,node) == at and node.size == area and node.color == Color(ink): return true
+	return false
+
+func rects_at(shop: ShopScreen, at: Vector2) -> Array:
+	return decor(shop).filter(func(node): return node is ColorRect and rel(shop,node) == at)
+
+func panel_at(shop: ShopScreen, at: Vector2, area: Vector2, ink: String) -> bool:
+	for node in decor(shop):
+		if node is Panel and rel(shop,node) == at and node.size == area and node.get_theme_stylebox("panel").bg_color == Color(ink): return true
+	return false
+
+func mark_at(shop: ShopScreen, tag: String, at: Vector2) -> bool:
+	for node in decor(shop):
+		if node is ShopMarks.Mark and node.tag == tag and rel(shop,node) == at: return true
+	return false
+
+func icon_at(shop: ShopScreen, path: String, at: Vector2) -> bool:
+	for node in decor(shop):
+		if node is TextureRect and node.texture == load(path) and rel(shop,node) == at: return true
+	return false
+
+func deltas(shop: ShopScreen) -> Array:
+	return decor(shop).filter(func(node): return node is Panel and node.size == Vector2(98,26))
+
+func delta_is(shop: ShopScreen, at: Vector2, text: String, good: bool, tag: String) -> void:
+	var found: Array = deltas(shop).filter(func(node): return rel(shop,node) == at)
+	check(found.size() == 1,"%s : une pastille d'écart en %s (%d)" % [tag,str(at),found.size()])
+	if found.size() != 1: return
+	var box: Panel = found[0]
+	var inks: Array = GAIN if good else TRADEOFF
+	var style: StyleBoxFlat = box.get_theme_stylebox("panel")
+	var label: Label = box.get_child(0)
+	check(label.text == text and style.bg_color == Color(inks[0]) and style.border_color == Color(inks[1]) and label.get_theme_color("font_color") == Color(inks[2]) and style.corner_radius_top_left == 5 and style.border_width_top == 1,"%s : pastille « %s » (%s)" % [tag,text,label.text])
+	check(label.get_theme_font_size("font_size") == 15 and label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER and text_width(label) < 90.0,"%s : texte centré de la pastille" % tag)
+	note("delta_gain" if good else "delta_tradeoff")
+
+func text_width(label: Label) -> float:
+	return label.get_theme_font("font").get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,label.get_theme_font_size("font_size")).x
+
+func bar_is(shop: ShopScreen, at: Vector2, value: float, scale: float, inks: Array, tag: String) -> void:
+	var found: Array = rects_at(shop,at)
+	var width: int = roundi(value*105.0/scale)
+	check(found.size() == 2 and found[0].size == Vector2(105,7) and found[0].color == Color(inks[0]) and found[1].size == Vector2(width,7) and found[1].color == Color(inks[1]),"%s : barre de %s sur %s (%d px)" % [tag,num(value),num(scale),width])
+
+# ---------------------------------------------------------------- échelles communes
+func verify_scales() -> void:
+	var prices: Array[float] = [];var damages: Array[float] = [];var ranges: Array[float] = []
+	for side in range(2):
+		for card in Shop.for_faction(side):
+			for type in [card.family,card.type]:
+				prices.append(float(Model.ROSTER[type].price));damages.append(float(Model.ROSTER[type].damage));ranges.append(float(Model.ROSTER[type].range))
+	check(prices.max() == ShopComparison.PRICE_SCALE and ShopComparison.PRICE_SCALE == 105.0,"Prix : 105 or pour 105 px, le plus cher du catalogue (%s)" % num(prices.max()))
+	check(damages.max() <= ShopComparison.DAMAGE_SCALE and ShopComparison.DAMAGE_SCALE == 80.0,"Dégâts directs : échelle de 80, au-dessus du catalogue (%s)" % num(damages.max()))
+	check(ranges.max() <= ShopComparison.RANGE_CASES and ShopComparison.RANGE_CASES == 7 and ranges.max() > 6.0,"Portée : sept cases, maximum du catalogue (%s)" % num(ranges.max()))
+	for interval in [0.7,0.9,1.0,1.25,2.0,3.5,4.0]:
+		var times: Array[int] = ShopComparison.shot_times(interval)
+		check(times.size() == ceili(6000.0/roundi(interval*1000)) and times[0] == 0 and times[-1] < 6000,"Tirs sur 6 s à %s s : %s" % [num(interval),str(times)])
+	check(ShopComparison.shot_times(4.0) == [0,4000] and ShopComparison.shot_times(0.9).size() == 7 and ShopComparison.shot_times(0.9)[-1] == 5400,"Mousquetaire à 0 et 4 s, Fronde sept fois de 0 à 5,4 s")
+	for card in Shop.for_faction(0)+Shop.for_faction(1):
+		for field in card.stats:
+			check(is_equal_approx(float(card.stats[field]),float(Model.ROSTER[card.type].get(field,-1.0))),"%s : %s du catalogue = combat (%s)" % [card.name,field,str(card.stats[field])])
+	for card in Shop.for_faction(0)+Shop.for_faction(1):
+		if not Model.ROSTER[card.type].has("entrance_mult"): continue
+		var early: bool = float(Model.ROSTER[card.type].entrance_mult) > 1.0
+		var expected: String = "×1,8 contre les ennemis en %s de trajet, ×0,4 contre ceux en %s de trajet." % (["début","fin"] if early else ["fin","début"])
+		check(card.tradeoff == expected and not card.tradeoff.contains("tiers"),"%s : description du trajet à 35 %% et 65 %% (« %s »)" % [card.name,card.tradeoff])
+	var m: Model = Model.new()
+	m.path_length = 100.0
+	for side in range(2):
+		for card in Shop.for_faction(side):
+			var stats: Dictionary = Model.ROSTER[card.type]
+			if not stats.has("entrance_mult"): continue
+			var expected: Array[float] = ShopComparison.path_multipliers(stats)
+			for position in [0.0,34.99,35.0,50.0,65.0,65.01,100.0]:
+				var stage: int = 0 if position < 35.0 else 2 if position > 65.0 else 1
+				check(is_equal_approx(m.progress_multiplier(stats,{"distance":position}),expected[stage]),"%s : trajet à %s %% (×%s)" % [card.name,num(position),num(expected[stage])])
+
+# ---------------------------------------------------------------- fiche détaillée
+func layout_of(card: Dictionary) -> Dictionary:
+	var base: Dictionary = Model.ROSTER[card.family];var alt: Dictionary = Model.ROSTER[card.type]
+	var rows: int = 4+(3 if base.has("secondary_damage") or alt.has("secondary_damage") else 0)+(1 if float(alt.get("curse_damage",0.0)) > 0.0 else 0)
+	var footer: float = 154+rows*42+12
+	var insert: float = 42.0 if alt.has("wounded_bonus") else 84.0 if alt.has("heavy_mult") or alt.has("entrance_mult") or alt.has("pivot_bonus") else 0.0
+	var band: float = 42.0 if alt.has("slow_seconds") else 56.0 if alt.has("mark_seconds") or alt.has("loot_seconds") or alt.has("aura_radius") else 0.0
+	var tops: Array[float] = []
+	for row in range(8): tops.append(154.0+row*42+(insert if row >= 2 else 0.0))
+	return {"rows":rows,"footer":footer,"insert":insert,"band":band,"tops":tops,"note":footer+band+insert,"close":footer+70+band+insert,
+		"height":footer+124+band+insert,"y":(800.0-(footer+124))/2.0-(band+insert)/2.0,"replaced":alt.has("entrance_mult") or alt.has("pivot_bonus")}
+
+func verify_details(side: int) -> void:
+	var p := profile_with(side,200,100000)
+	var shop := open_shop(p,side)
+	var before := JSON.stringify(p.data)
+	for n in range(shop.all_cards.size()):
+		var card: Dictionary = compare(shop,n)
+		var tag: String = card.name
+		var base: Dictionary = Model.ROSTER[card.family];var alt: Dictionary = Model.ROSTER[card.type]
+		var expected: Dictionary = layout_of(card)
+		var tops: Array = expected.tops
+		check(shop.comparison_overlay.visible and shop.comparison_title.text == "Comparer · "+card.name and not shop.comparison.paired and shop.comparison.current == n,"%s : fiche détaillée" % tag)
+		check(shop.comparison_table.size() == expected.rows,"%s : %d lignes au tableau" % [tag,expected.rows])
+		check(shop.comparison_panel.size.y == expected.height and shop.comparison_panel.position.y == expected.y,"%s : panneau de %s px, centré (%s, %s)" % [tag,num(expected.height),num(shop.comparison_panel.size.y),num(shop.comparison_panel.position.y)])
+		check(shop.comparison_note.position.y == expected.note and shop.comparison_close.position.y == expected.close,"%s : pied et retour sous les lignes d'effets" % tag)
+		check(Rect2(0,0,1280,800).encloses(shop.comparison_panel.get_global_rect()),"%s : comparatif dans la fenêtre" % tag)
+		for row in range(8):
+			if row < expected.rows: check(shop.comparison_rows[row][0].position.y == tops[row] and shop.comparison_rows[row][2].position.y == tops[row],"%s, ligne %d : hauteur %s" % [tag,row,num(tops[row])])
+		check(shop.comparison_rows[0][0].text == "Recrutement en or de combat" and shop.comparison_rows[3][0].text == "Portée en cases","%s : libellés des jauges" % tag)
+		check(label_at(shop,"Tirs sur 6 s",Vector2(206,tops[2]+2),14,"efd99f"),"%s : légende de la cadence" % tag)
+		check(not shop.comparison_note.visible and not shop.comparison_note_mark.visible and label_at(shop,TALENTS,Vector2(48,expected.note+34),15),"%s : talents partagés sous le pied d'état" % tag)
+		verify_rows_deltas(shop,card,expected)
+		verify_bars(shop,card,[card.family,card.type],tops,not expected.replaced)
+		verify_effects(shop,card,expected)
+		verify_crowds(shop,card,tops)
+		var close_rect: Rect2 = shop.comparison_close.get_rect()
+		for node in decor(shop):
+			if node.get_parent() != shop.comparison.layer or node == shop.comparison.switcher: continue
+			check(node.position.y+node.size.y <= close_rect.position.y and node.position.x+node.size.x <= shop.comparison_panel.size.x,"%s : %s au-dessus du retour, dans le panneau" % [tag,node.name])
+			if node is Label: check(text_width(node) <= node.size.x+0.5,"%s : « %s » tient dans sa place" % [tag,node.text])
+		for row in shop.comparison_rows:
+			for label in row:
+				if label.visible: check(text_width(label) <= label.size.x,"%s : « %s » tient sur sa ligne" % [tag,label.text])
+		check(shop.comparison_close.has_focus(),"%s : focus sur le retour" % tag)
+	shop._close_comparison()
+	check(JSON.stringify(p.data) == before,"Faction %d : consulter ne change pas le profil" % side)
+	shop.free()
+
+func verify_rows_deltas(shop: ShopScreen, card: Dictionary, expected: Dictionary) -> void:
+	var base: Dictionary = Model.ROSTER[card.family];var alt: Dictionary = Model.ROSTER[card.type]
+	var fields: Array = [["price",false," or"],["damage",true,""],["interval",false," s"],["range",true,""]]
+	if base.has("secondary_damage") and alt.has("secondary_damage"): fields += [["secondary_damage",true,""],["secondary_cap",true,""],["radius",true,""]]
+	var count: int = 0
+	for row in range(fields.size()):
+		if row == 1 and expected.replaced: continue
+		var delta: float = snappedf(float(alt[fields[row][0]])-float(base[fields[row][0]]),0.0001)
+		if is_zero_approx(delta): continue
+		var good: bool = (delta > 0.0) == fields[row][1]
+		delta_is(shop,Vector2(806,expected.tops[row]+1),signed(delta)+fields[row][2],good,"%s, ligne %d" % [card.name,row])
+		var boxes: Array = deltas(shop).filter(func(node): return rel(shop,node) == Vector2(806,expected.tops[row]+1))
+		if boxes.size() == 1: check(boxes[0].tooltip_text == ("Avantage de l’unité de boutique" if good else "Contrepartie de l’unité de boutique") and boxes[0].mouse_filter == Control.MOUSE_FILTER_PASS,"%s, ligne %d : sens de l'écart au survol" % [card.name,row])
+		count += 1
+	check(shop.comparison_badges.all(func(badge): return not badge.visible),"%s : la pastille chiffrée remplace la pastille + ou −" % card.name)
+	var extra: int = 0
+	if alt.has("wounded_bonus"): extra = 1
+	for kind in ["heavy_mult","entrance_mult","pivot_bonus"]:
+		if alt.has(kind): extra = -1
+	if extra >= 0: check(deltas(shop).size() == count+extra,"%s : %d pastilles d'écart (%d)" % [card.name,count+extra,deltas(shop).size()])
+
+func verify_bars(shop: ShopScreen, card: Dictionary, types: Array, tops: Array, damage_row: bool) -> void:
+	var tag: String = card.name
+	for side in range(2):
+		var stats: Dictionary = Model.ROSTER[types[side]]
+		bar_is(shop,Vector2(384+300*side,tops[0]+11),stats.price,105.0,["534d37","eab961"],tag+", prix")
+		if damage_row: bar_is(shop,Vector2(384+300*side,tops[1]+11),stats.damage,80.0,["563e3b","ff9574"],tag+", dégâts")
+		var filled: float = 0.0
+		for case in range(7):
+			var at := Vector2(368+300*side+18*case,tops[3]+10)
+			var found: Array = rects_at(shop,at)
+			var length: int = roundi(clampf(float(stats.range)-case,0.0,1.0)*16)
+			check(found.size() == (2 if length > 0 else 1) and found[0].size == Vector2(16,7) and found[0].color == Color("3b554e") and (length == 0 or (found[1].size == Vector2(length,7) and found[1].color == Color("97d8d4"))),"%s : case %d de la portée" % [tag,case])
+			filled += length
+		check(absf(filled/16.0-float(stats.range)) <= 0.032,"%s : la jauge de portée suit %s cases" % [tag,num(stats.range)])
+		var track: Control = shop.comparison.layer.get_node_or_null("Rhythm%d" % side)
+		check(track != null and rel(shop,track) == Vector2(384+300*side,tops[2]+2) and track.size == Vector2(108,24) and track.tooltip_text == ShopComparison.RHYTHM_TIP and track.mouse_filter == Control.MOUSE_FILTER_PASS,"%s : tracé des tirs sur 6 s" % tag)
+		if track == null: continue
+		var ticks: Array = track.get_children().slice(1)
+		var times: Array[int] = ShopComparison.shot_times(float(stats.interval))
+		check(ticks.size() == ceili(6000.0/roundi(float(stats.interval)*1000)) and ticks.size() == times.size(),"%s : %d tirs en 6 s à %s s" % [tag,ticks.size(),num(stats.interval)])
+		var rail: ColorRect = track.get_child(0)
+		check(rail.position == Vector2(0,11) and rail.size == Vector2(108,2) and rail.color == Color("4e6354"),"%s : rail des tirs" % tag)
+		for index in range(mini(ticks.size(),times.size())):
+			check(ticks[index].position == Vector2(roundi(105.0*times[index]/6000.0),6) and ticks[index].size == Vector2(3,12) and ticks[index].color == Color("f7cd78"),"%s : trait du tir %d" % [tag,index])
+
+func verify_effects(shop: ShopScreen, card: Dictionary, expected: Dictionary) -> void:
+	var tag: String = card.name
+	var base: Dictionary = Model.ROSTER[card.family];var alt: Dictionary = Model.ROSTER[card.type]
+	var tops: Array = expected.tops
+	var table: Array = shop.comparison_table
+	if alt.has("volatile_seconds"):
+		note("volatile")
+		var top: float = tops[4]
+		check(panel_at(shop,Vector2(14,top-4),Vector2(912,32),"213d33"),"%s : bandeau du déclenchement" % tag)
+		var lines: Array = [["Déclenchement","À l’impact","Si la cible meurt dans les 4 s"],[table[4][0],table[4][1],"80"],[table[5][0],table[5][1].replace(" maximum"," max."),table[5][2]],[table[6][0],table[6][1],table[6][2]]]
+		check(table[5][2] == "Tous dans le rayon" and table[6][2] == "1,4","%s : réaction en chaîne au tableau" % tag)
+		for line in range(4):
+			var y: float = top-3+line*35
+			check(mark_at(shop,["cadence_16","explosion_16","cibles_16","rayon_16"][line],Vector2(24,y+7)),"%s : pictogramme de la ligne %d" % [tag,line])
+			for column in range(3): check(label_at(shop,lines[line][column],Vector2([48,324,624][column],y),16),"%s : « %s »" % [tag,lines[line][column]])
+		for row in range(4,7): check(not shop.comparison_rows[row][0].visible and not shop.comparison_icons[row].visible,"%s : ligne %d remplacée" % [tag,row])
+	if float(alt.get("curse_damage",0.0)) > 0.0:
+		note("curse")
+		var row: int = expected.rows-1
+		var y: float = tops[row]-6
+		check(shop.comparison_curse_row == row and not shop.comparison_rows[row][0].visible and not shop.comparison_icons[row].visible,"%s : ligne des dégâts sur la durée remplacée" % tag)
+		check(label_at(shop,"Dégâts sur la durée",Vector2(24,y),16) and label_at(shop,"Après un tir isolé",Vector2(24,y+22),14),"%s : libellés de la durée" % tag)
+		for column in range(2):
+			var type: int = card.family if column == 0 else card.type
+			var amount: float = float(Model.ROSTER[type].get("curse_damage",0.0))
+			var x: float = 324+column*300
+			if amount <= 0.0:
+				check(label_at(shop,"Aucun",Vector2(x,y+10),16),"%s : aucune durée pour l'unité de base" % tag);continue
+			var fire: bool = ShopMarks.curse_icon(type) == "brulure_16"
+			check(mark_at(shop,"brulure_16" if fire else "malediction_16",Vector2(x,y+3)) and label_at(shop,"Brûlure" if fire else "Malédiction",Vector2(x+22,y),15,"ffc188" if fire else "d6bcfa"),"%s : nom de la durée" % tag)
+			for tick in range(2):
+				check(panel_at(shop,Vector2(x+tick*125,y+23),Vector2(35,19),"2a4941") and label_at(shop,"%d s" % (tick+1),Vector2(x+tick*125+8,y+22),13) and label_at(shop,num(amount),Vector2(x+tick*125+43,y+20),16),"%s : %s après %d s" % [tag,num(amount),tick+1])
+			check(label_at(shop,"→",Vector2(x+89,y+19),17),"%s : flèche de la durée" % tag)
+	var effect_top: float = expected.footer-6
+	if alt.has("slow_seconds"):
+		note("slow")
+		check(panel_at(shop,Vector2(14,effect_top),Vector2(912,35),"193739") and icon_at(shop,"res://assets/ui/icons/ralentissement_24.png",Vector2(20,effect_top+5)),"%s : bandeau du ralentissement" % tag)
+		check(label_at(shop,"Vitesse de la cible",Vector2(48,effect_top+6),16) and label_at(shop,"Inchangée",Vector2(324,effect_top+6),16) and label_at(shop,"−40 % pendant 3 s",Vector2(624,effect_top+6),16,"9ee3ed"),"%s : −40 %% pendant 3 s" % tag)
+	for effect in [["mark_seconds","mark","30283e","marque_24",["Cible marquée","Dégâts des autres défenseurs","Aucune marque","+55 % pendant 4 s"],"edb7ff"],
+			["loot_seconds","loot","393322","butin_24",["Or de combat","Si la cible est éliminée dans les 4 s","Gain normal","+120 %"],"ffce65"],
+			["aura_radius","aura","1b4037","soutien_24",["Dégâts des autres défenseurs","Dans un rayon de 4,2 cases","Aucun bonus","+40 %"],"8ff2c5"]]:
+		if not alt.has(effect[0]): continue
+		note(effect[1])
+		var texts: Array = effect[4]
+		check(panel_at(shop,Vector2(14,effect_top),Vector2(912,48),effect[2]) and icon_at(shop,"res://assets/ui/icons/%s.png" % effect[3],Vector2(20,effect_top+12)),"%s : bandeau %s" % [tag,effect[1]])
+		check(label_at(shop,texts[0],Vector2(48,effect_top+3),16) and label_at(shop,texts[1],Vector2(48,effect_top+24),14) and label_at(shop,texts[2],Vector2(324,effect_top+12),16) and label_at(shop,texts[3],Vector2(624,effect_top+12),16,effect[5]),"%s : %s" % [tag,texts[3]])
+	if alt.has("aura_radius"): check(is_equal_approx(float(alt.aura_radius),Model.AURA_RADIUS),"%s : rayon affiché = rayon du combat" % tag)
+	if alt.has("wounded_bonus"):
+		note("wound")
+		var hit: float = snappedf(alt.damage*(1.0+alt.wounded_bonus),0.01)
+		check(num(hit) == ("12,35" if card.type == 23 else "11,47"),"%s : %s sur cible blessée (fiche de Codex)" % [tag,num(hit)])
+		check(shop.comparison_rows[1][0].text == "Dégâts · cible intacte","%s : ligne des dégâts sur cible intacte" % tag)
+		check(panel_at(shop,Vector2(14,234),Vector2(912,36),"402e29") and label_at(shop,"Dégâts · cible déjà blessée",Vector2(48,240),16,"ffe4db"),"%s : bandeau de la cible blessée" % tag)
+		check(label_at(shop,num(base.damage),Vector2(324,240),16) and label_at(shop,num(hit),Vector2(624,240),16) and label_at(shop,"(+%d %%)" % roundi(alt.wounded_bonus*100),Vector2(516,240),15),"%s : valeurs sur cible blessée" % tag)
+		bar_is(shop,Vector2(384,249),base.damage,80.0,["563e3b","ff9574"],tag+", blessée");bar_is(shop,Vector2(684,249),hit,80.0,["563e3b","ff9574"],tag+", blessée")
+		delta_is(shop,Vector2(806,239),signed(snappedf(hit-base.damage,0.01)),hit > base.damage,tag+", blessée")
+	if alt.has("heavy_mult"):
+		note("profiles")
+		var heavy: bool = alt.has("small_mult")
+		var names: Array = ["ennemi lourd","petit ennemi"] if heavy else ["ennemi rapide","ennemi lourd"]
+		var multipliers: Array = [alt.heavy_mult,alt.small_mult] if heavy else [alt.fast_mult,alt.heavy_mult]
+		check(shop.comparison_rows[1][0].text == "Dégâts · autres ennemis","%s : ligne des autres ennemis" % tag)
+		for line in range(2):
+			var top: float = 234+42*line
+			var hit: float = snappedf(alt.damage*multipliers[line],0.01)
+			var group: Array = [Model.HEAVY_ENEMY_TYPES,Model.SMALL_ENEMY_TYPES][line] if heavy else [Model.FAST_ENEMY_TYPES,Model.HEAVY_ENEMY_TYPES][line]
+			check(is_equal_approx(Model.target_multiplier(alt,{"type":group[0]}),multipliers[line]),"%s : multiplicateur du combat contre %s" % [tag,names[line]])
+			check(panel_at(shop,Vector2(14,top),Vector2(784,36),"1b4037" if multipliers[line] > 1.0 else "402e29") and label_at(shop,"Dégâts · "+names[line],Vector2(48,top+6),16),"%s : bandeau %s" % [tag,names[line]])
+			check(label_at(shop,num(hit),Vector2(624,top+6),16) and label_at(shop,"(×%s)" % num(multipliers[line]),Vector2(516,top+6),15,"8ff2c5" if multipliers[line] > 1.0 else "ffbf90"),"%s : %s contre %s" % [tag,num(hit),names[line]])
+			bar_is(shop,Vector2(684,top+15),hit,80.0,["563e3b","ff9574"],"%s, %s" % [tag,names[line]])
+			var delta: float = snappedf(hit-base.damage,0.01)
+			if is_zero_approx(delta): check(deltas(shop).filter(func(node): return rel(shop,node) == Vector2(806,top+5)).is_empty(),"%s : pas de pastille sans écart contre %s" % [tag,names[line]])
+			else: delta_is(shop,Vector2(806,top+5),signed(delta),delta > 0.0,"%s, %s" % [tag,names[line]])
+	if alt.has("entrance_mult"):
+		note("path")
+		var multipliers: Array[float] = ShopComparison.path_multipliers(alt)
+		var values: Array = ["39,6","22","8,8"] if alt.entrance_mult > 1.0 else ["14,4","36","64,8"]
+		check(not shop.comparison_rows[1][0].visible and not shop.comparison_icons[1].visible,"%s : ligne des dégâts remplacée" % tag)
+		for stage in range(3):
+			var top: float = 192+42*stage
+			var hit: float = snappedf(alt.damage*multipliers[stage],0.01)
+			check(num(hit) == values[stage],"%s : %s à l'étape %d (fiche de Codex)" % [tag,num(hit),stage])
+			check(panel_at(shop,Vector2(14,top),Vector2(784,36),"1b4037" if multipliers[stage] > 1.0 else "402e29" if multipliers[stage] < 1.0 else "19332c") and label_at(shop,"Dégâts · "+["entrée","milieu","fin du trajet"][stage],Vector2(48,top+6),16),"%s : bandeau de l'étape %d" % [tag,stage])
+			for segment in range(3):
+				var active: bool = segment == stage
+				check(rect_at(shop,Vector2(14+[212,242,268][segment],top+(13 if active else 16)),Vector2([28,24,28][segment],10 if active else 4),"f7df99" if active else "66817b"),"%s : segment %d de l'étape %d" % [tag,segment,stage])
+			check(label_at(shop,num(hit),Vector2(624,top+6),16) and has_text(shop,"(×%s)" % num(multipliers[stage])) == (stage != 1),"%s : valeur et multiplicateur de l'étape %d" % [tag,stage])
+			if stage != 1: delta_is(shop,Vector2(806,top+5),signed(snappedf(hit-base.damage,0.01)),hit > base.damage,"%s, étape %d" % [tag,stage])
+			bar_is(shop,Vector2(684,top+15),hit,80.0,["563e3b","ff9574"],"%s, étape %d" % [tag,stage])
+	if alt.has("pivot_bonus"):
+		note("veterans")
+		var m: Model = Model.new(true)
+		m.configure_auxiliary(card.type);m.select_faction(card.faction);m.gold = 5000
+		check(m.buy(3,card.type),"%s : achat pour mesurer le bonus" % tag)
+		for waves in [0,1,6,9]:
+			m.wave = 1+waves
+			check(is_equal_approx(m.pivot_bonus(m.defenders[3]),ShopComparison.pivot_after(alt,waves)),"%s : bonus après %d vagues" % [tag,waves])
+		var notes: Array = ["","+16 % / vague","+90 % max."]
+		for line in range(3):
+			var waves: int = [0,1,6][line]
+			var top: float = 192+42*line
+			var hit: float = snappedf(alt.damage*(1.0+ShopComparison.pivot_after(alt,waves)),0.01)
+			check(panel_at(shop,Vector2(14,top),Vector2(784,36),"1b4037" if waves == 6 else "19332c") and label_at(shop,["Dégâts à l’achat","Après 1 vague","Après 6 vagues"][line],Vector2(48,top+6),16),"%s : bandeau après %d vagues" % [tag,waves])
+			var lit: int = 0
+			for segment in range(6):
+				var at := Vector2(14+208+15*segment,top+13)
+				if rect_at(shop,at,Vector2(12,10),"f7df99"): lit += 1
+				else: check(rect_at(shop,at,Vector2(12,10),"506961"),"%s : segment %d éteint" % [tag,segment])
+			check(lit == waves,"%s : %d segments allumés après %d vagues" % [tag,lit,waves])
+			check(label_at(shop,num(hit),Vector2(624,top+6),16) and (line == 0 or label_at(shop,notes[line],Vector2(516,top+6),14,"8ff2c5")),"%s : %s après %d vagues" % [tag,num(hit),waves])
+			if waves > 0: delta_is(shop,Vector2(806,top+5),signed(snappedf(hit-base.damage,0.01)),hit > base.damage,"%s, %d vagues" % [tag,waves])
+
+func verify_crowds(shop: ShopScreen, card: Dictionary, tops: Array) -> void:
+	var base: Dictionary = Model.ROSTER[card.family];var alt: Dictionary = Model.ROSTER[card.type]
+	var special: bool = alt.has("volatile_seconds")
+	for side in range(2):
+		var stats: Dictionary = base if side == 0 else alt
+		var amount: int = int(stats.get("secondary_cap",0))
+		var crowd: Control = shop.comparison.layer.get_node_or_null("Crowd%d" % side)
+		check((crowd != null) == (amount > 0),"%s : silhouettes seulement avec un plafond (%d)" % [card.name,amount])
+		if crowd == null: continue
+		note("crowd_special" if special else "crowd")
+		check(crowd.count == amount and rel(shop,crowd) == Vector2(390+300*side,394.0 if special else tops[5]+5) and crowd.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : %d silhouettes" % [card.name,amount])
+		if not special: check(shop.comparison_rows[5][side+1].text == "%d max." % amount and shop.comparison_table[5][side+1] == "%d maximum" % amount,"%s : « %d max. » devant les silhouettes" % [card.name,amount])
+
+# ---------------------------------------------------------------- pied d'état
+func part_is(shop: ShopScreen, x: float, y: float, tag: String, text: String, ink: String, value: float = -1.0, total: float = 1.0) -> bool:
+	var width: int = 24 if tag.ends_with("_24") else 16
+	if not tag.is_empty() and not mark_at(shop,tag,Vector2(x,y+12-width/2)): return false
+	if not label_at(shop,text,Vector2(x+width+8,y),15,ink): return false
+	if value < 0.0: return rects_at(shop,Vector2(x,y+25)).is_empty()
+	var found: Array = rects_at(shop,Vector2(x,y+25))
+	var filled: int = mini(259,roundi(260.0*value/total))
+	if found.is_empty() or found[0].size != Vector2(260,4) or found[0].color != Color("345247"): return false
+	return found.size() == (2 if filled > 0 else 1) and (filled == 0 or (found[1].size == Vector2(filled,4) and found[1].color == Color(ink)))
+
+func verify_footer(side: int) -> void:
+	for sample in [["rich",200,100000],["poor",0,0],["partial",80,1000],["edge",120,599],["blocked",80,1000],["owned",200,100000]]:
+		var p := profile_with(side,sample[1],sample[2])
+		var shop := open_shop(p,side)
+		var cards: Array = shop.all_cards
+		if sample[0] == "blocked": p.blocked = true
+		if sample[0] == "owned":
+			for card in cards: check(p.buy_shop_unit(side,card.id),"Achat de %s pour le pied d'état" % card.name)
+			check(p.select_shop_unit(side,cards[3].id),"Choix de la quatrième recrue")
+			check(p.buy_heroic_upgrade(side,cards[5].id),"Amélioration de %s" % cards[5].name)
+		shop.refresh()
+		var before := JSON.stringify(p.data)
+		for n in range(cards.size()):
+			var card: Dictionary = compare(shop,n)
+			var y: float = shop.comparison_note.position.y
+			var tag: String = "%s (%s)" % [card.name,sample[0]]
+			var bank: Dictionary = p.data.banks[side]
+			var state: Dictionary = ShopMarks.card_state(p,side,card)
+			var parts: int = decor(shop).filter(func(node): return node is Label and node.position.y == y and node.position.x in [48.0,56.0,348.0,356.0,648.0,656.0]).size()
+			if p.blocked:
+				note("footer_blocked")
+				check(part_is(shop,24,y,ShopMarks.LOCK,state.status,"f5cc8c") and parts == 1,"%s : seule la progression indisponible" % tag)
+			elif bank.shop_owned.has(card.id):
+				note("footer_owned")
+				check(part_is(shop,24,y,"possedee_24","Débloquée définitivement","c5e7cc"),"%s : recrue débloquée" % tag)
+				check(part_is(shop,324,y,"choisie_24","Renfort choisi","a7edbf") == state.chosen,"%s : renfort choisi seulement s'il l'est" % tag)
+				check(part_is(shop,624,y,"heroique_16","Amélioration acquise","ebd0ff") == p.heroic_upgraded(side,card.id),"%s : amélioration seulement si acquise" % tag)
+				check(parts == 1+int(state.chosen)+int(p.heroic_upgraded(side,card.id)),"%s : pied de %d parties" % [tag,parts])
+				if state.chosen: note("footer_chosen")
+				if p.heroic_upgraded(side,card.id): note("footer_heroic")
+			else:
+				var wins: int = sample[1]
+				var needed: int = int(card.get("unlock_missions",0))
+				var missing: int = int(card.po)-int(bank.resource)
+				check(part_is(shop,24,y,"po_16","Déblocage · %d PO" % card.po,"efe4c9"),"%s : prix du déblocage" % tag)
+				if wins < needed:
+					note("footer_missions")
+					check(part_is(shop,324,y,ShopMarks.LOCK,"%d / %d missions réussies" % [wins,needed],"b4d7d1",wins,needed),"%s : jauge des missions" % tag)
+				if missing > 0:
+					note("footer_po")
+					check(part_is(shop,624,y,"po_16","Il manque %d PO" % missing,"f6ce83",bank.resource,card.po),"%s : jauge des PO" % tag)
+				var possible: bool = p.shop_error(side,card.id).is_empty()
+				check(possible == (wins >= needed and missing <= 0),"%s : achat possible si les deux conditions sont remplies" % tag)
+				if possible:
+					note("footer_buy")
+					check(part_is(shop,324,y,"","Achat possible","a7edbf") and part_is(shop,624,y,"po_16","Après achat · %d PO" % -missing,"f6ce83"),"%s : achat possible et solde après achat" % tag)
+				if wins < needed and missing > 0: note("footer_full")
+				check(parts == 1+int(wins < needed)+int(missing > 0)+(2 if possible else 0),"%s : pied de %d parties" % [tag,parts])
+			check(y+57 < shop.comparison_close.position.y,"%s : pied au-dessus du retour" % tag)
+		shop._close_comparison()
+		check(JSON.stringify(p.data) == before,"Faction %d (%s) : profil inchangé" % [side,sample[0]])
+		shop.free()
+
+# ---------------------------------------------------------------- comparaison au renfort choisi
+func verify_pairs(side: int) -> void:
+	var p := profile_with(side,200,100000)
+	var shop := open_shop(p,side)
+	var cards: Array = shop.all_cards
+	compare(shop,0)
+	check(shop.comparison.switcher == null,"Faction %d : aucun renfort choisi, pas de bascule" % side)
+	note("no_reference")
+	for card in cards: p.buy_shop_unit(side,card.id)
+	for r in [0,7,19]:
+		var reference: Dictionary = cards[r]
+		check(p.select_shop_unit(side,reference.id),"Choix de %s" % reference.name)
+		var before := JSON.stringify(p.data)
+		for n in range(cards.size()):
+			var card: Dictionary = compare(shop,n)
+			var tag: String = "%s face à %s" % [card.name,reference.name]
+			if n == r:
+				note("pair_self")
+				check(shop.comparison.switcher == null and not shop.comparison.paired,"%s : pas de comparaison avec soi-même" % tag)
+				shop.comparison.requested = true;shop._show_comparison(n)
+				check(not shop.comparison.paired and shop.comparison_title.text == "Comparer · "+card.name,"%s : la demande reste sans effet sur sa propre fiche" % tag)
+				continue
+			var switcher: Button = shop.comparison.switcher
+			check(switcher != null and switcher.text == "Comparer à mon renfort" and switcher.position == Vector2(24,shop.comparison_close.position.y) and switcher.size == Vector2(295,38),"%s : bouton « Comparer à mon renfort »" % tag)
+			if switcher == null: continue
+			check(switcher.get_child(0).texture == Portraits.unit(reference.type),"%s : portrait du renfort sur le bouton" % tag)
+			switcher.pressed.emit()
+			note("pair")
+			var base: Dictionary = Model.ROSTER[reference.type];var alt: Dictionary = Model.ROSTER[card.type]
+			check(shop.comparison.paired and shop.comparison_title.text == "Comparer les renforts" and shop.comparison_headers[1].text == reference.name and shop.comparison_headers[2].text == card.name,"%s : titres des renforts" % tag)
+			check(shop.comparison_portraits[0].texture == Portraits.unit(reference.type) and shop.comparison_portraits[1].texture == Portraits.unit(card.type),"%s : portraits des deux renforts" % tag)
+			check(shop.comparison_panel.size.y == 550 and shop.comparison_panel.position.y == 125 and shop.comparison_note.position.y == 448 and shop.comparison_close.position.y == 494,"%s : panneau compact" % tag)
+			var keys: Array = ["price","damage","interval","range"]
+			for row in range(8):
+				var cells: Array = shop.comparison_rows[row]
+				if row >= 4:
+					check(not cells[0].visible and not shop.comparison_icons[row].visible and not shop.comparison_badges[row].visible,"%s : ligne %d masquée" % [tag,row]);continue
+				check(cells[0].visible and cells[1].text == num(base[keys[row]])+(" s" if row == 2 else ""),"%s : valeur du renfort ligne %d" % [tag,row])
+				var delta: float = snappedf(float(alt[keys[row]])-float(base[keys[row]]),0.0001)
+				var found: Array = deltas(shop).filter(func(node): return rel(shop,node) == Vector2(806,154+row*42+1))
+				check(found.size() == (0 if is_zero_approx(delta) else 1),"%s : écart ligne %d" % [tag,row])
+				if not is_zero_approx(delta): delta_is(shop,Vector2(806,154+row*42+1),signed(delta)+[" or",""," s",""][row],(delta > 0.0) == (row in [1,3]),"%s, ligne %d" % [tag,row])
+			check(shop.comparison_rows[1][0].text == "Dégâts directs de base","%s : dégâts directs de base" % tag)
+			verify_bars(shop,card,[reference.type,card.type],[154,196,238,280],true)
+			check(label_at(shop,card.name,Vector2(24,418),15,"f3dca7") and part_is(shop,382,71,"choisie_24","Renfort choisi","a7edbf"),"%s : nom de la recrue et repère du renfort choisi" % tag)
+			for column in range(2):
+				var entry: Dictionary = [reference,card][column]
+				var x: float = 324+300*column
+				check(label_at(shop,entry.role,Vector2(x,326),14) and label_at(shop,Model.ROSTER[entry.family].name,Vector2(x+44,373),15),"%s : rôle et famille de %s" % [tag,entry.name])
+				var tiles: Array = decor(shop).filter(func(node): return node is Portraits.Portrait and rel(shop,node) == Vector2(x,365))
+				check(tiles.size() == 1 and tiles[0].texture == Portraits.unit(entry.family),"%s : portrait de la famille de %s" % [tag,entry.name])
+			check(label_at(shop,"Rôle",Vector2(24,326),16) and label_at(shop,"Talents partagés avec",Vector2(24,373),16) and not has_text(shop,TALENTS),"%s : rôle et talents, sans la note générique" % tag)
+			check(decor(shop).filter(func(node): return node.get_script() != null and node.get("count") != null).is_empty(),"%s : pas de silhouettes entre renforts" % tag)
+			switcher = shop.comparison.switcher
+			check(switcher != null and switcher.text == "Voir la fiche détaillée" and switcher.has_focus() and switcher.get_child(0).texture == Portraits.unit(card.type),"%s : bouton de retour à la fiche détaillée" % tag)
+			if switcher != null and n%5 == 0:
+				switcher.pressed.emit()
+				note("pair_back")
+				check(not shop.comparison.paired and shop.comparison_title.text == "Comparer · "+card.name and shop.comparison.switcher.has_focus(),"%s : retour à la fiche détaillée" % tag)
+		check(JSON.stringify(p.data) == before,"Faction %d : comparer les renforts ne change ni choix ni achat" % side)
+	p.blocked = true
+	compare(shop,1)
+	check(shop.comparison.switcher == null,"Faction %d : profil bloqué, pas de bascule" % side)
+	shop._close_comparison()
+	shop._toggle_comparison()
+	check(not shop.comparison_overlay.visible,"Faction %d : bascule sans effet hors du comparatif" % side)
+	shop.free()
+
+# ---------------------------------------------------------------- navigation
+func key(code: Key) -> InputEventKey:
+	var event := InputEventKey.new();event.keycode = code;event.pressed = true;return event
+
+func verify_navigation(side: int) -> void:
+	var p := profile_with(side,200,100000)
+	var shop := open_shop(p,side)
+	var cards: Array = shop.all_cards
+	var before := JSON.stringify(p.data)
+	var prev: Button = shop.comparison.nav_buttons[0];var next: Button = shop.comparison.nav_buttons[1]
+	check(prev.get_parent() == shop.comparison_overlay and prev.position == Vector2(46,362) and next.position == Vector2(1126,362) and prev.size == Vector2(108,76),"Faction %d : boutons de navigation sur le voile" % side)
+	check(shop.comparison.nav_tiles[0].position == Vector2(36,6) and shop.comparison.nav_tiles[1].position == Vector2(8,6) and shop.comparison.nav_tiles[0].size == Vector2(64,64),"Faction %d : portraits des voisines" % side)
+	check(shop.comparison.position_label.position == Vector2(780,20) and shop.comparison.position_label.get_parent() == shop.comparison_panel,"Faction %d : rang dans la faction en haut à droite" % side)
+	compare(shop,0)
+	for n in range(cards.size()):
+		check(shop.comparison.current == n and shop.page == n/2 and shop.comparison_headers[2].text == cards[n].name and shop.comparison.position_label.text == "%d / %d" % [n+1,cards.size()],"Faction %d : fiche %d" % [side,n])
+		for direction in range(2):
+			var target: int = n+2*direction-1
+			var button: Button = shop.comparison.nav_buttons[direction]
+			var active: bool = target >= 0 and target < cards.size()
+			check(button.visible == active and button.disabled == not active,"Faction %d, fiche %d : direction %d %s" % [side,n,direction,"active" if active else "masquée"])
+			if active: check(button.tooltip_text == cards[target].name and button.accessibility_name == ["Recrue précédente","Recrue suivante"][direction]+" : "+cards[target].name and shop.comparison.nav_tiles[direction].texture == Portraits.unit(cards[target].type),"Faction %d, fiche %d : voisine %s" % [side,n,cards[target].name])
+			else: note("nav_ends")
+		if n%2 == 1 and n+1 < cards.size(): note("nav_pages")
+		if n < cards.size()-1:
+			if n%3 == 0: next.pressed.emit();note("nav_buttons")
+			else: shop._input(key(KEY_RIGHT));note("nav_keys")
+		check(shop.comparison_close.has_focus(),"Faction %d : focus sur le retour après la navigation" % side)
+	shop._input(key(KEY_RIGHT))
+	check(shop.comparison.current == cards.size()-1,"Faction %d : pas de fiche après la dernière" % side)
+	shop._input(key(KEY_LEFT));prev.pressed.emit()
+	check(shop.comparison.current == cards.size()-3 and shop.page == (cards.size()-3)/2,"Faction %d : retour en arrière, au clavier puis au clic" % side)
+	shop._unhandled_key_input(key(KEY_ESCAPE))
+	check(not shop.comparison_overlay.visible and shop.page == (cards.size()-3)/2 and root.gui_get_focus_owner() == shop.compare_buttons[(cards.size()-3)%2] and shop.comparison.layer == null,"Faction %d : Échap ramène à la page de la dernière fiche, sur son bouton Comparer" % side)
+	note("escape")
+	var page: int = shop.page
+	shop._input(key(KEY_LEFT));shop._step_comparison(-1)
+	check(not shop.comparison_overlay.visible and shop.page == page,"Faction %d : flèches sans effet hors du comparatif" % side)
+	# Hors du comparatif, les flèches restent au focus de la page : un vrai événement doit quitter le bouton Comparer.
+	var focused: Control = root.gui_get_focus_owner()
+	root.push_input(key(KEY_LEFT if (cards.size()-3)%2 == 1 else KEY_RIGHT))
+	check(root.gui_get_focus_owner() != focused and root.gui_get_focus_owner() != null and not shop.comparison_overlay.visible,"Faction %d : hors du comparatif, la flèche déplace le focus de la page" % side)
+	compare(shop,2)
+	root.push_input(key(KEY_RIGHT))
+	check(shop.comparison.current == 3 and shop.comparison_close.has_focus(),"Faction %d : dans le comparatif, un vrai événement de flèche change de fiche sans déplacer le focus" % side)
+	shop._close_comparison()
+	# La demande de comparaison au renfort suit la navigation, mais le bouton Comparer rouvre la fiche détaillée.
+	for card in cards: p.buy_shop_unit(side,card.id)
+	p.select_shop_unit(side,cards[0].id)
+	before = JSON.stringify(p.data)
+	compare(shop,4)
+	shop.comparison.switcher.pressed.emit()
+	shop._input(key(KEY_RIGHT))
+	check(shop.comparison.paired and shop.comparison.current == 5 and shop.comparison_title.text == "Comparer les renforts","Faction %d : la comparaison au renfort reste pendant la navigation" % side)
+	note("requested_kept")
+	shop._input(key(KEY_LEFT));shop._input(key(KEY_LEFT));shop._input(key(KEY_LEFT));shop._input(key(KEY_LEFT));shop._input(key(KEY_LEFT))
+	check(shop.comparison.current == 0 and not shop.comparison.paired and shop.comparison.switcher == null,"Faction %d : sur la fiche du renfort lui-même, détail habituel" % side)
+	shop._input(key(KEY_RIGHT))
+	check(shop.comparison.paired and shop.comparison.current == 1,"Faction %d : la demande reprend sur la fiche suivante" % side)
+	shop._close_comparison();compare(shop,6)
+	check(not shop.comparison.paired and shop.comparison_title.text == "Comparer · "+cards[6].name,"Faction %d : le bouton Comparer rouvre la fiche détaillée" % side)
+	note("requested_reset")
+	check(JSON.stringify(p.data) == before,"Faction %d : naviguer ne change ni choix ni achat" % side)
+	shop._close_comparison()
+	shop.free()

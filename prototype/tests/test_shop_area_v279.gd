@@ -33,23 +33,28 @@ func run_checks() -> void:
 				var expected: int = 4+(3 if base.has("secondary_damage") or unit.has("secondary_damage") else 0)+(1 if float(unit.get("curse_damage",0.0)) > 0.0 else 0)
 				shop._compare(index)
 				await process_frame
-				var rows: Array = shop.comparison_rows.filter(func(row): return row[0].visible)
+				var rows: Array = shop.comparison_table
 				check(rows.size() == expected,"%s : %d lignes attendues, %d affichées" % [card.name,expected,rows.size()])
-				check(rows[1][1].text == shop._number(base.damage) and rows[1][2].text == shop._number(unit.damage),"%s : le tir principal reste en deuxième ligne" % card.name)
+				check(rows[1][1] == shop._number(base.damage) and rows[1][2] == shop._number(unit.damage),"%s : le tir principal reste en deuxième ligne" % card.name)
 				if base.has("secondary_damage"):
 					var titles: Array[String] = ["Dégâts du rebond" if card.family == 3 else "Dégâts sur chaque voisin","Autres ennemis touchés","Distance du rebond" if card.family == 3 else "Rayon de l’explosion"]
 					var cells: Array = ["Aucun","Aucun","—"]
 					if unit.has("secondary_damage"): cells = [shop._number(unit.secondary_damage),"%d maximum" % unit.secondary_cap,shop._number(unit.radius)]
 					elif int(card.type) in VOLATILE: cells = ["80 (à la mort de la cible)","Tous dans le rayon","1,4"]
 					for row in range(3):
-						check(rows[4+row][0].text == titles[row] and rows[4+row][1].text == BASE_CELLS[int(card.family)][row] and rows[4+row][2].text == cells[row],"%s : %s, %s face à %s" % [card.name,titles[row],rows[4+row][1].text,rows[4+row][2].text])
+						check(rows[4+row][0] == titles[row] and rows[4+row][1] == BASE_CELLS[int(card.family)][row] and rows[4+row][2] == cells[row],"%s : %s, %s face à %s" % [card.name,titles[row],rows[4+row][1],rows[4+row][2]])
 					if not unit.has("secondary_damage"): without.append(int(card.type))
 				check((int(card.type) in VOLATILE) == (float(unit.get("volatile_damage",0.0)) > 0.0),"%s : réaction en chaîne connue" % card.name)
-				for row in rows:
-					for label in row: check(label.get_line_count() == 1 and label.get_minimum_size().y <= label.size.y and label.get_minimum_size().x <= label.size.x,"%s : « %s » tient sur sa ligne" % [card.name,label.text])
-				check(shop.comparison_note.position.y >= rows[-1][0].position.y+36 and shop.comparison_close.position.y >= shop.comparison_note.position.y+shop.comparison_note.get_minimum_size().y,"%s : note sous la dernière ligne, bouton sous la note" % card.name)
+				# Depuis la v0.325 : contenu lu dans le tableau logique ; l'habillage (maquettes de Codex) renomme ou remplace certaines lignes.
+				for row in shop.comparison_rows:
+					for label in row:
+						if label.visible: check(label.get_line_count() == 1 and label.get_minimum_size().y <= label.size.y and label.get_minimum_size().x <= label.size.x,"%s : « %s » tient sur sa ligne" % [card.name,label.text])
+				var bottom: float = 0.0
+				for node in shop.comparison.layer.find_children("*","Control",true,false):
+					if node.is_visible_in_tree() and node.get_parent() == shop.comparison.layer and node != shop.comparison.switcher: bottom = maxf(bottom,node.position.y+node.size.y)
+				check(shop.comparison_close.position.y >= bottom-38.0,"%s : habillage au-dessus du bouton de retour" % card.name)
 				check(Rect2(0,0,1280,800).encloses(shop.comparison_panel.get_global_rect()) and shop.comparison_panel.get_global_rect().encloses(shop.comparison_close.get_global_rect()),"%s : le comparatif reste dans la fenêtre" % card.name)
-				check(shop.comparison_rows.all(func(row): return row[0].visible or row[0].text.is_empty()),"%s : aucune ligne cachée ne garde un texte" % card.name)
+				check(range(rows.size(),8).all(func(row): return not shop.comparison_rows[row][0].visible and shop.comparison_rows[row][0].text.is_empty()),"%s : aucune ligne vide ne garde un texte" % card.name)
 				shop._close_comparison()
 		scene.free()
 	without.sort();var sorted: Array[int] = WITHOUT.duplicate();sorted.sort()
