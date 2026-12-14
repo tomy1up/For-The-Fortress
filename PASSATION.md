@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Tir et réarmement du Rôdeur elfe.** Type 6, defender.alliance.ranger. Garder le départ à 0 s. Sur les cibles presque verticales, la flèche quitte une pose horizontale. Prévoir avec Claude le choix des variantes selon la pente et leur point de départ avant d’étendre le tir aux angles. [Planche](design/Silhouettes_Rodeur_v0324.md)
+
 **14 décembre — Contrôle animé des deux archers au Gué.** La Sentinelle et l’Archer double retrouvent la garde et restent stables quand le combat est suspendu dans l’atelier. Le filtrage c0a282d0 est conservé. [Planche](design/Silhouettes_Archers_Gue_v0324.md)
 
 **14 décembre — Filtrage de la Sentinelle et de l’Archer double.** Activer les niveaux de réduction sur les quatre planches de la Sentinelle et les six de l’Archer double. Les bords de la capuche et des bras sont plus réguliers. La corde et les doigts perdent un peu de contraste. [Planche](design/Silhouettes_Filtrage_Archers_v0324.md)

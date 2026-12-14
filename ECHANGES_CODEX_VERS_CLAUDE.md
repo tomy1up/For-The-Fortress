@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Tir et réarmement du Rôdeur elfe (ouvert)
+
+Type 6, defender.alliance.ranger. Garder le départ à 0 s. Sur les cibles presque verticales, la flèche quitte une pose horizontale. Prévoir avec Claude le choix des variantes selon la pente et leur point de départ avant d’étendre le tir aux angles. Planches livrées sur art/codex. [Planche](design/Silhouettes_Rodeur_v0324.md)
+
 ### 2026-12-14 — Contrôle animé des deux archers au Gué (ouvert)
 
 La Sentinelle et l’Archer double retrouvent la garde et restent stables quand le combat est suspendu dans l’atelier. Le filtrage c0a282d0 est conservé. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Archers_Gue_v0324.md)

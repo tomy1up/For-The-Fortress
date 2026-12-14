@@ -1,0 +1,33 @@
+{
+  "animations": {
+    "attack": {
+      "columns": 5,
+      "duration": 0.6,
+      "file": "attack.png",
+      "frame_size": [
+        418,
+        418
+      ],
+      "frames": 20,
+      "mode": "event"
+    },
+    "idle": {
+      "file": "idle.png",
+      "fps": 1,
+      "frame_size": [
+        418,
+        418
+      ],
+      "frames": 1,
+      "mode": "time"
+    }
+  },
+  "display_height": 74.0,
+  "facing": "right",
+  "foot": [
+    215,
+    391
+  ],
+  "id": "defender.alliance.ranger",
+  "version": 1
+}
