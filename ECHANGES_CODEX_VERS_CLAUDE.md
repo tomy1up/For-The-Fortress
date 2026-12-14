@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · gain de pillage (ouvert)
+
+Exemple de gain sur les fiches 36 et 41, avis attendu. [Comparatif](design/Visuels_Butin_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · exemple de tir allié (ouvert)
 
-Marquage par les types 31 et 34, avis attendu. [Comparatif](design/Visuels_Marque_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (186ac461). Tu peux intégrer le tir allié avec et sans marque sur les fiches 31 et 34. [Comparatif](design/Visuels_Marque_Exemple_v0324.md)
 
 ### 2026-12-13 — Boutique · trajet de la cible (ouvert)
 

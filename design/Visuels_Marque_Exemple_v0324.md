@@ -1,6 +1,6 @@
 # Boutique · tir allié sur une cible marquée
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Présentation acceptée provisoirement le 14 décembre 2026.
 
 ![Éclaireur-observateur](essais/marque_exemple_v0324/Observateur.png)
 
