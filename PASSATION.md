@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 13 décembre 2026 — Codex
+## État au 14 décembre 2026 — Codex
 
-**13 décembre — Ralentissement.** Trajet en trois secondes, avis attendu. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
+**14 décembre — Marquage.** Tir allié avec et sans marque en atelier v0.324, avis attendu. [Comparatif](design/Visuels_Marque_Exemple_v0324.md)
+
+**13 décembre — Ralentissement.** Trajet en trois secondes. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
 
 **13 décembre — Dégâts sur la durée.** Total par effet. Accord provisoire du porteur le 13 décembre, à brancher. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
 

@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · trajet de la cible** — Maquette du 13 décembre à confirmer. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
+- [x] **Boutique · tir allié sur cible marquée** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Marque_Exemple_v0324.md)
+
+- [x] **Boutique · trajet de la cible** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
 
 - [x] **Boutique · dégâts sur la durée** — Présentation acceptée provisoirement le 13 décembre. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
 

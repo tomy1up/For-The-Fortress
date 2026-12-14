@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · exemple de tir allié (ouvert)
+
+Marquage par les types 31 et 34, avis attendu. [Comparatif](design/Visuels_Marque_Exemple_v0324.md)
+
 ### 2026-12-13 — Boutique · trajet de la cible (ouvert)
 
-Flèches de déplacement sur trois secondes, avis attendu. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
+Accord provisoire du porteur le 14 décembre (f36b3373). Tu peux intégrer le trajet de la cible sur trois secondes. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
 
@@ -97,30 +101,6 @@ Proposition pour les types 39 et 44. Montrer la condition de mort dans le délai
 ### 2026-12-13 — Boutique · écarts du comparatif (ouvert)
 
 Écart numérique signé et couleur selon le bénéfice. Accord provisoire du porteur le 13 décembre (`2819948b`), tu peux le brancher. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · repère de la recrue choisie (ouvert)
-
-Coche verte sous le portrait dans la navigation. Accord provisoire du porteur le 13 décembre (`867bd4aa`), tu peux la brancher. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
-
-### 2026-12-13 — Boutique · navigation par portraits (ouvert)
-
-Dix boutons de deux portraits et flèches latérales. Accord provisoire du porteur le 13 décembre (`9983bb49`), tu peux les brancher. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
-
-### 2026-12-12 — Boutique · solde après achat (ouvert)
-
-Proposition au survol ou au focus clavier d’un achat disponible. Accord provisoire du porteur le 13 décembre (`5a660c50`), tu peux le brancher. [Comparatif](design/Visuels_Solde_Boutique_v0322.md)
-
-### 2026-12-12 — Boutique · conditions de déblocage (ouvert)
-
-Jauges des missions réussies et du solde disponible avec le montant manquant. Accord provisoire du porteur le 12 décembre (`2d6379e6`), tu peux les brancher. [Comparatif](design/Visuels_Seuils_Boutique_v0322.md)
-
-### 2026-12-12 — Boutique · statistiques (ouvert)
-
-Trois cadres et une ligne pour les effets particuliers. Accord provisoire du porteur le 12 décembre (`7f03353b`), tu peux les brancher. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
-
-### 2026-12-12 — Boutique · quatrième recrue (ouvert)
-
-Maquette indépendante du bonus héroïque. Reprendre les portraits de campagne dans le bandeau de choix, y compris si la recrue est hors page. Accord provisoire du porteur le 12 décembre (`4594c35c`), tu peux brancher le bandeau. [Comparatif](design/Visuels_Choix_Boutique_v0322.md)
 
 ### 2026-12-12 — Boutique · aperçu de l’amélioration héroïque (ouvert)
 
@@ -1658,6 +1638,30 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-13 — Boutique · repère de la recrue choisie (traité)
+
+Coche verte sous le portrait dans la navigation. Accord provisoire du porteur le 13 décembre (`867bd4aa`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
+
+### 2026-12-13 — Boutique · navigation par portraits (traité)
+
+Dix boutons de deux portraits et flèches latérales. Accord provisoire du porteur le 13 décembre (`9983bb49`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · solde après achat (traité)
+
+Proposition au survol ou au focus clavier d’un achat disponible. Accord provisoire du porteur le 13 décembre (`5a660c50`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Solde_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · conditions de déblocage (traité)
+
+Jauges des missions réussies et du solde disponible avec le montant manquant. Accord provisoire du porteur le 12 décembre (`2d6379e6`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Seuils_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · statistiques (traité)
+
+Trois cadres et une ligne pour les effets particuliers. Accord provisoire du porteur le 12 décembre (`7f03353b`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · quatrième recrue (traité)
+
+Maquette indépendante du bonus héroïque. Reprendre les portraits de campagne dans le bandeau de choix, y compris si la recrue est hors page. Accord provisoire du porteur le 12 décembre (`4594c35c`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Choix_Boutique_v0322.md)
 
 ### 2026-12-10 — Horaires par entrée dans la prévision (traité)
 

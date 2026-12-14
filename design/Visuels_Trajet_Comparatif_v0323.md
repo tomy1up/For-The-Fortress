@@ -1,6 +1,6 @@
 # Boutique · trajet de la cible
 
-Maquette du 13 décembre 2026 sur la v0.323. Avis attendu.
+Maquette du 13 décembre 2026 sur la v0.323. Présentation acceptée provisoirement le 14 décembre 2026.
 
 ![Chaman des marais](essais/trajet_comparatif_v0323/Marais.png)
 
