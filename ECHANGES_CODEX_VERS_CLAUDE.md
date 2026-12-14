@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Filtrage de la Sentinelle et de l’Archer double (ouvert)
+
+Activer les niveaux de réduction sur les quatre planches de la Sentinelle et les six de l’Archer double. Les bords de la capuche et des bras sont plus réguliers. La corde et les doigts perdent un peu de contraste. Réglages d’import livrés sur art/codex. Réimporter avant contrôle en combat. [Planche](design/Silhouettes_Filtrage_Archers_v0324.md)
+
 ### 2026-12-14 — Silhouettes des deux héros (ouvert)
 
 Les types 48 et 49 utilisent bien leurs poses d’attaque à 0,46 s et 0,808 s. Les deux héros sont hors famille de talents et hors des 40 recrues de boutique. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Heros_v0324.md)

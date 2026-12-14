@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Filtrage de la Sentinelle et de l’Archer double.** Activer les niveaux de réduction sur les quatre planches de la Sentinelle et les six de l’Archer double. Les bords de la capuche et des bras sont plus réguliers. La corde et les doigts perdent un peu de contraste. [Planche](design/Silhouettes_Filtrage_Archers_v0324.md)
+
 **14 décembre — Silhouettes des deux héros.** Les types 48 et 49 utilisent bien leurs poses d’attaque à 0,46 s et 0,808 s. Les deux héros sont hors famille de talents et hors des 40 recrues de boutique. [Planche](design/Silhouettes_Heros_v0324.md)
 
 **14 décembre — Silhouettes des 23 défenseurs de la Horde.** Le Traqueur troll et le Grenadier gobelin (8 et 9) conservent une impulsion globale. Les 21 autres défenseurs de ces familles atteignent l’état attack. [Planche](design/Silhouettes_Horde_v0324.md)
