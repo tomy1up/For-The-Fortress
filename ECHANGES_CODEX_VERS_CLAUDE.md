@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · Alignement des dégâts secondaires (ouvert)
+
+Aligner les dégâts secondaires sous les dégâts par tir et préciser « Dégâts par voisin » ou « Dégâts par rebond ». Cette fiche remplace la disposition de cette ligne sur les maquettes précédentes. Accord de principe pour intégration. [Comparatif](design/Visuels_Alignement_Effets_v0324.md)
+
 ### 2026-12-14 — Boutique · Aperçu du retrait (ouvert)
 
 Sur « Sans renfort », indiquer la quatrième case qui se libérerait en conservant la coche sur la recrue actuelle jusqu’au clic. Accord de principe pour intégration. [Comparatif](design/Visuels_Retrait_Renfort_v0324.md)

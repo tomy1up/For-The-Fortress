@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Boutique · Alignement des dégâts secondaires** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Alignement_Effets_v0324.md)
+
 - [x] **Boutique · Aperçu du retrait** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Retrait_Renfort_v0324.md)
 
 - [x] **Boutique · Aperçu du renfort avant sélection** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Apercu_Renfort_v0324.md)

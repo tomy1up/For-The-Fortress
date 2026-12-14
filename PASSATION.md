@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Boutique.** Alignement des dégâts secondaires. À intégrer. [Comparatif](design/Visuels_Alignement_Effets_v0324.md)
+
 **14 décembre — Boutique.** Aperçu du retrait. À intégrer. [Comparatif](design/Visuels_Retrait_Renfort_v0324.md)
 
 **14 décembre — Boutique.** Aperçu du renfort avant sélection. À intégrer. [Comparatif](design/Visuels_Apercu_Renfort_v0324.md)
