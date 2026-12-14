@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Boutique · Portrait de la famille de talents** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Familles_Cartes_v0324.md)
+
 - [x] **Boutique · Rôles visibles sur les cartes** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Roles_Cartes_v0324.md)
 
 - [x] **Boutique · dégâts après amélioration** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)

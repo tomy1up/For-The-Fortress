@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · Portrait de la famille de talents (ouvert)
+
+Afficher le portrait et le nom de l’unité de base après « Talents partagés avec » sur les deux cartes. Accord de principe pour intégration. [Comparatif](design/Visuels_Familles_Cartes_v0324.md)
+
 ### 2026-12-14 — Boutique · Rôles visibles sur les cartes (ouvert)
 
 Reprendre les pictogrammes de rôle du comparatif sur les deux cartes de chaque page. Accord de principe pour intégration. [Comparatif](design/Visuels_Roles_Cartes_v0324.md)

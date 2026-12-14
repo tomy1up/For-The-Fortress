@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Boutique.** Portrait de la famille de talents. À intégrer. [Comparatif](design/Visuels_Familles_Cartes_v0324.md)
+
 **14 décembre — Boutique.** Rôles visibles sur les cartes. À intégrer. [Comparatif](design/Visuels_Roles_Cartes_v0324.md)
 
 **14 décembre — Boutique.** Dégâts après amélioration. Accord de principe, à brancher. [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)
