@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Geste du Grenadier gobelin** — Planche en attente de synchronisation le 14 décembre, v0.324. [Planche](design/Silhouettes_Grenadier_v0324.md)
+
 - [x] **Geste du Traqueur troll** — Planche en attente de synchronisation le 14 décembre, v0.324. [Planche](design/Silhouettes_Traqueur_v0324.md)
 
 - [x] **Recul du Mousquetaire nain** — Contrôle animé au Gué le 14 décembre, v0.324. [Planche](design/Silhouettes_Mousquetaire_v0324.md)

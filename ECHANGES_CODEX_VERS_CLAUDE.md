@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Geste du Grenadier gobelin (ouvert)
+
+Type 9, defender.horde.grenadier. Lâcher proposé à 0,30 s, pose 11, main ouverte vers (+28, −32) px du pied en regardant à droite. Synchroniser le départ visuel et son origine avant de brancher la planche, sans modifier les dégâts. Copier le dossier depuis design/essais/silhouettes_v0324/ vers prototype/assets/animations/ dans le même lot que la synchronisation, puis activer les mipmaps. [Planche](design/Silhouettes_Grenadier_v0324.md)
+
 ### 2026-12-14 — Geste du Traqueur troll (ouvert)
 
 Type 8, defender.horde.stalker. Lâcher proposé à 0,27 s, pose 10, main ouverte à environ (+30, −38) px du pied en regardant à droite. Remplacer le point de départ arrière et conserver le calendrier des dégâts. À synchroniser avant intégration. Copier le dossier depuis design/essais/silhouettes_v0324/ vers prototype/assets/animations/ dans le même lot que la synchronisation, puis activer les mipmaps. [Planche](design/Silhouettes_Traqueur_v0324.md)
