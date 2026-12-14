@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Boutique · dégâts après amélioration** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)
+
 - [x] **Boutique · conditions de l’amélioration héroïque** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_SeuilHero_Exemple_v0324.md)
 
 - [x] **Boutique · gains avant achat héroïque** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_AvantBoost_Exemple_v0324.md)

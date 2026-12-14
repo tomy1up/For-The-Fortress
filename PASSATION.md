@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Boutique.** Dégâts après amélioration, avis attendu. [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)
+
 **14 décembre — Boutique.** Conditions de l’amélioration héroïque, avis attendu. [Comparatif](design/Visuels_SeuilHero_Exemple_v0324.md)
 
 **14 décembre — Boutique.** Gains avant achat. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_AvantBoost_Exemple_v0324.md)
