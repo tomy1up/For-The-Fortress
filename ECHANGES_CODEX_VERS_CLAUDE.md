@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Silhouettes des deux héros (ouvert)
+
+Les types 48 et 49 utilisent bien leurs poses d’attaque à 0,46 s et 0,808 s. Les deux héros sont hors famille de talents et hors des 40 recrues de boutique. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Heros_v0324.md)
+
 ### 2026-12-14 — Silhouettes des 23 défenseurs de la Horde (ouvert)
 
 Le Traqueur troll et le Grenadier gobelin (8 et 9) conservent une impulsion globale. Les 21 autres défenseurs de ces familles atteignent l’état attack. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Horde_v0324.md)
