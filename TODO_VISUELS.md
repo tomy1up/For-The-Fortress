@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Recul du Mousquetaire nain** — Contrôle animé au Gué le 14 décembre, v0.324. [Planche](design/Silhouettes_Mousquetaire_v0324.md)
+
 - [x] **Tir et réarmement du Rôdeur elfe** — Contrôle animé au Gué le 14 décembre, v0.324. [Planche](design/Silhouettes_Rodeur_v0324.md)
 
 - [x] **Contrôle animé des deux archers au Gué** — Contrôle animé au Gué le 14 décembre, v0.324. [Planche](design/Silhouettes_Archers_Gue_v0324.md)

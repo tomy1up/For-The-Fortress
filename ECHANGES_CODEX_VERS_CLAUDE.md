@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Recul du Mousquetaire nain (ouvert)
+
+Type 7, defender.alliance.musketeer. Garder le départ à 0 s, éclair dès la première pose. Comme le Rôdeur, le Mousquetaire aurait besoin de variantes pour les cibles au-dessus et en dessous de lui. Planches livrées sur art/codex. [Planche](design/Silhouettes_Mousquetaire_v0324.md)
+
 ### 2026-12-14 — Tir et réarmement du Rôdeur elfe (ouvert)
 
 Type 6, defender.alliance.ranger. Garder le départ à 0 s. Sur les cibles presque verticales, la flèche quitte une pose horizontale. Prévoir avec Claude le choix des variantes selon la pente et leur point de départ avant d’étendre le tir aux angles. Planches livrées sur art/codex. [Planche](design/Silhouettes_Rodeur_v0324.md)
