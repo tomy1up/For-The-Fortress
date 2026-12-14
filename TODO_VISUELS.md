@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Silhouettes des 23 défenseurs de la Horde** — Contrôle des poses en atelier le 14 décembre, v0.324. [Planche](design/Silhouettes_Horde_v0324.md)
+
 - [x] **Silhouettes des 23 défenseurs de l’Alliance** — Contrôle des poses en atelier le 14 décembre, v0.324. [Planche](design/Silhouettes_Alliance_v0324.md)
 
 - [x] **Boutique · Valeurs stables avant et après amélioration** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Effets_Avant_Amelioration_v0324.md)

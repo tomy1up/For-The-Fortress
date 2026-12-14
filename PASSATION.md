@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Silhouettes des 23 défenseurs de la Horde.** Le Traqueur troll et le Grenadier gobelin (8 et 9) conservent une impulsion globale. Les 21 autres défenseurs de ces familles atteignent l’état attack. [Planche](design/Silhouettes_Horde_v0324.md)
+
 **14 décembre — Silhouettes des 23 défenseurs de l’Alliance.** Le Rôdeur elfe et le Mousquetaire nain (6 et 7) conservent une impulsion globale. Les 21 autres défenseurs de ces familles atteignent l’état attack. [Planche](design/Silhouettes_Alliance_v0324.md)
 
 **14 décembre — Boutique.** Valeurs stables avant et après amélioration. À intégrer. [Comparatif](design/Visuels_Effets_Avant_Amelioration_v0324.md)
