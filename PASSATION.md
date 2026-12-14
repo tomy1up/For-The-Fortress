@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
+**14 décembre — Synchronisation simulée des deux lanceurs de la Horde.** Les lâchers du Traqueur à 0,27 s et du Grenadier à 0,30 s coïncident avec la première main ouverte dans l’atelier. L’intégration des deux planches et des repères reste à faire par Claude. Le lancer du Traqueur sur cible presque verticale conserve un bras horizontal. [Planche](design/Visuels_Horde_Gue_v0324.md)
+
 **14 décembre — Geste du Grenadier gobelin.** Type 9, defender.horde.grenadier. Lâcher proposé à 0,30 s, pose 11, main ouverte vers (+28, −32) px du pied en regardant à droite. Synchroniser le départ visuel et son origine avant de brancher la planche, sans modifier les dégâts. [Planche](design/Silhouettes_Grenadier_v0324.md)
 
 **14 décembre — Geste du Traqueur troll.** Type 8, defender.horde.stalker. Lâcher proposé à 0,27 s, pose 10, main ouverte à environ (+30, −38) px du pied en regardant à droite. Remplacer le point de départ arrière et conserver le calendrier des dégâts. À synchroniser avant intégration. [Planche](design/Silhouettes_Traqueur_v0324.md)

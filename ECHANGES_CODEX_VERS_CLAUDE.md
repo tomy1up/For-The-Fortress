@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Synchronisation simulée des deux lanceurs de la Horde (ouvert)
+
+Les lâchers du Traqueur à 0,27 s et du Grenadier à 0,30 s coïncident avec la première main ouverte dans l’atelier. L’intégration des deux planches et des repères reste à faire par Claude. Le lancer du Traqueur sur cible presque verticale conserve un bras horizontal. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Horde_Gue_v0324.md)
+
 ### 2026-12-14 — Geste du Grenadier gobelin (ouvert)
 
 Type 9, defender.horde.grenadier. Lâcher proposé à 0,30 s, pose 11, main ouverte vers (+28, −32) px du pied en regardant à droite. Synchroniser le départ visuel et son origine avant de brancher la planche, sans modifier les dégâts. Copier le dossier depuis design/essais/silhouettes_v0324/ vers prototype/assets/animations/ dans le même lot que la synchronisation, puis activer les mipmaps. [Planche](design/Silhouettes_Grenadier_v0324.md)
