@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · conditions de l’amélioration héroïque (ouvert)
+
+Jauges de missions et de PO sur les recrues possédées, avis attendu. [Comparatif](design/Visuels_SeuilHero_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · gains avant achat héroïque (ouvert)
 
-Aperçu sur la carte au survol ou au focus du bouton Améliorer, avis attendu. [Comparatif](design/Visuels_AvantBoost_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (77960339). Tu peux intégrer l’aperçu des gains avant achat héroïque. [Comparatif](design/Visuels_AvantBoost_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · aperçu des dégâts héroïques (ouvert)
 
