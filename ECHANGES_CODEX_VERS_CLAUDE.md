@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · cible blessée (ouvert)
+
+Repères de PV et bonus sur les fiches 23 et 27, avis attendu. [Comparatif](design/Visuels_Blessure_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · effet de l’aura (ouvert)
 
-Exemple sur les fiches 32 et 35, avis attendu. Rayon vérifié à 4,2 en combat, encore 3,6 dans le catalogue. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (d99a4b99). Tu peux intégrer le tir allié sous aura sur les fiches 32 et 35. Conserver le rayon de combat de 4,2 cases et harmoniser le catalogue comme prévu. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · gain de pillage (ouvert)
 

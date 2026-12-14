@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
-**14 décembre — Aura.** Tir allié à portée et hors de portée, avis attendu. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
+**14 décembre — Cible blessée.** Repères de PV et segment doré sur la barre, avis attendu. [Comparatif](design/Visuels_Blessure_Exemple_v0324.md)
+
+**14 décembre — Aura.** Tir allié à portée et hors de portée. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
 
 **14 décembre — Pillage.** Exemple de gain en or de combat. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_Butin_Exemple_v0324.md)
 
