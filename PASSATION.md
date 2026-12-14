@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
-**14 décembre — Explosions.** Repères de déclenchement, avis attendu. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
+**14 décembre — Renforts.** Pictogrammes de rôle, avis attendu. [Comparatif](design/Visuels_Roles_Exemple_v0324.md)
+
+**14 décembre — Explosions.** Repères de déclenchement. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
 
 **14 décembre — Vétérans.** Progression des dégâts par vague. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_Experience_Exemple_v0324.md)
 

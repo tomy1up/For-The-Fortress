@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · délai des explosions** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
+- [x] **Boutique · rôles des renforts** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Roles_Exemple_v0324.md)
+
+- [x] **Boutique · délai des explosions** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
 
 - [x] **Boutique · progression des vétérans** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Experience_Exemple_v0324.md)
 

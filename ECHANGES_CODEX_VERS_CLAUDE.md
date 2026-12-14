@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · rôles des renforts (ouvert)
+
+Rôles des 40 renforts en comparaison directe, avis attendu. [Comparatif](design/Visuels_Roles_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · délai des explosions (ouvert)
 
-Pictogrammes et délai sur les fiches 39 et 44, avis attendu. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (c271cf61). Tu peux intégrer les pictogrammes et le délai sur les fiches 39 et 44. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · progression des vétérans (ouvert)
 
