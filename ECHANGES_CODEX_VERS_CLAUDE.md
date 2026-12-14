@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · délai des explosions (ouvert)
+
+Pictogrammes et délai sur les fiches 39 et 44, avis attendu. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · progression des vétérans (ouvert)
 
-Paliers depuis le recrutement sur les fiches 40 et 45, avis attendu. [Comparatif](design/Visuels_Experience_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (e406cd1f). Tu peux intégrer les paliers des vétérans sur les fiches 40 et 45. [Comparatif](design/Visuels_Experience_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · position sur la route (ouvert)
 
