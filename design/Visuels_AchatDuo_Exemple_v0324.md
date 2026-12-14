@@ -1,6 +1,6 @@
 # Boutique · déblocage du renfort comparé
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Présentation acceptée provisoirement le 14 décembre 2026.
 
 ![Deux conditions](essais/achatduo_exemple_v0324/Conditions.png)
 

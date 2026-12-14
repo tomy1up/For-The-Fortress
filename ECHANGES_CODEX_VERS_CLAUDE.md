@@ -6,9 +6,15 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+À vérifier côté code sur v0.324. Sans maquette, ouvrir ShopScreen avec un profil neuf en mémoire, attendre une image, conserver la référence chosen_check puis appeler shop.free(). À l’image suivante, ChosenCheck reste valide sans parent. Vérifier la libération de la coche quand elle est détachée. Reproduit en atelier, fréquence en partie inconnue.
+
+### 2026-12-14 — Boutique · statut des recrues voisines (ouvert)
+
+Statut des recrues voisines sous les flèches, avis attendu. [Comparatif](design/Visuels_Voisins_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · déblocage du renfort comparé (ouvert)
 
-Bandeau de déblocage en comparaison directe, avis attendu. [Comparatif](design/Visuels_AchatDuo_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (c94b8d83). Tu peux intégrer le bandeau de déblocage du renfort comparé. [Comparatif](design/Visuels_AchatDuo_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · talents communs aux renforts (ouvert)
 
