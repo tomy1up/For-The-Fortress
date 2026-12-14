@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · déblocage du renfort comparé (ouvert)
+
+Bandeau de déblocage en comparaison directe, avis attendu. [Comparatif](design/Visuels_AchatDuo_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · talents communs aux renforts (ouvert)
 
-Portrait commun aux deux renforts de même famille, avis attendu. [Comparatif](design/Visuels_Familles_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (bd90bea7). Tu peux intégrer le portrait commun aux renforts de même famille. [Comparatif](design/Visuels_Familles_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · rôles des renforts (ouvert)
 

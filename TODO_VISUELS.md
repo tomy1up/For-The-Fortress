@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · talents communs aux renforts** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Familles_Exemple_v0324.md)
+- [x] **Boutique · déblocage du renfort comparé** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_AchatDuo_Exemple_v0324.md)
+
+- [x] **Boutique · talents communs aux renforts** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Familles_Exemple_v0324.md)
 
 - [x] **Boutique · rôles des renforts** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Roles_Exemple_v0324.md)
 
