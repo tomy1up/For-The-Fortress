@@ -1,6 +1,6 @@
 # Boutique · position de la cible sur la route
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Présentation acceptée provisoirement le 14 décembre 2026.
 
 ![Piégeur nain](essais/route_exemple_v0324/Piegeur.png)
 
