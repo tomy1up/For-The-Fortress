@@ -1,6 +1,6 @@
 # Boutique · repère du renfort choisi sur sa fiche
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Présentation acceptée provisoirement le 14 décembre 2026.
 
 ![Fiche](essais/choixfiche_exemple_v0324/Fiche.png)
 

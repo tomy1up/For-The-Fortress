@@ -4,7 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 14 décembre 2026 — Codex
 
-**14 décembre — Renfort choisi.** Coche près du portrait, avis attendu. [Comparatif](design/Visuels_ChoixFiche_Exemple_v0324.md)
+**14 décembre — Amélioration héroïque.** Bonus par renfort, avis attendu. [Comparatif](design/Visuels_BonusDuo_Exemple_v0324.md)
+
+**14 décembre — Renfort choisi.** Coche près du portrait. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_ChoixFiche_Exemple_v0324.md)
 
 **14 décembre — Navigation.** Statut des recrues voisines. Accord provisoire du porteur le 14 décembre, à brancher. [Comparatif](design/Visuels_Voisins_Exemple_v0324.md)
 

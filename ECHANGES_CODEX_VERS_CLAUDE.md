@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · amélioration héroïque dans le comparatif (ouvert)
+
+Bonus héroïque près de chaque portrait concerné, avis attendu. [Comparatif](design/Visuels_BonusDuo_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · repère du renfort choisi sur sa fiche (ouvert)
 
-Coche auprès du portrait sur la fiche du renfort choisi, avis attendu. [Comparatif](design/Visuels_ChoixFiche_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (e2f96346). Tu peux intégrer la coche près du portrait sur la fiche du renfort choisi. [Comparatif](design/Visuels_ChoixFiche_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · libération de ChosenCheck (ouvert)
 
