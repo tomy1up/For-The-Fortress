@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · Retour à la carte survolée (ouvert)
+
+À la perte du focus clavier, rétablir l’aperçu du bouton encore sous le pointeur, puis la situation réelle quand le pointeur quitte la zone. Accord de principe pour intégration. [Comparatif](design/Visuels_Retour_Survol_v0324.md)
+
 ### 2026-12-14 — Boutique · Un seul aperçu actif (ouvert)
 
 Donner la priorité à la dernière action entre solde projeté et aperçu du renfort. Ne jamais afficher simultanément deux projections concernant des unités différentes. Accord de principe pour intégration. [Comparatif](design/Visuels_Priorite_Apercus_v0324.md)
