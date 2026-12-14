@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · talents communs aux renforts (ouvert)
+
+Portrait commun aux deux renforts de même famille, avis attendu. [Comparatif](design/Visuels_Familles_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · rôles des renforts (ouvert)
 
-Rôles des 40 renforts en comparaison directe, avis attendu. [Comparatif](design/Visuels_Roles_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (cd4fc758). Tu peux intégrer les pictogrammes de rôle des 40 renforts. [Comparatif](design/Visuels_Roles_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · délai des explosions (ouvert)
 
