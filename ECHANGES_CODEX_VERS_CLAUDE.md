@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · effet de l’aura (ouvert)
+
+Exemple sur les fiches 32 et 35, avis attendu. Rayon vérifié à 4,2 en combat, encore 3,6 dans le catalogue. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · gain de pillage (ouvert)
 
-Exemple de gain sur les fiches 36 et 41, avis attendu. [Comparatif](design/Visuels_Butin_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (51496917). Tu peux intégrer le gain de pillage sur les fiches 36 et 41. [Comparatif](design/Visuels_Butin_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · exemple de tir allié (ouvert)
 

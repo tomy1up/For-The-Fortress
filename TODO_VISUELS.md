@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · gain de pillage** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Butin_Exemple_v0324.md)
+- [x] **Boutique · effet de l’aura** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
+
+- [x] **Boutique · gain de pillage** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Butin_Exemple_v0324.md)
 
 - [x] **Boutique · tir allié sur cible marquée** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Marque_Exemple_v0324.md)
 
