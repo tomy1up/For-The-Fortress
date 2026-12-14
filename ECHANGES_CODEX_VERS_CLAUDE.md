@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Les douze attaquants des factions sur les quatre diagonales (ouvert)
+
+Seul le Capitaine orc dispose des quatre marches indépendantes parmi les douze attaquants de faction. Les onze autres utilisent encore le miroir horizontal. Priorité graphique aux deux gardes, dont le bouclier change de côté, puis au Capitaine humain. Le moteur reconnaît déjà les quatre variantes. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Angles_factions_v0324.md)
+
 ### 2026-12-14 — Héros et repère du cri de guerre au Gué (ouvert)
 
 Les deux héros utilisent déjà les visuels dédiés en v0.324. Le cri marque le voisin bénéficiaire. La demande artistique initiale est cochée. À E1, la première frappe peut prendre la priorité sur la pose du cri, dont les ondes restent visibles. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Heros_Gue_v0324.md)
