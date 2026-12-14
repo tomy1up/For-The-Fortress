@@ -8,7 +8,9 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [x] **Boutique · cible blessée** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Blessure_Exemple_v0324.md)
+- [x] **Boutique · types d’ennemis** — Maquette du 14 décembre à confirmer. [Comparatif](design/Visuels_Profils_Exemple_v0324.md)
+
+- [x] **Boutique · cible blessée** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Blessure_Exemple_v0324.md)
 
 - [x] **Boutique · effet de l’aura** — Présentation acceptée provisoirement le 14 décembre. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
 
