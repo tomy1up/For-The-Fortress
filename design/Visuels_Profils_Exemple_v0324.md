@@ -1,6 +1,6 @@
 # Boutique · types d’ennemis
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Présentation acceptée provisoirement le 14 décembre 2026.
 
 ![Arbalète lourde](essais/profils_exemple_v0324/Arbalete.png)
 

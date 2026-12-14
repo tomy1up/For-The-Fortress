@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · position sur la route (ouvert)
+
+Trajet sur les fiches 37, 38, 42 et 43, avis attendu. [Comparatif](design/Visuels_Route_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · types d’ennemis (ouvert)
 
-Portraits sur les fiches 24, 25, 28 et 29, avis attendu. [Comparatif](design/Visuels_Profils_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (37822742). Tu peux intégrer les portraits des ennemis sur les fiches 24, 25, 28 et 29. [Comparatif](design/Visuels_Profils_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · cible blessée (ouvert)
 
