@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Boutique · Valeurs stables avant et après amélioration** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Effets_Avant_Amelioration_v0324.md)
+
 - [x] **Boutique · Retour à la carte survolée** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Retour_Survol_v0324.md)
 
 - [x] **Boutique · Un seul aperçu actif** — Accord de principe pour intégration le 14 décembre. [Comparatif](design/Visuels_Priorite_Apercus_v0324.md)
