@@ -6,9 +6,13 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · gains avant achat héroïque (ouvert)
+
+Aperçu sur la carte au survol ou au focus du bouton Améliorer, avis attendu. [Comparatif](design/Visuels_AvantBoost_Exemple_v0324.md)
+
 ### 2026-12-14 — Boutique · aperçu des dégâts héroïques (ouvert)
 
-Aperçu chiffré au survol ou au focus de la pastille, avis attendu. [Comparatif](design/Visuels_GainHero_Exemple_v0324.md)
+Accord provisoire du porteur le 14 décembre (fb90b233). Tu peux intégrer l’infobulle de dégâts de la pastille héroïque. [Comparatif](design/Visuels_GainHero_Exemple_v0324.md)
 
 ### 2026-12-14 — Boutique · amélioration héroïque dans le comparatif (ouvert)
 

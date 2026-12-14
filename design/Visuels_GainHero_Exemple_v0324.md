@@ -1,6 +1,6 @@
 # Boutique · aperçu des dégâts héroïques
 
-Maquette du 14 décembre 2026 sur la v0.324. Avis attendu.
+Maquette du 14 décembre 2026 sur la v0.324. Présentation acceptée provisoirement le 14 décembre 2026.
 
 ![Tireur](essais/gainhero_exemple_v0324/Tireur.png)
 
