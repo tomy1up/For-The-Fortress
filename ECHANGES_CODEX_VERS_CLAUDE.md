@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Héros et repère du cri de guerre au Gué (ouvert)
+
+Les deux héros utilisent déjà les visuels dédiés en v0.324. Le cri marque le voisin bénéficiaire. La demande artistique initiale est cochée. À E1, la première frappe peut prendre la priorité sur la pose du cri, dont les ondes restent visibles. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Heros_Gue_v0324.md)
+
 ### 2026-12-14 — Synchronisation simulée des deux lanceurs de la Horde (ouvert)
 
 Les lâchers du Traqueur à 0,27 s et du Grenadier à 0,30 s coïncident avec la première main ouverte dans l’atelier. L’intégration des deux planches et des repères reste à faire par Claude. Le lancer du Traqueur sur cible presque verticale conserve un bras horizontal. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Horde_Gue_v0324.md)
