@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Contrôle animé des deux archers au Gué** — Contrôle animé au Gué le 14 décembre, v0.324. [Planche](design/Silhouettes_Archers_Gue_v0324.md)
+
 - [x] **Filtrage de la Sentinelle et de l’Archer double** — Contrôle des poses en atelier le 14 décembre, v0.324. [Planche](design/Silhouettes_Filtrage_Archers_v0324.md)
 
 - [x] **Silhouettes des deux héros** — Contrôle des poses en atelier le 14 décembre, v0.324. [Planche](design/Silhouettes_Heros_v0324.md)
