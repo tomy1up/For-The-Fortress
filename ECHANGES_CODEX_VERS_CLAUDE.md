@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Silhouettes des 23 défenseurs de l’Alliance (ouvert)
+
+Le Rôdeur elfe et le Mousquetaire nain (6 et 7) conservent une impulsion globale. Les 21 autres défenseurs de ces familles atteignent l’état attack. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Alliance_v0324.md)
+
 ### 2026-12-14 — Boutique · Valeurs stables avant et après amélioration (ouvert)
 
 Garder exactement les mêmes colonnes pour les neuf effets secondaires avant et après amélioration. Seul le badge violet apparaît dans l’espace réservé. Accord de principe pour intégration. [Comparatif](design/Visuels_Effets_Avant_Amelioration_v0324.md)
