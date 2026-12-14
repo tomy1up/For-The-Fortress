@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Virages des deux gardes face au Capitaine orc** — Contrôle animé sur routes de contrôle le 14 décembre, v0.324. [Planche](design/Visuels_Virages_gardes_v0324.md)
+
 - [x] **Les treize attaquants neutres sur les quatre diagonales** — Contrôle des poses en atelier le 14 décembre, v0.324. [Planche](design/Visuels_Angles_neutres_v0324.md)
 
 - [x] **Les douze attaquants des factions sur les quatre diagonales** — Contrôle des poses en atelier le 14 décembre, v0.324. [Planche](design/Visuels_Angles_factions_v0324.md)

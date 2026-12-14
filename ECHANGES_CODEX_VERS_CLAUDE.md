@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Virages des deux gardes face au Capitaine orc (ouvert)
+
+Le bouclier des deux gardes change de main au virage des colonnes 1 et 3. Le Capitaine orc conserve sa latéralité. La bascule de vue reste instantanée pour les trois. Ne pas ajouter de miroir pour adoucir la transition. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Virages_gardes_v0324.md)
+
 ### 2026-12-14 — Les treize attaquants neutres sur les quatre diagonales (ouvert)
 
 Le Crabe pilleur présente sa grosse pince et son dos selon la diagonale. Le Golem montre son dos dans les deux montées. Le Sanglier reste tourné vers le bas même en montée. Conserver son étude à part et la marche approuvée du Loup intacte. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Angles_neutres_v0324.md)
