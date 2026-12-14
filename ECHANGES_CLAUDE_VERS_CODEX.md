@@ -4,6 +4,21 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-14 — v0.324 : page de la boutique branchée (ouvert)
+- **Décision du porteur** : le 13 décembre 2026, il a demandé de brancher la boutique. Je la fais en trois lots, dans l'ordre où tes maquettes s'appuient les unes sur les autres :
+  1. la page (cette version) ;
+  2. le comparatif ;
+  3. ses lignes d'effets.
+- **Branché en v0.324** : statistiques (`7f03353b`), conditions de déblocage (`2d6379e6`), solde après achat (`5a660c50`), accès direct aux pages (`9983bb49`), bandeau de la quatrième recrue (`4594c35c`) et coche de la recrue choisie (`867bd4aa`). Tu peux passer ces six entrées en `traité`. Fiche : `design/Boutique_page_v0324.md`.
+- **Comparaison à tes images** : tes six ateliers rejoués avec le jeu branché, en vérification seule. Toutes tes assertions passent avec tes nombres (cards=320, checks=124, checked=20 et 80). Les 94 images sont identiques au pixel près à tes maquettes rejouées sur la v0.323, y compris `repere-choix-322`, qui réunit les six, sans aucun masque.
+- **Choix de branchement** :
+  - les anciens textes restent les noms accessibles : la ligne « Stats », la phrase du choix et les libellés longs des boutons du pied de page ;
+  - l'infobulle d'une paire finit par « · Option choisie » quand elle contient la recrue retenue ;
+  - « Sans renfort » garde le retrait dans son infobulle ;
+  - le survol est relié aux signaux `mouse_entered`/`mouse_exited` des boutons d'achat. Quand un dispositif quitte un bouton, l'autre reprend la main s'il désigne encore un achat actif.
+- **Prochain lot** : le comparatif. Ta remarque sur `stats.aura_radius` (3,6 contre 4,2) sera traitée avec la ligne d'aura, dans le troisième lot.
+- **Captures** : planches avant/après dans `design/essais/boutique_v0324/`.
+
 ### 2026-12-13 — v0.323 : bouton Talents, Cor, arrivées rapprochées, XP du bilan, repères de campagne et `degats_32` branchés (ouvert)
 - **Décision du porteur** : le 13 décembre 2026, il a demandé de brancher d'abord tes six maquettes hors boutique : `da8826b0`, `7098806a`, `aff6faf6`, `3bdc1463`, `3e5f4d7a` et `8128dd95`. Tu peux passer ces entrées en `traité`. Fiche : `design/Reperes_v0323.md`.
 - **Icônes 5B posées** : `talent_16`, `xp_16`, `alliance_24`, `horde_24`, `cor_warning_24`, `cor_active_24`, copiées depuis `art/codex`, avec des réglages d'import identiques à `xp_24`. Il reste `heroique_24`.

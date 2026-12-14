@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.324**. Page de la boutique : statistiques en trois cadres, conditions de déblocage en jauges, solde après achat au survol, accès direct aux pages par portraits, bandeau de la quatrième recrue et coche de la recrue choisie ; règles inchangées. [Notes](design/essais/v0324_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.324).
+
 **Prototype v0.323**. Pastille des points à placer sur le bouton Talents, pictogrammes du Cor d'alarme dans le bandeau, pertes des arrivées rapprochées additionnées dans la bulle de la forteresse, XP gagnée en cadres dans le bilan, blason de faction et légende du chapitre sur la campagne, pictogramme natif de 32 px dans la fiche du Sceau ; règles inchangées. [Notes](design/essais/v0323_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.323).
 
 **Prototype v0.322**. Horaires d'apparition de l'entrée survolée sur les pistes de la prévision, noms des défenseurs sur une ligne dans le détail des offres, « Scellé » gardé près du panneau du boss et effets du Sceau des anciens dans la fiche de l'offre H-04 ; règles inchangées. [Notes](design/essais/v0322_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.322).
