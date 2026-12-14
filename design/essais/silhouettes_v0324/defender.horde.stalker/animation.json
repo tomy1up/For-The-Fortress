@@ -1,0 +1,33 @@
+{
+  "animations": {
+    "attack": {
+      "columns": 6,
+      "duration": 0.72,
+      "file": "attack.png",
+      "frame_size": [
+        448,
+        448
+      ],
+      "frames": 24,
+      "mode": "event"
+    },
+    "idle": {
+      "file": "idle.png",
+      "fps": 1,
+      "frame_size": [
+        448,
+        448
+      ],
+      "frames": 1,
+      "mode": "time"
+    }
+  },
+  "display_height": 78.0,
+  "facing": "right",
+  "foot": [
+    205,
+    415
+  ],
+  "id": "defender.horde.stalker",
+  "version": 1
+}

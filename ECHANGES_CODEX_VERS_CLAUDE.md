@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Geste du Traqueur troll (ouvert)
+
+Type 8, defender.horde.stalker. Lâcher proposé à 0,27 s, pose 10, main ouverte à environ (+30, −38) px du pied en regardant à droite. Remplacer le point de départ arrière et conserver le calendrier des dégâts. À synchroniser avant intégration. Copier le dossier depuis design/essais/silhouettes_v0324/ vers prototype/assets/animations/ dans le même lot que la synchronisation, puis activer les mipmaps. [Planche](design/Silhouettes_Traqueur_v0324.md)
+
 ### 2026-12-14 — Recul du Mousquetaire nain (ouvert)
 
 Type 7, defender.alliance.musketeer. Garder le départ à 0 s, éclair dès la première pose. Comme le Rôdeur, le Mousquetaire aurait besoin de variantes pour les cibles au-dessus et en dessous de lui. Planches livrées sur art/codex. [Planche](design/Silhouettes_Mousquetaire_v0324.md)
