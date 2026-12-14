@@ -974,6 +974,25 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 14 décembre 2026 — Claude Code (v0.324 publiée)
+
+- **v0.324, page de la boutique** (MAJ-182, maquettes de Codex `7f03353b`, `2d6379e6`, `4594c35c` acceptées provisoirement le 12 décembre 2026, `5a660c50`, `9983bb49`, `867bd4aa` le 13 décembre ; fiche `design/Boutique_page_v0324.md`). Le porteur a demandé le branchement de la boutique le 13 décembre (« Oui, la boutique »). Elle arrive en trois lots :
+  1. la page (cette version) ;
+  2. le comparatif : navigation, renfort choisi, déblocage, écarts, barres de portée, de cadence, de coût et de dégâts, cibles secondaires ;
+  3. ses lignes d'effets : vétérans, progression de la cible, types d'ennemis, cible blessée, aura, or de combat, cible marquée, ralentissement, dégâts sur la durée, explosions.
+  - `shop_screen.gd` :
+    - statistiques : `_build_stat_tiles`, `_show_stat_tiles`, `detail_line`, `detail_tag` ;
+    - jauges : `gate_conditions`, `_show_gates` ;
+    - solde : `_build_balance_preview`, `_preview`, `_preview_fallback`, `previewed_card`, `_update_preview` ;
+    - pages : `_build_page_bar`, `_refresh_page_bar`, `_open_page`, `ChosenCheck` ;
+    - bandeau : `_build_choice_band`, `choice_state`, `_refresh_choice_band`.
+  - Aucun nouveau fichier d'exécution.
+  - Tests : nouveau `test_shop_page_v324.gd` (16 867 contrôles) ; `test_shop_v302.gd` adapté (jauges à la place du statut).
+- **Ateliers de Codex rejoués** avec le jeu branché, en vérification seule : toutes les assertions passent (40 fiches de statistiques, 320 cartes de conditions, 124 achats prévisualisés, 20 pages, 14 états du bandeau, 80 positions de la coche). Les 94 images sont identiques au pixel près à ses maquettes rejouées sur la v0.323 ; pour chaque atelier isolé, les repères des cinq autres sont masqués. L'atelier qui les réunit tous est identique sans masque.
+- **Repères construits à la première ouverture** (`_build_page_marks`). Construits avec l'écran de jeu, ils faisaient déborder la file de messages de Godot dans `test_mission_cues_v321.gd`, qui crée 144 écrans de jeu sans laisser passer d'image. Le lanceur de tests arrête aussi Godot après 120 images : un test ne doit pas attendre davantage.
+- Contrôles v0.324 : régression 209/209 (2 166 236 contrôles Godot), 63 défauts détectés sur 64 (le dernier est sans effet possible), paquet de 1 050 cas sans erreur, captures expliquées, 2 références visuelles des boutiques mises à jour.
+- **À l'avis du porteur** : « Rayon et rebonds » (ellipse et flèche, maquette du 13 décembre) et « Aperçu de l'amélioration héroïque ».
+
 ## État au 13 décembre 2026 — Claude Code (v0.323 publiée)
 
 - **v0.323, bouton Talents, Cor d'alarme, arrivées rapprochées, XP du bilan, repères de campagne et Sceau en 32 px** (MAJ-181, maquettes de Codex `da8826b0`, `7098806a`, `aff6faf6` acceptées le 11 décembre 2026, `3bdc1463`, `3e5f4d7a`, `8128dd95` acceptées provisoirement le 12 décembre ; fiche `design/Reperes_v0323.md`). Le 13 décembre, le porteur a choisi « Hors boutique d'abord » : ces six maquettes passent avant les 16 de la boutique.

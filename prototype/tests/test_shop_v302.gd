@@ -177,7 +177,9 @@ func verify_card(shop: ShopScreen, profile: Profile, side: int, index: int, tag:
 	check(status.text == expected.status,"%s : statut « %s » (attendu « %s »)" % [tag,status.text,expected.status])
 	check(status.position == STATUS.position+Vector2(shift,0) and status.size == STATUS.size-Vector2(shift,0),"%s : le statut cède %d px à son motif" % [tag,int(shift)])
 	var width: int = 24 if expected.status_tag.ends_with("_24") else 16
-	check(mark_is(shop.status_marks[index],shop.card_panels[index],expected.status_tag,STATUS.position+(Vector2(0,2) if width == 24 else Vector2(4,6))),"%s : motif du statut « %s »" % [tag,expected.status_tag])
+	# Depuis la v0.324, les conditions de déblocage encore à remplir passent en jauges (maquette de Codex 2d6379e6) : statut et motif se cachent.
+	if shop.gate_conditions(card).is_empty(): check(mark_is(shop.status_marks[index],shop.card_panels[index],expected.status_tag,STATUS.position+(Vector2(0,2) if width == 24 else Vector2(4,6))),"%s : motif du statut « %s »" % [tag,expected.status_tag])
+	else: check(not status.visible and not shop.status_marks[index].visible and shop.status_marks[index].tag == expected.status_tag,"%s : jauges à la place du statut « %s »" % [tag,expected.status_tag])
 	check(buy.text == expected.buy and mark_is(shop.buy_marks[index],buy,expected.buy_tag,BUY_MARK),"%s : bouton d'achat « %s », motif « %s »" % [tag,buy.text,expected.buy_tag])
 	check(mark_is(shop.select_marks[index],select,"choisie_24" if expected.chosen else "",CHOSEN_MARK),"%s : coche de l'option choisie" % tag)
 	check(select.has_theme_color_override("font_disabled_color") == expected.chosen and (not expected.chosen or select.get_theme_color("font_disabled_color") == Color("c4e0c3")),"%s : libellé vert clair de l'option choisie" % tag)
@@ -322,7 +324,8 @@ func verify_redraw() -> void:
 	profile.data.banks[0].resource = 0
 	shop.refresh()
 	await process_frame
-	check(counts[0] == 1 and shop.status_marks[1].tag == "po_16","Le motif du statut se redessine quand les PO manquent : %s" % str(counts))
+	# Depuis la v0.324, les PO manquantes passent dans la jauge dorée, dessinée de neuf (maquette de Codex 2d6379e6).
+	check(shop.status_marks[1].tag == "po_16" and not shop.status_marks[1].visible and shop.gate_layers[1].get_node("Mark0").tag == "po_16","Les PO manquantes passent dans la jauge : %s" % str(counts))
 	shop._compare(0)
 	await process_frame
 	var first: int = counts[1]

@@ -5,6 +5,7 @@ const Model = preload("res://scripts/valley_model.gd")
 const MapView = preload("res://scripts/valley_view.gd")
 const Portraits = preload("res://scripts/portraits.gd")
 const ShopMarks = preload("res://scripts/shop_marks.gd") # repères de la v0.302 (maquettes de Codex d44c12ec et 1980a4b5)
+const MenuMarks = preload("res://scripts/menu_marks.gd")
 signal closed
 var profile: RefCounted
 var faction: int = 0
@@ -43,6 +44,70 @@ var comparison_portraits: Array[Control] = []
 var comparison_note: Label
 var comparison_close: Button
 var comparison_index: int = -1
+# Page de la boutique (v0.324, maquettes de Codex acceptées par le porteur les 12 et 13 décembre 2026) : statistiques en trois cadres (7f03353b),
+# conditions de déblocage en jauges (2d6379e6), solde après achat (5a660c50), accès direct aux pages (9983bb49), bandeau de la quatrième
+# recrue (4594c35c) et coche de la recrue choisie (867bd4aa). Les textes d'avant restent les noms accessibles ; aucune règle ne change.
+const STAT_TILE := Vector2(176,46)
+const STAT_ORIGIN := Vector2(24,201)
+const STAT_STEP := 184.0
+const STAT_FILL := Color("192f28")
+const STAT_EDGE := Color("39574b")
+const STAT_ICONS: Array[Texture2D] = [preload("res://assets/ui/icons/or_16.png"),preload("res://assets/ui/icons/degats_16.png"),preload("res://assets/ui/icons/cadence_16.png")]
+const STAT_CAPTIONS: Array[String] = ["Recrutement","Dégâts par tir","Entre deux tirs"]
+const STAT_CAPTION_INK := Color("b1c8b9")
+const STAT_PRICE_INK := Color("f4d18a")
+const STAT_VALUE_INK := Color("f1ecd9")
+const DETAIL_ICON_AT := Vector2(24,257)
+const DETAIL_AREA := Rect2(47,254,521,34)
+const GATE_X: Array[float] = [24.0,308.0]
+const GATE_ICON_Y := 390.0
+const GATE_TEXT_Y := 386.0
+const GATE_BAR_Y := 413.0
+const GATE_BAR := Vector2(260,4)
+const GATE_TRACK := Color("345247")
+const GATE_MISSION_INK := Color("b4d7d1")
+const GATE_PO_INK := Color("f6ce83")
+const PREVIEW_AREA := Rect2(760,18,488,82)
+const PREVIEW_FILL := Color("122a21")
+const PREVIEW_EDGE := Color("496756")
+const PAGE_BUTTON := Vector2(77,48)
+const PAGE_X := 236.0
+const PAGE_STEP := 81.0
+const PAGE_Y := 739.0
+const PAGE_RAISED_Y := 734.0
+const PAGE_ACTIVE_FILL := Color("3b3925")
+const PAGE_ACTIVE_EDGE := Color("ffda7e")
+const PAGE_FILL := Color("122a21")
+const PAGE_EDGE := Color("41604b")
+const PAGE_FOCUS_EDGE := Color("aed4be")
+const PAGE_IDLE_ALPHA := 0.96
+const CHOICE_ORIGIN := Vector2(32,117)
+const CHOICE_TILE := Vector2(42,44)
+const CHOICE_STEP := 46.0
+const CHOICE_NAME_INK := Color("f1d59d")
+const CHOICE_HINT_INK := Color("afc8b9")
+var stat_layers: Array[Control] = []
+var detail_icons: Array[TextureRect] = []
+var detail_labels: Array[Label] = []
+var gate_layers: Array[Control] = []
+var balance_preview: Panel
+var preview_index: int = -1
+var page_buttons: Array[Button] = []
+var choice_band: Control
+var choice_tiles: Array = []
+var choice_mark: MenuMarks.ChoiceMark
+var choice_name: Label
+var choice_hint: Label
+var chosen_check: Control
+## Coche de la recrue choisie sous son portrait, dans la paire de sa page (867bd4aa).
+class ChosenCheck extends Control:
+	func _init() -> void:
+		name = "ChosenCheck";mouse_filter = Control.MOUSE_FILTER_IGNORE;focus_mode = Control.FOCUS_NONE
+	func _draw() -> void:
+		draw_circle(Vector2.ZERO,9,Color("071511"),true,-1,true)
+		draw_circle(Vector2.ZERO,7.5,Color("205238"),true,-1,true)
+		draw_circle(Vector2.ZERO,7.5,Color("96e8a7"),false,1.3,true)
+		draw_polyline(PackedVector2Array([Vector2(-4,0),Vector2(-1,3),Vector2(4,-3)]),Color("e0ffcf"),2,true)
 func label_at(parent: Node,text: String,area: Rect2,size: int = 16) -> Label:
 	var label := Label.new();label.text = text;label.position = area.position;label.size = area.size
 	label.add_theme_font_size_override("font_size",size);label.add_theme_color_override("font_color",Color("dedbc4"))
@@ -71,7 +136,7 @@ func _ready() -> void:
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE;portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(portrait);portraits.append(portrait)
 		label_at(panel,"",Rect2(24,126,544,66),16).name = "Tradeoff"
-		label_at(panel,"",Rect2(24,204,544,84),15).name = "Stats"
+		var stats_text: Label = label_at(panel,"",Rect2(24,204,544,84),15);stats_text.name = "Stats"
 		compare_buttons.append(button_at("Comparer les chiffres",Rect2(x+24,474,300,34),_compare.bind(index)))
 		label_at(panel,"",Rect2(24,340,544,44),14).name = "Talents"
 		status_labels.append(label_at(panel,"",ShopMarks.STATUS_AREA,16))
@@ -80,6 +145,10 @@ func _ready() -> void:
 		buy_marks.append(ShopMarks.Mark.new());buy_buttons[-1].add_child(buy_marks[-1])
 		select_buttons.append(button_at("",Rect2(x+296,628,296,42),_select.bind(index)))
 		select_marks.append(ShopMarks.Mark.new());select_buttons[-1].add_child(select_marks[-1])
+		buy_buttons[-1].mouse_entered.connect(_preview.bind(index))
+		buy_buttons[-1].focus_entered.connect(_preview.bind(index))
+		buy_buttons[-1].mouse_exited.connect(_preview_fallback.bind(index,true))
+		buy_buttons[-1].focus_exited.connect(_preview_fallback.bind(index,false))
 	notice = label_at(self,"",Rect2(32,686,1216,44),16)
 	none_button = button_at("Sans unité supplémentaire",Rect2(32,744,350,38),_none)
 	previous_button = button_at("◀ Précédentes",Rect2(400,744,150,38),_turn_page.bind(-1))
@@ -165,17 +234,19 @@ func _compare(index: int) -> void:
 	comparison_note.position.y=footer;comparison_close.position.y=footer+70
 	comparison_note_mark.show_tag("po_16",Vector2(24,footer+ShopMarks.NOTE_ICON_DROP))
 	comparison_panel.size.y=footer+124;comparison_panel.position.y=(800-comparison_panel.size.y)/2
-	for button in buy_buttons+select_buttons+compare_buttons+[none_button,back_button]: button.focus_mode=Control.FOCUS_NONE
+	for button in buy_buttons+select_buttons+compare_buttons+page_buttons+[none_button,back_button,previous_button,next_button]: button.focus_mode=Control.FOCUS_NONE
+	preview_index=-1;_update_preview()
 	comparison_overlay.show();comparison_close.grab_focus()
 func _close_comparison() -> void:
 	if comparison_overlay==null or not comparison_overlay.visible: return
 	comparison_overlay.hide()
-	for button in buy_buttons+select_buttons+compare_buttons+[none_button,back_button]: button.focus_mode=Control.FOCUS_ALL
+	for button in buy_buttons+select_buttons+compare_buttons+page_buttons+[none_button,back_button,previous_button,next_button]: button.focus_mode=Control.FOCUS_ALL
 	if visible and comparison_index>=0: compare_buttons[comparison_index].grab_focus()
 func open(for_profile: RefCounted,for_faction: int) -> void:
 	if for_profile == null or for_faction not in [0,1] or for_profile.shop_locked: return
 	_close_comparison()
-	profile = for_profile;faction = for_faction;all_cards = Shop.for_faction(faction);page = 0;show();refresh();back_button.grab_focus()
+	_build_page_marks()
+	profile = for_profile;faction = for_faction;all_cards = Shop.for_faction(faction);page = 0;preview_index = -1;show();refresh();back_button.grab_focus()
 func refresh() -> void:
 	if profile == null: return
 	page = clampi(page,0,maxi(0,(all_cards.size()-1)/PAGE_SIZE))
@@ -215,6 +286,8 @@ func refresh() -> void:
 		status_marks[index].show_tag(state.status_tag,ShopMarks.status_mark_at(state.status_tag))
 		# Amélioration héroïque (v0.268) : une unité acquise s'améliore au prix de son achat, une fois l'Héroïque ouvert ; effet en Héroïque et en Mythique.
 		var heroic_problem: String = profile.heroic_upgrade_error(faction,card.id) if owned else ""
+		_show_stat_tiles(index,card)
+		_show_gates(index,card)
 		buy_buttons[index].text = state.buy
 		buy_buttons[index].disabled = not (heroic_problem if owned else profile.shop_error(faction,card.id)).is_empty()
 		buy_buttons[index].tooltip_text = ("+30 % à tous les dégâts de cette unité en Héroïque et en Mythique. " if owned and not upgraded else "")+(heroic_problem if owned else profile.shop_error(faction,card.id))
@@ -226,19 +299,199 @@ func refresh() -> void:
 		else: select_buttons[index].remove_theme_color_override("font_disabled_color")
 	none_button.disabled = profile.blocked or profile.shop_locked or bank.shop_selected.is_empty()
 	notice.text = profile.error if not profile.error.is_empty() else profile.shop_notice
+	_refresh_page_bar()
+	_refresh_choice_band()
+	_update_preview()
 func _turn_page(direction: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null: return
-	page = clampi(page+direction,0,maxi(0,(all_cards.size()-1)/PAGE_SIZE));refresh()
+	page = clampi(page+direction,0,maxi(0,(all_cards.size()-1)/PAGE_SIZE));preview_index = -1;refresh()
+## Accès direct à une page (9983bb49) : ouvrir une page ne choisit et n'achète rien.
+func _open_page(target: int) -> void:
+	if not visible or comparison_overlay.visible or profile == null: return
+	_turn_page(target-page)
 func _buy(index: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null or index < 0 or index >= cards.size(): return
 	if profile.data.banks[faction].shop_owned.has(cards[index].id): profile.buy_heroic_upgrade(faction,cards[index].id)
 	else: profile.buy_shop_unit(faction,cards[index].id)
+	preview_index = -1 # le solde simple revient après l'achat
 	refresh()
 func _select(index: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null or index < 0 or index >= cards.size(): return
 	profile.select_shop_unit(faction,cards[index].id);refresh()
 func _none() -> void:
 	if visible and not comparison_overlay.visible and profile != null: profile.select_shop_unit(faction,"");refresh()
+## Repères de la page (v0.324), construits à la première ouverture : une partie qui n'ouvre pas la boutique n'en paie pas le coût.
+func _build_page_marks() -> void:
+	if not page_buttons.is_empty(): return
+	for panel in card_panels:
+		panel.get_node("Stats").add_theme_color_override("font_color",Color.TRANSPARENT) # texte gardé pour l'accessibilité, remplacé à l'écran par les cadres
+		_build_stat_tiles(panel)
+		var gates := Control.new();gates.name = "Gates";gates.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(gates);gate_layers.append(gates)
+	_build_page_bar()
+	_build_choice_band()
+	_build_balance_preview()
+	for node in page_buttons+[choice_band,balance_preview]: move_child(node,comparison_overlay.get_index()) # sous le comparatif
+# ---------------------------------------------------------------- statistiques en trois cadres (7f03353b)
+func _build_stat_tiles(panel: Panel) -> void:
+	var layer := Control.new();layer.name = "StatTiles";layer.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(layer);stat_layers.append(layer)
+	for column in range(3):
+		var tile := Panel.new();tile.name = "Tile%d" % column;tile.position = STAT_ORIGIN+Vector2(column*STAT_STEP,0);tile.size = STAT_TILE;tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var style := StyleBoxFlat.new();style.bg_color = STAT_FILL;style.border_color = STAT_EDGE;style.set_border_width_all(1);style.set_corner_radius_all(4)
+		tile.add_theme_stylebox_override("panel",style);layer.add_child(tile)
+		var icon := TextureRect.new();icon.name = "Icon";icon.texture = STAT_ICONS[column];icon.position = Vector2(9,15);icon.mouse_filter = Control.MOUSE_FILTER_IGNORE;tile.add_child(icon)
+		var caption: Label = label_at(tile,STAT_CAPTIONS[column],Rect2(33,2,140,19),13);caption.name = "Caption";caption.add_theme_color_override("font_color",STAT_CAPTION_INK)
+		var value: Label = label_at(tile,"",Rect2(33,20,140,25),16);value.name = "Value";value.add_theme_color_override("font_color",STAT_PRICE_INK if column == 0 else STAT_VALUE_INK)
+	var symbol := TextureRect.new();symbol.name = "DetailIcon";symbol.position = DETAIL_ICON_AT;symbol.mouse_filter = Control.MOUSE_FILTER_IGNORE;layer.add_child(symbol);detail_icons.append(symbol)
+	var detail: Label = label_at(layer,"",DETAIL_AREA,14);detail.name = "Detail";detail_labels.append(detail)
+## Ligne des effets particuliers sous les cadres, comme le texte d'avant, nombres sans zéro décimal inutile.
+static func detail_line(card: Dictionary) -> String:
+	var lines: Array[String] = []
+	if card.stats.has("secondary_damage"):
+		lines.append("%s : %s dégâts · %d autre%s maximum" % ["Rebond" if card.family == 3 else "Explosion",_number(card.stats.secondary_damage),card.stats.secondary_cap," ennemi" if card.stats.secondary_cap == 1 else "s ennemis"])
+	if float(card.stats.get("curse_damage",0.0)) > 0.0:
+		lines.append("%s : %s dégâts après 1 s, puis %s après 2 s, même hors portée" % [_curse_label(card.type),_number(card.stats.curse_damage),_number(card.stats.curse_damage)])
+	return "\n".join(lines)
+static func detail_tag(card: Dictionary) -> String:
+	if card.stats.has("secondary_damage"): return ShopMarks.area_icons(card.family)[0]
+	if float(card.stats.get("curse_damage",0.0)) > 0.0: return ShopMarks.curse_icon(card.type)
+	return ""
+func _show_stat_tiles(index: int, card: Dictionary) -> void:
+	var values: Array[String] = ["%d or de combat" % card.stats.price,_number(card.stats.damage),_number(card.stats.interval)+" s"]
+	for column in range(3): stat_layers[index].get_node("Tile%d/Value" % column).text = values[column]
+	var tag: String = detail_tag(card)
+	detail_icons[index].texture = load("res://assets/ui/icons/%s.png" % tag) if not tag.is_empty() else null
+	detail_labels[index].text = detail_line(card)
+# ---------------------------------------------------------------- conditions de déblocage (2d6379e6)
+## Conditions encore à remplir d'une recrue à acheter : missions réussies de la faction, puis PO manquantes. Vide pour un profil bloqué
+## ou une recrue acquise : le statut d'avant garde alors sa place.
+func gate_conditions(card: Dictionary) -> Array:
+	var bank: Dictionary = profile.data.banks[faction]
+	if profile.blocked or bank.shop_owned.has(card.id): return []
+	var result: Array = []
+	var wins: int = int(profile.campaign_status(faction).completed)
+	var needed: int = int(card.get("unlock_missions",0))
+	if wins < needed: result.append([ShopMarks.LOCK,"%d / %d missions réussies" % [wins,needed],wins,needed,GATE_MISSION_INK])
+	var missing: int = int(card.po)-int(bank.resource)
+	if missing > 0: result.append(["po_16","Il manque %d PO" % missing,int(bank.resource),int(card.po),GATE_PO_INK])
+	return result
+func _show_gates(index: int, card: Dictionary) -> void:
+	var layer: Control = gate_layers[index]
+	for child in layer.get_children(): layer.remove_child(child);child.queue_free()
+	var conditions: Array = gate_conditions(card)
+	status_labels[index].visible = conditions.is_empty();status_marks[index].visible = conditions.is_empty() and not status_marks[index].tag.is_empty()
+	for slot in range(conditions.size()):
+		var condition: Array = conditions[slot];var x: float = GATE_X[slot]
+		var mark := ShopMarks.Mark.new();mark.name = "Mark%d" % slot;layer.add_child(mark);mark.show_tag(condition[0],Vector2(x,GATE_ICON_Y))
+		var text: Label = label_at(layer,condition[1],Rect2(x+24,GATE_TEXT_Y,236,24),15);text.name = "Text%d" % slot;text.add_theme_color_override("font_color",condition[4])
+		for width in [int(GATE_BAR.x),mini(int(GATE_BAR.x)-1,roundi(GATE_BAR.x*float(condition[2])/float(condition[3])))]:
+			if width <= 0: continue
+			var bar := ColorRect.new();bar.name = ("Track%d" if width == int(GATE_BAR.x) else "Fill%d") % slot;bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bar.position = Vector2(x,GATE_BAR_Y);bar.size = Vector2(width,GATE_BAR.y);bar.color = GATE_TRACK if width == int(GATE_BAR.x) else condition[4];layer.add_child(bar)
+# ---------------------------------------------------------------- solde après achat (5a660c50)
+func _build_balance_preview() -> void:
+	balance_preview = Panel.new();balance_preview.name = "BalancePreview";balance_preview.position = PREVIEW_AREA.position;balance_preview.size = PREVIEW_AREA.size
+	balance_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new();style.bg_color = PREVIEW_FILL;style.border_color = PREVIEW_EDGE;style.set_border_width_all(1);style.set_corner_radius_all(7)
+	balance_preview.add_theme_stylebox_override("panel",style);add_child(balance_preview)
+	var portrait := Portraits.Portrait.new(Rect2(12,19,42,44));portrait.name = "Portrait";balance_preview.add_child(portrait)
+	for item in [["UnitName",66,8,408,16,"eee7d2"],["BalanceCaption",66,32,175,13,"b0c9b9"],["AfterCaption",275,32,190,13,"b0c9b9"],["Balance",66,49,175,18,"efcf87"],["Arrow",241,47,30,19,"acc8b6"],["After",275,49,198,18,"f5db9f"]]:
+		var label: Label = label_at(balance_preview,"",Rect2(item[1],item[2],item[3],28),item[4]);label.name = item[0];label.add_theme_color_override("font_color",Color(item[5]))
+	balance_preview.get_node("BalanceCaption").text = "Solde";balance_preview.get_node("Arrow").text = "→"
+	balance_preview.hide()
+## Survol ou focus d'un bouton d'achat actif : le dernier dispositif utilisé décide.
+func _preview(index: int) -> void:
+	preview_index = index;_update_preview()
+## En quittant un bouton, l'autre dispositif reprend la main s'il désigne encore un achat actif.
+func _preview_fallback(index: int, from_mouse: bool) -> void:
+	if preview_index != index: return
+	preview_index = -1
+	for other in range(buy_buttons.size()):
+		var button: Button = buy_buttons[other]
+		if (button.has_focus() if from_mouse else button.is_hovered()): preview_index = other
+	_update_preview()
+func previewed_card() -> Dictionary:
+	if profile == null or not visible or comparison_overlay.visible or profile.blocked or preview_index < 0 or preview_index >= cards.size(): return {}
+	var button: Button = buy_buttons[preview_index]
+	return cards[preview_index] if button.visible and not button.disabled else {}
+func _update_preview() -> void:
+	if balance_preview == null: return
+	var card: Dictionary = previewed_card()
+	balance_preview.visible = not card.is_empty();balance.visible = card.is_empty()
+	if card.is_empty(): return
+	var bank: Dictionary = profile.data.banks[faction]
+	Portraits.show_unit(balance_preview.get_node("Portrait"),card.type)
+	balance_preview.get_node("UnitName").text = card.name
+	balance_preview.get_node("AfterCaption").text = "Après amélioration" if bank.shop_owned.has(card.id) else "Après achat"
+	balance_preview.get_node("Balance").text = "%d PO" % int(bank.resource)
+	balance_preview.get_node("After").text = "%d PO" % (int(bank.resource)-int(card.po))
+# ---------------------------------------------------------------- accès direct aux pages (9983bb49) et coche du choix (867bd4aa)
+func _build_page_bar() -> void:
+	page_label.hide() # le numéro de page reste lu par les infobulles des paires
+	for item in [[none_button,32,148,"Sans renfort"],[previous_button,188,40,"◀"],[next_button,1050,40,"▶"],[back_button,1098,150,"Retour · Échap"]]:
+		var button: Button = item[0]
+		button.accessibility_name = button.text;button.tooltip_text = button.text
+		button.text = item[3];button.position.x = item[1];button.size.x = item[2]
+	none_button.tooltip_text = "Sans unité supplémentaire : retire la quatrième recrue de la mission"
+	previous_button.tooltip_text = "Pages précédentes";next_button.tooltip_text = "Pages suivantes"
+	for slot in range(10):
+		var button: Button = button_at("",Rect2(Vector2(PAGE_X+slot*PAGE_STEP,PAGE_Y),PAGE_BUTTON),_open_page.bind(slot));button.name = "Page%d" % (slot+1)
+		for side in range(2):
+			var tile := Portraits.Portrait.new(Rect2(2+37*side,3,36,42),false);tile.name = "Portrait%d" % side;button.add_child(tile)
+		page_buttons.append(button)
+	chosen_check = ChosenCheck.new();chosen_check.hide()
+func _refresh_page_bar() -> void:
+	var chosen: int = profile.selected_shop_type(faction)
+	var chosen_slot: int = -1
+	if chosen_check.get_parent() != null: chosen_check.get_parent().remove_child(chosen_check)
+	chosen_check.hide()
+	for slot in range(page_buttons.size()):
+		var button: Button = page_buttons[slot]
+		var pair: Array[Dictionary] = all_cards.slice(slot*PAGE_SIZE,slot*PAGE_SIZE+PAGE_SIZE)
+		button.visible = not pair.is_empty()
+		if pair.is_empty(): continue
+		var active: bool = slot == page
+		for state in ["normal","hover","focus","pressed"]:
+			var style := StyleBoxFlat.new();style.set_corner_radius_all(5)
+			style.set_border_width_all(2 if active or state == "focus" else 1)
+			style.bg_color = PAGE_ACTIVE_FILL if active else PAGE_FILL
+			style.border_color = PAGE_ACTIVE_EDGE if active else PAGE_FOCUS_EDGE if state != "normal" else PAGE_EDGE
+			button.add_theme_stylebox_override(state,style)
+		button.position.y = PAGE_RAISED_Y if active else PAGE_Y
+		var names: Array[String] = []
+		for side in range(2):
+			var tile: Control = button.get_node("Portrait%d" % side)
+			tile.visible = side < pair.size()
+			if side >= pair.size(): continue
+			Portraits.show_unit(tile,pair[side].type);tile.modulate.a = 1.0 if active else PAGE_IDLE_ALPHA
+			names.append(pair[side].name)
+			if pair[side].type == chosen:
+				chosen_slot = slot;chosen_check.position = Vector2(20+37*side,45);button.add_child(chosen_check);chosen_check.show()
+		var pages: int = ceili(float(all_cards.size())/PAGE_SIZE)
+		button.tooltip_text = "Page %d / %d · %s" % [slot+1,pages," et ".join(names)]+(" · Option choisie" if slot == chosen_slot else "")
+		button.accessibility_name = button.tooltip_text
+# ---------------------------------------------------------------- bandeau de la quatrième recrue (4594c35c)
+func _build_choice_band() -> void:
+	choice_note.add_theme_color_override("font_color",Color.TRANSPARENT) # texte d'avant gardé pour l'accessibilité
+	choice_band = Control.new();choice_band.name = "ChoiceBand";choice_band.mouse_filter = Control.MOUSE_FILTER_IGNORE;add_child(choice_band)
+	for slot in range(4):
+		var tile := Portraits.Portrait.new(Rect2(CHOICE_ORIGIN+Vector2(slot*CHOICE_STEP,0),CHOICE_TILE));tile.name = "Choice%d" % slot;choice_band.add_child(tile);choice_tiles.append(tile)
+	choice_mark = MenuMarks.ChoiceMark.new();choice_mark.size = CHOICE_TILE;choice_tiles[3].add_child(choice_mark)
+	choice_name = label_at(choice_band,"",Rect2(230,115,800,26),17);choice_name.name = "ChoiceName";choice_name.add_theme_color_override("font_color",CHOICE_NAME_INK)
+	choice_hint = label_at(choice_band,"Choix fixe pendant la mission",Rect2(230,141,800,22),14);choice_hint.name = "ChoiceHint";choice_hint.add_theme_color_override("font_color",CHOICE_HINT_INK)
+## État de la quatrième case : profil bloqué, case libre, amélioration acquise, sinon coche.
+func choice_state() -> String:
+	if profile.blocked: return "blocked"
+	if profile.selected_shop_type(faction) < 0: return "empty"
+	return "boosted" if profile.heroic_upgraded(faction,profile.data.banks[faction].shop_selected) else "chosen"
+func _refresh_choice_band() -> void:
+	var chosen: int = profile.selected_shop_type(faction)
+	for slot in range(4):
+		Portraits.show_unit(choice_tiles[slot],faction*3+slot if slot < 3 else chosen)
+	var state: String = choice_state()
+	choice_tiles[3].framed = chosen >= 0;choice_tiles[3].queue_redraw()
+	choice_mark.show_state(state)
+	choice_name.text = "Progression indisponible" if state == "blocked" else "Aucune recrue supplémentaire" if state == "empty" else Shop.card(profile.data.banks[faction].shop_selected).name
+	choice_hint.visible = state != "blocked"
 func close() -> void:
 	var was_visible: bool = visible;_close_comparison();hide()
 	if was_visible: closed.emit()
