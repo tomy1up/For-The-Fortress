@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-14 — Boutique · Rôles visibles sur les cartes (ouvert)
+
+Reprendre les pictogrammes de rôle du comparatif sur les deux cartes de chaque page. Accord de principe pour intégration. [Comparatif](design/Visuels_Roles_Cartes_v0324.md)
+
 ### 2026-12-14 — Boutique · dégâts après amélioration (ouvert)
 
 Valeurs normales et améliorées côte à côte sur les cartes. Accord de principe pour intégration (a82cae22). [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)
