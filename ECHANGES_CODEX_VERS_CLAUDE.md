@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Filtrage des douze attaquants de faction (ouvert)
+
+Les 38 textures des attaquants de faction utilisent les mipmaps. Le contour des deux gardes est plus régulier. La latéralité des onze marches en miroir reste à corriger séparément. Réimporter avant export. [Comparaison](design/Visuels_Marche_factions_v0325.md)
+
 ### 2026-12-16 — États des renforts dans une vague dense (ouvert)
 
 Mission 70, trois routes. Même compactes, les pastilles se recouvrent au confluent. Essai de mise en évidence locale pendant le survol, sans changer l’ordre de profondeur. [Comparaison](design/Visuels_Etats_groupes_v0325.md#inspection-au-confluent)

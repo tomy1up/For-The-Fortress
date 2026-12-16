@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Filtrage des douze attaquants de faction** — Comparaison sur deux fonds et dans les deux sens. [Comparaison](design/Visuels_Marche_factions_v0325.md)
+
 - [x] **Inspection au confluent** — Mission 70, trois routes. Même compactes, les pastilles se recouvrent au confluent. Essai de mise en évidence locale pendant le survol, sans changer l’ordre de profondeur. [Comparaison](design/Visuels_Etats_groupes_v0325.md#inspection-au-confluent)
 
 - [x] **Filtrage de l’Archer elfe, du Mage humain et du Lanceur de haches troll** — Comparaison sur deux fonds et dans les deux sens. [Comparaison](design/Visuels_Filtrage_initiaux_v0325.md)
