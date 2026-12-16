@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Filtrage de Gueule-de-Vase, de l’Aigle et du Revenant (ouvert)
+
+Les dix planches des profils 9, 11 et 12 ont été réimportées avec mipmaps. Les seize poses de relève conservent leur enchaînement. Le Loup et le Sanglier restent intacts. Réimporter avant export. [Comparaison](design/Visuels_Marche_neutres_v0325.md)
+
 ### 2026-12-16 — Filtrage des douze attaquants de faction (ouvert)
 
 Les 38 textures des attaquants de faction utilisent les mipmaps. Le contour des deux gardes est plus régulier. La latéralité des onze marches en miroir reste à corriger séparément. Réimporter avant export. [Comparaison](design/Visuels_Marche_factions_v0325.md)

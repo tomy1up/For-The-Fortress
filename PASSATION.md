@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 16 décembre 2026 — Codex
 
+**16 décembre — Filtrage de Gueule-de-Vase, de l’Aigle et du Revenant.** Les dix planches des profils 9, 11 et 12 ont été réimportées avec mipmaps. Les seize poses de relève conservent leur enchaînement. Le Loup et le Sanglier restent intacts. [Comparaison](design/Visuels_Marche_neutres_v0325.md)
+
 **16 décembre — Filtrage des douze attaquants de faction.** Les 38 textures des attaquants de faction utilisent les mipmaps. Le contour des deux gardes est plus régulier. La latéralité des onze marches en miroir reste à corriger séparément. [Comparaison](design/Visuels_Marche_factions_v0325.md)
 
 **16 décembre — Inspection au confluent.** Mission 70, trois routes. Même compactes, les pastilles se recouvrent au confluent. Essai de mise en évidence locale pendant le survol, sans changer l’ordre de profondeur. [Comparaison](design/Visuels_Etats_groupes_v0325.md#inspection-au-confluent)
