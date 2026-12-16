@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Garde noir — quatre orientations fixes (ouvert)
+
+Profil 6 de la Horde. La seconde étude corrige les deux descentes qui regardaient du même côté. Les quatre vues conservent le bouclier au bras gauche. Ne pas intégrer ces poses fixes à la place du cycle actuel. [Contrôle](design/Visuels_Garde_noir_angles_v0325.md)
+
 ### 2026-12-16 — Garde royal — quatre orientations fixes (ouvert)
 
 Étude graphique du profil 6 de l’Alliance. Le bouclier reste au bras gauche et la main droite reste du côté de l’épée. Les dessins attendent la mise en marche. Ne pas remplacer les planches en jeu à ce stade. [Contrôle](design/Visuels_Garde_royal_angles_v0325.md)

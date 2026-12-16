@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Garde noir — quatre orientations fixes** — Étude des vues fixes, marche à produire. Profil 6 de la Horde. La seconde étude corrige les deux descentes qui regardaient du même côté. Les quatre vues conservent le bouclier au bras gauche. Ne pas intégrer ces poses fixes à la place du cycle actuel. [Contrôle](design/Visuels_Garde_noir_angles_v0325.md)
+
 - [x] **Garde royal — quatre orientations fixes** — Étude graphique du profil 6 de l’Alliance. Le bouclier reste au bras gauche et la main droite reste du côté de l’épée. Les dessins attendent la mise en marche. Ne pas remplacer les planches en jeu à ce stade. [Contrôle](design/Visuels_Garde_royal_angles_v0325.md)
 
 - [ ] **Latéralité des onze attaquants de faction** — Commencer par les deux gardes puis le Capitaine humain. Garder les quatre vues du Capitaine orc comme témoin. [Virages](design/Visuels_Virages_gardes_v0324.md)
