@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Effets des lots 3 et 4** — Vérifier ensemble les repères de ralentissement, marque, aura, pillage et volatilité en combat dense.
+
 - [x] **Virages des deux gardes face au Capitaine orc** — Contrôle animé sur routes de contrôle le 14 décembre, v0.324. [Planche](design/Visuels_Virages_gardes_v0324.md)
 
 - [x] **Les treize attaquants neutres sur les quatre diagonales** — Contrôle des poses en atelier le 14 décembre, v0.324. [Planche](design/Visuels_Angles_neutres_v0324.md)
@@ -608,13 +610,13 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [ ] **Silhouettes uniques pour toutes les unités, décision du porteur du 14 novembre 2026** — vérifier les défenseurs de base, les alternatives de boutique et les attaquants à leur taille sur le plateau. Comparer en priorité les unités d’une même famille, au repos et à l’attaque lorsque l’animation existe. Chaque unité doit avoir un signe lisible par sa silhouette, son équipement ou sa posture, renforcé par sa palette. En v0.197, les 36 alternatives des types 10 à 45 utilisent des silhouettes de famille. Les types 10, 11, 16 et 17 ont une proposition sur la branche art, dont la sentinelle redessinée face à l’archer de base. Revoir aussi la silhouette en joue du tireur d’élite face à cet archer. Chez les attaquants, [pilote de six portraits cadrés](design/Visuels_Portraits_Ennemis.md) accepté le 2 décembre pour le prototype, à brancher. [Dix portraits de défenseurs](design/Visuels_Portraits_Defenseurs.md) acceptés le 2 décembre pour le prototype, à brancher. [Extension des portraits d’attaquants](design/Visuels_Portraits_Ennemis.md#extension-à-tous-les-attaquants) acceptée le 2 décembre pour le prototype, à brancher. Les 25 identités ont un portrait dédié. [Extension des portraits de défenseurs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable) acceptée le 2 décembre pour le prototype, à brancher. 48 types couverts.
 
-- [ ] **Boutique étendue, quatrième lot (v0.196)** — dix unités (types 36 à 45 : marchand mercenaire, piégeur nain, balliste royale, alchimiste, vétéran royal ; pillard gobelin, poseur de mines, baliste de guerre, gobelin kamikaze, chef de guerre vétéran) à illustrer ; deux effets de jeu de plus sans visuel : pillage (4 s) et volatilité (4 s, puis explosion). Le catalogue de 20 unités par faction est complet côté règles. Voir `design/Boutique_20_unites_proposition.md`. Illustrations fixes des types 36 à 45 livrées sur la branche artistique. Le branchement des derniers sprites, les animations et les effets de combat restent à suivre.
+- [x] **Boutique étendue, quatrième lot (v0.196)** — Illustrations et attaques propres aux types 36 à 45 présentes en v0.325. [Marges](design/Visuels_Cadrage_boutique_v0325.md)
 
-- [ ] **Boutique étendue, troisième lot (v0.194)** — six unités (types 30 à 35 : mage de givre, éclaireur-observateur, prêtre guerrier ; chaman des marais, totem de guerre, ancien des tribus) à illustrer ; trois effets de jeu sans visuel : ralentissement (60 % de vitesse, 3 s), marque de cible (4 s) et aura de gardien (rayon 3,6). Voir `design/Boutique_20_unites_proposition.md`.
+- [x] **Boutique étendue, troisième lot (v0.194)** — Illustrations et attaques propres aux types 30 à 35 présentes en v0.325. [Marges](design/Visuels_Cadrage_boutique_v0325.md)
 
-- [ ] **Boutique étendue, second lot (v0.193)** — huit unités (types 22 à 29 : mage de la foudre, archer double, arbalète lourde, fronde elfe ; hache en chaîne, lanceur double, lanceur de masse, sarbacane), illustration de famille provisoire. À illustrer comme le premier lot. Voir `design/Boutique_20_unites_proposition.md`.
+- [x] **Boutique étendue, second lot (v0.193)** — Illustrations et attaques propres aux types 22 à 29 présentes en v0.325. [Marges](design/Visuels_Cadrage_boutique_v0325.md)
 
-- [ ] **Boutique étendue, premier lot (v0.192)** — douze unités (types 10 à 21 : sentinelle, tireur d'élite, arquebusier, bombarde, piquier, pyromancien côté Alliance ; veilleur, javelinier, lance-éclats, catapulte, lance-épieu, brûleur côté Horde) qui réutilisent l'illustration de leur famille. À illustrer (même cadrage que les alternatives `rodeur`, `mousquetaire`, `traqueur`, `grenadier`) puis à animer. Voir `design/Boutique_20_unites_proposition.md`.
+- [x] **Boutique étendue, premier lot (v0.192)** — Illustrations et attaques propres aux types 10 à 21 présentes en v0.325. [Marges](design/Visuels_Cadrage_boutique_v0325.md)
 
 - [x] **Marche de l’Ours sauvage** — Deux planches de 60 images et inclinaison de 13,3° validées le 23 novembre 2026 (5a9e4c1e). Intégrée en v0.247. [Fiche et vidéos](design/Visuels_Marche_Ours.md#correction-des-fragments-de-pattes).
 
