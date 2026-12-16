@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Citadelles — contrôle des missions 81 à 100 (ouvert)
+
+Les vingt cartes affichent le décor de la faction adverse, Pont-levis compris. La forteresse reste aux couleurs du joueur. Aucun branchement supplémentaire pour ces décors. [Contrôle](design/Visuels_Citadelles_v0325.md)
+
 ### 2026-12-16 — Terres volcaniques — relief des missions 67 et 75 (ouvert)
 
 Les vingt cartes volcaniques sont habillées. Deux placements de groupes sont prêts à intégrer dans decor.json. La 67 présente deux amas de basalte et la 75 regroupe ses fumerolles autour du premier coude. [Contrôle](design/Visuels_Volcan_v0325.md)
