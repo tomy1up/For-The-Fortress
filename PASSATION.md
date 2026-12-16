@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 16 décembre 2026 — Codex
 
+**16 décembre — États des renforts dans une vague dense.** Sur le pont, la volatilité disparaît derrière le groupe voisin. Proposition pour Claude dans le mode compact de ValleyView — rapprocher les trois pictogrammes de leur barre de vie et conserver le dessin des cibles isolées. Maquette sans changement du jeu. [Contrôle](design/Visuels_Etats_groupes_v0325.md)
+
 **16 décembre — Filtrage de l’Archer elfe, du Mage humain et du Lanceur de haches troll.** Les cinq planches des types 0, 2 et 3 emploient désormais les mipmaps. Le Mage et le Troll gardent leur illustration de repos, dont la netteté se rapproche de celle des attaques après correction. [Comparaison](design/Visuels_Filtrage_initiaux_v0325.md)
 
 **16 décembre — Filtrage des douze renforts restants de la boutique.** Les 57 planches des types 14, 16, 18, 20, 24, 25, 26, 28, 29, 31, 39 et 44 utilisent les mipmaps. Les PNG et les timings sont inchangés. [Comparaison](design/Visuels_Filtrage_renforts_v0325.md)
