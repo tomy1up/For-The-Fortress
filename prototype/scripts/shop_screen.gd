@@ -6,6 +6,7 @@ const MapView = preload("res://scripts/valley_view.gd")
 const Portraits = preload("res://scripts/portraits.gd")
 const ShopMarks = preload("res://scripts/shop_marks.gd") # repères de la v0.302 (maquettes de Codex d44c12ec et 1980a4b5)
 const MenuMarks = preload("res://scripts/menu_marks.gd")
+const ShopComparison = preload("res://scripts/shop_comparison.gd")
 signal closed
 var profile: RefCounted
 var faction: int = 0
@@ -44,6 +45,9 @@ var comparison_portraits: Array[Control] = []
 var comparison_note: Label
 var comparison_close: Button
 var comparison_index: int = -1
+var comparison: RefCounted # habillage du comparatif (v0.325) : lignes d'effets, jauges, pied d'état, navigation, renfort choisi
+var comparison_curse_row: int = -1 # ligne des dégâts sur la durée de la fiche affichée
+var comparison_table: Array = [] # contenu du tableau avant habillage : [libellé, unité de base, recrue, pictogramme] par ligne
 # Page de la boutique (v0.324, maquettes de Codex acceptées par le porteur les 12 et 13 décembre 2026) : statistiques en trois cadres (7f03353b),
 # conditions de déblocage en jauges (2d6379e6), solde après achat (5a660c50), accès direct aux pages (9983bb49), bandeau de la quatrième
 # recrue (4594c35c) et coche de la recrue choisie (867bd4aa). Les textes d'avant restent les noms accessibles ; aucune règle ne change.
@@ -183,6 +187,7 @@ func _build_comparison() -> void:
 		comparison_icons.append(ShopMarks.Mark.new());comparison_panel.add_child(comparison_icons[-1])
 		comparison_badges.append(ShopMarks.Benefit.new());comparison_panel.add_child(comparison_badges[-1])
 	comparison_note_mark=ShopMarks.Mark.new();comparison_panel.add_child(comparison_note_mark)
+	comparison=ShopComparison.new(self)
 	comparison_overlay.hide()
 static func _number(value: float) -> String: return str(value).trim_suffix(".0").replace(".",",")
 ## Dégâts sur la durée (v0.278), nommés comme dans le panneau de mission : brûlure des unités de feu, malédiction des autres.
@@ -197,7 +202,26 @@ static func _area_cells(stats: Dictionary) -> Array[String]:
 	return ["Aucun","Aucun","—"]
 func _compare(index: int) -> void:
 	if not visible or comparison_overlay.visible or index<0 or index>=cards.size(): return
+	comparison.requested=false # le comparatif s'ouvre sur la fiche détaillée
+	_show_comparison(page*PAGE_SIZE+index)
+## Fiche voisine dans le catalogue de la faction (navigation 3212e59b), y compris d'une page à l'autre.
+func _step_comparison(step: int) -> void:
+	if not visible or not comparison_overlay.visible: return
+	var target: int=comparison.current+step
+	if target>=0 and target<all_cards.size(): _show_comparison(target)
+## Bascule entre la fiche détaillée et la comparaison au renfort choisi (efb656e1).
+func _toggle_comparison() -> void:
+	if not visible or not comparison_overlay.visible: return
+	comparison.requested=not comparison.paired
+	_show_comparison(comparison.current)
+	if comparison.switcher!=null: comparison.switcher.grab_focus()
+func _show_comparison(number: int) -> void:
+	page=number/PAGE_SIZE;refresh()
+	var index: int=number%PAGE_SIZE
+	if index>=cards.size(): return
 	comparison_index=index
+	for row in range(comparison_rows.size()):
+		for column in range(3): comparison_rows[row][column].position.y=154+row*42 # les lignes d'effets de la fiche précédente les avaient décalées
 	var card: Dictionary=cards[index];var base: Dictionary=Model.ROSTER[card.family]
 	var alternative: Dictionary=Model.ROSTER[card.type]
 	comparison_title.text="Comparer · "+card.name
@@ -212,7 +236,9 @@ func _compare(index: int) -> void:
 		var base_cells: Array[String]=_area_cells(base);var alternative_cells: Array[String]=_area_cells(alternative)
 		var icons: Array[String]=ShopMarks.area_icons(card.family)
 		for row in range(3): rows.append([titles[row],base_cells[row],alternative_cells[row],icons[row]])
-	if float(alternative.get("curse_damage",0.0)) > 0.0: rows.append(["Dégâts après 1 s, puis après 2 s",_curse_cell(base,card.family),_curse_cell(alternative,card.type),ShopMarks.curse_icon(card.type)])
+	comparison_curse_row=-1
+	if float(alternative.get("curse_damage",0.0)) > 0.0:
+		rows.append(["Dégâts après 1 s, puis après 2 s",_curse_cell(base,card.family),_curse_cell(alternative,card.type),ShopMarks.curse_icon(card.type)]);comparison_curse_row=rows.size()-1
 	# Sens de chaque écart : vert si l'unité de boutique y gagne (prix et délai plus bas, le reste plus haut).
 	var pairs: Array = [[base.price,alternative.price,false],[base.damage,alternative.damage,true],[base.interval,alternative.interval,false],[base.range,alternative.range,true]]
 	if base.has("secondary_damage") and alternative.has("secondary_damage"):
@@ -221,6 +247,7 @@ func _compare(index: int) -> void:
 		if row < pairs.size() and float(pairs[row][0]) != 0.0 and float(pairs[row][1]) != 0.0: comparison_trends[row].show_change(float(pairs[row][0]),float(pairs[row][1]),pairs[row][2])
 		else: comparison_trends[row].clear()
 	Portraits.show_unit(comparison_portraits[0],card.family);Portraits.show_unit(comparison_portraits[1],card.type)
+	comparison_table=rows.duplicate(true)
 	for row in range(comparison_rows.size()):
 		for column in range(3):
 			comparison_rows[row][column].visible=row<rows.size()
@@ -237,9 +264,10 @@ func _compare(index: int) -> void:
 	for button in buy_buttons+select_buttons+compare_buttons+page_buttons+[none_button,back_button,previous_button,next_button]: button.focus_mode=Control.FOCUS_NONE
 	preview_index=-1;_update_preview()
 	comparison_overlay.show();comparison_close.grab_focus()
+	comparison.decorate(number,card)
 func _close_comparison() -> void:
 	if comparison_overlay==null or not comparison_overlay.visible: return
-	comparison_overlay.hide()
+	comparison_overlay.hide();comparison.clear()
 	for button in buy_buttons+select_buttons+compare_buttons+page_buttons+[none_button,back_button,previous_button,next_button]: button.focus_mode=Control.FOCUS_ALL
 	if visible and comparison_index>=0: compare_buttons[comparison_index].grab_focus()
 func open(for_profile: RefCounted,for_faction: int) -> void:
@@ -495,6 +523,11 @@ func _refresh_choice_band() -> void:
 func close() -> void:
 	var was_visible: bool = visible;_close_comparison();hide()
 	if was_visible: closed.emit()
+## Flèches gauche et droite : fiche voisine du comparatif, avant que le focus ne les utilise.
+func _input(event: InputEvent) -> void:
+	if visible and comparison_overlay != null and comparison_overlay.visible and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_LEFT,KEY_RIGHT]:
+		_step_comparison(1 if event.keycode == KEY_RIGHT else -1)
+		get_viewport().set_input_as_handled()
 func _unhandled_key_input(event: InputEvent) -> void:
 	if visible and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		if comparison_overlay.visible: _close_comparison()

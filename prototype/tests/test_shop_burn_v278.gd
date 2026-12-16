@@ -45,18 +45,24 @@ func run_checks() -> void:
 				check(stats.position.y+stats.get_minimum_size().y <= shop.compare_buttons[index].position.y-shop.card_panels[index].position.y,"%s : chiffres au-dessus du bouton de comparaison" % card.name)
 				shop._compare(index)
 				await process_frame
-				var rows: Array = shop.comparison_rows.filter(func(row): return row[0].visible)
-				var burn: Array = rows.filter(func(row): return row[0].text == ROW_LABEL)
+				var rows: Array = shop.comparison_table
+				var burn: Array = rows.filter(func(row): return row[0] == ROW_LABEL)
 				check(burn.size() == (1 if value > 0.0 else 0),"%s : ligne de comparaison présente seulement si l'unité inflige des dégâts sur la durée" % card.name)
-				check(not shop.comparison_rows.any(func(row): return not row[0].visible and not row[0].text.is_empty()),"%s : aucune ligne cachée ne garde un texte" % card.name)
+				check(range(rows.size(),8).all(func(row): return not shop.comparison_rows[row][0].visible and shop.comparison_rows[row][0].text.is_empty()),"%s : aucune ligne vide ne garde un texte" % card.name)
 				if value > 0.0:
-					check(burn[0][1].text == EXPECTED[card.type][1] and burn[0][2].text == EXPECTED[card.type][2],"%s : comparaison %s / %s" % [card.name,burn[0][1].text,burn[0][2].text])
+					check(burn[0][1] == EXPECTED[card.type][1] and burn[0][2] == EXPECTED[card.type][2],"%s : comparaison %s / %s" % [card.name,burn[0][1],burn[0][2]])
 					check(line.begins_with(scene._curse_label(card.type)+" :"),"%s : même nom que dans le panneau de mission" % card.name)
 					check(scene._compact_damage(Model.stats_for(card.type),card.type).contains("%s : %s après 1 s et 2 s" % [scene._curse_label(card.type),shop._number(value)]),"%s : même valeur que dans le panneau de mission" % card.name)
 					found.append(int(card.type))
-				for row in rows:
-					for label in row: check(label.get_line_count() == 1 and label.get_minimum_size().y <= label.size.y,"%s : « %s » tient sur sa ligne" % [card.name,label.text])
-				check(Rect2(0,0,1280,800).encloses(shop.comparison_panel.get_global_rect()) and shop.comparison_note.position.y >= rows[-1][0].position.y+36,"%s : le comparatif reste dans la fenêtre, sa note sous la dernière ligne" % card.name)
+				# Depuis la v0.325 : contenu lu dans le tableau logique ; l'habillage (maquettes de Codex) renomme ou remplace certaines lignes.
+				for row in shop.comparison_rows:
+					for label in row:
+						if label.visible: check(label.get_line_count() == 1 and label.get_minimum_size().y <= label.size.y and label.get_minimum_size().x <= label.size.x,"%s : « %s » tient sur sa ligne" % [card.name,label.text])
+				var bottom: float = 0.0
+				for node in shop.comparison.layer.find_children("*","Control",true,false):
+					if node.is_visible_in_tree() and node.get_parent() == shop.comparison.layer and node != shop.comparison.switcher: bottom = maxf(bottom,node.position.y+node.size.y)
+				check(shop.comparison_close.position.y >= bottom-38.0,"%s : habillage au-dessus du bouton de retour" % card.name)
+				check(Rect2(0,0,1280,800).encloses(shop.comparison_panel.get_global_rect()),"%s : le comparatif reste dans la fenêtre" % card.name)
 				shop._close_comparison()
 		scene.free()
 	found.sort()

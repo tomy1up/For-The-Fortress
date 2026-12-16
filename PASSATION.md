@@ -1054,6 +1054,26 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 14 décembre 2026, soir — Claude Code (v0.325 publiée)
+
+v0.325 : comparatif de la boutique et ses lignes d'effets, soit 19 maquettes de Codex. Les deux derniers lots sont réunis, parce que ses ateliers du comparatif sont dessinés sur les lignes d'effets. Fiche : `design/Boutique_comparatif_v0325.md`.
+- **Code** :
+  - nouveau `scripts/shop_comparison.gd` (déclaré dans les trois listes d'export) ;
+  - `shop_screen.gd` : `_show_comparison`, `_step_comparison`, `_toggle_comparison`, `_input`, `comparison_table` ;
+  - `shop_catalogue.gd` : descriptions du trajet, et rayon d'aura des cartes à 4,2.
+- **Tests** :
+  - nouveau `test_shop_comparison_v325.gd` ;
+  - trois anciennes suites de la boutique lisent `comparison_table` ;
+  - `verify_windows_export.py` attend « N max. ».
+- **Contrôles v0.325** :
+  - régression 210/210 (2 182 617 contrôles Godot) ;
+  - 86 défauts sur 86 détectés (`C:/Projet/.tools/copieprof/mutation325.py`) ;
+  - atelier de Codex rejoué : 44 images identiques au pixel près ;
+  - paquet de 1 050 cas sans erreur, captures expliquées ;
+  - régression visuelle à 251 captures sans écart.
+- **Copie de référence** : `C:/Projet/.tools/copieprof/p324` (v0.324 avec les descriptions du trajet).
+- **Prochain lot boutique possible** : « Rayon et rebonds » (`93839c34`), « Dégâts secondaires » (`4bbac051`) et « Dégâts sur la durée » du comparatif (`6e81cacb`), qui ont l'accord provisoire du porteur. « Trajet de la cible » et « Aperçu de l'amélioration héroïque » attendent son avis.
+
 ## État au 14 décembre 2026 — Claude Code (v0.324 publiée)
 
 - **v0.324, page de la boutique** (MAJ-182, maquettes de Codex `7f03353b`, `2d6379e6`, `4594c35c` acceptées provisoirement le 12 décembre 2026, `5a660c50`, `9983bb49`, `867bd4aa` le 13 décembre ; fiche `design/Boutique_page_v0324.md`). Le porteur a demandé le branchement de la boutique le 13 décembre (« Oui, la boutique »). Elle arrive en trois lots :

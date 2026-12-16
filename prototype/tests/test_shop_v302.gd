@@ -273,6 +273,9 @@ func verify_comparison() -> void:
 			check(shop.comparison_overlay.visible,"%s : comparatif ouvert" % card.name)
 			cards += 1
 			var base: Dictionary = Model.ROSTER[card.family];var other: Dictionary = Model.ROSTER[card.type]
+			# Depuis la v0.325, l'habillage du comparatif (maquettes de Codex) renomme, décale ou remplace certaines lignes et pose une
+			# pastille chiffrée à la place de la pastille + ou − : on lit le contenu du tableau, et la mise en page dans test_shop_comparison_v325.gd.
+			var table: Array = shop.comparison_table
 			for row in range(8):
 				var labels: Array = shop.comparison_rows[row]
 				var lead: Label = labels[0]
@@ -280,27 +283,32 @@ func verify_comparison() -> void:
 				var badge: Control = shop.comparison_badges[row]
 				var tag := "%s, ligne %d" % [card.name,row]
 				check(not shop.comparison_trends[row].visible,"%s : la flèche cède la place à la pastille" % tag)
-				check(lead.position == Vector2(48,154+row*42) and lead.size == Vector2(261,36),"%s : libellé en retrait de 24 px" % tag)
-				if not lead.visible:
-					check(not icon.visible and not badge.visible and icon.get_parent() == panel and badge.get_parent() == panel,"%s : ligne vide sans pictogramme ni pastille" % tag)
+				check(lead.position.x == 48.0 and lead.position.y >= 154+row*42 and lead.size == Vector2(261,36),"%s : libellé en retrait de 24 px" % tag)
+				check(not badge.visible,"%s : la pastille chiffrée remplace la pastille + ou −" % tag)
+				if row >= table.size():
+					check(not lead.visible and not icon.visible and icon.get_parent() == panel and badge.get_parent() == panel,"%s : ligne vide sans pictogramme ni pastille" % tag)
 					continue
 				rows_seen += 1
-				var id: String = row_icon(row,lead.text,card)
+				var id: String = row_icon(row,table[row][0],card)
 				icons_seen[id] = true
-				check(row >= 4 or lead.text == ROW_NAMES[row],"%s : libellé court « %s »" % [tag,lead.text])
-				check(mark_is(icon,panel,id+"_16",Vector2(24,154+row*42+7)),"%s : pictogramme %s" % [tag,id])
+				check(row >= 4 or table[row][0] == ROW_NAMES[row],"%s : libellé court « %s »" % [tag,table[row][0]])
+				check(table[row][3] == id+"_16","%s : pictogramme %s" % [tag,id])
+				if not lead.visible:
+					check(not icon.visible,"%s : ligne remplacée par l'habillage, sans pictogramme" % tag);continue
+				check(mark_is(icon,panel,id+"_16",Vector2(24,lead.position.y+7)),"%s : pictogramme %s" % [tag,id])
 				var change: Array = expected_change(row,base,other)
-				check(badge.get_parent() == panel and badge.visible == (change[0] != 0) and badge.mouse_filter == Control.MOUSE_FILTER_PASS,"%s : pastille seulement si les valeurs diffèrent" % tag)
-				if change[0] != 0:
+				var boxes: Array = shop.comparison.layer.get_children().filter(func(node): return node is Panel and node.position == Vector2(806,lead.position.y+1))
+				check(boxes.size() == (1 if change[0] != 0 else 0),"%s : pastille seulement si les valeurs diffèrent" % tag)
+				if change[0] != 0 and boxes.size() == 1:
 					badges[change[1]] += 1
-					check(badge.good == change[1] and badge.position == Vector2(BADGE_X,154+row*42+7) and badge.size == BADGE_SIZE and badge.plan() == badge_plan(change[1]),"%s : pastille %s" % [tag,"+" if change[1] else "−"])
-					check(badge.tooltip_text == ("Avantage de l’unité de boutique" if change[1] else "Contrepartie de l’unité de boutique"),"%s : sens de la pastille au survol" % tag)
-					check(text_width(labels[2],labels[2].text) <= BADGE_X-labels[2].position.x-8.0,"%s : la valeur ne touche pas la pastille" % tag)
+					check(badge.good == change[1] and boxes[0].get_theme_stylebox("panel").bg_color == Color((GAIN if change[1] else TRADEOFF)[0]),"%s : pastille %s" % [tag,"+" if change[1] else "−"])
+					check(boxes[0].tooltip_text == ("Avantage de l’unité de boutique" if change[1] else "Contrepartie de l’unité de boutique"),"%s : sens de la pastille au survol" % tag)
+					check(text_width(labels[2],labels[2].text) <= 806.0-labels[2].position.x-8.0,"%s : la valeur ne touche pas la pastille" % tag)
 				for line in lead.text.split("\n"): check(text_width(lead,line) <= lead.size.x,"%s : libellé entier" % tag)
 			check(shop.comparison_rows[0][1].text == "%d" % base.price and shop.comparison_rows[0][2].text == "%d" % other.price,"%s : prix de recrutement sans « or », la pile de pièces le dit" % card.name)
 			var note: Label = shop.comparison_note
 			check(note.text == "Déblocage définitif : %d PO\nLes talents de cette famille s’appliquent aux deux unités." % card.po,"%s : coût de déblocage et talents partagés" % card.name)
-			check(note.position.x == 48.0 and note.size.x == 868.0 and mark_is(shop.comparison_note_mark,panel,"po_16",Vector2(24,note.position.y+3)),"%s : bourse devant le coût de déblocage" % card.name)
+			check(note.position.x == 48.0 and note.size.x == 868.0 and not note.visible and not shop.comparison_note_mark.visible,"%s : la note cède la place au pied d'état (v0.325)" % card.name)
 			for line in note.text.split("\n"): check(text_width(note,line) <= note.size.x,"%s : note entière" % card.name)
 			check(Rect2(0,0,1280,800).encloses(panel.get_global_rect()),"%s : comparatif dans la fenêtre" % card.name)
 			shop._close_comparison()
@@ -320,18 +328,18 @@ func verify_redraw() -> void:
 	await process_frame
 	var counts: Array[int] = [0,0]
 	shop.status_marks[1].draw.connect(func() -> void: counts[0] += 1)
-	shop.comparison_badges[0].draw.connect(func() -> void: counts[1] += 1)
 	profile.data.banks[0].resource = 0
 	shop.refresh()
 	await process_frame
 	# Depuis la v0.324, les PO manquantes passent dans la jauge dorée, dessinée de neuf (maquette de Codex 2d6379e6).
 	check(shop.status_marks[1].tag == "po_16" and not shop.status_marks[1].visible and shop.gate_layers[1].get_node("Mark0").tag == "po_16","Les PO manquantes passent dans la jauge : %s" % str(counts))
 	shop._compare(0)
-	await process_frame
-	var first: int = counts[1]
-	shop._close_comparison();shop._compare(1)
-	await process_frame
-	check(first == 1 and counts[1] == 2,"La pastille se redessine à chaque comparatif : %s" % str(counts))
+	var first: Control = shop.comparison.layer
+	check(first != null and first.get_parent() == shop.comparison_panel,"Le comparatif reçoit son habillage")
+	shop._close_comparison()
+	check(shop.comparison.layer == null and first.get_parent() == null and first.is_queued_for_deletion(),"L'habillage disparaît à la fermeture")
+	shop._compare(1)
+	check(shop.comparison.layer != null and shop.comparison.layer.get_parent() == shop.comparison_panel,"Les pastilles sont reconstruites à chaque comparatif")
 	shop.free()
 	reached.append("redessin")
 
