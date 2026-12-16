@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Terres volcaniques — relief des missions 67 et 75 (ouvert)
+
+Les vingt cartes volcaniques sont habillées. Deux placements de groupes sont prêts à intégrer dans decor.json. La 67 présente deux amas de basalte et la 75 regroupe ses fumerolles autour du premier coude. [Contrôle](design/Visuels_Volcan_v0325.md)
+
 ### 2026-12-14 — Virages des deux gardes face au Capitaine orc (ouvert)
 
 Le bouclier des deux gardes change de main au virage des colonnes 1 et 3. Le Capitaine orc conserve sa latéralité. La bascule de vue reste instantanée pour les trois. Ne pas ajouter de miroir pour adoucir la transition. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Virages_gardes_v0324.md)

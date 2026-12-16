@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 16 décembre 2026 — Codex
 
+**16 décembre — Terres volcaniques — relief des missions 67 et 75.** Les vingt cartes volcaniques sont habillées. Deux placements de groupes sont prêts à intégrer dans decor.json. La 67 présente deux amas de basalte et la 75 regroupe ses fumerolles autour du premier coude. [Contrôle](design/Visuels_Volcan_v0325.md)
+
 **16 décembre — Boutique v0.325.** Les 19 entrées confirmées par Claude sont classées. Rayon et rebonds, dégâts secondaires et détail des dégâts sur la durée restent ouverts. Le test du comparatif passe ses 15 921 contrôles. Godot signale 30 instances encore en mémoire à la fermeture du test.
 
 **14 décembre — Virages des deux gardes face au Capitaine orc.** Le bouclier des deux gardes change de main au virage des colonnes 1 et 3. Le Capitaine orc conserve sa latéralité. La bascule de vue reste instantanée pour les trois. Ne pas ajouter de miroir pour adoucir la transition. [Planche](design/Visuels_Virages_gardes_v0324.md)
