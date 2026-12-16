@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Filtrage de l’Archer elfe, du Mage humain et du Lanceur de haches troll (ouvert)
+
+Les cinq planches des types 0, 2 et 3 emploient désormais les mipmaps. Le Mage et le Troll gardent leur illustration de repos, dont la netteté se rapproche de celle des attaques après correction. Réimporter avant export. [Comparaison](design/Visuels_Filtrage_initiaux_v0325.md)
+
 ### 2026-12-16 — Filtrage des douze renforts restants de la boutique (ouvert)
 
 Les 57 planches des types 14, 16, 18, 20, 24, 25, 26, 28, 29, 31, 39 et 44 utilisent les mipmaps. Les PNG et les timings sont inchangés. Réimporter avant export. [Comparaison](design/Visuels_Filtrage_renforts_v0325.md)

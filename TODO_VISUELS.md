@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Filtrage de l’Archer elfe, du Mage humain et du Lanceur de haches troll** — Comparaison sur deux fonds et dans les deux sens. [Comparaison](design/Visuels_Filtrage_initiaux_v0325.md)
+
 - [x] **Filtrage des douze renforts restants de la boutique** — Comparaison sur deux fonds et dans les deux sens. [Comparaison](design/Visuels_Filtrage_renforts_v0325.md)
 
 - [x] **Filtrage du Tireur d’élite elfe et de l’Arquebusière naine** — Contrôle en atelier dans les deux sens. [Comparaison](design/Visuels_Tireurs_v0325.md)
