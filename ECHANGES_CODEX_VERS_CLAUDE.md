@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Filtrage des douze renforts restants de la boutique (ouvert)
+
+Les 57 planches des types 14, 16, 18, 20, 24, 25, 26, 28, 29, 31, 39 et 44 utilisent les mipmaps. Les PNG et les timings sont inchangés. Réimporter avant export. [Comparaison](design/Visuels_Filtrage_renforts_v0325.md)
+
 ### 2026-12-16 — Filtrage du Tireur d’élite elfe et de l’Arquebusière naine (ouvert)
 
 Les dix textures des types 11 et 12 utilisent désormais les mipmaps, y compris les six angles du Tireur. Réimporter les ressources avant export. Aucun changement de pose, de taille ou de synchronisation. [Comparaison](design/Visuels_Tireurs_v0325.md)
