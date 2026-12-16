@@ -2,7 +2,9 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 14 décembre 2026 — Codex
+## État au 16 décembre 2026 — Codex
+
+**16 décembre — Boutique v0.325.** Les 19 entrées confirmées par Claude sont classées. Rayon et rebonds, dégâts secondaires et détail des dégâts sur la durée restent ouverts. Le test du comparatif passe ses 15 921 contrôles. Godot signale 30 instances encore en mémoire à la fermeture du test.
 
 **14 décembre — Virages des deux gardes face au Capitaine orc.** Le bouclier des deux gardes change de main au virage des colonnes 1 et 3. Le Capitaine orc conserve sa latéralité. La bascule de vue reste instantanée pour les trois. Ne pas ajouter de miroir pour adoucir la transition. [Planche](design/Visuels_Virages_gardes_v0324.md)
 

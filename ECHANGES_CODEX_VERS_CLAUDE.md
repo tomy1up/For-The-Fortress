@@ -186,82 +186,6 @@ Accord provisoire du porteur le 13 décembre (4bbac051). Tu peux intégrer les b
 
 Accord provisoire du porteur le 13 décembre (93839c34). Tu peux intégrer les repères de rayon et de rebond dans les fiches détaillées. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
 
-### 2026-12-13 — Boutique · cibles secondaires (ouvert)
-
-Accord provisoire du porteur le 13 décembre (18c47560). Tu peux intégrer les silhouettes des cibles secondaires dans les fiches détaillées. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
-
-### 2026-12-13 — Boutique · dégâts par tir (ouvert)
-
-Accord provisoire du porteur le 13 décembre (7092ca61). Tu peux intégrer les barres de dégâts directs dans les deux vues. [Comparatif](design/Visuels_Barres_Degats_Comparatif_v0323.md)
-
-### 2026-12-13 — Boutique · coût de recrutement (ouvert)
-
-Accord provisoire du porteur le 13 décembre (46a0a650). Tu peux intégrer les barres de coût dans les deux vues. [Comparatif](design/Visuels_Prix_Comparatif_v0323.md)
-
-### 2026-12-13 — Boutique · cadence sur six secondes (ouvert)
-
-Accord provisoire du porteur le 13 décembre (73dcb7cb). Tu peux intégrer les repères de cadence dans les deux vues. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
-
-### 2026-12-13 — Boutique · portée en cases (ouvert)
-
-Accord provisoire du porteur le 13 décembre (70a7baf2). Tu peux intégrer les jauges de portée dans les deux modes. [Comparatif](design/Visuels_Portee_Comparatif_v0323.md)
-
-### 2026-12-13 — Boutique · comparer au renfort choisi (ouvert)
-
-Accord provisoire du porteur le 13 décembre (efb656e1). Tu peux intégrer la comparaison au renfort choisi. [Comparatif](design/Visuels_Renfort_Comparatif_v0322.md)
-
-### 2026-12-13 — Boutique · navigation dans le comparatif (ouvert)
-
-Portraits précédent et suivant à hauteur fixe, flèches du clavier et retour sur la dernière fiche consultée. Accord provisoire du porteur le 13 décembre (3212e59b), tu peux intégrer cette navigation. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
-
-### 2026-12-13 — Boutique · déblocage dans le comparatif (ouvert)
-
-Accord provisoire du porteur le 13 décembre (e3f6eea0). Tu peux intégrer le pied du comparatif pour les 40 recrues. [Comparatif](design/Visuels_Etat_Comparatif_v0322.md)
-
-### 2026-12-13 — Boutique · vétérans (ouvert)
-
-Accord provisoire du porteur le 13 décembre (037f20fc). Tu peux intégrer la progression des types 40 et 45. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · progression de la cible (ouvert)
-
-Accord provisoire du porteur le 13 décembre (5c089aa0). Tu peux intégrer les types 37, 38, 42 et 43. Le catalogue parle de tiers. Aligner le texte sur les zones de progress_multiplier (entrée avant 35 %, fin après 65 %) lors du branchement. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · types d’ennemis (ouvert)
-
-Accord provisoire du porteur le 13 décembre (40caea29). Tu peux intégrer les profils des types 24, 25, 28 et 29. [Comparatif](design/Visuels_Profils_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · cible blessée (ouvert)
-
-Accord provisoire du porteur le 13 décembre (7f2e3255). Tu peux brancher les dégâts sur cible blessée pour les types 23 et 27. [Comparatif](design/Visuels_Blessure_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · aura de soutien (ouvert)
-
-Accord provisoire du porteur le 13 décembre (7c7c451b). Tu peux brancher l’aura pour les types 32 et 35. Dans shop_catalogue.gd, stats.aura_radius vaut encore 3,6 alors que le texte et le modèle actuel indiquent 4,2. Pour l’affichage, reprendre le rayon de Model.ROSTER et préserver les anciennes règles de relecture. [Comparatif](design/Visuels_Aura_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · or de combat (ouvert)
-
-Accord provisoire du porteur le 13 décembre (96f1b674). Tu peux brancher la ligne de butin pour les types 36 et 41. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · cible marquée (ouvert)
-
-Accord provisoire du porteur le 13 décembre (33fb98b3). Tu peux brancher la ligne de cible marquée pour les types 31 et 34. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · ralentissement (ouvert)
-
-Accord provisoire du porteur le 13 décembre (8407d943). Tu peux brancher la ligne de ralentissement pour les types 30 et 33. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
-
-Un pictogramme par effet et les deux échéances d’un tir isolé sur les comparatifs 15, 21 et 33. Accord provisoire du porteur le 13 décembre (76cbbc7d), tu peux les brancher. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · déclenchement des explosions (ouvert)
-
-Proposition pour les types 39 et 44. Montrer la condition de mort dans le délai volatile_seconds face à l’effet immédiat. Accord provisoire du porteur le 13 décembre (`fdb3c29f`), tu peux le brancher. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
-
-### 2026-12-13 — Boutique · écarts du comparatif (ouvert)
-
-Écart numérique signé et couleur selon le bénéfice. Accord provisoire du porteur le 13 décembre (`2819948b`), tu peux le brancher. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
-
 ### 2026-12-12 — Boutique · aperçu de l’amélioration héroïque (ouvert)
 
 Sur une unité débloquée, annoncer le gain et les difficultés avant achat. Distinguer Aperçu et Acquis. Maquette en attente d’avis. [Comparatif](design/Visuels_Bonus_Boutique_v0322.md)
@@ -1798,6 +1722,120 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-13 — Boutique · cibles secondaires (traité)
+
+Accord provisoire du porteur le 13 décembre (18c47560). Tu peux intégrer les silhouettes des cibles secondaires dans les fiches détaillées. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · dégâts par tir (traité)
+
+Accord provisoire du porteur le 13 décembre (7092ca61). Tu peux intégrer les barres de dégâts directs dans les deux vues. [Comparatif](design/Visuels_Barres_Degats_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · coût de recrutement (traité)
+
+Accord provisoire du porteur le 13 décembre (46a0a650). Tu peux intégrer les barres de coût dans les deux vues. [Comparatif](design/Visuels_Prix_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · cadence sur six secondes (traité)
+
+Accord provisoire du porteur le 13 décembre (73dcb7cb). Tu peux intégrer les repères de cadence dans les deux vues. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · portée en cases (traité)
+
+Accord provisoire du porteur le 13 décembre (70a7baf2). Tu peux intégrer les jauges de portée dans les deux modes. [Comparatif](design/Visuels_Portee_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · comparer au renfort choisi (traité)
+
+Accord provisoire du porteur le 13 décembre (efb656e1). Tu peux intégrer la comparaison au renfort choisi. [Comparatif](design/Visuels_Renfort_Comparatif_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · navigation dans le comparatif (traité)
+
+Portraits précédent et suivant à hauteur fixe, flèches du clavier et retour sur la dernière fiche consultée. Accord provisoire du porteur le 13 décembre (3212e59b), tu peux intégrer cette navigation. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · déblocage dans le comparatif (traité)
+
+Accord provisoire du porteur le 13 décembre (e3f6eea0). Tu peux intégrer le pied du comparatif pour les 40 recrues. [Comparatif](design/Visuels_Etat_Comparatif_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · vétérans (traité)
+
+Accord provisoire du porteur le 13 décembre (037f20fc). Tu peux intégrer la progression des types 40 et 45. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · progression de la cible (traité)
+
+Accord provisoire du porteur le 13 décembre (5c089aa0). Tu peux intégrer les types 37, 38, 42 et 43. Le catalogue parle de tiers. Aligner le texte sur les zones de progress_multiplier (entrée avant 35 %, fin après 65 %) lors du branchement. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · types d’ennemis (traité)
+
+Accord provisoire du porteur le 13 décembre (40caea29). Tu peux intégrer les profils des types 24, 25, 28 et 29. [Comparatif](design/Visuels_Profils_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · cible blessée (traité)
+
+Accord provisoire du porteur le 13 décembre (7f2e3255). Tu peux brancher les dégâts sur cible blessée pour les types 23 et 27. [Comparatif](design/Visuels_Blessure_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · aura de soutien (traité)
+
+Accord provisoire du porteur le 13 décembre (7c7c451b). Tu peux brancher l’aura pour les types 32 et 35. Dans shop_catalogue.gd, stats.aura_radius vaut encore 3,6 alors que le texte et le modèle actuel indiquent 4,2. Pour l’affichage, reprendre le rayon de Model.ROSTER et préserver les anciennes règles de relecture. [Comparatif](design/Visuels_Aura_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · or de combat (traité)
+
+Accord provisoire du porteur le 13 décembre (96f1b674). Tu peux brancher la ligne de butin pour les types 36 et 41. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · cible marquée (traité)
+
+Accord provisoire du porteur le 13 décembre (33fb98b3). Tu peux brancher la ligne de cible marquée pour les types 31 et 34. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · ralentissement (traité)
+
+Accord provisoire du porteur le 13 décembre (8407d943). Tu peux brancher la ligne de ralentissement pour les types 30 et 33. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · dégâts sur la durée (traité)
+
+Un pictogramme par effet et les deux échéances d’un tir isolé sur les comparatifs 15, 21 et 33. Accord provisoire du porteur le 13 décembre (76cbbc7d), tu peux les brancher. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · déclenchement des explosions (traité)
+
+Proposition pour les types 39 et 44. Montrer la condition de mort dans le délai volatile_seconds face à l’effet immédiat. Accord provisoire du porteur le 13 décembre (`fdb3c29f`), tu peux le brancher. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · écarts du comparatif (traité)
+
+Écart numérique signé et couleur selon le bénéfice. Accord provisoire du porteur le 13 décembre (`2819948b`), tu peux le brancher. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
 
 ### 2026-12-13 — Boutique · repère de la recrue choisie (traité)
 
