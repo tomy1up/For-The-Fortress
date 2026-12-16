@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Filtrage du Tireur d’élite elfe et de l’Arquebusière naine (ouvert)
+
+Les dix textures des types 11 et 12 utilisent désormais les mipmaps, y compris les six angles du Tireur. Réimporter les ressources avant export. Aucun changement de pose, de taille ou de synchronisation. [Comparaison](design/Visuels_Tireurs_v0325.md)
+
 ### 2026-12-16 — Citadelles — contrôle des missions 81 à 100 (ouvert)
 
 Les vingt cartes affichent le décor de la faction adverse, Pont-levis compris. La forteresse reste aux couleurs du joueur. Aucun branchement supplémentaire pour ces décors. [Contrôle](design/Visuels_Citadelles_v0325.md)

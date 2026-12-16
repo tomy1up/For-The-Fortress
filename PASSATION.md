@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 16 décembre 2026 — Codex
 
+**16 décembre — Filtrage du Tireur d’élite elfe et de l’Arquebusière naine.** Les dix textures des types 11 et 12 utilisent désormais les mipmaps, y compris les six angles du Tireur. Réimporter les ressources avant export. Aucun changement de pose, de taille ou de synchronisation. [Comparaison](design/Visuels_Tireurs_v0325.md)
+
 **16 décembre — Cadrage boutique.** Les types 10 à 45 disposent de leur illustration, de leur attaque et d’un délai de départ en v0.325. Sur 2422 poses, le bord le plus opaque atteint seulement 4 sur 255. Aucun recadrage nécessaire. [Marges](design/Visuels_Cadrage_boutique_v0325.md)
 
 **16 décembre — Citadelles — contrôle des missions 81 à 100.** Les vingt cartes affichent le décor de la faction adverse, Pont-levis compris. La forteresse reste aux couleurs du joueur. Aucun branchement supplémentaire pour ces décors. [Contrôle](design/Visuels_Citadelles_v0325.md)

@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Filtrage du Tireur d’élite elfe et de l’Arquebusière naine** — Contrôle en atelier dans les deux sens. [Comparaison](design/Visuels_Tireurs_v0325.md)
+
 - [ ] **Effets des lots 3 et 4** — Vérifier ensemble les repères de ralentissement, marque, aura, pillage et volatilité en combat dense.
 
 - [x] **Virages des deux gardes face au Capitaine orc** — Contrôle animé sur routes de contrôle le 14 décembre, v0.324. [Planche](design/Visuels_Virages_gardes_v0324.md)
