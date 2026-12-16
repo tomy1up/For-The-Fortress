@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Capitaine humain — quatre orientations fixes (ouvert)
+
+Étude du profil 10 de l’Alliance. La main gauche reste côté lame dans les quatre directions. Aucun changement en jeu, attendre les cycles de marche avant intégration. [Contrôle](design/Visuels_Capitaine_humain_angles_v0325.md)
+
 ### 2026-12-16 — Garde noir — quatre orientations fixes (ouvert)
 
 Profil 6 de la Horde. La seconde étude corrige les deux descentes qui regardaient du même côté. Les quatre vues conservent le bouclier au bras gauche. Ne pas intégrer ces poses fixes à la place du cycle actuel. [Contrôle](design/Visuels_Garde_noir_angles_v0325.md)
