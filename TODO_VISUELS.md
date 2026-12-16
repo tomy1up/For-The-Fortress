@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Garde royal — quatre orientations fixes** — Étude graphique du profil 6 de l’Alliance. Le bouclier reste au bras gauche et la main droite reste du côté de l’épée. Les dessins attendent la mise en marche. Ne pas remplacer les planches en jeu à ce stade. [Contrôle](design/Visuels_Garde_royal_angles_v0325.md)
+
 - [ ] **Latéralité des onze attaquants de faction** — Commencer par les deux gardes puis le Capitaine humain. Garder les quatre vues du Capitaine orc comme témoin. [Virages](design/Visuels_Virages_gardes_v0324.md)
 
 - [x] **Filtrage de Gueule-de-Vase, de l’Aigle et du Revenant** — Comparaison sur deux fonds et dans les deux sens. [Comparaison](design/Visuels_Marche_neutres_v0325.md)
