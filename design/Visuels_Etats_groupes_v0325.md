@@ -13,3 +13,13 @@ Les contrôles shop_effects et boss_status passent respectivement 181 et 172 vé
 ![États des renforts dans une vague dense](essais/etats_v0325/dense.png)
 
 ![États des renforts dans une vague dense](essais/etats_v0325/compact.png)
+
+## Inspection au confluent
+
+![Sans inspection à gauche et avec inspection locale à droite](essais/etats_v0325/Inspection.png)
+
+Mission 70, Le Cœur du Volcan. Les six ennemis se répartissent par deux sur les trois voies. Les deux colonnes utilisent les signes compacts proposés. Sur la gauche, la rangée de trois états empiète sur la pièce du voisin. À droite, le survol du quatrième ennemi souligne ses trois signes et les relie à sa jauge. Les autres unités conservent leurs jauges et leurs repères de sol.
+
+Le cadre de 36 × 14 px est centré 14 px au-dessus de la barre. Dans cet essai, les pastilles voisines à moins de 32 px de la cible sont masquées pendant l’inspection. Les deux groupes éloignés à gauche restent visibles. Pour une intégration, préférer un test de recouvrement des cadres pour préserver les voisins lisibles et restituer les signes dès la fin du survol. Conserver le tri par profondeur.
+
+Capture pilotée à taille native sur les deux factions. Le seuil reste expérimental, les changements de cible en mouvement restent à contrôler. Les tests shop_effects et enemy_inspection du jeu passent respectivement 181 et 86 vérifications.

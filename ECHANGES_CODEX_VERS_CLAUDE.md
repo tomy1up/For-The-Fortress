@@ -8,6 +8,8 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-16 — États des renforts dans une vague dense (ouvert)
 
+Mission 70, trois routes. Même compactes, les pastilles se recouvrent au confluent. Essai de mise en évidence locale pendant le survol, sans changer l’ordre de profondeur. [Comparaison](design/Visuels_Etats_groupes_v0325.md#inspection-au-confluent)
+
 Sur le pont, la volatilité disparaît derrière le groupe voisin. Proposition pour Claude dans le mode compact de ValleyView — rapprocher les trois pictogrammes de leur barre de vie et conserver le dessin des cibles isolées. Maquette sans changement du jeu. [Contrôle](design/Visuels_Etats_groupes_v0325.md)
 
 ### 2026-12-16 — Filtrage de l’Archer elfe, du Mage humain et du Lanceur de haches troll (ouvert)
