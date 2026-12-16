@@ -2,6 +2,8 @@ extends SceneTree
 ## Comparatif de la boutique (v0.325) : habillage branché d'après les maquettes acceptées de Codex, réunies dans son atelier
 ## « cibles-comparatif-323 » : écarts chiffrés, lignes d'effets, pied d'état, navigation, comparaison au renfort choisi, jauges et cibles.
 ## Les attentes sont recalculées depuis le catalogue et le modèle de combat, avec quelques valeurs relevées dans les fiches de Codex.
+## v0.326, atelier « duree-comparatif-323 » : repères de rayon et de rebond (93839c34), barres de dégâts par voisin (4bbac051),
+## total de la durée et sa jauge (6e81cacb).
 ## Aucune attente d'image : le lanceur de tests arrête Godot après 120 images.
 
 const ShopScreen = preload("res://scripts/shop_screen.gd")
@@ -43,7 +45,7 @@ func run() -> void:
 		await process_frame
 		verify_navigation(side)
 		await process_frame
-	for key in ["volatile","curse","slow","mark","loot","aura","wound","profiles","path","veterans","crowd","crowd_special","delta_gain","delta_tradeoff",
+	for key in ["volatile","curse","slow","mark","loot","aura","wound","profiles","path","veterans","crowd","crowd_special","spread","spread_bounce","spread_special","bystander","bystander_special","curse_total","delta_gain","delta_tradeoff",
 			"pair","pair_self","pair_back","no_reference","nav_keys","nav_buttons","nav_pages","nav_ends","escape","requested_kept","requested_reset",
 			"footer_blocked","footer_owned","footer_chosen","footer_heroic","footer_missions","footer_po","footer_buy","footer_full"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
@@ -271,7 +273,7 @@ func verify_effects(shop: ShopScreen, card: Dictionary, expected: Dictionary) ->
 		note("volatile")
 		var top: float = tops[4]
 		check(panel_at(shop,Vector2(14,top-4),Vector2(912,32),"213d33"),"%s : bandeau du déclenchement" % tag)
-		var lines: Array = [["Déclenchement","À l’impact","Si la cible meurt dans les 4 s"],[table[4][0],table[4][1],"80"],[table[5][0],table[5][1].replace(" maximum"," max."),table[5][2]],[table[6][0],table[6][1],table[6][2]]]
+		var lines: Array = [["Déclenchement","À l’impact","Si la cible meurt dans les 4 s"],[table[4][0],table[4][1],"80"],[table[5][0],table[5][1].replace(" maximum"," max."),table[5][2]],["Rayon de l’explosion (cases)",table[6][1],table[6][2]]]
 		check(table[5][2] == "Tous dans le rayon" and table[6][2] == "1,4","%s : réaction en chaîne au tableau" % tag)
 		for line in range(4):
 			var y: float = top-3+line*35
@@ -291,7 +293,14 @@ func verify_effects(shop: ShopScreen, card: Dictionary, expected: Dictionary) ->
 			if amount <= 0.0:
 				check(label_at(shop,"Aucun",Vector2(x,y+10),16),"%s : aucune durée pour l'unité de base" % tag);continue
 			var fire: bool = ShopMarks.curse_icon(type) == "brulure_16"
-			check(mark_at(shop,"brulure_16" if fire else "malediction_16",Vector2(x,y+3)) and label_at(shop,"Brûlure" if fire else "Malédiction",Vector2(x+22,y),15,"ffc188" if fire else "d6bcfa"),"%s : nom de la durée" % tag)
+			var ink: String = "ffc188" if fire else "d6bcfa"
+			check(mark_at(shop,"brulure_16" if fire else "malediction_16",Vector2(x,y+3)) and label_at(shop,"Brûlure" if fire else "Malédiction",Vector2(x+22,y),15,ink),"%s : nom de la durée" % tag)
+			# 6e81cacb : deux échéances à 1 et 2 s, hors impact initial, pour un tir isolé sans bonus.
+			note("curse_total")
+			var total: Label = shop.comparison.layer.get_node_or_null("CurseTotal%d" % column)
+			check(total != null and total.text == num(2.0*amount)+" max." and rel(shop,total) == Vector2(x+120,y) and text_width(total) < 64 and total.get_theme_font_size("font_size") == 14 and total.get_theme_color("font_color") == Color(ink),"%s : total de la durée %s max. (%s)" % [tag,num(2.0*amount),"absent" if total == null else "%s %s %s" % [total.text,str(rel(shop,total)),str(total.size)]])
+			check(is_equal_approx(ShopComparison.curse_total(amount),2.0*amount),"%s : le combat programme deux échéances de %s" % [tag,num(amount)])
+			bar_is(shop,Vector2(x+184,y+8),2.0*amount,80.0,["403849",ink],tag+", durée")
 			for tick in range(2):
 				check(panel_at(shop,Vector2(x+tick*125,y+23),Vector2(35,19),"2a4941") and label_at(shop,"%d s" % (tick+1),Vector2(x+tick*125+8,y+22),13) and label_at(shop,num(amount),Vector2(x+tick*125+43,y+20),16),"%s : %s après %d s" % [tag,num(amount),tick+1])
 			check(label_at(shop,"→",Vector2(x+89,y+19),17),"%s : flèche de la durée" % tag)
@@ -386,6 +395,33 @@ func verify_crowds(shop: ShopScreen, card: Dictionary, tops: Array) -> void:
 		note("crowd_special" if special else "crowd")
 		check(crowd.count == amount and rel(shop,crowd) == Vector2(390+300*side,394.0 if special else tops[5]+5) and crowd.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : %d silhouettes" % [card.name,amount])
 		if not special: check(shop.comparison_rows[5][side+1].text == "%d max." % amount and shop.comparison_table[5][side+1] == "%d maximum" % amount,"%s : « %d max. » devant les silhouettes" % [card.name,amount])
+	verify_spreads(shop,card,tops)
+
+## Rayon ou rebond (93839c34) et dégâts sur un seul voisin (4bbac051).
+func verify_spreads(shop: ShopScreen, card: Dictionary, tops: Array) -> void:
+	var base: Dictionary = Model.ROSTER[card.family];var alt: Dictionary = Model.ROSTER[card.type]
+	var area: bool = base.has("secondary_damage") or alt.has("secondary_damage")
+	var special: bool = alt.has("volatile_seconds")
+	if area:
+		var label: String = "Rayon de l’explosion (cases)" if special or card.family != 3 else "Distance par rebond (cases)"
+		var cells: Array = shop.comparison_rows[6]
+		check((not special and cells[0].visible and cells[0].text == label) or (special and label_at(shop,label,Vector2(48,424),16)),"%s : libellé « %s »" % [card.name,label])
+	for side in range(2):
+		var stats: Dictionary = base if side == 0 else alt
+		var radius: float = float(stats.get("volatile_radius",stats.get("radius",0.0))) if area else 0.0
+		var shape: Control = shop.comparison.layer.get_node_or_null("Spread%d" % side)
+		check((shape != null) == (radius > 0.0),"%s : repère de rayon seulement avec un effet secondaire (%s)" % [card.name,num(radius)])
+		if shape != null:
+			note("spread_special" if special else ("spread_bounce" if card.family == 3 else "spread"))
+			check(is_equal_approx(shape.radius,radius) and shape.bounce == (card.family == 3) and rel(shop,shape) == Vector2(384+300*side,424.0 if special else tops[6]-1) and shape.size == Vector2(100,30) and shape.mouse_filter == Control.MOUSE_FILTER_IGNORE,"%s : repère de %s cases" % [card.name,num(radius)])
+			check(radius <= 1.7 and (shape.bounce and 7+roundi(50*radius) <= 104 or not shape.bounce and 22*radius <= 50),"%s : repère dans sa place de 100 px" % card.name)
+			check(not special or shop.comparison_table[6][side+1] == num(radius),"%s : rayon affiché %s" % [card.name,num(radius)])
+		var hit: float = float(stats.get("volatile_damage",stats.get("secondary_damage",0.0))) if area else 0.0
+		var at := Vector2(384+300*side,366.0 if special else tops[4]+11) if area else Vector2(-1,-1)
+		if hit > 0.0:
+			note("bystander_special" if special else "bystander")
+			bar_is(shop,at,hit,80.0,["563e3b","ff9574"],"%s, dégâts sur un voisin" % card.name)
+		elif area: check(rects_at(shop,at).is_empty(),"%s : pas de barre sans dégâts secondaires" % card.name)
 
 # ---------------------------------------------------------------- pied d'état
 func part_is(shop: ShopScreen, x: float, y: float, tag: String, text: String, ink: String, value: float = -1.0, total: float = 1.0) -> bool:
@@ -482,6 +518,7 @@ func verify_pairs(side: int) -> void:
 			var base: Dictionary = Model.ROSTER[reference.type];var alt: Dictionary = Model.ROSTER[card.type]
 			check(shop.comparison.paired and shop.comparison_title.text == "Comparer les renforts" and shop.comparison_headers[1].text == reference.name and shop.comparison_headers[2].text == card.name,"%s : titres des renforts" % tag)
 			check(shop.comparison_portraits[0].texture == Portraits.unit(reference.type) and shop.comparison_portraits[1].texture == Portraits.unit(card.type),"%s : portraits des deux renforts" % tag)
+			check(decor(shop).all(func(node: Node): return not String(node.name).begins_with("Spread") and not String(node.name).begins_with("CurseTotal")),"%s : ni repère de rayon ni total de durée entre renforts" % tag)
 			check(shop.comparison_panel.size.y == 550 and shop.comparison_panel.position.y == 125 and shop.comparison_note.position.y == 448 and shop.comparison_close.position.y == 494,"%s : panneau compact" % tag)
 			var keys: Array = ["price","damage","interval","range"]
 			for row in range(8):

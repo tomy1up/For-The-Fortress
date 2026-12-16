@@ -5,6 +5,7 @@ extends RefCounted
 ##   96f1b674 butin, 33fb98b3 marque, 8407d943 ralenti, 76cbbc7d durée, fdb3c29f explosion) ;
 ## - pied d'état (e3f6eea0), navigation (3212e59b), comparaison au renfort choisi (efb656e1) ;
 ## - jauges de portée (70a7baf2), de cadence (73dcb7cb), de prix (46a0a650), de dégâts (7092ca61) et silhouettes des cibles (18c47560).
+## v0.326, d'après l'atelier « duree-comparatif-323 » : rayon et rebonds (93839c34), dégâts par voisin (4bbac051), total de la durée (6e81cacb).
 ## Couleurs, tailles et libellés : habillage de prototype à confirmer.
 
 const Model = preload("res://scripts/valley_model.gd")
@@ -19,6 +20,8 @@ const RHYTHM_SECONDS := 6.0 # fenêtre des tirs théoriques
 const BAR := Vector2(105,7)
 const PRICE_INKS := ["534d37","eab961"]
 const DAMAGE_INKS := ["563e3b","ff9574"]
+const CURSE_TRACK := "403849"
+const SPREAD_INKS := ["78e1dd","285451","fff1bf"] # contour, fond, points
 const RANGE_INKS := ["3b554e","97d8d4"]
 const GATE_TRACK := "345247"
 const DELTA_INKS: Dictionary = {true:["244338","83bda5","daf4cb"],false:["4a312e","d69988","ffcab8"]} # fond, filet, texte
@@ -83,7 +86,7 @@ func decorate(index: int, card: Dictionary) -> void:
 	_footer(card)
 	var types: Array = [reference.type if paired else card.family,card.type]
 	_reach(types);_rhythm(types);_cost(types);_power(types)
-	if not paired: _crowds(card)
+	if not paired: _crowds(card);_spreads(card);_bystanders(card)
 	position_label.text = "%d / %d" % [index+1,shop.all_cards.size()]
 	for side in range(2):
 		var target: int = index+2*side-1
@@ -169,7 +172,7 @@ func _trigger(card: Dictionary) -> void:
 	var values: Array = [["Déclenchement","À l’impact","Si la cible meurt dans les %s s" % number(alternative.volatile_seconds)]]
 	for row in range(4,7):
 		var cells: Array = shop.comparison_rows[row]
-		values.append([cells[0].text,cells[1].text,number(alternative.volatile_damage) if row == 4 else cells[2].text])
+		values.append(["Rayon de l’explosion (cases)" if row == 6 else cells[0].text,cells[1].text,number(alternative.volatile_damage) if row == 4 else cells[2].text])
 		_hide_row(row)
 	_band(Vector2(14,top-4),Vector2(912,32),"213d33")
 	for line in range(4):
@@ -197,13 +200,24 @@ func _timeline(card: Dictionary) -> void:
 		var tag: String = ShopMarks.curse_icon(type)
 		var value: String = number(amount)
 		var icon := ShopMarks.Mark.new();layer.add_child(icon);icon.show_tag(tag,Vector2(x,y+3))
-		_line(layer,"Brûlure" if tag == "brulure_16" else "Malédiction",x+22,y,200,15,"ffc188" if tag == "brulure_16" else "d6bcfa")
+		var ink: String = "ffc188" if tag == "brulure_16" else "d6bcfa"
+		var total: float = curse_total(amount)
+		_line(layer,"Brûlure" if tag == "brulure_16" else "Malédiction",x+22,y,99,15,ink)
+		_line(layer,number(total)+" max.",x+120,y,64,14,ink).name = "CurseTotal%d" % side
+		_bar(layer,Vector2(x+184,y+8),total,DAMAGE_SCALE,[CURSE_TRACK,ink]) # 6e81cacb
 		for tick in range(2):
 			var left: float = x+tick*125
 			_band(Vector2(left,y+23),Vector2(35,19),"2a4941")
 			_line(layer,str(tick+1)+" s",left+8,y+22,27,13,"c0e0d4")
 			_line(layer,value,left+43,y+20,50,16,"f0ebda")
 		_line(layer,"→",x+89,y+19,30,17,"8bb29e")
+
+## Total maximal d'un tir isolé, sans bonus : les échéances que le combat programme vraiment (6e81cacb).
+static func curse_total(amount: float) -> float:
+	var probe: Model = Model.new()
+	probe._apply_curse(1,1,amount)
+	var effect: Dictionary = probe.curses[0]
+	return float(effect.ticks_left)*float(effect.damage)
 
 # ---------------------------------------------------------------- effets posés au-dessus du pied : ralenti, marque, butin, aura
 func _effect_band(height: float, grow: float, ink: String, icon: String, icon_y: float) -> Panel:
@@ -466,3 +480,50 @@ func _crowds(card: Dictionary) -> void:
 		var people := Crowd.new();people.name = "Crowd%d" % side;people.count = amount;people.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		people.position = Vector2(390+300*side,shop.comparison_rows[4][0].position.y-3+2*35+5 if special else cells[0].position.y+5);people.size = Vector2(86,18)
 		layer.add_child(people)
+
+## Repère du rayon de l'explosion ou de la distance d'un rebond (93839c34), même échelle dans les deux colonnes.
+class Spread extends Control:
+	var radius: float = 1.0
+	var bounce: bool = false
+	func _draw() -> void:
+		var ink := Color(SPREAD_INKS[0]);var glow := Color(SPREAD_INKS[2])
+		if bounce:
+			var start := Vector2(7,15);var end := start+Vector2(roundi(50*radius),0)
+			draw_line(start,end,ink,2)
+			draw_circle(start,4,glow,true,-1,true);draw_circle(end,4,glow,true,-1,true)
+			draw_polyline(PackedVector2Array([end+Vector2(-13,-5),end+Vector2(-7,0),end+Vector2(-13,5)]),ink,2,true)
+		else:
+			var centre := Vector2(50,15);var ring := PackedVector2Array()
+			for step in range(65):
+				var angle: float = TAU*step/64
+				ring.append(centre+Vector2(22*cos(angle),8*sin(angle))*radius)
+			draw_colored_polygon(ring,Color(SPREAD_INKS[1]))
+			draw_polyline(ring,ink,1.6,true)
+			draw_line(centre,centre+Vector2(roundi(22*radius),0),ink,2)
+			draw_circle(centre,3,glow,true,-1,true)
+
+func _spreads(card: Dictionary) -> void:
+	var base: Dictionary = Model.ROSTER[card.family];var alternative: Dictionary = Model.ROSTER[card.type]
+	if not base.has("secondary_damage") and not alternative.has("secondary_damage"): return
+	var cells: Array = shop.comparison_rows[6]
+	var special: bool = alternative.has("volatile_seconds")
+	if not special: cells[0].text = "Distance par rebond (cases)" if card.family == 3 else "Rayon de l’explosion (cases)"
+	for side in range(2):
+		var stats: Dictionary = base if side == 0 else alternative
+		var amount: float = float(stats.get("volatile_radius",stats.get("radius",0.0)))
+		if amount <= 0.0: continue
+		var shape := Spread.new();shape.name = "Spread%d" % side;shape.radius = amount;shape.bounce = card.family == 3
+		shape.position = Vector2(384+300*side,shop.comparison_rows[4][0].position.y+102 if special else cells[0].position.y-1);shape.size = Vector2(100,30)
+		shape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(shape)
+
+## Dégâts sur un seul voisin (4bbac051), sur l'échelle des dégâts directs.
+func _bystanders(card: Dictionary) -> void:
+	var base: Dictionary = Model.ROSTER[card.family];var alternative: Dictionary = Model.ROSTER[card.type]
+	if not base.has("secondary_damage") and not alternative.has("secondary_damage"): return
+	var special: bool = alternative.has("volatile_seconds")
+	var y: float = shop.comparison_rows[4][0].position.y+(44 if special else 11)
+	for side in range(2):
+		var stats: Dictionary = base if side == 0 else alternative
+		var amount: float = float(stats.get("volatile_damage",stats.get("secondary_damage",0.0)))
+		if amount > 0.0: _impact(layer,384+300*side,y,amount)
