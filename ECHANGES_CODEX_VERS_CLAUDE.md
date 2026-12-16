@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-16 — Garnison des missions 91 à 100 — vérification après filtrage (ouvert)
+
+Le signal commun des deux capitaines est déjà branché. Sur la mission 94, le rendu rejoint exactement le témoin sans élimination à 260 ms dans les quatre cas. La marche du Capitaine humain dépend encore du miroir horizontal. [Contrôle](design/Visuels_Garnison_controle_v0325.md)
+
 ### 2026-12-16 — Filtrage de Gueule-de-Vase, de l’Aigle et du Revenant (ouvert)
 
 Les dix planches des profils 9, 11 et 12 ont été réimportées avec mipmaps. Les seize poses de relève conservent leur enchaînement. Le Loup et le Sanglier restent intacts. Réimporter avant export. [Comparaison](design/Visuels_Marche_neutres_v0325.md)

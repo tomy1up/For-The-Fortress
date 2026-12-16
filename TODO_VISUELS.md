@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] **Latéralité des onze attaquants de faction** — Commencer par les deux gardes puis le Capitaine humain. Garder les quatre vues du Capitaine orc comme témoin. [Virages](design/Visuels_Virages_gardes_v0324.md)
+
 - [x] **Filtrage de Gueule-de-Vase, de l’Aigle et du Revenant** — Comparaison sur deux fonds et dans les deux sens. [Comparaison](design/Visuels_Marche_neutres_v0325.md)
 
 - [x] **Filtrage des douze attaquants de faction** — Comparaison sur deux fonds et dans les deux sens. [Comparaison](design/Visuels_Marche_factions_v0325.md)
@@ -644,7 +646,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 
 - [x] **Habillage des marais, missions 41–45** — Vingt bassins, un saule, des roseaux et deux ruines validés le 22 novembre 2026 (5ae3c06), à brancher par Claude Code. Vingt captures en combat dans les deux factions sur copie v0.240. [Fiche](design/Visuels_Marais_41_45.md).
-- [ ] **Garnison, missions 91–100 (v0.173)** — *capitaine humain intégré en v0.176 ; sa marche a été livrée pour avis. Capitaine orc intégré avec sa marche à quatre vues en v0.216. Le porteur retient un [signal bref d’élimination](design/Visuels_Garnison.md#signal-bref-délimination). La flexion du Capitaine orc côté sud-est est prête comme référence du signal d’élite. L’éclat au sol commun (17c7c760) est validé le 22 novembre 2026, à brancher par Claude Code.*  : nouvel ennemi d'élite de la citadelle, une version par faction (« Capitaine de garnison orc » quand on joue l'Alliance, id `enemy.horde.garrison` ; « Capitaine de garnison humain » quand on joue la Horde, id `enemy.alliance.garrison`). Silhouette provisoire : celle du chef de guerre / du maréchal (`enemy_art.gd`, mêmes cadres). À produire : sprite, marche, mort, lisibilité à côté de l'élite ordinaire et du boss (la Garnison est plus lente et plus massive que l'élite, moins que le boss). Référence : `design/Missions_091_100_Garnison.md`.
+- [x] **Garnison des missions 91 à 100 — vérification après filtrage** — Le signal commun des deux capitaines est déjà branché. Sur la mission 94, le rendu rejoint exactement le témoin sans élimination à 260 ms dans les quatre cas. La marche du Capitaine humain dépend encore du miroir horizontal. [Contrôle](design/Visuels_Garnison_controle_v0325.md)
 - [x] **Citadelles — contrôle des missions 81 à 100** — Les vingt cartes affichent le décor de la faction adverse, Pont-levis compris. La forteresse reste aux couleurs du joueur. Aucun branchement supplémentaire pour ces décors. [Contrôle](design/Visuels_Citadelles_v0325.md)
 - [x] **Vents contraires, chapitre 4** — Rafales au sol validées le 22 novembre 2026 (lot 208a6aa). Branchement de `effect.headwinds/idle` à faire par Claude Code. [Fiche et animation](design/Visuels_Vents_Contraires.md).
 - [x] **Tempête de sable, missions 111–120 (v0.180)** — *intégrée en v0.182. Contraste renforcé après contrôle en jeu sur 111–120 à ×1 et ×2, en attente d’intégration*. [Contrôles en combat](design/Visuels_Biome_Desert.md#chapitre-12--la-tempête-de-sable).
