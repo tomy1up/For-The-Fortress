@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-17 — Épaules du Guerrier orc (ouvert)
+
+Guerrier orc — essai du balancement des bras sur la descente à droite. [Comparaison](design/Visuels_Guerrier_epaules_v0326.md) Les sept autres angles restent à traiter. Étude uniquement, conserver les planches en jeu.
+
 ### 2026-12-17 — Virages du Guerrier orc (ouvert)
 
 Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Les appuis ont été contrôlés sur 32 décalages de départ. Le buste reste à travailler. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md) L’atelier anticipe le prochain tronçon pour poser les pieds. Aucun branchement à ce stade.
