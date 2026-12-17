@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Éclaireur elfe — quatre orientations fixes** — Étude de enemy.alliance.scout en atelier à 34 px et ×3. Conserver la course actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Eclaireur_elfe_angles_v0326.md)
+
 - [x] **Fantassin humain — quatre orientations fixes** — Étude des vues fixes, marche à produire. Étude du profil 1 de l’Alliance. Épée en main droite dans les quatre vues, poing gauche libre. Conserver la marche en jeu en attendant les cycles directionnels. [Contrôle](design/Visuels_Fantassin_humain_angles_v0325.md)
 
 - [x] **Capitaine humain — quatre orientations fixes** — Étude des vues fixes, marche à produire. Étude du profil 10 de l’Alliance. La main gauche reste côté lame dans les quatre directions. Aucun changement en jeu, attendre les cycles de marche avant intégration. [Contrôle](design/Visuels_Capitaine_humain_angles_v0325.md)
