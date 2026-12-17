@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Maréchal de l’Alliance — quatre orientations fixes** — Étude de enemy.alliance.marshal en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_marechal_angles_v0326.md)
+
 - [x] **Brise-remparts nain — quatre orientations fixes** — Étude de enemy.alliance.siegebreaker en atelier à 51 px et ×2,5. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Siege_brise-remparts_angles_v0326.md)
 
 - [x] **Colosse troll — quatre orientations fixes** — Étude de enemy.horde.colossus en atelier à 51 px et ×2,5. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Siege_colosse_angles_v0326.md)
