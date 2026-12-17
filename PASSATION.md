@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 17 décembre 2026 — Codex
 
-**17 décembre.** Guerrier orc — essai animé des appuis sur les quatre diagonales. Fragments de jambes retirés. Buste, bottes et virages à reprendre avant intégration. [Boucle](design/Visuels_Guerrier_appuis_v0326.md)
+**17 décembre.** Guerrier orc — essai animé des appuis sur les quatre diagonales. Semelles redessinées et défilement du sol corrigé. Buste et virages à reprendre avant intégration. [Boucle](design/Visuels_Guerrier_appuis_v0326.md)
 
 **17 décembre — Guerrier orc — quatre orientations fixes.** Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)
 
