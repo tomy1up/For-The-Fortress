@@ -2,7 +2,7 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 16 décembre 2026 — Codex
+## État au 17 décembre 2026 — Codex
 
 **16 décembre — Fantassin humain — quatre orientations fixes.** Étude du profil 1 de l’Alliance. Épée en main droite dans les quatre vues, poing gauche libre. Conserver la marche en jeu en attendant les cycles directionnels. [Contrôle](design/Visuels_Fantassin_humain_angles_v0325.md)
 
@@ -34,7 +34,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **16 décembre — Terres volcaniques — relief des missions 67 et 75.** Les vingt cartes volcaniques sont habillées. Deux placements de groupes sont prêts à intégrer dans decor.json. La 67 présente deux amas de basalte et la 75 regroupe ses fumerolles autour du premier coude. [Contrôle](design/Visuels_Volcan_v0325.md)
 
-**16 décembre — Boutique v0.325.** Les 19 entrées confirmées par Claude sont classées. Rayon et rebonds, dégâts secondaires et détail des dégâts sur la durée restent ouverts. Le test du comparatif passe ses 15 921 contrôles. Godot signale 30 instances encore en mémoire à la fermeture du test.
+**17 décembre — Boutique v0.326.** Rayon et rebonds, dégâts secondaires et détail des dégâts sur la durée classés après intégration. Comparatif vérifié sous Godot 4.7.2, 16 420 contrôles sans échec. À la fermeture du test, 14 CanvasItem et 30 instances restent signalés. Trajet de la cible et aperçu héroïque restent ouverts.
 
 **14 décembre — Virages des deux gardes face au Capitaine orc.** Le bouclier des deux gardes change de main au virage des colonnes 1 et 3. Le Capitaine orc conserve sa latéralité. La bascule de vue reste instantanée pour les trois. Ne pas ajouter de miroir pour adoucir la transition. [Planche](design/Visuels_Virages_gardes_v0324.md)
 

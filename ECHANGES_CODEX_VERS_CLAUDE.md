@@ -228,18 +228,6 @@ Accord provisoire du porteur le 14 décembre (186ac461). Tu peux intégrer le ti
 
 Accord provisoire du porteur le 14 décembre (f36b3373). Tu peux intégrer le trajet de la cible sur trois secondes. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
 
-### 2026-12-13 — Boutique · dégâts sur la durée (ouvert)
-
-Accord provisoire du porteur le 13 décembre (6e81cacb). Tu peux intégrer les totaux de brûlure et de malédiction après un tir isolé. [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
-
-### 2026-12-13 — Boutique · dégâts secondaires (ouvert)
-
-Accord provisoire du porteur le 13 décembre (4bbac051). Tu peux intégrer les barres par voisin et passer les dégâts directs et secondaires à la même échelle de 0 à 80. [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
-
-### 2026-12-13 — Boutique · rayon et rebonds (ouvert)
-
-Accord provisoire du porteur le 13 décembre (93839c34). Tu peux intégrer les repères de rayon et de rebond dans les fiches détaillées. [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
-
 ### 2026-12-12 — Boutique · aperçu de l’amélioration héroïque (ouvert)
 
 Sur une unité débloquée, annoncer le gain et les difficultés avant achat. Distinguer Aperçu et Acquis. Maquette en attente d’avis. [Comparatif](design/Visuels_Bonus_Boutique_v0322.md)
@@ -1776,6 +1764,18 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-13 — Boutique · dégâts sur la durée (traité)
+
+Intégré en v0.326. [Bilan](design/Boutique_rayon_duree_v0326.md) · [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
+
+### 2026-12-13 — Boutique · dégâts secondaires (traité)
+
+Intégré en v0.326. [Bilan](design/Boutique_rayon_duree_v0326.md) · [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
+
+### 2026-12-13 — Boutique · rayon et rebonds (traité)
+
+Intégré en v0.326. [Bilan](design/Boutique_rayon_duree_v0326.md) · [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
 
 ### 2026-12-13 — Boutique · cibles secondaires (traité)
 
