@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-17 — Virages du Guerrier orc (ouvert)
 
-Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Reste à varier la phase et travailler le buste. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md) L’atelier anticipe le prochain tronçon pour poser les pieds. Aucun branchement à ce stade.
+Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Les appuis ont été contrôlés sur 32 décalages de départ. Le buste reste à travailler. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md) L’atelier anticipe le prochain tronçon pour poser les pieds. Aucun branchement à ce stade.
 
 ### 2026-12-17 — Appuis du Guerrier orc (ouvert)
 

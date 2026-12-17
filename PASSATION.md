@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 17 décembre 2026 — Codex
 
-**17 décembre.** Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Reste à varier la phase et travailler le buste. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md)
+**17 décembre.** Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Les appuis ont été contrôlés sur 32 décalages de départ. Le buste reste à travailler. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md)
 
 **17 décembre.** Guerrier orc — essai animé des appuis sur les quatre diagonales. Semelles redessinées et défilement du sol corrigé. Essai de virages séparé. [Boucle](design/Visuels_Guerrier_appuis_v0326.md)
 
