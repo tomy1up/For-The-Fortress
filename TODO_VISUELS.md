@@ -8,7 +8,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
-- [ ] Guerrier orc — essai animé des appuis sur les quatre diagonales. Semelles redessinées et défilement du sol corrigé. Buste et virages à reprendre avant intégration. [Boucle](design/Visuels_Guerrier_appuis_v0326.md)
+- [ ] Guerrier orc — essai animé des appuis sur les quatre diagonales. Semelles redessinées et défilement du sol corrigé. Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Reste à varier la phase et travailler le buste. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md) [Boucle](design/Visuels_Guerrier_appuis_v0326.md)
 
 - [x] **Guerrier orc — quatre orientations fixes** — Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)
 
