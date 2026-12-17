@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 17 décembre 2026 — Codex
 
+**17 décembre — Colosse troll — quatre orientations fixes.** Étude de enemy.horde.colossus en atelier à 51 px et ×2,5. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Siege_colosse_angles_v0326.md)
+
 **17 décembre — Éclaireur gobelin — quatre orientations fixes.** Étude de enemy.horde.scout en atelier à 34 px et ×3. Conserver la course actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Eclaireur_gobelin_angles_v0326.md)
 
 **17 décembre — Éclaireur elfe — quatre orientations fixes.** Étude de enemy.alliance.scout en atelier à 34 px et ×3. Conserver la course actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Eclaireur_elfe_angles_v0326.md)
