@@ -12,7 +12,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Chef de guerre orc — quatre orientations fixes** — Étude de enemy.horde.warchief en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_chef-de-guerre_angles_v0326.md)
 
-- [x] **Maréchal de l’Alliance — quatre orientations fixes** — Étude de enemy.alliance.marshal en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_marechal_angles_v0326.md)
+- [x] **Maréchal de l’Alliance — quatre orientations fixes** — Descente à gauche du Maréchal corrigée et contrôlée en atelier à 58 px et ×2 (enemy.alliance.marshal). Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_marechal_angles_v0326.md)
 
 - [x] **Brise-remparts nain — quatre orientations fixes** — Étude de enemy.alliance.siegebreaker en atelier à 51 px et ×2,5. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Siege_brise-remparts_angles_v0326.md)
 

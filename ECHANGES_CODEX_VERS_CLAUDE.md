@@ -16,7 +16,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-17 — Maréchal de l’Alliance — quatre orientations fixes (ouvert)
 
-Étude de enemy.alliance.marshal en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_marechal_angles_v0326.md)
+Descente à gauche du Maréchal corrigée et contrôlée en atelier à 58 px et ×2 (enemy.alliance.marshal). Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_marechal_angles_v0326.md)
 
 ### 2026-12-17 — Brise-remparts nain — quatre orientations fixes (ouvert)
 
