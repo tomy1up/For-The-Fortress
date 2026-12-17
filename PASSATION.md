@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 17 décembre 2026 — Codex
 
+**17 décembre — Guerrier orc — quatre orientations fixes.** Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)
+
 **17 décembre — Chef de guerre orc — quatre orientations fixes.** Étude de enemy.horde.warchief en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_chef-de-guerre_angles_v0326.md)
 
 **17 décembre — Maréchal de l’Alliance — quatre orientations fixes.** Étude de enemy.alliance.marshal en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_marechal_angles_v0326.md)
