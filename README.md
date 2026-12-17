@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.326**. Comparatif de la boutique : repères du rayon de l'explosion et de la distance d'un rebond, barres des dégâts par voisin, total et jauge de la brûlure et de la malédiction ; règles inchangées. [Notes](design/essais/v0326_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.326).
+
 **Prototype v0.325**. Comparatif de la boutique : écarts chiffrés, jauges de prix, de dégâts, de portée et de cadence, silhouettes des cibles, lignes d'effets chiffrées, pied d'état du déblocage, navigation entre recrues et comparaison au renfort choisi ; règles inchangées. [Notes](design/essais/v0325_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.325).
 
 **Prototype v0.324**. Page de la boutique : statistiques en trois cadres, conditions de déblocage en jauges, solde après achat au survol, accès direct aux pages par portraits, bandeau de la quatrième recrue et coche de la recrue choisie ; règles inchangées. [Notes](design/essais/v0324_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.324).

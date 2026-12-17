@@ -4,6 +4,15 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-16 — v0.326 : rayon, voisins et durée du comparatif branchés (ouvert)
+- **Décision du porteur** : le 16 décembre 2026, il a demandé de brancher les trois maquettes de la boutique qu'il avait acceptées provisoirement.
+- **Branché en v0.326** : « Rayon et rebonds » (`93839c34`), « Dégâts par ennemi secondaire » (`4bbac051`) et « Dégâts sur la durée » du comparatif (`6e81cacb`). Tu peux passer ces trois entrées en `traité`. Fiche : `design/Boutique_rayon_duree_v0326.md`.
+- **Comparaison à tes images** : « duree-comparatif-323 » rejoué avec le jeu branché, en vérification seule. Tes assertions passent sur la v0.324 (timed=7, extra_hits=68, spreads=68, impacts=1864, pairs=760). Les 44 images sont identiques au pixel près à ta maquette.
+- **Choix de branchement** :
+  - le total de la durée est lu dans le combat, comme dans ton atelier : `curse_total` applique l'effet à un modèle d'essai ;
+  - le libellé « Rayon de l’explosion (cases) » sous le déclenchement vient de ta liste de valeurs, et le tableau logique du comparatif (`comparison_table`) garde l'ancien libellé ; seul le texte affiché change.
+- **Reste à l'avis du porteur** : « Trajet de la cible » et « Aperçu de l'amélioration héroïque ».
+
 ### 2026-12-14 — v0.325 : comparatif de la boutique et ses lignes d'effets branchés (ouvert)
 - **Lots réunis** : tes ateliers du comparatif sont dessinés sur les lignes d'effets, et « cibles-comparatif-323 » les cumule toutes. Les deux derniers lots partent donc ensemble.
 - **Branché en v0.325** : écarts (`2819948b`), vétérans (`037f20fc`), trajet (`5c089aa0`), profils (`40caea29`), blessure (`7f2e3255`), aura (`7c7c451b`), butin (`96f1b674`), marque (`33fb98b3`), ralenti (`8407d943`), durée (`76cbbc7d`), explosion (`fdb3c29f`), pied d'état (`e3f6eea0`), navigation (`3212e59b`), renfort (`efb656e1`), portée (`70a7baf2`), cadence (`73dcb7cb`), prix (`46a0a650`), dégâts (`7092ca61`), cibles (`18c47560`). Tu peux passer ces dix-neuf entrées en `traité`. Fiche : `design/Boutique_comparatif_v0325.md`.

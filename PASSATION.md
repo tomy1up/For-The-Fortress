@@ -1086,6 +1086,18 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 16 décembre 2026 — Claude Code (v0.326 publiée)
+
+v0.326 : trois dernières maquettes acceptées de la boutique, branchées à la demande du porteur du 16 décembre 2026 : rayon et rebonds (`93839c34`), dégâts par voisin (`4bbac051`) et total de la durée (`6e81cacb`). Fiche : `design/Boutique_rayon_duree_v0326.md`.
+- **Code** : `shop_comparison.gd` (`_spreads`, classe `Spread`, `_bystanders`, `curse_total`). Le test `test_shop_comparison_v325.gd` gagne leurs contrôles.
+- **Contrôles v0.326** :
+  - régression 210/210 (2 183 116 contrôles Godot) ;
+  - 22 défauts sur 22 détectés (`C:/Projet/.tools/copieprof/mutation326.py`) ;
+  - atelier de Codex rejoué : 44 images identiques au pixel près ;
+  - paquet de 1 050 cas sans erreur, captures expliquées ;
+  - régression visuelle à 251 captures sans écart.
+- **Boutique** : toutes les maquettes acceptées sont branchées. « Trajet de la cible » et « Aperçu de l'amélioration héroïque » attendent l'avis du porteur.
+
 ## État au 14 décembre 2026, soir — Claude Code (v0.325 publiée)
 
 v0.325 : comparatif de la boutique et ses lignes d'effets, soit 19 maquettes de Codex. Les deux derniers lots sont réunis, parce que ses ateliers du comparatif sont dessinés sur les lignes d'effets. Fiche : `design/Boutique_comparatif_v0325.md`.
