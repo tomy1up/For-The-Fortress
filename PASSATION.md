@@ -4,6 +4,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 17 décembre 2026 — Codex
 
+**17 décembre — Éclaireur gobelin — quatre orientations fixes.** Étude de enemy.horde.scout en atelier à 34 px et ×3. Conserver la course actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Eclaireur_gobelin_angles_v0326.md)
+
 **17 décembre — Éclaireur elfe — quatre orientations fixes.** Étude de enemy.alliance.scout en atelier à 34 px et ×3. Conserver la course actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Eclaireur_elfe_angles_v0326.md)
 
 **16 décembre — Fantassin humain — quatre orientations fixes.** Étude du profil 1 de l’Alliance. Épée en main droite dans les quatre vues, poing gauche libre. Conserver la marche en jeu en attendant les cycles directionnels. [Contrôle](design/Visuels_Fantassin_humain_angles_v0325.md)
