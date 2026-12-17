@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-17 — Appuis du Guerrier orc (ouvert)
+
+Guerrier orc — essai animé des appuis sur les quatre diagonales. Fragments de jambes retirés. Buste, bottes et virages à reprendre avant intégration. [Boucle](design/Visuels_Guerrier_appuis_v0326.md) Conserver les planches en jeu.
+
 ### 2026-12-17 — Guerrier orc — quatre orientations fixes (ouvert)
 
 Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)

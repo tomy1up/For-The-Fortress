@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] Guerrier orc — essai animé des appuis sur les quatre diagonales. Fragments de jambes retirés. Buste, bottes et virages à reprendre avant intégration. [Boucle](design/Visuels_Guerrier_appuis_v0326.md)
+
 - [x] **Guerrier orc — quatre orientations fixes** — Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)
 
 - [x] **Chef de guerre orc — quatre orientations fixes** — Étude de enemy.horde.warchief en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_chef-de-guerre_angles_v0326.md)
