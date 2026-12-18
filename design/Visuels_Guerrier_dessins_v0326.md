@@ -61,3 +61,13 @@ Ajouter les deux feuilles ci-dessus dans cet ordre aux sept précédentes. Cases
 
 - Cases — 0, 12, 28, 13, 1, 16, 17, 20, 18, 19, 14, 30, 34, 3, 25, 11, 7, 15.
 - Abscisses — 355, 356, 355, 345, 356, 363, 363, 366, 373, 371, 362, 363, 370, 350, 354, 360, 359, 357.
+
+## Contrôle de la poussée sur sol défilant
+
+![Les graduations défilent sous les deux bottes. Un cycle à gauche et deux à droite, avec réduction en bas.](essais/infanterie_v0326/Guerrier_route18.gif)
+
+Lecture ralentie en atelier, à vitesse simple et double. Les petites graduations sont espacées de 6,4 px à taille de plateau, les grandes de 25,6 px. Le sol avance en continu sous les 18 dessins. Les 72 images de 20 ms donnent 1,44 s à gauche et 0,72 s à droite par cycle. Les 36 images de la seconde boucle de droite correspondent aux premières avant encodage, hors bord de séparation. Le raccord final est identique au départ. L’écart moyen maximal par canal du GIF décodé est inférieur à 0,49 sur 255.
+
+Le point le plus avancé des huit dernières lignes de la semelle au seuil alpha de 50 % recule de 3,80 px en 6–7 et de 2,69 px en 14–15. Le recul persiste sur les quinze dernières lignes (3,79 et 2,69 px). Le changement de contact entre talon et pointe ne suffit donc pas à expliquer le défaut.
+
+Une nouvelle feuille de poses plus ramassées est écartée. La pose 7 proposée réduit le déplacement en 6–7 mais reporte un recul de 4,55 px en 7–8. Idem sur la botte sombre avec un recul de 2,99 px en 15–16. Garder le montage précédent comme témoin. Reprendre ensemble les phases 6 à 9 et 13 à 17 avec une trajectoire de semelle continue. Le changement de vue sur route diagonale reste à tester ensuite.
