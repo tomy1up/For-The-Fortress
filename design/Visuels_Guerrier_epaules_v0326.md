@@ -12,4 +12,14 @@ Les volumes des bras sont tracés à chaque pose entre épaule, coude et poignet
 
 Le GIF de lecture compte 60 poses de 20 ms. Contrôle des 60 images décodées par rapport aux rendus correspondants, écart moyen maximal par image inférieur à 0,44 sur 255 par canal. Sur fond transparent, les 120 phases de contrôle de la proposition à chaque taille ont une seule composante au seuil alpha de 50 %. Le raccord à la phase suivante est identique à la première image.
 
-La comparaison est ralentie à 1,2 seconde par cycle. Elle concerne uniquement la descente à droite. Les sept autres angles du circuit conservent leur buste initial. Aucun changement dans le jeu.
+La comparaison est ralentie à 1,2 seconde par cycle. Elle concerne uniquement la descente à droite.
+
+## Les quatre diagonales
+
+![Montée à gauche et à droite puis descente à gauche et à droite. Taille native en bas.](essais/infanterie_v0326/Guerrier_diagonales.gif)
+
+La hache reste dans la main droite. Elle apparaît à droite de l’écran en montée et à gauche en descente. Le bras le plus proche passe devant la poitrine. Le bassin conserve le rythme des appuis.
+
+Le contrôle a repéré un pixel isolé près du poing libre en descente à gauche. Après correction de la découpe, chaque silhouette reste d’un seul tenant au seuil alpha de 50 % sur les 120 phases des quatre directions aux deux tailles. Le raccord de boucle est identique au départ. Les 60 images décodées du GIF de 20 ms chacune présentent un écart moyen maximal de 0,41 sur 255 par canal par rapport aux rendus.
+
+Les quatre vues intermédiaires et le circuit restent à reprendre. Étude en atelier, sans modification du jeu.

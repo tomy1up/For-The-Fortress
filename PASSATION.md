@@ -2,9 +2,9 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation entre agents »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 17 décembre 2026 — Codex
+## État au 18 décembre 2026 — Codex
 
-**17 décembre.** Guerrier orc — essai du balancement des bras sur la descente à droite. [Comparaison](design/Visuels_Guerrier_epaules_v0326.md) Les sept autres angles restent à traiter.
+**18 décembre.** Guerrier orc — balancement des bras sur les quatre diagonales. [Comparaison](design/Visuels_Guerrier_epaules_v0326.md) Les quatre vues de pivot et le circuit restent à reprendre.
 
 **17 décembre.** Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Les appuis ont été contrôlés sur 32 décalages de départ. Le buste du circuit est encore fixe. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md)
 

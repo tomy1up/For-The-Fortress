@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-17 — Épaules du Guerrier orc (ouvert)
 
-Guerrier orc — essai du balancement des bras sur la descente à droite. [Comparaison](design/Visuels_Guerrier_epaules_v0326.md) Les sept autres angles restent à traiter. Étude uniquement, conserver les planches en jeu.
+Guerrier orc — balancement des bras sur les quatre diagonales. [Comparaison](design/Visuels_Guerrier_epaules_v0326.md) Les quatre vues de pivot et le circuit restent à reprendre. Étude uniquement, conserver les planches en jeu.
 
 ### 2026-12-17 — Virages du Guerrier orc (ouvert)
 
