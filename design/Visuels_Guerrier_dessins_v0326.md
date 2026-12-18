@@ -71,3 +71,25 @@ Lecture ralentie en atelier, à vitesse simple et double. Les petites graduation
 Le point le plus avancé des huit dernières lignes de la semelle au seuil alpha de 50 % recule de 3,80 px en 6–7 et de 2,69 px en 14–15. Le recul persiste sur les quinze dernières lignes (3,79 et 2,69 px). Le changement de contact entre talon et pointe ne suffit donc pas à expliquer le défaut.
 
 Une nouvelle feuille de poses plus ramassées est écartée. La pose 7 proposée réduit le déplacement en 6–7 mais reporte un recul de 4,55 px en 7–8. Idem sur la botte sombre avec un recul de 2,99 px en 15–16. Garder le montage précédent comme témoin. Reprendre ensemble les phases 6 à 9 et 13 à 17 avec une trajectoire de semelle continue. Le changement de vue sur route diagonale reste à tester ensuite.
+
+## Foulée de 36 pixels en atelier
+
+![Une boucle à gauche et deux à droite, avec les nouvelles graduations de 9 pixels](essais/infanterie_v0326/Guerrier_foulee18.gif)
+
+La [nouvelle pose 7](essais/infanterie_v0326/Guerrier_foulee.png) est le dessin en haut à droite. [Les dix-huit poses](essais/infanterie_v0326/Guerrier_foulee18.png) sont placées en tenant compte du déplacement de la tête et du pied sur chaque demi-cycle. Une première tentative reportait le saut sur la tête, avec un déplacement horizontal du centre du bandeau de 12 px sur l’agrandissement entre 7 et 8. Le montage retenu ramène ce déplacement à 2,9 px. Les dessins restent entiers.
+
+L’essai augmente aussi la longueur du cycle de 25,6 à 36 px. Dans le GIF, la durée de lecture reste fixe et le sol défile donc plus vite. En jeu, à vitesse de déplacement constante, la cadence du pas diminuerait de 29 %. Aucune valeur du jeu ne change. Il reste à comparer les deux réglages à vitesse de route égale.
+
+| Déplacement absolu de la pointe par rapport au sol | Témoin | Essai |
+|---|---:|---:|
+| 6 → 7 | 3,80 px | 0,49 px |
+| 7 → 8 | 0,20 px | 2,70 px |
+| 8 → 9 | 0,78 px | 0,20 px |
+| 13 → 14 | 1,83 px | 1,59 px |
+| 14 → 15 | 2,69 px | 1,31 px |
+| 15 → 16 | 0,66 px | 0,73 px |
+| 16 → 17 | 1,66 px | 2,05 px |
+
+Le maximum baisse sur les deux séries, mais le défaut se décale en partie. Reprendre 7–8 et 16–17. Le raccord de la boucle et les deux tours à droite ont été contrôlés comme précédemment. Écart moyen maximal du GIF décodé inférieur à 0,49 par canal sur 255.
+
+Pour reproduire cet essai, ajouter la feuille de foulée en dixième position. Remplacer la case 17 par 37 à la pose 7, bas de case utile à 603. Abscisses locales dans l’ordre — 355, 356, 355, 347, 357, 364, 339, 356, 363, 371, 362, 363, 367, 353, 343, 358, 360, 357.
