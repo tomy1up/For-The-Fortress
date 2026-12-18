@@ -93,3 +93,26 @@ L’essai augmente aussi la longueur du cycle de 25,6 à 36 px. Dans le GIF, la 
 Le maximum baisse sur les deux séries, mais le défaut se décale en partie. Reprendre 7–8 et 16–17. Le raccord de la boucle et les deux tours à droite ont été contrôlés comme précédemment. Écart moyen maximal du GIF décodé inférieur à 0,49 par canal sur 255.
 
 Pour reproduire cet essai, ajouter la feuille de foulée en dixième position. Remplacer la case 17 par 37 à la pose 7, bas de case utile à 603. Abscisses locales dans l’ordre — 355, 356, 355, 347, 357, 364, 339, 356, 363, 371, 362, 363, 367, 353, 343, 358, 360, 357.
+
+## Même vitesse de route, deux longueurs de pas
+
+[Voir les cinq secondes de comparaison à 50 images par seconde](essais/infanterie_v0326/Guerrier_cadence.mp4)
+
+La même série de 18 dessins joue à gauche sur 25,6 px et à droite sur 36 px. En haut le sol défile à 35,904 px/s, en bas à 71,808 px/s. Ces vitesses d’atelier donnent un raccord commun sur cinq secondes. Elles ne proviennent pas d’une mission. Chaque ligne montre aussi le personnage réduit à environ 34 px. Les traits longs sont espacés de 17,952 px à cette échelle.
+
+Sur les 250 images, la série courte parcourt sept cycles en haut et quatorze en bas. La longue en parcourt cinq et dix. La courte saute deux dessins en bas à cette cadence de capture. La longue montre toutes les poses mais seulement 18 changements par seconde en haut. Pour garder la foulée longue sans perdre la fréquence de la courte à vitesse égale, viser au moins 26 dessins distincts. Ce nombre ne garantit pas la fluidité.
+
+### Contribution de chaque correction
+
+Déplacement absolu du bord avant de la semelle sur les huit dernières lignes visibles. Onze transitions mesurées entre les poses 3 et 9 puis 12 et 17, hors doubles contacts. L’amplitude est la différence entre les positions extrêmes sur chaque appui.
+
+| Dessins et placement | Cycle | Moyenne | Maximum | Amplitude claire | Amplitude sombre |
+|---|---:|---:|---:|---:|---:|
+| Témoin | 25,6 px | 1,32 | 3,80 | 6,14 | 4,61 |
+| Témoin | 36 px | 1,22 | 3,22 | 3,77 | 3,48 |
+| Reprise | 25,6 px | 1,17 | 3,28 | 5,56 | 4,06 |
+| Reprise | 36 px | 1,10 | 2,70 | 2,96 | 2,90 |
+
+Conserver 36 px comme hypothèse d’atelier. L’allongement réduit surtout la dérive cumulée. Le redessin et le calage réduisent aussi les écarts à longueur constante. Les deux pics à reprendre restent en 7–8 et 16–17. Dessiner d’abord un passage par appui en visant le milieu de la trajectoire de la semelle. Ne pas modifier le jeu.
+
+Contrôle du montage hors jeu — même position des graduations dans les deux colonnes à chaque instant, écart moyen inférieur à 0,006 sur 255 dans les bandes mesurées. Le rendu suivant les 250 images est identique au premier avant compression. Comparaison des 250 images décodées du MP4 aux sources, SSIM global de 0,995.
