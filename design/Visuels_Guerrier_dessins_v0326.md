@@ -46,3 +46,18 @@ Pour reproduire le montage, les feuilles dans l’ordre sont contacts, transfert
 
 - Cases retenues — 0, 12, 4, 13, 1, 16, 17, 20, 18, 19, 14, 6, 10, 3, 25, 11, 7, 15.
 - Abscisses locales de référence — 355, 356, 355, 353, 355, 365, 363, 366, 373, 371, 362, 350, 375, 361, 354, 360, 359, 357.
+
+## Réduire le glissement sans secouer le buste
+
+![Lecture ralentie, cycle complet à gauche et une image sur deux à droite](essais/infanterie_v0326/Guerrier_equilibre18.gif)
+
+La [nouvelle séquence](essais/infanterie_v0326/Guerrier_equilibre18.png) prend les dessins de gauche de la feuille [appuis fixes](essais/infanterie_v0326/Guerrier_appuis_fixes.png) pour 3 et 12, et le dessin inférieur gauche de [relève claire](essais/infanterie_v0326/Guerrier_releve_claire.png) pour 13. Les autres dessins de ces deux feuilles ne sont pas utilisés. Chaque correction de placement porte sur le dessin entier.
+
+Sur la simulation horizontale, l’amplitude du déplacement du repère de semelle descend de 4,02 à 0,97 px en 3–5 et de 4,38 à 1,36 px en 12–14. Un premier calage réduisait ces amplitudes à environ 0,2 px, mais faisait sauter le haut du corps. Le calage retenu limite la variation moyenne par canal de 13 à 14 à 12,18 sur 255 contre 14,22 pour ce premier calage. Le GIF conserve les 18 images de 80 ms, écart moyen maximal par canal inférieur à 0,56 sur 255.
+
+Le recul à la poussée reste visible au calcul entre 6 et 7 (3,27 px) et entre 14 et 15 (2,27 px). Distinguer le passage du talon à la pointe d’un véritable glissement en suivant l’avant de la semelle sur une route défilante. Aucun changement dans le jeu.
+
+Ajouter les deux feuilles ci-dessus dans cet ordre aux sept précédentes. Cases retenues et abscisses locales pour l’atelier, numérotation des cases depuis zéro.
+
+- Cases — 0, 12, 28, 13, 1, 16, 17, 20, 18, 19, 14, 30, 34, 3, 25, 11, 7, 15.
+- Abscisses — 355, 356, 355, 345, 356, 363, 363, 366, 373, 371, 362, 363, 370, 350, 354, 360, 359, 357.

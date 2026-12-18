@@ -10,7 +10,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [ ] [Fluidité des unités](design/Visuels_Fluidite_unites_v0326.md) — contrôler les gestes du Vétéran et du Pillard, puis les autres poses tenues. Distinguer une anticipation volontaire d’un manque de dessins intermédiaires.
 
-- [ ] Guerrier orc — redessiner le pas et les virages image par image. Essais articulés écartés. [Seize dessins et lecture lente](design/Visuels_Guerrier_dessins_v0326.md), poses 6 à 9 reprises. Deux extensions ajoutées. Corriger les appuis du cycle de 18 poses.
+- [ ] Guerrier orc — redessiner le pas et les virages image par image. Essais articulés écartés. [Seize dessins et lecture lente](design/Visuels_Guerrier_dessins_v0326.md), poses 6 à 9 reprises. Deux extensions ajoutées. Appuis plats repris sur 18 poses. Vérifier les poussées sur route défilante.
 - [ ] Examiner la provenance des animations existantes selon AGENTS.md. [Inventaire par séquence](design/Visuels_Provenance_animations_v0326.md). Préserver les rendus en jeu en attendant des remplacements contrôlés.
 
 - [x] **Guerrier orc — quatre orientations fixes** — Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)
