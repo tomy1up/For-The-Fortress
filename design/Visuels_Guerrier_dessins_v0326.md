@@ -31,3 +31,18 @@ Les [quatre dessins complets du pas sombre](essais/infanterie_v0326/Guerrier_pas
 Sur l’agrandissement de gauche, le centre des pixels clairs de la lame reculait de 8,7 pixels entre 6 et 7. Il avance désormais de 2,5 pixels. Le petit retour de 0,5 pixel entre 7 et 8 concerne la forme de la lame. Entre 8 et 9, le haut du bandeau remonte de 1 pixel au lieu de 13. Le plus grand écart moyen par canal sur les cinq transitions entre 5 et 10 passe de 13,58 à 11,37 sur 255. Ces repères de dessin sont mesurés avant encodage, sans prétendre mesurer la fluidité perçue. Les seize images décodées de 80 ms restent sous 0,54 d’écart moyen par canal avec les rendus.
 
 La jambe sombre passe encore rapidement du genou levé à la jambe tendue en 7–8. Le plus grand changement sur la boucle est maintenant en 13–14, sur l’extension de la jambe claire. Dessiner les deux sorties de genou et vérifier les semelles en déplacement. Essai hors jeu.
+
+## Sortie des genoux et premier contrôle des semelles
+
+![Dix-huit dessins au ralenti, lecture une image sur deux à droite](essais/infanterie_v0326/Guerrier_pas18.gif)
+
+La [planche de lecture](essais/infanterie_v0326/Guerrier_pas18.png) intercale deux dessins complets. La pose 8 vient du haut gauche des [extensions](essais/infanterie_v0326/Guerrier_extensions.png), la 15 du haut droit du [pas clair](essais/infanterie_v0326/Guerrier_pas_clair.png). Les autres propositions de ces deux feuilles sont écartées. La première variante du pas clair tirait la botte d’appui trop loin en arrière. L’écart moyen maximal sur l’extension claire passe de 12,68 à 12,31 sur 255. Les 18 images du GIF durent 80 ms chacune et restent sous 0,56 d’écart moyen par canal avec les rendus.
+
+### Appuis à reprendre avant intégration
+
+Simulation rectiligne horizontale au pas actuel de 25,6 px par cycle. Pour chaque pose, prendre la moyenne des abscisses des pixels opaques à plus de 50 % sur les huit dernières lignes visibles, soustraire l’abscisse de référence de la ceinture, multiplier par 0,058 et ajouter le déplacement cumulé. Exclure les doubles contacts du bilan. La semelle claire en appui plat recule d’environ 4 px entre 3 et 4 puis repart de 1,5 px vers l’avant entre 4 et 5. La sombre recule de 4,4 px entre 12 et 14. Ce repère de silhouette est une approximation, hors combat. Revoir la position du pied porteur dans les dessins complets, sans déplacer brutalement le buste.
+
+Pour reproduire le montage, les feuilles dans l’ordre sont contacts, transferts, intervalles, retombées, pas sombre, extensions et pas clair. Numérotation à partir de zéro par rangée sur les sept feuilles successives.
+
+- Cases retenues — 0, 12, 4, 13, 1, 16, 17, 20, 18, 19, 14, 6, 10, 3, 25, 11, 7, 15.
+- Abscisses locales de référence — 355, 356, 355, 353, 355, 365, 363, 366, 373, 371, 362, 350, 375, 361, 354, 360, 359, 357.
