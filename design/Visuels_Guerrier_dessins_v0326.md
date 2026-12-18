@@ -116,3 +116,19 @@ Déplacement absolu du bord avant de la semelle sur les huit dernières lignes v
 Conserver 36 px comme hypothèse d’atelier. L’allongement réduit surtout la dérive cumulée. Le redessin et le calage réduisent aussi les écarts à longueur constante. Les deux pics à reprendre restent en 7–8 et 16–17. Dessiner d’abord un passage par appui en visant le milieu de la trajectoire de la semelle. Ne pas modifier le jeu.
 
 Contrôle du montage hors jeu — même position des graduations dans les deux colonnes à chaque instant, écart moyen inférieur à 0,006 sur 255 dans les bandes mesurées. Le rendu suivant les 250 images est identique au premier avant compression. Comparaison des 250 images décodées du MP4 aux sources, SSIM global de 0,995.
+
+## Vingt dessins et deux poussées
+
+![Lecture lente sur 36 px de sol, une boucle à gauche et deux à droite](essais/infanterie_v0326/Guerrier_pas20.gif)
+
+Le [montage de vingt poses](essais/infanterie_v0326/Guerrier_pas20.png) utilise trois dessins de la [feuille des passages](essais/infanterie_v0326/Guerrier_passages.png). Le dessin supérieur droit a été écarté car la semelle repartait en avant. Les deux appuis commencent désormais à dix poses d’intervalle. La foulée reste à 36 px en atelier.
+
+Le repère à l’avant de la semelle, mesuré sur les huit dernières lignes comme précédemment, se déplace au maximum de 1,16 px entre deux poses sur l’appui clair (3 à 10) et de 1,33 px sur le sombre (13 à 19), contre 2,70 et 2,05 px avant la reprise. Ces mesures excluent les doubles contacts. L’amplitude totale reste de 2,02 et 1,79 px. Le centre du bandeau se décale encore de 5,2 px sur l’agrandissement entre 14 et 15, soit environ 1 px à taille de plateau. Vérifier ce passage en dessinant la suite.
+
+Le GIF de contrôle conserve la lecture lente à 80 ms par dessin à gauche. Les 80 images décodées à 20 ms ont un écart moyen maximal par canal inférieur à 0,50 sur 255. Raccord identique au départ et deux tours identiques à droite avant encodage, hors bord de séparation. Pas de modification en jeu.
+
+Ajouter la feuille des passages en onzième position dans l’ordre des sources. Les listes suivantes reprennent le numérotage depuis zéro.
+
+- Cases — 0, 12, 28, 13, 1, 16, 40, 17, 20, 18, 19, 14, 30, 34, 3, 24, 25, 42, 43, 15.
+- Abscisses — 355, 356, 355, 347, 357, 364, 360, 358, 364, 363, 371, 362, 363, 371, 349, 350, 351, 362, 344, 357.
+- Bas des cases utiles — 584, 591, 597, 591, 584, 601, 604, 598, 600, 605, 609, 602, 609, 605, 610, 610, 609, 605, 605, 593.
