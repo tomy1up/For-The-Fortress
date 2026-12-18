@@ -9,3 +9,15 @@ Les deux feuilles de quatre dessins complets proviennent de la génération d’
 ## Contrôle avant les intervalles
 
 Les huit silhouettes restent dans leurs cases de 627 pixels au seuil alpha de 50 %. L’alternance des jambes est lisible sur les deux rangs. Le passage de 4 à 5 reste trop brutal pour la hache et le poing libre. La botte sombre doit encore passer du genou levé à la prise de contact. Entre 7 et 8, la botte claire se déplie trop vite. La hauteur visible varie de 577 à 604 pixels environ. Surveiller la remontée de tête en 5 et 7. Dessiner ensuite les intervalles complets et reprendre les variations de gabarit. Aucun essai de fluidité en combat à ce stade. Ne pas brancher ces huit dessins tels quels.
+
+## Seize dessins — contrôle des intervalles
+
+![Lecture lente à gauche et double vitesse à droite](essais/infanterie_v0326/Guerrier_lecture16.gif)
+
+Essai au ralenti, indépendant du jeu. À gauche, une pose toutes les 80 ms. À droite, deux cycles sur la même durée, avec une pose sur deux pour exposer les écarts si le rendu saute une image. Ce montage ne mesure pas la cadence du moteur. Les 16 images décodées du GIF ont un écart moyen maximal de 0,52 sur 255 par canal par rapport aux rendus.
+
+![Séquence dans l’ordre de lecture et réduction à chaque rangée](essais/infanterie_v0326/Guerrier_poses16.png)
+
+Les images impaires reprennent les huit dessins précédents. Les nouvelles feuilles de quatre poses complètes fournissent les [images 6, 8, 12, 14](essais/infanterie_v0326/Guerrier_intervalles.png) et les [images 2, 4, 10, 16](essais/infanterie_v0326/Guerrier_retombees.png). Aucune silhouette ne touche son bord de case au seuil alpha de 50 %.
+
+La reprise de la jambe claire en 12 et l’extension en 14 précisent la seconde moitié du pas. Le bras armé avance en 6 puis repart en arrière en 7. La tête remonte trop vite entre 8 et 9. C’est aussi la plus forte variation moyenne du panneau de gauche, 13,6 sur 255 contre 11,0 au raccord 16–1. Refaire le passage du genou sombre sous la ceinture et la sortie du pas avant de multiplier les intervalles. Étude non livrable en jeu.
