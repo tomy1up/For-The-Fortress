@@ -6,17 +6,9 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-17 — Épaules du Guerrier orc (ouvert)
+### 2026-12-18 — Animation image par image partout (ouvert)
 
-Guerrier orc — balancement des bras sur les quatre diagonales. [Comparaison](design/Visuels_Guerrier_epaules_v0326.md) Les quatre vues de pivot et le circuit restent à reprendre. Étude uniquement, conserver les planches en jeu.
-
-### 2026-12-17 — Virages du Guerrier orc (ouvert)
-
-Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Les appuis ont été contrôlés sur 32 décalages de départ. Le buste reste à travailler. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md) L’atelier anticipe le prochain tronçon pour poser les pieds. Aucun branchement à ce stade.
-
-### 2026-12-17 — Appuis du Guerrier orc (ouvert)
-
-Guerrier orc — essai animé des appuis sur les quatre diagonales. Semelles redessinées et défilement du sol corrigé. Buste et virages à reprendre avant intégration. [Boucle](design/Visuels_Guerrier_appuis_v0326.md) Conserver les planches en jeu.
+Décision du porteur dans [AGENTS.md](AGENTS.md). Utiliser des successions de dessins complets, intermédiaires compris. Écarter les trois essais articulés du Guerrier orc du 17 au 18 décembre, y compris le circuit. Conserver ses planches en jeu en attendant la relève dessinée. Le loup en maillage reste un cas historique approuvé à préserver. Aucune modification du moteur demandée ici.
 
 ### 2026-12-17 — Guerrier orc — quatre orientations fixes (ouvert)
 

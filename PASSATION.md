@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 18 décembre 2026 — Codex
 
-**18 décembre.** Guerrier orc — balancement des bras sur les quatre diagonales. [Comparaison](design/Visuels_Guerrier_epaules_v0326.md) Les quatre vues de pivot et le circuit restent à reprendre.
+**18 décembre.** Animation image par image obligatoire partout. Les essais articulés du Guerrier orc sont retirés des propositions. Repartir des silhouettes fixes et dessiner des poses entières. Règle dans AGENTS.md.
 
 **17 décembre.** Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Les appuis ont été contrôlés sur 32 décalages de départ. Le buste du circuit est encore fixe. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md)
 

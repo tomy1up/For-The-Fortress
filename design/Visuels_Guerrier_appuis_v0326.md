@@ -1,5 +1,7 @@
 # Guerrier orc — appuis sur les quatre diagonales
 
+> Archive du 18 décembre 2026. Essai articulé écarté par le porteur. Ne pas intégrer ni reprendre cette méthode.
+
 ![Boucle des appuis, agrandissement puis taille native](essais/infanterie_v0326/Guerrier_appuis.gif)
 
 À gauche de chaque paire, le guerrier se déplace vers la gauche. Les deux premières vues montent, les deux dernières descendent. La caméra suit le bassin. Les points clairs sur la route donnent la vitesse de défilement. Haut ×3, bas à taille de jeu.

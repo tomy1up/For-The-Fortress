@@ -16,6 +16,8 @@ La v0.105 demeure une version historique disponible, avec une animation du loup 
 
 ## Contrôle avant présentation
 
+Appliquer la [règle commune du 18 décembre](../AGENTS.md). Vérifier sur les dessins sources que les poses clés et intermédiaires sont des dessins complets. Contrôler les chevauchements, les raccourcis, la continuité des poignets et des prises, les appuis et le transfert du poids. Rejeter les poses obtenues par articulation, même si le fichier final est une suite de PNG.
+
 | Critère | Vérification visuelle attendue |
 | --- | --- |
 | Silhouette | Le loup conserve les proportions et le caractère de son dessin original, sans membres anormalement fins, allongés ou déformés. |

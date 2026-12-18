@@ -1,5 +1,7 @@
 # Guerrier orc — balancement des épaules en descente à droite
 
+> Archive du 18 décembre 2026. Essai articulé écarté par le porteur. Ne pas intégrer ni reprendre cette méthode.
+
 ![À gauche, le buste fixe. À droite, les épaules et les bras suivent le pas. Taille native dessous.](essais/infanterie_v0326/Guerrier_epaules.gif)
 
 Le dessin de gauche garde les bras fixes par rapport à la poitrine. À droite, l’épaule opposée au pied avancé accompagne le pas. Le poing libre ouvre la marche, puis le bras armé revient en avant. Main droite et hache se déplacent ensemble. Les deux vues partagent les mêmes jambes et le même point de référence au bassin.

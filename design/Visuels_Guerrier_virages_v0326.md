@@ -1,5 +1,7 @@
 # Guerrier orc — les quatre virages dans les deux sens
 
+> Archive du 18 décembre 2026. Essai articulé écarté par le porteur. Ne pas intégrer ni reprendre cette méthode.
+
 ![Deux circuits en sens inverse, chaque agrandissement est suivi de la taille native](essais/infanterie_v0326/Guerrier_virage.gif)
 
 À gauche, sens horaire. À droite, sens inverse. Chaque grand circuit ×3 est accompagné du même trajet à taille native. Essai isolé dans Godot, hors combat. Les 288 images de 20 ms couvrent neuf cycles du pas. Chaque côté dure deux cycles et un quart, ce qui décale le pied porteur à chaque virage.

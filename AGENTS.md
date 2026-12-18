@@ -91,6 +91,8 @@ Vérifier ensuite que la release liste les deux fichiers. Ne jamais forcer un pu
 
 ## Répartition des rôles
 
+**Animation image par image — décision du porteur du 18 décembre 2026.** Cette règle vaut pour toutes les animations, toutes factions et tous écrans confondus. Dessiner chaque pose complète et ses intermédiaires comme dans un dessin animé 2D traditionnel. Le mouvement vient de la succession de sprites fixes. Aucun pivot de membre ou de fragment, aucune marionnette articulée, aucun dépliage ou déformation d’une illustration pour fabriquer les poses, même avant export en planche. Dessiner les changements de perspective, de volume et de recouvrement. Adapter le nombre de dessins à la fluidité du geste. Contrôler image par image et en mouvement à taille de jeu, aux deux vitesses, y compris les raccords. Une planche seule ne prouve pas la méthode de fabrication. Signaler les anciennes exceptions et préserver les versions en jeu jusqu’au remplacement contrôlé.
+
 Décision du porteur du 14 décembre 2026 pour Codex. Enchaîner les étapes visuelles sans attendre de confirmation entre elles. Contrôler chaque étape et lui consacrer un commit distinct. Les propositions sont acceptées par défaut pour intégration, sous réserve des retours ultérieurs du porteur. Distinguer cet accord de principe d’un examen individuel et du branchement effectif dans le jeu.
 
 Décision du porteur, 9 novembre 2026 :
