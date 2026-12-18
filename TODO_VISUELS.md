@@ -9,7 +9,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 ## À faire
 
 - [ ] Guerrier orc — redessiner le pas et les virages image par image. Essais articulés écartés.
-- [ ] Examiner la provenance des animations existantes selon AGENTS.md. Préserver les rendus en jeu en attendant des remplacements contrôlés.
+- [ ] Examiner la provenance des animations existantes selon AGENTS.md. [Inventaire par séquence](design/Visuels_Provenance_animations_v0326.md). Préserver les rendus en jeu en attendant des remplacements contrôlés.
 
 - [x] **Guerrier orc — quatre orientations fixes** — Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)
 
