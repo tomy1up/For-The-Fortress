@@ -2,6 +2,8 @@
 
 Le recensement couvre les 92 descriptions de la v0.326 sur la branche artistique, soit 46 défenseurs, 27 ennemis et 19 effets. Une ligne correspond à une séquence déclarée, y compris les variantes de direction. Les animations hors bibliothèque restent à examiner séparément.
 
+[Contrôle des poses tenues sur les 233 séquences d’unités](Visuels_Fluidite_unites_v0326.md)
+
 ## Classement
 
 - **Écartés** — appuis, virages et épaules du Guerrier orc en atelier. Les volumes des membres étaient reconstruits autour des articulations. Ces essais ne sont pas les trois séquences en jeu.

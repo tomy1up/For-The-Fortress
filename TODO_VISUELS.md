@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [ ] [Fluidité des unités](design/Visuels_Fluidite_unites_v0326.md) — contrôler les gestes du Vétéran et du Pillard, puis les autres poses tenues. Distinguer une anticipation volontaire d’un manque de dessins intermédiaires.
+
 - [ ] Guerrier orc — redessiner le pas et les virages image par image. Essais articulés écartés.
 - [ ] Examiner la provenance des animations existantes selon AGENTS.md. [Inventaire par séquence](design/Visuels_Provenance_animations_v0326.md). Préserver les rendus en jeu en attendant des remplacements contrôlés.
 

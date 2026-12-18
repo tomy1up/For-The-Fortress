@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 18 décembre 2026 — Codex
 
-**18 décembre.** Animation image par image obligatoire partout. Les essais articulés du Guerrier orc sont retirés des propositions. Repartir des silhouettes fixes et dessiner des poses entières. Règle dans AGENTS.md. [Inventaire](design/Visuels_Provenance_animations_v0326.md). La première feuille de 16 dessins ne respecte pas l’alternance des pieds. Refaire les quatre temps principaux avant les intermédiaires.
+**18 décembre.** Animation image par image obligatoire partout. Les essais articulés du Guerrier orc sont retirés des propositions. Repartir des silhouettes fixes et dessiner des poses entières. Règle dans AGENTS.md. [Inventaire](design/Visuels_Provenance_animations_v0326.md). La première feuille de 16 dessins ne respecte pas l’alternance des pieds. Refaire les quatre temps principaux avant les intermédiaires. [Fluidité](design/Visuels_Fluidite_unites_v0326.md) — 38 attaques avec répétitions à examiner, en priorité le Vétéran et le Pillard.
 
 **17 décembre.** Guerrier orc — les huit virages testés en atelier avec quatre vues intermédiaires. Les appuis ont été contrôlés sur 32 décalages de départ. Le buste du circuit est encore fixe. [Circuit animé](design/Visuels_Guerrier_virages_v0326.md)
 
