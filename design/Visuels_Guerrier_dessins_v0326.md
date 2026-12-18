@@ -132,3 +132,17 @@ Ajouter la feuille des passages en onzième position dans l’ordre des sources.
 - Cases — 0, 12, 28, 13, 1, 16, 40, 17, 20, 18, 19, 14, 30, 34, 3, 24, 25, 42, 43, 15.
 - Abscisses — 355, 356, 355, 347, 357, 364, 360, 358, 364, 363, 371, 362, 363, 371, 349, 350, 351, 362, 344, 357.
 - Bas des cases utiles — 584, 591, 597, 591, 584, 601, 604, 598, 600, 605, 609, 602, 609, 605, 610, 610, 609, 605, 605, 593.
+
+## Déroulé des deux semelles en vingt-deux dessins
+
+![Foulée de 36 px au ralenti et au double de cette cadence](essais/infanterie_v0326/Guerrier_pas22.gif)
+
+Les deux dessins de gauche de la [douzième feuille](essais/infanterie_v0326/Guerrier_poids.png) font descendre la pointe après le contact du talon aux poses 3 et 14 de la [planche](essais/infanterie_v0326/Guerrier_pas22.png). Les deux dessins de droite sont écartés. Avec les quatre ajouts, la botte sombre reculait de plus de 3 px puis repartait en avant sur le sol défilant.
+
+Sur les huit lignes du bas, le déplacement maximal entre dessins successifs pendant les appuis plats atteint 1,09 px en 4–11 et environ 1,33 px en 15–21. Le calage des silhouettes entières laisse encore un saut du bandeau de 6,1 px agrandis en 16–17, soit 1,16 px sur le plateau. Reprendre ce passage et son opposé en 5–7 avec de nouveaux dessins complets. La fluidité reste à vérifier en déplacement à vitesse de jeu.
+
+Le GIF de travail contient 88 images à 20 ms, avec un dessin tous les 80 ms à gauche et 40 ms à droite. Raccord exact et deux tours identiques à droite hors séparation avant compression. Écart moyen maximal par canal inférieur à 0,50 sur 255 après décodage. Aucun changement dans le jeu.
+
+- Cases — 0, 12, 44, 28, 13, 1, 16, 40, 17, 20, 18, 19, 14, 46, 30, 34, 3, 24, 25, 42, 43, 15.
+- Abscisses — 355, 356, 357, 358, 347, 362, 363, 359, 354, 355, 357, 365, 359, 359, 364, 375, 350, 351, 346, 356, 342, 357.
+- Bas des cases utiles — 584, 591, 596, 597, 591, 584, 601, 604, 598, 600, 605, 609, 602, 605, 609, 605, 610, 610, 609, 605, 605, 593.
