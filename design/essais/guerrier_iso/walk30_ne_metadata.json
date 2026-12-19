@@ -1,0 +1,13 @@
+{
+  "animation": "walk_ne",
+  "frame_width": 164,
+  "frame_height": 160,
+  "frame_count": 30,
+  "fps": 30.0,
+  "loop": true,
+  "anchor": [
+    82,
+    160
+  ],
+  "sheet": "walk30_ne_sheet.png"
+}
