@@ -1,0 +1,79 @@
+{
+  "v": "0.294",
+  "nouveaux_png": 19,
+  "ensemble_png": 25,
+  "captures": 22,
+  "identites_rendues": [
+    "enemy.alliance.infantry",
+    "enemy.alliance.scout",
+    "enemy.alliance.siegebreaker",
+    "enemy.horde.colossus",
+    "enemy.horde.scout",
+    "enemy.horde.warrior",
+    "enemy.neutral.bear",
+    "enemy.neutral.boar",
+    "enemy.neutral.crab",
+    "enemy.neutral.drowned",
+    "enemy.neutral.eagle",
+    "enemy.neutral.ember",
+    "enemy.neutral.ibex",
+    "enemy.neutral.magma_golem",
+    "enemy.neutral.mole",
+    "enemy.neutral.revenant",
+    "enemy.neutral.scorpion",
+    "enemy.neutral.turtle",
+    "enemy.neutral.wolf"
+  ],
+  "par_paire": {
+    "11_0_8": [
+      "enemy.neutral.turtle",
+      "enemy.neutral.wolf",
+      "enemy.neutral.boar",
+      "enemy.horde.scout"
+    ],
+    "1_1_9": [
+      "enemy.alliance.siegebreaker",
+      "enemy.neutral.bear",
+      "enemy.alliance.scout"
+    ],
+    "31_0_3": [
+      "enemy.horde.warrior",
+      "enemy.neutral.ibex"
+    ],
+    "51_0_6": [
+      "enemy.horde.colossus",
+      "enemy.neutral.drowned",
+      "enemy.neutral.wolf"
+    ],
+    "111_1_3": [
+      "enemy.alliance.infantry",
+      "enemy.neutral.scorpion"
+    ],
+    "71_0_4": [
+      "enemy.neutral.bear",
+      "enemy.neutral.magma_golem",
+      "enemy.neutral.wolf"
+    ],
+    "131_0_3": [
+      "enemy.horde.warrior",
+      "enemy.neutral.mole"
+    ],
+    "151_0_3": [
+      "enemy.horde.warrior",
+      "enemy.neutral.eagle"
+    ],
+    "171_0_4": [
+      "enemy.neutral.bear",
+      "enemy.neutral.crab",
+      "enemy.neutral.wolf"
+    ],
+    "191_0_4": [
+      "enemy.neutral.bear",
+      "enemy.neutral.wolf",
+      "enemy.neutral.revenant"
+    ],
+    "braise": [
+      "enemy.neutral.ember"
+    ]
+  }
+}

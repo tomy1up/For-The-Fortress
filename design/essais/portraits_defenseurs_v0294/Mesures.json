@@ -1,0 +1,13 @@
+{
+  "v": "0.294",
+  "fichiers_png": 10,
+  "captures": 12,
+  "differences_limitees_aux_portraits": {
+    "0_10_5000_avant": 2614,
+    "0_11_0_avant": 2627,
+    "0_11_5000_avant": 2669,
+    "1_16_5000_avant": 2936,
+    "1_27_0_avant": 2606,
+    "1_27_5000_avant": 2643
+  }
+}

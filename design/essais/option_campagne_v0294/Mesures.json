@@ -1,0 +1,81 @@
+{
+  "v": "0.294",
+  "captures": 16,
+  "clics_supplementaires_emettant_la_demande_boutique": 6,
+  "cases_indisponibles_ignorees": 2,
+  "sorties_boutique_depuis_le_bouton_existant": 8,
+  "etats": {
+    "0_empty": {
+      "zone": [
+        170,
+        694,
+        625,
+        772
+      ],
+      "pixels": 5474
+    },
+    "0_chosen": {
+      "zone": [
+        170,
+        694,
+        579,
+        772
+      ],
+      "pixels": 3496
+    },
+    "0_boosted": {
+      "zone": [
+        170,
+        694,
+        932,
+        772
+      ],
+      "pixels": 6043
+    },
+    "0_blocked": {
+      "zone": [
+        170,
+        694,
+        660,
+        772
+      ],
+      "pixels": 5732
+    },
+    "1_empty": {
+      "zone": [
+        170,
+        694,
+        625,
+        772
+      ],
+      "pixels": 5474
+    },
+    "1_chosen": {
+      "zone": [
+        170,
+        694,
+        579,
+        772
+      ],
+      "pixels": 3543
+    },
+    "1_boosted": {
+      "zone": [
+        170,
+        694,
+        948,
+        772
+      ],
+      "pixels": 6063
+    },
+    "1_blocked": {
+      "zone": [
+        170,
+        694,
+        660,
+        772
+      ],
+      "pixels": 5732
+    }
+  }
+}

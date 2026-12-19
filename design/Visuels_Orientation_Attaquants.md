@@ -6,7 +6,7 @@ Le rendu reçoit déjà la direction du segment projeté et la distance parcouru
 
 ## Essai proposé
 
-Prendre le Capitaine orc et son bouclier comme pilote. Dessiner quatre vues cohérentes pour les diagonales ↖, ↗, ↙ et ↘, avec le même côté d’équipement, le même pivot au sol et les mêmes moments d’appui. Vérifier d’abord un changement de vue au coin avec conservation de la phase de marche. Comparer ensuite le même coin avec une ou deux poses intermédiaires de transfert d’appui et de rotation des épaules. Choisir leur durée d’après la perception en jeu à ×1 et ×2. Pour une production plus large, évaluer un personnage articulé ou un modèle rendu en sprites si le nombre de transitions dessinées devient trop coûteux.
+Prendre le Capitaine orc et son bouclier comme pilote. Dessiner quatre vues cohérentes pour les diagonales ↖, ↗, ↙ et ↘, avec le même côté d’équipement, le même pivot au sol et les mêmes moments d’appui. Vérifier d’abord un changement de vue au coin avec conservation de la phase de marche. Comparer ensuite le même coin avec une ou deux poses intermédiaires de transfert d’appui et de rotation des épaules. Choisir leur durée d’après la perception en jeu à ×1 et ×2. Dessiner chaque transition en poses complètes conformément à la décision du 18 décembre 2026 dans [AGENTS.md](../AGENTS.md).
 
 La sélection de la direction et les poses intermédiaires restent des décisions de rendu. Vérifier les deux sens de virage, la continuité des appuis, la pause, l’absence de cisaillement et la lisibilité au milieu d’une vague. La position logique reste sur le chemin actuel. Le pilote est une proposition, sans modification du moteur ni du maillage du loup dans ce lot.
 

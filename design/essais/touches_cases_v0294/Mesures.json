@@ -1,0 +1,29 @@
+{
+  "version": "0.294",
+  "compositions": 1600,
+  "etiquettes": 9600,
+  "placements_ajoutes": [
+    [
+      26,
+      22
+    ],
+    [
+      -26,
+      22
+    ]
+  ],
+  "regle": "rectangles de repos, losanges des cases, ordre fixe",
+  "avant": {
+    "defenseur": 612,
+    "losange_voisin": 290,
+    "entre_etiquettes": 0,
+    "hors_zone": 0
+  },
+  "proposition": {
+    "defenseur": 308,
+    "losange_voisin": 4,
+    "entre_etiquettes": 0,
+    "hors_zone": 0,
+    "places_en_diagonale": 354
+  }
+}

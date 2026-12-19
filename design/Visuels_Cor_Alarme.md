@@ -32,3 +32,15 @@ Réglage validé par le porteur pour le prototype le 29 novembre 2026 (66592895)
 Pour reproduire l’essai, interpoler progressivement la transition sur la distance projetée du voisin le plus proche. Le repère compact est invisible à 34 px et entièrement visible à 21 px. À la fin de la transition, l’enveloppe conserve 22 % de son opacité déjà atténuée par le groupe. La barre dorée habituelle s’efface dans la même transition. Dessiner l’écu de 8 × 8 px et la réserve de 13 × 1 px sur un fond brun sombre après les silhouettes, avant les impacts. Par rapport au coin supérieur gauche des PV, l’écu commence en (1, −8) et la réserve en (10, −4). Garder au moins un pixel de réserve tant que le bouclier est positif. Les formats du Cor d’alarme, les éclats d’application et de rupture, et les valeurs de protection restent ceux de la v0.274.
 
 126 captures sur une copie de la v0.274. Missions 92 en Horde, 94 en Alliance et 92 en Alliance Héroïque, avec tirage de vague fixé pour la comparaison. Au plus serré, les centres des silhouettes coïncident. Les positions, les réserves et les événements de rupture sont identiques dans chaque paire d’essais. Le validateur signale zéro problème sur 88 dossiers. Les suites des animations, des affixes et des rappels héroïques passent, soit 3 864 contrôles ciblés.
+
+## La Garnison sous le cor en v0.284
+
+Les décors adaptés aux nouveaux tracés sont actifs depuis la v0.242. Les 96 captures de combat en vague 10 sur les missions 94, 97 et 100, dans les deux factions, couvrent les annonces, le premier cor à 15 s et le retour du cor à 30 s. Les deux capitaines reçoivent bien la protection à chaque impulsion.
+
+L’écu doré de l’affixe reste distinct du bouclier rouge porté par le Capitaine orc. L’armure bleue et or et la hallebarde du Capitaine humain restent visibles sous l’enveloppe. En mission 94, à 30,2 s, le boss et un capitaine se croisent avec environ 4 px entre les appuis projetés. Leurs silhouettes se recouvrent brièvement. La comparaison montre ce cas naturel et une vague finale plus espacée.
+
+![Capitaines orc et humain, avant et pendant les boucliers](essais/garnison_cor_v0284/Capitaines_et_boucliers.png)
+
+[Mission 94 à taille de jeu](essais/garnison_cor_v0284/Mission_94_taille_native.png).
+
+Les suites Garnison, chapitre 10 et affixes totalisent 5 884 contrôles réussis sur la copie d’essai. L’export Windows reste à vérifier.

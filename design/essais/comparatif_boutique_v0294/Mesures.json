@@ -1,0 +1,108 @@
+{
+  "v": "0.294",
+  "fiches": 40,
+  "lignes": 235,
+  "captures": 10,
+  "comparatif_du_rodeur": [
+    [
+      0,
+      "or",
+      1,
+      "compromis"
+    ],
+    [
+      1,
+      "degats",
+      -1,
+      "compromis"
+    ],
+    [
+      2,
+      "cadence",
+      -1,
+      "gain"
+    ],
+    [
+      3,
+      "portee",
+      -1,
+      "compromis"
+    ]
+  ],
+  "comparatif_du_gobelin_des_braises": [
+    [
+      0,
+      "or",
+      1,
+      "compromis"
+    ],
+    [
+      1,
+      "degats",
+      -1,
+      "compromis"
+    ],
+    [
+      2,
+      "cadence",
+      -1,
+      "gain"
+    ],
+    [
+      3,
+      "portee",
+      1,
+      "gain"
+    ],
+    [
+      4,
+      "explosion",
+      0,
+      ""
+    ],
+    [
+      5,
+      "cibles",
+      0,
+      ""
+    ],
+    [
+      6,
+      "rayon",
+      0,
+      ""
+    ]
+  ],
+  "regions_modifiees": {
+    "6": [
+      194,
+      330,
+      942,
+      550
+    ],
+    "9": [
+      194,
+      267,
+      942,
+      613
+    ],
+    "15": [
+      194,
+      246,
+      942,
+      634
+    ],
+    "39": [
+      194,
+      267,
+      942,
+      613
+    ],
+    "44": [
+      194,
+      267,
+      942,
+      613
+    ]
+  }
+}

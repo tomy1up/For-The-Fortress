@@ -1,0 +1,33 @@
+{
+  "animations": {
+    "attack": {
+      "columns": 4,
+      "duration": 0.48,
+      "file": "attack.png",
+      "frame_size": [
+        400,
+        400
+      ],
+      "frames": 16,
+      "mode": "event"
+    },
+    "idle": {
+      "file": "idle.png",
+      "fps": 1,
+      "frame_size": [
+        400,
+        400
+      ],
+      "frames": 1,
+      "mode": "time"
+    }
+  },
+  "display_height": 66.66,
+  "facing": "right",
+  "foot": [
+    126,
+    348
+  ],
+  "id": "defender.alliance.musketeer",
+  "version": 1
+}

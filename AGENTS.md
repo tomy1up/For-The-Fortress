@@ -19,6 +19,8 @@ Tower defense 2D isométrique, deux factions (Alliance des Royaumes, Horde des C
 
 Décision du porteur, 1er décembre 2026. Pour chaque écran et chaque phase de jeu, privilégier les repères visuels que le joueur peut comprendre d’un coup d’œil. Placer l’information sur l’unité, l’objet ou l’action concernée quand c’est possible. Réserver le texte aux informations que le visuel seul ne transmet pas clairement, comme un compte à rebours, une consigne ou la description d’une règle. Éviter les doublons entre texte et image. Vérifier la lisibilité à taille de jeu et en situation, notamment quand plusieurs informations se présentent en même temps.
 
+Décision du porteur, 5 décembre 2026. Afficher tous les nombres de points de vie en entiers, à l’entier le plus proche. Une entité vivante dont les PV sont positifs affiche au minimum 1 PV. Le calcul du combat, les jauges et les données de rejeu conservent leur précision.
+
 ## Profondeur du plateau
 
 Décision du porteur, 1er décembre 2026. Sur tout le plateau, les éléments qui occupent l’espace du monde respectent la perspective isométrique. Dessiner d’abord les éléments les plus éloignés, en utilisant la coordonnée verticale de l’appui projeté au sol. Appliquer le même ordre aux unités, à la forteresse, aux pièces de décor et aux effets ancrés au sol. Le point d’appui au sol fixe la profondeur pendant les sauts, les vols et les animations. Une unité au premier plan masque la partie qu’elle recouvre d’un élément plus éloigné.
@@ -88,6 +90,10 @@ Vérifier ensuite que la release liste les deux fichiers. Ne jamais forcer un pu
 6. Nettoyer `dist/` (décision du porteur, 14 novembre 2026 : le dossier dépassait 50 Go) : après chaque publication, supprimer les exports, vérifications, régressions et ZIP des versions antérieures aux deux dernières, sans toucher à rien hors de `dist/` ; les ZIP publiés restent sur GitHub.
 
 ## Répartition des rôles
+
+**Animation image par image — décision du porteur du 18 décembre 2026.** Cette règle vaut pour toutes les animations, toutes factions et tous écrans confondus. Dessiner chaque pose complète et ses intermédiaires comme dans un dessin animé 2D traditionnel. Le mouvement vient de la succession de sprites fixes. Aucun pivot de membre ou de fragment, aucune marionnette articulée, aucun dépliage ou déformation d’une illustration pour fabriquer les poses, même avant export en planche. Dessiner les changements de perspective, de volume et de recouvrement. Adapter le nombre de dessins à la fluidité du geste. Contrôler image par image et en mouvement à taille de jeu, aux deux vitesses, y compris les raccords. Une planche seule ne prouve pas la méthode de fabrication. Signaler les anciennes exceptions et préserver les versions en jeu jusqu’au remplacement contrôlé.
+
+Décision du porteur du 14 décembre 2026 pour Codex. Enchaîner les étapes visuelles sans attendre de confirmation entre elles. Contrôler chaque étape et lui consacrer un commit distinct. Les propositions sont acceptées par défaut pour intégration, sous réserve des retours ultérieurs du porteur. Distinguer cet accord de principe d’un examen individuel et du branchement effectif dans le jeu.
 
 Décision du porteur, 9 novembre 2026 :
 

@@ -1,0 +1,115 @@
+{
+  "version": "0.294",
+  "fiches": 288,
+  "captures": 32,
+  "reference": [
+    516,
+    186,
+    138
+  ],
+  "counters": {
+    "Achat possible": 96,
+    "Or insuffisant.": 96,
+    "Deux exemplaires de ce type sont déjà déployés.": 92,
+    "Une seule unité héroïque par mission.": 4
+  },
+  "bounds": {
+    "02_ready_simple": [
+      354,
+      648,
+      875,
+      692
+    ],
+    "02_ready_chiffres": [
+      354,
+      644,
+      875,
+      689
+    ],
+    "48_ready_simple": [
+      354,
+      647,
+      674,
+      692
+    ],
+    "48_ready_chiffres": [
+      354,
+      644,
+      1155,
+      689
+    ],
+    "48_limit_simple": [
+      354,
+      647,
+      674,
+      692
+    ],
+    "48_limit_chiffres": [
+      354,
+      644,
+      1155,
+      689
+    ],
+    "03_ready_simple": [
+      354,
+      648,
+      847,
+      692
+    ],
+    "03_ready_chiffres": [
+      354,
+      644,
+      847,
+      689
+    ],
+    "03_limit_simple": [
+      354,
+      648,
+      847,
+      692
+    ],
+    "03_limit_chiffres": [
+      354,
+      644,
+      847,
+      689
+    ],
+    "05_poor_simple": [
+      354,
+      647,
+      821,
+      692
+    ],
+    "05_poor_chiffres": [
+      354,
+      644,
+      851,
+      689
+    ],
+    "49_ready_simple": [
+      354,
+      648,
+      686,
+      692
+    ],
+    "49_ready_chiffres": [
+      354,
+      644,
+      1052,
+      689
+    ],
+    "21_poor_simple": [
+      354,
+      647,
+      833,
+      692
+    ],
+    "21_poor_chiffres": [
+      354,
+      644,
+      833,
+      689
+    ]
+  },
+  "avec_synergies": 126
+}

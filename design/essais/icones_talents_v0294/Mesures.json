@@ -1,0 +1,91 @@
+{
+  "version": "0.294",
+  "captures": 12,
+  "noeuds_verifies": 378,
+  "scenarios": {
+    "0_blocked": {
+      "motifs": {
+        "0": 12,
+        "6": 20,
+        "1": 22,
+        "5": 9
+      },
+      "etats": {
+        "blocked": 63
+      }
+    },
+    "0_fresh": {
+      "motifs": {
+        "0": 12,
+        "6": 20,
+        "1": 22,
+        "5": 9
+      },
+      "etats": {
+        "unfunded": 9,
+        "locked": 42,
+        "prerequisite": 12
+      }
+    },
+    "0_mixed": {
+      "motifs": {
+        "0": 12,
+        "6": 20,
+        "1": 22,
+        "5": 9
+      },
+      "etats": {
+        "maximum": 6,
+        "available": 9,
+        "locked": 35,
+        "exclusive": 1,
+        "prerequisite": 12
+      }
+    },
+    "1_blocked": {
+      "motifs": {
+        "1": 16,
+        "3": 8,
+        "4": 9,
+        "5": 9,
+        "6": 12,
+        "0": 9
+      },
+      "etats": {
+        "blocked": 63
+      }
+    },
+    "1_fresh": {
+      "motifs": {
+        "1": 16,
+        "3": 8,
+        "4": 9,
+        "5": 9,
+        "6": 12,
+        "0": 9
+      },
+      "etats": {
+        "unfunded": 9,
+        "locked": 42,
+        "prerequisite": 12
+      }
+    },
+    "1_mixed": {
+      "motifs": {
+        "1": 16,
+        "3": 8,
+        "4": 9,
+        "5": 9,
+        "6": 12,
+        "0": 9
+      },
+      "etats": {
+        "maximum": 6,
+        "available": 9,
+        "locked": 35,
+        "exclusive": 1,
+        "prerequisite": 12
+      }
+    }
+  }
+}

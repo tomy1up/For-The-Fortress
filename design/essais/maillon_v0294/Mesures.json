@@ -1,0 +1,33 @@
+{
+  "version": "0.294",
+  "cas_eligibles": 13248,
+  "contours_fragiles": 252,
+  "aucun_echantillon_de_contour_visible": 97,
+  "emplacements_de_repli_trouves": 250,
+  "sans_place": [
+    [
+      69,
+      0,
+      6,
+      0,
+      1
+    ],
+    [
+      69,
+      0,
+      6,
+      2,
+      1
+    ]
+  ],
+  "captures_differences_px": {
+    "2_0": 382,
+    "2_1": 350,
+    "119_0": 328,
+    "119_1": 338,
+    "145_0": 432,
+    "145_1": 402,
+    "69_0": 0,
+    "69_0_mage": 0
+  }
+}

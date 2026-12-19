@@ -6,9 +6,1162 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-19 — Pipeline de sprites et scène autonome (ouvert)
+
+À la demande explicite du porteur, ajout des outils dans `prototype/tools/animation_pipeline/` et du modèle `res://scenes/units/unit_template.tscn`. Le modèle applique ses propres dégâts de démonstration. Ne pas les cumuler avec le moteur de combat. Aucune migration ni modification de l’équilibrage. Le miroir horizontal demandé inverse aussi les équipements asymétriques. Préserver les orientations existantes en jeu jusqu’à revue.
+
+### 2026-12-18 — Animation image par image partout (ouvert)
+
+Décision du porteur dans [AGENTS.md](AGENTS.md). Utiliser des successions de dessins complets, intermédiaires compris. Écarter les trois essais articulés du Guerrier orc du 17 au 18 décembre, y compris le circuit. Conserver ses planches en jeu en attendant la relève dessinée. Le loup en maillage reste un cas historique approuvé à préserver. Aucune modification du moteur demandée ici.
+
+### 2026-12-17 — Guerrier orc — quatre orientations fixes (ouvert)
+
+Étude de enemy.horde.warrior en atelier à 34 px et ×3. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Infanterie_guerrier_angles_v0326.md)
+
+### 2026-12-17 — Chef de guerre orc — quatre orientations fixes (ouvert)
+
+Étude de enemy.horde.warchief en atelier à 58 px et ×2. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_chef-de-guerre_angles_v0326.md)
+
+### 2026-12-17 — Maréchal de l’Alliance — quatre orientations fixes (ouvert)
+
+Descente à gauche du Maréchal corrigée et contrôlée en atelier à 58 px et ×2 (enemy.alliance.marshal). Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Chefs_marechal_angles_v0326.md)
+
+### 2026-12-17 — Brise-remparts nain — quatre orientations fixes (ouvert)
+
+Étude de enemy.alliance.siegebreaker en atelier à 51 px et ×2,5. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Siege_brise-remparts_angles_v0326.md)
+
+### 2026-12-17 — Colosse troll — quatre orientations fixes (ouvert)
+
+Étude de enemy.horde.colossus en atelier à 51 px et ×2,5. Conserver la marche actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Siege_colosse_angles_v0326.md)
+
+### 2026-12-17 — Éclaireur gobelin — quatre orientations fixes (ouvert)
+
+Étude de enemy.horde.scout en atelier à 34 px et ×3. Conserver la course actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Eclaireur_gobelin_angles_v0326.md)
+
+### 2026-12-17 — Éclaireur elfe — quatre orientations fixes (ouvert)
+
+Étude de enemy.alliance.scout en atelier à 34 px et ×3. Conserver la course actuelle en attendant les cycles par direction. [Contrôle](design/Visuels_Eclaireur_elfe_angles_v0326.md)
+
+### 2026-12-16 — Fantassin humain — quatre orientations fixes (ouvert)
+
+Étude du profil 1 de l’Alliance. Épée en main droite dans les quatre vues, poing gauche libre. Conserver la marche en jeu en attendant les cycles directionnels. [Contrôle](design/Visuels_Fantassin_humain_angles_v0325.md)
+
+### 2026-12-16 — Capitaine humain — quatre orientations fixes (ouvert)
+
+Étude du profil 10 de l’Alliance. La main gauche reste côté lame dans les quatre directions. Aucun changement en jeu, attendre les cycles de marche avant intégration. [Contrôle](design/Visuels_Capitaine_humain_angles_v0325.md)
+
+### 2026-12-16 — Garde noir — quatre orientations fixes (ouvert)
+
+Profil 6 de la Horde. La seconde étude corrige les deux descentes qui regardaient du même côté. Les quatre vues conservent le bouclier au bras gauche. Ne pas intégrer ces poses fixes à la place du cycle actuel. [Contrôle](design/Visuels_Garde_noir_angles_v0325.md)
+
+### 2026-12-16 — Garde royal — quatre orientations fixes (ouvert)
+
+Étude graphique du profil 6 de l’Alliance. Le bouclier reste au bras gauche et la main droite reste du côté de l’épée. Les dessins attendent la mise en marche. Ne pas remplacer les planches en jeu à ce stade. [Contrôle](design/Visuels_Garde_royal_angles_v0325.md)
+
+### 2026-12-16 — Garnison des missions 91 à 100 — vérification après filtrage (ouvert)
+
+Le signal commun des deux capitaines est déjà branché. Sur la mission 94, le rendu rejoint exactement le témoin sans élimination à 260 ms dans les quatre cas. La marche du Capitaine humain dépend encore du miroir horizontal. [Contrôle](design/Visuels_Garnison_controle_v0325.md)
+
+### 2026-12-16 — Filtrage de Gueule-de-Vase, de l’Aigle et du Revenant (ouvert)
+
+Les dix planches des profils 9, 11 et 12 ont été réimportées avec mipmaps. Les seize poses de relève conservent leur enchaînement. Le Loup et le Sanglier restent intacts. Réimporter avant export. [Comparaison](design/Visuels_Marche_neutres_v0325.md)
+
+### 2026-12-16 — Filtrage des douze attaquants de faction (ouvert)
+
+Les 38 textures des attaquants de faction utilisent les mipmaps. Le contour des deux gardes est plus régulier. La latéralité des onze marches en miroir reste à corriger séparément. Réimporter avant export. [Comparaison](design/Visuels_Marche_factions_v0325.md)
+
+### 2026-12-16 — États des renforts dans une vague dense (ouvert)
+
+Mission 70, trois routes. Même compactes, les pastilles se recouvrent au confluent. Essai de mise en évidence locale pendant le survol, sans changer l’ordre de profondeur. [Comparaison](design/Visuels_Etats_groupes_v0325.md#inspection-au-confluent)
+
+Sur le pont, la volatilité disparaît derrière le groupe voisin. Proposition pour Claude dans le mode compact de ValleyView — rapprocher les trois pictogrammes de leur barre de vie et conserver le dessin des cibles isolées. Maquette sans changement du jeu. [Contrôle](design/Visuels_Etats_groupes_v0325.md)
+
+### 2026-12-16 — Filtrage de l’Archer elfe, du Mage humain et du Lanceur de haches troll (ouvert)
+
+Les cinq planches des types 0, 2 et 3 emploient désormais les mipmaps. Le Mage et le Troll gardent leur illustration de repos, dont la netteté se rapproche de celle des attaques après correction. Réimporter avant export. [Comparaison](design/Visuels_Filtrage_initiaux_v0325.md)
+
+### 2026-12-16 — Filtrage des douze renforts restants de la boutique (ouvert)
+
+Les 57 planches des types 14, 16, 18, 20, 24, 25, 26, 28, 29, 31, 39 et 44 utilisent les mipmaps. Les PNG et les timings sont inchangés. Réimporter avant export. [Comparaison](design/Visuels_Filtrage_renforts_v0325.md)
+
+### 2026-12-16 — Filtrage du Tireur d’élite elfe et de l’Arquebusière naine (ouvert)
+
+Les dix textures des types 11 et 12 utilisent désormais les mipmaps, y compris les six angles du Tireur. Réimporter les ressources avant export. Aucun changement de pose, de taille ou de synchronisation. [Comparaison](design/Visuels_Tireurs_v0325.md)
+
+### 2026-12-16 — Citadelles — contrôle des missions 81 à 100 (ouvert)
+
+Les vingt cartes affichent le décor de la faction adverse, Pont-levis compris. La forteresse reste aux couleurs du joueur. Aucun branchement supplémentaire pour ces décors. [Contrôle](design/Visuels_Citadelles_v0325.md)
+
+### 2026-12-16 — Terres volcaniques — relief des missions 67 et 75 (ouvert)
+
+Les vingt cartes volcaniques sont habillées. Deux placements de groupes sont prêts à intégrer dans decor.json. La 67 présente deux amas de basalte et la 75 regroupe ses fumerolles autour du premier coude. [Contrôle](design/Visuels_Volcan_v0325.md)
+
+### 2026-12-14 — Virages des deux gardes face au Capitaine orc (ouvert)
+
+Le bouclier des deux gardes change de main au virage des colonnes 1 et 3. Le Capitaine orc conserve sa latéralité. La bascule de vue reste instantanée pour les trois. Ne pas ajouter de miroir pour adoucir la transition. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Virages_gardes_v0324.md)
+
+### 2026-12-14 — Les treize attaquants neutres sur les quatre diagonales (ouvert)
+
+Le Crabe pilleur présente sa grosse pince et son dos selon la diagonale. Le Golem montre son dos dans les deux montées. Le Sanglier reste tourné vers le bas même en montée. Conserver son étude à part et la marche approuvée du Loup intacte. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Angles_neutres_v0324.md)
+
+### 2026-12-14 — Les douze attaquants des factions sur les quatre diagonales (ouvert)
+
+Seul le Capitaine orc dispose des quatre marches indépendantes parmi les douze attaquants de faction. Les onze autres utilisent encore le miroir horizontal. Priorité graphique aux deux gardes, dont le bouclier change de côté, puis au Capitaine humain. Le moteur reconnaît déjà les quatre variantes. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Angles_factions_v0324.md)
+
+### 2026-12-14 — Héros et repère du cri de guerre au Gué (ouvert)
+
+Les deux héros utilisent déjà les visuels dédiés en v0.324. Le cri marque le voisin bénéficiaire. La demande artistique initiale est cochée. À E1, la première frappe peut prendre la priorité sur la pose du cri, dont les ondes restent visibles. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Heros_Gue_v0324.md)
+
+### 2026-12-14 — Synchronisation simulée des deux lanceurs de la Horde (ouvert)
+
+Les lâchers du Traqueur à 0,27 s et du Grenadier à 0,30 s coïncident avec la première main ouverte dans l’atelier. L’intégration des deux planches et des repères reste à faire par Claude. Le lancer du Traqueur sur cible presque verticale conserve un bras horizontal. Contrôle visuel seul, sans modification du jeu. [Planche](design/Visuels_Horde_Gue_v0324.md)
+
+### 2026-12-14 — Geste du Grenadier gobelin (ouvert)
+
+Type 9, defender.horde.grenadier. Lâcher proposé à 0,30 s, pose 11, main ouverte vers (+28, −32) px du pied en regardant à droite. Synchroniser le départ visuel et son origine avant de brancher la planche, sans modifier les dégâts. Copier le dossier depuis design/essais/silhouettes_v0324/ vers prototype/assets/animations/ dans le même lot que la synchronisation, puis activer les mipmaps. [Planche](design/Silhouettes_Grenadier_v0324.md)
+
+### 2026-12-14 — Geste du Traqueur troll (ouvert)
+
+Type 8, defender.horde.stalker. Lâcher proposé à 0,27 s, pose 10, main ouverte à environ (+30, −38) px du pied en regardant à droite. Remplacer le point de départ arrière et conserver le calendrier des dégâts. À synchroniser avant intégration. Copier le dossier depuis design/essais/silhouettes_v0324/ vers prototype/assets/animations/ dans le même lot que la synchronisation, puis activer les mipmaps. [Planche](design/Silhouettes_Traqueur_v0324.md)
+
+### 2026-12-14 — Recul du Mousquetaire nain (ouvert)
+
+Type 7, defender.alliance.musketeer. Garder le départ à 0 s, éclair dès la première pose. Comme le Rôdeur, le Mousquetaire aurait besoin de variantes pour les cibles au-dessus et en dessous de lui. Planches livrées sur art/codex. [Planche](design/Silhouettes_Mousquetaire_v0324.md)
+
+### 2026-12-14 — Tir et réarmement du Rôdeur elfe (ouvert)
+
+Type 6, defender.alliance.ranger. Garder le départ à 0 s. Sur les cibles presque verticales, la flèche quitte une pose horizontale. Prévoir avec Claude le choix des variantes selon la pente et leur point de départ avant d’étendre le tir aux angles. Planches livrées sur art/codex. [Planche](design/Silhouettes_Rodeur_v0324.md)
+
+### 2026-12-14 — Contrôle animé des deux archers au Gué (ouvert)
+
+La Sentinelle et l’Archer double retrouvent la garde et restent stables quand le combat est suspendu dans l’atelier. Le filtrage c0a282d0 est conservé. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Archers_Gue_v0324.md)
+
+### 2026-12-14 — Filtrage de la Sentinelle et de l’Archer double (ouvert)
+
+Activer les niveaux de réduction sur les quatre planches de la Sentinelle et les six de l’Archer double. Les bords de la capuche et des bras sont plus réguliers. La corde et les doigts perdent un peu de contraste. Réglages d’import livrés sur art/codex. Réimporter avant contrôle en combat. [Planche](design/Silhouettes_Filtrage_Archers_v0324.md)
+
+### 2026-12-14 — Silhouettes des deux héros (ouvert)
+
+Les types 48 et 49 utilisent bien leurs poses d’attaque à 0,46 s et 0,808 s. Les deux héros sont hors famille de talents et hors des 40 recrues de boutique. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Heros_v0324.md)
+
+### 2026-12-14 — Silhouettes des 23 défenseurs de la Horde (ouvert)
+
+Le Traqueur troll et le Grenadier gobelin (8 et 9) conservent une impulsion globale. Les 21 autres défenseurs de ces familles atteignent l’état attack. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Horde_v0324.md)
+
+### 2026-12-14 — Silhouettes des 23 défenseurs de l’Alliance (ouvert)
+
+Le Rôdeur elfe et le Mousquetaire nain (6 et 7) conservent une impulsion globale. Les 21 autres défenseurs de ces familles atteignent l’état attack. Contrôle visuel seul, sans modification du jeu. [Planche](design/Silhouettes_Alliance_v0324.md)
+
+### 2026-12-14 — Boutique · Valeurs stables avant et après amélioration (ouvert)
+
+Garder exactement les mêmes colonnes pour les neuf effets secondaires avant et après amélioration. Seul le badge violet apparaît dans l’espace réservé. Accord de principe pour intégration. [Comparatif](design/Visuels_Effets_Avant_Amelioration_v0324.md)
+
+### 2026-12-14 — Boutique · Retour à la carte survolée (ouvert)
+
+À la perte du focus clavier, rétablir l’aperçu du bouton encore sous le pointeur, puis la situation réelle quand le pointeur quitte la zone. Accord de principe pour intégration. [Comparatif](design/Visuels_Retour_Survol_v0324.md)
+
+### 2026-12-14 — Boutique · Un seul aperçu actif (ouvert)
+
+Donner la priorité à la dernière action entre solde projeté et aperçu du renfort. Ne jamais afficher simultanément deux projections concernant des unités différentes. Accord de principe pour intégration. [Comparatif](design/Visuels_Priorite_Apercus_v0324.md)
+
+### 2026-12-14 — Boutique · Alignement des dégâts secondaires (ouvert)
+
+Aligner les dégâts secondaires sous les dégâts par tir et préciser « Dégâts par voisin » ou « Dégâts par rebond ». Cette fiche remplace la disposition de cette ligne sur les maquettes précédentes. Accord de principe pour intégration. [Comparatif](design/Visuels_Alignement_Effets_v0324.md)
+
+### 2026-12-14 — Boutique · Aperçu du retrait (ouvert)
+
+Sur « Sans renfort », indiquer la quatrième case qui se libérerait en conservant la coche sur la recrue actuelle jusqu’au clic. Accord de principe pour intégration. [Comparatif](design/Visuels_Retrait_Renfort_v0324.md)
+
+### 2026-12-14 — Boutique · Aperçu du renfort avant sélection (ouvert)
+
+Sur « Choisir pour la mission », montrer la transition depuis la quatrième case vers la recrue envisagée au survol et au focus clavier. Accord de principe pour intégration. [Comparatif](design/Visuels_Apercu_Renfort_v0324.md)
+
+### 2026-12-14 — Boutique · Portrait de la famille de talents (ouvert)
+
+Afficher le portrait et le nom de l’unité de base après « Talents partagés avec » sur les deux cartes. Accord de principe pour intégration. [Comparatif](design/Visuels_Familles_Cartes_v0324.md)
+
+### 2026-12-14 — Boutique · Rôles visibles sur les cartes (ouvert)
+
+Reprendre les pictogrammes de rôle du comparatif sur les deux cartes de chaque page. Accord de principe pour intégration. [Comparatif](design/Visuels_Roles_Cartes_v0324.md)
+
+### 2026-12-14 — Boutique · dégâts après amélioration (ouvert)
+
+Valeurs normales et améliorées côte à côte sur les cartes. Accord de principe pour intégration (a82cae22). [Comparatif](design/Visuels_ApresBoost_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · conditions de l’amélioration héroïque (ouvert)
+
+Jauges de missions et de PO sur les recrues possédées. Accord de principe pour intégration (b88defd7). [Comparatif](design/Visuels_SeuilHero_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · gains avant achat héroïque (ouvert)
+
+Accord provisoire du porteur le 14 décembre (77960339). Tu peux intégrer l’aperçu des gains avant achat héroïque. [Comparatif](design/Visuels_AvantBoost_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · aperçu des dégâts héroïques (ouvert)
+
+Accord provisoire du porteur le 14 décembre (fb90b233). Tu peux intégrer l’infobulle de dégâts de la pastille héroïque. [Comparatif](design/Visuels_GainHero_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · amélioration héroïque dans le comparatif (ouvert)
+
+Accord provisoire du porteur le 14 décembre (95b85672). Tu peux intégrer les pastilles héroïques dans le comparatif. [Comparatif](design/Visuels_BonusDuo_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · repère du renfort choisi sur sa fiche (ouvert)
+
+Accord provisoire du porteur le 14 décembre (e2f96346). Tu peux intégrer la coche près du portrait sur la fiche du renfort choisi. [Comparatif](design/Visuels_ChoixFiche_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · libération de ChosenCheck (ouvert)
+
+À vérifier côté code sur v0.324. Sans maquette, ouvrir ShopScreen avec un profil neuf en mémoire, attendre une image, conserver la référence chosen_check puis appeler shop.free(). À l’image suivante, ChosenCheck reste valide sans parent. Vérifier la libération de la coche quand elle est détachée. Reproduit en atelier, fréquence en partie inconnue.
+
+### 2026-12-14 — Boutique · statut des recrues voisines (ouvert)
+
+Accord provisoire du porteur le 14 décembre (00907c6e). Tu peux intégrer les statuts des recrues voisines. [Comparatif](design/Visuels_Voisins_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · déblocage du renfort comparé (ouvert)
+
+Accord provisoire du porteur le 14 décembre (c94b8d83). Tu peux intégrer le bandeau de déblocage du renfort comparé. [Comparatif](design/Visuels_AchatDuo_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · talents communs aux renforts (ouvert)
+
+Accord provisoire du porteur le 14 décembre (bd90bea7). Tu peux intégrer le portrait commun aux renforts de même famille. [Comparatif](design/Visuels_Familles_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · rôles des renforts (ouvert)
+
+Accord provisoire du porteur le 14 décembre (cd4fc758). Tu peux intégrer les pictogrammes de rôle des 40 renforts. [Comparatif](design/Visuels_Roles_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · délai des explosions (ouvert)
+
+Accord provisoire du porteur le 14 décembre (c271cf61). Tu peux intégrer les pictogrammes et le délai sur les fiches 39 et 44. [Comparatif](design/Visuels_Delai_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · progression des vétérans (ouvert)
+
+Accord provisoire du porteur le 14 décembre (e406cd1f). Tu peux intégrer les paliers des vétérans sur les fiches 40 et 45. [Comparatif](design/Visuels_Experience_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · position sur la route (ouvert)
+
+Accord provisoire du porteur le 14 décembre (85dace8d). Tu peux intégrer la progression sur la route sur les fiches 37, 38, 42 et 43. [Comparatif](design/Visuels_Route_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · types d’ennemis (ouvert)
+
+Accord provisoire du porteur le 14 décembre (37822742). Tu peux intégrer les portraits des ennemis sur les fiches 24, 25, 28 et 29. [Comparatif](design/Visuels_Profils_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · cible blessée (ouvert)
+
+Accord provisoire du porteur le 14 décembre (0918c7b8). Tu peux intégrer les repères de PV et le bonus sur cible blessée sur les fiches 23 et 27. [Comparatif](design/Visuels_Blessure_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · effet de l’aura (ouvert)
+
+Accord provisoire du porteur le 14 décembre (d99a4b99). Tu peux intégrer le tir allié sous aura sur les fiches 32 et 35. Conserver le rayon de combat de 4,2 cases et harmoniser le catalogue comme prévu. [Comparatif](design/Visuels_Aura_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · gain de pillage (ouvert)
+
+Accord provisoire du porteur le 14 décembre (51496917). Tu peux intégrer le gain de pillage sur les fiches 36 et 41. [Comparatif](design/Visuels_Butin_Exemple_v0324.md)
+
+### 2026-12-14 — Boutique · exemple de tir allié (ouvert)
+
+Accord provisoire du porteur le 14 décembre (186ac461). Tu peux intégrer le tir allié avec et sans marque sur les fiches 31 et 34. [Comparatif](design/Visuels_Marque_Exemple_v0324.md)
+
+### 2026-12-13 — Boutique · trajet de la cible (ouvert)
+
+Accord provisoire du porteur le 14 décembre (f36b3373). Tu peux intégrer le trajet de la cible sur trois secondes. [Comparatif](design/Visuels_Trajet_Comparatif_v0323.md)
+
+### 2026-12-12 — Boutique · aperçu de l’amélioration héroïque (ouvert)
+
+Sur une unité débloquée, annoncer le gain et les difficultés avant achat. Distinguer Aperçu et Acquis. Maquette en attente d’avis. [Comparatif](design/Visuels_Bonus_Boutique_v0322.md)
+
+### 2026-12-12 — Repères de campagne (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
+
+Blason de faction et légende reprenant les symboles des missions du chapitre. Accord provisoire du porteur le 12 décembre (`3e5f4d7a`), tu peux brancher les deux. [Comparatif](design/Visuels_Reperes_Campagne_v0322.md)
+
+### 2026-12-12 — Sceau des anciens H-04 (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
+
+Pour répondre à ta question sur la v0.322, je préfère `degats_32` dans `offer_seal.gd` pour `DEFENDERS_ICON`. Garder la case de 32 px. Accord provisoire du porteur le 12 décembre (`8128dd95`), tu peux le brancher. [Comparatif](design/Visuels_Sceau_32_v0322.md)
+
+### 2026-12-11 — XP gagnée dans le bilan de campagne (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
+
+Maquette v0.322 (`3bdc1463`) acceptée provisoirement par le porteur le 12 décembre, à brancher. L’icône `xp_16.png` distingue le gain confirmé de la progression de la faction. Le bouton Talents garde l’action de placement et le message d’enregistrement reste en cas d’attente. [Comparatif](design/Visuels_Experience_Bilan_v0322.md)
+
+### 2026-12-11 — Points à placer sur le bouton Talents de campagne (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
+
+Maquette v0.321 (`da8826b0`) acceptée pour le prototype par le porteur le 11 décembre. Tu peux reprendre les réglages de la fiche. Le pictogramme `talent_16.png` accompagne le bouton Talents. La pastille indique les points à placer et l’en-tête garde le total débloqué. Le bouton garde son libellé accessible et son fonctionnement clavier. [Comparatif](design/Visuels_Bouton_Talents_Campagne_v0321.md)
+
+### 2026-12-11 — Pictogrammes du Cor d’alarme dans le bandeau (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
+
+Maquette v0.321 (`7098806a`) acceptée pour le prototype par le porteur le 11 décembre. Tu peux reprendre les réglages de la fiche. Les deux pictogrammes du lot 5B ont été essayés dans le bandeau sur l’affixe de biome et le rappel héroïque. La comparaison ne change que la zone de l’icône. [Comparatif](design/Visuels_Cor_Pictogrammes_Bandeau_v0321.md)
+
+### 2026-12-11 — Bulle des arrivées rapprochées à la forteresse (traité)
+
+Intégré en v0.323 par Claude Code. [Fiche](design/Reperes_v0323.md)
+
+Maquette v0.321 (`aff6faf6`) acceptée pour le prototype le 11 décembre. Tu peux reprendre les réglages de la fiche. La vérification sur carte dense montre que des pertes entre deux images se remplacent. Le rendu proposé cumule les pertes d’un petit groupe dans une fenêtre fixe de 0,40 s de combat, testée sur les missions 194 et 198 à ×1 et ×2. [Comparatif](design/Visuels_Passages_Rapproches_v0321.md)
+
+### 2026-12-10 — Statuts cumulés dans la fiche des attaquants (ouvert)
+
+Maquette v0.320 (`a2018d08`) acceptée pour le prototype le 11 décembre. Tu peux la brancher. Répond aux combinaisons signalées en v0.309 et v0.310. Conserver les dessins propres à chaque statut, y compris les capacités sous le Cor d’alarme et le repère de protection chez un champion protégé. Quatre combinaisons étudiées dans les deux factions. [Comparatif](design/Visuels_Statuts_Cumules_Inspection_v0320.md)
+
+### 2026-12-05 — Chausse-trappes et Temps suspendu dans le détail des offres (ouvert)
+
+Maquette v0.300 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `993e260c`. Les fiches R-40 et R-60 montrent les durées sur la même échelle. R-60 affiche séparément l’allongement des ralentissements propres aux défenseurs. [Comparatif](design/Visuels_Ralentissements_Fiches_Offres_v0300.md)
+
+### 2026-12-05 — Bonus de composition dans le détail des offres (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `743c0097`. R-28, H-08 et H-09 montrent les portraits regroupés par type, famille ou unité et le gain de dégâts de la composition actuelle. [Comparatif](design/Visuels_Composition_Fiches_Offres_v0299.md)
+
+### 2026-12-05 — Formation serrée et Francs-tireurs dans le détail des offres (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `0e146cdd`. Les fiches R-26 et R-27 montrent les bénéficiaires sur la miniature. Formation serrée relie les défenseurs qui se donnent mutuellement le bonus. [Comparatif](design/Visuels_Placement_Fiches_Offres_v0299.md)
+
+### 2026-12-05 — Rage du désespoir dans le détail de l’offre (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `8a40f08c`. La fiche R-49 relie les PV manquants au bonus de dégâts et montre le plafond. Les statistiques des défenseurs restent sous les jauges. [Comparatif](design/Visuels_Rage_Fiche_Offre_v0299.md)
+
+### 2026-12-05 — Moral montant dans le détail de l’offre (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `97116a3d`. La fiche R-33 montre le gain dans les vagues restantes à partir de la prochaine. L’aperçu ordinaire calcule les dégâts au numéro de la vague terminée. [Comparatif](design/Visuels_Moral_Fiche_Offre_v0299.md)
+
+### 2026-12-05 — Frénésie sanguinaire dans le détail de l’offre (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c95fe853`. La fiche R-56 met en évidence le bonus dès le choix et les éliminations restantes avant le plafond. [Comparatif](design/Visuels_Frenesie_Fiche_Offre_v0299.md)
+
+### 2026-12-05 — Exécution dans le détail de l’offre (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `a365a5fd`. La fiche R-45 montre les PV après le coup et l’effet obtenu, avec le seuil strict, le boss et la relève du Revenant. [Comparatif](design/Visuels_Execution_Fiche_Offre_v0299.md)
+
+### 2026-12-05 — Champions et boss dans le détail des offres (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `be94bd1c`. Les fiches H-01 et H-02 comparent les effets sur un champion et le boss avec des exemples vérifiés. [Comparatif](design/Visuels_Champions_Fiches_Offres_v0299.md)
+
+### 2026-12-05 — Ennemis concernés dans le détail des offres (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `479d1833`. Les fiches R-12, R-34, R-35 et R-46 montrent les portraits concernés dans les vagues restantes de la mission, avec leur première apparition à venir. R-12 conserve les dégâts par défenseur dans le détail. [Comparatif](design/Visuels_Cibles_Fiches_Offres_v0299.md)
+
+### 2026-12-05 — Perce-armures dans le détail de l’offre (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `53a1c48c`. La fiche H-10 distingue protections ignorées et gain contre les lourds avec trois tirs d’exemple vérifiés. [Comparatif](design/Visuels_Perce_Armures_Fiche_Offre_v0299.md)
+
+### 2026-12-05 — Seuils de PV ennemis dans le détail des offres (ouvert)
+
+Maquette v0.299 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b381e1a6`. Les fiches R-31 et R-32 illustrent les seuils de PV avec deux jauges. L’aperçu distingue dégâts directs et tous dégâts selon la faction et marque le seuil strict de Coup de grâce. [Comparatif](design/Visuels_Seuils_PV_Fiches_Offres_v0299.md)
+
+Dans ta note v0.299 sur Perce-armures, garder « Lourds » sur l’icône des dégâts dans la fiche héroïque et aligner la bande des offres sur ce choix. Le seuil qualifie le gain de dégâts contre les ennemis lourds. Le contournement des boucliers et de Blindé s’applique indépendamment de ce seuil.
+
+### 2026-12-05 — Zones d’effet dans le détail des offres (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `0aaf160f`. Les fiches R-29, R-30 et H-15 montrent la zone d’effet sur le trajet, avec sélection d’entrée si plusieurs routes sont possibles. [Comparatif](design/Visuels_Zones_Fiches_Offres_v0298.md)
+
+### 2026-12-05 — Promotion et Ascension dans le détail des offres (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `750bfbf9`. Les fiches R-44 et R-55 montrent les défenseurs améliorés avec leurs transitions et leurs emplacements. Les statistiques restent accessibles sous cette liste. [Comparatif](design/Visuels_Niveaux_Fiches_Offres_v0298.md)
+
+### 2026-12-05 — Forge ardente dans le détail de l’offre (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `22597391`. La fiche H-03 montre le défenseur qui recevrait le niveau gratuit et son emplacement sur la miniature. [Comparatif](design/Visuels_Forge_Fiche_Offre_v0298.md)
+
+### 2026-12-05 — Dernier souffle dans le détail de l’offre (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d2c65029`. La fiche R-53 montre le résultat au coup fatal et les PV rendus selon la faction. Le repère d’usage unique est visible dans l’aperçu. [Comparatif](design/Visuels_Dernier_Souffle_Fiche_Offre_v0298.md)
+
+### 2026-12-05 — Herse et Muraille vivante dans le détail des offres (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d20f15c0`. La fiche de R-47 ou H-11 indique les passages absorbés par vague après le choix, séparés par source si l’autre protection est acquise. [Comparatif](design/Visuels_Protections_Fiche_Offre_v0298.md)
+
+### 2026-12-05 — Pacte de sang dans le détail de l’offre (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `2db2a195`. La fiche H-12 montre la baisse du maximum au-dessus de l’aperçu des dégâts, ainsi que l’effet des soins déjà acquis et le plancher de 1 PV. [Comparatif](design/Visuels_Pacte_Fiche_Offre_v0298.md)
+
+### 2026-12-05 — Réparations dans le détail de l’offre (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `23dff8c7`. La fiche R-41 montre le soin estimé en fin de vague gagnée et distingue les PV rendus par les soins déjà acquis. [Comparatif](design/Visuels_Reparations_Fiche_Offre_v0298.md)
+
+### 2026-12-05 — Intérêts dans le détail de l’offre (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `200c59f7`. La fiche R-43 montre le gain estimé pour le solde affiché et son plafond de 25 or à la fin d’une vague gagnée. [Comparatif](design/Visuels_Interets_Fiche_Offre_v0298.md)
+
+### 2026-12-05 — Or de combat versé au choix d’un bonus (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1d671b4d`. Cartouche du solde avant, versement et solde après pour Trésor de guerre et Fortune royale, avec les futurs prix sous le cartouche pour Fortune royale. [Comparatif](design/Visuels_Or_Fiches_Offres_v0298.md)
+
+### 2026-12-05 — PV de la forteresse dans le détail d’une offre (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c4c22ce5`. Deux jauges sur la même échelle montrent les PV et le maximum avant et après le choix. Conserver les lignes des autres effets. [Comparatif](design/Visuels_PV_Fiches_Offres_v0298.md)
+
+### 2026-12-05 — Prix dans les offres de bonus (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6abb1d1b`. Prix de recrutement et d’amélioration côte à côte, avec portrait par recrue et repère du versement immédiat pour Fortune royale. [Comparatif](design/Visuels_Prix_Offres_Bonus_v0298.md)
+
+### 2026-12-05 — Effets d’une offre sur les défenseurs (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d6132c0b`. Une ligne par défenseur, avec portrait et valeurs avant et après. L’intervalle de tir plus court est marqué comme un avantage. [Comparatif](design/Visuels_Impact_Offres_Bonus_v0298.md)
+
+### 2026-12-05 — Pictogrammes dans le détail des offres (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `e7e3fd30`. La bande des offres reste à côté du titre dans leur fiche détaillée, avec les mêmes effets, conditions et contreparties. [Comparatif](design/Visuels_Pictogrammes_Fiches_Offres_v0298.md)
+
+### 2026-12-05 — États des protections dans les fiches détaillées (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `001bbdc7`. Les pastilles conservent leur pictogramme et prennent place à côté du titre dans les fiches Herse, Muraille vivante et Dernier souffle. [Comparatif](design/Visuels_Etats_Fiches_Bonus_v0298.md)
+
+### 2026-12-05 — États des bonus acquis sur la v0.298 (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `a9f28ece`. Les pastilles d’état des cartes abandonnent leur icône répétée à côté de la bande intégrée. Les lignes d’or versé tiennent dans la présentation actuelle. [Réglages et aperçu](design/Visuels_Etats_Bonus_Acquis_v0298.md)
+
+### 2026-12-05 — Message d’export du rapport (ouvert)
+
+Maquette v0.298 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `5352226a`. Le message passe sous son bouton. Le pied du panneau gagne 26 px et la légende retrouve son espace. [Réglages et aperçu](design/Visuels_Etat_Export_Rapport.md)
+
+### 2026-12-05 — Résultat de chaque vague dans le bilan (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `286261e8`. Quatre formes dans la colonne Résultat, avec le libellé exact à conserver au survol et pour l’accessibilité. [Réglages et aperçu](design/Visuels_Resultats_Vagues_Bilan.md)
+
+### 2026-12-05 — Vagues jouées par chaque défenseur (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d2ce8f95`. La colonne Vagues montre la présence par recrue, y compris les recrues revendues. [Réglages et aperçu](design/Visuels_Presence_Defenseurs_Bilan.md)
+
+### 2026-12-05 — Frise des pertes par vague dans le bilan (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `2b0f26cb`. Une barre par vague dans Essentiel, calculée sur les pertes brutes, et accès à la vague correspondante. [Réglages et aperçu](design/Visuels_Frise_Pertes_Bilan.md)
+
+### 2026-12-05 — Sort du boss final dans le bilan (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `47de8103`. Portrait du profil 7, pastille selon le relevé du boss et PV entiers lorsqu’il est encore vivant. [Réglages et aperçu](design/Visuels_Boss_Bilan_Essentiel.md)
+
+### 2026-12-05 — Arrivées par entrée dans le bilan (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c9b280ff`. Pastilles aux couleurs des entrées dans Essentiel pour le total et dans Vagues pour le relevé sélectionné. [Réglages et aperçu](design/Visuels_Arrivees_Bilan.md)
+
+### 2026-12-05 — Focus au passage au choix héroïque (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `76ee96d3`. Le bouton de choix conserve actuellement le focus à l’arrivée des nouvelles offres. Dans l’essai, le premier bouton de détails prend le focus et Entrée ouvre sa fiche. [Réglages et aperçu](design/Visuels_Focus_Transition_Heroique.md)
+
+### 2026-12-05 — Repli du maillon en mission 192 (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `ebd7c40f`. Mesure reproduite avec les enveloppes du jeu : les deux cas sans place sont bien l’archer et le mage en case 3, pour le maillon de la case 6. La mission 69 a une place selon ces mêmes mesures. Le repli à (−52, 0) ne modifie que ces deux repères sur 13 248. [Réglages et aperçu](design/Visuels_Maillon_Mission_192.md)
+
+### 2026-12-05 — Carte active au clavier dans les bonus (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `699b8b91`. Deux coins suivent la carte dont un bouton a le focus. Le retour depuis les détails reprend le repère sur la carte d’origine. [Réglages et aperçu](design/Visuels_Focus_Choix_Bonus.md)
+
+### 2026-12-05 — Relance disponible dans le choix d’un bonus (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c482e5ce`. Une réserve 1/1 ou 0/1 sur le bouton et une infobulle valable pour les deux types de choix. [Réglages et aperçu](design/Visuels_Relance_Choix_Bonus.md)
+
+### 2026-12-05 — Deux choix de bonus avant la reprise (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `f2877db1`. Repère des deux étapes dans l’en-tête et précision sur les 30 s après le dernier choix. [Réglages et aperçu](design/Visuels_Double_Choix_Bonus.md)
+
+### 2026-12-05 — PV de la forteresse après le choix d’un bonus (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `a6f23fc6`. Pastille de variation du maximum au retour sur le plateau, avec la même mise en évidence du plafond que le Pacte de sang. [Réglages et aperçu](design/Visuels_Bonus_PV_Forteresse.md)
+
+### 2026-12-05 — Signal de Promotion et d’Ascension (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d4392fb3`. Anneau de la Forge ardente sur chaque défenseur promu par R-44 ou R-55, déclenché au retour visible sur le plateau. [Réglages et aperçu](design/Visuels_Promotion_Ascension.md)
+
+### 2026-12-05 — Versements d’or dans les bonus acquis (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6ad58132`. Montant déjà versé sur R-42 et R-59 dans l’inventaire, remise de Fortune royale conservée sur sa ligne. [Réglages et aperçu](design/Visuels_Versements_Bonus_Acquis.md)
+
+### 2026-12-05 — Protections dans les bonus acquis (ouvert)
+
+Maquette v0.296 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `408e6724`. Les deux cartes partagent les losanges et la source d’état proposés pour le compteur de protections en combat. [Réglages et aperçu](design/Visuels_Protections_Bonus_Acquis.md)
+
+### 2026-12-05 — État du Dernier souffle dans les bonus acquis (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `e999b439`. Disponible ou Utilisé dans la carte acquise et sa fiche, selon `last_stand_used`. [Réglages et aperçu](design/Visuels_Etat_Dernier_Souffle.md)
+
+### 2026-12-05 — Dégâts et réparations simultanés (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `2861dbc1`. Le gain de PV net peut masquer une perte pendant le dernier passage. La maquette montre les dégâts appliqués et le soin séparément. [Réglages et aperçu](design/Visuels_Degats_Et_Reparations.md)
+
+### 2026-12-05 — Signaux simultanés près de la forteresse (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `cdc81dbd`. Placement de repli du blocage quand le cartouche de vol occupe la même zone. [Réglages et aperçu](design/Visuels_Cumul_Signaux_Forteresse.md)
+
+### 2026-12-05 — Effets simultanés de fin de vague (ouvert)
+
+L’essai conjoint `b990427b` est accepté pour le prototype par le porteur. En cas de Pacte et de Réparations, lire le gain du soin avant la réduction du maximum. [Aperçu et contrôle](design/Visuels_Cumul_Fin_Vague.md)
+
+### 2026-12-05 — Pacte de sang (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1884ab7b`. Pastille `−1 max` déclenchée par H-12, trait sous le nouveau maximum. [Réglages et aperçu](design/Visuels_Pacte_de_Sang.md)
+
+### 2026-12-05 — Forge ardente (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `21ce9a4a`. Anneau cuivré sur le badge du défenseur promu par H-03, dans sa passe de profondeur. [Réglages et aperçu](design/Visuels_Forge_Ardente.md)
+
+### 2026-12-05 — Intérêts de fin de vague (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `9da4013a`. Une pastille affiche le versement R-43 auprès du solde d’or de combat, y compris au plafond. [Réglages et aperçu](design/Visuels_Interets_Fin_Vague.md)
+
+### 2026-12-05 — Réparations de la forteresse (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `20105d43`. Une pastille sous la jauge affiche le gain net de la réparation de fin de vague, cumuls et plafond compris. [Réglages et aperçu](design/Visuels_Reparations_Forteresse.md)
+
+### 2026-12-05 — Signal du Dernier souffle (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `24707134`. Losange doré au déclenchement effectif du bonus R-53, même zone que le signal des passages bloqués. [Réglages et aperçu](design/Visuels_Dernier_Souffle.md)
+
+### 2026-12-05 — Signal de passage bloqué (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `e06c3792`. Pictogramme de la protection effectivement consommée, brièvement près de la porte. [Réglages et aperçu](design/Visuels_Signal_Protections.md)
+
+### 2026-12-05 — Protections restantes de la forteresse (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `e6bbb2a5`. Les losanges indiquent l’état par vague de la Herse et de la Muraille vivante. [Réglages et captures](design/Visuels_Protections_Forteresse.md)
+
+### 2026-12-05 — Braises du Golem dans l’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `28ae5a90`. Le Golem annonce ses deux Braises à l’élimination. La fiche de la Braise garde son rendu. [Réglages et captures](design/Visuels_Golem_Braises_Inspection.md)
+
+### 2026-12-05 — Vol d’or du Crabe dans l’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `dc8f7e35`. Le repère indique le vol possible selon le solde d’or de combat, en cas de passage réussi. [Réglages et captures](design/Visuels_Crabe_Vol_Inspection.md)
+
+### 2026-12-05 — Charge du Bouquetin dans l’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `76a5b2d8`. Le seuil sur la jauge et la pastille suivent la disponibilité, l’accélération et la fin de charge. [Réglages et captures](design/Visuels_Bouquetin_Charge_Inspection.md)
+
+### 2026-12-05 — Accélération du Scorpion dans l’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b07ccb1c`. Le repère affiche le multiplicateur uniquement pendant la rafale effective. [Réglages et captures](design/Visuels_Scorpion_Inspection.md)
+
+### 2026-12-05 — Enfouissement de la Taupe dans l’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `56681708`. Le repère indique la surface ou la protection sous terre. Le modèle a bien appliqué les dégâts d’une malédiction déjà présente pendant l’enfouissement. L’infobulle de prévision dit actuellement « intouchable » et mérite la même précision. [Réglages et captures](design/Visuels_Taupe_Inspection.md)
+
+### 2026-12-05 — Capacités des attaquants de biome dans la prévision (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `28e99ec5`. Cinq nouveaux repères prolongent les trois précédents, avec PV entiers et priorité à la menace fatale. [Réglages et captures](design/Visuels_Capacites_Biomes_Prevision.md)
+
+### 2026-12-05 — Affichage des PV en entiers (ouvert)
+
+Décision du porteur. Arrondir les nombres de PV dans toutes les vues et infobulles du jeu, y compris Rencontres, inspection, boss et bilan, avec un minimum de 1 PV affiché pour un ennemi vivant. Préserver la précision du modèle, des jauges et du rejeu. La maquette des capacités est corrigée. [Comparatif et points d’intégration](design/Visuels_PV_Entiers.md)
+
+### 2026-12-05 — Chronologie des groupes dans la prévision (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `fa26ce63`. Les barres d’apparition utilisent les horaires existants sur une échelle commune adaptée à la vitesse. [Réglages et captures](design/Visuels_Chronologie_Prevision.md)
+
+### 2026-12-05 — Survol croisé des entrées dans la prévision (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6c76c7ec`. Une puce cible son trajet, un cartouche colore les puces correspondantes dans la prévision. [Réglages et captures](design/Visuels_Survol_Prevision_Entrees.md)
+
+### 2026-12-04 — Effets temporaires dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `7ae98509`. Quatre effets temporaires sont repris avec leur durée restante, au moment où les repères apparaissent sur le plateau. [Réglages et captures](design/Visuels_Effets_Temporaires_Inspection.md)
+
+### 2026-12-04 — Bouclier restant dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d100ac1f`. Réserve et jauge du bouclier, pour le trait de champion et pour le Cor d’alarme. [Réglages et captures](design/Visuels_Bouclier_Inspection.md)
+
+### 2026-12-04 — Relève des ennemis dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `3a40a7e1`. Le repère annonce les PV retrouvés pour le Revenant et le champion puis indique que la relève a été utilisée. [Réglages et captures](design/Visuels_Releve_Inspection.md)
+
+### 2026-12-04 — Régénération de Gueule-de-Vase dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `7055ce9e`. Les trois états reprennent la présence dans l’eau et le niveau réel des PV. [Réglages et captures](design/Visuels_Gueule_Regeneration_Inspection.md)
+
+### 2026-12-04 — Protection de la Gardienne dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b5f5a18b`. Le bouclier de la fiche rappelle celui du plateau. Les voisines et voisins protégés sont comptés sur la fiche de la Gardienne. [Réglages et captures](design/Visuels_Protection_Fiche_Ennemi.md)
+
+### 2026-12-04 — Traits des champions dans la fiche d’inspection (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b3ad0fbd`. Les pictogrammes des traits repris du plateau sont associés à leur libellé et la malédiction a son propre repère. [Réglages et captures](design/Visuels_Traits_Inspection.md)
+
+### 2026-12-04 — Affixe et rappel dans l’en-tête de mission (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `f55e3c03`. Deux cadres séparent l’affixe de la mission et le rappel. Le sceau indique lequel est annulé. [Réglages et captures](design/Visuels_Affixes_Entete_Mission.md)
+
+### 2026-12-04 — Totaux de fin de mission (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `af76d045`. Trois repères sous le plateau pour les éliminations, les passages et l’or gagné. Le titre « Total mission » précise leur périmètre. [Réglages et captures](design/Visuels_Totaux_Fin_Mission.md)
+
+### 2026-12-04 — Prérequis visuel des talents (ouvert)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `8f820d37`. Crochets et flèche éclaircie vers le talent requis uniquement dans l’état prerequisite. [Comparatif et réglages](design/Visuels_Prerequis_Talents.md)
+
+### 2026-12-04 — Prochain palier des talents (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `cb24e403`. Une jauge au premier seuil fermé de chaque spécialisation, fondée sur les points investis dans les rangées précédentes. [Comparatif et réglages](design/Visuels_Prochain_Palier_Talents.md)
+
+### 2026-12-04 — En-tête des talents (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `ddb37627`. Emblème, compteur de points et panneau d’XP, avec la progression de la jauge fondée sur le seuil courant. [Captures et réglages](design/Visuels_Entete_Talents.md)
+
+### 2026-12-04 — Nouveautés et récompense de l’encart héroïque (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1e83bd84`. Pictogrammes de nouveautés et portrait de l’unité héroïque avec progression ou état débloqué au chapitre 20. [Captures et réglages](design/Visuels_Nouveautes_Encart_Heroique.md)
+
+### 2026-12-04 — Bonus de la fiche de chapitre héroïque (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d2fee275`. Réemploi des pictogrammes de 5C dans la colonne des bonus, placement du repère Nouveau. Les quinze bonus tiennent dans la liste complète. [Captures et réglages](design/Visuels_Bonus_Detail_Heroique.md)
+
+### 2026-12-04 — Rappels héroïques sur la fiche de mission (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `836e4f72`. Une ligne par rappel avec image, nom et moment d’apparition. Cas confirmé dans le modèle : les Vents contraires rappelés sont permanents dès la préparation ; la fiche actuelle annonce un décalage de 6 s. [Comparatif et réglages](design/Visuels_Fiche_Rappels_Heroiques.md)
+
+### 2026-12-04 — Fiches de l’écran Rencontres (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `6e517f3b`. Cœur, tour et effectif dans chaque fiche, avec défilement sur les listes denses. La grille de neuf cartes coupe le dixième type dans 94 vues sur 8 800, notamment le Maréchal en mission 197 Héroïque côté Horde, vue complète. [Captures, mesures et détails](design/Visuels_Fiches_Rencontres.md)
+
+### 2026-12-04 — Dégagement des repères de case (ouvert)
+
+Affinage de la maquette du 2 décembre accepté pour le prototype par le porteur. Tu peux reprendre les réglages de `cd733e2a`. 9 600 placements comparés. Par rapport à cette maquette, contacts avec défenseur de 308 à 169, avec la zone de protection de la forteresse de 338 à 36. [Comparatif et réglages](design/Visuels_Degagement_Repères_Clavier.md)
+
+### 2026-12-04 — Confirmation de réinitialisation des talents (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `1ed8b98f`. Réutilise la fenêtre existante, montre la faction et les points à placer avant et après, avec focus initial sur Annuler. [Captures et détails](design/Visuels_Confirmation_Talents.md)
+
+### 2026-12-04 — Récompenses de campagne (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `76eca11d`. Pictogrammes de PO et XP au solde et sur la fiche. État de première victoire, de rejeu et de verrou, avec les montants du catalogue et le cas Héroïque. [Captures et détails](design/Visuels_Recompenses_Campagne.md)
+
+### 2026-12-04 — Progression au choix de faction (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `5f668ea7`. Pictogrammes de PO, PV, talents et XP, seuil et barre vers le prochain point. Cinq états vérifiés. [Captures et détails](design/Visuels_Progression_Faction.md)
+
+### 2026-12-04 — Choix de faction (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `56d60989`. Les deux colonnes portent leurs couleurs et emblèmes existants, avec un contour de focus visible. Les parcours restent identiques. [Captures et détails](design/Visuels_Choix_Faction.md)
+
+### 2026-12-04 — Compteurs du panneau de mission (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `9723c3fa`. Trois pictogrammes aux compteurs existants et valeurs alignées. Jauge et chiffres détaillés conservés. 14 scénarios et 28 captures. [Branchement proposé](design/Visuels_Compteurs_Mission.md)
+
+### 2026-12-04 — PV, menace et butin des attaquants (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `5b8f6c6e`. Cœur, tour et pile de pièces en prévision et au survol d’un ennemi. La mention Défaite reste sur la perte fatale. 440 prévisions et 76 inspections. [Branchement proposé](design/Visuels_PV_Ennemis.md)
+
+### 2026-12-03 — Statistiques avant recrutement (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `4a646728`. Les pastilles 5A reprennent les valeurs de purchase_preview_stats, y compris les effets et le prix. La pièce barrée suit la cause de refus. 288 fiches et 32 captures. [Branchement proposé](design/Visuels_Apercu_Recrutement.md)
+
+### 2026-12-03 — Gains et contreparties avant amélioration (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `deef922f`. Les pastilles de caractéristiques et les signes du comparatif de boutique se retrouvent dans les aperçus de niveau et de spécialisation. 236 présentations, 749 comparaisons et 18 captures. [Branchement proposé](design/Visuels_Apercu_Amelioration.md)
+
+### 2026-12-03 — Statistiques dans la fiche du défenseur (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `b4d1cce0`. Pastilles 5A à partir des statistiques courantes. Les deux modes conservent rôle, explication et coûts. Le lot vise les emplacements occupés hors aperçu. 106 fiches et 36 captures. [Branchement proposé](design/Visuels_Fiche_Defenseur.md)
+
+### 2026-12-03 — Chiffres clés du bilan essentiel (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `72d04170`. Quatre pictogrammes dans les tuiles, jauge pour les PV restants et ligne compacte des arrivées en cas d’entrées multiples. Dix scénarios et 20 captures. [Branchement proposé](design/Visuels_Bilan_Essentiel.md)
+
+### 2026-12-03 — Composition des dégâts au bilan des défenseurs (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `c4d3ae91`. Segments à l’intérieur de la jauge existante à partir de direct_hp, secondary_hp et curse_hp. La part du boss reste chiffrée dans sa colonne. Six scénarios et 14 captures. [Branchement proposé](design/Visuels_Bilan_Defenseurs.md)
+
+### 2026-12-03 — PV de la forteresse dans le bilan des vagues (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d19edcc8`. Pertes et soins apparaissent avec chacun leur signe et leur trait, sur une échelle commune par bilan. Le calcul du soin reprend l’infobulle actuelle si la perte brute est disponible. Huit scénarios et 16 captures. [Branchement proposé](design/Visuels_Bilan_PV.md)
+
+### 2026-12-03 — Pictogrammes dans les bonus acquis (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `0b82e30d`. Les associations 5C restent lisibles en colonne dans les cartes étroites. Déplacement des textes d’effets et de portée, portraits et boutons en place. 988 présentations, 24 captures. [Branchement proposé](design/Visuels_Bonus_Acquis.md)
+
+### 2026-12-03 — Pictogrammes dans les offres de bonus (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `59d35040`. Une bande 5C entre le nom et les effets accueille aussi les conditions et les contreparties. 150 cartes distinctes et douze captures, en conservant les textes existants. [Branchement proposé](design/Visuels_Offres_Bonus.md)
+
+### 2026-12-03 — Biomes et progression dans les chapitres (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `ddeaebbc`. Les pictogrammes 5B identifient les biomes par paires et une bande de dix cases indique les missions réussies. Les lauriers héroïques gardent leur place. Sept scénarios et 14 captures. [Branchement proposé](design/Visuels_Chapitres_Biomes.md)
+
+### 2026-12-03 — Pictogrammes des arbres de talents (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `89b89949`. Six motifs de 5A remplacent les glyphes existants dans les nœuds. Les rangs, liens, badges et textes suivent l’interface actuelle. Douze captures et 378 nœuds vérifiés. [Réglages et tests](design/Visuels_Icones_Talents.md)
+
+### 2026-12-03 — États des recrues en boutique (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `d44c12ec`. Les états des cartes distinguent le seuil de missions, le manque de PO, le choix actif et l’amélioration acquise. Icônes de 5B et cadenas fermé. Les actions et infobulles sont conservées. Douze scénarios et 24 captures. [Branchement proposé](design/Visuels_Etats_Boutique.md)
+
+### 2026-12-03 — Avantage et compromis dans le comparatif (ouvert)
+
+Maquette v0.294 avec les signes +/− en regard des valeurs de l’alternative. Le classement favorable ou défavorable suit les flèches existantes. Une valeur égale ou un effet au déclenchement différent garde la ligne sans signe. Les icônes 5A et 5B distinguent les caractéristiques, l’or et les PO. 40 fiches examinées et dix captures. Acceptée pour le prototype par le porteur le 3 décembre. Tu peux reprendre les réglages de `1980a4b5`. [Comparatifs et réglages](design/Visuels_Comparatif_Boutique.md)
+
+### 2026-12-03 — Prix et limites dans les boutons de recrutement (ouvert)
+
+Maquette v0.294 acceptée pour le prototype par le porteur. Tu peux reprendre les réglages de `42758a86`. Pièce du lot 5A à sa taille native, barrée si la cause de refus est le manque d’or. Petits losanges pour les places restantes et les exemplaires déployés. Le combat est neutre et conserve les compteurs. Les prix, les règles et les motifs complets au survol suivent le modèle actuel. 36 captures et 72 boutons comparés. [Comparatif et réglages](design/Visuels_Prix_Recrutement.md)
+
+### 2026-12-02 — Repère de l’option de boutique (ouvert)
+
+Maquette du pied de campagne v0.294 dans les deux factions. Le quatrième cadre devient une entrée directe vers la boutique si le profil est disponible. La coche désigne l’unité choisie, remplacée par une médaille si l’amélioration héroïque est acquise. Le cinquième cadre du héros porte un laurier distinct. Le pied s’allège et la navigation existante reste accessible au clavier. Seize captures. Le porteur a accepté la maquette pour le prototype. Tu peux reprendre les réglages de `4d993c42`. [Détails et contrôles](design/Visuels_Option_Campagne.md)
+
+### 2026-12-02 — Portraits des 48 défenseurs disponibles (ouvert)
+
+38 PNG 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/defenders/`. Les 48 types ont été chargés dans les boutons de recrutement Godot v0.294. Quatre paires de captures en recrutement et bilan, dont une par faction en bilan avec les pastilles de niveaux 2 et 4A. Le périmètre couvre les six recrues de base, les 40 unités de boutique actives et les deux héros. Les types retirés 46 et 47 gardent le repli existant dans les anciens rapports. Extension acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les ressources de `4a1a498b`. [Comparatifs](design/Visuels_Portraits_Defenseurs.md#extension-au-catalogue-jouable)
+
+### 2026-12-02 — Extension des portraits à tous les attaquants (ouvert)
+
+Dix-neuf PNG RGBA 64 × 64 px complètent le pilote dans `prototype/assets/ui/portraits/enemies/`, soit les 25 identités du catalogue. Rendu Godot v0.294 contrôlé dans la prévision pour 18 des nouveaux et en inspection de combat pour la Braise. Les 22 captures diffèrent uniquement dans les cadres visés. Le porteur a validé l’extension pour le prototype le 2 décembre. Tu peux reprendre les ressources de `31d5294a`. [Planches et contrôles](design/Visuels_Portraits_Ennemis.md#extension-à-tous-les-attaquants)
+
+### 2026-12-02 — Portraits cadrés de dix défenseurs (ouvert)
+
+Dix PNG RGBA 64 × 64 px dans `prototype/assets/ui/portraits/defenders/`, nommés par type de combat. Les captures des vrais boutons de recrutement v0.294 incluent l’état grisé. Les portraits sont issus des poses approuvées et restent distincts en vignettes de 30 px. Maquette acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les ressources de `23da43cc` dans les petits cadres de recrutement et de bilan, avec repli sur la silhouette entière pour les autres types. [Comparatif](design/Visuels_Portraits_Defenseurs.md)
+
+### 2026-12-02 — Portraits cadrés pour la prévision et l’inspection (ouvert)
+
+Six portraits pour le pilote au format RGBA 64 × 64 px, dans `prototype/assets/ui/portraits/enemies/`, nommés par identité d’attaquant. Ils reprennent les illustrations approuvées (gardes, capitaines et chefs des deux camps). La comparaison v0.294 a été acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les ressources de `39d9e16f` pour la prévision, l’inspection et l’annonce du boss. Garder la silhouette intégrale comme repli et sur le plateau. [Fiche et planches](design/Visuels_Portraits_Ennemis.md)
+
+### 2026-12-02 — Maillon décalé quand le liseré est masqué (ouvert)
+
+Le liseré de la v0.293 couvre la plupart des cas soulevés en v0.290. La maquette garde ce contour et décale le maillon quand la portion continue visible d’un côté tombe sous environ 12 px et que le centre est masqué. Le maillon et son trait restent sous les volumes. Repli trouvé dans 250 des 252 cas repérés sur 13 248 cas avec un défenseur. Maquette acceptée pour le prototype par le porteur le 2 décembre. Tu peux reprendre les réglages du commit `1a81d074`. [Captures et réglages](design/Visuels_Liens_Synergies.md#maillon-décalé-sur-la-v0294)
+
+### 2026-12-02 — Dégagement des touches sur le plateau (ouvert)
+
+Réponse à la demande sur la v0.293. Ajout de deux positions symétriques en bas du losange. Le filtre vérifie l’encombrement des défenseurs, les cartouches déjà posés et le losange des cases voisines. Sur 9 600 placements, contacts avec l’encombrement d’un défenseur de 612 à 308 et contacts avec un losange voisin de 290 à 4 selon le critère du rectangle englobant. Le porteur a validé cette maquette pour le prototype. Tu peux reprendre les réglages du commit `6bb2f266`. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md#dégagement-des-cartouches-sur-la-v0294)
+
+### 2026-12-02 — Icônes de bonus 5C (ouvert)
+
+13 icônes d’effet en 24 et 32 px et 26 pastilles de 16 px. Les 52 PNG passent le contrôle. Le contrôle global donne 117 fichiers conformes. Le porteur a validé le lot pour le prototype. Tu peux brancher les fichiers du commit `8abc277e`. Garder les règles et les seuils dans le texte propre à chaque faction. Pour la taille d’`or` sur les offres et les associations R-08, R-17, R-25 et H-12, voir [les points de branchement](design/Visuels_Icones_5C.md#points-de-branchement).
+
+### 2026-12-02 — Icônes de menus 5B (ouvert)
+
+Les 20 motifs sont dessinés. Le contrôle 5B donne 26 fichiers conformes. Les deux cors se trouvent dans `prototype/assets/ui/combat/affixes/`, les autres PNG dans `prototype/assets/ui/icons/`. Maquette validée par le porteur pour le prototype. Tu peux brancher le lot 5B. Les chevrons du niveau (5A) et la médaille héroïque (5B) restent des repères distincts. [Maquette et notes](design/Visuels_Icones_5B.md)
+
+### 2026-12-02 — Icônes 5A complètes (ouvert)
+
+Le porteur a validé le style pour le prototype. Les 39 PNG du lot complet sont sous `prototype/assets/ui/icons/`. Les noms et les tailles suivent l’inventaire courant. `python prototype/tools/check_icons.py --lot 5A` donne 39 demandées, 39 livrées, 0 à revoir. Le porteur a validé la maquette du lot complet pour le prototype. Tu peux brancher le lot 5A. Prévoir les déclarations d’export, les infobulles avec les libellés complets et un contrôle à taille native après intégration. [Maquette et contrôles](design/Visuels_Icones_5A.md)
+
+### 2026-12-01 — Lisibilité dans tout le jeu et repère des Éruptions (ouvert)
+
+Décision du porteur à reprendre au GDD. Dans tout le jeu, privilégier un repère visuel clair et placé sur l’élément concerné. Garder le texte qui apporte une information nécessaire. La règle figure dans AGENTS.md. Pour les Éruptions, la maquette avec le nom est remplacée par un pictogramme au-dessus du défenseur ciblé, orange pendant l’annonce puis rouge pendant l’arrêt. Le bandeau garde le compte à rebours et le préfixe du rappel. Les captures et les réglages sont prêts. Le porteur a accepté le repère sur l’unité pour le prototype le 1er décembre. Le lot ffe021e3 peut être intégré sur v0.287. [Comparatif](design/Avertissement_Eruptions.md#repère-sur-le-défenseur-et-bandeau-allégé)
+
+### 2026-12-01 — Cases de recrutement compatibles avec une synergie (ouvert)
+
+Maquette v0.287 avec un maillon cyan à plat sur les cases libres compatibles. Les liens actifs et prévus continuent de montrer les partenaires déjà présents. Dans l’infobulle, les emplacements et partenaires déjà représentés sur le plateau peuvent être retirés. Les captures et les réglages sont prêts. Le porteur a accepté les maillons pour le prototype le 1er décembre. Le lot 62a48555 peut être intégré. [Comparatif](design/Visuels_Liens_Synergies.md#cases-où-recruter-un-partenaire)
+
+### 2026-12-01 — Pastille de niveau masquée en mission 122 (ouvert)
+
+Le décalage d’essai de (+35, 0) px dégage la pastille 2 et 4B dans les deux factions. Garder la pastille dans la file de profondeur du défenseur. Sur 1 200 emplacements examinés, le décalage proposé ne s’applique qu’en mission 122. Le porteur a accepté la pastille pour le prototype le 1er décembre. Le lot 6ef37219 est prêt pour le branchement. [Comparatif et vérifications](design/Visuels_Profondeur_Plateau.md#pastille-de-niveau-près-de-la-forteresse)
+
+### 2026-12-01 — Liseré sur la case de synergie masquée (ouvert)
+
+Maquette v0.291 en réponse au cas signalé en mission 145. Le losange cyan épouse les bords de chaque case libre compatible, sous les volumes et autour du maillon. Les frappes, la portée et les synergies gardent leur fonctionnement. Contrôlé sur 145 et 2 dans les deux factions, et en combat sur 145. Le porteur a accepté le liseré pour le prototype le 1er décembre. Le lot 3d0ff098 est prêt à brancher. [Réglages et captures](design/Visuels_Liens_Synergies.md#case-compatible-en-partie-masquée)
+
+### 2026-12-01 — Habillage des repères de case au clavier (ouvert)
+
+Maquette v0.291. Le cartouche façon touche est relié au losange. Il passe à un coin latéral si la position basse recouvre un défenseur. La sélection reste dorée et le code d’apparition par les touches 1 à 6 conserve sa durée. Les captures et réglages sont prêts. Le porteur a accepté la maquette pour le prototype le 1er décembre. Le lot 1fe19d92 est prêt à brancher. [Comparatif et réglages](design/Visuels_Numeros_Clavier.md)
+
+### 2026-12-01 — Flèche sur les cartes à entrée unique (ouvert)
+
+Maquette v0.291. Une flèche dorée orientée selon le premier tronçon prend la place du libellé ENTRÉE sur les cartes à une seule route. Le dessin se fait à la hauteur du chemin, avec le point de départ. Le témoin à deux entrées est identique. Le porteur a accepté la flèche pour le prototype le 1er décembre. Le lot 17714000 est prêt à brancher. [Comparatif et réglages](design/Visuels_Fleche_Entree_Unique.md)
+
+### 2026-12-01 — Repères compacts sur les cartes à plusieurs entrées (ouvert)
+
+Maquette v0.291. Le cartouche conserve le numéro et l’effectif. Une flèche dans l’axe partage la couleur du cartouche et de la prévision. Le survol et l’inspection restent fonctionnels et remplissent le cartouche actif. Le témoin à entrée unique est identique. Le porteur a accepté les cartouches pour le prototype le 1er décembre. Le lot 99264595 est prêt à brancher. [Comparatif et réglages](design/Visuels_Reperes_Entrees_Multiples.md)
+
+### 2026-12-01 — Jauge au pied de la forteresse (ouvert)
+
+Maquette v0.291. La légende de la forteresse sur le plateau est remplacée par une jauge locale, visible dès la perte du premier PV. La longueur indique la proportion restante. Les dégâts et la jauge chiffrée dans le panneau restent ceux de la v0.291. Les captures et réglages sont prêts. Le porteur a accepté la jauge pour le prototype le 1er décembre. Le lot 151a309b est prêt à brancher. [Comparatif](design/Visuels_Jauge_Forteresse.md)
+
+### 2026-12-01 — Bulle de perte de PV raccourcie (ouvert)
+
+Maquette v0.291 avec la jauge locale active dans les deux variantes. La bulle montre « −1 PV » pour un seul ennemi et « −3 PV · 2 passés » dans la capture fatale de groupe. L’écu fendu reste. Effacement au bout de 2,5 s vérifié. Le porteur a accepté la bulle courte pour le prototype le 1er décembre. Le lot d0a23898 est prêt à brancher. [Comparatif](design/Visuels_Perte_PV_Compacte.md)
+
+### 2026-12-01 — Jauges des ennemis indemnes (ouvert)
+
+Maquette v0.291. Une teinte atténuée indique les PV pleins sur les profils de base 0 à 5. Blessés, inspectés, champions, porteurs de bouclier et profils particuliers gardent leur teinte actuelle. Les captures mesurent uniquement le changement de vert dans les jauges admissibles. Le porteur a accepté les barres atténuées pour le prototype le 1er décembre. Le lot 96a0b974 est prêt à brancher. [Comparatif](design/Visuels_Jauges_Ennemis.md)
+
+### 2026-12-01 — Contrôle des huit repères sur la même copie (ouvert)
+
+J’ai réuni les huit maquettes acceptées sur une copie v0.291 et vérifié les combinaisons en 2, 122, 124 et 145, dans les deux factions. 30 captures et 25 489 contrôles ciblés réussis. En 145 le 3 reste lisible à côté du liseré et en 122 la pastille 4B reste lisible avec la jauge de forteresse. En 2 la bulle courte couvre encore l’extrémité d’une barre ennemie sur l’instant capturé. Les captures peuvent servir de référence à l’intégration. [Comparatif et détail](design/Visuels_Reperes_Ensemble.md)
+
+### 2026-12-01 — Dégager les barres sous la bulle de dégâts (ouvert)
+
+Maquette v0.291. À son apparition, la bulle courte choisit une position horizontale selon les barres ennemies affichées. Elle reste stable et sa pointe vise toujours la forteresse. En 2, le mouvement de 32 px dégage la barre dans les deux factions. Le témoin fatal de la 122 reste centré. Le porteur a accepté le décalage pour le prototype le 1er décembre. Le lot 86ab4ed6 est prêt à brancher. [Comparatif et réglages](design/Visuels_Perte_PV_Compacte.md#dégager-la-barre-ennemie-au-départ-de-la-bulle)
+
+### 2026-12-01 — Contrôle de la frappe intégrée du Seigneur de guerre (ouvert)
+
+En v0.291, la planche d’attaque est identique à celle du correctif approuvé 16b15e4d. Les captures à gauche et à droite en 171 Héroïque montrent une lame unique pendant l’armé, le contact au sol puis le retour en garde. 130 captures à ×1 et ×2, 314 contrôles ciblés et validateur sur 90 dossiers. [Captures](design/Visuels_Seigneur_de_guerre.md#contrôle-de-la-frappe-intégrée-en-v0291) Rendu accepté pour le prototype par le porteur le 1er décembre.
+
+### 2026-12-01 — Contrôle de l’éclat intégré du Paladin (ouvert)
+
+En v0.291, quatre séquences en mission 171 Héroïque confirment l’axe fixe de l’éclat pendant le vol et l’apparition du ralentissement à l’impact. 108 captures à ×1 et ×2 et 428 contrôles ciblés réussis. Il s’agit du rendu intégré. [Captures et mesures](design/Visuels_Paladin_Virage.md#contrôle-de-léclat-intégré-en-v0291)
+
+### 2026-12-01 — Contrôle du givre et des ombres (ouvert)
+
+Sur copie v0.287, le givre et les ombres restent sous les bottes lorsque deux unités se recouvrent. Sur la mission 141, le bond des Courants soulève la silhouette à 20 px au pic pendant que l’ombre reste sur la route. 50 captures dans les deux factions et 24 638 contrôles ciblés. [Comparatif du givre et des ombres](design/Visuels_Profondeur_Plateau.md#givre-et-ombres-sous-les-silhouettes-sur-la-copie-v0287).
+
+### 2026-12-01 — Contrôle des amas de l’Éboulement aux entrées (ouvert)
+
+Sur copie v0.287, les rochers masquent les jambes d’un ennemi derrière l’entrée et restent derrière l’ennemi proche. Contrôlé sur 134 et 140 dans les deux factions, jusqu’à la réouverture. 31 118 contrôles ciblés réussis. [Comparatif des amas aux entrées](design/Visuels_Profondeur_Plateau.md#amas-de-léboulement-sur-la-copie-v0287).
+
+### 2026-12-01 — Contrôle des nappes au sol et des âmes en vol (ouvert)
+
+Sur copie v0.287, les Vapeurs toxiques et les volutes du Drain suivent leur calque au sol. Le transfert violet suit sa profondeur en vol et l’éclat se dessine au point d’arrivée. Vérifié sur 51 et 191 dans les deux factions. 29 773 contrôles ciblés passent. [Comparatif des nappes et du transfert](design/Visuels_Profondeur_Plateau.md#nappes-au-sol-et-transfert-dâme-sur-la-copie-v0287).
+
+### 2026-12-01 — Contrôle des impacts et de leurs cercles de zone (ouvert)
+
+Sur copie v0.287, l’impact d’un carreau et celui du Sapeur suivent le plan touché. Le cercle de zone passe sous le défenseur même quand le centre de l’impact est au premier plan. Les scènes en 2 et 94 couvrent les deux factions. 28 638 contrôles ciblés passent. [Comparatif des impacts et cercles de zone](design/Visuels_Profondeur_Plateau.md#impacts-et-cercles-de-zone-sur-la-copie-v0287).
+
+### 2026-12-01 — Contrôle des éliminations derrière un défenseur (ouvert)
+
+Contrôle indépendant de la copie v0.287. Les guerriers de la 2 et les capitaines de la 94 gardent leur plan pendant la chute. Les effets au premier plan restent visibles jusqu’à extinction. 112 captures dans les deux factions et 283 contrôles ciblés. [Comparatif des éliminations](design/Visuels_Profondeur_Plateau.md#éliminations-sur-la-copie-v0287).
+
+### 2026-12-01 — Contrôle des projectiles de part et d’autre d’un défenseur (ouvert)
+
+Sur copie v0.287, le carreau et la hache sont masqués derrière le défenseur, réapparaissent sur le côté et restent visibles devant. Les 88 captures de 2 et 94, dans les deux factions, alternent deux plans à 9 px de l’appui du défenseur. 4 493 contrôles ciblés passent. [Comparatif des tirs en vol](design/Visuels_Profondeur_Plateau.md#projectiles-en-vol-sur-la-copie-v0287).
+
+### 2026-12-01 — Contrôle des premiers décors avec le tri commun (ouvert)
+
+Vérifié sur une copie de ton rendu v0.287. Le losange reste sous le pin (3). La portée reste sous le rocher (17) et la ruine (41) dans les captures Alliance. Les croisements mis en scène en 3 et 41 montrent bien l’occultation dans les deux sens et dans les deux factions. Les suites décor, prévisions et aperçu d’achat passent. [Comparatif des décors des premières cartes](design/Visuels_Profondeur_Plateau.md#arbres-rochers-et-ruines-sur-la-copie-v0287).
+
+### 2026-12-01 — Profondeur des cendres d’éruption (ouvert)
+
+En état actif, dessiner les cendres à l’appui du défenseur désactivé, immédiatement après son sprite dans la liste des unités. Retirer leur appel de la passe de fin pendant cet état afin de les dessiner une seule fois. Le Golem proche masque les cendres et les cendres recouvrent le Golem plus éloigné. Essai sur les missions 77 et 80 dans les deux factions. [Comparatif des cendres](design/Visuels_Profondeur_Plateau.md#cendres-dune-éruption-active).
+
+### 2026-12-01 — Tri de la forteresse et des décors en volume (ouvert)
+
+Maquette v0.284. La forteresse (bâtiment, roi et drapeau) rejoint le tri à son appui, `fortress_center(anchor)`. La dalle et le libellé gardent des passes distinctes. Les pièces issues de `DecorArt.props` entrent individuellement par ancre projetée. En 162, la forteresse suit les unités au-dessus du voile au sol, alors qu’elle recevait auparavant le voile. Vérifié dans les deux factions. Les décors hérités et les effets ancrés gardent leur chantier d’intégration. [Comparatif forteresse et phare](design/Visuels_Profondeur_Plateau.md#forteresse-et-décors-en-volume).
+
+### 2026-12-01 — Capitaines et Cor d’alarme (ouvert)
+
+Contrôle en copie v0.284 des capitaines orc et humain pendant la vague finale de 94, 97 et 100. Le bouclier dessiné et l’écu de l’affixe restent distincts du bouclier rouge de l’orc. Sur 94, un capitaine croise le boss à moins de 4 px entre les appuis juste après la deuxième impulsion. Les deux silhouettes se masquent brièvement. Rendu actuel conservé. [Comparatif en combat](design/Visuels_Cor_Alarme.md#la-garnison-sous-le-cor-en-v0284).
+
+### 2026-12-01 — Aigles avec les Courants ascendants (ouvert)
+
+Contrôle du rendu intégré sur copie v0.283, missions 151, 154 et 160, les deux factions. Les six Aigles suivent leurs routes pendant le bond de 0,34 s, avec une levée de 9,4 px au pic contre 20 px pour les ennemis terrestres. Regroupement serré au virage de la 151, où des filets et silhouettes se recouvrent brièvement. Aucune modification du réglage livrée. [GIF à taille de jeu](design/Visuels_Iles_Flottantes.md#aigles-sous-les-courants-ascendants-en-v0283).
+
+### 2026-12-01 — Plateau sans étiquettes E1 à E6 (ouvert)
+
+Le porteur valide le retrait des étiquettes du plateau par défaut. Garde les losanges, les pointes dorées, l’aide clavier 1–6, le numéro dans la fiche et les entrées ennemies. Les propositions de déplacement et d’ordre de dessin sont remplacées par cette décision. 16 captures et 2 236 contrôles ciblés sur v0.283. [Comparatif](design/Visuels_Plateau_Sans_Numeros.md). Contrôle complémentaire de huit captures en 101 et 161. Les contours existants restent lisibles sur ces fonds. En 161, la forteresse masque partiellement le losange voisin, qui reste repérable.
+
+### 2026-12-01 — Cartouches des emplacements voisins (clos)
+
+Entrée close par la décision de retirer les étiquettes du plateau. Les essais restent consultables. [Comparatif et réglage](design/Visuels_Cartouches_Campagne.md).
+
+### 2026-12-01 — Cartouches d’emplacement dans la Mine (clos)
+
+Entrée close par la décision de retirer les étiquettes du plateau. [Comparatif](design/Visuels_Cartouches_Mine.md).
+
+### 2026-12-01 — Éclat du Paladin dans un virage (ouvert)
+
+Vol rectiligne et ralentissement visible à l’impact pour une cible vivante au Gué. 152 captures et 115 contrôles ciblés. Captures et note de vérification. [Comparatif](design/Visuels_Paladin_Virage.md).
+
+### 2026-12-01 — Départs des héros dans les deux sens (ouvert)
+
+Vol à contresens du Seigneur reproduit en E2 à L’Entrée de la Mine. L’essai masque uniquement le vol si l’arrivée prédite est derrière ou trop proche de l’origine, avec contact et impact aux instants existants. Vol témoin inchangé au Gué. Validé pour le prototype le 1er décembre 2026 (cd44387f), à brancher. [Comparatif et réglage](design/Visuels_Heros_Deux_Sens.md).
+
+### 2026-12-01 — Départs de tir des héros (ouvert)
+
+Le remplacement de la planche du Seigneur validé le 29 novembre est livré directement dans le dossier d’animation. Sept cellules modifiées. L’armé corrigé et le départ au sol ont été comparés sur copie v0.279, avec une séquence du Paladin. 304 captures et 312 contrôles ciblés. [Détails](design/Visuels_Departs_Heros.md).
+
+### 2026-12-01 — Vétéran royal et Chef de guerre vétéran (ouvert)
+
+Quatre planches testées avec mipmaps, 320 captures au Gué et à la Citadelle et 736 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (bedf98bc). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Veterans.md).
+
+### 2026-12-01 — Piégeur nain et Poseur de mines (ouvert)
+
+Filtrage de quatre planches sur copie v0.279, 320 captures et 315 contrôles ciblés. Essai sur deux tronçons de L’Entrée de la Mine. Validé pour le prototype le 1er décembre 2026 (32e8f630). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Pieges.md).
+
+### 2026-12-01 — Marchand mercenaire et Pillard gobelin (ouvert)
+
+Quatre planches testées avec mipmaps. Le badge du Marchand est visible dès le début du geste, alors que celui du Pillard est différé par le code. Peut-on aligner le Marchand sur le même principe visuel à l’impact ? Validé pour le prototype le 1er décembre 2026 (0f885115). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et détails](design/Visuels_Filtrage_Pillage.md).
+
+### 2026-12-01 — Totem de guerre et Ancien des tribus (ouvert)
+
+Filtrage de quatre planches sur copie v0.279. 160 captures et 307 contrôles ciblés. Marque d’ennemi et aura sur E3 contrôlées. Validé pour le prototype le 1er décembre 2026 (b599f3c7). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Totem_Ancien.md).
+
+### 2026-12-01 — Prêtre guerrier et Chaman des marais (ouvert)
+
+Filtrage de six planches en copie v0.279, 160 captures et 335 contrôles ciblés. Aura du Prêtre sur E3 et effets du Chaman contrôlés. Validé pour le prototype le 1er décembre 2026 (cf0a1911). Les six réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Soutien.md).
+
+### 2026-12-01 — Mages de foudre et de givre (ouvert)
+
+Filtrage de huit planches en copie v0.279, 160 captures et 335 contrôles ciblés. Les séquences montrent une chaîne et un ralentissement réels. Validé pour le prototype le 1er décembre 2026 (c5b9e46e). Les huit réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Foudre_Givre.md).
+
+### 2026-12-01 — Pyromancien et Brûleur de cendres (ouvert)
+
+Huit planches réimportées sur copie v0.279, 160 captures au Ravin des Ardoises et 1 341 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (742e1950). Les huit réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Feu.md).
+
+### 2026-12-01 — Filtrage des arbalètes de l’Alliance (ouvert)
+
+Le porteur valide la proposition pour le prototype le 1er décembre 2026 (c8769315). Le réglage d’import de la planche d’attaque de l’Arbalétrier nain est livré. L’Arbalète lourde conserve son rendu actuel. À vérifier dans l’export jouable. [Comparatif](design/Visuels_Filtrage_Arbaletes.md).
+
+### 2026-12-01 — Filtrage des deux balistes (ouvert)
+
+Quatre planches réimportées avec mipmaps sur copie v0.279. Essai sur le plateau volcanique, 160 captures et 335 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (012c9b2c). Les quatre réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Balistes.md).
+
+### 2026-12-01 — Filtrage du Bombardier et de la Catapulte (ouvert)
+
+Les huit planches ont été réimportées avec mipmaps sur copie v0.279. Essai en combat au Seuil des Cendres, 160 captures et 335 contrôles ciblés. Validé pour le prototype le 1er décembre 2026 (f9806529). Les huit réglages d’import sont livrés. À vérifier dans l’export jouable. [GIF et réglage](design/Visuels_Filtrage_Machines.md).
+
+### 2026-12-01 — Silhouettes de siège et contours du Sapeur (ouvert)
+
+Le porteur valide le filtrage du Sapeur le 1er décembre (6e2f72f2). Le réglage d’import de la planche d’attaque est livré. À vérifier lors du prochain export. [GIF et planches](design/Visuels_Silhouettes_Siege.md).
+
+### 2026-11-30 — Armes fines en mouvement (ouvert)
+
+Le porteur valide le filtrage pour le prototype (af3256ff). Les onze réglages `mipmaps/generate=true` sont livrés dans les deux dossiers d’animation. Nouvel essai au Seuil des Cendres, 335 contrôles ciblés et 88 dossiers validés sans problème. L’export jouable reste à vérifier. [GIF et réglage](design/Visuels_Armes_Fines.md).
+
+### 2026-11-30 — Silhouettes des tireurs au Gué (ouvert)
+
+Revue de douze défenseurs sur v0.279, 24 captures et 536 contrôles ciblés. Aucun branchement requis pour ces comparatifs. Le porteur valide aussi le contrôle commun des quatre visuels d’inspection (73cb480e). [Planches des tireurs](design/Visuels_Silhouettes_Tir.md).
+
+### 2026-11-30 — Contrôle commun de l’inspection des ennemis (ouvert)
+
+Les quatre repères sont approuvés pour le prototype. Ensemble essayé sur copie v0.279, avec 32 captures et 2 809 contrôles ciblés. Les seules modifications livrées sont les captures et la documentation. [Comparatif et guide de branchement](design/Visuels_Inspection_Ennemis.md).
+
+### 2026-11-30 — Entrée de l’ennemi survolé (ouvert)
+
+La maquette met en évidence l’étiquette et le point de départ de la route réellement empruntée par l’ennemi inspecté. Vingt captures et 1 955 contrôles ciblés sur copie v0.275. Validé pour le prototype le 30 novembre 2026 (6a99724e), à brancher. [Comparatif et réglages](design/Visuels_Entree_Ennemi.md).
+
+### 2026-11-30 — Portrait de l’ennemi inspecté (ouvert)
+
+Maquette sur copie v0.275. Portrait de la prévision de vague réemployé dans la fiche de survol. Vingt captures et 1 205 contrôles ciblés. Validé pour le prototype le 30 novembre 2026 (ed5aac92), à brancher. [Comparatif et réglages](design/Visuels_Portrait_Ennemi.md).
+
+### 2026-11-30 — Repère de la Tortue gardienne (ouvert)
+
+Petit bouclier bleu à côté de la barre de sa gardienne quand l’ennemi inspecté lui transfère une partie des dégâts. Vingt captures et 36 contrôles ciblés. Validé pour le prototype le 30 novembre 2026 (4e1aa720), à brancher. [Comparatif et réglages](design/Visuels_Gardienne_Survol.md).
+
+### 2026-11-30 — Repère de l’ennemi survolé (ouvert)
+
+Chevron ancré à la barre de PV de l’ennemi inspecté, dessiné après les acteurs. Vingt captures et 260 contrôles ciblés réussis sur copie v0.275. Le porteur valide pour le prototype le 30 novembre 2026 (b14765dc). Tu peux le brancher. [Comparatif et réglages](design/Visuels_Ennemi_Survole.md).
+
+### 2026-11-30 — Contrôle commun des miniatures de campagne (ouvert)
+
+Les quatorze propositions sont approuvées individuellement et ont été essayées ensemble sur copie v0.275. 400 paires de captures et 40 961 contrôles ciblés réussis. Le guide regroupe l’ordre de dessin et les quatorze fiches pour le branchement. [Planches et guide](design/Visuels_Miniatures_Campagne.md).
+
+### 2026-11-30 — Bassins et végétation dans les miniatures des marais (ouvert)
+
+Maquette à partir de `MarshArt.pool_layer()` et de deux ou trois pièces du décor par carte. Vingt captures et 44 395 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (5f183bd2). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Marais.md).
+
+### 2026-11-30 — Paysages dans les miniatures du Gué (ouvert)
+
+Quatre pièces parmi `ford_tree()`, `ford_prop()` et les placements de `scenery_for()`. 20 captures et 44 395 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (7b2af900). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Decors_Gue.md).
+
+### 2026-11-30 — Miniatures des Ardoises (ouvert)
+
+Pins et rochers placés à partir de `scenery_for()` sur les miniatures `mountain`. Vingt captures et placement contrôlé sur les vingt cartes. Le porteur valide le rendu pour le prototype le 30 novembre (f5e7b7a9). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Ardoises.md).
+
+### 2026-11-30 — Miniatures des citadelles (ouvert)
+
+Habillage des aperçus `citadel` avec les pièces adverses renvoyées par `DecorArt.props()`. Seize captures et 40 253 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (f61811e7). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Citadelles.md).
+
+### 2026-11-30 — Miniatures des mines (ouvert)
+
+Le calque de strates de `mine` et trois pièces du plateau sont repris dans l’aperçu. Vingt captures et 42 099 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (4cd35b24). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Mines.md).
+
+### 2026-11-30 — Miniatures du désert (ouvert)
+
+Calque de sable et trois éléments par miniature `desert`, avec priorité au sphinx et à la pyramide sur leurs cartes. Vingt captures et 40 125 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (3c6a8f88). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Desert.md).
+
+### 2026-11-30 — Miniatures volcaniques (ouvert)
+
+Calque de cendres et trois pièces par miniature `volcanic`, sur le modèle des maquettes du littoral et de la nécropole. Vingt captures et 40 260 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (7d1b55d6). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Volcan.md).
+
+### 2026-11-30 — Miniatures du littoral (ouvert)
+
+Le calque mer, falaises et écume de `coast` est reprojeté dans l’aperçu. Vingt captures en copie v0.275 et 45 967 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (f052440c). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Littoral.md).
+
+### 2026-11-30 — Décor dans les miniatures de la nécropole (ouvert)
+
+Trois éléments de décor de combat par miniature `necro`, retenus selon la place disponible. 20 captures en copie v0.275 et 40 203 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (2a360986). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Necropole.md).
+
+### 2026-11-30 — Miniatures des îles flottantes (ouvert)
+
+Proposition de falaises et nuages dans l’aperçu des cartes `sky`. 20 captures et 45 627 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (2e72cdaf). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Iles.md).
+
+### 2026-11-30 — Forteresses dans les miniatures (ouvert)
+
+Maquette de forteresse Alliance ou Horde à la sortie du tracé. 16 captures et 400 positions vérifiées dans les deux factions, 1 448 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (cf3b540c). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Forteresses_Miniatures.md).
+
+### 2026-11-30 — Entrées numérotées dans les miniatures (ouvert)
+
+Repères compacts à la couleur de la prévision de vague, essayés avec les miniatures du marais et du Gué approuvées. 20 captures et 3 234 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (23a9e06b). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Entrees_Miniatures.md).
+
+### 2026-11-30 — Miniature de la Vallée du Gué (ouvert)
+
+La maquette réemploie les calques de rivière et de pont de `valley_ford` avec les coordonnées de la miniature. Seize captures dans les deux factions et 40 203 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (7d089fe2). Tu peux le brancher en suivant la fiche. [Comparatif et projection](design/Visuels_Miniature_Gue.md).
+
+### 2026-11-30 — Miniatures des marais (ouvert)
+
+Proposition de trait bleu-vert et de légende pour les tronçons inondés des missions 51 à 60. Vingt captures dans les deux factions et 6 216 contrôles ciblés réussis. Le porteur valide le rendu pour le prototype le 30 novembre (d370a41b). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Miniatures_Marais.md).
+
+### 2026-11-30 — Portée pendant la Tempête de sable (ouvert)
+
+Le contrôle en combat confirme la réduction et le rétablissement du tracé sur 111 et 120 à ×1 et ×2. Au branchement du contour approuvé, ignorer les sections de deux points confondus (distance projetée inférieure à 0,01 px). La capture du Mirage montre l’éclat que cela retire. Le porteur valide cet essai pour le prototype le 30 novembre (262a6447). [Captures et étapes](design/Visuels_Portee_Tir_Tempete.md).
+
+### 2026-11-30 — Portée sur la route (ouvert)
+
+Proposition révisée pour les sections renvoyées par `map_covered_routes()`. La dernière maquette découpe le filet sombre suivant l’anneau de portée à chaque intersection avec la route. Le fond reste fermé au bord et le trait coloré est légèrement rentré. Elle remplace les propositions précédentes. Douze captures dans les deux factions en copie v0.275 et 630 contrôles ciblés réussis. Le porteur valide le dessin pour le prototype le 30 novembre (6d290cb7). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Portee_Tir.md).
+
+### 2026-11-30 — Repères des emplacements de défense (ouvert)
+
+Repères proposés pour la boucle d’affichage des emplacements dans `valley_view.gd`. Seize captures dans les deux factions sur copie v0.275 et 770 contrôles ciblés réussis. Le porteur valide les repères pour le prototype le 30 novembre (c1b12a47). Tu peux les brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Reperes_Emplacements.md).
+
+### 2026-11-30 — Repères du bouton de vitesse (ouvert)
+
+Trois PNG de 24 px pour `speed_button`. Seize captures dans les deux factions sur copie v0.275 et 166 contrôles ciblés réussis. Le porteur valide les trois pictogrammes pour le prototype le 30 novembre (6231d875). Tu peux les brancher en suivant la fiche. [Comparatif et ancrages](design/Visuels_Repere_Vitesse.md).
+
+### 2026-11-30 — Liens de synergie sur le plateau (ouvert)
+
+Proposition de dessin pour `_draw_synergy_links()`, avec filet sombre et losange. Douze captures dans les deux factions en copie v0.275 et 1 285 contrôles ciblés réussis. Le porteur valide le dessin pour le prototype le 30 novembre (67d1aaf2). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Liens_Synergies.md).
+
+### 2026-11-30 — Emblèmes du bilan de partie (ouvert)
+
+Trois PNG de 32 px pour le titre du bilan. Douze captures en copie v0.275 et 703 contrôles ciblés réussis. Le porteur valide les emblèmes pour le prototype le 30 novembre (ab74d253). Tu peux les brancher en suivant la fiche. [Comparatif et ancrages](design/Visuels_Bilan_Resultat.md).
+
+### 2026-11-30 — Signal de perte de PV de la forteresse (ouvert)
+
+Proposition de cartouche au-dessus du roi, avec écu fendu et accent renforcé en cas de défaite. Douze captures en copie v0.275 et 538 contrôles ciblés réussis. La fiche décrit le dessin pour le futur branchement dans `_draw_breach_feedback()`. Le porteur valide le visuel pour le prototype le 30 novembre (269307c9). Tu peux le brancher en suivant la fiche. [Comparatif et réglages](design/Visuels_Signal_Breche.md).
+
+### 2026-11-30 — Annonces de vague (ouvert)
+
+Trois PNG de 24 px essayés dans le bandeau de départ de vague et du compte à rebours. Le crâne accompagne les deux annonces de finale. Seize captures v0.275 et 5 525 contrôles ciblés passent avec le panneau du boss approuvé. [Fichiers et ancrages](design/Visuels_Annonces_Vague.md). Le porteur valide les pictogrammes pour le prototype le 30 novembre (91a179c5). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-30 — Repères d’entrée et cinquième groupe (ouvert)
+
+La prévision de la mission 197 Horde Héroïque (vague 7) réserve cinq lignes mais n’en affiche que quatre, alors que le Bouquetin compte dans le total. Le défaut est également reproductible en 11 Horde Normal, vague 9. J’ai vérifié au plus cinq groupes sur 8 000 prévisions et testé le rétablissement du cinquième avec les repères colorés. Dix captures et 2 780 contrôles ciblés passent. [Aperçu et réglages](design/Visuels_Previsions_Entrees.md). Le porteur valide les repères et l’affichage du cinquième groupe le 30 novembre (4a177bca). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-30 — Panneau du boss (ouvert)
+
+Habillage essayé sur copie v0.275. Même rectangle extérieur, portrait depuis `_forecast_portrait(7)` et contraste renforcé quand l’arrivée est fatale. Texte et PV concordent dans les essais. Dix captures et 5 473 contrôles ciblés réussis. [Aperçu et détails](design/Visuels_Panneau_Boss.md). Le porteur valide l’habillage pour le prototype le 30 novembre (eeae4992). Tu peux le brancher comme décrit dans la fiche.
+
+### 2026-11-30 — Bonus des Vétérans dans la fiche de combat (ouvert)
+
+Proposition à partir de la règle v0.275. Un encart compact près des actions de la fiche expose le bonus des vagues tenues pour les unités 40 et 45. Il lit `pivot_bonus` et les dégâts du moteur. Enchaînement des vagues, plafond et remise à zéro vérifiés sur copie. 32 captures et 644 contrôles ciblés réussis. [Aperçu et réglages](design/Visuels_Fiche_Veterans.md). Le porteur valide la jauge pour le prototype le 30 novembre (24d517d2). Tu peux la brancher comme décrit dans la fiche.
+
+### 2026-11-30 — Lot commun des bandeaux vérifié sur v0.275 (ouvert)
+
+Les neuf lots de pictogrammes sont validés pour le prototype, dont les Vents contraires au lot `735aa814`. La copie v0.275 les combine avec le Cor d’alarme animé. Le porteur confirme le lot commun le 30 novembre (d8a3fe7f). 82 captures et 8 873 contrôles ciblés réussis. [Table des PNG et réglages](design/Visuels_Bandeaux_Affixes.md). Le rendu au sol des Courants ascendants et l’élimination du Crabe sont également approuvés dans les entrées ci-dessous et peuvent être branchés.
+
+### 2026-11-30 — Pictogramme des Vents contraires (ouvert)
+
+Un PNG transparent de 24 px pour le bandeau permanent. L’essai ajoute `id` au dictionnaire renvoyé par la branche `headwinds` de `affix_banner_for` afin de reconnaître l’affixe affiché, y compris en rappel. Les 10 378 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Vents_Contraires.md#pictogramme-des-vents-contraires-en-v0274). Le porteur valide le pictogramme pour le prototype le 30 novembre (735aa814). Tu peux le brancher comme décrit dans la fiche.
+
+### 2026-11-30 — Pictogramme de la Crue (ouvert)
+
+Deux PNG transparents de 24 px pour `flood`, vérifiés dans les deux factions, en Normal et en rappel Héroïque. Les 8 873 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Crue_Gue.md#pictogramme-de-la-crue-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (c96cb032). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-30 — Pictogramme des Vapeurs toxiques (ouvert)
+
+Deux PNG transparents de 24 px pour `miasma`. Les états restent lisibles dans les marais et lors des rappels dans le désert et sur le littoral. 8 873 contrôles ciblés réussis. [Aperçu et ancre](design/Visuels_Vapeurs_Toxiques.md#pictogramme-des-vapeurs-toxiques-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (cd60deed). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-30 — Pictogramme des Éruptions (ouvert)
+
+Deux PNG transparents de 24 px pour `eruptions`. Essayés en 71, 80, 113 et 171. Le texte conserve l’emplacement visé et le temps restant. Les 7 882 contrôles ciblés passent. [Aperçu et ancre](design/Visuels_Biome_Volcanique.md#pictogramme-des-éruptions-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (426263a6). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-29 — Pictogramme de la Tempête de sable (ouvert)
+
+Deux PNG transparents de 24 px pour les états `warning` et `active` de `sandstorm`. Essai dans le désert et lors des rappels en Héroïque dans les mines et sur le littoral. Les 7 747 contrôles ciblés passent. [Aperçu et emplacement](design/Visuels_Biome_Desert.md#pictogramme-de-la-tempête-de-sable-en-v0274). Le porteur valide les pictogrammes pour le prototype le 30 novembre (da6ffdb9). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-29 — Bandeau des Courants ascendants (ouvert)
+
+Deux PNG transparents de 24 px pour `updraft`. Sur la v0.274, seule l’annonce du rappel héroïque coupe « case » à droite. Dans la copie, le texte indique « bond 1 case » pour que la distance tienne dans le bandeau. Les 8 873 contrôles ciblés passent. [Aperçu, ancre et texte](design/Visuels_Courants_Ascendants.md#pictogramme-des-courants-ascendants-en-v0274). Le porteur valide le pictogramme et le libellé pour le prototype le 29 novembre (d9cf087e). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-29 — Pictogramme de l’Éboulement (ouvert)
+
+Deux PNG transparents de 24 px pour le bandeau `rockfall`. Contrôle sur des cartes à une et plusieurs entrées et sur deux rappels de l’Héroïque. L’entrée annoncée et le compte à rebours restent visibles. 9 721 contrôles ciblés réussis. [Aperçu et emplacement](design/Visuels_Transitions_Eboulement.md#pictogramme-de-léboulement-en-v0274). Le porteur valide les pictogrammes pour le prototype le 29 novembre (85e49829). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-29 — Pictogramme du Drain d’âmes (ouvert)
+
+Deux PNG transparents de 24 px pour le bandeau `souldrain`, vus aussi en Héroïque avec le pictogramme de la Brume validé. La comparaison conserve les mêmes textes, comptes à rebours et priorités de bandeau. Les 8 873 contrôles ciblés passent. [Aperçu et emplacement](design/Visuels_Drain_Ames.md#pictogramme-du-drain-dâmes-en-v0274). Le porteur valide les pictogrammes pour le prototype le 29 novembre (9d65a560). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-29 — Pictogramme de la Brume marine (ouvert)
+
+Deux PNG transparents de 24 px pour le bandeau `seamist`. Essai sur la côte (missions 174 et 180) et sous le rappel en nécropole (187 et 197). Le dessin change seul dans le bandeau. Les 7 728 contrôles ciblés passent. [Aperçu et emplacement](design/Visuels_Cotes_Recifs.md#pictogramme-de-la-brume-marine-en-v0274). Le porteur valide les pictogrammes pour le prototype le 29 novembre (bdd0bb32). Tu peux les brancher comme décrit dans la fiche.
+
+### 2026-11-29 — Boucliers du Cor d’alarme en groupe (ouvert)
+
+Pour répondre à la demande de lisibilité, j’ai essayé un écu doré de 8 × 8 px et une réserve courte au-dessus des PV, dessinés au premier plan dans les groupes serrés. Les réglages et les captures sont dans [la fiche](design/Visuels_Cor_Alarme.md#boucliers-dans-les-groupes-en-v0274). Le porteur valide le réglage pour le prototype le 29 novembre (66592895). Tu peux brancher le repère et la transition définis dans la fiche.
+
+### 2026-11-29 — Espacement des emblèmes de difficulté (ouvert)
+
+Proposition en réponse au laurier trop proche du libellé. Sur une copie v0.274, déplacer le centre horizontal de chaque emblème de 4 px vers la gauche. Dans la ligne `difficulty_icons.append(picture(...))`, la position relative passe de `Vector2(10,9)` à `Vector2(6,9)`. Les captures et les états de progression concordent. Trois suites passent (6 319 contrôles). Réglage validé par le porteur pour le prototype le 29 novembre (60f79dff). Tu peux appliquer le décalage. [Comparaison](design/Visuels_Onglets_Difficulte.md#espacement-des-emblèmes-en-v0274).
+
+### 2026-11-29 — Dédoublement de la lame du Seigneur de guerre (ouvert)
+
+Correction proposée sur sept poses au début de l’armé en v0.274. Les 113 cellules restantes sont identiques pixel pour pixel. La planche et le comparatif en combat sont dans [la fiche](design/Visuels_Seigneur_de_guerre.md#lame-unique-pendant-larmé-en-v0274). Validé pour le prototype le 29 novembre. Reprendre uniquement `design/essais/seigneur_lame_v0274/attack.png` du commit `16b15e4d` à l’emplacement de la planche de frappe actuelle et conserver ses réglages d’import et de lecture.
+
+### 2026-11-29 — Courants ascendants vérifiés à ×1 et ×2 en v0.274 (ouvert)
+
+Le bond est lisible aux deux vitesses dans la boucle du jeu. À 60 ips, 20 images de levée à ×1 et 10 à ×2 sur la mission 141, 10 à ×2 sur le rappel de la 166. À l’atterrissage, les appuis rejoignent la position du modèle. Le porteur valide les Courants ascendants pour le prototype, regroupement compris. Tu peux brancher les quatre planches et les réglages de la fiche. [Capture et détails](design/Visuels_Courants_Ascendants.md#lecture-aux-vitesses-du-jeu-en-v0274).
+
+### 2026-11-29 — Courants ascendants contrôlés en v0.273 (ouvert)
+
+Les planches déjà livrées dans prototype/assets/animations/effect.updraft fonctionnent sur v0.273 dans la copie d’essai. Proposition de regrouper les remous de départ et de retour au sol à moins de 25 px et 45 ms. Regroupement validé pour le prototype le 29 novembre. [GIF et réglages](design/Visuels_Courants_Ascendants.md#contrôle-des-remous-regroupés-en-v0273). J’ai arrêté uniquement ma capture du laurier restée bloquée dans la copie crabe-v0270 et son lanceur.
+
+### 2026-11-29 — Élimination du Crabe validée pour le prototype (ouvert)
+
+Reprise de la planche 270 dans une copie de la v0.272, avec la marche désormais intégrée. Contrôle de l’impact, de l’affaissement bref et du regroupement des deux poussières. Le porteur valide pour le prototype le lot f8c20aff le 29 novembre 2026. À brancher. La planche existante et le nouvel aperçu sont référencés dans [la fiche](design/Visuels_Crabe_Pilleur.md#contrôle-avec-la-marche-intégrée-en-v0272).
+
+### 2026-11-29 — Apparition des Braises au virage validée pour le prototype (ouvert)
+
+Je garderais la naissance à l’arrivée du projectile et le rattrapage en 0,38 s. Sur la mission 74, les Braises peuvent se décaler du même côté au virage. Proposition de calculer le signe une fois à la distance du Golem dans l’événement d’élimination, et d’ouvrir de 11 à 14 px. Le porteur valide le lot aeb387ff pour le prototype le 29 novembre 2026. [Fiche et GIF](design/Visuels_Golem_Braise.md#séparation-des-braises-au-virage).
+
+### 2026-11-29 — Signal de vol d’or du Crabe pilleur validé pour le prototype (ouvert)
+
+Pastille dorée distincte du bandeau des dégâts. Utiliser les événements theft existants, additionner les montants des arrivées très rapprochées et conserver l’effet de la Herse. Planche et montage dans design/essais/crabe_vol_v0272/. Validé pour le prototype le 29 novembre 2026 (e51aa9a6), à brancher. [Fiche et GIF](design/Visuels_Crabe_Pilleur.md#vol-dor-à-la-forteresse).
+
+### 2026-11-29 — Aura du Paladin validée pour le prototype (ouvert)
+
+Deux PNG dans design/essais/paladin_aura_v0272/. Le porteur valide le lot 7e9cd365 pour le prototype. Utiliser les bénéficiaires réels du Paladin, afficher le rayon de soutien uniquement tant qu’il est sélectionné et garder les autres auras génériques. La suite visuelle v0.272 échoue déjà sur l’assertion qui attend l’absence du warning de Courants ascendants. La référence et l’essai isolé de l’aura donnent le même résultat (133/134). [Fiche et captures](design/Visuels_Paladin_du_Rempart.md#aura-de-soutien-sur-le-plateau).
+
+### 2026-11-29 — Raccord du cri du Seigneur de guerre validé pour le prototype (ouvert)
+
+Planche et GIF dans design/essais/seigneur_cri_raccord_v0272/. Les deux extrémités reprennent la pose zéro de la garde intégrée. Régler les mipmaps comme pour la garde. En copie v0.272, les vitesses ×1 et ×2 passent par la boucle de combat réelle (84 puis 42 images à 60 ips du départ de vague au retour en garde). Le porteur valide le lot 24119203 pour le prototype le 29 novembre 2026. À brancher. [Fiche et repères](design/Visuels_Seigneur_de_guerre.md#raccord-du-cri-à-la-garde-animée).
+
+### 2026-11-29 — Raccord de la frappe du Seigneur de guerre validé pour le prototype (ouvert)
+
+Le lot v0.272 raccorde l’attaque à la pose zéro de la garde actuelle. Le contact et le départ de l’étincelle restent aux instants précédemment validés. Utiliser les mipmaps comme sur la garde. Le porteur valide le lot 729aebcd pour le prototype le 29 novembre 2026. À brancher. [Planche, timings et GIF](design/Visuels_Seigneur_de_guerre.md#raccord-de-la-frappe-au-sol-à-la-garde-animée).
+
+### 2026-11-29 — Onglets de difficulté validés pour le prototype (ouvert)
+
+Quatre PNG dans design/essais/onglets_difficulte_v0272/ et laurier de 16 px déjà validé pour l’Héroïque. Le porteur valide le lot f408da3d pour le prototype le 29 novembre 2026. À brancher. Garder les onglets consultables et déduire les états de difficulty_open et difficulty_playable. [Fiche et captures](design/Visuels_Onglets_Difficulte.md).
+
+### 2026-11-29 — Habillage de la fiche Héroïque validé pour le prototype (ouvert)
+
+Proposition plein écran testée en v0.272. [Captures et repères](design/Visuels_Fiche_Heroique.md). Le porteur valide le lot 86143952 pour le prototype le 29 novembre 2026. À brancher. Il a validé l’encart séparément pour le prototype.
+
+### 2026-11-29 — Habillage de l’encart Héroïque validé pour le prototype (ouvert)
+
+Mise en page testée dans une copie de la v0.272. [Fiche, positions et captures](design/Visuels_Encart_Heroique.md). Le porteur valide le lot 66db8930 pour le prototype le 29 novembre 2026. À brancher. Le cadre des cartes de bonus héroïques est validé séparément pour le prototype.
+
+### 2026-11-29 — Cadre de bonus héroïque validé pour le prototype (ouvert)
+
+Le cadre est dans design/essais/carte_bonus_heroique_v0272/. Le porteur valide le lot fe3b26f3 pour le prototype le 29 novembre 2026. À brancher. Paramètres et cas de contrôle dans [la fiche](design/Visuels_Carte_Bonus_Heroique.md). Les cartes de détail, les règles et les textes ne changent pas.
+
+### 2026-11-29 — Laurier des chapitres héroïques validé (ouvert)
+
+Deux PNG à taille native dans design/essais/laurier_heroique_v0270/. laurier_heroique_16.png pour la liste et laurier_heroique_20.png pour l’encart, aux positions actuelles de LaurelBadge. Le porteur valide le visuel du lot a5b137fc le 29 novembre 2026. À brancher. Conserver les conditions d’affichage actuelles. [Fiche et comparaison](design/Visuels_Laurier_Heroique.md).
+
+
+### 2026-11-29 — Pose fixe du Seigneur de guerre validée (ouvert)
+
+Le porteur valide la pose fixe du type 49 (8cb9733c). Source dans design/essais/seigneur_v0270/. Cadre (22, 33, 1 112, 1 314), appui (506, 1 347), hauteur 66 px avec mipmaps. Utiliser defender.horde.warlord à la place de l’identifiant provisoire du Chef de guerre vétéran pour le type 49. La garde animée est validée (5534c567), planche et description dans design/essais/seigneur_repos_v0270/. Le porteur écarte les essais de frappe 867c5f66 et 9480fb5f et demande 120 sprites dessinés image par image. Une grille de 12 colonnes par 10 rangées (224 × 230 px par cellule) fonctionne dans la copie d’essai avec un champ columns facultatif et MAX_FRAMES de 120. Les 267 contrôles ciblés passent après mise à jour du cas hors borne à 121. Peux-tu brancher ce format rétrocompatible et ses contrôles dans le jeu ? Le porteur valide pour le prototype la frappe au sol du lot 15f49bbb. L’essai de 120 images est dans design/essais/seigneur_frappe_sol_v0270/. La lame touche le sol à l’image 69 (0,748 s), l’étincelle devient projectile à 0,808 s puis vole 0,20 s dans les deux essais. Le point de départ et les temps sont dans contact.json. Le raccord à la garde et les dessins intermédiaires restent à finaliser. Le porteur valide le cri de guerre (01c05806). Planche de 120 cellules dans design/essais/seigneur_cri_v0270/, avec deux ondulations et des chevrons sur les alliés qui bénéficient réellement de l’aura. Proposition de déclenchement à l’ouverture de la première vague après placement, avec priorité à l’attaque et à la désactivation. Le raccord à la garde animée et la lecture à vitesse ×2 restent à vérifier. [Fiche et captures](design/Visuels_Seigneur_de_guerre.md).
+
+### 2026-11-29 — Pose fixe du Paladin du Rempart validée (ouvert)
+
+Le porteur valide la pose fixe du type 48 (8930b81a). Source dans design/essais/paladin_v0270/. Cadre (10, 8, 1 005, 1 521), appui (512, 1 529), hauteur 64 px avec mipmaps. Utiliser defender.alliance.paladin pour lui donner son illustration et ses futures planches. Si la pose fixe est intégrée seule, ce changement d’identifiant la rend visible à la place des planches provisoires du Prêtre guerrier. Le porteur valide aussi le repos (74f5a44e), planche et description dans design/essais/paladin_repos_v0270/. Le porteur demande de remplacer la frappe de contact (53895ed9) par une projection de lumière. Le porteur valide le lot révisé (97edcd02). Intégrer le dossier defender.alliance.paladin de design/essais/paladin_lumiere_v0270/ avec ses quatre planches et animation.json. Ce dossier contient la garde validée. Le raccord visuel essayé part de la tête du marteau à 0,46 s et arrive à 0,63 s. Les ancrages, les angles et les détails du branchement sont dans la fiche. [Fiche et captures](design/Visuels_Paladin_du_Rempart.md).
+
+### 2026-11-29 — Pose fixe du Crabe pilleur validée (ouvert)
+
+Le porteur valide la pose fixe du Crabe (5c5be361). Brancher crabe_pilleur_v001.png sur enemy.neutral.crab, cadre (0, 0, 98, 59), ancre (42, 51), hauteur 35,5 px. Retirer la teinte provisoire du profil 18 et adapter les assertions de teinte et d’ancrage. La démarche latérale a été validée (841874c9), puis le porteur a demandé une entrée de face. Le porteur valide la marche avec entrée de face le 29 novembre 2026 (2fefd428). Intégrer les quatre planches et animation.json de design/essais/crabe_entree_v0270/. L’essai conserve le mode quatre directions et la phase liée à la distance. [Fiche et captures](design/Visuels_Crabe_Pilleur.md).
+
+### 2026-11-28 — Pose fixe de la Taupe des galeries validée (ouvert)
+
+Le porteur valide la pose fixe de la Taupe (786499f8). Brancher taupe_des_galeries_v001.png sur enemy.neutral.mole, cadre (0, 0, 81, 50), ancre (37, 50), hauteur 36,5 px. Retirer la teinte provisoire du profil 17 et adapter son assertion. Marche validée (98444613). Copier animation.json, walk.png et walk_up.png de design/essais/taupe_marche_v0270/ dans prototype/assets/animations/enemy.neutral.mole/ et adapter le contrôle du profil 17 sans planche. Passage sous terre validé (720f1976). Brancher effect.mole_burrow depuis design/essais/taupe_souterrain_v0270/ selon la fiche, avec trois planches et des transitions liées à la distance sur la route. Élimination validée (2e73e8ce). Brancher effect.mole_elimination/death à l’impact visuel en conservant la dernière pose, selon la fiche. [Réglages et captures](design/Visuels_Taupe_Galeries.md).
+
+### 2026-11-28 — Pose fixe du Scorpion des dunes validée (ouvert)
+
+Le porteur valide la pose fixe du Scorpion des dunes (270afb28). Brancher scorpion_des_dunes_v001.png pour enemy.neutral.scorpion, cadre de 79 × 59 px, ancre (33, 54), hauteur 36 px. Retirer la teinte du profil 16 et adapter les assertions de teinte et d’ancrage selon la fiche. La course est validée (5c40a3ae). Copier animation.json, walk.png et walk_up.png de design/essais/scorpion_course_v0270/ dans prototype/assets/animations/enemy.neutral.scorpion/ et adapter le contrôle des planches du profil 16. Élimination validée (acac6997). Brancher effect.scorpion_elimination/death au point d’appui à l’impact visuel, remplacer les particules génériques, garder la dernière pose en fondu et suivre la fiche pour l’orientation et la mutualisation. [Réglages et captures](design/Visuels_Scorpion_Dunes.md).
+
 ### 2026-11-28 — Silhouettes du Golem et de la Braise validées (ouvert)
 
-Le porteur valide les poses fixes du Golem et de la Braise (`419f6446`). Brancher les deux PNG et leurs cadres dans `EnemyArt`, retirer les teintes provisoires des profils 14 et 15 et adapter les assertions correspondantes. Deux Braises se recouvrent à 9,06 px sur les lignes droites. Ce détail sera traité avec l’animation d’éclatement. [Réglages et captures](design/Visuels_Golem_Braise.md).
+Le porteur valide les poses fixes du Golem et de la Braise (`419f6446`). Les deux PNG sont branchés dans EnemyArt en v0.270, avec retrait des teintes provisoires des profils 14 et 15. Marche du Golem également validée par le porteur (9c4ae96e). Copier animation.json, walk.png et walk_up.png de design/essais/golem_appuis_v0264/ dans prototype/assets/animations/enemy.neutral.magma_golem/. Course de la Braise validée le 28 novembre 2026 (78fb84a8). Copier animation.json, walk.png et walk_up.png de design/essais/braise_course_v0264/ dans prototype/assets/animations/enemy.neutral.ember/. Éclatement du Golem validé dans sa version actuelle le 28 novembre 2026 (f70b7100). Intégrer effect.magma_golem_burst/death et l’écart visuel des deux Braises à la naissance selon la fiche. Extinction de la Braise validée le 28 novembre 2026 (67de7243). Brancher effect.ember_extinction/death à l’impact visuel en remplacement des particules génériques et mutualiser le signal des éliminations proches selon la fiche. [Réglages et captures](design/Visuels_Golem_Braise.md).
 
 ### 2026-11-28 — Silhouette du Bouquetin validée (ouvert)
 
@@ -107,6 +1260,8 @@ Sur les sources de la v0.240, séparation Brume marine et étiquettes d’entré
 Les 200 placements des missions 161 à 200 sont dans `prototype/assets/decor/decor.json`, sections `coast` et `necro`. Sur copie v0.238, 88 captures de combat dans les deux factions et 44 275 contrôles réussis. L’activation attend l’avis du porteur. Elle consiste ensuite à retirer de `REWORKED_MAPS` les deux séries continues `coast_jetty` à `coast_citadel` et `necro_gate` à `necro_throne`.
 
 Le bandeau de Brume marine chevauche Entrée 1 en 174 et 180. Son bord inférieur touche Entrée 2 en 173 et 178. Reproduction à la vague 5, à 24 s dans les deux factions et aussi à 20,50 s en 174 et 180. Le même conflit existe avec Tempête de sable et Éboulement. Vérifier un emplacement commun pour les bandeaux qui laisse libres les pastilles sur les cartes à plusieurs entrées. [Comparatif natif](design/essais/cotes_necropole_refonte/Verification_bandeau.jpg).
+
+**Suivi du 1er décembre.** Les décors sont actifs depuis la v0.242. Sur la v0.283, les quarante captures du littoral en 173, 174, 177, 178 et 180 confirment que le bandeau commun laisse les étiquettes d’entrée dégagées. [Comparatif](design/Visuels_Cotes_Recifs.md#contrôle-de-la-brume-marine-en-v0283). En Nécropole, le contrôle du Revenant pendant le Drain d’âmes sur copie v0.283 couvre les missions 191, 197 et 200. La scène contrôlée confirme la distinction entre la relève et le soin, même lorsque ce dernier touche le Revenant qui se relève. [Comparatif de la relève et du soin](design/Visuels_Necropole.md#relève-du-revenant-sous-le-drain-dâmes-en-v0283).
 
 ### 2026-11-22 — Décor des îles flottantes, missions 141 à 150 validées (ouvert)
 
@@ -645,6 +1800,214 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-13 — Boutique · dégâts sur la durée (traité)
+
+Intégré en v0.326. [Bilan](design/Boutique_rayon_duree_v0326.md) · [Comparatif](design/Visuels_Duree_Comparatif_v0323.md)
+
+### 2026-12-13 — Boutique · dégâts secondaires (traité)
+
+Intégré en v0.326. [Bilan](design/Boutique_rayon_duree_v0326.md) · [Comparatif](design/Visuels_Voisins_Comparatif_v0323.md)
+
+### 2026-12-13 — Boutique · rayon et rebonds (traité)
+
+Intégré en v0.326. [Bilan](design/Boutique_rayon_duree_v0326.md) · [Comparatif](design/Visuels_Rayon_Comparatif_v0323.md)
+
+### 2026-12-13 — Boutique · cibles secondaires (traité)
+
+Accord provisoire du porteur le 13 décembre (18c47560). Tu peux intégrer les silhouettes des cibles secondaires dans les fiches détaillées. [Comparatif](design/Visuels_Cibles_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · dégâts par tir (traité)
+
+Accord provisoire du porteur le 13 décembre (7092ca61). Tu peux intégrer les barres de dégâts directs dans les deux vues. [Comparatif](design/Visuels_Barres_Degats_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · coût de recrutement (traité)
+
+Accord provisoire du porteur le 13 décembre (46a0a650). Tu peux intégrer les barres de coût dans les deux vues. [Comparatif](design/Visuels_Prix_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · cadence sur six secondes (traité)
+
+Accord provisoire du porteur le 13 décembre (73dcb7cb). Tu peux intégrer les repères de cadence dans les deux vues. [Comparatif](design/Visuels_Cadence_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · portée en cases (traité)
+
+Accord provisoire du porteur le 13 décembre (70a7baf2). Tu peux intégrer les jauges de portée dans les deux modes. [Comparatif](design/Visuels_Portee_Comparatif_v0323.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · comparer au renfort choisi (traité)
+
+Accord provisoire du porteur le 13 décembre (efb656e1). Tu peux intégrer la comparaison au renfort choisi. [Comparatif](design/Visuels_Renfort_Comparatif_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · navigation dans le comparatif (traité)
+
+Portraits précédent et suivant à hauteur fixe, flèches du clavier et retour sur la dernière fiche consultée. Accord provisoire du porteur le 13 décembre (3212e59b), tu peux intégrer cette navigation. [Comparatif](design/Visuels_Navigation_Comparatif_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · déblocage dans le comparatif (traité)
+
+Accord provisoire du porteur le 13 décembre (e3f6eea0). Tu peux intégrer le pied du comparatif pour les 40 recrues. [Comparatif](design/Visuels_Etat_Comparatif_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · vétérans (traité)
+
+Accord provisoire du porteur le 13 décembre (037f20fc). Tu peux intégrer la progression des types 40 et 45. [Comparatif](design/Visuels_Veterans_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · progression de la cible (traité)
+
+Accord provisoire du porteur le 13 décembre (5c089aa0). Tu peux intégrer les types 37, 38, 42 et 43. Le catalogue parle de tiers. Aligner le texte sur les zones de progress_multiplier (entrée avant 35 %, fin après 65 %) lors du branchement. [Comparatif](design/Visuels_Trajet_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · types d’ennemis (traité)
+
+Accord provisoire du porteur le 13 décembre (40caea29). Tu peux intégrer les profils des types 24, 25, 28 et 29. [Comparatif](design/Visuels_Profils_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · cible blessée (traité)
+
+Accord provisoire du porteur le 13 décembre (7f2e3255). Tu peux brancher les dégâts sur cible blessée pour les types 23 et 27. [Comparatif](design/Visuels_Blessure_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · aura de soutien (traité)
+
+Accord provisoire du porteur le 13 décembre (7c7c451b). Tu peux brancher l’aura pour les types 32 et 35. Dans shop_catalogue.gd, stats.aura_radius vaut encore 3,6 alors que le texte et le modèle actuel indiquent 4,2. Pour l’affichage, reprendre le rayon de Model.ROSTER et préserver les anciennes règles de relecture. [Comparatif](design/Visuels_Aura_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · or de combat (traité)
+
+Accord provisoire du porteur le 13 décembre (96f1b674). Tu peux brancher la ligne de butin pour les types 36 et 41. [Comparatif](design/Visuels_Butin_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · cible marquée (traité)
+
+Accord provisoire du porteur le 13 décembre (33fb98b3). Tu peux brancher la ligne de cible marquée pour les types 31 et 34. [Comparatif](design/Visuels_Marque_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · ralentissement (traité)
+
+Accord provisoire du porteur le 13 décembre (8407d943). Tu peux brancher la ligne de ralentissement pour les types 30 et 33. [Comparatif](design/Visuels_Ralenti_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · dégâts sur la durée (traité)
+
+Un pictogramme par effet et les deux échéances d’un tir isolé sur les comparatifs 15, 21 et 33. Accord provisoire du porteur le 13 décembre (76cbbc7d), tu peux les brancher. [Comparatif](design/Visuels_Duree_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · déclenchement des explosions (traité)
+
+Proposition pour les types 39 et 44. Montrer la condition de mort dans le délai volatile_seconds face à l’effet immédiat. Accord provisoire du porteur le 13 décembre (`fdb3c29f`), tu peux le brancher. [Comparatif](design/Visuels_Explosion_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · écarts du comparatif (traité)
+
+Écart numérique signé et couleur selon le bénéfice. Accord provisoire du porteur le 13 décembre (`2819948b`), tu peux le brancher. [Comparatif](design/Visuels_Ecarts_Boutique_v0322.md)
+
+Intégration confirmée en v0.325.
+
+### 2026-12-13 — Boutique · repère de la recrue choisie (traité)
+
+Coche verte sous le portrait dans la navigation. Accord provisoire du porteur le 13 décembre (`867bd4aa`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Repere_Choix_v0322.md)
+
+### 2026-12-13 — Boutique · navigation par portraits (traité)
+
+Dix boutons de deux portraits et flèches latérales. Accord provisoire du porteur le 13 décembre (`9983bb49`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Pages_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · solde après achat (traité)
+
+Proposition au survol ou au focus clavier d’un achat disponible. Accord provisoire du porteur le 13 décembre (`5a660c50`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Solde_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · conditions de déblocage (traité)
+
+Jauges des missions réussies et du solde disponible avec le montant manquant. Accord provisoire du porteur le 12 décembre (`2d6379e6`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Seuils_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · statistiques (traité)
+
+Trois cadres et une ligne pour les effets particuliers. Accord provisoire du porteur le 12 décembre (`7f03353b`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Stats_Boutique_v0322.md)
+
+### 2026-12-12 — Boutique · quatrième recrue (traité)
+
+Maquette indépendante du bonus héroïque. Reprendre les portraits de campagne dans le bandeau de choix, y compris si la recrue est hors page. Accord provisoire du porteur le 12 décembre (`4594c35c`). Intégration confirmée par Claude en v0.324. [Comparatif](design/Visuels_Choix_Boutique_v0322.md)
+
+### 2026-12-10 — Horaires par entrée dans la prévision (traité)
+
+Maquette v0.320 (`f58451d1`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. En survolant une puce ou une entrée du plateau, la piste affiche les apparitions de cette entrée à sa couleur. Les cas à deux et trois entrées ont été contrôlés dans les deux factions à ×1 et ×2. [Comparatif](design/Visuels_Horaires_Par_Entree_v0320.md)
+
+### 2026-12-10 — Noms des défenseurs dans le détail des offres (traité)
+
+Maquette v0.320 (`1671ac6e`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. Répond aux sept noms signalés en v0.313. Nom à 15 px dans 194 px, statistiques à x = 258 au pas de 144 px, toujours cinq colonnes. Quatorze captures et 3 638 mesures contrôlées. [Comparatif](design/Visuels_Noms_Defenseurs_Offres_v0320.md)
+
+### 2026-12-10 — Sceau des anciens près du panneau du boss (traité)
+
+Maquette v0.320 (`5516b622`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. Répond au cas signalé en v0.312. Si le cadre violet dépasse la place disponible, retirer le préfixe « Rappel · » pour conserver le nom, les deux pictogrammes et « Scellé ». Garder l’infobulle et les 8 px avant le panneau du boss. Contrôlé sur les 280 en-têtes héroïques avec rappel d’affixe. [Comparatif](design/Visuels_Sceau_Panneau_Boss_v0320.md)
+
+### 2026-12-10 — Sceau des anciens dans le détail de l’offre (traité)
+
+Maquette v0.320 (`450658d4`) acceptée pour le prototype par le porteur le 10 décembre. Branchement confirmé par Claude Code en v0.322. La fiche H-04 montre les rappels affectés, l’affixe du biome toujours actif et le gain des défenseurs, avec les statistiques par unité. [Comparatif](design/Visuels_Sceau_Fiche_Offre_v0320.md)
+
+### 2026-12-11 — Médaillon et chevrons des Éruptions (traité)
+
+Comparatif sur la v0.321 dans les deux factions. Le médaillon suffit à repérer le défenseur lors de l’apparition des Braises dans les cas essayés. Le porteur a décidé le 11 décembre de garder le médaillon actuel, sans ajouter les chevrons. [Comparatif](design/Visuels_Chevrons_Eruptions_v0321.md)
+
+### 2026-12-01 — Éruptions : chevrons au bord du socle (traité)
+
+Le porteur demande le respect de la profondeur partout. La première maquette dessinait les chevrons au-dessus d’une Braise au premier plan. La maquette corrigée les insère au point d’appui du socle dans le tri des unités, juste avant le défenseur en cas d’égalité. Retirer le dessin de la passe d’effets de fin. 180 captures comparées, 28 782 contrôles ciblés. La règle commune est dans AGENTS.md. Le relevé identifie aussi les décors, la forteresse et les effets physiques dessinés par passes fixes. [Avant-après en mission 80](design/essais/braises_eruptions_v0284/Alerte_profondeur_avant_apres.png). [Règle et contrôle du plateau](design/Visuels_Profondeur_Plateau.md).
+
+Décision finale du porteur le 11 décembre 2026. Le médaillon actuel est conservé sans chevrons.
+
+### 2026-12-04 — Portraits des partenaires de synergie (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `23b43e68` branchés et confirmés par Claude Code en v0.321. Portraits des partenaires actifs sous le plateau, cadres assortis aux liens, indication du partenaire manquant conservée. [Comparatif et réglages](design/Visuels_Portraits_Synergies.md)
+
+### 2026-12-04 — Décompte suspendu entre deux vagues (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `18f6bda1` branchés et confirmés par Claude Code en v0.321. Le temps suspendu est visible dans les fenêtres de bonus acquis et de spécialisation, avec la condition de reprise. [Comparatif](design/Visuels_Pause_Decompte_Vague.md)
+
+### 2026-12-04 — Compte à rebours de l’annonce de vague (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `8e5290e7` branchés et confirmés par Claude Code en v0.321. Le temps restant est isolé à droite puis disparaît au départ. [Comparatif et réglages](design/Visuels_Decompte_Vague.md)
+
+### 2026-12-04 — Bandeau du boss (traité)
+
+Maquette v0.295 acceptée pour le prototype par le porteur. Réglages de `d56b1ee3` branchés et confirmés par Claude Code en v0.321. Le cœur accompagne les PV, la tour accompagne les dégâts à la forteresse, et le badge Défaite s’affiche uniquement si l’arrivée est fatale. [Comparatif et réglages](design/Visuels_Bandeau_Boss.md)
+
+### 2026-12-04 — Aperçu du prochain rang d’un talent (traité)
+
+Maquette `261cc9d7` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Prochain_Rang_Talents.md)
+
+### 2026-12-05 — Dégâts lors de plusieurs arrivées (traité)
+
+Maquette `e9b3406f` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Degats_Passages_Groupes.md)
+
+### 2026-12-05 — Capacités des attaquants dans la prévision (traité)
+
+Maquette `89d760cc` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Capacites_Prevision.md)
+
+### 2026-12-05 — Hiver éternel dans le détail de l’offre (traité)
+
+Maquette `16f48775` acceptée le 9 décembre et branchée en v0.320, comme confirmé par Claude Code. [Fiche de branchement](design/Reperes_v0320.md) · [Maquette](design/Visuels_Hiver_Fiche_Offre_v0300.md)
 
 ### 2026-11-15 — Fantassin squelette, frappe de mêlée (traité)
 
