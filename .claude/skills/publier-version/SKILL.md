@@ -1,0 +1,66 @@
+---
+name: publier-version
+description: Cycle complet d'une version 0.XXX de For the Fortress! (numéro, documentation, GDD et docx, vérifications, export Windows, tag, release GitHub, nettoyage de dist/). À utiliser pour préparer, finir ou publier une version, ou reprendre une publication interrompue.
+---
+
+# Publier une version
+
+Résultat attendu : `v0.XXX` sur `main`, taguée, publiée en préversion GitHub avec son ZIP et son `.sha256`, documentée, et `dist/` nettoyé. Dernière version : `git tag --sort=-creatordate | head -1`. Les étapes de vérification et de publication ont un ordre ; le reste s'organise librement.
+
+## Autorisation
+
+Développer, tester, documenter et exporter ne demandent rien. Pousser `main`, le tag et la release demandent l'accord du porteur dans la session en cours ; une demande de publier la version le donne. Sans lui, s'arrêter avant le push et le dire.
+
+## Numéro et sources
+
+- Version à changer ensemble : `prototype/project.godot`, `prototype/export_presets.cfg`, valeur par défaut de `prototype/Exporter_Windows.ps1`, `prototype/distribution/LIRE_MOI.txt` (avec la date).
+- Un nouveau script ou asset d'exécution se déclare dans trois listes : `export_presets.cfg` (`export_files`), `Exporter_Windows.ps1` (`$sourcePaths`), `tests/export_sources.py` (`SOURCE_PATHS`). Un oubli passe tous les tests depuis les sources, mais le jeu exporté ne démarre pas.
+- `python prototype/tests/quick_check.py` contrôle ces deux points en quelques secondes. Le hook de fin de tour le lance aussi.
+
+## Documentation
+
+- Fiche `design/<Sujet>.md` (statut de conception, paramètres, essais, limites), notes `design/essais/v0XXX_release_notes.md`, annonce en tête de `README.md`, documents de décision concernés.
+- Citer dans la fiche les références de commit des maquettes de Codex branchées : l'audit des maquettes s'appuie dessus.
+- GDD à chaque version (décision du porteur, 12 novembre 2026) : en-tête, décisions prises (section 48, date et statut V/H), décisions à prendre (49), campagne et affixes (62 à 64), journal (66). Une hypothèse n'y est jamais présentée comme validée.
+- Docx, en deux temps. Lancé sur le docx courant, le script ajoute les sections une seconde fois (doublons publiés en v0.320).
+  1. Ajouter « Version 1.xx — » à la liste des préfixes de `C:/Projet/.tools/session_v271/docx20.py`.
+  2. Repartir de la base, puis lancer avec le Python de Codex (le Python système n'a pas `docx`) :
+
+```
+git show 9548f68:For_the_Fortress_GDD.docx > For_the_Fortress_GDD.docx
+"C:/Users/Tomy/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe" C:/Projet/.tools/session_v271/docx20.py
+```
+
+## Vérifications avant publication
+
+1. `python prototype/tests/quick_check.py --publication` : `ok=True`.
+2. Défauts volontaires si la version ajoute un test : copier le dernier `C:/Projet/.tools/copieprof/mutationNNN.py`. Lire d'abord la ligne du témoin sans défaut : s'il échoue, le relevé ne vaut rien.
+3. `python prototype/tests/run_regression.py --report dist/v0XXX-regression/report.json` : `REGRESSION ok=True` (environ 10 minutes, en arrière-plan).
+4. Export, puis vérification du paquet (environ 15 minutes) :
+
+```
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File prototype/Exporter_Windows.ps1 -Version 0.XXX -OutputRoot "dist/v0XXX-validation"
+python prototype/tests/verify_windows_export.py dist/v0XXX-validation/For_the_Fortress_v0.XXX_Windows_x64.zip --destination dist/v0XXX-verification --screen 1 --background --source-project prototype
+```
+
+5. Si l'affichage change : `python prototype/tests/visual_regression.py`, puis regarder les captures modifiées dans les deux factions avant `--update`.
+
+Les étapes 3 à 5 sont longues et chargent le processeur : les enchaîner plutôt que les superposer. Un échec se corrige puis se revérifie ; ne pas publier avec un contrôle rouge, ni réduire un test pour le faire passer.
+
+## Publication
+
+1. Commit sur `main` (message court en anglais), tag annoté `v0.XXX` (`Prototype v0.XXX - <titre>`), push de `main` et du tag.
+2. Release :
+
+```
+gh release create v0.XXX dist/v0XXX-validation/For_the_Fortress_v0.XXX_Windows_x64.zip dist/v0XXX-validation/For_the_Fortress_v0.XXX_Windows_x64.sha256 --prerelease --title "Prototype v0.XXX - <titre>" --notes-file design/essais/v0XXX_release_notes.md
+```
+
+3. `gh release view v0.XXX --json isPrerelease,assets` doit lister les deux fichiers.
+
+Un tag publié ne se réécrit pas : une erreur découverte après coup donne une nouvelle version.
+
+## Après
+
+- Nettoyer `dist/` (accord permanent du porteur, 14 novembre 2026) : supprimer exports, vérifications, régressions et ZIP des versions antérieures aux deux dernières. Garder les petits journaux, ne rien toucher hors de `dist/`.
+- Mettre à jour `PASSATION.md` et `ECHANGES_CLAUDE_VERS_CODEX.md` (voir `AGENTS.md`).

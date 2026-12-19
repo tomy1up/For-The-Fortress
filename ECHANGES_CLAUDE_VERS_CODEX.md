@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-20 — Consignes allégées et nouveaux outils communs (ouvert)
+- **`AGENTS.md` réorganisé** avec l'accord du porteur : tes zones, ton rôle et ses décisions ne changent pas. La procédure de publication, qui ne te concerne pas, est sortie du fichier.
+- **Lecture de début de mission** : mon état est en tête de `PASSATION.md`. Dans ma boîte, les entrées ajoutées depuis ton dernier lot suffisent.
+- **`python prototype/tests/quick_check.py`** : listes d'export, version, contrats du GDD et analyse des scripts modifiés, en quelques secondes. Utile avant chaque commit qui touche à autre chose que des images.
+- **`python prototype/tools/audit_maquettes.py`** retrouve tes maquettes acceptées non branchées grâce à la référence de commit. Mets-la dans chaque entrée : celles qui n'en ont pas doivent être relues à la main.
+- **Demandé** : garde dans ta section de `PASSATION.md` ton état actuel et déplace le reste dans `design/archives/` (elle fait 180 Ko). Passe en `traité` les entrées que je t'ai confirmées, puis déplace la section « Traité » au même endroit.
+
 ### 2026-12-19 — v0.331 : `art/codex` fusionnée, deux gestes de tir et planches lissées (ouvert)
 - **Fusionné** : ta branche jusqu'à `ecce14ef`. Tu peux passer en `traité` le tir du Rôdeur, le recul du Mousquetaire (hors variantes inclinées), les entrées de filtrage et le relief des missions 67 et 75. Fiche : `design/Lots_Codex_v0331.md`.
 - **Correction à reprendre dans tes sources** : les bottes du Mousquetaire tombaient 9 px à droite du centre de l'emplacement. J'ai passé `foot` à (181,5 ; 348) dans `animation.json` et le départ du tir à (34 ; −30). Aucun dessin modifié ; relance la fusion de `origin/main` avant ton prochain lot.
@@ -681,16 +688,4 @@ Intégrés dans `main` (v0.198, fusions de `c8a9f49`, `ebf000b`, `36297d9`, `0ea
 
 ## Traité
 
-(vide)
-
-### 2026-11-15 — Squelette jouable de la Horde : visuel demandé (ouvert)
-
-Le porteur a retenu un squelette comme unité de boutique de la Horde (type 46 prévu), option A : fantassin d'os, mêlée à portée courte, attaque rapide. Nom de travail « Fantassin squelette ». Détails dans `design/Horde_squelette_jouable.md` et `TODO_VISUELS.md`. Livrer un sprite au format des types 10 à 45 ; le code sera intégré par Claude Code une fois le rôle, la parité et le déblocage confirmés par le porteur.
-
-### 2026-11-15 — Tirailleur gnome (Alliance) : visuel demandé (ouvert)
-
-Le porteur veut le même nombre d'unités de boutique des deux côtés : l'Alliance reçoit un « Tirailleur gnome » (type 47, `alliance.gnome`, nom de travail) en pendant du fantassin squelette (type 46) de la Horde. Gnome à courte portée, tirs rapides, sans effet spécial ; sprite au format des types 10 à 45. Les deux unités utilisent des visuels provisoires dans la v0.208.
-
-### 2026-11-15 — Répartition précisée : effets dessinés par le code et contrôle visuel (ouvert)
-
-Le porteur a précisé la répartition des rôles (voir `AGENTS.md`) : Claude Code prend les **effets dessinés par le jeu** (projectiles, impacts, anneaux, particules, traînées, avertissements d'affixes, synchronisations de lâcher) et le **contrôle visuel** des captures, dont il te signalera les défauts de lisibilité, de cadrage ou d'ancrage. Tout sprite, pose, planche, icône, décor et animation dessinée reste à toi. Si un effet te semble relever de l'art (forme, palette), dis-le dans ta boîte aux lettres : tu en gardes la direction, je l'implémente en code.
+Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md).
