@@ -467,6 +467,9 @@ func _build_page_bar() -> void:
 			var tile := Portraits.Portrait.new(Rect2(2+37*side,3,36,42),false);tile.name = "Portrait%d" % side;button.add_child(tile)
 		page_buttons.append(button)
 	chosen_check = ChosenCheck.new();chosen_check.hide()
+## La coche détachée de tout bouton n'appartient à aucun arbre : la libérer avec la boutique (signalé par Codex le 14 décembre 2026).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and chosen_check != null and is_instance_valid(chosen_check) and chosen_check.get_parent() == null: chosen_check.free()
 func _refresh_page_bar() -> void:
 	var chosen: int = profile.selected_shop_type(faction)
 	var chosen_slot: int = -1

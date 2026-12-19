@@ -6,6 +6,10 @@ extends RefCounted
 ## - pied d'état (e3f6eea0), navigation (3212e59b), comparaison au renfort choisi (efb656e1) ;
 ## - jauges de portée (70a7baf2), de cadence (73dcb7cb), de prix (46a0a650), de dégâts (7092ca61) et silhouettes des cibles (18c47560).
 ## v0.326, d'après l'atelier « duree-comparatif-323 » : rayon et rebonds (93839c34), dégâts par voisin (4bbac051), total de la durée (6e81cacb).
+## v0.327, d'après les ateliers « trajet-comparatif-323 » à « choixfixe-comparatif-324 » : trajet de la cible (f36b3373), exemples chiffrés
+##   de la marque (186ac461), du butin (51496917), de l'aura (d99a4b99) et de la cible blessée (0918c7b8), portraits des ennemis (37822742),
+##   position sur la route (85dace8d), paliers des vétérans (e406cd1f), délai des explosions (c271cf61), rôles (cd4fc758), talents communs
+##   (bd90bea7), déblocage du renfort comparé (c94b8d83), statut des recrues voisines (00907c6e), coche du renfort choisi (e2f96346).
 ## Couleurs, tailles et libellés : habillage de prototype à confirmer.
 
 const Model = preload("res://scripts/valley_model.gd")
@@ -27,6 +31,16 @@ const GATE_TRACK := "345247"
 const DELTA_INKS: Dictionary = {true:["244338","83bda5","daf4cb"],false:["4a312e","d69988","ffcab8"]} # fond, filet, texte
 const RHYTHM_TIP := "Un trait par tir sur 6 s, avec une cible à portée dès le départ."
 const NAV_TIPS := ["Recrue précédente","Recrue suivante"]
+## Pictogramme de rôle des 40 recrues, par type à partir de 6 (cd4fc758).
+const ROLE_TAGS: Array[String] = ["cadence","degats","rebond","explosion","portee","degats","cadence","explosion","prix_recrue","brulure",
+	"portee","degats","cadence","explosion","prix_recrue","brulure","cibles","execution","perce_armure","si_rapides","rebond","execution",
+	"perce_armure","si_rapides","ralentissement","marque","soutien","ralentissement","marque","soutien","butin","si_pres_entree","forteresse",
+	"explosion_mort","xp","butin","si_pres_entree","forteresse","explosion_mort","xp"]
+const ROLE_TITLES: Dictionary = {9:"Explosion à l’impact",39:"Mort de la cible sous 4 s",44:"Mort de la cible sous 4 s",40:"Dégâts croissants par vague",45:"Dégâts croissants par vague"}
+const LOOT_EXAMPLE := 5 # or d'une élimination ordinaire, pour l'exemple du pillage (51496917)
+const TRAVEL_TIP := "Distance parcourue en 3 s par une même cible sensible au ralentissement, sans autre effet. Chaque graduation marque une seconde."
+const ROAD_TIPS := ["Moins de 35 % du trajet parcouru.","De 35 à 65 % du trajet, bornes incluses.","Plus de 65 % du trajet parcouru."]
+const DELAY_TIP := "1 segment = 1 s. Chaque nouveau tir renouvelle le délai."
 
 var shop # ShopScreen ; pas de type pour éviter une dépendance circulaire entre les deux scripts
 var layer: Control # calque de la fiche affichée
@@ -47,6 +61,8 @@ func _init(owner_shop) -> void:
 		var tile := Portraits.Portrait.new(Rect2(36 if side == 0 else 8,6,64,64),false);button.add_child(tile)
 		var arrow: Label = shop.label_at(button,"‹" if side == 0 else "›",Rect2(3 if side == 0 else 73,9,32,55),35)
 		arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER;arrow.add_theme_color_override("font_color",Color("f6dc96"))
+		arrow.name = "Arrow";arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var badge := ShopMarks.Mark.new();badge.name = "Status";button.add_child(badge) # 00907c6e
 		button.name = "Previous" if side == 0 else "Next"
 		nav_buttons.append(button);nav_tiles.append(tile)
 
@@ -94,8 +110,22 @@ func decorate(index: int, card: Dictionary) -> void:
 		nav_buttons[side].visible = active;nav_buttons[side].disabled = not active
 		if active:
 			Portraits.show_unit(nav_tiles[side],shop.all_cards[target].type)
-			nav_buttons[side].tooltip_text = shop.all_cards[target].name
 			nav_buttons[side].accessibility_name = "%s : %s" % [NAV_TIPS[side],shop.all_cards[target].name]
+		_neighbour(side,target,active)
+
+## Statut de la recrue voisine sur son bouton (00907c6e) : renfort choisi, débloquée, améliorée, cadenas ou PO manquantes.
+func _neighbour(side: int, target: int, active: bool) -> void:
+	var button: Button = nav_buttons[side]
+	var tag: String = "";var tip: String = ""
+	if active:
+		var card: Dictionary = shop.all_cards[target]
+		var state: Dictionary = ShopMarks.card_state(shop.profile,shop.faction,card)
+		tag = "choisie_24" if state.chosen else state.status_tag
+		tip = card.name+"\n"+("Renfort choisi" if state.chosen else "Achat possible" if tag.is_empty() else state.status)
+	button.tooltip_text = tip
+	var radius: int = ShopMarks.width_of(tag)/2
+	button.get_node("Status").show_tag(tag,Vector2((19 if side == 0 else 89)-radius,55-radius))
+	button.get_node("Arrow").position.y = -4 if not tag.is_empty() else 9
 
 # ---------------------------------------------------------------- aides de tracé
 func _line(parent: Node, text: String, x: float, y: float, width: float, size: int, ink: String) -> Label:
@@ -169,17 +199,27 @@ func _trigger(card: Dictionary) -> void:
 	var alternative: Dictionary = Model.ROSTER[card.type]
 	if not alternative.has("volatile_seconds"): return
 	var top: float = shop.comparison_rows[4][0].position.y
-	var values: Array = [["Déclenchement","À l’impact","Si la cible meurt dans les %s s" % number(alternative.volatile_seconds)]]
+	var values: Array = [["Déclenchement","À l’impact","Si la cible meurt sous %s s" % number(alternative.volatile_seconds)]]
 	for row in range(4,7):
 		var cells: Array = shop.comparison_rows[row]
 		values.append(["Rayon de l’explosion (cases)" if row == 6 else cells[0].text,cells[1].text,number(alternative.volatile_damage) if row == 4 else cells[2].text])
 		_hide_row(row)
 	_band(Vector2(14,top-4),Vector2(912,32),"213d33")
+	for side in range(2): # c271cf61
+		var symbol := TextureRect.new();symbol.name = "Trigger%d" % side
+		symbol.texture = load("res://assets/ui/icons/"+("explosion_24.png" if side == 0 else "explosion_mort_24.png"))
+		symbol.position = Vector2(324+side*300,top)
+		symbol.tooltip_text = "Explosion immédiate" if side == 0 else "Chaque nouveau tir renouvelle le délai de %s s." % number(alternative.volatile_seconds)
+		layer.add_child(symbol)
+	for second in range(int(alternative.volatile_seconds)):
+		var segment: ColorRect = _rect(layer,Vector2(856+second*15,top+8),Vector2(12,8),"f6d794")
+		segment.name = "Delay%d" % second;segment.mouse_filter = Control.MOUSE_FILTER_STOP;segment.tooltip_text = DELAY_TIP
 	for line in range(4):
 		var y: float = top-3+line*35
 		var icon := ShopMarks.Mark.new();layer.add_child(icon);icon.show_tag(["cadence_16","explosion_16","cibles_16","rayon_16"][line],Vector2(24,y+7))
 		for column in range(3):
-			var label: Label = shop.label_at(layer,values[line][column].replace(" maximum"," max."),Rect2([48,324,624][column],y,261 if column == 0 else 285,30),16)
+			var area := Rect2([48,354,654][column],y,190,30) if line == 0 and column > 0 else Rect2([48,324,624][column],y,261 if column == 0 else 285,30)
+			var label: Label = shop.label_at(layer,values[line][column].replace(" maximum"," max."),area,16)
 			if line == 0: label.add_theme_color_override("font_color",Color("f6d794" if column == 2 else "cfe4d3"))
 
 # ---------------------------------------------------------------- dégâts sur la durée (76cbbc7d)
@@ -230,50 +270,107 @@ func _slow(card: Dictionary) -> void: # 8407d943
 	var alternative: Dictionary = Model.ROSTER[card.type]
 	if not alternative.has("slow_seconds"): return
 	var band: Panel = _effect_band(35.0,42.0,"193739","res://assets/ui/icons/ralentissement_24.png",5)
-	_line(band,"Vitesse de la cible",34,6,260,16,"d0e8e5")
-	_line(band,"Inchangée",310,6,260,16,"bdcfca")
-	_line(band,"−%d %% pendant %s s" % [roundi((1.0-Model.SLOW_FACTOR)*100),number(alternative.slow_seconds)],610,6,285,16,"9ee3ed")
+	_line(band,"Trajet de la cible en %s s" % number(alternative.slow_seconds),34,6,260,16,"d0e8e5")
+	_line(band,"Vitesse normale",310,6,260,16,"bdcfca")
+	_line(band,"Vitesse −%d %%" % roundi((1.0-Model.SLOW_FACTOR)*100),610,6,285,16,"9ee3ed")
+	for side in range(2): # f36b3373
+		var path := Travel.new();path.name = "Travel%d" % side;path.ratio = Model.SLOW_FACTOR if side == 1 else 1.0
+		path.position = Vector2(457+300*side,0);path.size = Vector2(118,35);path.tooltip_text = TRAVEL_TIP;path.mouse_filter = Control.MOUSE_FILTER_PASS
+		band.add_child(path)
+
+## Trajet d'une cible en 3 s, avec une graduation par seconde (f36b3373).
+class Travel extends Control:
+	var ratio: float = 1.0
+	func _draw() -> void:
+		var ink := Color("82e6f4" if ratio < 1.0 else "c3d8ce")
+		var start := Vector2(6,17);var finish := start+Vector2(roundi(105*ratio),0)
+		if ratio < 1.0:
+			draw_dashed_line(finish+Vector2(6,0),start+Vector2(105,0),Color("66898d"),2,4)
+			draw_line(Vector2(111,12),Vector2(111,22),Color("66898d"),2)
+		draw_line(start,finish,ink,2)
+		draw_circle(start,3.5,ink,true,-1,true)
+		for tick in [1,2]:
+			var at: Vector2 = start.lerp(finish,tick/3.0)
+			draw_line(at-Vector2(0,4),at+Vector2(0,4),ink,2)
+		draw_polyline(PackedVector2Array([finish+Vector2(-7,-6),finish,finish+Vector2(-7,6)]),ink,2.5,true)
+
+## Exemple d'un tir direct allié, sans puis avec le bonus (marque 186ac461, aura d99a4b99).
+func _ally_example(band: Panel, ally: int, values: Array, captions: Array, inks: Array, gain_ink: String, tip: String) -> void:
+	for side in range(2):
+		var x: float = 310+side*300
+		var tile := Portraits.Portrait.new(Rect2(x,4,43,40),false);tile.name = "Ally%d" % side;band.add_child(tile);Portraits.show_unit(tile,ally)
+		tile.tooltip_text = Model.ROSTER[ally].name+" · "+tip;tile.mouse_filter = Control.MOUSE_FILTER_PASS
+		_line(band,captions[side],x+53,1,228,15,inks[side])
+		_line(band,number(values[side]),x+53,22,55,16,"fff0df")
+		_impact(band,x+107,30,values[side])
+		if side == 1:
+			var left: int = roundi(values[0]*BAR.x/DAMAGE_SCALE)
+			_rect(band,Vector2(x+107+left,30),Vector2(roundi(values[1]*BAR.x/DAMAGE_SCALE)-left,7),gain_ink)
+
+## Défenseur de base de l'exemple : l'arbalétrier pour l'Alliance (type 1), la hache pour la Horde (type 4).
+static func example_ally(faction: int) -> int: return 1 if faction == 0 else 4
 
 func _mark(card: Dictionary) -> void: # 33fb98b3
 	var alternative: Dictionary = Model.ROSTER[card.type]
 	if not alternative.has("mark_seconds"): return
 	var band: Panel = _effect_band(48.0,56.0,"30283e","res://assets/ui/icons/marque_24.png",12)
-	_line(band,"Cible marquée",34,3,260,16,"f4e3fa")
-	_line(band,"Dégâts des autres défenseurs",34,24,270,14,"d5c6e1")
-	_line(band,"Aucune marque",310,12,260,16,"d0cbd8")
-	_line(band,"+%d %% pendant %s s" % [roundi(alternative.mark_bonus*100),number(alternative.mark_seconds)],610,12,285,16,"edb7ff")
+	_line(band,"Cible marquée",34,2,260,16,"f4e3fa")
+	_line(band,"Exemple · tir direct d’un allié",34,23,270,14,"d5c6e1")
+	var ally: int = example_ally(card.faction);var hit: float = float(Model.ROSTER[ally].damage)
+	_ally_example(band,ally,[hit,hit*(1.0+alternative.mark_bonus)],["Sans marque","+%d %% pendant %s s" % [roundi(alternative.mark_bonus*100),number(alternative.mark_seconds)]],
+		["d0cbd8","edb7ff"],"df98fb","Le bonus ne s’applique pas aux défenseurs qui posent une marque.") # 186ac461
 
 func _loot(card: Dictionary) -> void: # 96f1b674
 	var alternative: Dictionary = Model.ROSTER[card.type]
 	if not alternative.has("loot_seconds"): return
 	var band: Panel = _effect_band(48.0,56.0,"393322","res://assets/ui/icons/butin_24.png",12)
-	_line(band,"Or de combat",34,3,260,16,"ffedc8")
-	_line(band,"Si la cible est éliminée dans les %s s" % number(alternative.loot_seconds),34,24,273,14,"e6d5aa")
-	_line(band,"Gain normal",310,12,260,16,"dfd7c8")
-	_line(band,"+%d %%" % roundi(alternative.loot_bonus*100),610,12,285,16,"ffce65")
+	_line(band,"Or de combat · exemple",34,2,270,16,"ffedc8")
+	_line(band,"Cible éliminée dans les %s s" % number(alternative.loot_seconds),34,23,270,14,"e6d5aa")
+	var looted: int = loot_example(alternative.loot_bonus)
+	for side in range(2): # 51496917
+		var x: float = 310+side*300;var amount: int = LOOT_EXAMPLE if side == 0 else looted
+		_line(band,"Gain normal" if side == 0 else "Pillage  +%d %%" % roundi(alternative.loot_bonus*100),x,1,260,15,"ffce65" if side == 1 else "e6d5aa")
+		_line(band,"%d or" % amount,x,22,55,16,"ffedc8")
+		for coin in range(amount):
+			var piece := TextureRect.new();piece.name = "Coin%d_%d" % [side,coin];piece.texture = preload("res://assets/ui/icons/or_16.png")
+			piece.position = Vector2(x+58+coin*18+(6 if coin >= LOOT_EXAMPLE else 0),26);piece.mouse_filter = Control.MOUSE_FILTER_IGNORE;band.add_child(piece)
+		if side == 1: _rect(band,Vector2(x+150,26),Vector2(2,16),"f9d998")
+
+## Or d'une élimination de l'exemple sous pillage, arrondi comme au combat.
+static func loot_example(bonus: float) -> int: return roundi(LOOT_EXAMPLE*(1.0+bonus))
 
 func _aura(card: Dictionary) -> void: # 7c7c451b
 	var alternative: Dictionary = Model.ROSTER[card.type]
 	if not alternative.has("aura_radius"): return
 	var band: Panel = _effect_band(48.0,56.0,"1b4037","res://assets/ui/icons/soutien_24.png",12)
-	_line(band,"Dégâts des autres défenseurs",34,3,270,16,"daf2ec")
-	_line(band,"Dans un rayon de %s cases" % number(alternative.aura_radius),34,24,273,14,"b4d7cf")
-	_line(band,"Aucun bonus",310,12,260,16,"ceddd5")
-	_line(band,"+%d %%" % roundi(alternative.aura_bonus*100),610,12,285,16,"8ff2c5")
+	_line(band,"Aura · rayon de %s cases" % number(alternative.aura_radius),34,2,270,16,"daf2ec")
+	_line(band,"Exemple · tir direct d’un allié",34,23,270,14,"b4d7cf")
+	var ally: int = example_ally(card.faction);var hit: float = float(Model.ROSTER[ally].damage)
+	_ally_example(band,ally,[hit,hit*(1.0+alternative.aura_bonus)],["Hors de l’aura","Dans l’aura  +%d %%" % roundi(alternative.aura_bonus*100)],
+		["ceddd5","8ff2c5"],"70e5ac","Le porteur ne reçoit pas sa propre aura.") # d99a4b99
 
 # ---------------------------------------------------------------- lignes de dégâts directs supplémentaires
 ## Bandeau d'une variante des dégâts directs : libellé, valeurs des deux unités, barres, multiplicateur et pastille d'écart.
-func _damage_band(top: float, width: float, ink: String, caption: String, caption_width: float, caption_ink: String = "eee9dc") -> Panel:
+func _damage_band(top: float, width: float, ink: String, caption: String, caption_width: float, caption_ink: String = "eee9dc", with_icon: bool = true) -> Panel:
 	var band: Panel = _band(Vector2(14,top),Vector2(width,36),ink)
-	_icon(band,"res://assets/ui/icons/degats_24.png",Vector2(6,6))
-	_line(band,caption,34,6,caption_width,16,caption_ink)
+	if with_icon:
+		_icon(band,"res://assets/ui/icons/degats_24.png",Vector2(6,6))
+		_line(band,caption,34,6,caption_width,16,caption_ink)
+	else: _line(band,caption,10,6,caption_width,16,caption_ink)
 	return band
 
-func _damage_values(band: Panel, base_damage: float, hit: float, note: String, note_ink: String, note_width: float, value_ink: String = "eee9dc") -> void:
+## `gain` : couleur de la part ajoutée par l'effet sur la barre de la recrue, à partir de `initial` (blessure, vétérans).
+func _damage_values(band: Panel, base_damage: float, hit: float, note: String, note_ink: String, note_width: float, value_ink: String = "eee9dc", note_x: float = 502.0, initial: float = -1.0, gain: String = "") -> void:
 	_line(band,number(base_damage),310,6,260,16,value_ink)
 	_impact(band,370,15,base_damage);_impact(band,670,15,hit)
+	if not gain.is_empty():
+		var left: int = roundi(initial*BAR.x/DAMAGE_SCALE)
+		_rect(band,Vector2(670+left,15),Vector2(roundi(hit*BAR.x/DAMAGE_SCALE)-left,7),gain).name = "Gain"
 	_line(band,number(hit),610,6,90,16,"fff0df")
-	if not note.is_empty(): _line(band,note,502,6,note_width,15 if note_width == 90.0 else 14,note_ink)
+	if not note.is_empty(): _line(band,note,note_x,6,note_width,15 if note_width == 90.0 else 14,note_ink)
+
+## Écart d'un multiplicateur en pourcentage signé : « +80 % », « −50 % ».
+static func percent(multiplier: float) -> String: return ("+" if multiplier > 1.0 else "−")+str(roundi(absf(multiplier-1.0)*100))+" %"
 
 func _wound(card: Dictionary) -> void: # 7f2e3255
 	var alternative: Dictionary = Model.ROSTER[card.type]
@@ -283,8 +380,15 @@ func _wound(card: Dictionary) -> void: # 7f2e3255
 	shop.comparison_rows[1][0].text = "Dégâts · cible intacte"
 	var top: float = shop.comparison_rows[2][0].position.y-4
 	_push_rows(2,top,42);_expand(42)
-	var band: Panel = _damage_band(top,912,"402e29","Dégâts · cible déjà blessée",270,"ffe4db")
-	_damage_values(band,base.damage,hit,"(+%d %%)" % roundi(alternative.wounded_bonus*100),"ffbf90",90.0,"f0e5df")
+	var band: Panel = _damage_band(top,912,"402e29","Dégâts · cible blessée",270,"ffe4db")
+	_damage_values(band,base.damage,hit,"(+%d %%)" % roundi(alternative.wounded_bonus*100),"ffcc75",90.0,"f0e5df",516.0,alternative.damage,"ffcc75")
+	for side in range(2): # 0918c7b8
+		var pill: Panel = _band(Vector2(226,shop.comparison_rows[1][0].position.y+1 if side == 0 else top+5),Vector2(88,26),"283d38" if side == 0 else "592e2c")
+		pill.get_theme_stylebox("panel").set_corner_radius_all(5)
+		pill.name = "Health%d" % side;pill.mouse_filter = Control.MOUSE_FILTER_PASS
+		pill.tooltip_text = "Tous les PV." if side == 0 else "Le bonus s’applique dès que la cible a perdu des PV."
+		_icon(pill,"res://assets/ui/icons/"+("pv_16.png" if side == 0 else "si_pv_perdus_16.png"),Vector2(6,5))
+		_line(pill,"100 %" if side == 0 else "< 100 %",26,1,62,14,"d9eddd" if side == 0 else "ffd2bb")
 	var delta: float = snappedf(hit-base.damage,0.01)
 	_delta_box(band,Vector2(792,5),_signed(delta),delta > 0.0)
 
@@ -301,8 +405,13 @@ func _profiles(card: Dictionary) -> void: # 40caea29
 	for line in range(2):
 		var multiplier: float = Model.target_multiplier(alternative,{"type":groups[line][0]})
 		var hit: float = snappedf(alternative.damage*multiplier,0.01)
-		var band: Panel = _damage_band(top+42*line,784,"1b4037" if multiplier > 1.0 else "402e29","Dégâts · "+names[line],270)
-		_damage_values(band,base.damage,hit,"(×"+number(multiplier)+")","8ff2c5" if multiplier > 1.0 else "ffbf90",90.0)
+		var band: Panel = _damage_band(top+42*line,784,"1b4037" if multiplier > 1.0 else "402e29",{"ennemi lourd":"Lourds","petit ennemi":"Petits","ennemi rapide":"Rapides"}[names[line]],84,"eee9dc",false)
+		for index in range(groups[line].size()): # 37822742
+			var kind: int = groups[line][index]
+			var tile := Portraits.Portrait.new(Rect2(93+index*30,3,28,30),false);tile.name = "Enemy%d" % kind;band.add_child(tile)
+			tile.set_picture(Portraits.enemy(kind,card.faction))
+			tile.tooltip_text = Portraits.EnemyCatalogue.for_profile(kind,card.faction).name;tile.mouse_filter = Control.MOUSE_FILTER_PASS
+		_damage_values(band,base.damage,hit,percent(multiplier),"8ff2c5" if multiplier > 1.0 else "ffbf90",90.0,"eee9dc",516.0)
 		_row_delta(top+42*line,hit,base.damage)
 
 func _row_delta(top: float, hit: float, base_damage: float) -> void:
@@ -328,11 +437,16 @@ func _path(card: Dictionary) -> void: # 5c089aa0
 	for stage in range(3):
 		var multiplier: float = multipliers[stage]
 		var hit: float = snappedf(alternative.damage*multiplier,0.01)
-		var band: Panel = _damage_band(top+42*stage,784,"1b4037" if multiplier > 1.0 else "402e29" if multiplier < 1.0 else "19332c","Dégâts · "+["entrée","milieu","fin du trajet"][stage],177)
+		var band: Panel = _damage_band(top+42*stage,784,"1b4037" if multiplier > 1.0 else "402e29" if multiplier < 1.0 else "19332c","Dégâts · "+["entrée","milieu","fin"][stage],137)
 		for segment in range(3):
 			var active: bool = segment == stage
-			_rect(band,Vector2([212,242,268][segment],13 if active else 16),Vector2([28,24,28][segment],10 if active else 4),"f7df99" if active else "66817b")
-		_damage_values(band,base.damage,hit,"(×"+number(multiplier)+")" if multiplier != 1.0 else "","8ff2c5" if multiplier > 1.0 else "ffbf90",90.0)
+			_rect(band,Vector2([164,201,233][segment],26 if active else 27),Vector2([35,30,35][segment],5 if active else 3),"f7df99" if active else "66817b")
+		var walker := Portraits.Portrait.new(Rect2([165,200,234][stage],0,32,26),false);walker.name = "Walker";band.add_child(walker) # 85dace8d
+		walker.set_picture(Portraits.enemy(0,card.faction))
+		var keep := Portraits.Portrait.new(Rect2(271,2,31,31),false);keep.name = "Keep";band.add_child(keep);keep.set_picture(Portraits.fortress(card.faction))
+		var zone := Control.new();zone.name = "Stage";zone.position = Vector2(161,0);zone.size = Vector2(142,36);zone.mouse_filter = Control.MOUSE_FILTER_PASS
+		zone.tooltip_text = ROAD_TIPS[stage];band.add_child(zone)
+		_damage_values(band,base.damage,hit,percent(multiplier) if multiplier != 1.0 else "","8ff2c5" if multiplier > 1.0 else "ffbf90",90.0,"eee9dc",516.0)
 		_row_delta(top+42*stage,hit,base.damage)
 
 ## Bonus de l'unité-pivot après `waves` vagues survécues (`ValleyModel.pivot_bonus`).
@@ -349,8 +463,15 @@ func _veterans(card: Dictionary) -> void: # 037f20fc
 		var bonus: float = pivot_after(alternative,waves)
 		var hit: float = snappedf(alternative.damage*(1.0+bonus),0.01)
 		var band: Panel = _damage_band(top+42*line,784,"1b4037" if waves == 6 else "19332c",names[waves],171)
-		for segment in range(6): _rect(band,Vector2(208+15*segment,13),Vector2(12,10),"f7df99" if segment < waves else "506961")
-		_damage_values(band,base.damage,hit,"+%d %%" % roundi(bonus*100)+(" max." if waves == 6 else " / vague") if waves > 0 else "","8ff2c5",99.0)
+		for stage in range(7): # e406cd1f : un palier par vague survécue, hauteur selon le bonus
+			var stage_bonus: float = pivot_after(alternative,stage)
+			var height: int = roundi(13*(1.0+stage_bonus))
+			var slot := Control.new();slot.name = "Stage%d" % stage;slot.position = Vector2(185+16*stage,1);slot.size = Vector2(16,34);slot.mouse_filter = Control.MOUSE_FILTER_PASS
+			slot.tooltip_text = ("À l’achat" if stage == 0 else "Après 1 vague" if stage == 1 else "Après %d vagues" % stage)+" · "+number(snappedf(alternative.damage*(1.0+stage_bonus),0.01))+" dégâts (+"+str(roundi(100*stage_bonus))+" %)"
+			band.add_child(slot)
+			_rect(slot,Vector2(2,30-height),Vector2(12,height),"f7df99" if stage <= waves else "506961")
+			if stage == waves: _rect(slot,Vector2(2,32),Vector2(12,2),"fff9e4")
+		_damage_values(band,base.damage,hit,"+%d %%" % roundi(bonus*100)+(" max." if waves == 6 else " / vague") if waves > 0 else "","f7df99",99.0,"eee9dc",502.0,alternative.damage,"f7df99" if waves > 0 else "")
 		_row_delta(top+42*line,hit,base.damage)
 
 # ---------------------------------------------------------------- pied d'état (e3f6eea0)
@@ -370,10 +491,11 @@ func _footer(card: Dictionary) -> void:
 	var bank: Dictionary = profile.data.banks[faction]
 	var y: float = shop.comparison_note.position.y
 	var state: Dictionary = ShopMarks.card_state(profile,faction,card)
+	if paired: _offer(card,bank);return
 	if profile.blocked: _part(24,y,ShopMarks.LOCK,state.status,"f5cc8c")
 	elif bank.shop_owned.has(card.id):
 		_part(24,y,"possedee_24","Débloquée définitivement","c5e7cc")
-		if state.chosen: _part(324,y,"choisie_24","Renfort choisi","a7edbf")
+		if state.chosen: _part(682,71,"choisie_24","Renfort choisi","a7edbf") # e2f96346
 		if profile.heroic_upgraded(faction,card.id): _part(624,y,"heroique_16","Amélioration acquise","ebd0ff")
 	else:
 		var wins: int = int(profile.campaign_status(faction).completed)
@@ -385,7 +507,30 @@ func _footer(card: Dictionary) -> void:
 		if profile.shop_error(faction,card.id).is_empty():
 			_part(324,y,"","Achat possible","a7edbf")
 			_part(624,y,"po_16","Après achat · %d PO" % (-missing),"f6ce83")
-	if not paired: _line(layer,shop.comparison_note.text.split("\n")[1],48,y+34,820,15,"e3e1cb")
+	_line(layer,shop.comparison_note.text.split("\n")[1],48,y+34,820,15,"e3e1cb")
+
+## Bandeau de déblocage de la recrue comparée au renfort choisi (c94b8d83).
+func _offer(card: Dictionary, bank: Dictionary) -> void:
+	var profile: RefCounted = shop.profile;var faction: int = shop.faction
+	var band: Panel = _band(Vector2(14,413),Vector2(912,66),"213d33");band.name = "Offer"
+	band.get_theme_stylebox("panel").set_corner_radius_all(6)
+	var tile := Portraits.Portrait.new(Rect2(8,5,56,56),false);band.add_child(tile);Portraits.show_unit(tile,card.type)
+	_line(band,card.name,74,8,232,15,"f3dca7")
+	var keep: Control = layer;layer = band # les parties se posent dans le bandeau
+	if bank.shop_owned.has(card.id):
+		_part(74,34,"possedee_24","Renfort débloqué","c5e7cc")
+		if profile.heroic_upgraded(faction,card.id): _part(318,21,"heroique_16","Amélioration acquise","ebd0ff")
+	else:
+		_part(74,34,"po_16","Déblocage · %d PO" % card.po,"efe4c9")
+		var wins: int = int(profile.campaign_status(faction).completed)
+		var needed: int = int(card.get("unlock_missions",0))
+		var missing: int = int(card.po)-int(bank.resource)
+		if wins < needed: _part(318,17,ShopMarks.LOCK,"%d / %d missions réussies" % [wins,needed],"b4d7d1",wins,needed)
+		else: _part(318,20,"choisie_24","Missions requises réussies" if missing > 0 else "Achat possible","a7edbf")
+		if missing > 0: _part(618,17,"po_16","Il manque %d PO" % missing,"f6ce83",bank.resource,card.po)
+		elif wins < needed: _part(618,20,"po_16","Solde · %d PO" % bank.resource,"f6ce83")
+		else: _part(618,20,"po_16","Après achat · %d PO" % (-missing),"f6ce83")
+	layer = keep
 
 # ---------------------------------------------------------------- comparaison au renfort choisi (efb656e1)
 func _pair_view(card: Dictionary, reference: Dictionary) -> void:
@@ -405,17 +550,37 @@ func _pair_view(card: Dictionary, reference: Dictionary) -> void:
 	_delta_boxes(reference.type,card.type)
 	shop.comparison_panel.size.y = 550;shop.comparison_panel.position.y = 125
 	shop.comparison_note.position.y = 448
-	_line(layer,card.name,24,418,460,15,"f3dca7")
 	shop.comparison_close.position.y = 494
 	_part(382,71,"choisie_24","Renfort choisi","a7edbf")
+	var common: bool = reference.family == card.family # bd90bea7 : un seul portrait relié aux deux colonnes
 	for side in range(2):
 		var entry: Dictionary = [reference,card][side]
 		var x: float = 324+300*side
-		_line(layer,entry.role,x,326,285,14,"f3dca7")
-		var tile := Portraits.Portrait.new(Rect2(x,365,36,38),false);layer.add_child(tile);Portraits.show_unit(tile,entry.family)
-		_line(layer,Model.ROSTER[entry.family].name,x+44,373,244,15,"c7dbd1")
+		_role_chip(entry,x)
+		if common and side == 1: continue
+		var title: String = Model.ROSTER[entry.family].name
+		if common:
+			var width: int = roundi(shop.comparison_headers[1].get_theme_font("font").get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)
+			x = 612-(44+width)/2
+			for column in range(2):
+				var joint := Line2D.new();joint.name = "Joint%d" % column;joint.width = 2;joint.default_color = Color("78ad98")
+				var u: float = 462+300*column
+				joint.points = PackedVector2Array([Vector2(u,356),Vector2(u,384),Vector2(x-10 if column == 0 else x+44+width+10,384)])
+				layer.add_child(joint)
+		var tile := Portraits.Portrait.new(Rect2(x,365,36,38),false);tile.name = "Family%d" % side;layer.add_child(tile);Portraits.show_unit(tile,entry.family)
+		_line(layer,title,x+44,373,244,15,"c7dbd1")
 	_line(layer,"Rôle",24,326,260,16,"eee9dc")
-	_line(layer,"Talents partagés avec",24,373,260,16,"eee9dc")
+	_line(layer,"Talents en commun" if common else "Talents partagés avec",24,373,260,16,"eee9dc")
+
+## Rôle d'un renfort : pictogramme et intitulé dans un bandeau, l'écart à l'unité de base en infobulle (cd4fc758).
+func _role_chip(entry: Dictionary, x: float) -> void:
+	var tag: String = ROLE_TAGS[entry.type-6]
+	var size: int = 16 if tag.begins_with("si_") else 24
+	var band: Panel = _band(Vector2(x-6,320),Vector2(288,36),"213d33");band.name = "Role%d" % entry.type
+	band.get_theme_stylebox("panel").set_corner_radius_all(5);band.mouse_filter = Control.MOUSE_FILTER_STOP
+	band.tooltip_text = "Par rapport à l’unité de base (%s)\n%s" % [Model.ROSTER[entry.family].name,entry.tradeoff]
+	_icon(band,"res://assets/ui/icons/%s_%d.png" % [tag,size],Vector2(18-size/2,18-size/2))
+	_line(band,ROLE_TITLES.get(entry.type,entry.role),36,6,250,14,"f3dca7")
 
 # ---------------------------------------------------------------- jauges des quatre premières lignes
 func _reach(types: Array) -> void: # 70a7baf2

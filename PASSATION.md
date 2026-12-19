@@ -446,6 +446,23 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 19 décembre 2026 — Claude Code (v0.327 commitée ; l'état de sa publication se lit dans les releases GitHub)
+
+**Correction** : ma section v0.326 ci-dessous dit « toutes les maquettes acceptées sont branchées » : c'est faux. Voir l'état ci-dessous.
+
+**v0.327** : 14 maquettes du comparatif de la boutique (« trajet-comparatif-323 » à « choixfixe-comparatif-324 ») et la libération de la coche détachée. Fiche `design/Boutique_exemples_v0327.md`, GDD 1.69 (MAJ-185).
+
+**Contrôles réellement lancés** :
+- régression 210/210, 2 184 789 contrôles ; `test_shop_comparison_v325.gd` 18 093 contrôles ;
+- défauts volontaires 30/30 (`C:/Projet/.tools/copieprof/mutation327.py`) ;
+- ateliers rejoués (`atelier327.py` du scratchpad, variable `ATELIER`) : 90 et 48 images identiques au pixel près ;
+- paquet 1 050 cas, 1 233 contrôles de sources ; visuel 251/0.
+
+**Reste à brancher** :
+- amélioration héroïque avec accord du porteur : `77960339` (gains avant achat), `fb90b233` (aperçu des dégâts), `95b85672` (amélioration dans le comparatif) ;
+- statuts cumulés de la fiche des attaquants `a2018d08` ;
+- dix entrées « Accord de principe pour intégration » de Codex, dont `a82cae22` et `b88defd7` : question posée au porteur, ne rien brancher sans sa réponse.
+
 ## État au 16 décembre 2026 — Claude Code (v0.326 publiée)
 
 v0.326 : trois dernières maquettes acceptées de la boutique, branchées à la demande du porteur du 16 décembre 2026 : rayon et rebonds (`93839c34`), dégâts par voisin (`4bbac051`) et total de la durée (`6e81cacb`). Fiche : `design/Boutique_rayon_duree_v0326.md`.
