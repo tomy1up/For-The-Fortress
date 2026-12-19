@@ -221,3 +221,18 @@ Même découpe que ci-dessus, avec Guerrier_raccords_recul à partir de 152 et G
 [Guerrier seul à ×1 puis ×2 sur deux rangées](essais/infanterie_v0326/Guerrier_reference.mp4). La référence est le personnage de gauche de la comparaison refusée, celui de droite dans Guerrier_raccords. Cette vidéo isole la seconde colonne de Guerrier_raccords. Même ordre des 60 dessins, mêmes défauts de raccord.
 
 Le porteur refuse le changement de modèle et le mouvement calculé par parties du corps de f050beda. L’export en sprites fixes ne suffit pas. Reprendre directement les dessins complets de ae3e6ef6, en préservant le visage, les volumes, la main sur le manche, le tranchant et le modelé des bottes. Pour chaque raccord, comparer les deux poses voisines avec le nouvel intervalle dessiné en entier avant de refaire la boucle. Aucun changement dans le jeu.
+
+## Reprise des quatre raccords sur les dessins d’origine
+
+[Comparatif ×1 et ×2](essais/infanterie_v0326/Guerrier_liaisons.mp4) · [Ralenti](essais/infanterie_v0326/Guerrier_liaisons_lent.mp4) · [Passages](essais/infanterie_v0326/Guerrier_liaisons_poses.png) · [Planche transparente](essais/infanterie_v0326/Guerrier_liaisons_atlas.png)
+
+Ancienne version à gauche, essai à droite. Les sept dessins entiers retenus de la [nouvelle feuille](essais/infanterie_v0326/Guerrier_liaisons_source.png) remplacent des poses dans le cycle d’une seconde. Les appuis et le calage ont été repris, en retirant notamment la seconde extension parasite de la jambe claire après le passage arrière. Aucun pivot, fondu ou découpage de membre. La planche de 60 dessins distincts a dix colonnes de 200 × 200, repère (100,184), échelle 0,283. Aucun dessin ne touche le bord au seuil alpha 100.
+
+Sur les rendus agrandis du haut, le pic absolu moyen entre voisins diminue de 16,48 à 14,55 sur 255, le raccord de boucle de 16,48 à 12,4. À ×2 le pic passe de 16,65 à 14,86. Les moyennes augmentent légèrement (6,51 à 6,59 et 8,84 à 8,97). Le passage 32–33 reste visible. Retour de boucle et deux tours à ×2 vérifiés avant compression, 360 images décodées, ordre des 60 poses vérifié au premier tour. Essai hors jeu.
+
+Même découpe des sources que précédemment. La nouvelle feuille commence à 184, retirer 6 px de plus à droite de la case 193 pour exclure le dessin voisin.
+
+- Cases — 186,187,170,171,172,173,174,175,176,177,178,179,180,181,182,189,190,191,105,106,107,108,109,110,111,112,113,114,115,116,117,193,138,139,140,141,142,143,144,145,146,147,148,149,150,151,156,157,158,159,160,161,162,163,164,165,166,167,184,185.
+- Centres — 155.64,156,186.64,186.64,187,186,186.36,186.36,186,186,187,186,186,185,186,157,157.41,157.41,184.41,183.41,183.41,185.59,184.59,184.59,184,184,183,183,183,183.64,183.64,158,183,184.36,183,183,184,183.41,184,184,185,184,183.64,184,184.64,184.64,178.36,178.36,177.41,177.41,179,178,179,179,180.59,179.59,180,179,156.64,155.64.
+- Bas — 293,295,305,305,305,305,306,306,307,307,307,307,307,307,307,295,295,295,304,304,303,302,301,301,301,300,300,300,300,300,301,294,291,289,289,291,293,294,296,296,296,296,299,299,299,299,291,291,291,291,292,292,293,292,294,294,294,294,294,294.
+- Facteurs — 2.12484,2.10612,1.98862,1.98624,1.98446,1.99013,1.98299,1.98336,1.98446,1.98624,1.98862,1.9915,2.00155,2.00504,2.00861,2.12067,2.11649,2.11952,2.02755,2.02934,2.03743,2.0378,2.04445,2.04334,2.04153,2.05328,2.05035,2.04703,2.04348,2.03985,2.02926,2.11372,2.12602,2.13903,2.13711,2.1204,2.10469,2.09752,2.08369,2.08555,2.08805,2.09107,2.07963,2.08325,2.08696,2.09059,2.06469,2.06764,2.07009,2.07192,2.06582,2.0662,2.05865,2.0647,2.05571,2.05328,2.05035,2.04703,2.11699,2.11323.
