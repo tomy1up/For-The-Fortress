@@ -198,3 +198,20 @@ Après les 56 premières cases, réserver 56–71. Les feuilles Guerrier_60_arri
 - Centres — 191,192,193,194,193,386,359,357,363,385,369,193,189,187,186,184,183,182,183,183,183,183,184,185,185,186,187,188,186,185,185,185,184,184,186,186,185,186,183,185,183,182,184,326,181,179,179,179,178,178,179,180,181,180,181,181,181,181,181,181.
 - Bas — 306,306,305,305,304,617,591,595,584,618,601,303,304,304,303,302,301,301,301,300,300,300,300,300,301,304,291,289,289,291,293,294,296,296,296,296,299,299,289,289,290,290,290,618,306,306,306,306,305,305,305,305,306,305,305,305,307,308,308,308.
 - Facteurs — 2.00155,2.00514,2.01605,2.02061,2.02581,0.96064,0.99829,0.99168,1.00766,0.96362,0.99941,2.01203,2.00841,2.01191,2.02241,2.02593,2.03621,2.03912,2.04153,2.05753,2.05865,2.05903,2.05865,2.05753,2.0486,2.03212,2.14727,2.15951,2.15576,2.13628,2.11717,2.10612,2.08805,2.08555,2.08369,2.08253,2.06738,2.06776,2.0616,2.06344,2.05864,2.06162,2.07228,0.97104,1.96174,1.96515,1.96833,1.97774,1.98008,1.98848,1.98291,1.98993,1.98291,1.98848,1.98673,1.98438,1.97492,1.96515,1.96174,1.95826.
+
+## Raccords de la foulée complète
+
+[Comparatif vidéo](essais/infanterie_v0326/Guerrier_raccords.mp4) · [Planche](essais/infanterie_v0326/Guerrier_raccords.png)
+
+Le porteur apprécie la direction des 60 dessins mais signale des saccades sur la boucle. Essai hors jeu, même mise en page et vitesses que ci-dessus. À gauche, la précédente série de 60. À droite, deux nouvelles feuilles pour les passages de jambes et un calage du dessin entier sur le bandeau et le sol. Les deux séries occupent une seconde chacune à vitesse normale. Aucun membre animé séparément.
+
+Sur le cadrage agrandi de la ligne du haut, l’écart moyen absolu des canaux entre voisins, retour compris, passe de 7,91 à 6,51 sur 255. Le plus grand déplacement horizontal du centre du bandeau passe de 1,49 à 1,18 px. Le maximum global reste pratiquement inchangé (16,47 puis 16,48). Les pics se concentrent aux quatre raccords 60–1, 16–17, 30–31 et 44–45. Reprendre en premier le décollement de la botte arrière et la main sur le manche en fin de cycle. Ne pas considérer la fluidité comme acquise.
+
+Contrôle avant compression avec 60 images distinctes en haut à droite, même rendu à un tour d’intervalle aux deux vitesses. Décodage des 360 images et comparaison de la zone en haut à droite avec la source. Chaque pose du premier tour retrouve son propre dessin comme plus proche voisin. Les appuis sur route restent à tester.
+
+Même découpe que ci-dessus, avec Guerrier_raccords_recul à partir de 152 et Guerrier_raccords_transit à partir de 168.
+
+- Cases — 168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,104,105,106,107,108,109,110,111,112,113,114,115,116,117,137,138,139,140,141,142,143,144,145,146,147,148,149,150,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167.
+- Centres — 186,185,186,186,187,186,187,187,186,186,187,186,186,185,186,186,190,186,185,185,184,183,183,184,184,183,183,183,183,183,182,183,185,183,183,184,185,184,184,185,184,183,184,184,178,178,179,179,179,179,179,179,179,178,179,179,179,178,180,179.
+- Bas — 307,306,305,305,305,305,306,306,307,307,307,307,307,307,307,308,303,304,304,303,302,301,301,301,300,300,300,300,300,301,292,291,289,289,291,293,294,296,296,296,296,299,299,299,292,291,291,291,291,291,291,291,292,292,293,292,294,294,294,294.
+- Facteurs — 1.98127,1.98475,1.98862,1.98624,1.98446,1.99013,1.98299,1.98336,1.98446,1.98624,1.98862,1.9915,2.00155,2.00504,2.00861,2.00526,2.02921,2.02516,2.02755,2.03632,2.03743,2.04483,2.04445,2.04334,2.05571,2.05328,2.05035,2.04703,2.04348,2.03279,2.12484,2.12909,2.14159,2.13903,2.12157,2.10509,2.09712,2.08253,2.08369,2.08555,2.08805,2.07624,2.07963,2.08325,2.04348,2.05416,2.05749,2.06044,2.07009,2.07192,2.07304,2.07343,2.06582,2.0647,2.05571,2.06044,2.05035,2.04703,2.04348,2.03985.
