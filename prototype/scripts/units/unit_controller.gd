@@ -74,10 +74,17 @@ func play_action(action: String, vector := Vector2.ZERO, restart := false) -> bo
 	sprite.offset = Vector2(-size.x * 0.5, -size.y)
 	bar.position = Vector2(-bar.size.x * 0.5, -size.y - bar.size.y - 4)
 	if action == "walk" and sprite.is_playing() and sprite.animation != clip and sprite.animation.begins_with("walk_"):
-		var phase := (sprite.frame + sprite.frame_progress) / library.get_frame_count(sprite.animation)
-		var next_frame := phase * library.get_frame_count(clip)
+		var previous_count := library.get_frame_count(sprite.animation)
+		var next_count := library.get_frame_count(clip)
+		var index := sprite.frame
+		var progress := sprite.frame_progress
+		# Keep the exact pose even when progress is 1.0 at the turn.
+		if previous_count != next_count:
+			var mapped := (index + progress) * next_count / previous_count
+			index = mini(floori(mapped), next_count - 1)
+			progress = mapped - index
 		sprite.play(clip)
-		sprite.set_frame_and_progress(floori(next_frame), fposmod(next_frame, 1.0))
+		sprite.set_frame_and_progress(index, progress)
 		return true
 	if restart:
 		sprite.stop()

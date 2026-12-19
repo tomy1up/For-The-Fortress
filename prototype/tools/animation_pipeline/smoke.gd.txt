@@ -29,6 +29,9 @@ func run() -> void:
 	a.sprite.set_frame_and_progress(2, 0.5)
 	a.play_action("walk", Vector2(1, 1))
 	assert(a.sprite.frame == 2 and is_equal_approx(a.sprite.frame_progress, 0.5))
+	a.sprite.set_frame_and_progress(2, 1.0)
+	a.play_action("walk", Vector2(1, -1))
+	assert(a.sprite.frame == 2 and a.sprite.frame_progress == 1.0)
 	assert(not a.machine.transition(&"Bogus"))
 	a.speed_multiplier = 0
 	await create_timer(0.1).timeout
