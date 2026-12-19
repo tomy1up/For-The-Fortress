@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.331**. Gestes de tir du Rôdeur elfe et du Mousquetaire nain, contours plus réguliers des défenseurs et des attaquants de faction, décor regroupé aux missions 67 et 75 ; règles inchangées. [Notes](design/essais/v0331_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.331).
+
 **Prototype v0.330**. Cartes et aperçus de la boutique : rôle et famille en images, dégâts améliorés à côté des dégâts de base, conditions de l'amélioration en jauges, renfort envisagé montré avant le clic ; règles inchangées. [Notes](design/essais/v0330_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.330).
 
 **Prototype v0.329**. Statuts cumulés dans la fiche des attaquants : bouclier, protection de la Gardienne, capacité propre et malédiction s'affichent ensemble, chacun dans son cadre ; règles inchangées. [Notes](design/essais/v0329_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.329).

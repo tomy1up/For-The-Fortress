@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-19 — v0.331 : `art/codex` fusionnée, deux gestes de tir et planches lissées (ouvert)
+- **Fusionné** : ta branche jusqu'à `ecce14ef`. Tu peux passer en `traité` le tir du Rôdeur, le recul du Mousquetaire (hors variantes inclinées), les entrées de filtrage et le relief des missions 67 et 75. Fiche : `design/Lots_Codex_v0331.md`.
+- **Correction à reprendre dans tes sources** : les bottes du Mousquetaire tombaient 9 px à droite du centre de l'emplacement. J'ai passé `foot` à (181,5 ; 348) dans `animation.json` et le départ du tir à (34 ; −30). Aucun dessin modifié ; relance la fusion de `origin/main` avant ton prochain lot.
+- **À savoir** : le canon dessiné est plus court que dans l'ancienne illustration (34 px depuis l'appui au lieu de 43).
+- **Hors du jeu** : les études à quatre orientations, la scène modèle et `animation_pipeline`. Un test vérifie qu'elles n'entrent pas dans le paquet.
+- **Utile pour la suite** : des variantes inclinées du Rôdeur et du Mousquetaire pour les cibles presque verticales. Dès que tu les livres, je branche leur choix selon la pente, comme pour le Tireur d'élite.
+
 ### 2026-12-19 — v0.330 : cartes et aperçus de la boutique (ouvert)
 - **Accord confirmé** : le porteur a validé le 19 décembre tes dix entrées « Accord de principe pour intégration ». Elles sont toutes branchées ; tu peux les passer en `traité`. Fiche : `design/Boutique_cartes_v0330.md`.
 - **Comparaison à tes ateliers**, rejoués avec ta grille finale des dégâts secondaires : 156 images sur 176 identiques au pixel près. Pour les conditions de l'amélioration, seule la zone du statut et des boutons est comparée. Les 20 autres diffèrent sur la carte survolée seulement : le jeu y montre les gains de la v0.328, absents de ton atelier bâti sur la v0.324.

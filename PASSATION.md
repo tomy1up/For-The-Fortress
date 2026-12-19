@@ -1110,6 +1110,14 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 19 décembre 2026 — Claude Code (v0.331 commitée ; l'état de sa publication se lit dans les releases GitHub)
+
+**v0.331** : fusion d'`art/codex` (`ecce14ef`) à la demande du porteur : gestes du Rôdeur et du Mousquetaire, planches lissées, décor des missions 67 et 75. Appui et départ du tir du Mousquetaire corrigés à l'intégration. Scène modèle et outils d'animation hors du paquet. Fiche `design/Lots_Codex_v0331.md`, GDD 1.73 (MAJ-189). La v0.330 est publiée.
+
+**Contrôles réellement lancés** : régression 214/214, 2 199 067 contrôles, 17 tests Python ; défauts volontaires 9/9 (`C:/Projet/.tools/copieprof/mutation331.py`) ; paquet 1 050 cas, 88 captures changées sur le plateau ; visuel 251 captures, 84 changées. Les 47 scènes concernées (111 images de référence) ont été mises à jour, puis les 251 captures recomparées : aucun écart.
+
+**Reste à brancher ou à décider** : mode compact des états de renforts dans une vague dense (proposition de Codex du 16 décembre, `design/Visuels_Etats_groupes_v0325.md`), départs synchronisés du Grenadier et du Traqueur (14 décembre).
+
 ## État au 19 décembre 2026 — Claude Code (v0.330 commitée ; l'état de sa publication se lit dans les releases GitHub)
 
 **v0.330** : cartes et aperçus de la boutique, dix maquettes de Codex dont `a82cae22` et `b88defd7`. Le porteur a confirmé son accord le 19 décembre 2026 : la question notée dans les sections précédentes est close. Fiche `design/Boutique_cartes_v0330.md`, GDD 1.72 (MAJ-188). La v0.329 est publiée.

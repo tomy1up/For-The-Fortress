@@ -51,7 +51,7 @@ func verify_filtering() -> void:
 	for file in ["attack","idle"]:
 		var settings := ConfigFile.new()
 		settings.load("res://assets/animations/defender.alliance.heavycrossbow/%s.png.import" % file)
-		check(not bool(settings.get_value("params","mipmaps/generate",false)),"L'Arbalète lourde garde son rendu (%s)" % file)
+		check(bool(settings.get_value("params","mipmaps/generate",false)),"L'Arbalète lourde est filtrée depuis la v0.331 (%s)" % file)
 
 func model_for(number: int, faction: int = 0):
 	var definition: Dictionary = Catalogue.definition(number)
