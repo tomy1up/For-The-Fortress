@@ -201,7 +201,7 @@ func verify_data(side: int) -> void:
 	check(Marks.status(m,crab,[],0.0).family == "traits","%d : Crabe champion : ses traits" % side)
 	golem.shield = 5.0
 	var state: Dictionary = Marks.status(m,golem,[],0.5)
-	check(state.family == "shield" and state.cards.map(func(entry: Dictionary) -> String: return entry.text) == ["Bouclier · 5","2 Braises à l’élimination"] and state.cards[1].icon == "","%d : bouclier du Cor sur le Golem : Braises en texte, sans vignette" % side)
+	check(state.family == "shield" and state.cards.map(func(entry: Dictionary) -> String: return entry.text) == ["Bouclier · 5","2 Braises à l’élimination",""] and state.cards[1].icon == "explosion_mort_24" and str(state.cards[2].icon).begins_with("portrait:"),"%d : bouclier du Cor sur le Golem : Braises et vignette dans leurs cadres (v0.329)" % side)
 	ibex.erase("charged");ibex.shield = 5.0
 	state = Marks.status(m,ibex,[],0.5)
 	check(state.family == "shield" and state.cards[1].text == "Charge sous 50 % de vie" and state.tick == 0.5,"%d : bouclier du Cor sur le Bouquetin : seuil gardé" % side)

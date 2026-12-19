@@ -284,7 +284,7 @@ func verify_status_data(side: int) -> void:
 	ordinary.shield = 4.0
 	state = Marks.status(m,ordinary,[],0.4)
 	check(state.family == "shield" and state.cards == [Marks.card("Bouclier · 4","trait:shield",Model.Champions.COLORS.shield,"",false,0.4),Marks.card(Marks.origin(m,ordinary),"",Color("8da799"))],"%d : bouclier du Cor, puis l'origine" % side)
-	check(Marks.status(m,ordinary,[{}],0.4).cards[1] == Marks.card("25 % des dégâts redirigés","",Color("8da799"),"Part des dégâts transférée à la Gardienne tant qu’elle tient."),"%d : bouclier du Cor sur un voisin protégé : la protection, en texte" % side)
+	check(Marks.status(m,ordinary,[{}],0.4).cards[1] == Marks.card("25 % des dégâts redirigés","guard",Color("8da799"),"Part des dégâts transférée à la Gardienne tant qu’elle tient."),"%d : bouclier du Cor sur un voisin protégé : la protection, dans son cadre (v0.329)" % side)
 	lone.shield = 4.0
 	check(Marks.status(m,lone,[],0.4).cards.map(func(entry: Dictionary) -> String: return entry.text) == ["Bouclier · 4","Aucun voisin protégé"],"%d : bouclier du Cor sur la Gardienne" % side)
 	native.shield = 4.0

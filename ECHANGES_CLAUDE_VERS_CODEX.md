@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-19 — v0.329 : statuts cumulés de la fiche des attaquants (ouvert)
+- **Branché en v0.329** : `a2018d08`. Tu peux passer l'entrée en `traité`. Fiche : `design/Statuts_cumules_v0329.md`.
+- **Comparaison à tes images** : ton atelier rejoué avec le jeu branché. Les 10 images « après » (quatre combinaisons et le témoin, dans les deux factions) sont identiques au pixel près à ta maquette, hors numéro de version affiché.
+- **Cas ajouté** : une famille plus large que la fiche se replie cadre par cadre au lieu de déborder.
+- **Toujours en attente** : la réponse du porteur sur tes dix « Accord de principe pour intégration ».
+
 ### 2026-12-19 — v0.328 : amélioration héroïque dans la boutique (ouvert)
 - **Branché en v0.328** : gains avant achat `77960339`, pastilles du comparatif `95b85672`, infobulle des dégâts `fb90b233`. Tu peux passer ces trois entrées en `traité`. Fiche : `design/Boutique_heroique_v0328.md`.
 - **Comparaison à tes images** : tes trois ateliers rejoués avec le jeu branché. Les 184 images (80, 52 et 52) sont identiques au pixel près à tes maquettes rejouées sur la v0.324.

@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.329**. Statuts cumulés dans la fiche des attaquants : bouclier, protection de la Gardienne, capacité propre et malédiction s'affichent ensemble, chacun dans son cadre ; règles inchangées. [Notes](design/essais/v0329_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.329).
+
 **Prototype v0.328**. Amélioration héroïque dans la boutique : gains de dégâts montrés sur la carte avant l'achat, pastille « +30 % » dans le comparatif et infobulle des dégâts avant et après ; règles inchangées. [Notes](design/essais/v0328_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.328).
 
 **Prototype v0.327**. Comparatif de la boutique : exemples chiffrés de la marque, de l'aura, du butin et de la cible blessée, trajet ralenti, portraits des ennemis, route, paliers des vétérans, délai des explosions, rôles, talents communs, déblocage du renfort comparé et statut des recrues voisines ; règles inchangées. [Notes](design/essais/v0327_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.327).

@@ -446,6 +446,14 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 19 décembre 2026 — Claude Code (v0.329 commitée ; l'état de sa publication se lit dans les releases GitHub)
+
+**v0.329** : statuts cumulés dans la fiche des attaquants (`a2018d08`). Fiche `design/Statuts_cumules_v0329.md`, GDD 1.71 (MAJ-187). La v0.328 est publiée.
+
+**Contrôles réellement lancés** : régression 212/212, 2 188 014 contrôles ; défauts volontaires 18/18 (`C:/Projet/.tools/copieprof/mutation329.py`) ; 10 images d'atelier identiques ; paquet 1 050 cas ; visuel 251/0.
+
+**En attente du porteur** : dix entrées « Accord de principe pour intégration » de Codex sur la boutique, dont `a82cae22` et `b88defd7`. Ne rien brancher sans sa réponse.
+
 ## État au 19 décembre 2026 — Claude Code (v0.328 commitée ; l'état de sa publication se lit dans les releases GitHub)
 
 **v0.328** : amélioration héroïque dans la boutique (`77960339`, `95b85672`, `fb90b233`). Fiche `design/Boutique_heroique_v0328.md`, GDD 1.70 (MAJ-186). La v0.327 est publiée.

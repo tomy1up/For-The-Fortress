@@ -3,6 +3,8 @@ extends RefCounted
 ## traits des champions (b3ad0fbd), protection de la Gardienne (b5f5a18b), régénération de Gueule-de-Vase (7055ce9e), relève (3a40a7e1),
 ## bouclier restant (d100ac1f) et effets temporaires (7ae98509). Attaquants des biomes (v0.310, maquettes acceptées le 5 décembre 2026) : Braises du Golem
 ## (28ae5a90), vol d'or du Crabe (dc8f7e35), charge du Bouquetin (76a5b2d8), rafale du Scorpion (b07ccb1c) et enfouissement de la Taupe (56681708).
+## Statuts cumulés (v0.329, maquette a2018d08 acceptée le 11 décembre 2026) : bouclier ou traits, protection, capacité propre et malédiction ensemble,
+## chacun dans le cadre de sa maquette.
 ## Rendu seulement : la fiche lit l'ennemi inspecté sans le modifier.
 const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
@@ -11,6 +13,10 @@ const Portraits = preload("res://scripts/portraits.gd")
 const RIGHT_MARGIN := 10.0 # les cadres se replient à 10 px du bord droit de la fiche
 const TEXT_LINE := 20.0 # effets temporaires sous une ligne de statut écrite
 const BOTTOM := 29.0 # bas de la fiche sous la dernière rangée d'effets
+const GROUP_GAP := 5.0 # statuts cumulés : écart des cadres, pas et hauteur des rangées, bas de la fiche sous la dernière
+const GROUP_PITCH := 28.0
+const GROUP_ROW := 24.0
+const GROUP_BOTTOM := 30.0
 const CURSE_TINT := Color("d3afe4")
 const ORIGIN_TINT := Color("8da799")
 const SLOW_TINT := Color("9ee3ed")
@@ -50,6 +56,7 @@ const CURSE_TIP := "Malédiction active."
 
 ## Statuts de l'ennemi inspecté : famille de la maquette qui s'applique et cadres dans l'ordre. Priorité : bouclier, relève, traits du champion,
 ## protection de la Gardienne, régénération de Gueule-de-Vase, capacité d'un attaquant des biomes. Famille vide : la ligne écrite d'avant reste (origine, malédiction).
+## Plusieurs familles à la fois : `cards` les contient toutes et `groups` donne, dans l'ordre, la famille et le nombre de cadres de chacune.
 ## Bouquetin avant sa charge : `tick` donne la part des PV où la jauge reçoit le trait du seuil.
 static func status(model, enemy: Dictionary, links: Array, shield_ratio: float) -> Dictionary:
 	var id: int = int(enemy.id)
@@ -69,10 +76,6 @@ static func status(model, enemy: Dictionary, links: Array, shield_ratio: float) 
 		cards.append(card(text,"trait:shield",Model.Champions.COLORS.shield,Model.Champions.describe(["shield"]) if champion else "",spent,-1.0 if spent else shield_ratio))
 		for id_trait in traits:
 			if id_trait != "shield": cards.append(trait_card(enemy,id_trait,native))
-		if not champion: # statuts propres de l'ennemi, ou son origine
-			var specials: Array = guard_cards(enemy,links)+drowned_cards(model,enemy)+attacker_cards(model,enemy).filter(func(entry: Dictionary) -> bool: return not str(entry.icon).begins_with("portrait:"))
-			if specials.is_empty() and not native: specials.append(card(origin(model,enemy),"",ORIGIN_TINT))
-			for special in specials: cards.append(card(special.text,"",ORIGIN_TINT,special.tip))
 	elif "revenant" in traits:
 		family = "revival"
 		for id_trait in traits: cards.append(trait_card(enemy,id_trait,native))
@@ -88,8 +91,19 @@ static func status(model, enemy: Dictionary, links: Array, shield_ratio: float) 
 	elif not attacker_cards(model,enemy).is_empty():
 		family = "attacker"
 		cards.append_array(attacker_cards(model,enemy))
-	if not family.is_empty() and cursed: cards.append(card("Maudite" if guard or int(enemy.type) == Model.Attackers.MOLE else "Maudit","curse",CURSE_TINT,CURSE_TIP,false,-1.0,"curse"))
+	var groups: Array = [[family,cards.size()]]
+	if family in ["shield","traits","revival"]: # la protection et la capacité propre gardent leurs cadres à la suite (a2018d08)
+		for own in [["guard",guard_cards(enemy,links)],["drowned",drowned_cards(model,enemy)],["attacker",attacker_cards(model,enemy)]]:
+			if not own[1].is_empty(): groups.append([own[0],own[1].size()]);cards.append_array(own[1])
+	elif family == "guard": # un voisin protégé garde sa capacité
+		for own in [["drowned",drowned_cards(model,enemy)],["attacker",attacker_cards(model,enemy)]]:
+			if not own[1].is_empty(): groups.append([own[0],own[1].size()]);cards.append_array(own[1])
+	if groups.size() == 1 and family == "shield" and not champion and not native: cards.append(card(origin(model,enemy),"",ORIGIN_TINT))
+	if not family.is_empty() and cursed:
+		cards.append(card("Maudite" if guard or int(enemy.type) == Model.Attackers.MOLE else "Maudit","curse",CURSE_TINT,CURSE_TIP,false,-1.0,"curse"))
+		if groups.size() > 1: groups.append(["guard",1])
 	var result: Dictionary = {"family":family,"cards":cards}
+	if groups.size() > 1: result.groups = groups
 	if int(enemy.type) == Model.Attackers.IBEX and not enemy.get("charged",false): result.tick = Model.Attackers.CHARGE_THRESHOLD
 	return result
 
@@ -193,11 +207,15 @@ class Sheet extends Control:
 		var family: String = state.family
 		var height: float = base
 		var effects_at := Vector2(0,TEXT_LINE)
-		if not family.is_empty():
+		if state.has("groups"):
+			var bottom: float = place_groups(state,limit)
+			if not effects.is_empty(): bottom = place("effects",effects,Vector2(0,bottom+GROUP_PITCH),limit)
+			height = position.y+bottom+GROUP_BOTTOM
+		elif not family.is_empty():
 			var last: float = place(family,state.cards,Vector2.ZERO,limit)
 			height += last
 			effects_at = Vector2(0,last+float(FAMILIES[family].pitch))
-		if not effects.is_empty():
+		if not effects.is_empty() and not state.has("groups"):
 			var last_effect: float = place("effects",effects,effects_at,limit)
 			height = maxf(height,position.y+last_effect+BOTTOM)
 		visible = not cards.is_empty()
@@ -212,6 +230,26 @@ class Sheet extends Control:
 			if cursor.x > start.x and cursor.x+item.size.x > limit: cursor = Vector2(start.x,cursor.y+float(FAMILIES[family].pitch))
 			item.position = cursor
 			cursor.x += item.size.x+float(FAMILIES[family].gap)
+		return cursor.y
+
+	## Statuts cumulés (a2018d08) : un groupe passe entier à la rangée suivante quand il ne tient plus ; un groupe plus large que la fiche se replie cadre
+	## par cadre. Les cadres de 22 px sont centrés dans la rangée de 24 px. Rend l'ordonnée de la dernière rangée.
+	func place_groups(state: Dictionary, limit: float) -> float:
+		var cursor := Vector2.ZERO
+		var first: int = 0
+		for group in state.groups:
+			var items: Array[Panel] = []
+			var span: float = -GROUP_GAP
+			for entry in state.cards.slice(first,first+int(group[1])):
+				var item: Panel = status_card(group[0],entry)
+				items.append(item)
+				span += item.size.x+GROUP_GAP
+			first += int(group[1])
+			if cursor.x > 0.0 and cursor.x+span > limit: cursor = Vector2(0,cursor.y+GROUP_PITCH)
+			for item in items:
+				if cursor.x > 0.0 and cursor.x+item.size.x > limit: cursor = Vector2(0,cursor.y+GROUP_PITCH)
+				item.position = cursor+Vector2(0,(GROUP_ROW-item.size.y)*0.5)
+				cursor.x += item.size.x+GROUP_GAP
 		return cursor.y
 
 	## Trait du seuil sur la jauge de vie (maquette 76a5b2d8) : 2 px clairs sur un soutien sombre qui déborde d'un pixel.
