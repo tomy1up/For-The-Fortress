@@ -181,3 +181,20 @@ Montage depuis zéro, découpe intérieure de 3 px pour éviter les bords des au
 - Abscisses — 356,357,354,353,380,350,358,386,369,358,346,357,360,360,364,368,358,354,354,365,369,325,355,352,348,365,357,361,339,358.
 - Bas — 584,591,596,597,617,591,584,618,601,604,583,598,600,600,605,609,602,605,609,605,602,618,610,610,609,603,589,605,605,593.
 - Facteurs uniformes — 1.01288,1.00112,0.99055,0.9848,0.96117,1.00112,1.01288,0.97116,1.0094,1.00177,1.02754,1.01871,1.01378,1.01113,1.00259,0.99063,0.98261,0.97401,0.97005,0.99055,0.9977,0.96935,0.97438,0.97442,0.98183,1.01176,1.02047,1.00347,1.00085,1.00259.
+
+## Soixante dessins par foulée
+
+[Comparaison à 60 images/s](essais/infanterie_v0326/Guerrier_60.mp4) · [Planche des 60 dessins](essais/infanterie_v0326/Guerrier_60.png)
+
+La proposition à 30 dessins a été refusée pour manque de fluidité. En atelier, ancienne série à gauche et nouvelle à droite, sur le même sol à 36 px/s en haut et 72 px/s en bas. Le cycle à droite contient 60 dessins entiers différents en une seconde. En bas, une pose sur deux est visible à 60 Hz. Aucun pivot, mélange ou morphing.
+
+La mesure sur le personnage agrandi, hors sol, donne 30 puis 60 rendus distincts. Entre deux dessins différents, l’écart absolu moyen des canaux passe de 12,22 à 7,91 sur 255. Le maximum passe de 16,22 à 16,47. Le déplacement horizontal maximal du centre du bandeau passe de 1,83 à 1,49 px agrandis. Les deux tours du bas et le raccord sont identiques avant compression. Les 360 images du MP4 sont décodées et comparées à la source en haut à droite. Au premier tour, chaque image retrouve son propre dessin comme plus proche voisin.
+
+Le pic en 26–27, le changement de volume en 6–7 et les appuis en 43–45 restent à reprendre. Le repère de la pointe au sol varie encore de 3,3 px entre 44 et 45. Cette étude ne remplace aucune animation du jeu.
+
+Après les 56 premières cases, réserver 56–71. Les feuilles Guerrier_60_arriere, autre, pousse, allonge et contact60 commencent respectivement à 72, 88, 104, 120 et 136. Cases de 313 px avec origines 0, 314, 627 et 940 sur chaque axe. Retrait intérieur de 3 px. Les facteurs s’appliquent aux dessins entiers.
+
+- Cases — 88, 89, 90, 91, 92, 52, 13, 45, 1, 54, 16, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 151, 78, 79, 80, 81, 84, 55, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135.
+- Centres — 191,192,193,194,193,386,359,357,363,385,369,193,189,187,186,184,183,182,183,183,183,183,184,185,185,186,187,188,186,185,185,185,184,184,186,186,185,186,183,185,183,182,184,326,181,179,179,179,178,178,179,180,181,180,181,181,181,181,181,181.
+- Bas — 306,306,305,305,304,617,591,595,584,618,601,303,304,304,303,302,301,301,301,300,300,300,300,300,301,304,291,289,289,291,293,294,296,296,296,296,299,299,289,289,290,290,290,618,306,306,306,306,305,305,305,305,306,305,305,305,307,308,308,308.
+- Facteurs — 2.00155,2.00514,2.01605,2.02061,2.02581,0.96064,0.99829,0.99168,1.00766,0.96362,0.99941,2.01203,2.00841,2.01191,2.02241,2.02593,2.03621,2.03912,2.04153,2.05753,2.05865,2.05903,2.05865,2.05753,2.0486,2.03212,2.14727,2.15951,2.15576,2.13628,2.11717,2.10612,2.08805,2.08555,2.08369,2.08253,2.06738,2.06776,2.0616,2.06344,2.05864,2.06162,2.07228,0.97104,1.96174,1.96515,1.96833,1.97774,1.98008,1.98848,1.98291,1.98993,1.98291,1.98848,1.98673,1.98438,1.97492,1.96515,1.96174,1.95826.
