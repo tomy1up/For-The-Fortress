@@ -4,7 +4,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 19 décembre 2026 — Codex
 
-Nouvelle marche du [Guerrier orc](design/essais/guerrier_iso/README.md) issue du modèle en jeu. Deux cycles à 24 poses, miroir ouest, essai Godot indépendant. Raccord 23–24 de face encore sensible. Avis en attente.
+Nouvelle marche du [Guerrier orc](design/essais/guerrier_iso/README.md) issue du modèle en jeu. Deux cycles à 30 poses, talon et passage du genou repris. Atelier Godot indépendant, conservation de la phase au virage corrigée dans le contrôleur de test. Avis en attente.
 
 Demande directe du porteur. Nouvelle méthode dans `prototype/tools/animation_pipeline/`, scène indépendante `prototype/scenes/units/unit_template.tscn`, scripts dans `prototype/scripts/units/` et consignes dans `skills/iso-td-anim/SKILL.md`. Aucune migration du combat. Nouveau miroir ouest demandé, à contrôler sur les équipements asymétriques. Test autonome via `test_pipeline.py --godot <exécutable>` en projet temporaire. Sur l’ancienne planche du guerrier, utiliser `--grid 10x6 --origin 100 186` pour conserver le calage. Le porteur n’a pas validé la marche.
 
