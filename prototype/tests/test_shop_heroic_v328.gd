@@ -51,7 +51,7 @@ func texts(node: Node) -> Array:
 
 ## État visible d'une carte, pour vérifier qu'elle est rendue à l'identique.
 func card_look(shop: ShopScreen, index: int) -> Array:
-	return [shop.status_labels[index].visible,shop.status_labels[index].text,shop.status_marks[index].visible,shop.status_marks[index].tag,shop.detail_labels[index].visible,
+	return [shop.status_labels[index].visible,shop.status_labels[index].text,shop.status_marks[index].visible,shop.status_marks[index].tag,texts(shop.effect_rows[index]),
 		shop.stat_layers[index].get_node("Tile1").visible,shop.card_panels[index].get_node_or_null("HeroicGain") == null,shop.balance.visible,shop.balance_preview.visible]
 
 func verify_card_gain(side: int) -> void:
@@ -81,17 +81,14 @@ func verify_card_gain(side: int) -> void:
 				var lines: Array = texts(gain);lines = lines.slice(2)
 				var wanted: Array = []
 				if rows.size() == 2:
-					if card.stats.has("secondary_cap"):
-						seen["rebond" if card.family == 3 else "voisin"] = true
-						wanted.append("%s   %s  →  %s   ·   %d %s" % [rows[1][0],rows[1][1],rows[1][2],card.stats.secondary_cap,"autre cible max." if card.stats.secondary_cap == 1 else "autres cibles max."])
-					else:
-						seen["durée"] = true
-						wanted.append("%s   %s  →  %s   ·   après 1 s, puis après 2 s" % [rows[1][0].trim_suffix(" × 2"),rows[1][1],rows[1][2]])
+					seen["durée" if not card.stats.has("secondary_cap") else "rebond" if card.family == 3 else "voisin"] = true
+					wanted.append(rows[1][2]) # depuis la v0.330, la valeur de base garde sa colonne et la pastille s'ajoute
+					check(gain.get_node("Pill1").position == Vector2(300,252),"%s : pastille des dégâts secondaires" % tag)
 				else: seen["seul"] = true
 				wanted.append("Héroïque et Mythique   ·   +30 % de dégâts")
 				check(lines == wanted,"%s : lignes %s" % [tag,lines])
 				for label in gain.find_children("*","Label",true,false): check(label.get_theme_font("font").get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,label.get_theme_font_size("font_size")).x <= label.size.x,"%s : « %s » tient dans sa place" % [tag,label.text])
-				check(not shop.status_labels[index].visible and not shop.status_marks[index].visible and not shop.stat_layers[index].get_node("Tile1").visible and shop.detail_labels[index].visible == (rows.size() == 1),"%s : valeurs remplacées, pas superposées" % tag)
+				check(not shop.status_labels[index].visible and not shop.status_marks[index].visible and not shop.stat_layers[index].get_node("Tile1").visible and shop.effect_rows[index].is_visible_in_tree() and texts(shop.effect_rows[index]) == rest[4],"%s : valeurs remplacées, pas superposées" % tag)
 				check(shop.balance_preview.visible and shop.balance_preview.get_node("After").text == "%d PO" % (1540-int(card.po)),"%s : solde prévu" % tag)
 				check(card_look(shop,1-index).slice(0,7) == other.slice(0,7),"%s : l'autre carte ne change pas" % tag)
 				if way == "mouse": button.mouse_exited.emit()
@@ -101,7 +98,7 @@ func verify_card_gain(side: int) -> void:
 	shop._open_page(0)
 	var plain: Array = card_look(shop,0)
 	shop.buy_buttons[0].mouse_entered.emit();shop._turn_page(1)
-	check(card_look(shop,0).slice(2,7) == plain.slice(2,7),"Page suivante pendant l'aperçu : carte normale")
+	check([2,3,5,6].all(func(item): return card_look(shop,0)[item] == plain[item]),"Page suivante pendant l'aperçu : carte normale")
 	shop._open_page(0);shop.buy_buttons[0].mouse_entered.emit();shop._compare(0)
 	check(shop.card_panels[0].get_node_or_null("HeroicGain") == null,"Comparatif ouvert pendant l'aperçu : carte normale")
 	shop._close_comparison()

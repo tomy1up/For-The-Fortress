@@ -446,6 +446,12 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 19 décembre 2026 — Claude Code (v0.330 commitée ; l'état de sa publication se lit dans les releases GitHub)
+
+**v0.330** : cartes et aperçus de la boutique, dix maquettes de Codex dont `a82cae22` et `b88defd7`. Le porteur a confirmé son accord le 19 décembre 2026 : la question notée dans les sections précédentes est close. Fiche `design/Boutique_cartes_v0330.md`, GDD 1.72 (MAJ-188). La v0.329 est publiée.
+
+**Contrôles réellement lancés** : régression 213/213, 2 198 457 contrôles ; défauts volontaires 26/27, le dernier sans effet visible (`C:/Projet/.tools/copieprof/mutation330.py`) ; ateliers 156/176 identiques, 20 écarts dus aux gains de la v0.328 ; paquet 1 050 cas ; visuel 249/251, les 2 références de la boutique mises à jour.
+
 ## État au 19 décembre 2026 — Claude Code (v0.329 commitée ; l'état de sa publication se lit dans les releases GitHub)
 
 **v0.329** : statuts cumulés dans la fiche des attaquants (`a2018d08`). Fiche `design/Statuts_cumules_v0329.md`, GDD 1.71 (MAJ-187). La v0.328 est publiée.

@@ -88,9 +88,8 @@ func verify_stats(side: int) -> void:
 			# Même détail que l'ancien texte, nombres sans « ,0 » inutile.
 			var lines: PackedStringArray = stats.text.split("\n")
 			var detail: String = "\n".join(lines.slice(2))
-			if card.stats.has("secondary_damage"): detail = detail.replace(str(card.stats.secondary_damage).replace(".",",")+" dégâts",ShopScreen._number(card.stats.secondary_damage)+" dégâts")
-			var extra: Label = layer.get_node("Detail");var symbol: TextureRect = layer.get_node("DetailIcon")
-			check(extra.text == detail and extra.position == Vector2(47,254) and extra.get_theme_font_size("font_size") == 14 and extra.get_line_count() <= 2 and not extra.text.contains(",0 "),tag+" : ligne des effets « %s »" % detail)
+			var symbol: TextureRect = layer.get_node("DetailIcon")
+			check(layer.get_node("Effects").get_child_count() == (0 if detail.is_empty() else 3),tag+" : colonnes des effets seulement avec des dégâts secondaires (v0.330)")
 			var expected_tag: String = ShopMarks.area_icons(card.family)[0] if card.stats.has("secondary_damage") else ShopMarks.curse_icon(card.type) if float(card.stats.get("curse_damage",0.0)) > 0.0 else ""
 			check(symbol.position == Vector2(24,257) and symbol.texture == (load("res://assets/ui/icons/%s.png" % expected_tag) if not expected_tag.is_empty() else null),tag+" : pictogramme des effets")
 			note("stats")
@@ -101,10 +100,13 @@ func verify_stats(side: int) -> void:
 # ---------------------------------------------------------------- conditions de déblocage
 func expected_gates(p: Profile, side: int, card: Dictionary) -> Array:
 	var bank: Dictionary = p.data.banks[side]
-	if p.blocked or bank.shop_owned.has(card.id): return []
+	if p.blocked or p.heroic_upgraded(side,card.id): return []
+	var owned: bool = bank.shop_owned.has(card.id) # depuis la v0.330, une recrue acquise montre ce qui manque à son amélioration (b88defd7)
 	var result: Array = []
 	var wins: int = int(p.campaign_status(side).completed);var needed: int = int(card.get("unlock_missions",0))
-	if wins < needed: result.append([ShopMarks.LOCK,"%d / %d missions réussies" % [wins,needed],wins,needed,Color("b4d7d1")])
+	var normal: int = int(p.campaign_status(side).first_hundred)
+	if owned and normal < 100: result.append(["heroique_16","Normal · %d / 100 missions" % normal,normal,100,Color("d9b6ff")])
+	if not owned and wins < needed: result.append([ShopMarks.LOCK,"%d / %d missions réussies" % [wins,needed],wins,needed,Color("b4d7d1")])
 	var missing: int = int(card.po)-int(bank.resource)
 	if missing > 0: result.append(["po_16","Il manque %d PO" % missing,int(bank.resource),int(card.po),Color("f6ce83")])
 	return result
@@ -114,12 +116,13 @@ func expect_gates(shop: ShopScreen, p: Profile, side: int, index: int, tag: Stri
 	var expected: Array = expected_gates(p,side,card)
 	var layer: Control = shop.gate_layers[index]
 	var live: Array = layer.get_children().filter(func(child: Node) -> bool: return not child.is_queued_for_deletion())
-	check(shop.status_labels[index].visible == expected.is_empty() and (expected.is_empty() or not shop.status_marks[index].visible),tag+" : statut caché seulement devant des jauges")
+	var kept: int = int(expected.size() == 1 and p.data.banks[side].shop_owned.has(card.id))
+	check(shop.status_labels[index].visible == (expected.is_empty() or kept == 1) and (expected.is_empty() or shop.status_marks[index].visible == (kept == 1)),tag+" : statut caché seulement devant des jauges")
 	check(shop.buy_buttons[index].disabled == (not (p.heroic_upgrade_error(side,card.id) if p.data.banks[side].shop_owned.has(card.id) else p.shop_error(side,card.id)).is_empty()),tag+" : décision d'achat inchangée")
-	if not p.blocked and not p.data.banks[side].shop_owned.has(card.id): check(shop.buy_buttons[index].disabled == not expected.is_empty(),tag+" : jauges et bouton disent la même chose")
+	if not p.blocked and not p.heroic_upgraded(side,card.id): check(shop.buy_buttons[index].disabled == not expected.is_empty(),tag+" : jauges et bouton disent la même chose")
 	var count: int = 0
-	for slot in range(expected.size()):
-		var item: Array = expected[slot];var x: float = 24.0 if slot == 0 else 308.0
+	for slot in range(kept,kept+expected.size()):
+		var item: Array = expected[slot-kept];var x: float = 24.0 if slot == 0 else 308.0
 		var mark: Control = layer.get_node_or_null("Mark%d" % slot);var text: Label = layer.get_node_or_null("Text%d" % slot)
 		var track: ColorRect = layer.get_node_or_null("Track%d" % slot);var fill: ColorRect = layer.get_node_or_null("Fill%d" % slot)
 		var width: int = mini(259,roundi(260.0*float(item[2])/float(item[3])))
@@ -138,7 +141,7 @@ func verify_gates(side: int, mode: String, wins: int, resource: int) -> void:
 	var shop := open_shop(p,side)
 	if mode in ["owned","owned_poor"]:
 		check(p.buy_shop_unit(side,shop.all_cards[2].id) and p.buy_shop_unit(side,shop.all_cards[3].id) and p.buy_heroic_upgrade(side,shop.all_cards[3].id),"Achats préalables")
-	if mode == "owned_poor": # recrues acquises, puis plus de missions ni de PO : elles gardent leur statut, sans jauge
+	if mode == "owned_poor": # recrues acquises, puis plus de missions ni de PO : l'améliorée garde son statut, l'autre montre ses deux jauges
 		p.data.banks[side].mission_rewards.clear();p.data.banks[side].resource = 0;p.data.serial = 0
 		shop.refresh()
 	var before: String = JSON.stringify(p.data)

@@ -62,7 +62,19 @@ const STAT_CAPTION_INK := Color("b1c8b9")
 const STAT_PRICE_INK := Color("f4d18a")
 const STAT_VALUE_INK := Color("f1ecd9")
 const DETAIL_ICON_AT := Vector2(24,257)
-const DETAIL_AREA := Rect2(47,254,521,34)
+# Contenu des cartes (v0.330, dix maquettes de Codex du 14 décembre 2026, accord du porteur le 19) : rôle en pictogramme, famille de talents en
+# portrait, dégâts secondaires sur une grille qui ne bouge pas avec l'amélioration (a82cae22), conditions de l'amélioration (b88defd7).
+const EFFECT_Y := 253.0
+const EFFECT_COLUMNS: Array[Vector2] = [Vector2(47,146),Vector2(217,71),Vector2(386,182)] # abscisse et largeur : libellé, valeur de base, précision
+const EFFECT_INK := Color("eee9dc")
+const PILL := Vector2(76,25)
+const PILL_AT: Array[Vector2] = [Vector2(300,219),Vector2(300,252)] # dégâts par tir, dégâts secondaires
+const BOOST_INK := Color("e6c6ff")
+const STATUS_INK := Color("dedbc4")
+const ROLE_CENTRE := Vector2(36,83)
+const ROLE_AREA := Rect2(56,70,365,42)
+const CARD_INK := Color("f3dca7") # rôle et nom de la famille
+const CARD_ROLE_TITLES: Dictionary = {39:"Explosion si la cible meurt sous 4 s",44:"Explosion si la cible meurt sous 4 s"} # plus long que dans le comparatif
 const GATE_X: Array[float] = [24.0,308.0]
 const GATE_ICON_Y := 390.0
 const GATE_TEXT_Y := 386.0
@@ -71,6 +83,7 @@ const GATE_BAR := Vector2(260,4)
 const GATE_TRACK := Color("345247")
 const GATE_MISSION_INK := Color("b4d7d1")
 const GATE_PO_INK := Color("f6ce83")
+const GATE_HEROIC_INK := Color("d9b6ff")
 const PREVIEW_AREA := Rect2(760,18,488,82)
 const PREVIEW_FILL := Color("122a21")
 const PREVIEW_EDGE := Color("496756")
@@ -90,12 +103,17 @@ const CHOICE_TILE := Vector2(42,44)
 const CHOICE_STEP := 46.0
 const CHOICE_NAME_INK := Color("f1d59d")
 const CHOICE_HINT_INK := Color("afc8b9")
+const SLOT_INK := Color("8cdaea") # renfort envisagé, pas encore choisi
 var stat_layers: Array[Control] = []
 var detail_icons: Array[TextureRect] = []
-var detail_labels: Array[Label] = []
+var effect_rows: Array[Control] = [] # dégâts secondaires et pastilles violettes de chaque carte
+var role_icons: Array[TextureRect] = []
+var family_tiles: Array = []
+var family_names: Array[Label] = []
 var gate_layers: Array[Control] = []
 var balance_preview: Panel
-var preview_index: int = -1
+var preview_button: Button # seul bouton dont la page montre l'effet : achat, choix d'un renfort ou retrait
+var slot_layer: Control # renfort envisagé, à droite de la quatrième case
 var heroic_layer: Control # gains de l'amélioration montrés sur la carte survolée (v0.328, 77960339)
 var heroic_index: int = -1
 var page_buttons: Array[Button] = []
@@ -151,12 +169,11 @@ func _ready() -> void:
 		buy_marks.append(ShopMarks.Mark.new());buy_buttons[-1].add_child(buy_marks[-1])
 		select_buttons.append(button_at("",Rect2(x+296,628,296,42),_select.bind(index)))
 		select_marks.append(ShopMarks.Mark.new());select_buttons[-1].add_child(select_marks[-1])
-		buy_buttons[-1].mouse_entered.connect(_preview.bind(index))
-		buy_buttons[-1].focus_entered.connect(_preview.bind(index))
-		buy_buttons[-1].mouse_exited.connect(_preview_fallback.bind(index,true))
-		buy_buttons[-1].focus_exited.connect(_preview_fallback.bind(index,false))
 	notice = label_at(self,"",Rect2(32,686,1216,44),16)
 	none_button = button_at("Sans unité supplémentaire",Rect2(32,744,350,38),_none)
+	for button in preview_buttons():
+		button.mouse_entered.connect(_preview.bind(button));button.focus_entered.connect(_preview.bind(button))
+		button.mouse_exited.connect(_preview_fallback.bind(button,true));button.focus_exited.connect(_preview_fallback.bind(button,false))
 	previous_button = button_at("◀ Précédentes",Rect2(400,744,150,38),_turn_page.bind(-1))
 	page_label = label_at(self,"",Rect2(552,752,166,30),14);page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	next_button = button_at("Suivantes ▶",Rect2(720,744,150,38),_turn_page.bind(1))
@@ -264,7 +281,7 @@ func _show_comparison(number: int) -> void:
 	comparison_note_mark.show_tag("po_16",Vector2(24,footer+ShopMarks.NOTE_ICON_DROP))
 	comparison_panel.size.y=footer+124;comparison_panel.position.y=(800-comparison_panel.size.y)/2
 	for button in buy_buttons+select_buttons+compare_buttons+page_buttons+[none_button,back_button,previous_button,next_button]: button.focus_mode=Control.FOCUS_NONE
-	preview_index=-1;_update_preview()
+	preview_button=null;_update_preview()
 	comparison_overlay.show();comparison_close.grab_focus()
 	comparison.decorate(number,card)
 func _close_comparison() -> void:
@@ -276,7 +293,7 @@ func open(for_profile: RefCounted,for_faction: int) -> void:
 	if for_profile == null or for_faction not in [0,1] or for_profile.shop_locked: return
 	_close_comparison()
 	_build_page_marks()
-	profile = for_profile;faction = for_faction;all_cards = Shop.for_faction(faction);page = 0;preview_index = -1;show();refresh();back_button.grab_focus()
+	profile = for_profile;faction = for_faction;all_cards = Shop.for_faction(faction);page = 0;preview_button = null;show();refresh();back_button.grab_focus()
 func refresh() -> void:
 	if profile == null: return
 	_clear_heroic_gain()
@@ -297,7 +314,6 @@ func refresh() -> void:
 		var card: Dictionary = cards[index];var panel: Panel = card_panels[index]
 		portraits[index].texture = Art.portrait(card.type)
 		panel.get_node("UnitName").text = card.name
-		panel.get_node("Role").text = card.role
 		panel.get_node("Tradeoff").text = card.tradeoff
 		panel.get_node("Stats").text = "Recrutement : %d or de combat\n%s dégâts par tir · Un tir toutes les %s s" % [card.stats.price,_number(card.stats.damage),_number(card.stats.interval)]
 		if card.stats.has("secondary_damage"):
@@ -315,9 +331,12 @@ func refresh() -> void:
 		status_labels[index].text = state.status
 		status_labels[index].position.x = ShopMarks.STATUS_AREA.position.x+indent;status_labels[index].size.x = ShopMarks.STATUS_AREA.size.x-indent
 		status_marks[index].show_tag(state.status_tag,ShopMarks.status_mark_at(state.status_tag))
+		status_labels[index].add_theme_color_override("font_color",BOOST_INK if upgraded and not profile.blocked else STATUS_INK)
 		# Amélioration héroïque (v0.268) : une unité acquise s'améliore au prix de son achat, une fois l'Héroïque ouvert ; effet en Héroïque et en Mythique.
 		var heroic_problem: String = profile.heroic_upgrade_error(faction,card.id) if owned else ""
+		_show_identity(index,card)
 		_show_stat_tiles(index,card)
+		_show_effect_row(index,card,upgraded and not profile.blocked)
 		_show_gates(index,card)
 		buy_buttons[index].text = state.buy
 		buy_buttons[index].disabled = not (heroic_problem if owned else profile.shop_error(faction,card.id)).is_empty()
@@ -338,7 +357,7 @@ func refresh() -> void:
 	_update_preview()
 func _turn_page(direction: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null: return
-	page = clampi(page+direction,0,maxi(0,(all_cards.size()-1)/PAGE_SIZE));preview_index = -1;refresh()
+	page = clampi(page+direction,0,maxi(0,(all_cards.size()-1)/PAGE_SIZE));preview_button = null;refresh()
 ## Accès direct à une page (9983bb49) : ouvrir une page ne choisit et n'achète rien.
 func _open_page(target: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null: return
@@ -347,19 +366,20 @@ func _buy(index: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null or index < 0 or index >= cards.size(): return
 	if profile.data.banks[faction].shop_owned.has(cards[index].id): profile.buy_heroic_upgrade(faction,cards[index].id)
 	else: profile.buy_shop_unit(faction,cards[index].id)
-	preview_index = -1 # le solde simple revient après l'achat
+	preview_button = null # le solde simple revient après l'achat
 	refresh()
 func _select(index: int) -> void:
 	if not visible or comparison_overlay.visible or profile == null or index < 0 or index >= cards.size(): return
-	profile.select_shop_unit(faction,cards[index].id);refresh()
+	preview_button = null;profile.select_shop_unit(faction,cards[index].id);refresh()
 func _none() -> void:
-	if visible and not comparison_overlay.visible and profile != null: profile.select_shop_unit(faction,"");refresh()
+	if visible and not comparison_overlay.visible and profile != null: preview_button = null;profile.select_shop_unit(faction,"");refresh()
 ## Repères de la page (v0.324), construits à la première ouverture : une partie qui n'ouvre pas la boutique n'en paie pas le coût.
 func _build_page_marks() -> void:
 	if not page_buttons.is_empty(): return
 	for panel in card_panels:
 		panel.get_node("Stats").add_theme_color_override("font_color",Color.TRANSPARENT) # texte gardé pour l'accessibilité, remplacé à l'écran par les cadres
 		_build_stat_tiles(panel)
+		_build_identity(panel)
 		var gates := Control.new();gates.name = "Gates";gates.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(gates);gate_layers.append(gates)
 	_build_page_bar()
 	_build_choice_band()
@@ -376,15 +396,7 @@ func _build_stat_tiles(panel: Panel) -> void:
 		var caption: Label = label_at(tile,STAT_CAPTIONS[column],Rect2(33,2,140,19),13);caption.name = "Caption";caption.add_theme_color_override("font_color",STAT_CAPTION_INK)
 		var value: Label = label_at(tile,"",Rect2(33,20,140,25),16);value.name = "Value";value.add_theme_color_override("font_color",STAT_PRICE_INK if column == 0 else STAT_VALUE_INK)
 	var symbol := TextureRect.new();symbol.name = "DetailIcon";symbol.position = DETAIL_ICON_AT;symbol.mouse_filter = Control.MOUSE_FILTER_IGNORE;layer.add_child(symbol);detail_icons.append(symbol)
-	var detail: Label = label_at(layer,"",DETAIL_AREA,14);detail.name = "Detail";detail_labels.append(detail)
-## Ligne des effets particuliers sous les cadres, comme le texte d'avant, nombres sans zéro décimal inutile.
-static func detail_line(card: Dictionary) -> String:
-	var lines: Array[String] = []
-	if card.stats.has("secondary_damage"):
-		lines.append("%s : %s dégâts · %d autre%s maximum" % ["Rebond" if card.family == 3 else "Explosion",_number(card.stats.secondary_damage),card.stats.secondary_cap," ennemi" if card.stats.secondary_cap == 1 else "s ennemis"])
-	if float(card.stats.get("curse_damage",0.0)) > 0.0:
-		lines.append("%s : %s dégâts après 1 s, puis %s après 2 s, même hors portée" % [_curse_label(card.type),_number(card.stats.curse_damage),_number(card.stats.curse_damage)])
-	return "\n".join(lines)
+	effect_rows.append(null)
 static func detail_tag(card: Dictionary) -> String:
 	if card.stats.has("secondary_damage"): return ShopMarks.area_icons(card.family)[0]
 	if float(card.stats.get("curse_damage",0.0)) > 0.0: return ShopMarks.curse_icon(card.type)
@@ -394,17 +406,59 @@ func _show_stat_tiles(index: int, card: Dictionary) -> void:
 	for column in range(3): stat_layers[index].get_node("Tile%d/Value" % column).text = values[column]
 	var tag: String = detail_tag(card)
 	detail_icons[index].texture = load("res://assets/ui/icons/%s.png" % tag) if not tag.is_empty() else null
-	detail_labels[index].text = detail_line(card)
+# ---------------------------------------------------------------- dégâts secondaires et améliorés (a82cae22)
+## Une ligne sous les cadres pour les recrues à dégâts secondaires : mêmes colonnes avant et après l'amélioration. Une recrue améliorée garde ses
+## dégâts du Normal et montre ceux de l'Héroïque et du Mythique dans une pastille.
+func _show_effect_row(index: int, card: Dictionary, boosted: bool) -> void:
+	if effect_rows[index] != null: stat_layers[index].remove_child(effect_rows[index]);effect_rows[index].queue_free()
+	var row := Control.new();row.name = "Effects";row.mouse_filter = Control.MOUSE_FILTER_IGNORE;stat_layers[index].add_child(row);effect_rows[index] = row
+	var cells: Array[String] = effect_cells(card)
+	for column in range(cells.size()):
+		_ink_line(row,cells[column],Vector2(EFFECT_COLUMNS[column].x,EFFECT_Y),EFFECT_COLUMNS[column].y,15 if column == 1 else 14,EFFECT_INK).name = ["Title","Base","Note"][column]
+	if not boosted: return
+	var gains: Array = ShopComparison.heroic_rows(card)
+	for line in range(gains.size()): _boost_pill(row,line,gains[line][2])
+## Libellé, dégâts de base et précision (cibles ou échéances) ; vide sans dégâts secondaires.
+static func effect_cells(card: Dictionary) -> Array[String]:
+	if card.stats.has("secondary_damage"):
+		return ["Dégâts par rebond" if card.family == 3 else "Dégâts par voisin",_number(card.stats.secondary_damage),"%d %s" % [card.stats.secondary_cap,"autre cible max." if card.stats.secondary_cap == 1 else "autres cibles max."]]
+	if float(card.stats.get("curse_damage",0.0)) > 0.0: return [_curse_label(card.type),_number(card.stats.curse_damage),"Après 1 s, puis après 2 s"]
+	return []
+func _boost_pill(parent: Control, line: int, value: String) -> void:
+	var pill: Panel = ShopComparison.heroic_frame(PILL_AT[line],PILL);pill.name = "Pill%d" % line;parent.add_child(pill)
+	var mark := ShopMarks.Mark.new();pill.add_child(mark);mark.show_tag("heroique_16",Vector2(5,4))
+	_ink_line(pill,value,Vector2(25,1),50,15,Color("ebd0ff"))
+	pill.tooltip_text = "Héroïque et Mythique · %s dégâts" % value
+func _ink_line(parent: Control, text: String, at: Vector2, width: float, size: int, ink: Color) -> Label:
+	var label: Label = label_at(parent,text,Rect2(at,Vector2(width,23)),size);label.add_theme_color_override("font_color",ink);return label
+# ---------------------------------------------------------------- rôle et famille de talents
+func _build_identity(panel: Panel) -> void:
+	var role: Label = panel.get_node("Role");role.position = ROLE_AREA.position;role.size = ROLE_AREA.size;role.add_theme_color_override("font_color",CARD_INK)
+	var icon := TextureRect.new();icon.name = "RoleIcon";icon.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(icon);role_icons.append(icon)
+	panel.get_node("Talents").add_theme_color_override("font_color",Color.TRANSPARENT) # la phrase complète reste lue par les aides d'accessibilité
+	_ink_line(panel,"Talents partagés avec",Vector2(24,340),175,15,Color("b8d2c4")).name = "FamilyCaption"
+	var tile := Portraits.Portrait.new(Rect2(193,332,42,38),false);tile.name = "FamilyTile";panel.add_child(tile);family_tiles.append(tile)
+	family_names.append(_ink_line(panel,"",Vector2(243,340),310,16,CARD_INK));family_names[-1].name = "FamilyName"
+func _show_identity(index: int, card: Dictionary) -> void:
+	var tag: String = ShopComparison.ROLE_TAGS[card.type-6]
+	var width: int = 16 if tag.begins_with("si_") else 24
+	role_icons[index].texture = load("res://assets/ui/icons/%s_%d.png" % [tag,width]);role_icons[index].size = Vector2.ONE*width;role_icons[index].position = ROLE_CENTRE-Vector2.ONE*width*0.5
+	card_panels[index].get_node("Role").text = CARD_ROLE_TITLES.get(card.type,ShopComparison.ROLE_TITLES.get(card.type,card.role))
+	Portraits.show_unit(family_tiles[index],card.family);family_names[index].text = Model.ROSTER[card.family].name
 # ---------------------------------------------------------------- conditions de déblocage (2d6379e6)
-## Conditions encore à remplir d'une recrue à acheter : missions réussies de la faction, puis PO manquantes. Vide pour un profil bloqué
-## ou une recrue acquise : le statut d'avant garde alors sa place.
+## Conditions encore à remplir : missions réussies de la faction puis PO manquantes pour une recrue à acheter, Héroïque à ouvrir puis PO manquantes
+## pour une recrue acquise encore améliorable (b88defd7). Vide pour un profil bloqué ou une amélioration acquise : le statut garde alors sa place.
 func gate_conditions(card: Dictionary) -> Array:
 	var bank: Dictionary = profile.data.banks[faction]
-	if profile.blocked or bank.shop_owned.has(card.id): return []
+	if profile.blocked or profile.heroic_upgraded(faction,card.id): return []
 	var result: Array = []
+	if bank.shop_owned.has(card.id):
+		var normal: int = int(profile.campaign_status(faction).first_hundred)
+		if not ShopMarks.Catalogue.difficulty_open(ShopMarks.Catalogue.HEROIC,profile.campaign_statuses(faction)):
+			result.append(["heroique_16","Normal · %d / %d missions" % [normal,ShopMarks.Catalogue.INFINITE_REQUIREMENT],normal,ShopMarks.Catalogue.INFINITE_REQUIREMENT,GATE_HEROIC_INK])
 	var wins: int = int(profile.campaign_status(faction).completed)
 	var needed: int = int(card.get("unlock_missions",0))
-	if wins < needed: result.append([ShopMarks.LOCK,"%d / %d missions réussies" % [wins,needed],wins,needed,GATE_MISSION_INK])
+	if not bank.shop_owned.has(card.id) and wins < needed: result.append([ShopMarks.LOCK,"%d / %d missions réussies" % [wins,needed],wins,needed,GATE_MISSION_INK])
 	var missing: int = int(card.po)-int(bank.resource)
 	if missing > 0: result.append(["po_16","Il manque %d PO" % missing,int(bank.resource),int(card.po),GATE_PO_INK])
 	return result
@@ -412,9 +466,12 @@ func _show_gates(index: int, card: Dictionary) -> void:
 	var layer: Control = gate_layers[index]
 	for child in layer.get_children(): layer.remove_child(child);child.queue_free()
 	var conditions: Array = gate_conditions(card)
-	status_labels[index].visible = conditions.is_empty();status_marks[index].visible = conditions.is_empty() and not status_marks[index].tag.is_empty()
-	for slot in range(conditions.size()):
-		var condition: Array = conditions[slot];var x: float = GATE_X[slot]
+	# Une recrue acquise à qui il manque une seule condition garde « Débloquée définitivement » à gauche, la jauge à droite.
+	var kept: int = int(conditions.size() == 1 and profile.data.banks[faction].shop_owned.has(card.id))
+	var status_shown: bool = conditions.is_empty() or kept == 1
+	status_labels[index].visible = status_shown;status_marks[index].visible = status_shown and not status_marks[index].tag.is_empty()
+	for slot in range(kept,kept+conditions.size()):
+		var condition: Array = conditions[slot-kept];var x: float = GATE_X[slot]
 		var mark := ShopMarks.Mark.new();mark.name = "Mark%d" % slot;layer.add_child(mark);mark.show_tag(condition[0],Vector2(x,GATE_ICON_Y))
 		var text: Label = label_at(layer,condition[1],Rect2(x+24,GATE_TEXT_Y,236,24),15);text.name = "Text%d" % slot;text.add_theme_color_override("font_color",condition[4])
 		for width in [int(GATE_BAR.x),mini(int(GATE_BAR.x)-1,roundi(GATE_BAR.x*float(condition[2])/float(condition[3])))]:
@@ -432,36 +489,40 @@ func _build_balance_preview() -> void:
 		var label: Label = label_at(balance_preview,"",Rect2(item[1],item[2],item[3],28),item[4]);label.name = item[0];label.add_theme_color_override("font_color",Color(item[5]))
 	balance_preview.get_node("BalanceCaption").text = "Solde";balance_preview.get_node("Arrow").text = "→"
 	balance_preview.hide()
-## Survol ou focus d'un bouton d'achat actif : le dernier dispositif utilisé décide.
-func _preview(index: int) -> void:
-	preview_index = index;_update_preview()
-## En quittant un bouton, l'autre dispositif reprend la main s'il désigne encore un achat actif.
-func _preview_fallback(index: int, from_mouse: bool) -> void:
-	if preview_index != index: return
-	preview_index = -1
-	for other in range(buy_buttons.size()):
-		var button: Button = buy_buttons[other]
-		if (button.has_focus() if from_mouse else button.is_hovered()): preview_index = other
+## Un seul aperçu à la fois, celui de la dernière action : solde après achat, renfort envisagé ou retrait. Un bouton inactif ne change rien.
+func preview_buttons() -> Array: return buy_buttons+select_buttons+[none_button]
+func _preview(button: Button) -> void:
+	if button.disabled: return
+	preview_button = button;_update_preview()
+## En quittant un bouton, l'autre dispositif reprend la main : le focus quand la souris part, le survol quand le focus part.
+func _preview_fallback(button: Button, from_mouse: bool) -> void:
+	if preview_button != button: return
+	preview_button = null
+	for other in preview_buttons():
+		if not other.disabled and (other.has_focus() if from_mouse else other.is_hovered()): preview_button = other
 	_update_preview()
-func previewed_card() -> Dictionary:
-	if profile == null or not visible or comparison_overlay.visible or profile.blocked or preview_index < 0 or preview_index >= cards.size(): return {}
-	var button: Button = buy_buttons[preview_index]
-	return cards[preview_index] if button.visible and not button.disabled else {}
+## Bouton dont l'effet se montre maintenant, ou null : rien sous le comparatif, ni pour un profil bloqué ou un bouton devenu inactif.
+func previewed_button() -> Button:
+	if preview_button == null or profile == null or not visible or comparison_overlay.visible or profile.blocked: return null
+	return preview_button if preview_button.visible and not preview_button.disabled else null
 func _update_preview() -> void:
 	if balance_preview == null: return
-	var card: Dictionary = previewed_card()
-	_clear_heroic_gain()
-	balance_preview.visible = not card.is_empty();balance.visible = card.is_empty()
-	if card.is_empty(): return
+	_clear_heroic_gain();_clear_slot()
+	var button: Button = previewed_button()
+	var index: int = buy_buttons.find(button) if button != null else -1
+	balance_preview.visible = index >= 0;balance.visible = index < 0
+	if button == null: return
+	if index < 0: _show_slot(select_buttons.find(button));return
+	var card: Dictionary = cards[index]
 	var bank: Dictionary = profile.data.banks[faction]
-	if bank.shop_owned.has(card.id): _show_heroic_gain(preview_index,card)
+	if bank.shop_owned.has(card.id): _show_heroic_gain(index,card)
 	Portraits.show_unit(balance_preview.get_node("Portrait"),card.type)
 	balance_preview.get_node("UnitName").text = card.name
 	balance_preview.get_node("AfterCaption").text = "Après amélioration" if bank.shop_owned.has(card.id) else "Après achat"
 	balance_preview.get_node("Balance").text = "%d PO" % int(bank.resource)
 	balance_preview.get_node("After").text = "%d PO" % (int(bank.resource)-int(card.po))
 # ---------------------------------------------------------------- gains avant l'achat héroïque (77960339)
-## Remplace sur la carte les dégâts par « avant → après », la ligne de l'effet de même, et le statut par les difficultés concernées.
+## Remplace sur la carte les dégâts par « avant → après » et le statut par les difficultés concernées ; les dégâts secondaires reçoivent leur pastille.
 func _show_heroic_gain(index: int, card: Dictionary) -> void:
 	var rows: Array = ShopComparison.heroic_rows(card)
 	heroic_index = index
@@ -471,12 +532,7 @@ func _show_heroic_gain(index: int, card: Dictionary) -> void:
 	var icon := ShopMarks.Mark.new();tile.add_child(icon);icon.show_tag("degats_16",Vector2(9,15))
 	_heroic_text(tile,STAT_CAPTIONS[1],Vector2(33,0),140,13,"dbc1ef")
 	_heroic_text(tile,"%s  →  %s" % [rows[0][1],rows[0][2]],Vector2(33,19),140,16,"f6e5ff")
-	if rows.size() > 1:
-		detail_labels[index].hide()
-		var text: String = "%s   %s  →  %s   ·   " % [rows[1][0],rows[1][1],rows[1][2]]
-		if card.stats.has("secondary_cap"): text += "%d autre%s max." % [card.stats.secondary_cap," cible" if card.stats.secondary_cap == 1 else "s cibles"]
-		else: text = "%s   %s  →  %s   ·   après 1 s, puis après 2 s" % [_curse_label(card.type),rows[1][1],rows[1][2]]
-		_heroic_text(heroic_layer,text,Vector2(47,253),521,15,"e6c6ff")
+	if rows.size() > 1: _boost_pill(heroic_layer,1,rows[1][2]) # les valeurs de base gardent leurs colonnes
 	var mark := ShopMarks.Mark.new();heroic_layer.add_child(mark);mark.show_tag("heroique_16",Vector2(29,398))
 	_heroic_text(heroic_layer,"Héroïque et Mythique   ·   +%d %% de dégâts" % roundi(100*Model.HEROIC_UPGRADE_BONUS),Vector2(56,394),500,16,"e6c6ff")
 func _heroic_text(parent: Control, text: String, at: Vector2, width: float, size: int, ink: String) -> void:
@@ -488,7 +544,7 @@ func _clear_heroic_gain() -> void:
 	if panel != null: panel.remove_child(heroic_layer)
 	heroic_layer.queue_free();heroic_layer = null
 	status_marks[heroic_index].visible = not status_marks[heroic_index].tag.is_empty();status_labels[heroic_index].show()
-	stat_layers[heroic_index].get_node("Tile1").show();detail_labels[heroic_index].show()
+	stat_layers[heroic_index].get_node("Tile1").show()
 	heroic_index = -1
 # ---------------------------------------------------------------- accès direct aux pages (9983bb49) et coche du choix (867bd4aa)
 func _build_page_bar() -> void:
@@ -561,6 +617,21 @@ func _refresh_choice_band() -> void:
 	choice_mark.show_state(state)
 	choice_name.text = "Progression indisponible" if state == "blocked" else "Aucune recrue supplémentaire" if state == "empty" else Shop.card(profile.data.banks[faction].shop_selected).name
 	choice_hint.visible = state != "blocked"
+# ---------------------------------------------------------------- renfort envisagé ou retrait, avant le clic
+## À droite de la quatrième case, qui garde le choix enregistré et sa coche : flèche et recrue envisagée, ou case libre. `index` vaut −1 pour le retrait.
+func _show_slot(index: int) -> void:
+	slot_layer = Control.new();slot_layer.name = "SlotPreview";slot_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE;choice_band.add_child(slot_layer)
+	choice_name.hide();choice_hint.hide()
+	_ink_line(slot_layer,"→",Vector2(223,126),37,24,SLOT_INK)
+	var tile := Portraits.Portrait.new(Rect2(255,117,42,44));tile.name = "SlotTile";slot_layer.add_child(tile)
+	if index >= 0: Portraits.show_unit(tile,cards[index].type)
+	else: _ink_line(slot_layer,"+",Vector2(268,126),27,22,Color("bccebf"))
+	_ink_line(slot_layer,cards[index].name if index >= 0 else "Sans renfort",Vector2(312,115),560,17,SLOT_INK)
+	_ink_line(slot_layer,"Aperçu du retrait" if index < 0 else "Aperçu du renfort" if choice_state() == "empty" else "Aperçu du remplacement",Vector2(312,140),410,14,Color("b9d1c5"))
+func _clear_slot() -> void:
+	if slot_layer == null: return
+	choice_band.remove_child(slot_layer);slot_layer.queue_free();slot_layer = null
+	choice_name.show();choice_hint.visible = choice_state() != "blocked"
 func close() -> void:
 	var was_visible: bool = visible;_close_comparison();hide()
 	if was_visible: closed.emit()
