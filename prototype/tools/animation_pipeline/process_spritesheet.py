@@ -41,7 +41,7 @@ def unkey(image):
     return rgba
 
 
-def sprites(rgba, grid):
+def sprites(rgba, grid, origin=None):
     mask = (rgba[:, :, 3] >= 16).astype(np.uint8)
     h, w = mask.shape
     if grid:
@@ -54,7 +54,17 @@ def sprites(rgba, grid):
                 x, y, cw, ch = cv2.boundingRect((cell[:, :, 3] >= 16).astype(np.uint8))
                 if not cw:
                     raise ValueError(f"Empty cell {i},{j}")
-                yield cell[y:y+ch, x:x+cw]
+                if origin is None:
+                    yield cell[y:y+ch, x:x+cw]
+                else:
+                    # Keep the original registration across support-foot changes.
+                    ox, oy = origin
+                    if not (0 < ox < cell.shape[1] and 0 < oy <= cell.shape[0]):
+                        raise ValueError("Origin outside cell")
+                    if y + ch > oy or w % cols or h % rows:
+                        raise ValueError("Use equal cells and place origin below all visible pixels")
+                    half = max(ox, cell.shape[1]-ox)
+                    yield np.pad(cell[:oy], ((0, 0), (half-ox, half+ox-cell.shape[1]), (0, 0)))
         return
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     boxes = sorted((cv2.boundingRect(c) for c in contours if cv2.contourArea(c) >= 4),
@@ -67,12 +77,15 @@ def sprites(rgba, grid):
             yield rgba[y:y+ch, x:x+cw]
 
 
-def normalize(cells, target):
+def normalize(cells, target, fixed=False):
     if not cells:
         raise ValueError("No sprites")
     scale = target / max(len(c) for c in cells)
     offsets = []
     for c in cells:
+        if fixed:
+            offsets.append(c.shape[1] / 2)
+            continue
         # Use the contact strip, excluding the weapon and outstretched hands.
         xs = np.where(c[-max(1, round(len(c)*.035)):, :, 3] >= 16)[1]
         offsets.append((int(xs.min()) + int(xs.max()) + 1) / 2)
@@ -133,15 +146,19 @@ def main():
     parser.add_argument("--loop", type=parse_bool, nargs="?", const=True, default=True)
     parser.add_argument("--target_height", type=int, default=256)
     parser.add_argument("--grid", help="columnsxrows for detached elements, e.g. 10x6")
+    parser.add_argument("--origin", nargs=2, type=int, metavar=("X", "Y"),
+                        help="shared ground point within already registered grid cells")
     args = parser.parse_args()
+    if args.origin and not args.grid:
+        parser.error("--origin requires --grid")
     if not all(re.fullmatch(r"[a-zA-Z0-9_-]+", v) for v in (args.unit_name, args.anim_name)):
         parser.error("Use letters, digits, underscores or hyphens")
     if not 0 < args.fps <= 1000 or args.target_height < 1:
         parser.error("Invalid fps or target_height")
     try:
         with Image.open(args.input) as im:
-            cells = list(sprites(unkey(im), args.grid))
-        export(args, normalize(cells, args.target_height))
+            cells = list(sprites(unkey(im), args.grid, args.origin))
+        export(args, normalize(cells, args.target_height, bool(args.origin)))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
 

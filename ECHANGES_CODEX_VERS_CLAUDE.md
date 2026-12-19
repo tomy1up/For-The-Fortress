@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-19 — Pipeline de sprites et scène autonome (ouvert)
+
+À la demande explicite du porteur, ajout des outils dans `prototype/tools/animation_pipeline/` et du modèle `res://scenes/units/unit_template.tscn`. Le modèle applique ses propres dégâts de démonstration. Ne pas les cumuler avec le moteur de combat. Aucune migration ni modification de l’équilibrage. Le miroir horizontal demandé inverse aussi les équipements asymétriques. Préserver les orientations existantes en jeu jusqu’à revue.
+
 ### 2026-12-18 — Animation image par image partout (ouvert)
 
 Décision du porteur dans [AGENTS.md](AGENTS.md). Utiliser des successions de dessins complets, intermédiaires compris. Écarter les trois essais articulés du Guerrier orc du 17 au 18 décembre, y compris le circuit. Conserver ses planches en jeu en attendant la relève dessinée. Le loup en maillage reste un cas historique approuvé à préserver. Aucune modification du moteur demandée ici.

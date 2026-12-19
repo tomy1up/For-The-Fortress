@@ -73,6 +73,12 @@ func play_action(action: String, vector := Vector2.ZERO, restart := false) -> bo
 	var size := library.get_frame_texture(clip, 0).get_size()
 	sprite.offset = Vector2(-size.x * 0.5, -size.y)
 	bar.position = Vector2(-bar.size.x * 0.5, -size.y - bar.size.y - 4)
+	if action == "walk" and sprite.is_playing() and sprite.animation != clip and sprite.animation.begins_with("walk_"):
+		var phase := (sprite.frame + sprite.frame_progress) / library.get_frame_count(sprite.animation)
+		var next_frame := phase * library.get_frame_count(clip)
+		sprite.play(clip)
+		sprite.set_frame_and_progress(floori(next_frame), fposmod(next_frame, 1.0))
+		return true
 	if restart:
 		sprite.stop()
 	if sprite.animation != clip or not sprite.is_playing():

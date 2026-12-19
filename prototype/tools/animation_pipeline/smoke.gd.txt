@@ -1,0 +1,66 @@
+extends SceneTree
+
+const Importer = preload("res://tools/animation_pipeline/godot_importer.gd")
+const Template = preload("res://scenes/units/unit_template.tscn")
+
+
+func _initialize() -> void:
+	run.call_deferred()
+
+
+func run() -> void:
+	assert(Importer.import_unit("demo"))
+	var library := load("res://assets/units/demo/demo_frames.tres") as SpriteFrames
+	assert(Importer.import_unit("demo"))
+	assert(library.get_animation_names().size() == 8)
+	assert(library.get_animation_speed("walk_se") == 12)
+	assert(not library.get_animation_loop("death_ne"))
+	var a := Template.instantiate() as UnitController
+	a.frames = library
+	a.waypoints = PackedVector2Array([Vector2(12, 6), Vector2(0, 0)])
+	a.impact_frame = 2
+	a.speed_multiplier = 2
+	root.add_child(a)
+	assert(a.machine.current.name == &"Walk")
+	for v in [Vector2(1,1), Vector2(1,-1), Vector2(-1,1), Vector2(-1,-1)]:
+		a.play_action("walk", v)
+		assert(a.sprite.flip_h == (v.x < 0))
+		assert(a.sprite.animation == ("walk_se" if v.y > 0 else "walk_ne"))
+	a.sprite.set_frame_and_progress(2, 0.5)
+	a.play_action("walk", Vector2(1, 1))
+	assert(a.sprite.frame == 2 and is_equal_approx(a.sprite.frame_progress, 0.5))
+	assert(not a.machine.transition(&"Bogus"))
+	a.speed_multiplier = 0
+	await create_timer(0.1).timeout
+	assert(a.position == Vector2.ZERO)
+	a.speed_multiplier = 2
+	await create_timer(0.55).timeout
+	assert(a.machine.current.name == &"Idle" and a.waypoint == 2)
+	var b := Template.instantiate() as UnitController
+	b.frames = library
+	b.position = Vector2(-30, -15)
+	b.faction = 1
+	b.speed_multiplier = 0
+	root.add_child(b)
+	await create_timer(0.06).timeout
+	assert(a.sprite.animation == &"attack_ne" and a.sprite.flip_h)
+	assert(b.health == 100 and a.sprite.frame < 2)
+	await create_timer(0.07).timeout
+	assert(b.health == 90 and b.bar.value == 90)
+	await create_timer(0.08).timeout
+	assert(b.health == 90)
+	b.position = Vector2(400, 0)
+	await create_timer(0.2).timeout
+	assert(a.machine.current.name == &"Idle" and b.health == 90)
+	b.position = Vector2(20, 10)
+	await create_timer(0.07).timeout
+	assert(a.sprite.animation == &"attack_se")
+	a.take_damage(100)
+	assert(a.machine.current.name == &"Death")
+	assert(not a.machine.transition(&"Idle"))
+	await create_timer(0.06).timeout
+	assert(a.get_node("Hitbox/Shape").disabled)
+	await create_timer(0.3).timeout
+	assert(not is_instance_valid(a) and b.health == 90)
+	print("ISO OK")
+	quit()
