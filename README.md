@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.328**. Amélioration héroïque dans la boutique : gains de dégâts montrés sur la carte avant l'achat, pastille « +30 % » dans le comparatif et infobulle des dégâts avant et après ; règles inchangées. [Notes](design/essais/v0328_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.328).
+
 **Prototype v0.327**. Comparatif de la boutique : exemples chiffrés de la marque, de l'aura, du butin et de la cible blessée, trajet ralenti, portraits des ennemis, route, paliers des vétérans, délai des explosions, rôles, talents communs, déblocage du renfort comparé et statut des recrues voisines ; règles inchangées. [Notes](design/essais/v0327_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.327).
 
 **Prototype v0.326**. Comparatif de la boutique : repères du rayon de l'explosion et de la distance d'un rebond, barres des dégâts par voisin, total et jauge de la brûlure et de la malédiction ; règles inchangées. [Notes](design/essais/v0326_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.326).

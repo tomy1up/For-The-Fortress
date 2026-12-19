@@ -167,7 +167,7 @@ func verify_card(shop: ShopScreen, profile: Profile, side: int, index: int, tag:
 	var status: Label = shop.status_labels[index]
 	var problem: String = profile.heroic_upgrade_error(side,card.id) if owned else profile.shop_error(side,card.id)
 	var x: float = 32+index*624
-	check(buy.disabled == not problem.is_empty() and buy.tooltip_text == ("+30 % à tous les dégâts de cette unité en Héroïque et en Mythique. " if owned and not upgraded else "")+problem,"%s : achat et infobulle inchangés" % tag)
+	check(buy.disabled == not problem.is_empty() and buy.accessibility_description == ("+30 % à tous les dégâts de cette unité en Héroïque et en Mythique. " if owned and not upgraded else "")+problem and buy.tooltip_text == ("" if owned and problem.is_empty() else buy.accessibility_description),"%s : achat et infobulle inchangés" % tag)
 	check(select.disabled == (profile.blocked or not owned or bank.shop_selected == card.id) and select.text == ("Option choisie" if bank.shop_selected == card.id else "Choisir pour la mission"),"%s : choix inchangé" % tag)
 	for pair in [[buy,Rect2(x,628,280,42)],[select,Rect2(x+296,628,296,42)]]:
 		var button: Button = pair[0]

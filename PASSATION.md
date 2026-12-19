@@ -446,6 +446,16 @@ Outil de contrôle : `--capture-timeline=<instants>` (dans `main.gd`, `_capture_
 
 **v0.217** : boutique à 20 unités (`Shop.RETIRED`, migration dans `meta_profile.gd::_accept_loaded`, rejeu des anciens rapports conservé), signal bref d'élimination (`valley_view.gd::_draw_eliminations`, `death_state` pour les quatre vues), garde vers la route (`road_facing`), visée inclinée du type 11 (`aim_pitch`, variantes `attack_up*|down*`). En attente de Codex : mort du Capitaine orc pour les trois autres diagonales (repli : fondu), gestes des autres unités, orientations des autres attaquants.
 
+## État au 19 décembre 2026 — Claude Code (v0.328 commitée ; l'état de sa publication se lit dans les releases GitHub)
+
+**v0.328** : amélioration héroïque dans la boutique (`77960339`, `95b85672`, `fb90b233`). Fiche `design/Boutique_heroique_v0328.md`, GDD 1.70 (MAJ-186). La v0.327 est publiée.
+
+**Contrôles réellement lancés** : régression 211/211, 2 186 952 contrôles ; défauts volontaires 24/24 (`C:/Projet/.tools/copieprof/mutation328.py`) ; 184 images d'ateliers identiques ; paquet 1 050 cas ; visuel 251/0.
+
+**Reste à brancher** :
+- statuts cumulés de la fiche des attaquants `a2018d08` (acceptés le 11 décembre) ;
+- dix entrées « Accord de principe pour intégration » de Codex, dont `a82cae22` et `b88defd7` : question posée au porteur, ne rien brancher sans sa réponse.
+
 ## État au 19 décembre 2026 — Claude Code (v0.327 commitée ; l'état de sa publication se lit dans les releases GitHub)
 
 **Correction** : ma section v0.326 ci-dessous dit « toutes les maquettes acceptées sont branchées » : c'est faux. Voir l'état ci-dessous.

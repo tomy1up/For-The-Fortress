@@ -576,8 +576,8 @@ func verify_footer(side: int) -> void:
 				note("footer_owned")
 				check(part_is(shop,24,y,"possedee_24","Débloquée définitivement","c5e7cc"),"%s : recrue débloquée" % tag)
 				check(part_is(shop,682,71,"choisie_24","Renfort choisi","a7edbf") == state.chosen and not part_is(shop,324,y,"choisie_24","Renfort choisi","a7edbf"),"%s : coche du renfort choisi près de son portrait seulement s'il l'est" % tag)
-				check(part_is(shop,624,y,"heroique_16","Amélioration acquise","ebd0ff") == p.heroic_upgraded(side,card.id),"%s : amélioration seulement si acquise" % tag)
-				check(parts == 1+int(p.heroic_upgraded(side,card.id)),"%s : pied de %d parties" % [tag,parts])
+				check(not has_text(shop,"Amélioration acquise") and (shop.comparison.layer.get_node_or_null("Chip1") != null) == p.heroic_upgraded(side,card.id),"%s : pastille héroïque dans l'en-tête seulement si acquise (v0.328)" % tag)
+				check(parts == 1,"%s : pied de %d parties" % [tag,parts])
 				if state.chosen: note("footer_chosen")
 				if p.heroic_upgraded(side,card.id): note("footer_heroic")
 			else:

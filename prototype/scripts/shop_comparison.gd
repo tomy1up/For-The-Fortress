@@ -10,6 +10,7 @@ extends RefCounted
 ##   de la marque (186ac461), du butin (51496917), de l'aura (d99a4b99) et de la cible blessée (0918c7b8), portraits des ennemis (37822742),
 ##   position sur la route (85dace8d), paliers des vétérans (e406cd1f), délai des explosions (c271cf61), rôles (cd4fc758), talents communs
 ##   (bd90bea7), déblocage du renfort comparé (c94b8d83), statut des recrues voisines (00907c6e), coche du renfort choisi (e2f96346).
+## v0.328 : pastille de l'amélioration héroïque par colonne (95b85672) et son infobulle de dégâts avant et après (fb90b233).
 ## Couleurs, tailles et libellés : habillage de prototype à confirmer.
 
 const Model = preload("res://scripts/valley_model.gd")
@@ -40,6 +41,7 @@ const ROLE_TITLES: Dictionary = {9:"Explosion à l’impact",39:"Mort de la cibl
 const LOOT_EXAMPLE := 5 # or d'une élimination ordinaire, pour l'exemple du pillage (51496917)
 const TRAVEL_TIP := "Distance parcourue en 3 s par une même cible sensible au ralentissement, sans autre effet. Chaque graduation marque une seconde."
 const ROAD_TIPS := ["Moins de 35 % du trajet parcouru.","De 35 à 65 % du trajet, bornes incluses.","Plus de 65 % du trajet parcouru."]
+const HEROIC_INKS := ["392d4c","9873b9","211d30"] # fond et filet de la pastille, fond de son infobulle
 const DELAY_TIP := "1 segment = 1 s. Chaque nouveau tir renouvelle le délai."
 
 var shop # ShopScreen ; pas de type pour éviter une dépendance circulaire entre les deux scripts
@@ -99,7 +101,7 @@ func decorate(index: int, card: Dictionary) -> void:
 		var portrait := Portraits.Portrait.new(Rect2(7,3,33,32),false);switcher.add_child(portrait)
 		Portraits.show_unit(portrait,card.type if paired else reference.type)
 	shop.comparison_note.hide();shop.comparison_note_mark.hide()
-	_footer(card)
+	_footer(card);_heroic_chips(card,reference)
 	var types: Array = [reference.type if paired else card.family,card.type]
 	_reach(types);_rhythm(types);_cost(types);_power(types)
 	if not paired: _crowds(card);_spreads(card);_bystanders(card)
@@ -496,7 +498,6 @@ func _footer(card: Dictionary) -> void:
 	elif bank.shop_owned.has(card.id):
 		_part(24,y,"possedee_24","Débloquée définitivement","c5e7cc")
 		if state.chosen: _part(682,71,"choisie_24","Renfort choisi","a7edbf") # e2f96346
-		if profile.heroic_upgraded(faction,card.id): _part(624,y,"heroique_16","Amélioration acquise","ebd0ff")
 	else:
 		var wins: int = int(profile.campaign_status(faction).completed)
 		var needed: int = int(card.get("unlock_missions",0))
@@ -519,7 +520,6 @@ func _offer(card: Dictionary, bank: Dictionary) -> void:
 	var keep: Control = layer;layer = band # les parties se posent dans le bandeau
 	if bank.shop_owned.has(card.id):
 		_part(74,34,"possedee_24","Renfort débloqué","c5e7cc")
-		if profile.heroic_upgraded(faction,card.id): _part(318,21,"heroique_16","Amélioration acquise","ebd0ff")
 	else:
 		_part(74,34,"po_16","Déblocage · %d PO" % card.po,"efe4c9")
 		var wins: int = int(profile.campaign_status(faction).completed)
@@ -581,6 +581,76 @@ func _role_chip(entry: Dictionary, x: float) -> void:
 	band.tooltip_text = "Par rapport à l’unité de base (%s)\n%s" % [Model.ROSTER[entry.family].name,entry.tradeoff]
 	_icon(band,"res://assets/ui/icons/%s_%d.png" % [tag,size],Vector2(18-size/2,18-size/2))
 	_line(band,ROLE_TITLES.get(entry.type,entry.role),36,6,250,14,"f3dca7")
+
+# ---------------------------------------------------------------- amélioration héroïque (95b85672, fb90b233)
+static var _heroic_cache: Dictionary = {}
+## Dégâts de niveau 1 sans autre bonus, avant et après l'amélioration héroïque, lus dans le combat : [libellé, avant, après].
+## Impact direct, puis voisin ou rebond, ou brûlure ou malédiction. Ni bonus de situation, ni explosion à la mort de la cible.
+static func heroic_rows(card: Dictionary) -> Array:
+	if _heroic_cache.has(card.type): return _heroic_cache[card.type]
+	var model := Model.new(true)
+	model.configure_auxiliary(card.type);model.select_faction(card.faction);model.heroic_upgrades.append(card.type)
+	var stats: Array = []
+	for difficulty in [0,1]:
+		model.difficulty = difficulty;stats.append(model.purchase_preview_stats(3,card.type))
+	var titles: Dictionary = {"damage":"Impact direct","secondary_damage":"Par rebond" if card.family == 3 else "Par voisin","curse_damage":("Brûlure" if ShopMarks.curse_icon(card.type).begins_with("brulure") else "Malédiction")+" × 2"}
+	var rows: Array = []
+	for field in titles:
+		if stats[0][field] > 0: rows.append([titles[field],number(stats[0][field]),number(stats[1][field])])
+	_heroic_cache[card.type] = rows
+	return rows
+
+## Cadre violet de l'amélioration héroïque, partagé avec les cartes de la boutique.
+static func heroic_frame(at: Vector2, area: Vector2, ink: String = HEROIC_INKS[0], radius: int = 6) -> Panel:
+	var frame := Panel.new();frame.position = at;frame.size = area
+	var style := StyleBoxFlat.new();style.bg_color = Color(ink);style.border_color = Color(HEROIC_INKS[1])
+	style.set_border_width_all(1);style.set_corner_radius_all(radius);frame.add_theme_stylebox_override("panel",style)
+	return frame
+
+## Une pastille par unité améliorée : la recrue à droite, et le renfort choisi à gauche quand les deux sont comparés. Les chiffres du tableau restent de base.
+func _heroic_chips(card: Dictionary, reference: Dictionary) -> void:
+	for side in range(2):
+		if side == 0 and not paired: continue
+		var unit: Dictionary = [reference,card][side]
+		if not shop.profile.heroic_upgraded(shop.faction,unit.id): continue
+		var chip: Panel = heroic_frame(Vector2(528+300*side,69),Vector2(76,28));chip.name = "Chip%d" % side;layer.add_child(chip)
+		var mark := ShopMarks.Mark.new();chip.add_child(mark);mark.show_tag("heroique_16",Vector2(5,6))
+		var amount: String = "+%d %%" % roundi(100*Model.HEROIC_UPGRADE_BONUS)
+		_line(chip,amount,24,2,51,15,"ebd0ff").mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.accessibility_name = "%s : amélioration acquise, %s de dégâts en Héroïque et en Mythique" % [unit.name,amount]
+		var box: Panel = _heroic_gain(unit,side)
+		chip.focus_mode = Control.FOCUS_ALL
+		chip.mouse_entered.connect(_show_gain.bind(box));chip.focus_entered.connect(_show_gain.bind(box))
+		chip.mouse_exited.connect(_end_gain.bind(box));chip.focus_exited.connect(_end_gain.bind(box))
+
+## Infobulle de la pastille : au-dessus de la fiche, à 6 px au moins du haut de l'écran.
+func _heroic_gain(unit: Dictionary, side: int) -> Panel:
+	var rows: Array = heroic_rows(unit)
+	var area := Vector2(302,42+25*rows.size())
+	var box: Panel = heroic_frame(Vector2(302+324*side,maxf(-8-area.y,6-shop.comparison_panel.position.y)),area,HEROIC_INKS[2],7)
+	box.name = "Gain%d" % side;box.z_index = 9;box.mouse_filter = Control.MOUSE_FILTER_IGNORE;layer.add_child(box)
+	var mark := ShopMarks.Mark.new();box.add_child(mark);mark.show_tag("heroique_16",Vector2(13,10))
+	_line(box,"Héroïque et Mythique",36,6,249,15,"e3c3ff")
+	for index in range(rows.size()):
+		var y: float = 32+25*index
+		_line(box,rows[index][0],14,y,145,14,"eee9dc");_line(box,rows[index][1],161,y,51,15,"d6d1de")
+		_line(box,"→",214,y,22,16,"b298d2");_line(box,rows[index][2],241,y,60,15,"ebc8ff")
+	for child in box.get_children(): child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.hide()
+	return box
+
+func _show_gain(box: Panel) -> void:
+	for other in box.get_parent().get_children():
+		if str(other.name).begins_with("Gain"): other.hide()
+	box.show()
+## La souris partie, l'infobulle de la pastille qui a le focus revient.
+func _end_gain(box: Panel) -> void:
+	box.hide()
+	var parent: Node = box.get_parent()
+	if parent == null or not parent.is_inside_tree(): return
+	for side in range(2):
+		var chip: Control = parent.get_node_or_null("Chip%d" % side)
+		if chip != null and chip.has_focus(): parent.get_node("Gain%d" % side).show()
 
 # ---------------------------------------------------------------- jauges des quatre premières lignes
 func _reach(types: Array) -> void: # 70a7baf2

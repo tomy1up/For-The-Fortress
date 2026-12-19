@@ -125,7 +125,7 @@ func verify_shop_screen() -> void:
 	check(screen.buy_buttons[0].text == "Améliorer · %d PO" % int(card.po) and screen.buy_marks[0].tag == "lock" and screen.buy_buttons[0].disabled and screen.buy_buttons[0].tooltip_text.contains("Héroïque est ouvert"),"Boutique : amélioration annoncée mais fermée avant l'Héroïque")
 	var p: Profile = veteran(faction,100);p.buy_shop_unit(faction,card.id)
 	screen.open(p,faction)
-	check(not screen.buy_buttons[0].disabled and screen.buy_buttons[0].tooltip_text.begins_with("+30 %"),"Boutique : amélioration proposée une fois l'Héroïque ouvert")
+	check(not screen.buy_buttons[0].disabled and screen.buy_buttons[0].accessibility_description.begins_with("+30 %"),"Boutique : amélioration proposée une fois l'Héroïque ouvert")
 	var resource: int = int(p.data.banks[faction].resource)
 	screen._buy(0)
 	check(p.heroic_upgraded(faction,card.id) and int(p.data.banks[faction].resource) == resource-int(card.po),"Boutique : le bouton achète l'amélioration")

@@ -96,6 +96,8 @@ var detail_labels: Array[Label] = []
 var gate_layers: Array[Control] = []
 var balance_preview: Panel
 var preview_index: int = -1
+var heroic_layer: Control # gains de l'amélioration montrés sur la carte survolée (v0.328, 77960339)
+var heroic_index: int = -1
 var page_buttons: Array[Button] = []
 var choice_band: Control
 var choice_tiles: Array = []
@@ -277,6 +279,7 @@ func open(for_profile: RefCounted,for_faction: int) -> void:
 	profile = for_profile;faction = for_faction;all_cards = Shop.for_faction(faction);page = 0;preview_index = -1;show();refresh();back_button.grab_focus()
 func refresh() -> void:
 	if profile == null: return
+	_clear_heroic_gain()
 	page = clampi(page,0,maxi(0,(all_cards.size()-1)/PAGE_SIZE))
 	cards = all_cards.slice(page*PAGE_SIZE,page*PAGE_SIZE+PAGE_SIZE)
 	heading.text = "Boutique · "+("Alliance" if faction == 0 else "Horde")
@@ -318,7 +321,10 @@ func refresh() -> void:
 		_show_gates(index,card)
 		buy_buttons[index].text = state.buy
 		buy_buttons[index].disabled = not (heroic_problem if owned else profile.shop_error(faction,card.id)).is_empty()
-		buy_buttons[index].tooltip_text = ("+30 % à tous les dégâts de cette unité en Héroïque et en Mythique. " if owned and not upgraded else "")+(heroic_problem if owned else profile.shop_error(faction,card.id))
+		# Amélioration disponible : la carte montre elle-même les gains (77960339) ; la phrase reste lue par les aides d'accessibilité.
+		var explained: String = ("+30 % à tous les dégâts de cette unité en Héroïque et en Mythique. " if owned and not upgraded else "")+(heroic_problem if owned else profile.shop_error(faction,card.id))
+		buy_buttons[index].accessibility_description = explained
+		buy_buttons[index].tooltip_text = "" if owned and heroic_problem.is_empty() else explained
 		buy_marks[index].show_tag(state.buy_tag,ShopMarks.BUY_MARK_AT)
 		select_buttons[index].text = "Option choisie" if selected else "Choisir pour la mission"
 		select_buttons[index].disabled = profile.blocked or profile.shop_locked or not owned or selected
@@ -444,14 +450,46 @@ func previewed_card() -> Dictionary:
 func _update_preview() -> void:
 	if balance_preview == null: return
 	var card: Dictionary = previewed_card()
+	_clear_heroic_gain()
 	balance_preview.visible = not card.is_empty();balance.visible = card.is_empty()
 	if card.is_empty(): return
 	var bank: Dictionary = profile.data.banks[faction]
+	if bank.shop_owned.has(card.id): _show_heroic_gain(preview_index,card)
 	Portraits.show_unit(balance_preview.get_node("Portrait"),card.type)
 	balance_preview.get_node("UnitName").text = card.name
 	balance_preview.get_node("AfterCaption").text = "Après amélioration" if bank.shop_owned.has(card.id) else "Après achat"
 	balance_preview.get_node("Balance").text = "%d PO" % int(bank.resource)
 	balance_preview.get_node("After").text = "%d PO" % (int(bank.resource)-int(card.po))
+# ---------------------------------------------------------------- gains avant l'achat héroïque (77960339)
+## Remplace sur la carte les dégâts par « avant → après », la ligne de l'effet de même, et le statut par les difficultés concernées.
+func _show_heroic_gain(index: int, card: Dictionary) -> void:
+	var rows: Array = ShopComparison.heroic_rows(card)
+	heroic_index = index
+	heroic_layer = Control.new();heroic_layer.name = "HeroicGain";heroic_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE;card_panels[index].add_child(heroic_layer)
+	status_marks[index].hide();status_labels[index].hide();stat_layers[index].get_node("Tile1").hide()
+	var tile: Panel = ShopComparison.heroic_frame(STAT_ORIGIN+Vector2(STAT_STEP,0),STAT_TILE);tile.name = "Tile";tile.mouse_filter = Control.MOUSE_FILTER_IGNORE;heroic_layer.add_child(tile)
+	var icon := ShopMarks.Mark.new();tile.add_child(icon);icon.show_tag("degats_16",Vector2(9,15))
+	_heroic_text(tile,STAT_CAPTIONS[1],Vector2(33,0),140,13,"dbc1ef")
+	_heroic_text(tile,"%s  →  %s" % [rows[0][1],rows[0][2]],Vector2(33,19),140,16,"f6e5ff")
+	if rows.size() > 1:
+		detail_labels[index].hide()
+		var text: String = "%s   %s  →  %s   ·   " % [rows[1][0],rows[1][1],rows[1][2]]
+		if card.stats.has("secondary_cap"): text += "%d autre%s max." % [card.stats.secondary_cap," cible" if card.stats.secondary_cap == 1 else "s cibles"]
+		else: text = "%s   %s  →  %s   ·   après 1 s, puis après 2 s" % [_curse_label(card.type),rows[1][1],rows[1][2]]
+		_heroic_text(heroic_layer,text,Vector2(47,253),521,15,"e6c6ff")
+	var mark := ShopMarks.Mark.new();heroic_layer.add_child(mark);mark.show_tag("heroique_16",Vector2(29,398))
+	_heroic_text(heroic_layer,"Héroïque et Mythique   ·   +%d %% de dégâts" % roundi(100*Model.HEROIC_UPGRADE_BONUS),Vector2(56,394),500,16,"e6c6ff")
+func _heroic_text(parent: Control, text: String, at: Vector2, width: float, size: int, ink: String) -> void:
+	var label: Label = label_at(parent,text,Rect2(at,Vector2(width,23)),size);label.add_theme_color_override("font_color",Color(ink));label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+## Rend la carte à ses valeurs. Appelé avant tout remplissage des cartes : une autre recrue peut occuper la place.
+func _clear_heroic_gain() -> void:
+	if heroic_index < 0: return
+	var panel: Node = heroic_layer.get_parent()
+	if panel != null: panel.remove_child(heroic_layer)
+	heroic_layer.queue_free();heroic_layer = null
+	status_marks[heroic_index].visible = not status_marks[heroic_index].tag.is_empty();status_labels[heroic_index].show()
+	stat_layers[heroic_index].get_node("Tile1").show();detail_labels[heroic_index].show()
+	heroic_index = -1
 # ---------------------------------------------------------------- accès direct aux pages (9983bb49) et coche du choix (867bd4aa)
 func _build_page_bar() -> void:
 	page_label.hide() # le numéro de page reste lu par les infobulles des paires
