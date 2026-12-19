@@ -146,3 +146,19 @@ Le GIF de travail contient 88 images à 20 ms, avec un dessin tous les 80 ms à 
 - Cases — 0, 12, 44, 28, 13, 1, 16, 40, 17, 20, 18, 19, 14, 46, 30, 34, 3, 24, 25, 42, 43, 15.
 - Abscisses — 355, 356, 357, 358, 347, 362, 363, 359, 354, 355, 357, 365, 359, 359, 364, 375, 350, 351, 346, 356, 342, 357.
 - Bas des cases utiles — 584, 591, 596, 597, 591, 584, 601, 604, 598, 600, 605, 609, 602, 605, 609, 605, 610, 610, 609, 605, 605, 593.
+
+## Passage des jambes sur 24 dessins
+
+![22 à gauche, 24 à droite, vitesse doublée en bas](essais/infanterie_v0326/Guerrier_24.gif)
+
+[Comparaison à 60 images/s sur six secondes](essais/infanterie_v0326/Guerrier_24.mp4) · [Planche](essais/infanterie_v0326/Guerrier_24.png) · [Treizième feuille](essais/infanterie_v0326/Guerrier_croise.png)
+
+Les dessins de gauche de la feuille ajoutent les poses 7 et 18. Chacun représente le guerrier entier. Le pied passe derrière la jambe claire au premier pas et devant la jambe sombre au second. La case 35 essayée à la place de la 50 provoquait un recul de 1,92 px. Le montage retenu conserve une échelle commune et cale chaque dessin entier sur le sol.
+
+Sur les appuis plats 4–12 et 16–23, le plus grand écart entre deux positions de la pointe au sol est respectivement de 1,17 et 1,05 px environ. Un glissement cumulé reste visible, notamment en fin d’appui clair. Le déplacement horizontal maximal du centre du bandeau passe de 6,09 à 3,83 px sur l’agrandissement, soit de 1,16 à 0,73 px au format du plateau. Vérifier encore le rythme du passage 17–18 et la hauteur de la tête en 7.
+
+Atelier Godot à 36 et 72 px/s, même sol à gauche et à droite. Les deux colonnes donnent 22 et 24 images de personnage distinctes sur le premier cycle. Le raccord et les deux tours du bas sont identiques avant encodage. Le MP4 restitue 360 images. Le GIF de 60 images dure une seconde et son écart moyen maximal par canal reste inférieur à 0,50 sur 255. Privilégier la vidéo pour la cadence. Aucune intégration en mission.
+
+- Cases — 0, 12, 44, 28, 13, 1, 48, 16, 40, 17, 20, 18, 19, 14, 46, 30, 34, 50, 3, 24, 25, 42, 43, 15.
+- Abscisses — 355, 356, 357, 355, 346, 354, 386, 368, 361, 355, 357, 359, 364, 358, 356, 356, 365, 368, 354, 355, 350, 357, 340, 357.
+- Bas des cases utiles — 584, 591, 596, 597, 591, 584, 585, 601, 604, 598, 600, 605, 609, 602, 605, 609, 605, 602, 610, 610, 609, 605, 605, 593.
