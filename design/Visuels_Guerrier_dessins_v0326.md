@@ -162,3 +162,22 @@ Atelier Godot à 36 et 72 px/s, même sol à gauche et à droite. Les deux colon
 - Cases — 0, 12, 44, 28, 13, 1, 48, 16, 40, 17, 20, 18, 19, 14, 46, 30, 34, 50, 3, 24, 25, 42, 43, 15.
 - Abscisses — 355, 356, 357, 355, 346, 354, 386, 368, 361, 355, 357, 359, 364, 358, 356, 356, 365, 368, 354, 355, 350, 357, 340, 357.
 - Bas des cases utiles — 584, 591, 596, 597, 591, 584, 585, 601, 604, 598, 600, 605, 609, 602, 605, 609, 605, 602, 610, 610, 609, 605, 605, 593.
+
+## Stabilité et cadence sur 30 dessins
+
+[Vidéo à 60 images/s](essais/infanterie_v0326/Guerrier_30.mp4) · [Planche](essais/infanterie_v0326/Guerrier_30.png) · [Quatorzième feuille](essais/infanterie_v0326/Guerrier_reprise.png)
+
+![24 à gauche, 30 à droite, double vitesse en bas](essais/infanterie_v0326/Guerrier_30.gif)
+
+En atelier, les anciennes poses 7 et 18 avaient une ceinture trop haute. Remplacement et ajout de six dessins nets au cycle. Chaque dessin complet est normalisé sans modifier son rapport largeur/hauteur. Le sommet de la silhouette suit une légère oscillation de deux pas. Aucune articulation animée séparément.
+
+- Sur un cycle de 36 px en une seconde, le rendu à 60 Hz alterne deux et trois images par dessin à gauche. À droite, exactement deux images par dessin puis une à vitesse double. Raccord et deux tours du bas identiques avant encodage.
+- À 0,058 px par unité source, la hauteur varie de 33,0 à 35,1 px avant et de 33,8 à 34,4 px après. Plus grand saut entre dessins de 0,99 à 0,12 px. Écart maximal sommet–boucle de ceinture entre deux dessins de 1,10 à 0,70 px. Le centre du rouge du bandeau se décale horizontalement au maximum de 3,83 puis 1,83 px sur le rendu agrandi.
+- Les volumes ne sont pas strictement identiques. La position des défenses sous le bandeau change encore, notamment entre 22 et 23. Le repère de la pointe au sol varie jusqu’à environ 1,8 px entre poses en 26–27. Reprendre les bottes en 8–9 et 26–27 avant intégration. Contrôle hors mission.
+
+Montage depuis zéro, découpe intérieure de 3 px pour éviter les bords des autres cases.
+
+- Cases — 0, 12, 44, 28, 52, 13, 1, 54, 16, 40, 5, 17, 20, 21, 18, 19, 14, 46, 30, 34, 33, 55, 3, 24, 25, 11, 7, 42, 43, 15.
+- Abscisses — 356,357,354,353,380,350,358,386,369,358,346,357,360,360,364,368,358,354,354,365,369,325,355,352,348,365,357,361,339,358.
+- Bas — 584,591,596,597,617,591,584,618,601,604,583,598,600,600,605,609,602,605,609,605,602,618,610,610,609,603,589,605,605,593.
+- Facteurs uniformes — 1.01288,1.00112,0.99055,0.9848,0.96117,1.00112,1.01288,0.97116,1.0094,1.00177,1.02754,1.01871,1.01378,1.01113,1.00259,0.99063,0.98261,0.97401,0.97005,0.99055,0.9977,0.96935,0.97438,0.97442,0.98183,1.01176,1.02047,1.00347,1.00085,1.00259.
