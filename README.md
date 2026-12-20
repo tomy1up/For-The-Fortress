@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.332**. États des ennemis lisibles dans les vagues denses : marque, pillage et volatilité contre la barre de vie, signes simplifiés, cadre doré au survol ; règles inchangées. [Notes](design/essais/v0332_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.332).
+
 **Prototype v0.331**. Gestes de tir du Rôdeur elfe et du Mousquetaire nain, contours plus réguliers des défenseurs et des attaquants de faction, décor regroupé aux missions 67 et 75 ; règles inchangées. [Notes](design/essais/v0331_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.331).
 
 **Prototype v0.330**. Cartes et aperçus de la boutique : rôle et famille en images, dégâts améliorés à côté des dégâts de base, conditions de l'amélioration en jauges, renfort envisagé montré avant le clic ; règles inchangées. [Notes](design/essais/v0330_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.330).

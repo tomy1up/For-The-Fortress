@@ -1197,13 +1197,23 @@ static func mark_display_pending(enemy: Dictionary, elapsed: float, shots: Array
 
 ## Repères compacts des effets de boutique (lots 815fc15 et eb15ffb de Codex, validés par le porteur le 22 novembre 2026) : quand une autre cible
 ## porteuse d'un état passe à moins de 64 px (distance projetée), les cercles s'effacent au profit d'une rangée sur fond sombre reliée à la jauge ;
-## l'espacement passe de 26 à 15 px et les symboles de 22 à 14 px, entièrement à 40 px. Quand un état voisin apparaît, expire ou meurt avec sa cible,
+## l'espacement passe de 26 à 9 px et les symboles de 22 à 9 px, entièrement à 40 px. Quand un état voisin apparaît, expire ou meurt avec sa cible,
 ## le passage se fait en BADGE_BLEND_TIME secondes de combat (il suit la vitesse et s'arrête avec la pause). Bornes : réglages de prototype à confirmer.
+## Rangée resserrée contre la jauge et cadre de la cible inspectée (v0.332, maquettes 3d3e1d25 et f3182274 de Codex, intégration demandée par le porteur le 20 décembre 2026) :
+## la rangée de la v0.242 (15 px d'espacement, 16 px de haut) recouvrait celle du voisin quand les ennemis se suivaient à une vingtaine de pixels.
 const BADGE_COMPACT_FAR := 64.0
 const BADGE_COMPACT_NEAR := 40.0
-const BADGE_COMPACT_SPACING := 15.0
-const BADGE_COMPACT_SIZE := 14.0
+const BADGE_CENTER := -10.0 # cercles d'une cible isolée, par rapport au haut de la barre
+const BADGE_COMPACT_CENTER := -7.0
+const BADGE_COMPACT_HEIGHT := 10.0
+const BADGE_COMPACT_SPACING := 9.0
+const BADGE_COMPACT_SIZE := 9.0
+const BADGE_SHIELD_LIFT := Vector2(3.0,7.0) # jauge de bouclier longue, écu doré des groupes
+const BADGE_INSPECTED_CENTER := -14.0
+const BADGE_INSPECTED_FRAME := Vector2(36,14)
+const BADGE_FILL := Color(0.035,0.085,0.08)
 const BADGE_BLEND_TIME := 0.25
+var _badge_frame := Rect2() # cadre des états de la cible inspectée, pour l'image en cours
 var _badge_blend: Dictionary = {} # id d'ennemi -> {"value", "time"} : compacité affichée et temps de combat de la dernière image
 
 static func badge_compactness(nearest: float) -> float:
@@ -1231,6 +1241,57 @@ func badge_compactness_now(enemy: Dictionary) -> float:
 	_badge_blend[enemy.id] = {"value":value,"time":model.elapsed}
 	return value
 
+## Signes de la rangée serrée, au pixel (maquette 3d3e1d25 de Codex) : losange de marque, pièce du pillage, éclat de volatilité. Les grands symboles réduits à 9 px ne se lisent plus.
+const BADGE_SIGNS: Dictionary = {
+	"mark":["....#....","...###...","..##.##..",".##...##.","..##.##..","...###...","....#...."],
+	"loot":["...###...","..##o##..",".###o###.",".###o###.",".###o###.","..#####..","...###..."],
+	"volatile":["..#...#..","..#####..","..#####..","###ooo###","..#####..","..#####..","..#...#.."]}
+const BADGE_SIGN_COLORS: Dictionary = {"mark":[Color("ff709e")],"loot":[Color("ffdd63"),Color("77420c")],"volatile":[Color("ff8633"),Color("fff0bc")]}
+static var _badge_signs: Dictionary = {}
+static func badge_sign(name: String) -> Texture2D:
+	if not _badge_signs.has(name):
+		var rows: Array = BADGE_SIGNS[name]
+		var image := Image.create_empty(str(rows[0]).length(),rows.size(),false,Image.FORMAT_RGBA8)
+		for y in range(rows.size()):
+			for x in range(str(rows[y]).length()):
+				var ink: int = "#o".find(str(rows[y])[x])
+				if ink >= 0: image.set_pixel(x,y,BADGE_SIGN_COLORS[name][ink])
+		_badge_signs[name] = ImageTexture.create_from_image(image)
+	return _badge_signs[name]
+
+## Place d'une rangée d'états : centre, emprise et compacité. `bar` est le coin haut gauche de la barre de vie. Un bouclier relève la rangée serrée au-dessus de sa jauge ;
+## la cible inspectée dans un groupe prend un cadre fixe, relié à sa jauge par le chevron d'inspection.
+static func badge_layout(bar: Vector2, count: int, compactness: float, lift: float, inspected: bool) -> Dictionary:
+	var tight: float = BADGE_INSPECTED_CENTER if inspected else BADGE_COMPACT_CENTER-lift
+	if compactness >= 1.0: bar = bar.round() # signes nets, comme l'écu doré
+	var center: Vector2 = bar+Vector2(12,lerpf(BADGE_CENTER,tight,compactness))
+	var spacing: float = lerpf(FX_BADGE_SPACING,BADGE_COMPACT_SPACING,compactness)
+	var loose := Vector2(float(count-1)*FX_BADGE_SPACING+FX_BADGE_SIZE.x*1.24,FX_BADGE_SIZE.y*1.24)
+	var row: Vector2 = BADGE_INSPECTED_FRAME if inspected else Vector2(float(count)*BADGE_COMPACT_SPACING+4.0,BADGE_COMPACT_HEIGHT)
+	var size: Vector2 = loose.lerp(row,compactness)
+	return {"center":center,"spacing":spacing,"row":Rect2(center-row*0.5,row),"rect":Rect2(center-size*0.5,size)}
+
+## Hauteur prise par le bouclier au-dessus de la barre : jauge longue, ou écu doré des groupes serrés.
+func badge_shield_lift(enemy: Dictionary) -> float:
+	return lerpf(BADGE_SHIELD_LIFT.x,BADGE_SHIELD_LIFT.y,alarm_compact(int(enemy.id))) if float(enemy.get("shield",0.0)) > 0.0 else 0.0
+
+func enemy_bar_position(enemy: Dictionary, point: Vector2) -> Vector2:
+	return point+Vector2(-12,-39*_enemy_scale(enemy))-Vector2(0,updraft_lift(enemy))
+
+## Cadre de la cible inspectée, connu avant le dessin des ennemis ; vide si elle est isolée, sans état ou sans barre de vie affichée.
+func inspected_badge_frame(points: Dictionary) -> Rect2:
+	for enemy in model.enemies:
+		if int(enemy.id) != inspected_enemy_id or not points.has(int(enemy.id)) or model.enemy_underground(enemy): continue
+		var count: int = enemy_badges(enemy,model.elapsed,model.shots).size()
+		if count == 0: break
+		var compactness: float = badge_compactness_now(enemy)
+		if compactness > 0.0: return badge_layout(enemy_bar_position(enemy,points[int(enemy.id)]),count,compactness,0.0,true).rect
+	return Rect2()
+
+## Seuls les voisins dont la rangée toucherait le cadre de la cible inspectée s'effacent, le temps du survol.
+func badges_hidden(enemy: Dictionary, rect: Rect2) -> bool:
+	return int(enemy.id) != inspected_enemy_id and _badge_frame.has_area() and _badge_frame.intersects(rect)
+
 func _draw_enemy_badges(enemy: Dictionary, bar_position: Vector2) -> void:
 	var badges: Array[String] = enemy_badges(enemy,model.elapsed,model.shots)
 	if badges.is_empty():
@@ -1238,15 +1299,21 @@ func _draw_enemy_badges(enemy: Dictionary, bar_position: Vector2) -> void:
 		return
 	var textures := {"mark":FX_MARK,"loot":FX_LOOT,"volatile":FX_VOLATILE}
 	var compactness: float = badge_compactness_now(enemy)
-	var group_center: Vector2 = bar_position+Vector2(12,lerpf(-10.0,-13.0,compactness))
-	if compactness > 0.0:
-		var half_width: float = maxf(8.0,badges.size()*7.5+2.5)
-		var fill := Color(0.035,0.085,0.08,0.93*compactness)
-		draw_rect(Rect2(group_center+Vector2(-half_width+8,-8),Vector2(maxf(0.0,half_width*2-16),16)),fill)
-		draw_circle(group_center+Vector2(-half_width+8,0),8,fill,true,-1,true)
-		draw_circle(group_center+Vector2(half_width-8,0),8,fill,true,-1,true)
-		draw_line(group_center+Vector2(0,8),bar_position+Vector2(12,-1),Color(0.75,0.79,0.71,0.8*compactness),1.0,true)
-	var spacing: float = lerpf(FX_BADGE_SPACING,BADGE_COMPACT_SPACING,compactness)
+	var inspected: bool = int(enemy.id) == inspected_enemy_id
+	var layout: Dictionary = badge_layout(bar_position,badges.size(),compactness,badge_shield_lift(enemy),inspected)
+	if badges_hidden(enemy,layout.rect): return
+	var group_center: Vector2 = layout.center
+	var row: Rect2 = layout.row
+	if compactness > 0.0 and inspected:
+		draw_rect(row,Color(BADGE_FILL,compactness))
+		draw_rect(row.grow(-0.5),Color(BAR_INSPECTED,compactness),false,1.0)
+	elif compactness > 0.0:
+		var radius: float = row.size.y*0.5
+		var fill := Color(BADGE_FILL,0.93*compactness)
+		draw_rect(row.grow_individual(-radius,0,-radius,0),fill)
+		draw_circle(Vector2(row.position.x+radius,group_center.y),radius,fill,true,-1,true)
+		draw_circle(Vector2(row.end.x-radius,group_center.y),radius,fill,true,-1,true)
+	var spacing: float = layout.spacing
 	var size: float = lerpf(FX_BADGE_SIZE.x,BADGE_COMPACT_SIZE,compactness)
 	for index in range(badges.size()):
 		var center: Vector2 = group_center+Vector2((float(index)-float(badges.size()-1)*0.5)*spacing,0)
@@ -1254,10 +1321,13 @@ func _draw_enemy_badges(enemy: Dictionary, bar_position: Vector2) -> void:
 			var fade: float = 1.0-compactness
 			draw_circle(center,FX_BADGE_SIZE.x*0.62,Color(0.05,0.07,0.06,0.78*fade),true,-1,true)
 			draw_arc(center,FX_BADGE_SIZE.x*0.62,0.0,TAU,20,Color(FX_BADGE_COLORS[badges[index]],fade),1.6,true)
-		var inset: float = (7.0 if badges[index] == "loot" else 3.0)*compactness # Recadrage de l'essai de Codex : symbole plus serré en rangée.
 		var texture: Texture2D = textures[badges[index]]
-		var source := Rect2(Vector2.ONE*inset,texture.get_size()-Vector2.ONE*2.0*inset)
-		draw_texture_rect_region(texture,Rect2(center-Vector2.ONE*size*0.5,Vector2.ONE*size),source)
+		if compactness < 1.0:
+			var inset: float = (7.0 if badges[index] == "loot" else 3.0)*compactness # recadrage de l'essai de Codex pendant le passage en rangée
+			draw_texture_rect_region(texture,Rect2(center-Vector2.ONE*size*0.5,Vector2.ONE*size),Rect2(Vector2.ONE*inset,texture.get_size()-Vector2.ONE*2.0*inset),Color(1,1,1,1.0-compactness))
+		if compactness > 0.0:
+			var sign: Texture2D = badge_sign(badges[index])
+			draw_texture(sign,(center-sign.get_size()*0.5).round() if compactness >= 1.0 else center-sign.get_size()*0.5,Color(1,1,1,compactness))
 
 ## Explosions de réaction en chaîne : anneau bref et éclats, à la position de l'ennemi mort.
 func _stage_volatile_bursts() -> void:
@@ -2333,6 +2403,7 @@ func _stage_actors(ghost: Dictionary) -> void:
 		_mark(ghost.point.y,_draw_purchase_ring.bind(ghost))
 		_at(ghost.point.y,STAGE_UNIT,"ghost",_draw_purchase_ghost.bind(ghost))
 	_update_alarm_crowd(points)
+	_badge_frame = inspected_badge_frame(points)
 
 ## Effets ancrés au sol ou attachés à une unité. Les vapeurs toxiques et les volutes du Drain d'âmes restent des nappes à plat, sous les silhouettes.
 func _stage_effects(protection_positions: Dictionary) -> void:
@@ -2416,7 +2487,7 @@ func _draw_enemy_actor(enemy: Dictionary, point: Vector2, birth: Dictionary) -> 
 	if birth.has("age") and float(birth.age) < EMBER_BIRTH_BAR: return # jauges des deux Braises : après leur écart
 	if enemy.has("boost_until"): _draw_speed_lines(point,enemy)
 	var ratio: float = clampf(visual_hp(enemy) / enemy.get("max_hp", 40.0), 0.0, 1.0)
-	var bar_position: Vector2 = point + Vector2(-12, -39 * _enemy_scale(enemy)) - Vector2(0,updraft_lift(enemy))
+	var bar_position: Vector2 = enemy_bar_position(enemy,point)
 	if int(enemy.id) == inspected_enemy_id: _inspected_bar = bar_position+Vector2(12,0)
 	if int(enemy.id) == _inspected_guardian_id: _guardian_bar = bar_position+Vector2(12,0)
 	draw_rect(Rect2(bar_position, Vector2(24, 4)), Color("472f2a"))

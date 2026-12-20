@@ -2,14 +2,15 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 20 décembre 2026 — Claude Code (v0.331 publiée, aucun lot en cours)
+## État au 20 décembre 2026 — Claude Code (v0.332 prête en local, publication à demander)
 
-**v0.331** : fusion d'`art/codex` (`ecce14ef`), gestes du Rôdeur et du Mousquetaire, planches lissées, décor des missions 67 et 75. Fiche `design/Lots_Codex_v0331.md`, GDD 1.73 (MAJ-189). Contrôles de la version : régression 214/214 (2 199 067 contrôles, 17 tests Python), défauts volontaires 9/9, paquet 1 050 cas, 251 captures sans écart après mise à jour des références.
+**v0.332** : états des ennemis lisibles dans les vagues denses (maquettes `3d3e1d25` et `f3182274`), demandée par le porteur le 20 décembre. Fiche `design/Etats_vagues_denses_v0332.md`, GDD 1.74 (MAJ-190). Contrôles : régression 215/215 (2 199 200 contrôles, 17 tests Python), défauts volontaires 14/14, paquet vérifié (1 239 contrôles de sources), régression visuelle 251 captures, aucun écart. Export prêt dans `dist/v0332-validation`.
+
+**v0.331** : publiée, dernière version en ligne.
 
 **Organisation du travail** (plan approuvé par le porteur le 19 décembre 2026, aucun changement de jeu) : `AGENTS.md` allégé, procédures dans `.claude/skills/`, garde des commandes et contrôle de fin de tour dans `.claude/hooks/`, `quick_check.py` et `audit_maquettes.py`. Mes anciennes sections sont dans [design/archives/PASSATION_Claude_2026-11_2026-12.md](design/archives/PASSATION_Claude_2026-11_2026-12.md).
 
 **Reste à brancher ou à décider**
-- Mode compact des états de renforts dans une vague dense (proposition de Codex du 16 décembre, `design/Visuels_Etats_groupes_v0325.md`).
 - Départs synchronisés du Grenadier et du Traqueur (14 décembre).
 
 **Questions ouvertes pour le porteur**, à confirmer en jeu
