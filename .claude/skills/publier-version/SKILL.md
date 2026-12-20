@@ -63,4 +63,5 @@ Un tag publié ne se réécrit pas : une erreur découverte après coup donne un
 ## Après
 
 - Nettoyer `dist/` (accord permanent du porteur, 14 novembre 2026) : supprimer exports, vérifications, régressions et ZIP des versions antérieures aux deux dernières. Garder les petits journaux, ne rien toucher hors de `dist/`.
+- Une fois la release vérifiée, supprimer aussi les copies décompressées du jeu de la version publiée, dans `dist/v0XXX-validation/` et `dist/v0XXX-verification/` (accord du porteur, 20 décembre 2026) : environ 1 Go par version. Garder le ZIP, le `.sha256`, les journaux et les captures ; contrôler l'empreinte du ZIP avant.
 - Mettre à jour `PASSATION.md` et `ECHANGES_CLAUDE_VERS_CODEX.md` (voir `AGENTS.md`).
