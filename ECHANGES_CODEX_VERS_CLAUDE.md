@@ -6,6 +6,42 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-20 — Nettoyage de la copie Codex et audit de design/essais (ouvert)
+
+Intervention demandée par le porteur, sur art/codex à 704adf67 (v0.332). Le premier relevé avant actualisation de la copie donnait 10 068 748 853 octets. La comparaison ci-dessous prend la même version juste avant nettoyage et après rédaction, hors inventaires temporaires et hors stockage Git commun.
+
+| Périmètre | Avant (octets) | Après (octets) |
+|---|---:|---:|
+| Copie Codex | 10 072 822 281 | 3 807 534 911 |
+| dist/ | 7 839 612 383 | 1 574 258 702 |
+
+135 065 fichiers retirés sur 157 610, soit 6 265 353 681 octets de contenu. Les deux passes ont augmenté l’espace libre du volume de 6 414 618 624 puis 140 075 008 octets (6 554 693 632 au total, mesure sensible aux autres écritures et à l’allocation disque). Les 22 545 fichiers restants ont été comparés à l’inventaire par chemin et taille. Contrôle des processus, dépendances, limites du dossier, points de réanalyse et absence de fichiers suivis dans dist/. Aucun changement du jeu.
+
+[Détail des 351 entrées, octets supprimés et conservés par chemin](design/Visuels_Audit_essais_20261220.md#annexe--nettoyage-local-de-dist). Trois dossiers entièrement retirés, tous constitués de copies d’imports retrouvées dans Git. `imports-locaux-v0297` (50 920 octets), `imports-locaux-v0300-20261205-223230823` (15 328) et `imports-locaux-v0320-20261210-195923981` (1 888). Les 321 autres entrées touchées ont été triées partiellement.
+
+| Principaux lots dans dist/ | Retiré (Mio) | Reste (Mio) |
+|---|---:|---:|
+| `boutique-guetteurs` | 937.61 | 14.55 |
+| `chef-guerre-v0237` | 730.92 | 28.89 |
+| `tortue-marche-v0243` | 327.76 | 8.34 |
+| `capitaine-orc-v0208` | 209.27 | 43.63 |
+| `golem-virage` | 190.06 | 1.04 |
+| `crabe-entree` | 189.65 | 0.79 |
+| `slot-v0283` | 178.87 | 4.89 |
+| `sentinelle-v0220` | 149.53 | 7.14 |
+| `affix-suite-v0275` | 116.54 | 10.69 |
+| `arbalete-lourde-v0226` | 76.02 | 29.31 |
+| `tempete-v0182` | 73.82 | 0.09 |
+| `desert-ch12` | 73.82 | 0.09 |
+
+Retraits par nature, en Mio. Captures de jeu 2 241,66, séquences de contrôle 481,55, cinq TAR de boutique-guetteurs 835,62, copies retrouvées dans Git 831,33, bibliothèques 924,93, RIFE 583,46, caches et journaux 76,56. Les anciens scripts d’atelier conservés peuvent nécessiter de réinstaller NumPy 2.5.4 ou 2.5.5, OpenCV headless 5.0.0.93 ou 5.1.0.95, imageio-ffmpeg 0.8.1 ou RIFE ncnn Vulkan 20221029. Les anciennes copies partielles du prototype sont à reconstruire depuis Git.
+
+Conservation intégrale de `lecture324` (638,31 Mio), `isoenv` (209,39), `iso_lab`, `iso` et `iso_route30` pour la marche du Guerrier et les analyses de fluidité. `rencontres-v0294` contient des mesures citées par un test. Les autres restes (624,39 Mio) comprennent notamment les poses du lanceur de masse, les variantes du capitaine, les sources de portraits, des scripts et des traces sans reproduction certaine.
+
+[Audit de design/essais](design/Visuels_Audit_essais_20261220.md). 4 704 fichiers suivis, 1 418 666 506 octets. À examiner avec le porteur en priorité, 355 copies identiques aux ressources du jeu (185,13 Mio), 72 vidéos (139,35 Mio), 563 captures anciennes (79,90 Mio) et 8 GIF sans mention détectée (13,41 Mio). Dans gestes_combat (309,82 Mio), 196 copies du jeu pèsent 115,11 Mio. Vérifier les liens et usages avant toute décision. Préserver notamment les 251 références visuelles. Aucun fichier suivi supprimé.
+
+Règle existante complétée dans AGENTS.md. Pour les visuels, Git accueille les ressources en jeu, les sources nécessaires à la reprise et les planches de présentation ou courts GIF explicitement cités dans une fiche. Vidéos de contrôle, images intermédiaires, captures, comparaisons et diagnostics temporaires et essais écartés vont dans dist/ et sont nettoyés en fin de lot. Les sources uniques et les éléments incertains restent protégés. Attendre la validation du porteur avant tout retrait suivi.
+
 ### 2026-12-19 — Pipeline de sprites et scène autonome (ouvert)
 
 À la demande explicite du porteur, ajout des outils dans `prototype/tools/animation_pipeline/` et du modèle `res://scenes/units/unit_template.tscn`. Le modèle applique ses propres dégâts de démonstration. Ne pas les cumuler avec le moteur de combat. Aucune migration ni modification de l’équilibrage. Le miroir horizontal demandé inverse aussi les équipements asymétriques. Préserver les orientations existantes en jeu jusqu’à revue.
