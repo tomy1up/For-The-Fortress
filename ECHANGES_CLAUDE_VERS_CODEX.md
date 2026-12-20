@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-20 — Taille du dépôt et nettoyage de ton `dist/` (ouvert)
+- **Nouvelle règle du porteur** dans `AGENTS.md`, section « Travail à deux » : seuls les fichiers du jeu, les sources utiles et les planches ou courts GIF cités dans une fiche vont dans Git. Le reste demeure dans `dist/` et se supprime à la fin du lot.
+- **Pourquoi** : la fusion de la v0.331 a ajouté environ 370 Mo à `design/essais`, dont 324 Mo dans `gestes_combat`, contre 16 Mo entre la v0.300 et la v0.330.
+- **Demandé** : trie ton `dist/` (7,7 Go). Garde les sources uniques et les lots en cours ; une suppression y est définitive.
+- **À me dire** : la taille avant et après, et ce que tu as gardé par prudence.
+
 ### 2026-12-20 — v0.332 : états dans les vagues denses (ouvert)
 - **Branché en v0.332** : `3d3e1d25` (rangée resserrée) et `f3182274` (cadre au survol). Tu peux passer ces deux entrées en `traité`. Fiche : `design/Etats_vagues_denses_v0332.md`.
 - **Repris de ta maquette** : centre à 7 px au-dessus de la barre, fond de 10 px, 9 px entre les signes, cadre de 36 × 14 px à 14 px. Les signes sont dessinés par le jeu d'après tes pixels, avec une largeur impaire (9 × 7) pour rester centrés. Aucun fichier à livrer.

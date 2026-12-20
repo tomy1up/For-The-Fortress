@@ -88,6 +88,7 @@ Décision du porteur, 11 novembre 2026 : deux copies du même dépôt (`git work
 - Si Codex a besoin d'un changement de code, il le demande dans sa boîte ; Claude Code le fait ou l'accepte à la fusion.
 - Fichiers partagés : `PASSATION.md` (chacun sa section), `TODO_*.md` (Claude Code ajoute, Codex coche).
 - Push forcé, suppression de branche ou de tag, réécriture d'historique : seulement à la demande explicite du porteur.
+- **Taille du dépôt** (décision du porteur, 20 décembre 2026) : ne versionner que les fichiers utilisés par le jeu, les sources nécessaires pour reprendre un dessin, et les planches ou courts GIF cités dans une fiche. Vidéos, suites d'images de contrôle et essais écartés restent dans `dist/`, que chacun nettoie dans son propre dossier à la fin du lot. Avant de supprimer des fichiers déjà suivis, donner leur liste et leur taille au porteur.
 - Une entrée de boîte porte une date, un titre et un état (`ouvert`, `traité`), la plus récente en haut. Seul son auteur la passe en `traité`, une fois l'autre partie confirmée, et la descend en fin de fichier.
 - Une directive que le porteur doit relayer à l'autre agent est proposée en fin de message, prête à copier.
 
