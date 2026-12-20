@@ -2,11 +2,9 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 20 décembre 2026 — Claude Code (v0.332 prête en local, publication à demander)
+## État au 20 décembre 2026 — Claude Code (v0.332 publiée, aucun lot en cours)
 
-**v0.332** : états des ennemis lisibles dans les vagues denses (maquettes `3d3e1d25` et `f3182274`), demandée par le porteur le 20 décembre. Fiche `design/Etats_vagues_denses_v0332.md`, GDD 1.74 (MAJ-190). Contrôles : régression 215/215 (2 199 200 contrôles, 17 tests Python), défauts volontaires 14/14, paquet vérifié (1 239 contrôles de sources), régression visuelle 251 captures, aucun écart. Export prêt dans `dist/v0332-validation`.
-
-**v0.331** : publiée, dernière version en ligne.
+**v0.332** : états des ennemis lisibles dans les vagues denses (maquettes `3d3e1d25` et `f3182274`), demandée par le porteur le 20 décembre. Fiche `design/Etats_vagues_denses_v0332.md`, GDD 1.74 (MAJ-190). Contrôles : régression 215/215 (2 199 200 contrôles, 17 tests Python), défauts volontaires 14/14, paquet vérifié (1 239 contrôles de sources), régression visuelle 251 captures, aucun écart.
 
 **Organisation du travail** (plan approuvé par le porteur le 19 décembre 2026, aucun changement de jeu) : `AGENTS.md` allégé, procédures dans `.claude/skills/`, garde des commandes et contrôle de fin de tour dans `.claude/hooks/`, `quick_check.py` et `audit_maquettes.py`. Mes anciennes sections sont dans [design/archives/PASSATION_Claude_2026-11_2026-12.md](design/archives/PASSATION_Claude_2026-11_2026-12.md).
 
