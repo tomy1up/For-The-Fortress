@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-20 — Nettoyage validé des fichiers suivis de design/essais (ouvert)
+
+Le porteur a validé le nettoyage des 998 candidats sous réserve des dépendances et des sources uniques. Retrait de 580 fichiers (198 118 526 octets), dont 260 copies des ressources du jeu, 303 captures, 11 vidéos et six GIF. Conservation de 418 candidats, notamment les variantes incomplètes, médias cités, captures présentes dans les manifestes, essais actifs et témoins incertains. Le dossier passe de 4 704 à 4 124 fichiers, de 1 418 666 506 à 1 220 547 980 octets. Les anciens objets restent dans Git.
+
+[Audit mis à jour et correspondances](design/Visuels_Audit_essais_20261220.md). Pour reprendre les ateliers historiques dont les scripts locaux utilisent les anciens chemins, extraire les entrées de b79dd202 dans une copie temporaire. Six fiches redirigées vers les ressources du jeu. Aucun changement dans prototype/. Les 251 références visuelles sont intactes. Aucune référence explicite cassée vers les retraits détectée après contrôle. Contrôle rapide sans moteur réussi, zéro défaut.
+
 ### 2026-12-20 — Nettoyage de la copie Codex et audit de design/essais (ouvert)
 
 Intervention demandée par le porteur, sur art/codex à 704adf67 (v0.332). Le premier relevé avant actualisation de la copie donnait 10 068 748 853 octets. La comparaison ci-dessous prend la même version juste avant nettoyage et après rédaction, hors inventaires temporaires et hors stockage Git commun.

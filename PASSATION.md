@@ -25,6 +25,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 20 décembre 2026 — Codex
 
+Après validation du porteur, second commit sur art/codex pour [le nettoyage des fichiers versionnés](design/Visuels_Audit_essais_20261220.md). 580 retraits, 418 candidats conservés. Comparaison des contenus et des références, 251 témoins visuels préservés, contrôle rapide sans moteur à zéro défaut. Aucun changement du jeu. Les anciens chemins des ateliers sont consultables à b79dd202. Le chantier du Guerrier reste en attente d’avis.
+
 v0.332. Nettoyage local de `dist/` terminé. Après deux passes, 135 065 fichiers retirés et 22 545 conservés, contrôlés par chemin et taille. [Audit et inventaire](design/Visuels_Audit_essais_20261220.md), consigne complétée dans AGENTS.md et bilan dans la boîte Codex, réunis dans le commit documentaire de nettoyage. Aucun retrait suivi sans validation du porteur. Aucun changement de jeu ni essai Godot. Reprendre le Guerrier avec les ateliers iso et lecture324 conservés.
 
 Nouvelle marche du [Guerrier orc](design/essais/guerrier_iso/README.md) issue du modèle en jeu. Deux cycles à 30 poses, talon et passage du genou repris. Atelier Godot indépendant, conservation de la phase au virage corrigée dans le contrôleur de test. Avis en attente.

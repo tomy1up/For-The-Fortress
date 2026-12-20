@@ -1,5 +1,94 @@
 # Audit des fichiers suivis de design/essais · 20 décembre 2026
 
+## Suite du 20 décembre 2026 · Retraits validés par le porteur
+
+Le relevé initial ci-dessous décrit la situation avant nettoyage. Sur les 998 candidats validés, 580 ont été retirés (198 118 526 octets) et 418 conservés. Le dossier suivi contient désormais 4 124 fichiers (1 220 547 980 octets). Aucun changement des ressources du jeu.
+
+| Famille | Retirés | Mio retirés | Gardés | Mio gardés |
+|---|---:|---:|---:|---:|
+| jeu | 260 | 130.9 | 95 | 54.24 |
+| vidéo | 11 | 2.07 | 61 | 137.28 |
+| capture | 303 | 44.55 | 260 | 35.35 |
+| GIF à vérifier | 6 | 11.42 | 2 | 1.99 |
+
+Contrôles effectués sur les liens Markdown, les chemins dans les scripts et les manifestes, les noms de médias et les contenus Git. Parmi les 2 127 couples fiche et cible valides vers les essais, trois liens vers des dossiers retirés renvoient maintenant aux fichiers du jeu. Les autres cibles restent accessibles. Les 303 captures retirées sont des sorties de jeu de 1 280 pixels de large, dont les 144 images de v0109_game_frames. Les 11 vidéos et six GIF retirés sont des lectures de contrôle sans référence détectée hors inventaire.
+
+Conservation des fichiers cités ou nécessaires à une variante, des ensembles incomplets ou divergents, des témoins des distributions, des deux GIF du Crabe seuls dans leur dossier et des ateliers actifs. Les 251 références de régression visuelle ne faisaient pas partie des candidats. Les scripts temporaires historiques de dist/ peuvent encore attendre leur ancienne arborescence. Pour rejouer un ancien atelier, reconstituer ses entrées depuis b79dd202 dans une copie temporaire. Les anciennes indications de livraison dans les échanges portent sur ces versions historiques.
+
+### Correspondance des copies retirées
+
+Chemins source sous design/essais/ et cible sous prototype/assets/. Les noms de fichiers sont identiques. Pour connaître les chemins individuels, consulter le diff du commit de nettoyage par rapport à b79dd202.
+
+| Ancien dossier | Ressources conservées | Fichiers |
+|---|---|---:|
+| `paladin_lumiere_v0270/defender.alliance.paladin/` | `animations/defender.alliance.paladin/` | 5 |
+| `gestes_combat/archer_double/defender.alliance.doublearcher/` | `animations/defender.alliance.doublearcher/` | 7 |
+| `gestes_combat/hache_en_chaine/defender.horde.chainaxe/` | `animations/defender.horde.chainaxe/` | 7 |
+| `gestes_combat/lance_epieu_orc/defender.horde.spearman/` | `animations/defender.horde.spearman/` | 9 |
+| `gestes_combat/arbalete_lourde/defender.alliance.heavycrossbow/` | `animations/defender.alliance.heavycrossbow/` | 8 |
+| `gestes_combat/lance_eclats_gobelin/defender.horde.shardthrower/` | `animations/defender.horde.shardthrower/` | 7 |
+| `gestes_combat/lanceur_double_troll/defender.horde.doublethrower/` | `animations/defender.horde.doublethrower/` | 8 |
+| `gestes_combat/fronde_elfe/defender.alliance.sling/` | `animations/defender.alliance.sling/` | 7 |
+| `gestes_combat/sentinelle_elfe/defender.alliance.sentinel/` | `animations/defender.alliance.sentinel/` | 5 |
+| `gestes_combat/veilleur_cendres/defender.horde.watcher/` | `animations/defender.horde.watcher/` | 5 |
+| `gestes_combat/bruleur_cendres/defender.horde.cinderburner/` | `animations/defender.horde.cinderburner/` | 5 |
+| `eclaireur_gobelin/enemy.horde.scout/` | `animations/enemy.horde.scout/` | 4 |
+| `gestes_combat/chaman_incantation/gabarit_constant/defender.horde.shaman/` | `animations/defender.horde.shaman/` | 3 |
+| `gestes_combat/pyromancien_incantation/buste_stable/defender.alliance.pyromancer/` | `animations/defender.alliance.pyromancer/` | 5 |
+| `gestes_combat/catapulte_gobeline/defender.horde.catapult/` | `animations/defender.horde.catapult/` | 7 |
+| `gestes_combat/mage_foudre/defender.alliance.lightning/` | `animations/defender.alliance.lightning/` | 5 |
+| `gestes_combat/lanceur_masse_orc/poses_entieres/defender.horde.maceman/` | `animations/defender.horde.maceman/` | 7 |
+| `gestes_combat/bombardier_nain/defender.alliance.bombard/` | `animations/defender.alliance.bombard/` | 3 |
+| `gestes_combat/pretre_guerrier/defender.alliance.priest/` | `animations/defender.alliance.priest/` | 5 |
+| `bouquetin_marche_v0263/` | `animations/enemy.neutral.ibex/` | 3 |
+| `bouquetin_charge_v0264/enemy.neutral.ibex.charge_1/` | `animations/enemy.neutral.ibex.charge_1/` | 3 |
+| `bouquetin_charge_v0264/enemy.neutral.ibex.charge_2/` | `animations/enemy.neutral.ibex.charge_2/` | 3 |
+| `gestes_combat/mage_givre/defender.alliance.frostmage/` | `animations/defender.alliance.frostmage/` | 5 |
+| `bouquetin_charge_v0264/enemy.neutral.ibex.charge_3/` | `animations/enemy.neutral.ibex.charge_3/` | 3 |
+| `bouquetin_charge_v0264/enemy.neutral.ibex.charge_4/` | `animations/enemy.neutral.ibex.charge_4/` | 3 |
+| `golem_appuis_v0264/` | `animations/enemy.neutral.magma_golem/` | 3 |
+| `crabe_entree_v0270/` | `animations/enemy.neutral.crab/` | 5 |
+| `gestes_combat/observateur/defender.alliance.observer/` | `animations/defender.alliance.observer/` | 3 |
+| `gestes_combat/chef_guerre_veteran/defender.horde.warveteran/` | `animations/defender.horde.warveteran/` | 3 |
+| `braise_course_v0264/` | `animations/enemy.neutral.ember/` | 3 |
+| `gestes_combat/sarbacane_gobeline/defender.horde.blowgun/` | `animations/defender.horde.blowgun/` | 5 |
+| `gestes_combat/arquebusiere_naine/defender.alliance.arquebusier/` | `animations/defender.alliance.arquebusier/` | 3 |
+| `gestes_combat/ancien_tribus/defender.horde.elder/` | `animations/defender.horde.elder/` | 3 |
+| `gestes_combat/piegeur_nain/defender.alliance.trapper/` | `animations/defender.alliance.trapper/` | 3 |
+| `gestes_combat/chaman_marais/defender.horde.swampshaman/` | `animations/defender.horde.swampshaman/` | 3 |
+| `gestes_combat/marchand_mercenaire/defender.alliance.mercenary/` | `animations/defender.alliance.mercenary/` | 3 |
+| `taupe_marche_v0270/` | `animations/enemy.neutral.mole/` | 3 |
+| `scorpion_course_v0270/` | `animations/enemy.neutral.scorpion/` | 3 |
+| `gestes_combat/alchimiste_gnome/defender.alliance.alchemist/` | `animations/defender.alliance.alchemist/` | 3 |
+| `gestes_combat/pillard_gobelin/defender.horde.pillager/` | `animations/defender.horde.pillager/` | 3 |
+| `gestes_combat/poseur_mines/defender.horde.minelayer/` | `animations/defender.horde.minelayer/` | 3 |
+| `gestes_combat/gobelin_braises/defender.horde.kamikaze/` | `animations/defender.horde.kamikaze/` | 3 |
+| `gestes_combat/veteran_royal/defender.alliance.veteran/` | `animations/defender.alliance.veteran/` | 3 |
+| `gestes_combat/totem_guerre/defender.horde.wartotem/` | `animations/defender.horde.wartotem/` | 3 |
+| `gestes_combat/balliste_royale/defender.alliance.ballista/` | `animations/defender.alliance.ballista/` | 3 |
+| `taupe_souterrain_v0270/effect.mole_burrow/` | `animations/effect.mole_burrow/` | 4 |
+| `gestes_combat/baliste_guerre/defender.horde.warballista/` | `animations/defender.horde.warballista/` | 3 |
+| `golem_eclatement_v0270/effect.magma_golem_burst/` | `animations/effect.magma_golem_burst/` | 2 |
+| `crabe_elimination_v0270/effect.crab_elimination/` | `animations/effect.crab_elimination/` | 2 |
+| `taupe_elimination_v0270/effect.mole_elimination/` | `animations/effect.mole_elimination/` | 2 |
+| `braise_extinction_v0270/effect.ember_extinction/` | `animations/effect.ember_extinction/` | 2 |
+| `scorpion_elimination_v0270/effect.scorpion_elimination/` | `animations/effect.scorpion_elimination/` | 2 |
+| `bouquetin_elimination_v0264/effect.ibex_elimination/` | `animations/effect.ibex_elimination/` | 2 |
+| `icones_interface_lot5/style_5a/` | `ui/icons/` | 16 |
+| `effets_boutique/` | `effects/shop/` | 6 |
+| `annonces_vague_v0275/` | `ui/combat/waves/` | 3 |
+| `bandeau_courants_v0274/` | `ui/combat/affixes/` | 2 |
+| `bandeau_tempete_v0274/` | `ui/combat/affixes/` | 2 |
+| `bandeau_vapeurs_v0274/` | `ui/combat/affixes/` | 2 |
+| `bandeau_crue_v0274/` | `ui/combat/affixes/` | 2 |
+| `bandeau_brume_v0274/` | `ui/combat/affixes/` | 2 |
+| `bandeau_drain_v0274/` | `ui/combat/affixes/` | 2 |
+| `bandeau_eboulement_v0274/` | `ui/combat/affixes/` | 2 |
+| `onglets_difficulte_v0272/` | `ui/campaign/` | 4 |
+| `bandeau_eruptions_v0274/` | `ui/combat/affixes/` | 2 |
+
+## Inventaire initial avant validation
+
 Inventaire de 704adf67, v0.332. Les 4704 fichiers représentent 1418666506 octets. Aucun retrait autorisé. Les tailles sont en Mio (1 048 576 octets). Les lignes de chaque tableau sont disjointes.
 
 ## Critères et possibilité de reprise
