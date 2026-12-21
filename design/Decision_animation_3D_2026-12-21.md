@@ -51,6 +51,8 @@ Les outils sont hors du dépôt, dans `C:\Projet\.tools\essai3d\`.
 - **Cadrage commun** : échelle fixe (`ortho_scale` = 17) et racine du squelette ancrée en (128, 205) dans la case de rendu, soit `foot` = (64 ; 102,5). Le point d'appui est ainsi le même dans les quatre vues.
 - **Taille** : le personnage mesure environ 30,8 px de jeu, comme l'ancienne marche dessinée, d'où `display_height` = 47,51.
 - **Avance** : `mode` = `distance` et `stride` = 14,28 px de jeu par cycle. La foulée est mesurée sur le pied posé dans la vue sud-est, pour qu'il ne glisse pas.
+- **Import** : `mipmaps/generate=true` dans chaque `.import`, comme les autres planches d'unités ; Godot écrit `false` par défaut.
+- **Publication** : v0.333.
 - **Assemblage** : `planches_jeu.py`, hors dépôt, produit les quatre planches et `animation.json`.
 - **Contrôlé** : le validateur indique 92 dossiers et 0 problème. Les suites `test_animation_library`, `test_enemy_art`, `test_elimination_signal` et `test_enemy_walk` passent. Les captures en combat (mission 41, Alliance) montrent les quatre vues, les virages et les recouvrements avec un défenseur placé devant. Vidéo en jeu à 60 images/s.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (marche dessinée, 2,5 Mo) ont été retirées du dossier le 21 décembre avec l'accord du porteur ; elles restent dans l'historique Git.
