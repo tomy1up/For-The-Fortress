@@ -2,9 +2,11 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 20 décembre 2026 — Claude Code (v0.332 publiée, aucun lot en cours)
+## État au 21 décembre 2026 — Claude Code (v0.333 publiée, aucun lot en cours)
 
-**v0.332** : états des ennemis lisibles dans les vagues denses (maquettes `3d3e1d25` et `f3182274`), demandée par le porteur le 20 décembre. Fiche `design/Etats_vagues_denses_v0332.md`, GDD 1.74 (MAJ-190). Contrôles : régression 215/215 (2 199 200 contrôles, 17 tests Python), défauts volontaires 14/14, paquet vérifié (1 239 contrôles de sources), régression visuelle 251 captures, aucun écart.
+**v0.333** : marche du Guerrier orc en 3D rendue en sprites (quatre vues, 48 poses), demandée par le porteur le 21 décembre. Fiche `design/Decision_animation_3D_2026-12-21.md`, GDD 1.75 (MAJ-191, O-033). Contrôles : régression 215/215 (2 199 202 contrôles, 17 tests Python), paquet vérifié (1 240 contrôles de sources), régression visuelle 251 captures sans écart après renouvellement de 29 références, 17 captures du paquet changées, toutes au Guerrier. Vitesse ×2 non contrôlée en jeu.
+
+**Animation 3D, suite** : le style est à juger en jeu par le porteur (couleurs plus vives, silhouette plus fine, hache moins lisible que dans l'ancienne marche). Retouches de Codex à essayer : filet sombre sous le bandana et à la mâchoire, reflet sur le tranchant, hache écartée. Ordre des unités suivantes à décider (O-033). Les scripts et le modèle sont hors dépôt, dans `C:/Projet/.tools/essai3d/`. L'abonnement Tripo du porteur expire le 21 janvier 2027.
 
 **Organisation du travail** (plan approuvé par le porteur le 19 décembre 2026, aucun changement de jeu) : `AGENTS.md` allégé, procédures dans `.claude/skills/`, garde des commandes et contrôle de fin de tour dans `.claude/hooks/`, `quick_check.py` et `audit_maquettes.py`. Mes anciennes sections sont dans [design/archives/PASSATION_Claude_2026-11_2026-12.md](design/archives/PASSATION_Claude_2026-11_2026-12.md).
 
@@ -21,6 +23,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - Les rapports se rejouent avec les règles de talents de leur version (`Replay.talent_rules_for`).
 - Emplacements des cartes 52 à 80 choisis par simulation avec les talents réels : refaire la simulation si une carte change.
 - Tout nouveau type d'ennemi doit être couvert par les tableaux indexés de `valley_view.gd` (`_enemy_scale`, `enemy_color`).
+- Une nouvelle planche d'unité s'importe avec `mipmaps/generate=true` dans son `.import` ; Godot écrit `false` par défaut (détecté par `test_visuals_v331.gd`).
 - Après une fusion d'images, réimporter avec Godot `--headless --path prototype --import`.
 
 ## État au 21 décembre 2026 — Codex

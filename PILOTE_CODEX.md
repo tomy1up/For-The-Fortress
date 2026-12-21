@@ -1,5 +1,10 @@
 # Pilote animations — consigne prête à lancer pour Codex
 
+> **Relève du 21 décembre 2026.** Les animations des unités passent en 3D rendue en sprites, faites par Claude Code ; Codex fournit les vues de référence et juge le rendu ([décision](design/Decision_animation_3D_2026-12-21.md)). Les consignes de dessin image par image ci-dessous sont gardées pour mémoire.
+> - **Fait** : marche du Guerrier orc (v0.333).
+> - **Arrêtés** : appuis, virages et marche dessinée du Guerrier orc ; cycles directionnels du Fantassin humain, du Capitaine humain, du Garde royal, du Garde noir, des Éclaireurs elfe et gobelin, du Colosse troll, du Brise-remparts nain, du Maréchal de l'Alliance et du Chef de guerre orc. Leurs études restent comme documentation.
+> - Les gestes et marches dessinés restent en jeu jusqu'à leur remplacement contrôlé.
+
 Préparé par Claude Code le 11 novembre 2026, à partir de la v0.174. À lire avec [TODO_ANIMATIONS_UNITES.md](TODO_ANIMATIONS_UNITES.md) (vue d'ensemble) et [design/Format_animations.md](design/Format_animations.md) (format technique). Le travail artistique est celui de Codex ; Claude Code n'y touche pas.
 
 ## Objectif
