@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.333**. Marche du Guerrier orc modélisée en 3D et rendue en sprites : quatre vues, 48 poses, avance calée sur la distance ; règles inchangées. [Notes](design/essais/v0333_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.333).
+
 **Prototype v0.332**. États des ennemis lisibles dans les vagues denses : marque, pillage et volatilité contre la barre de vie, signes simplifiés, cadre doré au survol ; règles inchangées. [Notes](design/essais/v0332_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.332).
 
 **Prototype v0.331**. Gestes de tir du Rôdeur elfe et du Mousquetaire nain, contours plus réguliers des défenseurs et des attaquants de faction, décor regroupé aux missions 67 et 75 ; règles inchangées. [Notes](design/essais/v0331_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.331).
