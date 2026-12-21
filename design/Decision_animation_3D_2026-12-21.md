@@ -12,6 +12,10 @@ Le modèle est créé à partir des vues de référence de Codex, puis gréé et
 - **Le rendu 3D est fluide.** Un premier essai avec un orc libre de droits (CC0, Quaternius) a été jugé « parfaitement fluide » le 21 décembre.
 - **Notre orc a été reproduit fidèlement.** Le modèle a été créé à partir des trois vues de Codex (face, profil, dos). Le porteur l'a jugé concluant le 21 décembre : « Concluant, on avance ».
 
+## Répartition
+
+Décision du porteur, 21 décembre 2026. **Codex** fournit les vues de référence (face, profil, dos, armes) et juge le rendu. **Claude Code** se charge du modèle, du squelette, des animations, du rendu et de l'intégration au jeu.
+
 ## Chaîne de fabrication
 
 Les outils sont hors du dépôt, dans `C:\Projet\.tools\essai3d\`.
@@ -41,6 +45,5 @@ Les outils sont hors du dépôt, dans `C:\Projet\.tools\essai3d\`.
 
 ## Points ouverts
 
-- **Répartition des rôles avec Codex.** Elle n'est pas encore décidée. La proposition est la suivante : Codex fournit les références et juge le rendu ; Claude Code se charge du modèle, du squelette, des animations, du rendu et de l'intégration.
 - **Intégration au jeu.** Il reste à définir les directions nécessaires et à caler l'avance sur les poses. Rien n'est encore branché.
 - **Abonnement Tripo.** Il a été pris par le porteur, puis résilié ; il reste actif jusqu'au 21 janvier 2027. Les modèles sont à exporter avant cette date. D'après les conditions de Tripo, les modèles créés pendant l'abonnement restent la propriété du porteur et ne servent pas à entraîner leurs modèles.

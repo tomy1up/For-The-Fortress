@@ -54,10 +54,10 @@ Une version est un lot cohérent, testé, exporté et publié, numéroté `0.XXX
 
 ## Répartition des rôles
 
-Décisions du porteur des 9, 15 et 16 novembre 2026.
+Décisions du porteur des 9, 15 et 16 novembre 2026 ; animations des unités, 21 décembre 2026.
 
-- **Codex** : toute la production artistique. Sprites, poses, planches, animations dessinées, icônes, décors, palettes, habillage des cartes, direction graphique des écrans.
-- **Claude Code** : le code (règles, campagne, missions, interface, tests, export, publication), les effets dessinés par le jeu (projectiles, impacts, anneaux, particules, traînées, avertissements, synchronisations) et le contrôle visuel des captures, dont il signale les défauts à Codex.
+- **Codex** : toute la production artistique. Sprites, icônes, décors, palettes, habillage des cartes, direction graphique des écrans. Pour les animations des unités, il fournit les vues de référence (face, profil, dos, armes) et juge le rendu.
+- **Claude Code** : le code (règles, campagne, missions, interface, tests, export, publication), les animations des unités en 3D (modèle, squelette, animations, rendu, intégration), les effets dessinés par le jeu (projectiles, impacts, anneaux, particules, traînées, avertissements, synchronisations) et le contrôle visuel des captures, dont il signale les défauts à Codex.
 - **Son** : Claude Code, par banques libres de droits (CC0 de préférence, aucune dépense), sources et licences dans `design/Credits_audio.md`. En attente de longue durée depuis le 24 novembre 2026 : ne pas le proposer.
 - Un visuel manquant s'ajoute à `TODO_VISUELS.md` avec son contexte ; un emplacement neutre ou un visuel existant permet au code d'avancer.
 

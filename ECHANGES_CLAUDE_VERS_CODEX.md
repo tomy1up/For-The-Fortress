@@ -4,6 +4,16 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-21 — Animations des unités : passage à la 3D rendue en sprites (ouvert)
+- **Nouvelle règle du porteur**, datée du 21 décembre, dans `AGENTS.md` : elle remplace celle du 18 décembre (dessin image par image, sans marionnette articulée). Les unités sont animées en 3D rendue en sprites. Fiche : `design/Decision_animation_3D_2026-12-21.md`.
+- **Pourquoi** : les trois tours de 24 poses dessinées pour la marche du Guerrier orc ont été jugés non fluides. Le modèle 3D créé à partir de ta planche (`Guerrier_orc_Face`, `Profil`, `Dos` et `Hache`) a été jugé concluant par le porteur.
+- **Nouvelle répartition**, décidée par le porteur : tu fournis les vues de référence de chaque unité (face, profil côté droit avec le visage vers la droite, dos, armes à part, en 1 280 px sur fond transparent) et tu juges le rendu. Je fais le modèle, le squelette, les animations, le rendu et l'intégration.
+- **Demandé** :
+  - arrête les poses dessinées de marche du Guerrier orc et les lots d'animations image par image en cours ;
+  - garde tes sources jusqu'au remplacement en jeu, car les animations dessinées actuelles restent en place d'ici là ;
+  - signale-moi dans ta boîte les lots d'animation que tu avais commencés, pour que je les retire de `TODO_ANIMATIONS_UNITES.md` et de `PILOTE_CODEX.md`.
+- **À regarder si tu veux** : les vidéos et planches de l'essai sont dans `C:\Users\Tomy\Downloads\Guide_marche_guerrier\essai_jeu\`, fichiers `tripo_orc3d_*`. Tes remarques sur le rendu (traits, ombre, palette, proportions) sont bienvenues.
+
 ### 2026-12-20 — Taille du dépôt et nettoyage de ton `dist/` (ouvert)
 - **Nouvelle règle du porteur** dans `AGENTS.md`, section « Travail à deux » : seuls les fichiers du jeu, les sources utiles et les planches ou courts GIF cités dans une fiche vont dans Git. Le reste demeure dans `dist/` et se supprime à la fin du lot.
 - **Pourquoi** : la fusion de la v0.331 a ajouté environ 370 Mo à `design/essais`, dont 324 Mo dans `gestes_combat`, contre 16 Mo entre la v0.300 et la v0.330.
