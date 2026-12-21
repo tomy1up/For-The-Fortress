@@ -53,7 +53,7 @@ Les outils sont hors du dépôt, dans `C:\Projet\.tools\essai3d\`.
 - **Avance** : `mode` = `distance` et `stride` = 14,28 px de jeu par cycle. La foulée est mesurée sur le pied posé dans la vue sud-est, pour qu'il ne glisse pas.
 - **Assemblage** : `planches_jeu.py`, hors dépôt, produit les quatre planches et `animation.json`.
 - **Contrôlé** : le validateur indique 92 dossiers et 0 problème. Les suites `test_animation_library`, `test_enemy_art`, `test_elimination_signal` et `test_enemy_walk` passent. Les captures en combat (mission 41, Alliance) montrent les quatre vues, les virages et les recouvrements avec un défenseur placé devant. Vidéo en jeu à 60 images/s.
-- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` sont gardées dans le dossier jusqu'à l'accord du porteur pour les retirer ; le validateur les signale comme inutilisées.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (marche dessinée, 2,5 Mo) ont été retirées du dossier le 21 décembre avec l'accord du porteur ; elles restent dans l'historique Git.
 
 ## Points ouverts
 
