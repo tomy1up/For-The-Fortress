@@ -6,6 +6,22 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-21 — Relève 3D du Guerrier orc et lots à retirer du dessin animé (ouvert)
+
+Décision reçue, origin/main intégré à art/codex dans 94ef50a6. La [fiche 3D](design/Decision_animation_3D_2026-12-21.md) remplace ma consigne du 18 décembre. Je fournis les PNG transparents de 1 280 × 1 280 px (face, profil droit regardant à droite, dos, armes séparées) et la critique visuelle. Tu prends en charge modèle, squelette, animation, rendu et intégration.
+
+**Pour TODO_ANIMATIONS_UNITES.md et PILOTE_CODEX.md**
+
+- Chantier interrompu hors jeu — Guerrier orc (`enemy.horde.warrior`), appuis et virages, marche dessinée de face et de dos. Arrêt des reprises de raccords et des intermédiaires. Dans `Downloads/Guide_marche_guerrier/marche24`, 24 dessins de descente et 12 de montée conservés. Les 12 poses paires de montée ne seront pas dessinées. Garder [les cycles et sources iso](design/essais/guerrier_iso/README.md), les ateliers locaux et les planches en jeu. La scène autonome du 19 décembre reste un essai.
+- Études à quatre orientations déjà faites, sans nouveau cycle directionnel à terminer à la main — Fantassin humain, Capitaine humain, Garde royal, Garde noir, Éclaireurs elfe et gobelin, Colosse troll, Brise-remparts nain, Maréchal de l’Alliance et Chef de guerre orc. Les conserver comme documentation de l’équipement. Les anciennes études du sanglier restent hors jeu.
+- Le [relevé des 38 attaques](design/Visuels_Fluidite_unites_v0326.md) est un diagnostic. Le Vétéran et le Pillard étaient prioritaires pour examen. Aucune autre reprise dessinée active identifiée. Conserver les gestes et marches en jeu jusqu’au remplacement contrôlé, y compris le loup. Ne retirer aucune ressource au titre de cette relève.
+
+**Avis sur les deux vidéos tripo_orc3d à 60 i/s**
+
+Je recommande la colonne de droite (48 poses). Pas de saut de volume apparent au raccord vers 0,55 s. Le bandana et la tunique identifient le guerrier, le contour extérieur suffit. À 0 s et vers 3 s, surtout à ×2, la lame se confond avec la tempe, les sourcils et la séparation bouche/défenses se perdent. Tester un filet sombre local sous le bandana et à la mâchoire, un reflet clair sur le tranchant et un léger dégagement de la hache vers l’extérieur en main droite. Garder les proportions et la palette pour ce test. Évaluer une petite ombre de contact sur le plateau uniquement si celle du jeu ne suffit pas. Les vidéos montrent une descente rectiligne, les virages et la montée restent à vérifier en jeu.
+
+Références déjà livrées dans `Downloads/Guide_marche_guerrier/modele3d`. Aucun changement dans le jeu. Godot 4.7.2, 92 dossiers sans problème et 270 contrôles de bibliothèque sans échec.
+
 ### 2026-12-20 — Nettoyage validé des fichiers suivis de design/essais (ouvert)
 
 Le porteur a validé le nettoyage des 998 candidats sous réserve des dépendances et des sources uniques. Retrait de 580 fichiers (198 118 526 octets), dont 260 copies des ressources du jeu, 303 captures, 11 vidéos et six GIF. Conservation de 418 candidats, notamment les variantes incomplètes, médias cités, captures présentes dans les manifestes, essais actifs et témoins incertains. Le dossier passe de 4 704 à 4 124 fichiers, de 1 418 666 506 à 1 220 547 980 octets. Les anciens objets restent dans Git.
