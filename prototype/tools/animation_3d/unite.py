@@ -61,7 +61,7 @@ def nouvelle(a):
     (d / "references").mkdir(parents=True)
     modele = json.loads((c.UNITES / "enemy.horde.warrior" / "unite.json").read_text(encoding="utf-8"))["modele"]
     (d / "unite.json").write_text(json.dumps({"id": a.id, "nom": a.nom, "taille_jeu": a.taille, "modele": {"articulations": modele["articulations"]}, "vues": {"se": {}, "ne": {}}, "jambes": {}}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    dit(f"créé : {d}\nÀ déposer : references/ (face, profil, dos, arme), les quatre peintures peinture_{se,sw,ne,nw}.png, et si possible les cartes pieces_{se,sw,ne,nw}.png")
+    dit(f"créé : {d}\nÀ déposer : references/ (face, profil, dos, arme), les quatre peintures peinture_{{se,sw,ne,nw}}.png, et si possible les cartes pieces_{{se,sw,ne,nw}}.png")
 
 
 def modele(a):

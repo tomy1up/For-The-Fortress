@@ -1,4 +1,5 @@
-"""Oriente les os d'un bras sur la peinture. python -X utf8 orientation.py UNITE VUE OS=x1,y1,x2,y2 [OS=…]
+"""Oriente les os d'un bras sur la peinture. python -X utf8 orientation.py UNITE VUE OS=x1,y1,x2,y2[,avant|arriere] [OS=…]
+« avant » (vers l'œil) ou « arriere » : os vu en raccourci, sa longueur peinte est respectée exactement ; la profondeur s'en déduit.
 Les points se lisent sur pose_VUE.png (articulations peintes : épaule, coude, poignet, bout du poing). Affiche les lignes « statique » à
 copier dans unite.json : même angle à l'écran que le dessin, au plus près de l'attitude actuelle. Lancer « unite.py pose » avant et après."""
 import sys
@@ -36,7 +37,10 @@ p = ajuste(lambda p: (long(p)[:, None] * (D @ p[:6].reshape(2, 3).T) - V).ravel(
 M, L = p[:6].reshape(2, 3), long(p)
 for a in sys.argv[3:]:
     o, pts = a.split("=")
-    x1, y1, x2, y2 = [float(x) / 2 for x in pts.split(",")]  # pose_VUE.png est à l'échelle 2
+    pts, sens = pts.split(","), None
+    if len(pts) == 5:
+        sens = {"avant": 1, "arriere": -1}[pts.pop()]
+    x1, y1, x2, y2 = [float(x) / 2 for x in pts]  # pose_VUE.png est à l'échelle 2
     but, i = np.array([x2 - x1, y2 - y1]), OS.index(o)
     taille = np.linalg.norm(but)
 
@@ -44,6 +48,11 @@ for a in sys.argv[3:]:
         q = L[i] * M @ norme(d)
         return np.r_[(norme(q) - but / taille) * 20, min(np.linalg.norm(q) - taille, 0) / 25, (norme(d) - D[i]) * .8, np.linalg.norm(d) - 1]
 
-    d = norme(ajuste(f, D[i]))
+    if sens is None:
+        d = norme(ajuste(f, D[i]))
+    else:  # part dans l'image, puis le reste de la longueur vers l'œil ou à l'opposé
+        plat = np.linalg.pinv(M) @ (but / L[i])
+        plat -= (plat @ Z["axes"][2]) * Z["axes"][2]
+        d = norme(plat + sens * np.sqrt(max(1 - plat @ plat, 0)) * Z["axes"][2])
     q = L[i] * M @ d
     print(f'"{o}": [{d[0]:.2f}, {d[1]:.2f}, {d[2]:.2f}]   longueur à l\'écran {np.linalg.norm(q):.0f} px, peinte {taille:.0f} px')

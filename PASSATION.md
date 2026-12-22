@@ -2,15 +2,17 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 22 décembre 2026 — Claude Code (v0.334 publiée)
+## État au 22 décembre 2026 — Claude Code (v0.335 publiée)
 
-**v0.334 publiée** à la demande du porteur, qui a vu le résultat avant (« tu peux publier »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée : ses deux fichiers sud-ouest (`74d881c3`) ont été copiés à l'identique.
+**v0.335 publiée** à la demande du porteur (« Oui, publie »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée.
 
-**Contenu** : marche du Guerrier orc refaite avec les peintures de Codex, principe adopté le 22 décembre (« Oui, on garde »). 48 poses, cases de 256 px, quatre vues réelles, hache toujours en main droite. Sud-est, sud-ouest et nord-est sont peintes par Codex ; nord-ouest est composée par Claude Code, sans remarque du porteur. Le survol suit le corps (`body` dans `animation.json`), défaut trouvé par la vérification du paquet. Fiche `design/Decision_animation_3D_2026-12-21.md`, « Marche adoptée » ; GDD 1.76 (MAJ-192, O-033). Contrôles et résultats : `design/essais/v0334_release_notes.md`.
+**Contenu** : marche du Fantassin humain (`enemy.alliance.infantry`), unité choisie puis marche adoptée par le porteur le 22 décembre. Quatre vues reprises de l'étude de Codex du 16 décembre, squelette de l'orc, sans Tripo ; 48 poses, épée toujours en main droite. Anciennes planches retirées avec son accord (6,5 Mo). Données : `design/unites_3d/enemy.alliance.infantry/`. Fiche `design/Decision_animation_3D_2026-12-21.md`, « Fantassin humain » ; GDD 1.77 (MAJ-193, O-033). Contrôles et résultats : `design/essais/v0335_release_notes.md`. La marche du Guerrier orc (v0.334) ne change pas.
 
-**Méthode pour les prochaines unités** : `design/Guide_animation_unites.md`, demandé par le porteur, commun à Claude Code et à Codex. Le lire en entier avant de commencer une unité et recopier ici sa « Fiche de contrôle » (section 3) pour la cocher ; y ajouter ensuite la ligne du journal et tout problème nouveau. Chaîne : `python prototype/tools/animation_3d/unite.py …`. Données par unité : `design/unites_3d/`. L'orc sert de témoin après toute modification des scripts. Éprouvée sur l'orc et ses variantes seulement.
+**Avis attendus** : du porteur en jeu, sur l'orc et le Fantassin ; de Codex sur le rendu du Fantassin.
 
-**À décider par le porteur** : ordre des unités suivantes (O-033). L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
+**Méthode pour les prochaines unités** : `design/Guide_animation_unites.md`, demandé par le porteur, commun à Claude Code et à Codex. Le lire en entier avant de commencer une unité et recopier ici sa « Fiche de contrôle » (section 3) pour la cocher ; y ajouter ensuite la ligne du journal et tout problème nouveau. Chaîne : `python prototype/tools/animation_3d/unite.py …`. Données par unité : `design/unites_3d/`. L'orc sert de témoin après toute modification des scripts. Éprouvée sur l'orc et le Fantassin seulement.
+
+**À décider par le porteur** : ordre des unités après le Fantassin (O-033) ; neuf autres ont déjà quatre vues peintes par Codex (guide, étape 1). L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
 
 **Hors dépôt** : `C:/Projet/.tools/essai3d/` (4,9 Go) contient les essais de l'orc, dont l'ancienne chaîne. La nouvelle chaîne n'en dépend plus ; sa suppression demande l'accord du porteur.
 

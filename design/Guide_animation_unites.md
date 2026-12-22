@@ -163,9 +163,23 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 | Robe longue, cape | Non éprouvé : la jupe suit les cuisses, une robe les cacherait. Une cape n'a pas de pièce |
 | Quadrupèdes, crabe, golem, engins | Non couvert |
 
-### Étape 1 : passer la commande à Codex
+### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
 
-Message prêt à copier, à compléter :
+**Avant toute commande, regarder les études « quatre orientations fixes » de Codex** (`design/Visuels_*_angles_v0325.md` et `_v0326.md`). Celle du Fantassin humain a suffi, sans nouvelle peinture ni carte des pièces. Il en existe pour :
+
+| Unité | Image | À prévoir, d'après un simple coup d'œil |
+| --- | --- | --- |
+| Colosse troll, Brise-remparts nain | `design/essais/siege_v0326/` | Une arme dans une main, pas de cape : le cas du Fantassin. Barbe et cornes avec la tête |
+| Garde royal, Garde noir | `design/essais/gardes_v0325/` | Bouclier : prévu par l'outil, jamais éprouvé |
+| Éclaireurs elfe et gobelin | `design/essais/eclaireurs_v0326/` | Deux armes, une par main ; course penchée ; cape courte de l'elfe |
+| Capitaine humain | `design/essais/gardes_v0325/` | Arme à deux mains |
+| Maréchal, Chef de guerre orc | `design/essais/chefs_v0326/` | Cape longue ; main de l'arme à vérifier d'une vue à l'autre |
+| Guerrier orc | `design/essais/infanterie_v0326/infanterie_guerrier.png` | Contient une vraie vue nord-ouest, alors que celle en jeu est composée |
+
+Séparer les quatre personnages, un fichier `peinture_VUE.png` chacun, même taille d'image, semelles sur la même ligne, sans les redimensionner. Vérifier la « Fiche de contrôle », puis passer à l'étape 4. **Ne commander que ce qui manque.**
+
+
+Message prêt à copier, à compléter, si les quatre vues n'existent pas :
 
 > Animation de **[NOM]** (`[ID]`), selon `design/Guide_animation_unites.md`. Dépose tout dans `design/unites_3d/[ID]/`, sur fond transparent :
 >
@@ -192,6 +206,10 @@ Couleurs de la carte des pièces. « Droite » (`.R`) et « gauche » (`.L`) son
 
 **Remplacer une seule vue plus tard** est rapide : poser la peinture et sa carte, recaler `place` et `statique`, relancer `pose`, `essai`, puis `tout`. Pour la vue sud-ouest de l'orc, moins d'une demi-heure, contrôles et vidéos compris. Garder une copie de l'ancienne vue, et vérifier que les planches des autres vues restent identiques.
 
+### Étapes 2 et 3 : seulement si le modèle de l'orc ne convient pas
+
+Le modèle 3D n'est jamais montré : il donne la place des articulations et le relief du tronc. **Pour un humanoïde trapu, copier `modele.glb` de l'orc** et resserrer les épaules dans `modele.articulations` : c'est ce qui a été fait pour le Fantassin. Rien n'est alors envoyé à Tripo. Un nouveau modèle ne se justifie que si la pose fixe ne tombe pas dans les bons membres (étape 6).
+
 ### Étape 2 : demander l'accord d'envoi, une seule fois
 
 L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les trois vues de l'unité **en une question** : pour l'orc, la troisième image a été bloquée en cours de route, faute d'accord explicite.
@@ -208,7 +226,7 @@ L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les t
 ### Étape 4 : préparer l'unité
 
 1. `python unite.py nouvelle ID "Nom" --taille 34`. La taille est la hauteur du personnage en jeu avant l'échelle de son type : pour un ennemi, le jeu multiplie ensuite par 0,55 à 1,7 (`_enemy_scale`, dans `prototype/scripts/valley_view.gd`). Partir de la hauteur du sprite actuel, sans ses marges.
-2. `python unite.py modele ID CHEMIN.glb`. Le modèle passe de 14 à 1,3 Mo ; c'est cette version qui va dans le dépôt.
+2. Modèle de l'orc : copier `design/unites_3d/enemy.horde.warrior/modele.glb` dans le dossier de l'unité et passer à l'étape 5. Nouveau modèle : `python unite.py modele ID CHEMIN.glb`. Le modèle passe de 14 à 1,3 Mo ; c'est cette version qui va dans le dépôt.
 3. Ouvrir `modele/articulations.png` et replacer les points dans `unite.json`, `modele.articulations`. Seul le côté droit est à donner. Le personnage doit regarder vers l'avant ; sinon régler `modele.rot_z`.
 
 ### Étape 5 : obtenir la carte des pièces
@@ -217,7 +235,7 @@ Si Codex l'a livrée, passer à la suite. Sinon :
 
 1. `python unite.py pieces ID` écrit une grille par vue (`grille_se.png`, etc.).
 2. Poser un point par zone de couleur entourée de noir, dans `unite.json`, `vues.VUE.points`. Coordonnées en pixels de la peinture, lues sur la grille : `"points": {"tete": [[230, 90], [160, 60]], "botte.R": [[95, 400]]}`.
-3. Relancer et regarder les `carte_VUE.png`. Corriger les débordements en ajoutant un point dans la zone mal attribuée.
+3. Relancer et regarder les `carte_VUE.png`. Corriger les débordements en ajoutant un point dans la zone mal attribuée. Un morceau sans point est rendu à sa voisine, donc **chaque morceau séparé d'une pièce doit avoir le sien** (rivet, doigt, mèche, pan de tissu).
 
 Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une seconde 97 à 99 %.
 
@@ -231,6 +249,9 @@ Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une secon
 
 - Le squelette n'a pas besoin de tomber juste. Chez l'orc, les articulations sont à 20 à 80 px de celles du dessin, et le résultat est bon. Il suffit que chaque os soit dans le bon membre et dans la bonne direction.
 - Si un bras part ailleurs, changer sa direction dans `vues.VUE.statique` : `[vers sa gauche, vers l'arrière, vers le haut]`. Pour ne pas chercher à tâtons, lire les articulations peintes sur `pose_VUE.png` et lancer `python -X utf8 orientation.py ID VUE bras.L=x1,y1,x2,y2 avantbras.L=…` : l'outil donne les lignes à copier.
+- **Avant-bras vu en raccourci** (poing devant le coude) : ajouter `,avant` si l'os vient vers l'œil, `,arriere` s'il s'éloigne : `avantbras.R=480,738,428,722,avant`. L'outil respecte alors la longueur peinte et en déduit la profondeur.
+- **Même taille dans les quatre vues.** Le calage automatique donne une échelle par vue (de 0,997 à 1,042 pour le Fantassin), et l'unité grossirait en tournant. Si les quatre peintures sont à la même échelle, imposer le même `place.ech` partout et régler `place.tr` pour que la ceinture soit à la même hauteur.
+- **Avant-bras presque caché derrière le poing** : ne pas en faire une pièce. Un croissant de quelques pixels se salit en marchant ; le donner à `main`.
 - Si tout le corps est décalé par rapport au squelette, régler `vues.VUE.place.tr`. Repère : la jupe et la boucle de ceinture, pas la tête, que chaque peinture incline un peu autrement.
 - Si une partie cachée ressort mal pendant la marche (épaule sous la tête, par exemple), fournir la pièce peinte en entier : `entiere_VUE_PIECE.png`, par exemple `entiere_sw_bras.R.png`, mêmes dimensions que la peinture, le reste transparent. La chaîne montre alors cette peinture au lieu d'un remplissage.
 - `fixe/VUE/image_01.png` doit redonner le haut du corps de la peinture. **Point d'arrêt : si ce n'est pas le cas, ne pas animer.**
@@ -269,9 +290,10 @@ La planche remplacée n'est retirée qu'avec l'accord du porteur, en donnant la 
 
 ### Étape 10 : vérifier et publier
 
-1. Suites ciblées : `test_animation_library`, `test_enemy_art`, `test_enemy_walk`, `test_elimination_signal`, `test_visuals_v331`.
-2. Régression visuelle par lots en parallèle (`design/Regression_visuelle.md`), écarts regardés un par un : seule l'unité animée doit changer. Renouveler les références des séries concernées, puis les recontrôler (écart 0,00).
-3. Régression complète (10 à 20 minutes selon ce qui tourne sur le PC), export et publication selon `.claude/skills/publier-version/SKILL.md`.
+1. **Ajouter l'unité au test du survol** : une ligne `verify_body_of_unit("ID", faction du joueur, "Nom")` dans `test_animation_library.gd`. Il ne contrôle que les unités nommées ; le Fantassin n'y était pas au départ.
+2. Suites ciblées : `test_animation_library`, `test_enemy_art`, `test_enemy_walk`, `test_elimination_signal`, `test_visuals_v331`.
+3. Régression visuelle par lots en parallèle (`design/Regression_visuelle.md`), écarts regardés un par un : seule l'unité animée doit changer. Découper chaque zone modifiée dans la capture pleine taille, sinon on ne voit pas ce qu'elle contient. Renouveler les références des séries concernées, puis les recontrôler (écart 0,00).
+4. Régression complète (10 à 20 minutes selon ce qui tourne sur le PC), export et publication selon `.claude/skills/publier-version/SKILL.md`.
    Ne modifier **aucun** script, test, asset ni le GDD pendant la régression : elle refuse alors de conclure et il faut tout relancer. Les autres documents ne la gênent pas.
 
 ### Étape 11 : consolider
@@ -344,6 +366,9 @@ Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valide
 | Taches de peau sur les bottes | Carte des pièces qui déborde sur la matière voisine | Teintes étrangères écartées de la palette ; corriger la carte | Réglé, à surveiller |
 | Éclat sombre sur le manche | Zone du manche qui mord sur la lame | Refaire cette zone de la carte | À surveiller |
 | Dos plus clair que la face | Deux peintures aux teintes différentes | `teintes_dos` ; mieux, le demander à Codex | Contrôlé |
+| Petit rond noir qui flotte à côté d'une manche | Éclat de la carte des pièces : quelques pixels du bord attribués à une pièce éloignée, qui part avec elle | `cellules.py` rend à sa voisine tout morceau sans point posé dedans (Fantassin) | Réglé |
+| Traits brouillés entre le poing et la manche | Avant-bras presque caché derrière le poing, découpé en croissant très mince | Le donner à `main` ; pas de pièce `avant` dans cette vue | Réglé, à surveiller |
+| Contrôle de teinte en alerte sur un bras correct | Pièce faite de deux matières (manche d'acier et peau) : la médiane bascule de l'une à l'autre selon la vue | Métal et couleur comptés à part ; prouvé avec une vue éclaircie de 25 | Réglé, contrôlé |
 | Orc à 26 px au lieu de 34 | Échelle calée sur l'image avec ses marges | Hauteur mesurée sur le personnage | Réglé |
 
 ### Modèle et squelette
@@ -376,6 +401,8 @@ Les remèdes sur les bras « composés » (morceaux d'autres vues, main passée 
 
 ### Jambes et mouvement
 
+L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules trop larges du modèle de l'orc sont traités aux étapes 2 et 6.
+
 | Problème | Cause | Remède | État |
 | --- | --- | --- | --- |
 | Cuisses tordues, bottes sortant de la jupe | Jambes découpées dans une peinture aux jambes écartées, puis pivotées à plat | Jambes en volume | Réglé par la méthode |
@@ -402,7 +429,7 @@ Les remèdes sur les bras « composés » (morceaux d'autres vues, main passée 
 | Direction nord-ouest jamais vue | La mission 41 n'a pas ce tronçon | Mission 62, de 14 à 20 s | À faire à la main |
 | Erreur de recopie dans une formule | Réécriture de la chaîne | Rejouer l'orc et comparer à la version adoptée après toute modification des scripts | Règle |
 
-**Après toute modification des scripts**, relancer `tout enemy.horde.warrior --sortie verif` et regarder `dessin.png` : l'orc est le témoin.
+**Après toute modification des scripts**, relancer `tout enemy.horde.warrior --sortie verif` et regarder `dessin.png` : l'orc est le témoin. Comparer au dernier rendu de la chaîne, qui se rejoue au pixel près ; les planches sud-est et nord-est publiées en v0.334 viennent du rendu adopté juste avant et en diffèrent sur les contours.
 
 ## 7. Ce qui a été essayé et écarté
 
@@ -461,13 +488,14 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | Unité | Date | Réglages propres | Allers-retours avec le porteur | Problèmes nouveaux |
 | --- | --- | --- | --- | --- |
 | Guerrier orc `enemy.horde.warrior` | 22 décembre 2026, v0.334 | Carrure, calage, lumière du dos, teintes du dos, place et bras de la vue sud-ouest | Une vingtaine, dont trois rendus, une paire de jambes et sept bras droits refusés (section 8) | Tout le registre ci-dessus |
+| Fantassin humain `enemy.alliance.infantry` | 22 décembre 2026, v0.335, adopté par le porteur (« Oui, on la garde ») | Épaules resserrées, bras de l'épée orientés dans les quatre vues, même échelle partout, épaules attachées au buste | Un seul : adopté à la première présentation | Éclats de carte, avant-bras en croissant, échelle différente par vue, teinte de deux matières. Moins d'une heure, sans commande à Codex ni Tripo |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 
 ## 10. Ce qui n'est pas encore éprouvé
 
-- **Quatre vues peintes d'un coup.** L'orc en a reçu deux, puis une troisième ; sa vue nord-ouest reste composée par Claude Code. Le porteur n'y a rien signalé.
-- **Une deuxième unité réelle.** La chaîne a été rejouée sur l'orc, y compris en le traitant comme une inconnue (carte par points, calage automatique), et sur des variantes de l'orc. Une autre morphologie révélera sans doute d'autres problèmes.
+- **Une morphologie éloignée de l'orc.** Le Fantassin, deuxième unité réelle, a reçu quatre vues peintes d'un coup et a bien pris le squelette de l'orc, mais il est trapu comme lui. Un personnage grand et fin, un bouclier, une cape ou deux armes révéleront sans doute d'autres problèmes.
+- **La vue nord-ouest de l'orc** reste composée par Claude Code. Le porteur n'y a rien signalé.
 - **Attaque, mort, coup reçu, repos.** Les pièces et le squelette existent, mais aucune de ces animations n'a été faite ainsi.
 - **Allures différentes** (éclaireur pressé, colosse lourd). La marche source est unique ; `marche.ampl`, `recul_px` et `leve` la modulent. Une course demanderait sans doute une autre source.
-- **Se passer de Tripo** pour une unité de même carrure, en réutilisant le `modele.glb` de l'orc. Plausible, puisque le modèle ne sert qu'aux proportions et au relief ; à essayer avant le 21 janvier 2027, tant que l'autre voie reste ouverte.
+- **Se passer de Tripo pour toutes les unités.** Fait pour le Fantassin avec le `modele.glb` de l'orc. À essayer sur une carrure différente avant le 21 janvier 2027, tant que l'autre voie reste ouverte.

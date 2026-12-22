@@ -37,6 +37,13 @@ func verify_body_hover() -> void:
 	for wrong in [[1,2,3],"corps",[0,0,0,10],[-1,0,10,10],[200,0,100,10],[0,200,10,100],[0,0,"a",10]]:
 		var broken: Dictionary = spec.duplicate(true);broken.body = wrong
 		check(Library.validation_error(broken,id) != "","Rectangle body refusé : %s" % str(wrong))
+	verify_body_of_unit(id,0,"orc")
+	verify_body_of_unit("enemy.alliance.infantry",1,"Fantassin")
+
+## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
+func verify_body_of_unit(id: String, faction: int, label: String) -> void:
+	var spec: Dictionary = Library.spec_for(id)
+	check(spec.has("body") and Library.validation_error(spec,id) == "","%s : zone de survol déclarée" % label)
 	# Le corps de chaque pose tient dans le rectangle, et le rectangle ne déborde pas du corps.
 	var body := Rect2(spec.body[0],spec.body[1],spec.body[2],spec.body[3])
 	var visible := Rect2()
@@ -45,24 +52,24 @@ func verify_body_hover() -> void:
 		var image := Image.load_from_file(ProjectSettings.globalize_path(Library.ROOT+id+"/"+anim.file))
 		for index in range(int(anim.frames)):
 			var used := Rect2(image.get_region(Rect2i(Library.frame_region(anim,index))).get_used_rect())
-			check(body.grow(3.0).encloses(used),"%s, pose %d : le survol couvre le corps" % [view,index+1])
+			check(body.grow(3.0).encloses(used),"%s, %s, pose %d : le survol couvre le corps" % [label,view,index+1])
 			visible = used if visible.size == Vector2.ZERO else visible.merge(used)
-	check(visible.grow(3.0).encloses(body),"Le survol ne déborde pas du corps visible")
-	# Tortue gardienne masquée en partie par un orc et un sanglier : pointer sa carapace la désigne, pointer l'orc le désigne.
-	var model := Model.new(true);model.select_faction(0)
+	check(visible.grow(3.0).encloses(body),"%s : le survol ne déborde pas du corps visible" % label)
+	# Tortue gardienne masquée en partie par l'unité et un sanglier : pointer sa carapace la désigne, pointer l'unité la désigne.
+	var model := Model.new(true);model.select_faction(faction)
 	for type in [8,1,2]:
 		var enemy: Dictionary = Model.make_enemy(model.enemies.size(),type,0,0,110)
 		enemy.distance = 8.0+model.enemies.size()*0.7;model.enemies.append(enemy)
 	var view := View.new();view.model = model
-	check(view.enemy_at(View.project(model.point_on_path(8.0))+Vector2(0,-42)) == 0,"Le survol de la carapace désigne la tortue, pas l'orc voisin")
-	check(view.enemy_at(View.project(model.point_on_path(8.7))+Vector2(-6,-34)) == 1,"Le survol de la tête de l'orc désigne l'orc")
+	check(view.enemy_at(View.project(model.point_on_path(8.0))+Vector2(0,-42)) == 0,"%s : le survol de la carapace désigne la tortue, pas l'unité voisine" % label)
+	check(view.enemy_at(View.project(model.point_on_path(8.7))+Vector2(-6,-34)) == 1,"%s : le survol de la tête désigne l'unité" % label)
 	var four: Dictionary = model.enemies[1]
 	for distance in [1.0,5.0]:
 		four.distance = distance
 		var center: Vector2 = View.project(Model.position_at(distance))
 		var drawn: Rect2 = Library.body_destination(spec,spec.animations.walk)
 		var scale: float = View._enemy_scale(four)
-		check(View.enemy_bounds(four,0).encloses(Rect2(center+drawn.position*scale,drawn.size*scale)),"Quatre vues : zone de survol jamais retournée en miroir")
+		check(View.enemy_bounds(four,faction).encloses(Rect2(center+drawn.position*scale,drawn.size*scale)),"Quatre vues : zone de survol jamais retournée en miroir")
 	view.free()
 
 ## Marches de la Tortue et de l'Ours (v0.247), puis du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.

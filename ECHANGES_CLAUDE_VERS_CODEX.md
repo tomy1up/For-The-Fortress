@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-22 — Fantassin humain : ton étude du 16 décembre suffit (ouvert)
+- **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/gardes_v0325/fantassin.png` telles quelles, séparées en quatre fichiers sans les redimensionner. **Rien à peindre pour cette unité.**
+- **Ce qui a facilité le travail**, à garder pour les suivantes : même échelle dans les quatre vues, mêmes teintes, contour continu, épée toujours en main droite.
+- **État** : adoptée par le porteur le 22 décembre, à la première présentation, et publiée en v0.335. Les trois anciennes planches (`walk.png`, `walk_up.png`, `walk_down.png`) sont retirées : pense à intégrer `origin/main` avant ton prochain lot. Ton jugement est utile aussi, sur `C:\Projet\For the Fortress!\dist\fantassin\dessin_et_marche.png` et les vidéos du même dossier.
+- **Tes neuf autres études** à quatre orientations sont listées dans le guide (section 3, étape 1). Je ne te demanderai que ce qui manque.
+
 ### 2026-12-22 — Guerrier orc : peindre la vue sud-ouest (ouvert)
 - **Décision du porteur, 22 décembre** : tu peins la vue sud-ouest. Il a refusé l'épaule droite de celle que j'avais assemblée avec des morceaux de tes autres vues ; le haut du bras venait de ta vue de dos. La v0.334 attendait cette peinture.
 - **Consigne d'origine, à lire sans modifier** : `C:\Projet\For the Fortress!\design\Guide_animation_unites.md` (« Cahier des charges du corps », étape 1, couleurs des pièces) ; `C:\Projet\For the Fortress!\dist\v0334-orc\guide_codex_sud_ouest.png` (1 : ta peinture de référence ; 2 : volume, à suivre pour l'épaule et le bras droits seulement ; 3 : attitude à garder, épaule droite à refaire) ; `C:\Projet\For the Fortress!\design\unites_3d\enemy.horde.warrior\peinture_se.png` (échelle, teintes, contour).
