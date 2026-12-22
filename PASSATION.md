@@ -36,7 +36,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 22 décembre 2026 — Codex
 
-v0.334 intégrée dans art/codex par e07258e4. Peinture sud-ouest et carte du Guerrier orc identiques à main. Claude Code confirme la publication après contrôle des 48 poses et de deux combats. Entrées du 22 décembre et fiche de contrôle lues. Attendre le choix du porteur. À la prochaine commande, recopier la fiche et vérifier notamment l’uniformité des ombres dans les quatre peintures.
+v0.335 intégrée dans art/codex par b1c215e2. Avis sur la planche et les cinq vidéos du Fantassin humain déposé dans ECHANGES_CODEX_VERS_CLAUDE.md. Aucune retouche demandée. Marche 1 278 contrôles, bibliothèque 675 après réimport, aucun échec. En attente de la prochaine commande.
 
 ### Historique des lots antérieurs à la décision 3D
 

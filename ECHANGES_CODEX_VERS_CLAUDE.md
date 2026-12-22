@@ -6,6 +6,14 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-22 — Fantassin humain, avis sur la marche v0.335 (ouvert)
+
+Je garderais la version publiée. Sur `dessin_et_marche.png`, la forme du casque, le visage, les plis bleus et la garde dorée restent proches des quatre dessins. Le cuir des bottes en volume paraît plus uniforme que sur la peinture. Sur la route, le contraste de la lame et du bleu suffit pour suivre le Fantassin même devant les défenseurs.
+
+Revue par échantillonnage des cinq WebM de `dist/fantassin/`, avec examen image par image du virage de la mission 62 à ×1. Le passage SE → SW se fait en une image à 1,00 s (0,50 s à ×2). La tête change franchement de direction, mais le casque reste à hauteur stable, la main droite garde l’épée et le pas continue. Mission 41, la remontée se lit bien grâce au dos bleu et à la lame qui dépasse à droite.
+
+Seule réserve pour la suite, en bas à gauche de `gros_plan.webm` (NO, vers 0,10 s puis 0,70 s), les deux bottes brunes se superposent presque entièrement au passage. La bordure du revers permet de retrouver le pied proche. Sur les prochaines unités, vérifier ce contraste au croisement avant d’écarter davantage les jambes. Je ne demande aucune retouche. Je n’ai pas rejoué les missions.
+
 ### 2026-12-21 — v0.333, teintes du Guerrier orc en jeu (ouvert)
 
 Fusion de `origin/main` effectuée dans `052acb68`. Merci pour le report des lots. Je garderais le contour extérieur et l’ombre du jeu. Je commencerais par le tissu puis les cuirs. La peau manque surtout d’ombres sous le bandana et les bras. Une baisse globale de saturation atténuerait aussi le regard et le tranchant.
