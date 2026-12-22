@@ -13,6 +13,9 @@ import commun as c
 PX = 60.
 CHEVILLE, TALON, BALLE, BOUT = .78, -.62, 1.02, 1.72  # pied, dans son plan : hauteur de cheville, talon, pli des orteils, pointe
 PARTIES = ["cuisse", "revers", "tige", "pied"]
+# botte d'armure, facultatif (jambes.commun) : « bande » autour de la cheville [hauteur au-dessus d'elle, demi-largeur, rayon, montée vers l'avant],
+# « clous » [[angle en degrés depuis l'avant, vers l'extérieur, distance sous le genou, grosseur], ...]. Numéros des parties, à droite puis à gauche :
+NUMERO = {"R": np.array([1, 2, 3, 4, 9, 10]), "L": np.array([5, 6, 7, 8, 11, 12])}
 rad = math.radians
 
 
@@ -208,8 +211,8 @@ class Forme:
             rev = np.minimum(np.maximum(a, b), 0) + np.sqrt(np.maximum(a, 0)**2 + np.maximum(b, 0)**2) - .1
         else:
             rev = np.full(len(P), 1e3)
-        tige, h = cone(P, K + s.ax * z1 * .8, A + s.ph * .06, .665 * e, .60 * e)
-        tige = tige - .04 * np.cos(2 * math.pi * (h * 1.9 + .12 * xf)) * (1 - pas_doux(h, .45, .75))
+        tige, h = cone(P, K + s.ax * z1 * .8, A + s.ph * .06, *q["r_tige"] if q["r_tige"] else (.665 * e, .60 * e))
+        tige = tige - .04 * q["plis"] * np.cos(2 * math.pi * (h * 1.9 + .12 * xf)) * (1 - pas_doux(h, .45, .75))
         Q = P - A
         x, y, zz, b = Q @ s.pf, Q @ s.ps, Q @ s.ph, j["pli"]
         if abs(b) > 1e-3:  # pli aux orteils
@@ -217,11 +220,26 @@ class Forme:
             cx, cz = x - BALLE, zz + CHEVILLE
             x, zz = BALLE + cx * np.cos(w) + cz * np.sin(w), -CHEVILLE - cx * np.sin(w) + cz * np.cos(w)
         Q, lg, k = np.stack([x, y, zz], -1), q["pied"], .10
-        avant = ellipsoide(Q - np.array([.86 * lg, 0, -CHEVILLE + .22]), [1.02 * lg, .70 * e, .72 * e])
-        talon = ellipsoide(Q - np.array([-.08, 0, -CHEVILLE + .34]), [.62, .60 * e, .62 * e])
+        large, epais = q["r_pied"]
+        avant = ellipsoide(Q - np.array([.86 * lg, 0, -CHEVILLE + .22]), [1.02 * lg, large * e, epais * e])
+        talon = ellipsoide(Q - np.array([-.08, 0, -CHEVILLE + .34]), [.62, large / .70 * .60 * e, epais / .72 * .62 * e])
         pied, dessous = joint(avant, talon, .30), -(zz + CHEVILLE)
         h = np.clip(.5 - .5 * (dessous - pied) / k, 0, 1)
-        return cu, rev, tige, dessous * (1 - h) + pied * h + k * h * (1 - h)
+        pied = dessous * (1 - h) + pied * h + k * h * (1 - h)
+        if not (q["bande"] or q["clous"]):
+            return cu, rev, tige, pied
+        bande = clous = np.full(len(P), 1e3)
+        if q["bande"]:
+            haut, demi, rayon, monte = q["bande"]
+            zi = z - (np.linalg.norm(A - K) - haut) + monte * xf
+            a, b = r - rayon + .07, np.abs(zi) - demi + .07
+            bande = np.minimum(np.maximum(a, b), 0) + np.sqrt(np.maximum(a, 0)**2 + np.maximum(b, 0)**2) - .07
+        for az, bas, gros in q["clous"] or []:
+            az = rad(az) * (1 if j["cote"] == "R" else -1)
+            u = s.fr * math.cos(az) + s.co * math.sin(az)
+            pied_clou = K + s.ax * bas + u * (q["r_tige"][0] if q["r_tige"] else .63 * e) * .97
+            clous = np.minimum(clous, cone(P, pied_clou, pied_clou + u * gros * 1.1, gros, gros * .22)[0])
+        return cu, rev, tige, pied, bande, clous
 
     def d(s, P):
         return np.minimum.reduce(s.parties(P))
@@ -245,7 +263,7 @@ def bruit(P, g):
 
 def peindre(M, F, P, N, partie, matieres, palette):
     q, e = M.q, M.q["epais"]
-    peau, cuisse = np.array([m == "cuisse" for m in matieres])[partie], partie == 0
+    peau, cuisse = np.array([m == "cuisse" for m in matieres] + [False, False])[partie], partie == 0
     n = np.stack([N @ M.r, N @ M.u, N @ M.w], -1)
     lum = (.5 + .5 * (n @ unitaire(np.array(q["lumiere"])))) * .8 + .2 * n[:, 2]
     X, Q = P - F.j["K"], P - F.j["A"]
@@ -258,12 +276,17 @@ def peindre(M, F, P, N, partie, matieres, palette):
     lum = np.where(cuisse, lum - .14 * (1 - pas_doux(h, .15, .62)) - .14 * pas_doux(X[:, 2], .05, z0 + .08), lum)
     lum = np.where(partie == 2, lum - .16 * (1 - pas_doux(X[:, 2], z1, z1 + .35)), lum)
     lum = np.where(partie == 3, lum - .22 * (1 - pas_doux(Q[:, 2], -CHEVILLE, -CHEVILLE + .55)), lum)
-    lum = lum + np.where(~peau, .30 * np.maximum(n @ unitaire(np.array([-.25, .62, .75])), 0) ** 14, 0)
+    if q["veines"]:  # métal peint : reflets clairs en veines, attachés à la surface
+        lum = lum + ~peau * q["veines"] * (1 - np.abs(2 * bruit(Z + 60, 1.7) - 1)) ** 10 * pas_doux(bruit(Z + 80, 1.1), .35, .7)
+    lum = lum + np.array([q["eclat"].get(k, 0) for k in (*PARTIES, "bande", "clous")])[partie]
+    lum = np.where((partie == 3) & (N @ F.ph < -.55), lum - q["semelle"], lum)
+    lum = np.where((partie == 3) & (Q[:, 2] < -CHEVILLE + .13) & (F.j["pli"] == 0), lum - .5 * q["semelle"], lum)
+    lum = lum + np.where(~peau, q["reflet"] * np.maximum(n @ unitaire(np.array([-.25, .62, .75])), 0) ** 14, 0)
     # aplats de pinceau aux bords adoucis
     bornes = np.where(peau[:, None], np.array(q["lumiere_matiere"]["cuisse"]), np.array(q["lumiere_matiere"]["botte"]))
     v = np.clip((lum - bornes[:, 0]) / (bornes[:, 1] - bornes[:, 0]), 0, 1) * 6.
     k = np.floor(v)
-    v = (k + pas_doux(v - k, .30, .70)) / 6.
+    v = (k + pas_doux(v - k, .5 - q["fondu"], .5 + q["fondu"])) / 6.
     if F.j["cote"] == "L":
         v = v * q["loin"]
     o = np.zeros((len(P), 3), np.float32)
@@ -280,15 +303,15 @@ def peindre(M, F, P, N, partie, matieres, palette):
     sg = 1 if F.j["cote"] == "R" else -1
     az = np.arctan2(X[:, 1] * sg, X[:, 0])
     ry, rz = X[:, 1] / (.44 * e), (X[:, 2] + .20) / (.40 * e)
-    f = coup(cuisse & (X[:, 0] > 0), (np.sqrt(ry**2 + rz**2) - 1) * .37, (np.arctan2(rz, ry * sg) - .15) / .95, .030)
-    if q["revers"]:
+    f = q["plis"] * coup(cuisse & (X[:, 0] > 0), (np.sqrt(ry**2 + rz**2) - 1) * .37, (np.arctan2(rz, ry * sg) - .15) / .95, .030)
+    if q["revers"] and q["plis"]:
         zt = X[:, 2] - z1
         f = f + .9 * coup(partie == 2, zt - .20 - .10 * np.sin(az + .6), (az - .5) / 1.25, .052) + .7 * coup(partie == 2, zt - .30 + .08 * np.cos(az), (az + 2.2) / .8, .045)
     return o * (1 - .80 * np.clip(f, 0, 1)[:, None])
 
 
 def rendu(M, jambes, matieres, palette):
-    """Lancer de rayons des deux jambes : couleur et partie (1 à 4 à droite, 5 à 8 à gauche) de chaque pixel."""
+    """Lancer de rayons des deux jambes : couleur et partie (NUMERO) de chaque pixel."""
     q = M.q
     pts = np.array([M.ecran(j[k]) for j in jambes for k in "HKA"])
     x0, y0 = np.maximum(np.floor(pts.min(0) - 90).astype(int), 0)
@@ -316,7 +339,7 @@ def rendu(M, jambes, matieres, palette):
         N = np.stack([F.d(P + 2e-3 * v) - F.d(P - 2e-3 * v) for v in np.eye(3)], -1)
         N /= np.maximum(longueur(N), 1e-9)[:, None]
         pa = np.stack(F.parties(P), -1).argmin(-1)
-        prof[h], ide[h], col[h] = t[h], pa + 1 + 4 * (j["cote"] == "L"), peindre(M, F, P, N, pa, matieres, palette)
+        prof[h], ide[h], col[h] = t[h], NUMERO[j["cote"]][pa], peindre(M, F, P, N, pa, matieres, palette)
     im, idm = np.zeros((c.RES, c.RES, 3), np.uint8), np.zeros((c.RES, c.RES), np.uint8)
     im[y0:y1, x0:x1], idm[y0:y1, x0:x1] = col.reshape(y1 - y0, x1 - x0, 3).astype(np.uint8), ide.reshape(y1 - y0, x1 - x0)
     return im, idm

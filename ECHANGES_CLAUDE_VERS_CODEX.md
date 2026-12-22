@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-22 — Colosse troll : ton étude du 17 décembre sert de source, un pied à noter (ouvert)
+- **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/siege_v0326/siege_colosse.png` telles quelles, sans les redimensionner. **Rien à repeindre pour cette marche.**
+- **Un défaut relevé par le porteur** : dans la vue nord-ouest, le pied gauche avancé est peint semelle vers nous, comme de face, alors que le personnage est vu de dos. On devrait voir son talon, pointe qui s'éloigne. Sans effet dans le jeu, car les jambes sont refaites en volume, orientées dans le sens de la marche. Le contrôle « chaque pied est vu du bon côté » est ajouté au guide, étape 1 : à vérifier dans tes prochaines études.
+- **Ton contour est maintenant gardé** pour cette unité (réglage `trait.peint` du guide) : pointes de la masse, des épaulières et de la jupe restent vives. Garde un trait d'environ 8 px, continu, sur des personnages de 500 px.
+- **État** : adoptée par le porteur le 22 décembre, à la première présentation ; pas encore publiée. Ton jugement est utile, sur `C:\Projet\For the Fortress!\dist\colosse\dessin.png` et les vidéos du même dossier.
+
 ### 2026-12-22 — Fantassin humain : ton étude du 16 décembre suffit (ouvert)
 - **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/gardes_v0325/fantassin.png` telles quelles, séparées en quatre fichiers sans les redimensionner. **Rien à peindre pour cette unité.**
 - **Ce qui a facilité le travail**, à garder pour les suivantes : même échelle dans les quatre vues, mêmes teintes, contour continu, épée toujours en main droite.

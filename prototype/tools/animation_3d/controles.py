@@ -109,9 +109,10 @@ def matieres(im, carte):
     for t in ("jupe", "bras", "cuisse", "botte"):
         q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3].astype(np.float32)
         gris = 1 - q.min(-1) / np.maximum(q.max(-1), 1) < .2
-        for nom, k in ((t, ~gris), (t + ", métal", gris)):
+        rouge = ~gris & (q[:, 0] > 2 * q[:, 1])
+        for nom, k in ((t, ~gris & ~rouge), (t + ", tissu rouge", rouge), (t + ", métal", gris)):
             if len(q) and k.mean() > .1:
-                r[nom] = np.median(q[k], 0)
+                r[nom] = np.percentile(q[k], 75, 0)  # partie éclairée : la médiane dépend surtout de la part d'ombre visible dans chaque vue
     return r
 
 

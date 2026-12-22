@@ -4,6 +4,14 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 22 décembre 2026 — Claude Code (v0.335 publiée)
 
+**Commité en local, non poussé : marche du Colosse troll** (`enemy.horde.colossus`), unité choisie puis marche adoptée par le porteur le 22 décembre (« Oui, on la garde »). Pas encore publiée.
+- Source : étude de Codex du 17 décembre (`design/essais/siege_v0326/siege_colosse.png`), sans nouvelle peinture ni Tripo. Données : `design/unites_3d/enemy.horde.colossus/`.
+- Chaîne complétée : zones numérotées (`cellules.py`), trait peint gardé (`decoupe.py`, `assemble.py`), bottes d'armure (`jambes.py`), contrôle des teintes par matière (`controles.py`), option `--vague` (`unite.py`). L'orc et le Fantassin, rejoués avec le code définitif, sont identiques au pixel près dans les quatre vues.
+- Quatre nouvelles planches posées dans `prototype/assets/animations/enemy.horde.colossus/`. Les trois anciennes (`walk.png`, `walk_up.png`, `walk_down.png`, 8,2 Mo) y sont encore : retrait avec l'accord du porteur.
+- Faux dans la peinture : pied gauche en nord-ouest, vu par le porteur ; sans effet en jeu. Signalé à Codex.
+- À montrer : `dist/colosse/` (planche, pied gauche, vidéos ×1 et ×2).
+- Contrôlé : `CONTROLES ok=True total=103`, combat mission 62 vague 6 dans les quatre directions, cinq suites ciblées, quatre défauts volontaires détectés sur quatre, régression visuelle (251 captures sans écart, plus quatre nouvelles de la mission 62, vague 6, car aucune ne montrait le Colosse). Pas encore : régression complète, export. Brouillon des notes : `design/essais/v0336_release_notes.md`.
+
 **v0.335 publiée** à la demande du porteur (« Oui, publie »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée.
 
 **Contenu** : marche du Fantassin humain (`enemy.alliance.infantry`), unité choisie puis marche adoptée par le porteur le 22 décembre. Quatre vues reprises de l'étude de Codex du 16 décembre, squelette de l'orc, sans Tripo ; 48 poses, épée toujours en main droite. Anciennes planches retirées avec son accord (6,5 Mo). Données : `design/unites_3d/enemy.alliance.infantry/`. Fiche `design/Decision_animation_3D_2026-12-21.md`, « Fantassin humain » ; GDD 1.77 (MAJ-193, O-033). Contrôles et résultats : `design/essais/v0335_release_notes.md`. La marche du Guerrier orc (v0.334) ne change pas.

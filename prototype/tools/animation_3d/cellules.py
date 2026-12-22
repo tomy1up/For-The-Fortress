@@ -1,7 +1,8 @@
 """Carte des pièces à partir de quelques points posés sur la peinture, quand Codex ne l'a pas livrée. python cellules.py UNITE VUE
-Réglages : unite.json, vues.VUE.points = {"tete": [[x, y], ...], "manche": [...], ...}, en pixels de la peinture. Au moins un point par zone
-de couleur entourée de noir. Sans points : écrit seulement la peinture quadrillée, à lire pour les placer.
-Produit grille_VUE.png et, avec les points, pieces_VUE.png dans le dossier de l'unité et carte_VUE.png (superposition à regarder)."""
+Réglages : unite.json, vues.VUE.zones = {"tete": [2, 21], "manche": [38], ...}, les numéros lus sur zones_VUE.png ; chaque zone de couleur
+entourée de noir a le sien. Deux pièces sans trait noir entre elles partagent un numéro : les séparer par des points,
+vues.VUE.points = {"tete": [[x, y], ...], ...}, en pixels de la peinture (grille_VUE.png).
+Produit zones_VUE.png, grille_VUE.png et, une fois les zones attribuées, pieces_VUE.png dans le dossier de l'unité et carte_VUE.png."""
 import sys
 
 import numpy as np
@@ -28,16 +29,41 @@ def quadrille(im, points):
     return g
 
 
-points = c.charge(unite)["vues"][vue].get("points", {})
+def numeros():
+    """Zones de couleur entourées de noir, de la plus grande à la plus petite : numéro par pixel, et point le plus au large de chacune."""
+    _, lb, st, _ = cv.connectedComponentsWithStats((al & (fond.max(-1) > 58)).astype(np.uint8), connectivity=4)
+    ordre = [i for i in np.argsort(-st[1:, 4], kind="stable") + 1 if st[i, 4] >= 14]
+    z, coeur = np.zeros(al.shape, np.int32), {}
+    for n, i in enumerate(ordre, 1):
+        z[lb == i] = n
+        d = c.profondeur(lb == i)
+        y, x = np.unravel_index(d.argmax(), d.shape)
+        coeur[n] = (int(x), int(y))
+    im = cv.resize(fond, None, fx=2, fy=2, interpolation=cv.INTER_CUBIC)
+    for n, (x, y) in coeur.items():
+        for coul, e in (((0, 0, 0), 4), ((255, 255, 90), 1)):
+            cv.putText(im, str(n), (2 * x - 5 * len(str(n)), 2 * y + 6), cv.FONT_HERSHEY_SIMPLEX, .5, coul, e, cv.LINE_AA)
+    c.ecrire(trav / f"zones_{vue}.png", im)
+    return z, coeur
+
+
+zone, coeur = numeros()
+reglages = c.charge(unite)["vues"][vue]
+points, attribuees = reglages.get("points", {}), reglages.get("zones", {})
 c.ecrire(trav / f"grille_{vue}.png", quadrille(fond, [q for v in points.values() for q in v]))
-if not points:
-    print(f"{vue} : placer les points d'après {trav / f'grille_{vue}.png'}")
+if not points and not attribuees:
+    print(f"{vue} : attribuer les {len(coeur)} zones d'après {trav / f'zones_{vue}.png'}")
     sys.exit()
-noms = list(points)
+noms = list({**attribuees, **points})
 germes = np.zeros(al.shape, np.int32)
 germes[cv.dilate((~al).astype(np.uint8), np.ones((3, 3))) > 0] = len(noms) + 1
+donnees = [n for v in attribuees.values() for n in v]
+if len(donnees) != len(set(donnees)) or not set(donnees) <= set(coeur):
+    sys.exit(f"{vue} : zones données deux fois ou inconnues {sorted({n for n in donnees if donnees.count(n) > 1} | set(donnees) - set(coeur))}")
 for i, p in enumerate(noms):
-    for x, y in points[p]:
+    germes[np.isin(zone, attribuees.get(p, []))] = i + 1
+for i, p in enumerate(noms):
+    for x, y in points.get(p, []):
         cv.circle(germes, (x, y), 5, i + 1, -1)
 # partage des eaux : les traits noirs font les frontières
 clair = c.flou(fond.max(-1), 1.)
@@ -58,4 +84,5 @@ c.ecrire(c.source(unite, f"pieces_{vue}.png"), carte)
 vuecarte = cv.addWeighted(fond, .45, carte[..., :3], .55, 0)
 vuecarte[~al] = c.FOND
 c.ecrire(trav / f"carte_{vue}.png", quadrille(vuecarte, [q for v in points.values() for q in v]))
-print(f"{vue} : carte de {len(noms)} pièces, à regarder dans {trav / f'carte_{vue}.png'}")
+oubliees = [n for n in coeur if n not in donnees] if attribuees else []
+print(f"{vue} : carte de {len(noms)} pièces, à regarder dans {trav / f'carte_{vue}.png'}" + (f" ; zones laissées à leur voisine : {oubliees}" if oubliees else ""))

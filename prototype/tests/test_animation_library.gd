@@ -39,6 +39,7 @@ func verify_body_hover() -> void:
 		check(Library.validation_error(broken,id) != "","Rectangle body refusé : %s" % str(wrong))
 	verify_body_of_unit(id,0,"orc")
 	verify_body_of_unit("enemy.alliance.infantry",1,"Fantassin")
+	verify_body_of_unit("enemy.horde.colossus",0,"Colosse")
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
 func verify_body_of_unit(id: String, faction: int, label: String) -> void:

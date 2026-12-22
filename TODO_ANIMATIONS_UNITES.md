@@ -4,6 +4,7 @@
 > - **Fait** : marche du Guerrier orc (v0.333).
 > - **Fait en v0.334** : même marche refaite avec les peintures de Codex, adoptée par le porteur.
 > - **Fait en v0.335** : marche du Fantassin humain, avec les quatre vues de l'étude de Codex du 16 décembre (accord du porteur, 22 décembre).
+> - **Fait, à publier** : marche du Colosse troll, avec les quatre vues de l'étude de Codex du 17 décembre (adoptée par le porteur, 22 décembre).
 > - **Arrêtés** : appuis, virages et marche dessinée du Guerrier orc ; cycles directionnels du Fantassin humain, du Capitaine humain, du Garde royal, du Garde noir, des Éclaireurs elfe et gobelin, du Colosse troll, du Brise-remparts nain, du Maréchal de l'Alliance et du Chef de guerre orc. Leurs études restent comme documentation.
 > - Les gestes et marches dessinés restent en jeu jusqu'à leur remplacement contrôlé.
 

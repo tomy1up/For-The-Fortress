@@ -44,8 +44,8 @@ SEED = "--capture-seed=3"
 
 
 GROUPS = ("units", "menus", "missions", "effects", "affixes", "armies", "attackers")
-# Attaquants des chapitres pairs, vague 4, armée complète (v0.272) : les autres groupes ne montrent aucun d'eux. Instants : en marche, puis au combat.
-ATTACKER_VARIANTS = {"mountain34play": "4:8,4:14", "ash74play": "4:10,4:18", "dune114play": "4:8,4:16", "mine134play": "4:8,4:13", "coast174play": "4:8,4:16"}
+# Attaquants des chapitres pairs, vague 4, armée complète (v0.272) : les autres groupes ne montrent aucun d'eux. Mission 62, vague 6 : Colosse troll et Brise-remparts nain, absents ailleurs. Instants : en marche, puis au combat.
+ATTACKER_VARIANTS = {"mountain34play": "4:8,4:14", "ash74play": "4:10,4:18", "dune114play": "4:8,4:16", "mine134play": "4:8,4:13", "coast174play": "4:8,4:16", "volcano62play": "6:8,6:12"}
 # Armées complètes (six défenseurs de niveaux 1 à 3) face aux vagues 5 et 10 de trois missions, pour voir une vraie bataille.
 ARMY_VARIANTS = ["mountain31play", "garrison94play", "necro195play"]
 # Affixes de mission (variante main.gd, instants de combat en secondes simulées).
