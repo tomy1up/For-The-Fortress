@@ -1,63 +1,69 @@
 {
   "version": 1,
   "id": "enemy.horde.warrior",
-  "display_height": 47.514,
+  "display_height": 63.32,
   "foot": [
-    64.0,
-    102.5
+    128.0,
+    208.8
   ],
   "facing": "right",
   "directions": "four",
+  "body": [
+    42,
+    61,
+    159,
+    156
+  ],
   "animations": {
     "walk": {
       "file": "walk_se.png",
       "frames": 48,
       "frame_size": [
-        128,
-        128
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 14.281
+      "stride": 17.466
     },
     "walk_se": {
       "file": "walk_se.png",
       "frames": 48,
       "frame_size": [
-        128,
-        128
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 14.281
+      "stride": 17.466
     },
     "walk_sw": {
       "file": "walk_sw.png",
       "frames": 48,
       "frame_size": [
-        128,
-        128
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 14.281
+      "stride": 17.466
     },
     "walk_ne": {
       "file": "walk_ne.png",
       "frames": 48,
       "frame_size": [
-        128,
-        128
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 14.281
+      "stride": 17.466
     },
     "walk_nw": {
       "file": "walk_nw.png",
       "frames": 48,
       "frame_size": [
-        128,
-        128
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 14.281
+      "stride": 17.466
     }
   }
 }

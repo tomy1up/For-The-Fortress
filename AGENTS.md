@@ -54,14 +54,21 @@ Une version est un lot cohérent, testé, exporté et publié, numéroté `0.XXX
 
 ## Répartition des rôles
 
-Décisions du porteur des 9, 15 et 16 novembre 2026 ; animations des unités, 21 décembre 2026.
+Décisions du porteur des 9, 15 et 16 novembre 2026 ; animations des unités, 21 et 22 décembre 2026.
 
-- **Codex** : toute la production artistique. Sprites, icônes, décors, palettes, habillage des cartes, direction graphique des écrans. Pour les animations des unités, il fournit les vues de référence (face, profil, dos, armes) et juge le rendu.
+- **Codex** : toute la production artistique. Sprites, icônes, décors, palettes, habillage des cartes, direction graphique des écrans. Pour les animations des unités, il fournit les quatre peintures de jeu (une par direction, sans miroir), leurs cartes des pièces, les vues de construction (face, profil, dos, arme) et juge le rendu.
 - **Claude Code** : le code (règles, campagne, missions, interface, tests, export, publication), les animations des unités en 3D (modèle, squelette, animations, rendu, intégration), les effets dessinés par le jeu (projectiles, impacts, anneaux, particules, traînées, avertissements, synchronisations) et le contrôle visuel des captures, dont il signale les défauts à Codex.
 - **Son** : Claude Code, par banques libres de droits (CC0 de préférence, aucune dépense), sources et licences dans `design/Credits_audio.md`. En attente de longue durée depuis le 24 novembre 2026 : ne pas le proposer.
 - Un visuel manquant s'ajoute à `TODO_VISUELS.md` avec son contexte ; un emplacement neutre ou un visuel existant permet au code d'avancer.
 
-**Animation en 3D rendue en sprites — décision du porteur du 21 décembre 2026**, qui remplace la règle du 18 décembre (dessin image par image, sans marionnette articulée). Les unités sont animées en 3D rendue en sprites. Le modèle est créé à partir des vues de référence de Codex (face, profil, dos, armes), puis gréé et animé dans Blender. Il est rendu en isométrique avec la palette, les traits et le contour du jeu. Contrôler chaque animation en vidéo à 60 images/s, à taille de jeu et au zoom ×2, y compris les raccords. Les animations dessinées actuelles restent en jeu jusqu'à leur remplacement contrôlé. [Décision, chaîne et contrôles](design/Decision_animation_3D_2026-12-21.md).
+**Animation des unités — décisions du porteur des 21 et 22 décembre 2026**, qui remplacent la règle du 18 décembre (dessin image par image, sans marionnette articulée). Les peintures de Codex sont découpées en pièces et portées par un squelette 3D ; les jambes sont faites en volume. La marche du Guerrier orc est l'étalon.
+
+- **[Guide d'animation des unités](design/Guide_animation_unites.md)** : à lire en entier avant toute animation d'unité, par Claude Code comme par Codex. Il contient la commande à passer à Codex, les étapes, les contrôles et le registre des problèmes connus.
+- Tout problème nouveau, sa cause et son remède s'ajoutent à ce guide, et nulle part ailleurs, avant de passer à l'unité suivante.
+- **Cohérence physique** (décision du porteur, 22 décembre 2026) : une unité garde la même anatomie dans les quatre directions. L'arme reste dans la même main après un virage, les accessoires du même côté du corps. Aucune vue n'est le miroir d'une autre.
+- **Corps organique** (décision du porteur, 22 décembre 2026) : une unité a une structure possible, comme un corps humain. Suivre chaque membre de l'épaule à la main dans les quatre vues, selon le « cahier des charges du corps » du guide, et contrôler le corps entier, pas seulement l'endroit signalé.
+- Comparer chaque essai à la peinture d'origine, à la même hauteur et en gros plan, avant de le montrer au porteur.
+- Contrôler chaque animation en vidéo à 60 images/s, à taille de jeu et au zoom ×2, y compris les raccords. Les animations dessinées actuelles restent en jeu jusqu'à leur remplacement contrôlé.
 
 Décision du porteur du 14 décembre 2026 pour Codex. Enchaîner les étapes visuelles sans attendre de confirmation entre elles. Contrôler chaque étape et lui consacrer un commit distinct. Les propositions sont acceptées par défaut pour intégration, sous réserve des retours ultérieurs du porteur. Distinguer cet accord de principe d’un examen individuel et du branchement effectif dans le jeu.
 
@@ -80,13 +87,13 @@ Décision du porteur, 11 novembre 2026 : deux copies du même dépôt (`git work
 | --- | --- | --- |
 | Dossier | `C:\Projet\For the Fortress!` | `C:\Projet\For the Fortress! - Codex` |
 | Branche | `main` | `art/codex`, qu'il commite et pousse |
-| Fichiers | `prototype/scripts/**`, `tests/**`, `tools/**`, listes d'export, version, `README.md`, `.claude/**`, `design/Format_*.md`, `design/Missions_*.md` | `prototype/assets/**` (avec `decor.json` et les `.import`), `design/essais/**`, `design/Visuel*.md`, `Pilote_animations.md`, `Appuis_*.md`, `Avertissement_*.md` |
+| Fichiers | `prototype/scripts/**`, `tests/**`, `tools/**`, listes d'export, version, `README.md`, `.claude/**`, `unite.json` et `modele.glb` de `design/unites_3d/**`, `design/Format_*.md`, `design/Missions_*.md` | `prototype/assets/**` (avec `decor.json` et les `.import`), `design/essais/**`, peintures, pièces et `references/` de `design/unites_3d/**`, `design/Visuel*.md`, `Pilote_animations.md`, `Appuis_*.md`, `Avertissement_*.md` |
 | Boîte aux lettres qu'il écrit | `ECHANGES_CLAUDE_VERS_CODEX.md` | `ECHANGES_CODEX_VERS_CLAUDE.md` |
 
 - Avant chaque lot, Codex intègre `origin/main` dans sa branche et relance ses tests ciblés. Il ne pousse pas sur `main`, ne touche pas aux tags et ne publie pas.
 - Claude Code fusionne `art/codex` quand le lot passe ses contrôles et que le porteur est d'accord, puis le prévient. Le porteur juge l'art sur la version publiée. Un visuel que Codex déclare non prêt n'est pas publié.
 - Si Codex a besoin d'un changement de code, il le demande dans sa boîte ; Claude Code le fait ou l'accepte à la fusion.
-- Fichiers partagés : `PASSATION.md` (chacun sa section), `TODO_*.md` (Claude Code ajoute, Codex coche).
+- Fichiers partagés : `PASSATION.md` (chacun sa section), `TODO_*.md` (Claude Code ajoute, Codex coche), `design/Guide_animation_unites.md` (chacun complète).
 - Push forcé, suppression de branche ou de tag, réécriture d'historique : seulement à la demande explicite du porteur.
 - **Taille du dépôt** (décision du porteur, 20 décembre 2026) : ne versionner que les fichiers utilisés par le jeu, les sources nécessaires pour reprendre un dessin, et les planches ou courts GIF cités dans une fiche. Vidéos, suites d'images de contrôle et essais écartés restent dans `dist/`, que chacun nettoie dans son propre dossier à la fin du lot. Avant de supprimer des fichiers déjà suivis, donner leur liste et leur taille au porteur.
 - Une entrée de boîte porte une date, un titre et un état (`ouvert`, `traité`), la plus récente en haut. Seul son auteur la passe en `traité`, une fois l'autre partie confirmée, et la descend en fin de fichier.

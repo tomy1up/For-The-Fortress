@@ -1,0 +1,129 @@
+{
+  "taille_jeu": 34.0,
+  "trait": {"contour": 7.5, "interieur": 6.0},
+  "modele": {
+    "faces": 60000,
+    "carrure": {
+      "hanches": [1, 1, 1],
+      "colonne": [1, 1, 1],
+      "poitrine": [1, 1, 1],
+      "tete": [1, 1, 1],
+      "bras": [1, 1, 1],
+      "avantbras": [1, 1, 1],
+      "main": [1, 1, 1],
+      "cuisse": [1, 1, 1],
+      "tibia": [1, 1, 1],
+      "pied": [1, 1, 1]
+    },
+    "tete_decal": [0, 0, 0]
+  },
+  "marche": {
+    "ampl": {
+      "hanches": 0.7,
+      "buste": 0.7,
+      "tete": 0.35,
+      "pompe": 0.8,
+      "roulis": 0.6,
+      "bras.L": 0.45,
+      "bras.R": 0.25
+    },
+    "bassin": [0, 0, -0.06]
+  },
+  "attaches": {"arme": "main.R", "bouclier": "main.L"},
+  "jupe_suit": 0.6,
+  "matieres": {"cuisse": "cuisse", "revers": "botte", "tige": "botte", "pied": "botte"},
+  "teintes_dos": null,
+  "vues": {
+    "se": {
+      "rot": 70,
+      "cap": 20,
+      "contour_peinture": 7.5,
+      "couches": ["jupe", "bouclier", "bras.L", "main.L", "avant.L", "bras.R", "buste", "tete", "avant.R", "arme", "main.R"],
+      "statique": {
+        "bassin": [0, 0, -0.03],
+        "hanches": [8, 0, 0],
+        "colonne": [14, 0, 0],
+        "poitrine": [16, 0, 0],
+        "tete": [-20, 3, 8],
+        "bras.L": [0.5, -0.1, -1],
+        "avantbras.L": [0.45, -0.3, -1],
+        "main.L": [0.1, -0.2, -1],
+        "bras.R": [-0.8, 0.1, -1],
+        "avantbras.R": [-0.6, -1, 0.05],
+        "main.R": [-0.2, -1, 0.0],
+        "cheville.L": [0.17, -0.13, -0.03],
+        "cheville.R": [-0.2, 0.05, 0],
+        "genou.L": [0.5, -1, 0],
+        "genou.R": [-0.5, -1, 0],
+        "pied.L": [0, 0, 45],
+        "pied.R": [0, 0, -50]
+      }
+    },
+    "ne": {
+      "rot": 195,
+      "cap": -15,
+      "contour_peinture": 6.4,
+      "couches": ["jupe", "bras.L", "main.L", "avant.L", "bouclier", "buste", "tete", "arme", "main.R", "bras.R", "avant.R"],
+      "statique": {
+        "bassin": [0, 0, -0.03],
+        "hanches": [8, 0, 0],
+        "colonne": [14, 0, 0],
+        "poitrine": [16, 0, 0],
+        "tete": [-10, 0, -25],
+        "bras.L": [0.5, 0.15, -1],
+        "avantbras.L": [0.2, -0.1, -1],
+        "main.L": [-0.1, -0.1, -1],
+        "bras.R": [-0.45, -0.1, -1],
+        "avantbras.R": [-0.1, -1, 0.55],
+        "main.R": [0, -0.8, 0.7],
+        "cheville.L": [0.08, 0.22, 0.05],
+        "cheville.R": [-0.15, -0.1, 0],
+        "genou.L": [0.5, -1, 0],
+        "genou.R": [-0.5, -1, 0],
+        "pied.L": [0, 0, 20],
+        "pied.R": [0, 0, -25]
+      }
+    },
+    "sw": {
+      "couches": ["jupe", "bras.L", "avant.L", "arme", "main.L", "bras.R", "buste", "tete", "avant.R", "main.R", "bouclier"]
+    },
+    "nw": {
+      "couches": ["bras.L", "arme", "main.L", "avant.L", "jupe", "buste", "tete", "main.R", "bras.R", "avant.R", "bouclier"]
+    }
+  },
+  "jambes": {
+    "commun": {
+      "appui": 0.57,
+      "tangage": [[0.0, 19], [0.095, 0], [0.28, 0], [0.38, -5], [0.48, -17], [0.57, -35], [0.64, -44], [0.73, -31], [0.83, -4], [0.93, 17]],
+      "orteils": [[0.0, 0], [0.28, 0], [0.38, 5], [0.48, 17], [0.565, 31], [0.66, 16], [0.76, 0], [0.9, 4]],
+      "leve": 0.16,
+      "avant": 1.22,
+      "cap": 40,
+      "elev": 12,
+      "pente_cote": 1.0,
+      "hanches": 1.8,
+      "voie": 1.45,
+      "ecart_vol": 0.08,
+      "hanche_u": 3.15,
+      "bassin_f": 0.0,
+      "lacet": 0.13,
+      "bascule": 0.05,
+      "ouverture": 12,
+      "genou_ext": 0.18,
+      "cuisse": 1.32,
+      "tibia": 1.2,
+      "epais": 1.0,
+      "pied": 1.0,
+      "revers": [0.16, 0.8],
+      "lumiere": [-0.35, 0.75, 0.6],
+      "loin": 0.9,
+      "r_revers": 0.86,
+      "recul_px": 144,
+      "pli_doux": 55,
+      "lissage": 0.024,
+      "lumiere_matiere": {"cuisse": [0.18, 0.88], "botte": [0.3, 0.98]}
+    },
+    "se": {"pente": 0.4, "x0": 520, "y0": 820, "cap": 38, "avant": 1.1},
+    "ne": {"cap": -36, "pente": -0.4, "x0": 512, "y0": 832, "epais": 1.08, "avant": 1.45, "hanche_u": 3.52}
+  }
+}

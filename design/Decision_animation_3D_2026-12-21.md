@@ -1,5 +1,7 @@
 # Animation des unités en 3D rendue en sprites
 
+> **Pour animer une unité, suivre le [guide](Guide_animation_unites.md)**, qui fait foi pour la méthode depuis le 22 décembre 2026. Cette fiche garde l'historique de la décision et des deux versions de la marche du Guerrier orc. La chaîne de fabrication et l’intégration du 21 décembre décrites ci-dessous sont remplacées par celles du guide.
+
 ## Décision
 
 Décision du porteur, 21 décembre 2026 : les unités sont animées en 3D rendue en sprites. Cette règle remplace celle du 18 décembre 2026, qui imposait de dessiner chaque pose image par image et interdisait les marionnettes articulées.
@@ -57,7 +59,34 @@ Les outils sont hors du dépôt, dans `C:\Projet\.tools\essai3d\`.
 - **Contrôlé** : le validateur indique 92 dossiers et 0 problème. Les suites `test_animation_library`, `test_enemy_art`, `test_elimination_signal` et `test_enemy_walk` passent. Les captures en combat (mission 41, Alliance) montrent les quatre vues, les virages et les recouvrements avec un défenseur placé devant. Vidéo en jeu à 60 images/s.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (marche dessinée, 2,5 Mo) ont été retirées du dossier le 21 décembre avec l'accord du porteur ; elles restent dans l'historique Git.
 
+## Marche adoptée : peinture animée par le squelette 3D (22 décembre 2026)
+
+Décision du porteur, 22 décembre 2026 : « Oui, on garde ». Cette marche remplace celle de la v0.333, dont il jugeait le rendu trop éloigné du dessin (traits absents, corps maigre, posture droite). Elle est au format décrit plus haut, avec les différences ci-dessous.
+
+- **Haut du corps** : les peintures (sud-est et nord-est : `seed_se.png` et `seed_ne.png` de Codex, dans `design/essais/guerrier_iso/` ; sud-ouest : peinture de Codex du 22 décembre, `74d881c3`) sont découpées en pièces. Le squelette 3D place et incline chaque pièce à chaque pose. Le contour et les traits entre pièces sont retracés à épaisseur constante.
+- **Jambes** : modélisées en volume (cuisse, rotule, revers, tige, pied), avec hanche, genou, cheville et orteils. Elles sont peintes avec les couleurs relevées dans les mêmes peintures.
+- **Mouvement** : le talon se pose, le pied porte le corps à plat, puis pousse sur la pointe. Le rebond du corps est le même sur les deux pas.
+- **Vues** : quatre vues réelles, sans miroir. Le porteur a refusé la première version, dont les vues de gauche étaient des miroirs : « mon orc qui a une hache en main droite ne doit pas l'avoir en main gauche après un virage, il doit garder sa cohérence physique intégrale durant toute sa présence ». La vue sud-ouest, d'abord composée par Claude Code, a été refusée sept fois pour son bras droit, puis peinte par Codex à la décision du porteur. La vue nord-ouest est composée avec les pièces de Codex (`design/unites_3d/enemy.horde.warrior/`). Le même pied se pose à la même pose dans les quatre directions.
+- **Teintes** : la vue de dos est ramenée aux teintes de la face, égales à celles du sprite d'origine.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 63,32 (personnage d'environ 34 px en jeu), `foot` = (128 ; 208,8), `stride` = 17,466 px de jeu par cycle.
+- **Survol** : la zone suit le corps visible (`body` = 42, 61, 159, 156 dans la case de 256 px), et non la case entière.
+- **Poids** : 5,3 Mo pour les quatre planches.
+
+**Essais écartés** : le modèle 3D rendu avec des teintes ajustées, puis des jambes découpées dans la peinture et pivotées à plat. Des morceaux de peinture ne font pas une jambe : les cuisses se tordaient et les bottes sortaient de la jupe.
+
+**Outils** : la chaîne a été réécrite pour servir à toutes les unités, dans `prototype/tools/animation_3d/` (`python unite.py tout enemy.horde.warrior`). Rejouée sur l'orc, elle recouvre les planches adoptées par le porteur à 99,2 % en moyenne et 99,0 % au minimum, dans les vues sud-est et nord-est. Les essais d'origine sont hors dépôt, dans `C:\Projet\.tools\essai3d\`.
+
+**Contrôles**
+- Pieds : pendant l'appui à plat, ils glissent de 0,26 px en jeu d'après le modèle, et de 0,3 à 0,4 px sur les images rendues.
+- Haut du corps : identique à la version validée par le porteur, au décalage vertical du rebond près.
+- Combat : 180 images de la mission 41 et 180 de la mission 62 à 60 images/s, avec virages, dans les quatre directions. Les recouvrements avec les défenseurs sont corrects.
+- Vitesse ×2 : contrôlée en gardant une image sur deux de cette séquence, soit environ 17 images par cycle. Le mouvement reste lisible de face et de dos.
+- Tests : régression complète 215/215 (2 199 408 contrôles, 17 tests Python), validateur 92 dossiers et 0 problème.
+- Régression visuelle : 251 captures, 51 références différentes de la v0.333, toutes regardées. Seuls les orcs y changent. Références renouvelées, puis recontrôlées sans écart.
+- Jeu exporté : 1 240 contrôles de sources et 1 049 captures sans erreur, après correction du survol, que la première vérification avait refusé.
+
 ## Points ouverts
 
-- **Retouches demandées par Codex** : filet sombre sous le bandana et à la mâchoire, reflet clair sur le tranchant, hache légèrement écartée vers l'extérieur.
+- **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).
+
 - **Abonnement Tripo.** Il a été pris par le porteur, puis résilié ; il reste actif jusqu'au 21 janvier 2027. Les modèles sont à exporter avant cette date. D'après les conditions de Tripo, les modèles créés pendant l'abonnement restent la propriété du porteur et ne servent pas à entraîner leurs modèles.

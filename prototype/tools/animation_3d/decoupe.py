@@ -1,0 +1,241 @@
+"""Découpe la peinture en pièces, d'après la carte des pièces. python decoupe.py UNITE VUE
+Chaque pièce perd le contour noir (retracé ensuite à épaisseur constante) et se prolonge sous ses voisines, pour ne pas laisser de trou
+quand elle bouge. Le buste et la jupe reçoivent aussi le relief et les poids du modèle, pour suivre la torsion du tronc.
+Produit VUE/pieces/*.png et VUE/pieces.npz dans le dossier de travail."""
+import sys
+
+import numpy as np
+
+import commun as c
+
+unite, vue = sys.argv[1:3]
+cv = c.cv()
+cfg = c.charge(unite, vue)
+vu = cfg["vues"][vue]
+trav = c.dossier(unite)
+sortie = c.dossier(unite, vue, "pieces")
+Z = np.load(trav / f"pose_{vue}.npz")
+os_ = list(Z["os"])
+src = c.peinture(unite, vue)
+rgb = src[..., :3]
+al = src[..., 3] > 127
+H, L = al.shape
+clair = rgb.max(-1)
+carte, manche = c.pieces(unite, vue)
+carte = np.where(al, c.prolonge(carte, carte > 0), 0)  # chaque pixel peint appartient à la pièce la plus proche
+presentes = [p for p in c.NOMS if (carte == c.NOMS.index(p) + 1).sum() > 100]
+
+
+def cale():
+    """Échelle et place de la peinture dans le rendu : celles qui superposent le mieux sa silhouette à celle du modèle.
+    Sans les armes, absentes du modèle, et au-dessus des hanches : les jambes sont refaites en volume."""
+    armes = [c.NOMS.index(p) + 1 for p in ("arme", "bouclier")]
+    dessin = (al & ~np.isin(carte, armes)).astype(np.float32)
+    modele = (c.lire(trav / f"modele_{vue}.png")[..., 3] > 127).astype(np.float32)
+    bas = int(np.mean([Z["os2d"][os_.index("cuisse." + s)][0][1] for s in "LR"]))
+    y, x = np.nonzero(modele)
+    yd, xd = np.nonzero(dessin)
+    r = 4  # recherche sur des images réduites
+    petit = cv.resize(modele, None, fx=1 / r, fy=1 / r, interpolation=cv.INTER_AREA)
+
+    def score(p):
+        e, tx, ty = p
+        d = cv.warpAffine(dessin, np.float32([[e / r, 0, tx / r], [0, e / r, ty / r]]), petit.shape[::-1], flags=cv.INTER_AREA)
+        return np.minimum(d, petit)[:bas // r].sum() / np.maximum(d, petit)[:bas // r].sum()
+
+    e = np.ptp(y) / np.ptp(yd)
+    p = np.array([e, x.mean() - e * xd.mean(), y.max() - e * yd.max()])
+    pas = np.array([.06, 24, 24])
+    m = score(p)
+    while pas[1] > .4:
+        mieux = False
+        for i in range(3):
+            for s in (-1, 1):
+                q = p.copy()
+                q[i] += s * pas[i]
+                if i == 0:  # l'échelle change autour du centre du corps
+                    q[1] -= s * pas[0] * xd.mean()
+                    q[2] -= s * pas[0] * yd.mean()
+                n = score(q)
+                if n > m:
+                    p, m, mieux = q, n, True
+        if not mieux:
+            pas /= 2
+    return p[0], p[1:], m
+
+
+auto = cale()
+if "place" in vu:
+    ech, tr = vu["place"]["ech"], np.array(vu["place"]["tr"])
+else:
+    ech, tr = auto[0], auto[1]
+print(f"{vue} calage : échelle {ech:.4f}, place {np.round(tr, 1).tolist()} ; automatique {auto[0]:.4f} {np.round(auto[1], 1).tolist()}, surface commune avec le modèle {auto[2]:.2f}")
+
+encre = al & (clair < 62)
+bord = c.profondeur(al)
+TRAIT = vu["contour_peinture"]
+dedans = c.flou(bord > TRAIT, 1.2) > .5  # intérieur du contour extérieur
+votes = np.stack([c.flou(carte == k + 1, 3.) for k in range(len(c.NOMS))], -1)
+carte = np.where(al, votes.argmax(-1) + 1, 0)  # frontières lissées
+zone = {}
+for p in presentes:
+    m = cv.morphologyEx((carte == c.NOMS.index(p) + 1).astype(np.uint8), cv.MORPH_OPEN, c.disque(3))
+    n, l, st, _ = cv.connectedComponentsWithStats(m)
+    zone[p] = np.isin(l, [i for i in range(1, n) if st[i, 4] > 120]) & dedans
+couches = [p for p in vu["couches"] if p in presentes]
+manquent = [p for p in presentes if p not in couches and p.split(".")[0] not in c.JAMBES]
+if manquent:
+    sys.exit(f"pièces sans rang dans « couches » : {manquent}")
+
+# membres : prolongés en gélule le long de l'os, depuis leur centre ; [os, position le long de l'os, rayon relatif]
+GELULES = {"bras": [["bras", 0, .95], ["bras", 1, .78]], "avant": [["avantbras", 0, .9], ["avantbras", 1, .85]], "main": [["main", 0, .72]]}
+PORTEE = {"buste": 40, "jupe": 40, "membre": 26}  # au-delà, la partie cachée ressortirait de l'autre côté de la voisine
+RIGIDE = {"buste": ("hanches", "colonne", "poitrine"), "jupe": ("hanches", "colonne", "cuisse.L", "cuisse.R")}
+OS2 = {o: (Z["os2d"][i] - tr) / ech for i, o in enumerate(os_)}
+
+
+def gelule(p, m):
+    t, cote = p.split(".")
+    d = c.profondeur(m)
+    r = np.percentile(d[m], 99.5)
+    y, x = np.nonzero(d > .75 * d.max())
+    im = np.zeros(m.shape, np.uint8)
+    for o, k, taille in GELULES[t]:
+        a, b = OS2[f"{o}.{cote}"]
+        fin = tuple(np.round(a * (1 - k) + b * k).astype(int).tolist())
+        e = max(int(r * taille), 4)
+        cv.line(im, (round(float(x.mean())), round(float(y.mean()))), fin, 1, 2 * e)
+        cv.circle(im, fin, e, 1, -1)
+    return im > 0
+
+
+def enveloppe(m):
+    return cv.fillConvexPoly(np.zeros(m.shape, np.uint8), cv.convexHull(np.argwhere(m)[:, ::-1].astype(np.int32)), 1) > 0
+
+
+out = {}
+membres = np.any([zone[p] for p in zone if p.split(".")[0] in ("bras", "avant", "main")] or [np.zeros_like(al)], 0)
+for p in couches:
+    t = p.split(".")[0]
+    z = zone[p]
+    if t in ("tete", "arme", "bouclier"):  # pièces rigides, jamais recouvertes par ce qui les déplace
+        m = z.copy()
+        if p == "arme" and manche.any():  # le manche continue sous la main, sans mordre sur ce que la peinture montre à côté
+            m |= enveloppe(manche & al) & np.any([zone[q] for q in zone if q.split(".")[0] in ("main", "avant")] or [m], 0)
+        m = c.flou(m, 1.3) > .5
+        a_moi = (carte == c.NOMS.index(p) + 1) if p != "arme" else manche | (carte == c.NOMS.index(p) + 1)
+    else:
+        d = c.distance(z)
+        devant = np.any([zone[q] for q in couches[couches.index(p) + 1:]] or [np.zeros_like(al)], 0) & ~z
+        if t in GELULES:
+            plus = gelule(p, z) & devant & (d <= PORTEE["membre"])
+        else:
+            plus = enveloppe(z) & devant & (d <= PORTEE[t])
+            if t == "buste":
+                plus |= devant & (d <= 26) & zone.get("tete", np.zeros_like(al))
+                plus &= ~((d > 12) & membres)
+        m = z | c.morpho(z | plus, "open", 15)
+        m = c.flou(c.morpho(m, "close", 7) & dedans, 1.3) > .5
+        a_moi = carte == c.NOMS.index(p) + 1
+    # couleurs : traits de frontière et liseré extérieur retirés, reste du dessin intact
+    trait = z & (clair < 78) & ((c.profondeur(a_moi) <= 4.5) | (bord < TRAIT + 1.6))
+    sur = z & ~c.dilate(trait, 3)
+    if p == "arme" and manche.any():  # sous la main, la matière du manche
+        plein = c.prolonge(rgb, sur)
+        plein = np.where((m & ~z)[..., None], c.prolonge(rgb, sur & manche), plein)
+    else:
+        plein = c.prolonge(rgb, sur)
+    C = np.where(sur[..., None], rgb, c.flou(plein, 1.5))
+    if t not in ("tete", "arme", "bouclier"):  # partie cachée : teinte de la pièce, sans trait
+        propre = z & ~c.dilate(encre, 5) & (bord > TRAIT + 3)
+        propre = propre if propre.sum() > 80 else sur
+        dos = c.flou(c.prolonge(rgb, propre), 4)
+        if t in GELULES:
+            dos = .55 * dos + .45 * np.median(rgb[propre], 0)
+        C = np.where((m & ~z & (d > 3))[..., None], dos, C)
+    peinte = c.entiere(unite, vue, p)
+    if peinte is not None:  # ce qui se voit vient de la peinture, ce qui est caché vient de la pièce entière
+        large = peinte[..., 3] > 127
+        m = c.flou(z | (large & (devant | z)), 1.3) > .5
+        k = np.clip(c.flou(z & (c.profondeur(z) > 3), 1.5), 0, 1)[..., None]
+        C = C * k + c.prolonge(peinte[..., :3].astype(np.float32), large) * (1 - k)
+    c.ecrire(sortie / f"{p}.png", np.dstack([C, c.flou(m, 1.6) * 255]))
+
+    # maillage : une grille de 4 px pour les pièces qui se déforment, un simple rectangle pour les autres
+    if t not in RIGIDE:
+        x, y = np.array([0, L, L, 0]), np.array([0, 0, H, H])
+        out[p + "|q"] = np.array([[3, 2, 1, 0]])
+    else:
+        pas = 4
+        gx, gy = np.arange(0, L + pas, pas), np.arange(0, H + pas, pas)
+        g = c.dilate(m, 5)
+        jy, jx = np.nonzero([[g[b:b + pas + 1, a:a + pas + 1].any() for a in gx[:-1]] for b in gy[:-1]])
+        num = -np.ones((len(gy), len(gx)), int)
+        for a, b in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            num[jy + a, jx + b] = 0
+        vy, vx = np.nonzero(num == 0)
+        num[vy, vx] = np.arange(len(vy))
+        x, y = gx[vx], gy[vy]
+        out[p + "|q"] = np.stack([num[jy + 1, jx], num[jy + 1, jx + 1], num[jy, jx + 1], num[jy, jx]], -1)
+        # relief et poids : ceux des points du modèle qui tombent sous la pièce
+        ro = [os_.index(o) for o in RIGIDE[t]]
+        w0 = Z["poids"][:, ro]
+        E = (Z["ecran"][:, :2] - tr) / ech
+        B = 6
+        hb, lb = H // B + 2, L // B + 2
+        bx, by = (E[:, 0] / B).astype(int), (E[:, 1] / B).astype(int)
+        ici = (w0.sum(1) > .5) & (bx >= 0) & (by >= 0) & (bx < lb) & (by < hb)
+        ici[ici] = c.dilate(z, 9)[(by[ici] * B).clip(0, H - 1), (bx[ici] * B).clip(0, L - 1)]
+        if ici.sum() < 50:
+            sys.exit(f"{vue} : aucun relief sous « {p} » ; le modèle n'est pas dans l'attitude de la peinture (voir pose_{vue}.png)")
+        w0 = w0.copy()
+        if t == "jupe":  # le tissu suit d'abord le bassin
+            for j, o in enumerate(RIGIDE[t]):
+                if o.startswith("cuisse"):
+                    w0[:, RIGIDE[t].index("hanches")] += .75 * w0[:, j]
+                    w0[:, j] *= .25
+        av, ar = np.full((hb, lb), 1e9, np.float32), np.full((hb, lb), -1e9, np.float32)
+        np.minimum.at(av, (by[ici], bx[ici]), Z["ecran"][ici, 2])
+        np.maximum.at(ar, (by[ici], bx[ici]), Z["ecran"][ici, 2])
+        w = np.zeros((hb, lb, len(ro)), np.float32)
+        np.add.at(w, (by[ici], bx[ici]), w0[ici])
+        w /= np.maximum(w.sum(-1, keepdims=True), 1e-6)
+        ok = av < 1e8
+        av, ar = c.flou(c.prolonge(av, ok), 1.6), c.flou(c.prolonge(ar, ok), 1.6)
+        w = np.stack([c.flou(a, 1.6) for a in np.moveaxis(c.prolonge(w, ok), -1, 0)], -1)
+        grand = lambda a: cv.warpAffine(a, np.float32([[B, 0, B / 2], [0, B, B / 2]]), (L, H), flags=cv.INTER_LINEAR, borderMode=cv.BORDER_REPLICATE)
+        r = np.clip(c.profondeur(m) / 16., 0, 1)
+        f = grand((av + ar) / 2) - np.maximum(grand((ar - av) / 2), .15) * np.sqrt(1 - (1 - r) ** 2)
+        ex = lambda a: a[y.clip(0, H - 1), x.clip(0, L - 1)]
+        wv = np.stack([ex(grand(w[..., j])) for j in range(len(ro))], -1)
+        out.update({p + "|f": ex(f), p + "|w": wv / wv.sum(-1, keepdims=True), p + "|k": np.array(RIGIDE[t])})
+    out.update({p + "|xy": np.stack([x, y], -1) * ech + tr, p + "|u": np.stack([x / L, 1 - y / H], -1)})
+np.savez(trav / vue / "pieces.npz", couches=couches, os=os_, os2d=Z["os2d"], mats=Z["mats"], prise=Z["prise"], ech=ech, tr=tr, **out)
+
+# palette des jambes : couleurs exactes des cuisses et des bottes, du sombre au clair
+pal = {}
+for t in c.JAMBES:
+    m = np.isin(carte, [c.NOMS.index(f"{t}.{s}") + 1 for s in "LR"])
+    m &= cv.erode(((clair > 45) & al & m).astype(np.uint8), np.ones((5, 5))) > 0
+    if not m.any():
+        sys.exit(f"{vue} : aucune couleur pour « {t} » dans la carte des pièces")
+    q = rgb[m].astype(np.float32)
+    teinte = q / q.sum(1, keepdims=True)
+    q = q[np.abs(teinte - np.median(teinte, 0)).sum(1) < .10]  # débordements de la carte sur la matière voisine
+    q = q[np.argsort(q @ [.3, .59, .11])]
+    n = len(q)
+    pal[t] = np.array([np.median(q[max(0, int(n * k) - n // 40):int(n * k) + n // 40 + 1], 0) for k in np.linspace(.03, .985, 14)], np.float32)
+np.savez(trav / vue / "palette.npz", **pal)
+
+# contrôle : squelette de la pose fixe posé sur la peinture
+im = rgb.copy()
+im[~al] = c.FOND
+im = cv.resize(im, None, fx=2, fy=2, interpolation=cv.INTER_CUBIC)
+for o, s in OS2.items():
+    a, b = [tuple(np.round(q * 2).astype(int).tolist()) for q in s]
+    cv.line(im, a, b, (255, 0, 255), 4, cv.LINE_AA)
+    cv.circle(im, a, 8, (255, 255, 255), -1, cv.LINE_AA)
+mo = c.lire(trav / f"modele_{vue}.png")[..., 3] > 127
+mo = cv.warpAffine(mo.astype(np.uint8), np.float32([[2 / ech, 0, -2 * tr[0] / ech], [0, 2 / ech, -2 * tr[1] / ech]]), (2 * L, 2 * H))
+cv.drawContours(im, cv.findContours(mo, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_NONE)[0], -1, (255, 255, 0), 2)
+c.ecrire(trav / f"pose_{vue}.png", im)

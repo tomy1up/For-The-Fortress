@@ -35,7 +35,7 @@ git show 9548f68:For_the_Fortress_GDD.docx > For_the_Fortress_GDD.docx
 
 1. `python prototype/tests/quick_check.py --publication` : `ok=True`.
 2. Défauts volontaires si la version ajoute un test : copier le dernier `C:/Projet/.tools/copieprof/mutationNNN.py`. Lire d'abord la ligne du témoin sans défaut : s'il échoue, le relevé ne vaut rien.
-3. `python prototype/tests/run_regression.py --report dist/v0XXX-regression/report.json` : `REGRESSION ok=True` (environ 10 minutes, en arrière-plan).
+3. `python prototype/tests/run_regression.py --report dist/v0XXX-regression/report.json` : `REGRESSION ok=True` (10 à 20 minutes selon ce que le porteur a d'ouvert, en arrière-plan). Pendant ce temps, ne modifier ni script, ni test, ni asset, ni `For_the_Fortress_GDD.md` : elle refuse de conclure et il faut tout relancer. Les autres documents sont libres.
 4. Export, puis vérification du paquet (environ 15 minutes) :
 
 ```

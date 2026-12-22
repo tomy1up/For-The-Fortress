@@ -1616,9 +1616,11 @@ static func enemy_bounds(enemy: Dictionary, defending_faction: int = -1, route_p
 	var bounds := Rect2(center+Vector2(-width/2.0,-39.0*scale),Vector2(width,47.0*scale))
 	if EnemyArt.TEXTURES.has(enemy_art_id(enemy,defending_faction)):
 		var image: Rect2 = EnemyArt.destination(enemy_art_id(enemy,defending_faction))
+		var mirrored: bool = true
 		if SheetAnimations.has_animation(enemy_art_id(enemy,defending_faction),"walk"):
 			var sheet: Dictionary = SheetAnimations.spec_for(enemy_art_id(enemy,defending_faction))
-			image = SheetAnimations.destination(sheet,sheet.animations.walk)
+			image = SheetAnimations.body_destination(sheet,sheet.animations.walk)
+			mirrored = not SheetAnimations.is_four_view(sheet) # Quatre vues réelles : aucune image retournée.
 			if enemy_art_id(enemy,defending_faction) in ROUTE_TILTED_WALKERS: image = route_tilted_bounds(image,EnemyWalkArt.path_motion(enemy.distance,route_points,AXIS).direction)
 		var facing: float
 		if EnemyWalkArt.supports(enemy_art_id(enemy,defending_faction)):
@@ -1627,7 +1629,7 @@ static func enemy_bounds(enemy: Dictionary, defending_faction: int = -1, route_p
 			facing = route_facing(motion.direction)
 		else:
 			facing = enemy_facing(enemy,route_points,route_length)
-		if facing < 0.0: image.position.x = -image.end.x
+		if facing < 0.0 and mirrored: image.position.x = -image.end.x
 		bounds = bounds.merge(Rect2(center+image.position*scale,image.size*scale).grow(1.0))
 	return bounds.grow(8.0) # Marge fixe couvrant les poses, sans survol qui tremble avec le corps.
 

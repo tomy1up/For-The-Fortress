@@ -1,0 +1,47 @@
+{
+  "id": "enemy.horde.warrior",
+  "nom": "Guerrier orc",
+  "display_height": 63.32,
+  "modele": {
+    "articulations": {
+      "bassin": [384, 470],
+      "colonne": [384, 390],
+      "poitrine": [384, 290],
+      "cou": [384, 215],
+      "tete_haut": [384, 35],
+      "epaule.R": [240, 270],
+      "coude.R": [175, 365],
+      "poignet.R": [140, 440],
+      "doigts.R": [125, 505],
+      "hanche.R": [305, 495],
+      "genou.R": [300, 580],
+      "cheville.R": [290, 680]
+    },
+    "carrure": {
+      "hanches": [1, 1, 1],
+      "colonne": [1.12, 1, 1.05],
+      "poitrine": [1.15, 1.05, 1.1],
+      "tete": [1.2, 1.2, 1.15],
+      "bras": [0.95, 1.05, 1.05],
+      "avantbras": [1.0, 1.18, 1.18],
+      "main": [1.1, 1.2, 1.2],
+      "cuisse": [0.8, 1.05, 1.05],
+      "tibia": [0.85, 1.05, 1.05],
+      "pied": [1.05, 1.12, 1.18]
+    },
+    "tete_decal": [0, -1.0, -0.7]
+  },
+  "vues": {
+    "se": {"place": {"ech": 1.1152, "tr": [135.3, 118.9]}},
+    "ne": {"place": {"ech": 1.2129, "tr": [242.1, 233.6]}},
+    "sw": {"contour_peinture": 7.0, "place": {"tr": [122.0, 118.0]}, "epaule": {"bras.L": 0.0}, "statique": {"bras.L": [0.01, -0.14, -0.99], "avantbras.L": [0.68, -0.65, 0.32], "main.L": [0.63, -0.47, 0.61], "bras.R": [-0.59, -0.02, -0.81], "avantbras.R": [-0.68, -0.13, -0.72], "main.R": [-0.19, -0.15, -0.97]}},
+    "nw": {"contour_peinture": 6.4, "statique": {"bras.L": [0.45, 0.32, -0.8], "avantbras.L": [0.7, -0.44, 0.56], "main.L": [0.38, -0.46, 0.8]}}
+  },
+  "jambes": {"ne": {"lumiere_matiere": {"cuisse": [0.04, 0.8], "botte": [0.24, 0.96]}}},
+  "teintes_dos": {
+    "rouge": [0.824, 0.77, 0.787],
+    "brun": [0.879, 0.87, 0.846],
+    "vert": [0.939, 0.961, 0.93],
+    "metal": [0.806, 0.828, 0.844]
+  }
+}

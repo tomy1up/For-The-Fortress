@@ -43,6 +43,7 @@ Code : `prototype/scripts/animation_library.gd` (format, validation, calcul des 
 | `foot` | Point d'appui au sol dans l'image (x, y en pixels de la planche) : il est placé sur la position de l'unité. |
 | `facing` | Côté regardé par la planche : `right` (défaut) ou `left`. Le jeu retourne l'image selon le sens du déplacement ou du tir. |
 | `muzzle` | Facultatif : point de départ des projectiles dans l'image (pixels de la planche). |
+| `body` | Facultatif (v0.334) : `[x, y, largeur, hauteur]`, partie de l'image occupée par le corps dans toutes les poses et toutes les vues, en pixels de la planche. La zone de survol la suit, à la place de la case entière et de ses marges transparentes. À donner dès que la case est nettement plus grande que le personnage ; `prototype/tools/animation_3d/planches.py` l'écrit seul. |
 | `animations` | Au moins une animation parmi les noms ci-dessous. **Toutes les animations d'une unité ont la même taille d'image** (le point d'appui en dépend). |
 
 Champs d'une animation : `file` (nom d'un PNG du dossier), `frames` (1 à 64, ou 1 à 120 avec `columns`), `columns` (facultatif, depuis la v0.272 : nombre de colonnes d'une planche en grille, lue de gauche à droite puis de haut en bas ; largeur `columns` × image, hauteur nombre de rangées × image), `frame_size` (largeur, hauteur en pixels, 1 à 1024), `mode`, et selon le mode :

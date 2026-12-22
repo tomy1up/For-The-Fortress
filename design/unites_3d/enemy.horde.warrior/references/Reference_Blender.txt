@@ -1,0 +1,18 @@
+Guerrier orc • Référence de modélisation
+
+Trois vues orthographiques de travail, à la même échelle. Charger chaque PNG de personnage au même format dans Blender. Le profil montre le côté droit du guerrier, visage orienté vers la droite. Les semelles reposent à la limite Y = 1240 dans une case de 1280 px, origine en haut. Hauteur du personnage 1200 px.
+
+La bandoulière va de l’épaule gauche à la hanche droite. La courte patte de cuir rivetée passe sur l’épaule droite. Le nœud du bandana est décalé à droite du personnage. Le côté droit du personnage est à gauche sur la vue de face.
+
+Aplats sRGB du cycle de référence
+Peau    #A4A941
+Tissu   #B23432
+Cuir    #714F3D
+
+Hache séparée, main droite. Le fichier de la hache est agrandi pour le détail. Pour le modèle, viser environ 60 % de la hauteur du guerrier, estimation tirée du sprite de face en trois quarts. Aucun bouclier sur le sprite du Guerrier orc.
+
+Sources du personnage
+prototype/assets/enemies/rosters/horde_v003.png • première unité
+design/essais/guerrier_iso/seed_se.png et seed_ne.png
+
+Les vues sont des dessins de construction. Les volumes du profil et les détails cachés sur les sprites sont interprétés. Utiliser la face pour les hauteurs communes en cas de léger écart.

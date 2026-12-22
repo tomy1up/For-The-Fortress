@@ -25,6 +25,19 @@ def discover(project, selected=None):
     return available, len(available)
 
 
+def previous_durations(repo):
+    """Durée de chaque suite dans le dernier rapport complet conservé dans dist/ ; vide si aucun n'est lisible."""
+    reports = sorted(repo.glob('dist/*regression*/report.json'), key=lambda path: path.stat().st_mtime, reverse=True)
+    for path in reports:
+        try:
+            suites = json.loads(path.read_text(encoding='utf-8'))['suites']
+            if len(suites) > 100:
+                return {suite['script']: suite['seconds'] for suite in suites}
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return {}
+
+
 def classify(returncode, log):
     markers = re.findall(r'TESTS checks=(\d+) failures=(\d+)', log)
     if returncode != 0:
@@ -114,8 +127,11 @@ def main(argv=None):
             return {'script': script, 'ok': ok, 'checks': checks, 'error': error,
                     'exit_code': code, 'seconds': round(time.monotonic() - start, 3)}
         # Suites indépendantes (chacune a son processus et ses fichiers temporaires uniques) : lancées en parallèle, rapport dans l'ordre alphabétique.
+        # Les plus longues partent en premier : lancées en dernier, elles tournaient seules pendant plusieurs minutes.
+        durations = previous_durations(repo)
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            results = list(pool.map(run_suite, scripts))
+            running = {script: pool.submit(run_suite, script) for script in sorted(scripts, key=lambda script: -durations.get(script, float('inf')))}
+            results = [running[script].result() for script in scripts]
         for entry in results:
             report['suites'].append(entry)
             report['godot_checks'] += entry['checks']

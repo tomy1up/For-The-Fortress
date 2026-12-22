@@ -54,7 +54,7 @@ static func validation_error(data: Variant, expected_id: String = "") -> String:
 	for key in ["version","id","display_height","foot","animations"]:
 		if not data.has(key): return "Champ obligatoire absent : %s." % key
 	for key in data:
-		if key not in ["version","id","display_height","foot","facing","muzzle","animations","directions"]: return "Champ inconnu : %s." % str(key)
+		if key not in ["version","id","display_height","foot","facing","muzzle","body","animations","directions"]: return "Champ inconnu : %s." % str(key)
 	if not _is_whole(data.version) or int(data.version) != VERSION: return "Version de format non prise en charge."
 	if not data.id is String or (expected_id != "" and data.id != expected_id): return "Identifiant d'animation différent du dossier."
 	if not _is_number(data.display_height) or float(data.display_height) <= 0.0 or float(data.display_height) > 400.0: return "Hauteur d'affichage invalide."
@@ -98,6 +98,10 @@ static func validation_error(data: Variant, expected_id: String = "") -> String:
 	for name in data.animations:
 		var size: Array = data.animations[name].frame_size
 		if int(size[0]) != int(first_size[0]) or int(size[1]) != int(first_size[1]): return "%s : toutes les animations d'une unité partagent la même taille d'image (le point d'appui en dépend)." % name
+	if data.has("body"):
+		var body: Variant = data.body
+		if not body is Array or body.size() != 4 or not body.all(func(value): return _is_number(value)): return "body : rectangle x, y, largeur, hauteur attendu."
+		if body[0] < 0 or body[1] < 0 or body[2] <= 0 or body[3] <= 0 or body[0]+body[2] > first_size[0] or body[1]+body[3] > first_size[1]: return "body : le rectangle du corps doit tenir dans l'image."
 	return ""
 
 static func _animation_error(anim: Variant) -> String:
@@ -162,6 +166,13 @@ static func destination(spec: Dictionary, anim: Dictionary) -> Rect2:
 	var scale: float = float(spec.display_height)/size.y
 	var foot := Vector2(float(spec.foot[0]),float(spec.foot[1]))
 	return Rect2(-foot*scale,size*scale)
+
+## Partie de l'image réellement occupée par le corps (`body`, v0.334) : le survol la suit, sans les marges transparentes de la case. Sans ce champ, image entière.
+static func body_destination(spec: Dictionary, anim: Dictionary) -> Rect2:
+	var image: Rect2 = destination(spec,anim)
+	if not spec.has("body"): return image
+	var scale: float = image.size.y/float(anim.frame_size[1])
+	return Rect2(image.position+Vector2(float(spec.body[0]),float(spec.body[1]))*scale,Vector2(float(spec.body[2]),float(spec.body[3]))*scale)
 
 ## Le dessin d'origine regarde à droite par défaut ; `-1` si la planche regarde à gauche.
 static func base_facing(spec: Dictionary) -> float:
