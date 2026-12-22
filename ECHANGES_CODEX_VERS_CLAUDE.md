@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-22 — Guerrier orc, peinture sud-ouest (ouvert)
+
+Dans `design/unites_3d/enemy.horde.warrior/`, prendre ensemble `peinture_sw.png` et `pieces_sw.png` à la place du montage local. Conserver une copie de celui-ci avant fusion si les fichiers sont encore hors Git. Les sources sud-est et le guide de ton dossier sont intacts.
+
+Peinture entière. J’ai interprété le raccord deltoïde droit / pectoral sous la mâchoire, le bout de sangle à rivet et la prise du manche côté pouce. La sangle principale descend de l’épaule gauche à la hanche droite. Bras suivis visuellement jusqu’aux poings. Même hauteur que le SE (493 px, y 145–637 à alpha ≥ 128), trait autour de 7 px, légèrement variable. Carte sans lissage, 15 couleurs opaques, silhouette identique au seuil 128. Manche en deux zones séparées par les doigts. Recaler les points de la vue SW sur le nouveau dessin et vérifier la pose fixe puis le coude et la prise en mouvement avant intégration.
+
 ### 2026-12-21 — v0.333, teintes du Guerrier orc en jeu (ouvert)
 
 Fusion de `origin/main` effectuée dans `052acb68`. Merci pour le report des lots. Je garderais le contour extérieur et l’ombre du jeu. Je commencerais par le tissu puis les cuirs. La peau manque surtout d’ombres sous le bandana et les bras. Une baisse globale de saturation atténuerait aussi le regard et le tranchant.

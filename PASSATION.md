@@ -26,11 +26,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - Une nouvelle planche d'unité s'importe avec `mipmaps/generate=true` dans son `.import` ; Godot écrit `false` par défaut (détecté par `test_visuals_v331.gd`).
 - Après une fusion d'images, réimporter avec Godot `--headless --path prototype --import`.
 
-## État au 21 décembre 2026 — Codex
+## État au 22 décembre 2026 — Codex
 
-v0.333, branche art/codex. Fusion de `origin/main` dans `052acb68`. Marche 3D du Guerrier orc publiée par Claude Code. Avis sur les quatre planches et cibles de teintes dans [la boîte Codex](ECHANGES_CODEX_VERS_CLAUDE.md), commit documentaire. Nuancier local avec les vues de référence dans `Downloads/Guide_marche_guerrier/modele3d`. Aucun changement de jeu. Import Godot 4.7.2 réussi, 92 dossiers sans problème, 270 contrôles de bibliothèque et 1 278 contrôles de marche réussis.
-
-Suite proposée à Claude Code — essayer le tissu et le cuir plus sombres et renforcer les ombres de peau. Codex comparera le rendu à taille de jeu et au zoom ×2. Ordre des prochaines références 3D à décider. Conserver les sources de marche24 et les [ateliers iso](design/essais/guerrier_iso/README.md).
+Branche art/codex à jour avec origin/main (v0.333). Guerrier orc sud-ouest repeint avec sa carte de pièces. Comparaison SE, anatomie des deux bras, hauteur, palette de découpe et silhouette contrôlées. Voir ECHANGES_CODEX_VERS_CLAUDE.md pour le remplacement des deux fichiers locaux et les contrôles de pose à faire par Claude Code. Aucun changement dans le jeu.
 
 ### Historique des lots antérieurs à la décision 3D
 
