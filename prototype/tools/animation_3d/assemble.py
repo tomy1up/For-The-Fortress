@@ -1,0 +1,95 @@
+"""Assemble haut du corps et jambes, puis retrace les traits entre pièces et le contour à épaisseur constante.
+python assemble.py UNITE SORTIE [fixe]  -> image_XX.png (1024 px)"""
+import re
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+
+import commun as c
+
+ENCRE = np.array([8, 6, 5], np.float32)
+
+
+def decale(a, y, x):
+    return np.roll(np.roll(a, y, 0), x, 1)
+
+
+def absorbe(d, k, l, j):  # petit morceau isolé : rendu à la pièce qui l'entoure
+    z = l == j
+    v = d[c.dilate(z, 5) & ~z]
+    v = v[v > 0]
+    if len(v):
+        d[z] = np.bincount(v).argmax()
+
+
+def morceaux(d, mini):
+    cv = c.cv()
+    for k in np.unique(d[d > 0]):
+        n, l, st, _ = cv.connectedComponentsWithStats((d == k).astype(np.uint8), connectivity=4)
+        for j in range(1, n):
+            if st[j, 4] < mini:
+                absorbe(d, k, l, j)
+
+
+def une(a):
+    unite, dossier, f, fixe = a
+    cv = c.cv()
+    trait = c.charge(unite)["trait"]
+    num = f.stem[-2:]
+    im = c.lire(f).astype(np.float32)
+    ide = c.lire(dossier / f"id_{num}.png")
+    m = ide[..., 3] > 127
+    d = np.where(m, np.round(ide[..., 0] / 15.).astype(int), 0)
+    if not fixe:  # jambes derrière tout le reste ; ombre portée de la jupe, ou du bas du buste s'il n'y a pas de jupe
+        J = np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
+        ji, jc = J["id"].astype(int), J["im"].astype(np.float32)
+        tissu = d == c.NOMS.index("jupe") + 1
+        if not tissu.any():
+            tissu = d == c.NOMS.index("buste") + 1
+        ombre = np.zeros(d.shape, np.float32)
+        for dy in range(4, 30, 3):
+            ombre = np.maximum(ombre, decale(tissu.astype(np.float32), dy, -int(dy * .25)))
+        jc = jc * (1 - (np.where((ji - 1) % 4 == 0, .20, .10) * c.flou(ombre, 4.))[..., None])
+        # la cuisse ne ressort jamais au-dessus du tissu, ni à côté de ses coins
+        jy, jx = np.nonzero(tissu)
+        YY, XX = np.mgrid[:d.shape[0], :d.shape[1]]
+        cache = (np.cumsum(tissu[::-1], 0)[::-1] > 0) & ~(np.cumsum(tissu, 0) > 0)
+        for bx, sens in ((jx.max(), 1), (jx.min(), -1)):
+            by = np.median(jy[np.abs(jx - bx) <= 3])
+            cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
+        ji[cache] = 0
+        z = (d == 0) & (ji > 0)
+        im[z, :3], im[z, 3], d[z] = jc[z], 255, 20 + ji[z]
+        m = m | z
+    for p in ("bras.L", "bras.R", "avant.L", "avant.R", "main.L", "main.R", "buste"):  # éclats plus fins que le trait
+        q = d == c.NOMS.index(p) + 1
+        z = q & ~(cv.morphologyEx(q.astype(np.uint8), cv.MORPH_OPEN, c.disque(11)) > 0)
+        d[z] = 0
+        m &= ~z
+    morceaux(d, 90)
+    ks = np.unique(d[d > 0])  # frontières lissées
+    lisse = c.flou(m, 2.2) > .5
+    d = np.where(lisse, ks[np.stack([c.flou(d == k, 2.2) for k in ks], -1).argmax(-1)], 0)
+    morceaux(d, 120)
+    plein = m & (im[..., 3] > 200)
+    trou = lisse & (~m | (im[..., 3] < 200))
+    if trou.any():
+        im = np.where(trou[..., None], c.prolonge(im, plein), im)
+    m, ligne = lisse, np.zeros_like(lisse)
+    for y, x in ((0, 1), (1, 0)):
+        ligne |= m & decale(m, -y, -x) & (decale(d, -y, -x) != d)
+    k = np.clip(trait["interieur"] / 2 + .5 - c.distance(ligne), 0, 1)
+    k = np.maximum(k, np.clip(1.5 - cv.distanceTransform(m.astype(np.uint8), cv.DIST_L2, 5), 0, 1))[..., None]
+    rgb = im[..., :3] / np.maximum(im[..., 3:] / 255, 1e-3)
+    out = np.where(m[..., None], rgb * (1 - k) + ENCRE * k, ENCRE)
+    c.ecrire(dossier / f"image_{num}.png", np.dstack([np.clip(out, 0, 255), np.clip(trait["contour"] + .5 - c.distance(m), 0, 1) * 255]))
+
+
+if __name__ == "__main__":
+    unite, sortie = sys.argv[1:3]
+    fixe = "fixe" in sys.argv[3:]
+    taches = [(unite, c.dossier(unite, sortie, v), f, fixe) for v in c.VUES for f in sorted(c.dossier(unite, sortie, v).glob("peint_*.png")) if re.search(r"_\d\d$", f.stem)]
+    with Pool(c.ouvriers(16, .8)) as p:
+        p.map(une, taches, chunksize=2)
+    print("ASSEMBLE", len(taches), "images")

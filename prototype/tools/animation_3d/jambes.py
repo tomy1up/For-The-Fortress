@@ -1,0 +1,338 @@
+"""Jambes en vrai volume, peintes aux couleurs du dessin. python jambes.py UNITE SORTIE POSES
+Squelette hanche, genou, cheville, orteils ; pas humain : le talon se pose, le pied porte à plat, puis déroule sur la pointe.
+Repère de l'unité : F vers l'avant, S vers sa droite, U vers le haut, en unités de 60 px du rendu.
+Produit jambes_XX.npz (couleur, partie) par pose. Blender en importe aussi Marche et rebond (numpy seul)."""
+import json
+import math
+import sys
+
+import numpy as np
+
+import commun as c
+
+PX = 60.
+CHEVILLE, TALON, BALLE, BOUT = .78, -.62, 1.02, 1.72  # pied, dans son plan : hauteur de cheville, talon, pli des orteils, pointe
+PARTIES = ["cuisse", "revers", "tige", "pied"]
+rad = math.radians
+
+
+def reglages(cfg, vue):
+    return c.fusion(cfg["jambes"]["commun"], cfg["jambes"][vue])
+
+
+def periodique(cles, x):
+    """Courbe douce et bouclée passant par les clés [moment du cycle, valeur], sans dépassement."""
+    xs, ys = np.array(cles, float).T
+    xs, ys = np.r_[xs[-1] - 1, xs, xs[0] + 1, xs[1] + 1], np.r_[ys[-1], ys, ys[0], ys[1]]
+    h = np.diff(xs)
+    d = np.diff(ys) / h
+    m = np.zeros(len(xs))
+    for i in range(1, len(xs) - 1):
+        if d[i - 1] * d[i] > 0:
+            m[i] = 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i])
+    x = np.asarray(x) % 1.
+    i = np.clip(np.searchsorted(xs, x, "right") - 1, 0, len(xs) - 2)
+    t = (x - xs[i]) / h[i]
+    return (2 * t**3 - 3 * t**2 + 1) * ys[i] + (t**3 - 2 * t**2 + t) * h[i] * m[i] + (3 * t**2 - 2 * t**3) * ys[i + 1] + (t**3 - t**2) * h[i] * m[i + 1]
+
+
+def adoucit(a, s):
+    """Flou gaussien le long du cycle, raccord compris."""
+    k = np.fft.fftfreq(len(a)) * len(a)
+    return np.real(np.fft.ifft(np.fft.fft(a) * np.exp(-2 * (math.pi * k * s) ** 2)))
+
+
+def r2(a):
+    return np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+
+
+def semelle(th, pli):
+    talon, balle = r2(th) @ np.array([TALON, -CHEVILLE]), r2(th) @ np.array([BALLE, -CHEVILLE])
+    return talon, balle, balle + r2(th + pli) @ np.array([BOUT - BALLE, .06])
+
+
+def rebond(unite, vue):
+    """Hauteur du bassin (px, vers le bas) : celle du squelette, et la même rendue égale sur les deux pas, sans accélération brusque."""
+    y = np.array(json.loads((c.dossier(unite) / f"bassin_{vue}.json").read_text()))
+    n = len(y)
+    y = y - y.mean()
+    F = np.fft.rfft((y + np.roll(y, n // 2)) / 2)
+    F[[k for k in range(len(F)) if k not in (2, 4)]] = 0
+    F[4] *= .5
+    return y, np.fft.irfft(F, n)
+
+
+class Marche:
+    """Trajectoire des deux jambes sur le cycle, et projection à l'écran."""
+
+    def __init__(s, cfg, unite, vue, pas=480):
+        q = s.q = reglages(cfg, vue)
+        s.n = pas
+        arriere = q["recul_px"] / (PX * math.cos(rad(q["cap"]))) - q["avant"]
+        ph = np.arange(pas) / pas
+        du = q["appui"]
+        th = adoucit(np.radians(periodique(q["tangage"], ph)), .006)
+        pli = adoucit(np.radians(periodique(q["orteils"], ph)), .006)
+        s.vit = vit = (q["avant"] + arriere) / du  # recul du sol par cycle
+        ap = ph <= du
+
+        def appui(p, a):  # cheville pendant l'appui : pivot sur le talon, puis sur la balle du pied
+            piv = np.array([TALON if a > 0 else BALLE, -CHEVILLE])
+            return q["avant"] - vit * p + piv[0] - (r2(a) @ piv)[0]
+
+        ff = np.array([appui(p, a) for p, a in zip(ph, th)])
+        F = np.where(ap, ff, 0.)
+        i0 = int(np.nonzero(ap)[0][-1])
+        e = 1 / pas
+        v0, v1 = (ff[i0] - ff[i0 - 3]) / (3 * e), (ff[3] - ff[0]) / (3 * e)
+        k = 1 - ph[i0]
+        t = (ph[~ap] - ph[i0]) / k
+        F[~ap] = (2 * t**3 - 3 * t**2 + 1) * ff[i0] + (t**3 - 2 * t**2 + t) * k * v0 + (3 * t**2 - 2 * t**3) * ff[0] + (t**3 - t**2) * k * v1
+        U = np.array([-min(p[1] for p in semelle(a, b)) for a, b in zip(th, pli)])  # la semelle touche le sol sans le traverser
+        U += q["leve"] * np.sin(math.pi * np.clip((ph - du) / (1 - du), 0, 1)) ** 2
+        s.F, s.U, s.th, s.pli = adoucit(F, .006), adoucit(U, .006), th, pli
+        s.bob = -rebond(unite, vue)[1] / PX
+        s.N = len(s.bob)
+        s.phi, el = rad(q["cap"]), rad(q["elev"])
+        co, si, ce, se = math.cos(s.phi), math.sin(s.phi), math.cos(el), math.sin(el)
+        s.r, s.w = np.array([co, -si, 0.]), np.array([si * ce, co * ce, se])
+        s.u = np.cross(s.w, s.r)
+        s.u = s.u if s.u[2] > 0 else -s.u
+        # sol du plateau (pente 2:1 à l'écran) : ce que l'inclinaison de la vue ne donne pas est ajouté en hauteur
+        pe = q["pente"]
+        s.kF = (-pe * co - s.u[0]) / s.u[2]
+        s.kS = (-pe * abs(si) - s.u[1]) / s.u[2] * q["pente_cote"]
+        # pli du genou lissé sur le cycle : ni coup sec, ni genou replié à l'excès ; l'écart est repris par la hanche, sous la jupe
+        s.portee = {}
+        for cote in "RL":
+            k = np.array([s.jambe(cote, 1 + s.N * ((x / pas + (0 if cote == "R" else .5)) % 1), libre=True) for x in range(pas)])
+            k = np.where(k > q["pli_doux"], q["pli_doux"] + (k - q["pli_doux"]) * .45, k)
+            k = np.radians(adoucit(k, q["lissage"]))
+            s.portee[cote] = np.sqrt(q["cuisse"]**2 + q["tibia"]**2 + 2 * q["cuisse"] * q["tibia"] * np.cos(k))
+
+    def ecran(s, P):
+        P = np.asarray(P, float)
+        return np.stack([s.q["x0"] + PX * (P @ s.r), s.q["y0"] - PX * (P @ s.u)], -1)
+
+    def recul(s):  # recul du sol à l'écran, en px du rendu par pose
+        return s.vit * PX * math.cos(s.phi) / s.N
+
+    def jambe(s, cote, f, libre=False):
+        """Articulations de la jambe à la pose f (1..N)."""
+        q, sg = s.q, 1 if cote == "R" else -1
+        p = ((f - 1) / s.N + (0 if cote == "R" else .5)) % 1
+        i = int(round(p * s.n)) % s.n
+        a = 2 * math.pi * p
+        bob = np.interp((f - 1) % s.N, np.arange(s.N + 1), np.r_[s.bob, s.bob[0]])
+        H = np.array([q["bassin_f"] + q["lacet"] * math.cos(a), sg * q["hanches"] / 2, q["hanche_u"] + bob - q["bascule"] * math.cos(a - .9)])
+        vol = min(max((p - q["appui"]) / (1 - q["appui"]), 0), 1)
+        fq, sq = s.F[i], sg * (q["voie"] / 2 + q["ecart_vol"] * math.sin(math.pi * vol) ** 2)
+        A = np.array([fq, sq, s.U[i] + s.kF * fq + s.kS * sq])
+        y = sg * rad(q["ouverture"])
+        L1, L2 = q["cuisse"], q["tibia"]
+        d = np.linalg.norm(A - H)
+        e = (A - H) / d
+        ds, mx = .93 * (L1 + L2), .992 * (L1 + L2)
+        if d > ds:  # jambe presque tendue : le bassin suit doucement, sous la jupe
+            d = ds + (mx - ds) * (1 - math.exp(-(d - ds) / (mx - ds)))
+        if libre:
+            return math.degrees(math.acos(np.clip((d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1)))
+        d = np.interp(p * s.n, np.arange(s.n + 1), np.r_[s.portee[cote], s.portee[cote][0]])
+        H = A - e * d
+        g = np.array([1., sg * q["genou_ext"], 0.])
+        g = g - e * (g @ e)
+        g /= np.linalg.norm(g)
+        a1 = (L1**2 - L2**2 + d**2) / (2 * d)
+        return dict(H=H, K=H + e * a1 + g * math.sqrt(max(L1**2 - a1**2, 0)), A=A, av=np.array([math.cos(y), math.sin(y), 0.]), th=s.th[i], pli=s.pli[i], g=g, cote=cote)
+
+
+# --- volumes : distances signées, assemblées en fondu
+unitaire = lambda v: v / np.linalg.norm(v)
+longueur = lambda P: np.sqrt((P * P).sum(-1))
+
+
+def pas_doux(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def joint(a, b, k):
+    h = np.clip(.5 + .5 * (b - a) / k, 0, 1)
+    return b * (1 - h) + a * h - k * h * (1 - h)
+
+
+def cone(P, a, b, ra, rb):
+    ab = b - a
+    h = np.clip((P - a) @ ab / (ab @ ab), 0, 1)
+    return longueur(P - a - h[:, None] * ab) - (ra + (rb - ra) * h), h
+
+
+def ellipsoide(P, r):
+    r = np.asarray(r)
+    k0, k1 = longueur(P / r), longueur(P / (r * r))
+    return k0 * (k0 - 1) / np.maximum(k1, 1e-6)
+
+
+class Forme:
+    """Une jambe : cuisse et rotule, revers de botte (facultatif), tige, pied qui plie aux orteils."""
+
+    def __init__(s, j, q):
+        s.j, s.q = j, q
+        H, K, A, g = j["H"], j["K"], j["A"], j["g"]
+        s.ax = unitaire(A - K)
+        s.fr = unitaire(g - s.ax * (g @ s.ax))
+        s.co = np.cross(s.ax, s.fr)
+        s.cu = unitaire(K - H)
+        s.gc = unitaire(s.fr * .8 + np.cross(np.cross(s.cu, s.fr), s.cu) * .4)
+        av, up, th = j["av"], np.array([0, 0, 1.]), j["th"]
+        s.pf, s.ph = unitaire(av * math.cos(th) + up * math.sin(th)), unitaire(up * math.cos(th) - av * math.sin(th))
+        s.ps = np.cross(s.pf, s.ph)
+
+    def parties(s, P):
+        q, j, e = s.q, s.j, s.q["epais"]
+        H, K, A = j["H"], j["K"], j["A"]
+        cu, h = cone(P, H, K, .80 * e, .62 * e)
+        cu = cu - .08 * e * np.exp(-((h - .36) / .24) ** 2) + .03 * e * np.exp(-((h - .74) / .13) ** 2)
+        rotule = longueur(P - K + s.ax * .16 - s.gc * .24 * e) - .50 * e
+        mollet = cone(P, K, K + s.ax * .5, .58 * e, .58 * e)[0]
+        cu = joint(joint(cu, rotule, .26), mollet, .22)
+        X = P - K
+        z = X @ s.ax
+        R = X - z[:, None] * s.ax
+        xf, r = R @ s.fr, longueur(R)
+        z0, z1 = q["revers"] or (.16, .5)
+        if q["revers"]:
+            zi = z + .10 * xf / e  # un peu plus haut devant
+            a = r - (q["r_revers"] - .10 * (zi - z0)) * e + .1
+            b = np.abs(zi - (z0 + z1) / 2) - (z1 - z0) / 2 + .1
+            rev = np.minimum(np.maximum(a, b), 0) + np.sqrt(np.maximum(a, 0)**2 + np.maximum(b, 0)**2) - .1
+        else:
+            rev = np.full(len(P), 1e3)
+        tige, h = cone(P, K + s.ax * z1 * .8, A + s.ph * .06, .665 * e, .60 * e)
+        tige = tige - .04 * np.cos(2 * math.pi * (h * 1.9 + .12 * xf)) * (1 - pas_doux(h, .45, .75))
+        Q = P - A
+        x, y, zz, b = Q @ s.pf, Q @ s.ps, Q @ s.ph, j["pli"]
+        if abs(b) > 1e-3:  # pli aux orteils
+            w = pas_doux(x, BALLE - .35, BALLE + .35) * b
+            cx, cz = x - BALLE, zz + CHEVILLE
+            x, zz = BALLE + cx * np.cos(w) + cz * np.sin(w), -CHEVILLE - cx * np.sin(w) + cz * np.cos(w)
+        Q, lg, k = np.stack([x, y, zz], -1), q["pied"], .10
+        avant = ellipsoide(Q - np.array([.86 * lg, 0, -CHEVILLE + .22]), [1.02 * lg, .70 * e, .72 * e])
+        talon = ellipsoide(Q - np.array([-.08, 0, -CHEVILLE + .34]), [.62, .60 * e, .62 * e])
+        pied, dessous = joint(avant, talon, .30), -(zz + CHEVILLE)
+        h = np.clip(.5 - .5 * (dessous - pied) / k, 0, 1)
+        return cu, rev, tige, dessous * (1 - h) + pied * h + k * h * (1 - h)
+
+    def d(s, P):
+        return np.minimum.reduce(s.parties(P))
+
+
+def bruit(P, g):
+    """Bruit doux attaché à la surface : il suit la jambe au lieu de grouiller."""
+    P = P * g
+    i = np.floor(P).astype(np.int64)
+    f = P - i
+    f = f * f * (3 - 2 * f)
+    o = 0
+    for a in range(8):
+        d = np.array([a & 1, a >> 1 & 1, a >> 2 & 1])
+        q = i + d
+        h = (q[:, 0] * 374761393 + q[:, 1] * 668265263 + q[:, 2] * 1274126177) & 0xFFFFFFFF
+        h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+        o = o + ((h ^ (h >> 16)) & 0xFFFF) / 65535. * np.prod(np.where(d == 1, f, 1 - f), -1)
+    return o
+
+
+def peindre(M, F, P, N, partie, matieres, palette):
+    q, e = M.q, M.q["epais"]
+    peau, cuisse = np.array([m == "cuisse" for m in matieres])[partie], partie == 0
+    n = np.stack([N @ M.r, N @ M.u, N @ M.w], -1)
+    lum = (.5 + .5 * (n @ unitaire(np.array(q["lumiere"])))) * .8 + .2 * n[:, 2]
+    X, Q = P - F.j["K"], P - F.j["A"]
+    X, Q = np.stack([X @ F.fr, X @ F.co, X @ F.ax], -1), np.stack([Q @ F.pf, Q @ F.ps, Q @ F.ph], -1)
+    Z = np.where((partie == 3)[:, None], Q + 7, X)
+    lum = lum + np.where(cuisse, .20, .26) * (.6 * bruit(Z + 20, 2.6) + .4 * bruit(Z + 40, 6.) - .5)
+    # ombres : cuisse sous la jupe et au bord du revers, tige sous le revers, pied vers la semelle
+    z0, z1 = q["revers"] or (.16, .5)
+    h = (P - F.j["H"]) @ F.cu / np.linalg.norm(F.j["K"] - F.j["H"])
+    lum = np.where(cuisse, lum - .14 * (1 - pas_doux(h, .15, .62)) - .14 * pas_doux(X[:, 2], .05, z0 + .08), lum)
+    lum = np.where(partie == 2, lum - .16 * (1 - pas_doux(X[:, 2], z1, z1 + .35)), lum)
+    lum = np.where(partie == 3, lum - .22 * (1 - pas_doux(Q[:, 2], -CHEVILLE, -CHEVILLE + .55)), lum)
+    lum = lum + np.where(~peau, .30 * np.maximum(n @ unitaire(np.array([-.25, .62, .75])), 0) ** 14, 0)
+    # aplats de pinceau aux bords adoucis
+    bornes = np.where(peau[:, None], np.array(q["lumiere_matiere"]["cuisse"]), np.array(q["lumiere_matiere"]["botte"]))
+    v = np.clip((lum - bornes[:, 0]) / (bornes[:, 1] - bornes[:, 0]), 0, 1) * 6.
+    k = np.floor(v)
+    v = (k + pas_doux(v - k, .30, .70)) / 6.
+    if F.j["cote"] == "L":
+        v = v * q["loin"]
+    o = np.zeros((len(P), 3), np.float32)
+    for m, pal in ((peau, palette["cuisse"]), (~peau, palette["botte"])):
+        x = np.clip(v[m], 0, 1) * (len(pal) - 1)
+        i = np.minimum(x.astype(int), len(pal) - 2)
+        o[m] = pal[i] + (pal[i + 1] - pal[i]) * (x - i)[:, None]
+
+    # coups de pinceau sombres, effilés aux bouts : rotule, plis de la tige
+    def coup(ou, dist, t, larg):
+        w = larg * np.sqrt(np.clip(1 - t * t, 0, 1))
+        return np.clip(1.4 - np.abs(dist) / np.maximum(w, 1e-4), 0, 1) * ou * (np.abs(t) < 1)
+
+    sg = 1 if F.j["cote"] == "R" else -1
+    az = np.arctan2(X[:, 1] * sg, X[:, 0])
+    ry, rz = X[:, 1] / (.44 * e), (X[:, 2] + .20) / (.40 * e)
+    f = coup(cuisse & (X[:, 0] > 0), (np.sqrt(ry**2 + rz**2) - 1) * .37, (np.arctan2(rz, ry * sg) - .15) / .95, .030)
+    if q["revers"]:
+        zt = X[:, 2] - z1
+        f = f + .9 * coup(partie == 2, zt - .20 - .10 * np.sin(az + .6), (az - .5) / 1.25, .052) + .7 * coup(partie == 2, zt - .30 + .08 * np.cos(az), (az + 2.2) / .8, .045)
+    return o * (1 - .80 * np.clip(f, 0, 1)[:, None])
+
+
+def rendu(M, jambes, matieres, palette):
+    """Lancer de rayons des deux jambes : couleur et partie (1 à 4 à droite, 5 à 8 à gauche) de chaque pixel."""
+    q = M.q
+    pts = np.array([M.ecran(j[k]) for j in jambes for k in "HKA"])
+    x0, y0 = np.maximum(np.floor(pts.min(0) - 90).astype(int), 0)
+    x1, y1 = np.minimum(np.ceil(pts.max(0) + 135).astype(int), c.RES)
+    X, Y = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5)
+    O = ((X - q["x0"]) / PX).ravel()[:, None] * M.r + ((q["y0"] - Y) / PX).ravel()[:, None] * M.u
+    n = len(O)
+    prof, ide, col = np.full(n, -1e9), np.zeros(n, np.int32), np.zeros((n, 3), np.float32)
+    for kj, j in enumerate(jambes):
+        F = Forme(j, q)
+        a = pts[kj * 3:kj * 3 + 3]
+        pres = np.min([np.hypot(X.ravel() - u, Y.ravel() - v) for u, v in np.r_[a, [(a[0] + a[1]) / 2]]], 0) < 150
+        t, act, touche = np.full(n, 4.5), np.nonzero(pres)[0], []
+        for _ in range(60):
+            d = F.d(O[act] + t[act, None] * M.w)
+            t[act] -= d * .9
+            ok = d < .004
+            touche.append(act[ok])
+            act = act[~ok & (t[act] > -5)]
+            if not len(act):
+                break
+        h = np.concatenate(touche)
+        h = h[t[h] > prof[h]]
+        P = O[h] + t[h, None] * M.w
+        N = np.stack([F.d(P + 2e-3 * v) - F.d(P - 2e-3 * v) for v in np.eye(3)], -1)
+        N /= np.maximum(longueur(N), 1e-9)[:, None]
+        pa = np.stack(F.parties(P), -1).argmin(-1)
+        prof[h], ide[h], col[h] = t[h], pa + 1 + 4 * (j["cote"] == "L"), peindre(M, F, P, N, pa, matieres, palette)
+    im, idm = np.zeros((c.RES, c.RES, 3), np.uint8), np.zeros((c.RES, c.RES), np.uint8)
+    im[y0:y1, x0:x1], idm[y0:y1, x0:x1] = col.reshape(y1 - y0, x1 - x0, 3).astype(np.uint8), ide.reshape(y1 - y0, x1 - x0)
+    return im, idm
+
+
+def une(a):
+    unite, vue, sortie, f = a
+    cfg = c.charge(unite)
+    M = Marche(cfg, unite, vue)
+    im, ide = rendu(M, [M.jambe("L", f), M.jambe("R", f)], [cfg["matieres"][p] for p in PARTIES], np.load(c.dossier(unite, vue) / "palette.npz"))
+    np.savez_compressed(c.dossier(unite, sortie, vue) / f"jambes_{f:02d}.npz", im=im, id=ide)
+
+
+if __name__ == "__main__":
+    from multiprocessing import Pool
+    unite, sortie, poses = sys.argv[1:4]
+    with Pool(c.ouvriers(12, .8)) as p:
+        p.map(une, [(unite, v, sortie, int(f)) for v in c.VUES if v not in c.BASE for f in poses.split(",")], chunksize=1)
+    print("JAMBES ok")

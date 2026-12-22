@@ -202,7 +202,7 @@ def run_scenario(name, extra, series, update, results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--update", action="store_true", help="créer ou remplacer les images de référence")
-    parser.add_argument("--only", action="append", help="limiter à une capture nommée (répétable, préfixe accepté pour les séries)")
+    parser.add_argument("--only", action="append", help="limiter à une capture ou à une série (répétable, début du nom accepté) ; pour une série, donner son nom sans l'instant, ex. affix_alliance_ash71play")
     parser.add_argument("--types", default="0-47", help="types de défenseurs, ex. 0-47 ou 3,21,46")
     parser.add_argument("--group", action="append", choices=GROUPS, help="groupe de scénarios (répétable) ; tous par défaut")
     parser.add_argument("--exe", help="jeu exporté à contrôler à la place des sources (For_the_Fortress.exe) : détecte les écarts propres à l'export")
@@ -217,7 +217,12 @@ def main():
     REFERENCE_DIR.mkdir(parents=True, exist_ok=True)
     results = []
     failures = 0
-    for name, extra, series in scenarios(parse_types(arguments.types), arguments.group or GROUPS):
+    selection = list(scenarios(parse_types(arguments.types), arguments.group or GROUPS))
+    # Un nom inconnu ne doit pas passer pour un contrôle réussi (« captures=0, ok=True », 22 décembre 2026).
+    unknown = [only for only in arguments.only or [] if not any(name.startswith(only) for name, _extra, _series in selection)]
+    if unknown:
+        parser.error("aucune capture ne commence par : " + ", ".join(unknown))
+    for name, extra, series in selection:
         if arguments.only and not any(name == only or name.startswith(only) for only in arguments.only):
             continue
         # Un écart est confirmé par une seconde capture : certaines captures (éruptions) dépendent du découpage des images à l'écran et varient parfois avec la charge de la machine.

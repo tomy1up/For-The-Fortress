@@ -1,0 +1,177 @@
+"""Contrôles chiffrés et images à regarder. python controles.py UNITE SORTIE
+Les seuils viennent du Guerrier orc adopté le 22 décembre 2026. Un contrôle réussi ne remplace pas le regard : comparer dessin.png d'abord.
+Produit dans SORTIE : controles.json, dessin.png (peinture et marche à la même hauteur), poses_VUE.png, jambes.png."""
+import json
+import math
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import anatomie
+import commun as c
+from jambes import Marche
+from planches import CASE, case, teintes
+
+unite, sortie = sys.argv[1:3]
+cv = c.cv()
+cfg = c.charge(unite)
+out = c.dossier(unite, sortie)
+anim = json.loads((out / "planches" / "animation.json").read_text(encoding="utf-8"))
+N, affiche, foulee = c.POSES, anim["display_height"], anim["animations"]["walk"]["stride"]
+EN_JEU = affiche / c.RES  # px du rendu -> px de jeu
+gains = cfg["teintes_dos"]
+res = []
+
+
+def note(nom, valeur, seuil, ok, quoi):
+    res.append({"controle": nom, "valeur": round(float(valeur), 3), "seuil": seuil, "ok": bool(ok), "si_faux": quoi})
+
+
+def image(v, f):
+    return c.lire(c.dossier(unite, sortie, v) / f"image_{f:02d}.png")
+
+
+for v in c.VUES:
+    # 1. pose fixe : la découpe redonne la peinture
+    K = np.load(c.dossier(unite) / v / "pieces.npz")
+    src = c.peinture(unite, v)
+    carte, _ = c.pieces(unite, v)
+    al = src[..., 3] > 127
+    carte = np.where(al, c.prolonge(carte, carte > 0), 0)
+    haut = al & ~np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] in c.JAMBES])
+    M = np.float32([[float(K["ech"]), 0, K["tr"][0]], [0, float(K["ech"]), K["tr"][1]]])
+    a = cv.warpAffine(haut.astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
+    b = c.lire(c.dossier(unite, "fixe", v) / "image_01.png")[..., 3] > 127
+    iou = (a & b).sum() / (a | b).sum()
+    note(f"{v} pose fixe / peinture", iou, ">= 0.95", iou >= .95, "carte des pièces ou ordre des couches")
+
+    # 2. à-coups des articulations, en degrés par pose (les deux vues d'une paire ont les mêmes jambes)
+    G = Marche(c.charge(unite, v), unite, v)
+    J = [G.jambe("R", f) for f in range(1, N + 1)]
+    uni = lambda x: x / np.linalg.norm(x)
+    genou = np.array([math.degrees(math.acos(np.clip(uni(j["K"] - j["H"]) @ uni(j["A"] - j["K"]), -1, 1))) for j in J])
+    pas = lambda x: np.abs(np.roll(x, -1) - x).max()
+    note(f"{v} genou, à-coup max (°/pose)", pas(genou), "<= 11", pas(genou) <= 11, "pli_doux, lissage, hanche_u")
+    note(f"{v} genou, pli max (°)", genou.max(), "<= 100", genou.max() <= 100, "genou replié : baisser leve, relever hanche_u")
+    pied = np.degrees([j["th"] for j in J])
+    note(f"{v} pied, à-coup max (°/pose)", pas(pied), "<= 7", pas(pied) <= 7, "clés de tangage trop rapprochées")
+
+    # 3. glissement du pied à plat : sur le modèle, puis sur les images quand la botte reste visible
+    dx = foulee / EN_JEU / N / 1.25 ** .5
+    sens = 1 if c.base(v) == "se" else -1
+    sol = lambda n: np.arange(n)[:, None] * [dx, sens * dx / 2]
+    for cote, lettre, k, poses in (("droit", "R", 4, range(6, 15)), ("gauche", "L", 8, range(6 + N // 2, 15 + N // 2))):
+        P = (G.ecran([G.jambe(lettre, f)["A"] for f in poses]) + sol(len(poses))) * EN_JEU
+        d = np.hypot(*np.ptp(P, 0))
+        note(f"{v} pied {cote}, glissement du modèle (px de jeu)", d, "<= 0.6", d <= .6, "foulée, pente ou pente_cote")
+        pos, prec, aires = [np.zeros(2)], None, []
+        for f in poses:
+            z = np.load(c.dossier(unite, sortie, c.base(v)) / f"jambes_{f:02d}.npz")
+            m = (z["id"] == k).astype(np.uint8)
+            aires.append(m.sum())
+            g = cv.cvtColor(z["im"], cv.COLOR_RGB2GRAY).astype(np.float32) * m + m * 40
+            if prec is not None:
+                y, x = np.nonzero(prec > 0)
+                y0, y1, x0, x1, r = y.min(), y.max() + 1, x.min(), x.max() + 1, 20
+                e = cv.matchTemplate(g[y0 - r:y1 + r, x0 - r:x1 + r], prec[y0:y1, x0:x1], cv.TM_SQDIFF)
+                mx, my = cv.minMaxLoc(e)[2]
+                fin = lambda a, b, d: (a - d) / (2 * (a - 2 * b + d)) if a - 2 * b + d else 0.
+                sx = fin(e[my, mx - 1], e[my, mx], e[my, mx + 1]) if 0 < mx < 2 * r else 0.
+                sy = fin(e[my - 1, mx], e[my, mx], e[my + 1, mx]) if 0 < my < 2 * r else 0.
+                pos.append(pos[-1] + [mx - r + sx, my - r + sy])
+            prec = g
+        if min(aires) < .85 * max(aires):
+            print(f"         {v} pied {cote} : botte en partie cachée par l'autre jambe, non mesurable sur les images")
+            continue
+        P = (np.array(pos) + sol(len(pos))) * EN_JEU
+        d = float(np.hypot(*(P[-1] - P[0])))
+        note(f"{v} pied {cote}, glissement sur les images (px de jeu)", d, "<= 0.6", d <= .6, "comparer à la mesure du modèle")
+
+    # 4. continuité et raccord de fin de cycle, bords de case
+    pl = np.array(Image.open(out / "planches" / f"walk_{v}.png")).astype(np.float32)
+    cases = [pl[:, i * CASE:(i + 1) * CASE] for i in range(N)]
+    p = [q[..., :3] * q[..., 3:] / 255 for q in cases]
+    d = np.array([np.abs(p[i] - p[(i + 1) % N]).mean() for i in range(N)])
+    note(f"{v} pire saut entre deux poses", d.max() / np.median(d), "<= 2", d.max() / np.median(d) <= 2, f"regarder la pose {d.argmax() + 1}")
+    note(f"{v} raccord {N} -> 1", d[-1] / np.median(d), "<= 1.5", d[-1] / np.median(d) <= 1.5, "cycle mal fermé")
+    y, x = np.nonzero(np.max([q[..., 3] for q in cases], 0) > 8)
+    marge = min(x.min(), y.min(), CASE - 1 - x.max(), CASE - 1 - y.max())
+    note(f"{v} marge au bord de la case (px)", marge, ">= 3", marge >= 3, "arme ou foulée coupée")
+    # 5. taille en jeu
+    h = np.median([np.ptp(np.nonzero((q[..., 3] > 127).any(1))[0]) for q in cases]) * affiche / CASE
+    note(f"{v} hauteur en jeu (px)", h, f"{cfg['taille_jeu']} +- 4", abs(h - cfg["taille_jeu"]) <= 4, "display_height ou échelle de la peinture")
+
+# 6. teintes : même matière, même couleur dans les deux vues
+C = {}
+for v in c.VUES:
+    im = np.array(teintes(Image.fromarray(c.peinture(unite, v)), gains if c.base(v) == "ne" else None))
+    carte, _ = c.pieces(unite, v)
+    C[v] = {t: np.median(im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3], 0) for t in ("jupe", "bras", "cuisse", "botte") if any(((carte == c.NOMS.index(p) + 1).any()) for p in c.NOMS if p.split(".")[0] == t)}
+for t in C["se"]:
+    T = {v: C[v][t] for v in C if t in C[v]}
+    e = max(np.abs(T[v] - T["se"]).max() for v in T)
+    note(f"teinte « {t} », plus grand écart avec la vue sud-est", e, "<= 16", e <= 16, f"{ {v: q.astype(int).tolist() for v, q in T.items()} } : régler teintes_dos ou redemander la peinture")
+# 7. l'arme ne change jamais de main : dans les quatre cartes, elle touche la même
+for p, main in cfg["attaches"].items():
+    k = {}
+    for v in c.VUES:
+        num, _ = c.carte_vers_pieces(c.lire(c.source(unite, f"pieces_{v}.png")))
+        if (num == c.NOMS.index(p) + 1).any():
+            pres = c.dilate(num == c.NOMS.index(p) + 1, 15)
+            k[v] = max(("main.R", "main.L"), key=lambda m: (pres & (num == c.NOMS.index(m) + 1)).sum())
+    if k:
+        faux = [v for v in k if k[v] != main]
+        note(f"« {p} » tenue par {main} dans les quatre vues, vues fautives", len(faux), "0", not faux and len(k) == len(c.VUES), f"mains trouvées : {k}")
+# 8. anatomie : bras suivis de l'épaule à la main, main devant ou derrière le poignet selon la direction de l'avant-bras
+for nom, val, seuil, ok, quoi in anatomie.controle(unite):
+    note(nom, val, seuil, ok, quoi)
+poids = sum(f.stat().st_size for f in (out / "planches").glob("*.png")) / 1e6
+note("poids des planches (Mo)", poids, "<= 8", poids <= 8, "")
+
+(out / "controles.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+for r in res:
+    print(("ok      " if r["ok"] else "A REVOIR"), f"{r['controle']} : {r['valeur']} ({r['seuil']})", "" if r["ok"] else "-> " + r["si_faux"])
+
+
+# --- images à regarder
+def cadre(im, l, h, boite):
+    return im.crop(boite).resize((l, h), Image.LANCZOS)
+
+
+def colle(W, im, x, y):
+    W.paste(im, (x, y), im)
+
+
+W = Image.new("RGB", (5 * 460, len(c.VUES) * 520), c.FOND)
+for r, v in enumerate(c.VUES):
+    s = teintes(Image.fromarray(c.peinture(unite, v)), gains if c.base(v) == "ne" else None)
+    K = np.load(c.dossier(unite) / v / "pieces.npz")
+    grand = Image.new("RGBA", (c.RES, c.RES))
+    s = s.resize((round(s.width * float(K["ech"])), round(s.height * float(K["ech"]))), Image.LANCZOS)
+    grand.paste(s, (round(float(K["tr"][0])), round(float(K["tr"][1]))), s)  # même échelle : têtes et bustes se comparent directement
+    boite = (190, 190, 850, 936)
+    if v in c.BASE:
+        grand, boite = grand.transpose(Image.FLIP_LEFT_RIGHT), (c.RES - 850, 190, c.RES - 190, 936)
+    for k, f in enumerate((None, 1, 13, 25, 37)):
+        colle(W, cadre(grand if f is None else case(unite, sortie, v, f, gains, c.RES), 460, 520, boite), k * 460, r * 520)
+ImageDraw.Draw(W).line((460, 0, 460, W.height), fill=(255, 255, 255), width=3)
+W.save(out / "dessin.png")
+
+with ThreadPoolExecutor(8) as ex:
+    T = dict(ex.map(lambda a: (a, case(unite, sortie, a[0], a[1], gains, c.RES)), [(v, f) for v in c.VUES for f in range(1, N + 1, 2)]))
+J_ = Image.new("RGB", (8 * 300, 6 * 216), c.FOND)
+for v in c.VUES:
+    W = Image.new("RGB", (8 * 280, 3 * 280), c.FOND)
+    x0 = c.RES - 880 if v in c.BASE else 180
+    for f in range(1, N + 1, 2):
+        k = (f - 1) // 2
+        colle(W, cadre(T[v, f], 280, 280, (x0, 210, x0 + 700, 910)), k % 8 * 280, k // 8 * 280)
+        if v not in c.BASE:
+            colle(J_, cadre(T[v, f], 300, 216, (345, 580, 775, 890)), k % 8 * 300, (3 * (v == "ne") + k // 8) * 216)
+    W.save(out / f"poses_{v}.png")
+J_.save(out / "jambes.png")
+
+faux = sum(not r["ok"] for r in res)
+print(f"CONTROLES ok={faux == 0} total={len(res)} a_revoir={faux} ; à regarder : {out / 'dessin.png'}, poses_se.png, poses_sw.png, poses_ne.png, poses_nw.png, jambes.png, gros_plan.webm")

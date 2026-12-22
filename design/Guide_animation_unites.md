@@ -1,0 +1,473 @@
+# Guide d'animation des unités
+
+Document de travail commun à **Claude Code** et à **Codex**, demandé par le porteur le 22 décembre 2026. Il rassemble l'expérience de la marche du Guerrier orc, première unité animée et adoptée (« Oui, on garde »), pour que les suivantes aillent vite et sans accroc.
+
+**Règle de vie de ce fichier.** C'est le seul endroit où cette expérience est consignée. Chaque nouvelle unité y ajoute une ligne au [journal](#9-journal-des-unités). Chaque problème inconnu entre dans le [registre](#6-registre-des-problèmes), avec sa cause et son remède, avant de passer à l'unité suivante. Un remède qui peut être fait par l'outil va dans l'outil, et le registre le dit. Claude Code et Codex peuvent tous deux le compléter ; Codex le fait dans sa branche.
+
+![Peinture à gauche, marche en jeu à droite, dans les quatre directions](unites_3d/enemy.horde.warrior/dessin_et_marche.jpg)
+
+*L'étalon : à gauche, les peintures ; à droite, quatre poses de la marche, à la même échelle. De haut en bas : sud-est, sud-ouest, nord-est, nord-ouest.*
+
+## 1. La méthode en bref
+
+**Le dessin vient des peintures de Codex. La 3D ne fournit que le mouvement.** C'est la leçon principale : un modèle 3D rendu n'a jamais redonné la peinture, malgré quatre tentatives.
+
+1. Codex peint l'unité dans ses quatre vues de jeu : sud-est et sud-ouest (de face), nord-est et nord-ouest (de dos).
+2. Tripo fabrique un modèle 3D à partir des vues de face, de profil et de dos. Il donne les proportions du squelette et le relief du tronc.
+3. Une marche de référence, libre de droits, fait bouger ce squelette.
+4. Les peintures sont découpées en pièces (tête, buste, jupe, bras, avant-bras, mains, arme). Chaque pièce est portée par son os.
+5. Les jambes sont refaites en volume, avec hanche, genou, cheville et orteils, puis peintes aux couleurs relevées dans la peinture.
+6. Le contour et les traits entre les pièces sont retracés à épaisseur constante.
+7. Le même pied se pose au même moment dans les quatre directions : le pas continue dans les virages.
+
+**Cohérence physique : règle du porteur, 22 décembre 2026.** « Mon orc qui a une hache en main droite ne doit pas l'avoir en main gauche après un virage, il doit garder sa cohérence physique intégrale durant toute sa présence. » Aucune vue n'est donc le miroir d'une autre. L'arme, le bouclier, les sangles, les cicatrices et l'attitude restent du même côté du corps dans les quatre directions.
+
+**Un corps organique : règle du porteur, 22 décembre 2026.** « Les unités sont organiques, elles doivent donc répondre à un cahier des charges logique, tel qu'une structure "humaine" […] prends du recul sur la structure de l'unité que tu régénères afin de challenger le résultat. » **`ANATOMIE ok=True` ne veut pas dire que le bras est juste.** L'outil vérifie l'ordre et la place des pièces, pas leur forme : il a accepté un poing de face vissé sur un brassard de profil. Seul le regard, en gros plan et à côté du modèle 3D (`modele_VUE.png`), en juge. Avant d'animer, et avant de montrer, chaque vue passe ce [cahier des charges](#cahier-des-charges-du-corps) en entier, pas seulement l'endroit signalé.
+
+**La chaîne tient en quelques commandes**, dans `prototype/tools/animation_3d/` :
+
+| Commande | Ce qu'elle fait | Temps mesuré |
+| --- | --- | --- |
+| `python unite.py nouvelle ID "Nom"` | Crée le dossier de l'unité | immédiat |
+| `python unite.py modele ID SOURCE.glb` | Allège le modèle de Tripo, rend ses vues quadrillées | 10 s |
+| `python unite.py pieces ID` | Fabrique la carte des pièces à partir de points, si Codex ne l'a pas livrée | 2 s |
+| `python unite.py pose ID` | Squelette, découpe, pose fixe comparée à la peinture | 10 s |
+| `python unite.py essai ID` | Huit poses par vue, pour régler | 37 s |
+| `python unite.py tout ID` | Quarante-huit poses, planches, contrôles, images et vidéo | 195 s |
+| `python unite.py installer ID` | Copie dans le jeu, importe, valide | 19 s |
+| `python unite.py combat ID` | Trois secondes de combat à 60 images/s, bureau caché | 57 s |
+
+L'identifiant est celui du jeu, par exemple `enemy.horde.warrior`. Les réglages propres à une unité sont dans `design/unites_3d/ID/unite.json` ; tout ce qui n'y figure pas vient de `defauts.json`, c'est-à-dire de l'orc. Les rendus vont dans `C:\Projet\.tools\animation_3d\ID\`, hors dépôt.
+
+**Preuve de fidélité** (22 décembre 2026) : la chaîne a été réécrite, puis rejouée sur l'orc. Elle recouvre la version adoptée à 99,2 % (minimum 99,0 % sur 96 images), avec la même foulée, le même appui et la même taille. Dans le jeu, les planches sud-est et nord-est sont celles que le porteur a adoptées ; la sud-ouest (peinture de Codex) et la nord-ouest sortent de cette chaîne.
+
+### Cahier des charges du corps
+
+Valable pour Codex quand il peint, pour Claude Code quand il découpe, compose ou anime. « Outil » : vérifié par `anatomie.py` à chaque `pose`. « Œil » : à regarder sur `anatomie.png`, le squelette posé sur les quatre peintures.
+
+| Règle | Vérifié par |
+| --- | --- |
+| **La chaîne du bras est continue** : épaule, biceps, coude, avant-bras, poignet, main. Aucune pièce détachée, aucun saut | Outil |
+| **La main est au bout de l'avant-bras**, dans son prolongement, jamais à côté ni en arrière | Outil |
+| **La main est vue sous le même angle que son avant-bras.** Avant-bras de profil : on voit la paume ou le dos de la main, et le poignet. Avant-bras de face : le poing cache tout | Œil |
+| **Le poignet se voit** entre le brassard et les doigts ; le brassard ne sort jamais du pouce | Œil |
+| **Le coude se lit** : un pli en dedans, une pointe en dehors, le brassard dans l'axe de l'avant-bras | Œil, à côté du modèle 3D |
+| **Ce qui est plus près de l'œil passe devant.** Avant-bras qui vient vers l'œil : la main cache le poignet. Avant-bras qui s'éloigne : le poignet cache la main | Outil |
+| **Une vue opposée donne la silhouette, pas la profondeur.** Ce qui était derrière de dos passe devant de face | Outil, œil |
+| Les doigts passent devant le manche, le pouce du côté du poignet | Outil pour les doigts, œil pour le pouce |
+| **Le bras garde la même attitude dans l'espace** quelle que soit la direction : levé devant, il reste levé devant | Outil |
+| Coude et poignet restent dans une flexion possible (150° et 70° au plus) | Outil |
+| L'arme est dans la même main partout | Outil |
+| **L'épaule est accrochée au tronc, au bon endroit** : même bord extérieur et même hauteur que l'épaule lointaine peinte par Codex dans la vue voisine, à 6 px près, et au même endroit du buste dans toutes les poses | Mesure à la main, œil |
+| L'épaule est ronde ; le biceps et l'avant-bras ont un muscle, pas un tube | Œil |
+| Les deux bras ont la même longueur et la même épaisseur, en tenant compte du raccourci | Œil |
+| Une main gauche ne devient pas une main droite : jamais de main retournée seule | Œil |
+| Le brassard entoure l'avant-bras : ses bandes sont en travers de l'os | Œil |
+| Les genoux plient vers l'avant, les pieds pointent dans le sens de la marche | Contrôles des jambes, œil |
+
+## 2. Qui fait quoi
+
+**Le porteur** choisit l'unité, juge le rendu et décide de l'adopter. Il autorise l'envoi des dessins à Tripo.
+
+**Codex** fournit les peintures, les vues de construction et, si possible, la carte des pièces. Il juge la ressemblance.
+
+**Claude Code** fait le modèle, le squelette, la découpe, les jambes, les réglages, les contrôles, l'intégration et la publication.
+
+### Pratiques de Codex
+
+- **Les quatre peintures sont la source, pas une référence.** Chaque pixel visible du haut du corps en vient. Un défaut de peinture se verra 48 fois.
+- **Le même corps dans les quatre vues.** Ne jamais retourner une vue pour en faire une autre. Pour passer de sud-est à sud-ouest, tourner autour du personnage : l'arme reste dans la même main, qui passe derrière le corps ; la sangle part de la même épaule ; les bras gardent la même attitude. Le bras de l'arme se lit en entier : épaule, coude, brassard, poing, même quand le corps en cache une partie. La tête, si elle est symétrique, peut être retournée.
+- **Un corps possible.** Suivre le [cahier des charges du corps](#cahier-des-charges-du-corps) dans chaque vue : main au bout de l'avant-bras, devant le poignet quand l'avant-bras vient vers l'œil, derrière quand il s'éloigne.
+- **Mêmes teintes dans toutes les vues.** Reprendre les mêmes couleurs de base pour chaque matière. Le dos de l'orc était plus clair que la face (rouge 153, 52, 47 contre 126, 40, 37) et il a fallu le corriger après coup.
+- **Attitude naturelle, membres détachés.** Bras écartés du buste, main et arme entières, tête qui ne couvre pas l'épaule plus que nécessaire. Un membre caché par un autre doit être inventé.
+- **Contour noir continu** autour de chaque pièce : c'est lui qui rend la découpe automatique possible.
+- **Une matière par pièce** quand c'est possible, surtout pour les cuisses et les bottes, dont la palette est relevée automatiquement.
+- **Ne rien animer.** Pas de poses de marche, pas de planches : le mouvement vient du squelette.
+- **Juger le rendu à côté de la peinture**, même hauteur et gros plan, et nommer la pièce fautive (« avant-bras gauche, vue de dos »).
+
+### Pratiques de Claude Code
+
+- **Comparer à la peinture avant de montrer quoi que ce soit.** Ouvrir `dessin.png`, puis les `poses_VUE.png`, `jambes.png` et la vidéo. Si l'écart saute aux yeux, corriger sans demander de valider. Comparer deux de ses propres essais entre eux ne prouve rien.
+- **Regarder chaque pose en se demandant si ce corps est possible.** Les mesures ne voient ni une cuisse tordue ni une botte qui sort de la jupe.
+- **Ne pas corriger seulement l'endroit entouré.** Un retour du porteur montre un symptôme. Reprendre tout le membre, puis tout le corps, dans les quatre vues, avec le cahier des charges, avant de montrer à nouveau.
+- **Image fixe d'abord, animation ensuite.** Une pose fixe ratée ne se rattrape pas en mouvement.
+- **Ne pas retoucher ce que le porteur a validé.** Pour l'orc, le haut du corps validé est resté identique pendant toute la reprise des jambes.
+- **Remettre la méthode en cause après deux refus du même ordre**, au lieu d'enchaîner les corrections. Trois tours de dessin pose par pose ont été perdus ainsi.
+- **Montrer peu, au bon moment** : une planche comparée à la peinture, puis une vidéo en jeu. Dire ce qui n'est pas vérifié.
+- **Changer de nom de sortie** (`--sortie essai2`) pour garder l'essai précédent, et vérifier que l'image a vraiment changé après un réglage.
+
+## 3. Dérouler une nouvelle unité
+
+### Fiche de contrôle : ce qu'il faut couvrir
+
+Tirée des retours du porteur sur l'orc. À recopier dans la passation au début d'une unité, puis à cocher. Une case qui ne peut pas être cochée arrête l'étape ; elle ne se reporte pas à la suivante.
+
+**Avant de commencer**
+- [ ] La morphologie est couverte (étape 0) ; sinon, dire au porteur ce qui sera essayé pour la première fois.
+- [ ] Les **quatre** vues sont commandées à Codex, avec les cartes des pièces et les trois vues de construction. Aucune vue n'est laissée « à composer ».
+- [ ] L'accord d'envoi à Tripo couvre toutes les images de l'unité.
+
+**À la livraison de Codex, avant tout réglage**
+- [ ] Même hauteur de personnage et semelles sur la même ligne dans les quatre vues (orc : 493 px, à 1 px près).
+- [ ] Mêmes teintes par matière que la vue sud-est ; même façon de peindre les ombres, sans facettes dans une vue et dégradés dans une autre.
+- [ ] Arme, sangles, boucles et accessoires du même côté du corps dans les quatre vues ; rien ne disparaît sans raison d'une vue à l'autre.
+- [ ] Chaque bras se suit de l'épaule au poing : épaule ronde qui sort du torse, emmanchure, biceps, coude, brassard, poignet, main.
+- [ ] La carte des pièces couvre exactement la silhouette, en aplats, avec les seules couleurs du tableau.
+- [ ] Un défaut trouvé ici est renvoyé à Codex tout de suite, en nommant la pièce et la vue.
+
+**Pose fixe**
+- [ ] `place` : ceinture et jupe calées sur le squelette, dans **chaque** vue. Une vue nouvelle n'hérite pas du calage de sa voisine.
+- [ ] `statique` : chaque os passe dans son membre peint, coude et poignet compris (`orientation.py`).
+- [ ] `ANATOMIE ok=True`, et `fixe/VUE/image_01.png` redonne la peinture.
+
+**Marche**
+- [ ] Huit poses regardées en gros plan, une articulation à la fois : épaule, coude, poignet, hanche, genou, cheville.
+- [ ] L'épaule reste au même endroit du buste ; aucun trou, aucune bosse, aucun trait noir à l'intérieur d'un membre.
+- [ ] Jambes possibles, talon puis pied à plat puis pointe, pas égaux.
+- [ ] Les quarante-huit poses regardées dans les quatre vues, puis `CONTROLES ok=True`.
+
+**En jeu**
+- [ ] Combat filmé avant et après un virage, dans les **quatre** directions (missions 41 et 62) : même main, même épaule, même taille, même teinte.
+- [ ] Lisible à la taille du jeu et au zoom ×2, à vitesse ×1 et ×2.
+- [ ] Dans un groupe serré, le survol désigne la bonne unité : l'animée et ses voisines.
+
+**Avant de montrer au porteur**
+- [ ] La planche place le rendu à côté de la peinture, à la même hauteur, avec un gros plan de l'endroit délicat.
+- [ ] Le corps entier a été revu, pas seulement l'endroit signalé la fois précédente.
+- [ ] Le message dit ce qui n'est pas vérifié, et n'appelle rien « juste » sur la seule foi des chiffres.
+
+### Ce que le porteur regarde
+
+Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à sa place évite un aller-retour.
+
+| Ce qu'il a dit | Ce qu'il faut vérifier avant lui |
+| --- | --- |
+| « clairement pas fluide » | Vidéo à 60 images/s, raccord compris ; ce qui ne bouge pas reste identique d'une pose à l'autre |
+| « je veux le mien », « compare TOUJOURS avec le modèle initial » | Peinture et rendu côte à côte : visage, carrure, traits, matières |
+| « manque clairement de trait marqué » | Contour et traits intérieurs aussi forts que sur la peinture |
+| « être bien plus propre dans les finitions » | Bords de tissu, sangles, bottes, en gros plan |
+| « regarde toi-même, ça n'est pas possible » | Jambes : chaque pose est-elle celle d'un corps réel ? |
+| « une hache en main droite ne doit pas l'avoir en main gauche après un virage » | Les quatre directions, avant et après le virage |
+| « le bras n'a pas une structure naturelle » | Bras suivi de l'épaule à la main, à côté du modèle 3D |
+| « ta main est derrière le poignet » | Ordre des pièces selon que l'avant-bras vient ou s'éloigne |
+| « sa jonction buste/épaule me paraît éloignée de son axe » | Attache de l'épaule, fixe et en marche |
+| « bof toujours pas parfait » | Plusieurs refus au même endroit : la source est en cause, pas le réglage. La redemander |
+
+### Étape 0 : vérifier que la méthode convient
+
+| Morphologie | État |
+| --- | --- |
+| Humanoïde à deux jambes, avec jupe, tunique courte ou pantalon | Couvert. Éprouvé sur l'orc ; variantes sans jupe, sans arme et sans revers de botte essayées techniquement le 22 décembre |
+| Bouclier, arme dans la main gauche | Prévu par l'outil (pièce `bouclier`, réglage `attaches`), pas encore éprouvé |
+| Arc ou arme à deux mains | Non éprouvé : les deux mains sont indépendantes |
+| Robe longue, cape | Non éprouvé : la jupe suit les cuisses, une robe les cacherait. Une cape n'a pas de pièce |
+| Quadrupèdes, crabe, golem, engins | Non couvert |
+
+### Étape 1 : passer la commande à Codex
+
+Message prêt à copier, à compléter :
+
+> Animation de **[NOM]** (`[ID]`), selon `design/Guide_animation_unites.md`. Dépose tout dans `design/unites_3d/[ID]/`, sur fond transparent :
+>
+> 1. `peinture_se.png`, `peinture_sw.png`, `peinture_ne.png` et `peinture_nw.png` : l'unité dans ses quatre vues de jeu, sud-est (de face, trois quarts vers la droite), sud-ouest (de face, vers la gauche), nord-est (de dos, vers la droite) et nord-ouest (de dos, vers la gauche). Aucune vue n'est le miroir d'une autre : arme dans la même main, sangles et accessoires du même côté du corps, même attitude. Personnage d'environ 500 px de haut, contour noir de 7 px continu autour de chaque partie, mêmes teintes de base, même façon de peindre les ombres et même échelle dans les quatre vues, semelles sur la même ligne. Bras écartés du buste, arme et mains entières, jambes écartées, rien de coupé par le bord. Corps conforme au « cahier des charges du corps » du guide : on suit chaque bras de l'épaule à la main, et la main passe devant le poignet quand l'avant-bras vient vers l'œil. La vue sud-est est l'illustration actuelle du jeu, agrandie proprement ; les trois autres montrent le même personnage.
+> 2. `pieces_se.png`, `pieces_sw.png`, `pieces_ne.png` et `pieces_nw.png` : mêmes dimensions que les peintures. Chaque pièce remplie d'un aplat, sans dégradé ni lissage, avec les couleurs du tableau du guide.
+> 3. `references/` : face, profil (côté droit, visage vers la droite) et dos, en 1 280 × 1 280 px, personnage de 1 200 px, semelles à la même hauteur, pose en A, **sans arme**. Plus l'arme seule.
+>
+> Ne prépare aucune pose de marche. Signale-moi toute partie que tu as dû inventer.
+
+Couleurs de la carte des pièces. « Droite » (`.R`) et « gauche » (`.L`) sont celles du personnage, pas de l'image, dans les quatre vues.
+
+| Pièce | Couleur | Pièce | Couleur |
+| --- | --- | --- | --- |
+| `tete` (avec cou, coiffe, oreilles) | 230, 25, 75 | `avant.L` | 70, 240, 240 |
+| `buste` (avec ceinture et sangles) | 60, 180, 75 | `main.L` | 0, 0, 128 |
+| `jupe` (tissu sous la ceinture) | 145, 30, 180 | `cuisse.R` | 240, 50, 230 |
+| `bras.R` (de l'épaule au bracelet) | 245, 130, 48 | `cuisse.L` | 250, 190, 212 |
+| `avant.R` (bracelet ou avant-bras) | 255, 225, 25 | `botte.R` | 128, 0, 0 |
+| `main.R` | 128, 128, 0 | `botte.L` | 170, 110, 40 |
+| `bras.L` | 0, 130, 200 | `arme` (sauf le manche) | 128, 128, 128 |
+| `bouclier` | 170, 255, 195 | `manche` de l'arme | 255, 255, 255 |
+
+**Recevoir le lot.** Ouvrir les fichiers et vérifier : même personnage dans les quatre vues, cahier des charges du corps respecté, arme dans la même main, sangles du même côté, teintes, contour fermé, rien de coupé, profil tourné vers la droite. Un défaut se renvoie tout de suite ; il coûte plus cher après.
+
+**Remplacer une seule vue plus tard** est rapide : poser la peinture et sa carte, recaler `place` et `statique`, relancer `pose`, `essai`, puis `tout`. Pour la vue sud-ouest de l'orc, moins d'une demi-heure, contrôles et vidéos compris. Garder une copie de l'ancienne vue, et vérifier que les planches des autres vues restent identiques.
+
+### Étape 2 : demander l'accord d'envoi, une seule fois
+
+L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les trois vues de l'unité **en une question** : pour l'orc, la troisième image a été bloquée en cours de route, faute d'accord explicite.
+
+### Étape 3 : créer le modèle dans Tripo
+
+- **Abonnement** Max du porteur, résilié, **actif jusqu'au 21 janvier 2027**. D'après les conditions de Tripo, les modèles créés pendant l'abonnement restent la propriété du porteur et ne servent pas à l'entraînement. Exporter chaque modèle dès sa création. Après cette date, tout nouveau modèle demandera une autre solution : **mieux vaut commander les vues de plusieurs unités à l'avance.**
+- **Navigateur** : Chrome avec l'extension Claude. Le navigateur intégré refuse la connexion Google, et Opera n'est pas pris en charge. Le porteur se connecte lui-même.
+- Copier d'abord les images dans le dossier temporaire de la session : l'extension refuse d'envoyer depuis `Téléchargements`.
+- Mode **« Images multi-vues vers 3D »** : face dans « Avant », profil dans « Droite », dos dans « Retour », « Gauche » vide.
+- **Privé**. Modèle H3.5, maillage Ultra, 300 000 polygones, texture 8K, sans PBR, « Supprimer l'éclairage ».
+- 75 crédits affichés, environ 4 minutes. Export GLB, environ 14 Mo.
+
+### Étape 4 : préparer l'unité
+
+1. `python unite.py nouvelle ID "Nom" --taille 34`. La taille est la hauteur du personnage en jeu avant l'échelle de son type : pour un ennemi, le jeu multiplie ensuite par 0,55 à 1,7 (`_enemy_scale`, dans `prototype/scripts/valley_view.gd`). Partir de la hauteur du sprite actuel, sans ses marges.
+2. `python unite.py modele ID CHEMIN.glb`. Le modèle passe de 14 à 1,3 Mo ; c'est cette version qui va dans le dépôt.
+3. Ouvrir `modele/articulations.png` et replacer les points dans `unite.json`, `modele.articulations`. Seul le côté droit est à donner. Le personnage doit regarder vers l'avant ; sinon régler `modele.rot_z`.
+
+### Étape 5 : obtenir la carte des pièces
+
+Si Codex l'a livrée, passer à la suite. Sinon :
+
+1. `python unite.py pieces ID` écrit une grille par vue (`grille_se.png`, etc.).
+2. Poser un point par zone de couleur entourée de noir, dans `unite.json`, `vues.VUE.points`. Coordonnées en pixels de la peinture, lues sur la grille : `"points": {"tete": [[230, 90], [160, 60]], "botte.R": [[95, 400]]}`.
+3. Relancer et regarder les `carte_VUE.png`. Corriger les débordements en ajoutant un point dans la zone mal attribuée.
+
+Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une seconde 97 à 99 %.
+
+### Étape 6 : régler la pose fixe
+
+`python unite.py pose ID`, puis regarder `anatomie.png` (bras droit en rose, bras gauche en bleu, sur les quatre peintures) et les `pose_VUE.png` (le squelette en rose et la silhouette du modèle en jaune).
+
+**Point d'arrêt.** La ligne `ANATOMIE` doit être `ok=True`, puis comparer chaque bras en gros plan à `modele_VUE.png`, et le [cahier des charges du corps](#cahier-des-charges-du-corps) relu ligne par ligne sur les quatre vues.
+
+- **Vues sud-ouest et nord-ouest.** L'outil les travaille retournées, regard à droite, puis les remet à l'endroit. Elles partent des réglages de sud-est et de nord-est, bras échangés. **Une vue vraiment peinte a son propre dessin : recaler sa place et ses bras.** Pour la vue sud-ouest de l'orc, le corps était décalé de 13 px et le coude du squelette tombait dans le brassard. Dans `vues.sw` ou `vues.nw`, `.R` désigne le bras proche de l'œil, donc le bras gauche du personnage.
+
+- Le squelette n'a pas besoin de tomber juste. Chez l'orc, les articulations sont à 20 à 80 px de celles du dessin, et le résultat est bon. Il suffit que chaque os soit dans le bon membre et dans la bonne direction.
+- Si un bras part ailleurs, changer sa direction dans `vues.VUE.statique` : `[vers sa gauche, vers l'arrière, vers le haut]`. Pour ne pas chercher à tâtons, lire les articulations peintes sur `pose_VUE.png` et lancer `python -X utf8 orientation.py ID VUE bras.L=x1,y1,x2,y2 avantbras.L=…` : l'outil donne les lignes à copier.
+- Si tout le corps est décalé par rapport au squelette, régler `vues.VUE.place.tr`. Repère : la jupe et la boucle de ceinture, pas la tête, que chaque peinture incline un peu autrement.
+- Si une partie cachée ressort mal pendant la marche (épaule sous la tête, par exemple), fournir la pièce peinte en entier : `entiere_VUE_PIECE.png`, par exemple `entiere_sw_bras.R.png`, mêmes dimensions que la peinture, le reste transparent. La chaîne montre alors cette peinture au lieu d'un remplissage.
+- `fixe/VUE/image_01.png` doit redonner le haut du corps de la peinture. **Point d'arrêt : si ce n'est pas le cas, ne pas animer.**
+
+### Étape 7 : régler la marche sur huit poses
+
+`python unite.py essai ID`, puis ouvrir `essai.png` à côté de la peinture. Réglages utiles, dans l'ordre où ils servent :
+
+| Ce qu'on voit | Réglage |
+| --- | --- |
+| Jambes trop courtes ou trop longues, orc accroupi | `jambes.commun.hanche_u`, `cuisse`, `tibia` |
+| Jambes trop fines ou trop épaisses | `epais` |
+| Pieds trop serrés ou trop écartés | `voie`, `hanches` |
+| Jambes décalées sous le corps | `jambes.VUE.x0`, `y0` |
+| Pas trop grand ou trop petit | `recul_px` (longueur), `avant` (part devant le corps) |
+| Pas traînant ou trop levé | `leve` |
+| Genou qui claque | `pli_doux`, `lissage` |
+| Pas de botte à revers | `revers: null` ; matière de la tige dans `matieres.tige` |
+| Jambes trop sombres ou trop claires | `lumiere_matiere` |
+| Épaule qui se décroche du buste en marchant | `vues.VUE.epaule`, par exemple `{"bras.L": 0}` |
+| Corps trop raide ou trop agité | `marche.ampl` (`buste`, `bras.L`, `bras.R`, `tete`, `roulis`) |
+| Pièce devant au lieu de derrière | ordre de `vues.VUE.couches`, du fond vers l'avant |
+| Dos d'une autre teinte | `teintes_dos`, ou redemander la peinture |
+
+### Étape 8 : rendre et contrôler
+
+`python unite.py tout ID`. Les contrôles chiffrés doivent tous être `ok`. Puis regarder, dans cet ordre : `dessin.png`, les quatre `poses_VUE.png`, `jambes.png`, `gros_plan.webm`.
+
+**Point d'arrêt.** Se poser les questions du porteur : est-ce bien le même personnage ? Sa main droite est-elle la même dans les quatre directions ? Peut-on suivre chaque bras de l'épaule au poing, sans trou ni saut, dans chaque pose ? Les tissus, sangles et bottes sont-ils propres ? Cette jambe est-elle possible ? Le mouvement est-il naturel, pas robotique ?
+
+### Étape 9 : montrer au porteur
+
+`python unite.py installer ID`, puis `python unite.py combat ID`. Montrer `dessin.png` et la vidéo de combat, à vitesse ×1 et ×2. Pour le nord-ouest, ajouter `--campagne volcano62play --secondes 14,15,16` : la mission 41 ne montre pas cette direction, et la mission 62 ne la montre qu'à partir de 13 s.
+
+La planche remplacée n'est retirée qu'avec l'accord du porteur, en donnant la liste et la taille des fichiers.
+
+### Étape 10 : vérifier et publier
+
+1. Suites ciblées : `test_animation_library`, `test_enemy_art`, `test_enemy_walk`, `test_elimination_signal`, `test_visuals_v331`.
+2. Régression visuelle par lots en parallèle (`design/Regression_visuelle.md`), écarts regardés un par un : seule l'unité animée doit changer. Renouveler les références des séries concernées, puis les recontrôler (écart 0,00).
+3. Régression complète (10 à 20 minutes selon ce qui tourne sur le PC), export et publication selon `.claude/skills/publier-version/SKILL.md`.
+   Ne modifier **aucun** script, test, asset ni le GDD pendant la régression : elle refuse alors de conclure et il faut tout relancer. Les autres documents ne la gênent pas.
+
+### Étape 11 : consolider
+
+Ajouter la ligne du journal, compléter le registre, et remonter dans `defauts.json` ou dans les scripts ce qui servira à toutes les unités.
+
+## 4. Fichiers
+
+**Dans le dépôt**, `design/unites_3d/ID/` : `unite.json`, `peinture_{se,sw,ne,nw}.png`, `pieces_{se,sw,ne,nw}.png`, `entiere_VUE_PIECE.png` au besoin, `modele.glb` allégé, `references/`. Environ 4 Mo pour l'orc. Ces fichiers suffisent à tout refaire.
+
+**Cas de l'orc.** Codex a peint les vues sud-est, nord-est, puis sud-ouest. La vue nord-ouest est encore composée par Claude Code avec les pièces de la vue nord-est : tête et jupe retournées, bras gardés du bon côté, sangle repeinte. Son script est dans `composition/`. C'est un dépannage, pas la méthode : composer aussi la vue sud-ouest a coûté sept retours du porteur, alors que la peinture de Codex a donné un bras juste du premier coup. Pour une nouvelle unité, Codex peint les quatre vues.
+
+**Dans le jeu**, `prototype/assets/animations/ID/` : `walk_{se,sw,ne,nw}.png` et `animation.json`, au format de [Format_animations.md](Format_animations.md) (`directions: four`, mode `distance`, `body` pour la zone de survol). Les planches sont trouvées automatiquement à l'export ; aucune liste à modifier.
+
+**Les scripts** de `prototype/tools/animation_3d/` :
+
+| Script | Rôle |
+| --- | --- |
+| `unite.py` | Commande unique |
+| `commun.py`, `defauts.json` | Chemins, couleurs des pièces, réglages communs |
+| `b_modele.py`, `b_squelette.py`, `b_corps.py` | Étapes Blender 4.5.18 |
+| `marche48.json` | Marche de référence, 48 poses (orc de Quaternius, CC0) |
+| `cellules.py`, `decoupe.py` | Carte des pièces, découpe et palettes |
+| `jambes.py` | Jambes en volume |
+| `assemble.py`, `planches.py` | Traits et contour, planches du jeu |
+| `orientation.py` | Oriente les os d'un bras sur la peinture |
+| `anatomie.py` | Cahier des charges du corps, squelette posé sur les quatre peintures |
+| `controles.py`, `video.py` | Contrôles, images et gros plan |
+
+Valeurs de référence de l'orc : 48 poses, cases de 256 px, `display_height` 63,32, appui (128 ; 208,8), foulée 17,466 px de jeu, 5,3 Mo pour quatre planches, 34 px de haut en jeu.
+
+## 5. Contrôles et seuils
+
+Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valident pas un rendu.
+
+| Contrôle | Seuil | Orc |
+| --- | --- | --- |
+| Pose fixe et peinture, surface commune du haut du corps | au moins 0,95 | 0,97 |
+| Genou, plus grand écart entre deux poses | au plus 11° | 10,2° de face, 5,5° de dos |
+| Genou, pli maximal | au plus 100° | 72° |
+| Pied, plus grand écart entre deux poses | au plus 7° | 6,2° |
+| Glissement du pied à plat | au plus 0,6 px en jeu | 0,26 à 0,32 |
+| Pire saut entre deux poses, par rapport à la médiane | au plus ×2 | ×1,6 et ×1,75 |
+| Raccord de la dernière à la première pose | au plus ×1,5 | ×0,8 |
+| Marge au bord de la case | au moins 3 px | 38 px |
+| Hauteur en jeu | taille visée ± 4 px | 33,6 et 36,7 |
+| Écart de teinte entre les vues, par matière | au plus 16 sur 255 | 1 à 8 |
+| Personnage livré : hauteur et ligne des semelles, d'une vue à l'autre | au plus 2 px de peinture | identiques entre sud-est et sud-ouest |
+| Main qui tient l'arme, dans les quatre cartes des pièces | toujours la même | main droite |
+| Écart entre deux pièces voisines d'un bras | au plus 16 px de peinture | 1 px |
+| Main au-delà du brassard, dans l'axe de l'avant-bras | plus de 10 px de peinture | 31 à 63 px |
+| Main devant le poignet si l'avant-bras vient vers l'œil, derrière s'il s'éloigne | toujours | oui |
+| Attitude d'un même os entre deux vues | au plus 50° | 44° à droite, 32° à gauche |
+| Flexion du coude ; du poignet | au plus 150° ; 70° | 109° ; 32° |
+| Poids des quatre planches | au plus 8 Mo | 5,3 Mo |
+
+## 6. Registre des problèmes
+
+« Réglé » : l'outil s'en charge. « À surveiller » : il faut regarder.
+
+### Peintures et découpe
+
+| Problème | Cause | Remède | État |
+| --- | --- | --- | --- |
+| Le rendu n'est « pas mon orc » : visage pauvre, corps maigre, traits absents | Le modèle 3D rendu perd la peinture, quels que soient teintes, traits ou ombrage | Animer la peinture elle-même | Réglé par la méthode |
+| Jupe déchiquetée, lanières et bottes sales | Peinture étirée sur un relief dont les bords ne suivent pas le dessin | Découper en pièces, ne jamais étirer de biais | Réglé |
+| Trou ou liseré entre deux pièces en mouvement | La partie cachée n'existe pas dans la peinture | Pièces prolongées sous leurs voisines | Réglé |
+| « Doigt » qui ressort à côté du visage | Membre prolongé trop loin derrière la tête | Prolongement limité à 26 px | Réglé |
+| Contour et traits d'épaisseur variable | Traits de la peinture tournés et réduits avec les pièces | Traits effacés puis retracés à 7,5 et 6 px | Réglé |
+| Taches de peau sur les bottes | Carte des pièces qui déborde sur la matière voisine | Teintes étrangères écartées de la palette ; corriger la carte | Réglé, à surveiller |
+| Éclat sombre sur le manche | Zone du manche qui mord sur la lame | Refaire cette zone de la carte | À surveiller |
+| Dos plus clair que la face | Deux peintures aux teintes différentes | `teintes_dos` ; mieux, le demander à Codex | Contrôlé |
+| Orc à 26 px au lieu de 34 | Échelle calée sur l'image avec ses marges | Hauteur mesurée sur le personnage | Réglé |
+
+### Modèle et squelette
+
+| Problème | Cause | Remède | État |
+| --- | --- | --- | --- |
+| Profil trop mince | Modèle créé à partir d'une seule vue | Trois vues dans Tripo | Réglé par la méthode |
+| Poids du squelette impossibles à calculer | Blender échoue sur les petits objets et les maillages générés | Modèle agrandi ×10, poids par distance aux os, côtés séparés | Réglé |
+| Tunique arrachée par le bras | Points du torse attribués au bras | Bras réservés aux points hors du torse, seuil à l'aisselle | Réglé |
+| Marche à reculons | Orientation du modèle | Le personnage regarde vers −Y ; `rot_z` | À surveiller |
+| Arme basculée ou devant le visage | L'arme suit tout le balancement du bras | Inclinaison limitée, bras porteur calmé (`bras.R` 0,25) | Réglé |
+| **La hache passe dans la main gauche après un virage** | Vues de gauche faites en miroir des vues de droite | Quatre vues réelles ; les contrôles vérifient la main | Réglé, contrôlé |
+| **Bras de l'arme mal formé dans une vue de gauche** : épaule absente, coude qui sort de la hanche, biceps sans muscle | Bras assemblé avec des morceaux de plusieurs vues, ou volume inventé pour boucher un trou | Partir du squelette : épaule lointaine de la vue de face, coude, axe de l'avant-bras, longueurs mesurées. Reprendre **d'un seul bloc** le haut du bras peint par Codex dans la vue opposée (nord-est pour sud-ouest), puis placer brassard et main sur l'axe de l'avant-bras | Réglé, à regarder dans chaque pose |
+| **Main derrière le poignet** | Bras repris entier de la vue opposée : de dos, l'avant-bras s'éloigne et le brassard cache la main ; de face, c'est la main qui passe devant | Main dessinée devant le brassard ; `avantbras` corrigé dans `statique` | Réglé, contrôlé |
+| **Poing vissé sur le brassard, sans poignet ni coude** | Main peinte de face (avant-bras censé être derrière) posée sur un avant-bras de profil, brassard couché à 18° au lieu de 39° | Comparer d'abord au modèle 3D dans la même attitude, puis reprendre le brassard et le talon de la main du **bras lointain** de la vue voisine : le bras gauche du sud-est, retourné, est un bras droit vu du sud-ouest | Réglé, à regarder |
+| Une vue composée avec des morceaux d'autres vues reste « pas parfaite » après chaque retouche | Un haut de bras peint de dos ne devient pas un haut de bras de face : ni le deltoïde, ni le pectoral, ni l'emmanchure n'y sont dessinés | Faire peindre la vue par Codex dès le départ. Si un même membre est refusé deux fois sur une vue composée, arrêter les retouches et commander la peinture | Réglé pour la vue sud-ouest de l'orc, peinte par Codex le 22 décembre |
+| `ArrayMemoryError` pendant un rendu | 16 processus lancés sans regarder la mémoire, avec beaucoup d'applications ouvertes | `commun.ouvriers` règle leur nombre sur la mémoire libre | Réglé |
+| Encoche noire à l'aisselle ou au pli du coude, ombre baveuse sur un bras | Restes de contour de la peinture d'origine, devenus intérieurs quand la pièce sert dans une autre vue | Reprendre la chair voisine sur ces zones, sans toucher à la silhouette ; prolonger d'abord la chair hors du membre, sinon la reprise ramène du noir | Réglé |
+| Coude ou poignet du squelette hors du membre peint après l'arrivée d'une nouvelle peinture | Orientation des os réglée sur l'ancien dessin | `orientation.py`, puis `pose` ; garder l'attitude à moins de 50° des autres vues | Outil |
+| Ombres en petites facettes dans une vue, lisses dans les autres | Façon de peindre différente d'une livraison à l'autre | Le demander dans la commande ; invisible à la taille du jeu, visible en très gros plan | À surveiller (orc, sud-ouest) |
+| Éclats de brassard collés autour du poing | La pièce « main » de la vue sud-est contenait deux bouts du brassard qu'elle cachait | Garder seulement la chair de la main ; à soigner dans la carte des pièces | Réglé |
+| Épaule lointaine qui dépasse « comme un pouce » à côté du visage, ou au contraire **bras éloigné de l'axe du buste** | Attache choisie à l'œil : trop rentrée, il n'en reste qu'une bande ; trop écartée, le bras ne tient plus au tronc | Mesurer le bord du deltoïde de Codex dans la vue voisine et caler le bras dessus, au lieu de l'écarter du visage ; pièce entière (`entiere_…`) pour la partie cachée | Réglé |
+| L'épaule glisse le long du buste pendant la marche | Le bras suit son articulation 3D (47 px de recul), le buste peint va dans l'autre sens (18 px) | `vues.VUE.epaule` : `{"bras.L": 0}` ; 1 suit l'articulation, 0 suit le bord du buste. Neutre par défaut | Réglé |
+| Trait de la jupe deux fois trop épais dans une vue composée | La carte des pièces comptait l'ancien contour comme du tissu | Le contour peint n'appartient à aucune pièce ; reprendre les pixels d'origine des pièces inchangées | Réglé |
+| Sangle qui change d'épaule, bras qui change d'attitude | Même cause | Même corps dans les quatre vues | Réglé, à surveiller |
+| Le pied d'appui change dans un virage | Vues de gauche au même instant du cycle que leur miroir | Décalage d'un demi-cycle : le pied droit se pose à la pose 1 partout | Réglé |
+| Phase des jambes inversée | Demi-cycle oublié | Pied droit posé à la pose 1, comme la marche source | Réglé |
+
+Les remèdes sur les bras « composés » (morceaux d'autres vues, main passée devant, encoches effacées) sont gardés pour comprendre les défauts. Ils ne sont plus la méthode : la vue se peint. Le script de l'ancienne vue sud-ouest n'est pas dans le dépôt.
+
+### Jambes et mouvement
+
+| Problème | Cause | Remède | État |
+| --- | --- | --- | --- |
+| Cuisses tordues, bottes sortant de la jupe | Jambes découpées dans une peinture aux jambes écartées, puis pivotées à plat | Jambes en volume | Réglé par la méthode |
+| Pieds qui glissent | Foulée qui ne suit pas le recul du pied posé | Foulée calculée depuis les jambes | Réglé, contrôlé |
+| Marche robotique, boiteuse | Rebond inégal entre les deux pas | Rebond moyenné sur les deux pas | Réglé |
+| Genou qui claque | Pli brutal à la reprise d'appui (18,6° par pose) | Pli lissé sur le cycle | Réglé, contrôlé |
+| Personnage accroupi | Hanche trop basse ou jambes trop longues | `hanche_u`, `cuisse`, `tibia` | À surveiller |
+| Cuisse visible à côté de la ceinture | Jambe dessinée plus haut que la jupe | Masque au-dessus et à côté du tissu | Réglé |
+| Bord de jupe qui se replie | Tissu qui suit trop la cuisse | `jupe_suit` 0,6, amorti sous la ceinture | Réglé |
+| Texture qui grouille sur les jambes | Grain calculé à l'écran | Grain attaché à la surface | Réglé |
+
+### Jeu et outils
+
+| Problème | Cause | Remède | État |
+| --- | --- | --- | --- |
+| Sprites qui scintillent une fois réduits | Godot importe sans niveaux de réduction (`mipmaps/generate=false`) | `installer` force `true` ; `test_visuals_v331` le vérifie | Réglé |
+| Flou au zoom ×2 | Cases de 128 px | Cases de 256 px | Réglé |
+| « Glissement » de 3,6 px qui n'existe pas | Botte cachée par l'autre jambe pendant la mesure | Mesure sur le modèle ; image ignorée si la botte se cache | Réglé |
+| Un réglage ne change rien | Image d'un rendu précédent | Le dossier de sortie est vidé avant chaque rendu | Réglé |
+| Blender échoue en silence | Il rend un code de réussite même si le script plante | `unite.py` lit la sortie et s'arrête | Réglé |
+| `--only` de la régression visuelle répond `ok=True` sans rien contrôler | Nom de capture inconnu, donc aucune capture | L'outil s'arrête maintenant avec une erreur ; lire quand même `captures=N` | Réglé |
+| Contrôles beaucoup plus longs que d'habitude | Un autre jeu tourne sur le même PC ; certaines suites écrivent sans cesse sur le disque | Attendre, ne pas multiplier les processus, ne pas arrêter les programmes du porteur | À surveiller |
+| Le survol d'une unité voisine ouvre la fiche de l'unité animée | La zone de survol suivait la case entière (63 px), marges transparentes comprises, et non le corps (39 px) | Champ `body` d'`animation.json`, écrit par `planches.py` ; `test_animation_library` vérifie que la zone couvre le corps sans déborder. Trouvé par la vérification du paquet, pas par l'œil | Réglé, contrôlé |
+| Direction nord-ouest jamais vue | La mission 41 n'a pas ce tronçon | Mission 62, de 14 à 20 s | À faire à la main |
+| Erreur de recopie dans une formule | Réécriture de la chaîne | Rejouer l'orc et comparer à la version adoptée après toute modification des scripts | Règle |
+
+**Après toute modification des scripts**, relancer `tout enemy.horde.warrior --sortie verif` et regarder `dessin.png` : l'orc est le témoin.
+
+## 7. Ce qui a été essayé et écarté
+
+Ne pas y revenir sans élément nouveau.
+
+- **Dessin pose par pose** (18 au 21 décembre). Trois tours de 24 poses. Chaque pose est un dessin indépendant : tête qui pulse de 2 à 6 %, botte qui saute de 10 px. Une marche n'est fluide que si ce qui ne bouge pas est identique au pixel près. Jugement : « clairement pas fluide du tout ».
+- **Orc libre de droits** (Quaternius). Parfaitement fluide, mais « je ne veux pas de cet orc je veux le mien ». Sa marche est réutilisée.
+- **Modèle créé en local** (TRELLIS.2). Une seule vue en entrée, profil trop mince ; environ 20 Go et plus d'une heure et demie d'installation. Hunyuan3D est exclu par sa licence dans l'Union européenne.
+- **Meshy et l'offre gratuite de Tripo**. L'offre gratuite rend les modèles publics et n'accepte pas plusieurs vues.
+- **Rendu du modèle en aplats et traits** (v0.333). Fluide, mais trop petit, flou au ×2, arme cachée, trop vif.
+- **Teintes et traits ajustés sur ce rendu**. « Manque clairement de trait marqué », puis « mon orc est dégueulasse ».
+- **Rendu doux du modèle brut**. « Compare TOUJOURS avec le modèle initial avant de me proposer quelque chose. »
+- **Peinture projetée sur le modèle**. Première version acceptée dans l'esprit (« ENFIN ! »), mais finitions sales.
+- **Vue composée avec des morceaux d'autres vues**. Sept versions refusées en une journée pour un seul bras, chacune corrigeant l'endroit entouré. La peinture demandée à Codex a réglé l'épaule, le coude et la main en une livraison.
+- **Vues de gauche en miroir**. Deux peintures au lieu de quatre, mais l'arme change de main à chaque virage. « Il doit garder sa cohérence physique intégrale. »
+- **Jambes en morceaux de peinture pivotés**. « Regarde toi-même, ça n'est pas possible ! »
+
+## 8. L'histoire de l'orc, de A à Z
+
+| Moment | Étape | Verdict du porteur |
+| --- | --- | --- |
+| 18 au 21 décembre | Trois tours de poses dessinées | « clairement pas fluide du tout » |
+| 21 décembre, 12 h | Essai 3D avec un orc libre de droits | « parfaitement fluide », « je veux le mien » |
+| 14 h | Planche de Codex : face, profil, dos, hache | « c'est prêt » |
+| 14 h 20 à 19 h | Modèle local, squelette, premier rendu | « ça manque de détail » |
+| 19 h à 20 h 40 | Choix de Tripo, abonnement, modèle à trois vues | « Concluant, on avance » |
+| Soir | Marche installée, v0.333 publiée | Accord de publication, puis retour sur les traits |
+| 23 h 50 à 0 h 40 | Trois rendus du modèle | Refusés |
+| 22 décembre, 1 h | Peintures projetées sur le squelette | « ENFIN ! … ALLELUJAH ! », finitions à reprendre |
+| 1 h 20 à 1 h 50 | Découpe en pièces | « tout est bon SAUF la partie basse du corps » |
+| 1 h 50 à 2 h 10 | Jambes en morceaux pivotés | Refusées |
+| 2 h 10 à 2 h 40 | Jambes en volume | « Oui, on garde » |
+| Matin | Chaîne réécrite, rejouée, documentée | « attention […] mon orc qui a une hache en main droite ne doit pas l'avoir en main gauche après un virage » |
+| Matin, suite | Vues sud-ouest et nord-ouest composées, plus aucun miroir | « il y a de fortes incohérences sur le bras droit qui n'est physiquement pas bien placé ou visuellement bien formé » |
+| Matin, suite | Bras droit raccroché à l'épaule ; volume d'épaule inventé dans la vue sud-ouest | « l'épaule/le bras/le biceps n'a pas une structure naturelle et est tout déformé » ; « il faut vraiment que tu regardes la cohérence structure du corps de l'unité » |
+| Matin, suite | Bras complet de Codex repris d'un seul bloc dans la vue opposée | « ton bras est bien », mais « ta main est derrière le poignet […] prends du recul sur la structure de l'unité » |
+| Matin, suite | Main passée devant, brassard couché ; quarante-neuf contrôles d'anatomie réussis, annoncé « juste » par Claude Code | « comment ça le "bras est juste" ? regarde bien la tronche, il faut qu'il y ait de la cohérence physique » |
+| Matin, suite | Bras comparé au modèle 3D dans la même attitude, puis reconstruit : avant-bras levé, poignet, paume | « le bras me paraît bien physiquement mais sa jonction buste/épaule me paraît éloignée de son axe » |
+| Matin, fin | Épaule calée sur celle de Codex et rendue solidaire du buste | « bof toujours pas parfait » |
+| Après-midi | Vue sud-ouest peinte par Codex, à la place de l'assemblage ; place et os recalés | « tu peux publier » |
+
+Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adoption : environ 14 h 30, attentes comprises. La plus grande part est passée à chercher la méthode ; les trois dernières étapes, qui sont la méthode, ont pris environ une heure et demie.
+
+**Ce qui aurait fait gagner le plus de temps**
+
+1. Partir tout de suite des peintures, au lieu de chercher à les retrouver dans un rendu 3D.
+2. Comparer chaque essai à la peinture, pas à l'essai précédent.
+3. Changer de méthode dès le deuxième refus.
+4. Avoir une carte des pièces dès la livraison.
+5. Commander les quatre vues dès le départ, au lieu de découvrir en jeu que la hache changeait de main.
+6. Demander la peinture manquante dès le deuxième refus d'un même bras : sept versions composées ont occupé plus de temps que la peinture, son calage et ses contrôles réunis.
+7. Regarder en gros plan ce que les chiffres ne voient pas. Quarante-neuf contrôles d'anatomie passaient sur un bras que le porteur refusait au premier coup d'œil.
+
+## 9. Journal des unités
+
+| Unité | Date | Réglages propres | Allers-retours avec le porteur | Problèmes nouveaux |
+| --- | --- | --- | --- | --- |
+| Guerrier orc `enemy.horde.warrior` | 22 décembre 2026, v0.334 | Carrure, calage, lumière du dos, teintes du dos, place et bras de la vue sud-ouest | Une vingtaine, dont trois rendus, une paire de jambes et sept bras droits refusés (section 8) | Tout le registre ci-dessus |
+
+Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
+
+## 10. Ce qui n'est pas encore éprouvé
+
+- **Quatre vues peintes d'un coup.** L'orc en a reçu deux, puis une troisième ; sa vue nord-ouest reste composée par Claude Code. Le porteur n'y a rien signalé.
+- **Une deuxième unité réelle.** La chaîne a été rejouée sur l'orc, y compris en le traitant comme une inconnue (carte par points, calage automatique), et sur des variantes de l'orc. Une autre morphologie révélera sans doute d'autres problèmes.
+- **Attaque, mort, coup reçu, repos.** Les pièces et le squelette existent, mais aucune de ces animations n'a été faite ainsi.
+- **Allures différentes** (éclaireur pressé, colosse lourd). La marche source est unique ; `marche.ampl`, `recul_px` et `leve` la modulent. Une course demanderait sans doute une autre source.
+- **Se passer de Tripo** pour une unité de même carrure, en réutilisant le `modele.glb` de l'orc. Plausible, puisque le modèle ne sert qu'aux proportions et au relief ; à essayer avant le 21 janvier 2027, tant que l'autre voie reste ouverte.
