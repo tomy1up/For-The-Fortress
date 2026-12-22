@@ -102,7 +102,7 @@ Décision du porteur, 22 décembre 2026 : « Oui, on la garde », à la premièr
 - **Squelette** : modèle de l'orc, bras droit resserré. Rien n'a été envoyé à Tripo.
 - **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 58,96 (personnage d'environ 34 px en jeu), `foot` = (128 ; 209,6), `stride` = 19,877 px de jeu par cycle, `body` = 63, 61, 137, 160. Quatre planches, 6,2 Mo.
 - **Nouveau dans la chaîne** : trait de Codex gardé au lieu d'être retracé, bottes d'armure (bande, clous, bout large), épaulière lointaine attachée au buste.
-- **Anciennes planches** `walk.png`, `walk_up.png` et `walk_down.png` (8,2 Mo) : retrait à confirmer par le porteur.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (8,2 Mo), conservées dans Git. Publiée en v0.336 à sa demande (« Oui, publie »).
 
 ## Points ouverts
 

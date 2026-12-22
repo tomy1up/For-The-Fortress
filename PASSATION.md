@@ -2,25 +2,17 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 22 décembre 2026 — Claude Code (v0.335 publiée)
+## État au 22 décembre 2026 — Claude Code (v0.336 publiée)
 
-**Commité en local, non poussé : marche du Colosse troll** (`enemy.horde.colossus`), unité choisie puis marche adoptée par le porteur le 22 décembre (« Oui, on la garde »). Pas encore publiée.
-- Source : étude de Codex du 17 décembre (`design/essais/siege_v0326/siege_colosse.png`), sans nouvelle peinture ni Tripo. Données : `design/unites_3d/enemy.horde.colossus/`.
-- Chaîne complétée : zones numérotées (`cellules.py`), trait peint gardé (`decoupe.py`, `assemble.py`), bottes d'armure (`jambes.py`), contrôle des teintes par matière (`controles.py`), option `--vague` (`unite.py`). L'orc et le Fantassin, rejoués avec le code définitif, sont identiques au pixel près dans les quatre vues.
-- Quatre nouvelles planches posées dans `prototype/assets/animations/enemy.horde.colossus/`. Les trois anciennes (`walk.png`, `walk_up.png`, `walk_down.png`, 8,2 Mo) y sont encore : retrait avec l'accord du porteur.
-- Faux dans la peinture : pied gauche en nord-ouest, vu par le porteur ; sans effet en jeu. Signalé à Codex.
-- À montrer : `dist/colosse/` (planche, pied gauche, vidéos ×1 et ×2).
-- Contrôlé : `CONTROLES ok=True total=103`, combat mission 62 vague 6 dans les quatre directions, cinq suites ciblées, quatre défauts volontaires détectés sur quatre, régression visuelle (251 captures sans écart, plus quatre nouvelles de la mission 62, vague 6, car aucune ne montrait le Colosse). Pas encore : régression complète, export. Brouillon des notes : `design/essais/v0336_release_notes.md`.
+**v0.336 publiée** à la demande du porteur (« Oui, publie »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`).
 
-**v0.335 publiée** à la demande du porteur (« Oui, publie »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée.
+**Contenu** : marche du Colosse troll (`enemy.horde.colossus`), unité choisie puis marche adoptée par le porteur le 22 décembre (« Oui, on la garde »). Quatre vues reprises de l'étude de Codex du 17 décembre, squelette de l'orc, sans Tripo ; trait peint gardé, bottes d'armure en volume, 48 poses, masse toujours en main droite. Anciennes planches retirées avec son accord (8,2 Mo). Données : `design/unites_3d/enemy.horde.colossus/`. Fiche `design/Decision_animation_3D_2026-12-21.md`, « Colosse troll » ; GDD 1.78 (MAJ-194, O-033). Contrôles et résultats : `design/essais/v0336_release_notes.md`. Les marches de l'orc et du Fantassin ne changent pas.
 
-**Contenu** : marche du Fantassin humain (`enemy.alliance.infantry`), unité choisie puis marche adoptée par le porteur le 22 décembre. Quatre vues reprises de l'étude de Codex du 16 décembre, squelette de l'orc, sans Tripo ; 48 poses, épée toujours en main droite. Anciennes planches retirées avec son accord (6,5 Mo). Données : `design/unites_3d/enemy.alliance.infantry/`. Fiche `design/Decision_animation_3D_2026-12-21.md`, « Fantassin humain » ; GDD 1.77 (MAJ-193, O-033). Contrôles et résultats : `design/essais/v0335_release_notes.md`. La marche du Guerrier orc (v0.334) ne change pas.
+**Avis attendus** : du porteur en jeu, sur les trois marches ; de Codex sur le Colosse (`dist/colosse/`). Son avis sur le Fantassin est favorable, sans retouche ; sa réserve (bottes qui se superposent au passage, nord-ouest) est dans la fiche de contrôle du guide.
 
-**Avis attendus** : du porteur en jeu, sur l'orc et le Fantassin ; de Codex sur le rendu du Fantassin.
+**Méthode pour les prochaines unités** : `design/Guide_animation_unites.md`, demandé par le porteur, commun à Claude Code et à Codex. Le lire en entier avant de commencer une unité et recopier ici sa « Fiche de contrôle » (section 3) pour la cocher ; y ajouter ensuite la ligne du journal et tout problème nouveau. Chaîne : `python prototype/tools/animation_3d/unite.py …`. Données par unité : `design/unites_3d/`. L'orc et le Fantassin servent de témoins après toute modification des scripts. Éprouvée sur l'orc, le Fantassin et le Colosse, tous trapus.
 
-**Méthode pour les prochaines unités** : `design/Guide_animation_unites.md`, demandé par le porteur, commun à Claude Code et à Codex. Le lire en entier avant de commencer une unité et recopier ici sa « Fiche de contrôle » (section 3) pour la cocher ; y ajouter ensuite la ligne du journal et tout problème nouveau. Chaîne : `python prototype/tools/animation_3d/unite.py …`. Données par unité : `design/unites_3d/`. L'orc sert de témoin après toute modification des scripts. Éprouvée sur l'orc et le Fantassin seulement.
-
-**À décider par le porteur** : ordre des unités après le Fantassin (O-033) ; neuf autres ont déjà quatre vues peintes par Codex (guide, étape 1). L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
+**À décider par le porteur** : ordre des unités après le Colosse (O-033) ; huit autres ont déjà quatre vues peintes par Codex (guide, étape 1). L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
 
 **Hors dépôt** : `C:/Projet/.tools/essai3d/` (4,9 Go) contient les essais de l'orc, dont l'ancienne chaîne. La nouvelle chaîne n'en dépend plus ; sa suppression demande l'accord du porteur.
 

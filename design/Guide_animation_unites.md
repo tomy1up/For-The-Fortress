@@ -125,6 +125,7 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] Huit poses regardées en gros plan, une articulation à la fois : épaule, coude, poignet, hanche, genou, cheville.
 - [ ] L'épaule reste au même endroit du buste ; aucun trou, aucune bosse, aucun trait noir à l'intérieur d'un membre.
 - [ ] Jambes possibles, talon puis pied à plat puis pointe, pas égaux.
+- [ ] Au passage, quand une botte recouvre l'autre, les deux pieds se distinguent encore : bordure, ombre ou contraste (réserve de Codex sur le Fantassin, nord-ouest).
 - [ ] Les quarante-huit poses regardées dans les quatre vues, puis `CONTROLES ok=True`.
 
 **En jeu**

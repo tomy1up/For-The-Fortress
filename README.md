@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.336**. Marche du Colosse troll refaite avec le dessin de Codex : quatre vues peintes, trait d'origine gardé, bottes d'acier en volume, 48 poses, masse toujours en main droite ; règles inchangées. [Notes](design/essais/v0336_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.336).
+
 **Prototype v0.335**. Marche du Fantassin humain refaite avec le dessin de Codex : quatre vues peintes, squelette 3D, jambes en volume, 48 poses, épée toujours en main droite ; règles inchangées. [Notes](design/essais/v0335_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.335).
 
 **Prototype v0.334**. Marche du Guerrier orc refaite avec son dessin d'origine : peintures découpées et portées par un squelette 3D, jambes en volume, 48 poses ; règles inchangées. [Notes](design/essais/v0334_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.334).
