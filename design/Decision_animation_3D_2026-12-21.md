@@ -85,6 +85,15 @@ Décision du porteur, 22 décembre 2026 : « Oui, on garde ». Cette marche remp
 - Régression visuelle : 251 captures, 51 références différentes de la v0.333, toutes regardées. Seuls les orcs y changent. Références renouvelées, puis recontrôlées sans écart.
 - Jeu exporté : 1 240 contrôles de sources et 1 049 captures sans erreur, après correction du survol, que la première vérification avait refusé.
 
+## Fantassin humain (22 décembre 2026)
+
+Décision du porteur, 22 décembre 2026 : « Oui, on la garde », à la première présentation. Il avait choisi cette unité le même jour (« Oui, le Fantassin »).
+
+- **Peintures** : les quatre orientations fixes de Codex du 16 décembre (`design/essais/gardes_v0325/fantassin.png`, commit `3ef8bb45`), séparées sans retouche. Publiée en v0.335. Aucune vue composée ni en miroir ; épée dans la main droite partout.
+- **Squelette** : modèle de l'orc, épaules resserrées. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 58,81 (personnage d'environ 34 px en jeu), `foot` = (128 ; 208,8), `stride` = 16,222 px de jeu par cycle, `body` = 64, 60, 128, 157. Quatre planches, 5,0 Mo.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (6,5 Mo), conservées dans Git.
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).

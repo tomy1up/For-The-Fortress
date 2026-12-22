@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.335**. Marche du Fantassin humain refaite avec le dessin de Codex : quatre vues peintes, squelette 3D, jambes en volume, 48 poses, épée toujours en main droite ; règles inchangées. [Notes](design/essais/v0335_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.335).
+
 **Prototype v0.334**. Marche du Guerrier orc refaite avec son dessin d'origine : peintures découpées et portées par un squelette 3D, jambes en volume, 48 poses ; règles inchangées. [Notes](design/essais/v0334_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.334).
 
 **Prototype v0.333**. Marche du Guerrier orc modélisée en 3D et rendue en sprites : quatre vues, 48 poses, avance calée sur la distance ; règles inchangées. [Notes](design/essais/v0333_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.333).

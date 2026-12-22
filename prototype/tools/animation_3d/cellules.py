@@ -46,6 +46,11 @@ lab = cv.cvtColor(fond, cv.COLOR_RGB2LAB)
 eau = cv.watershed(cv.addWeighted(lab, .75, relief, .25, 0), germes.copy())
 sur = (eau > 0) & (eau <= len(noms)) & (fond.max(-1) > 62)
 num = np.where(al, c.prolonge(np.where(sur, eau, 0), sur), 0)  # les traits vont à la pièce la plus proche
+bon = np.zeros_like(al)  # un éclat sans point posé dedans n'est pas à cette pièce : il va à sa voisine
+for i, p in enumerate(noms):
+    morceaux = cv.connectedComponents((num == i + 1).astype(np.uint8))[1]
+    bon |= np.isin(morceaux, [m for m in np.unique(morceaux[germes == i + 1]) if m])
+num = np.where(al, c.prolonge(np.where(bon, num, 0), bon), 0)
 carte = np.zeros(al.shape + (4,), np.uint8)
 for i, p in enumerate(noms):
     carte[num == i + 1] = c.PIECES[p] + (255,)

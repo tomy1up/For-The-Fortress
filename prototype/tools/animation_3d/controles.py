@@ -103,12 +103,22 @@ for v in c.VUES:
     h = np.median([np.ptp(np.nonzero((q[..., 3] > 127).any(1))[0]) for q in cases]) * affiche / CASE
     note(f"{v} hauteur en jeu (px)", h, f"{cfg['taille_jeu']} +- 4", abs(h - cfg["taille_jeu"]) <= 4, "display_height ou échelle de la peinture")
 
-# 6. teintes : même matière, même couleur dans les deux vues
+# 6. teintes : même matière, même couleur dans les quatre vues ; le métal est compté à part de ce qui est coloré (manche d'acier sur un bras nu)
+def matieres(im, carte):
+    r = {}
+    for t in ("jupe", "bras", "cuisse", "botte"):
+        q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3].astype(np.float32)
+        gris = 1 - q.min(-1) / np.maximum(q.max(-1), 1) < .2
+        for nom, k in ((t, ~gris), (t + ", métal", gris)):
+            if len(q) and k.mean() > .1:
+                r[nom] = np.median(q[k], 0)
+    return r
+
+
 C = {}
 for v in c.VUES:
     im = np.array(teintes(Image.fromarray(c.peinture(unite, v)), gains if c.base(v) == "ne" else None))
-    carte, _ = c.pieces(unite, v)
-    C[v] = {t: np.median(im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3], 0) for t in ("jupe", "bras", "cuisse", "botte") if any(((carte == c.NOMS.index(p) + 1).any()) for p in c.NOMS if p.split(".")[0] == t)}
+    C[v] = matieres(im, c.pieces(unite, v)[0])
 for t in C["se"]:
     T = {v: C[v][t] for v in C if t in C[v]}
     e = max(np.abs(T[v] - T["se"]).max() for v in T)
