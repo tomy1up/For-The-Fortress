@@ -34,7 +34,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 22 décembre 2026 — Codex
 
-Branche art/codex à jour avec origin/main (v0.333). Guerrier orc sud-ouest repeint avec sa carte de pièces. Comparaison SE, anatomie des deux bras, hauteur, palette de découpe et silhouette contrôlées. Voir ECHANGES_CODEX_VERS_CLAUDE.md pour le remplacement des deux fichiers locaux et les contrôles de pose à faire par Claude Code. Aucun changement dans le jeu.
+v0.334 intégrée dans art/codex par e07258e4. Peinture sud-ouest et carte du Guerrier orc identiques à main. Claude Code confirme la publication après contrôle des 48 poses et de deux combats. Entrées du 22 décembre et fiche de contrôle lues. Attendre le choix du porteur. À la prochaine commande, recopier la fiche et vérifier notamment l’uniformité des ombres dans les quatre peintures.
 
 ### Historique des lots antérieurs à la décision 3D
 
