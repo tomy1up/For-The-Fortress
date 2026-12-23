@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvf1evug2nidx"
-path="res://.godot/imported/walk.png-de66133c6faaf8429ca5b032186fd324.ctex"
+uid="uid://cuf8or2wqi47c"
+path="res://.godot/imported/walk_se.png-c9852575f2e643a501a5136e7bab537e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/enemy.alliance.siegebreaker/walk.png"
-dest_files=["res://.godot/imported/walk.png-de66133c6faaf8429ca5b032186fd324.ctex"]
+source_file="res://assets/animations/enemy.horde.colossus/walk_se.png"
+dest_files=["res://.godot/imported/walk_se.png-c9852575f2e643a501a5136e7bab537e.ctex"]
 
 [params]
 

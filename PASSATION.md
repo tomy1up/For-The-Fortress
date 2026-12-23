@@ -2,17 +2,19 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 22 décembre 2026 — Claude Code (v0.335 publiée)
+## État au 23 décembre 2026 — Claude Code (v0.337 publiée)
 
-**v0.335 publiée** à la demande du porteur (« Oui, publie »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée.
+**v0.337 publiée** à la demande du porteur (« Oui, publie »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`).
 
-**Contenu** : marche du Fantassin humain (`enemy.alliance.infantry`), unité choisie puis marche adoptée par le porteur le 22 décembre. Quatre vues reprises de l'étude de Codex du 16 décembre, squelette de l'orc, sans Tripo ; 48 poses, épée toujours en main droite. Anciennes planches retirées avec son accord (6,5 Mo). Données : `design/unites_3d/enemy.alliance.infantry/`. Fiche `design/Decision_animation_3D_2026-12-21.md`, « Fantassin humain » ; GDD 1.77 (MAJ-193, O-033). Contrôles et résultats : `design/essais/v0335_release_notes.md`. La marche du Guerrier orc (v0.334) ne change pas.
+**Contenu** : marche du Brise-remparts nain (`enemy.alliance.siegebreaker`), unité choisie par le porteur le 22 décembre et adoptée le 23 (« Oui, on la garde »), après correction de trois défauts qu'il avait relevés : flanc manquant entre la barbe et le bras, bassin sud-ouest vu de face, jambes désaxées. Quatre vues reprises de l'étude de Codex du 17 décembre, squelette de l'orc, sans Tripo ; armure rigide, bottes d'acier et de cuir en volume, 48 poses, marteau toujours en main droite. Anciennes planches retirées avec son accord (5,7 Mo). Données : `design/unites_3d/enemy.alliance.siegebreaker/`. Fiche `design/Decision_animation_3D_2026-12-21.md`, « Brise-remparts nain » ; GDD 1.79 (MAJ-195, O-033). Contrôles et résultats : `design/essais/v0337_release_notes.md`. Les marches de l'orc, du Fantassin et du Colosse ne changent pas.
 
-**Avis attendus** : du porteur en jeu, sur l'orc et le Fantassin ; de Codex sur le rendu du Fantassin.
+**Attention** : le bassin sud-ouest et les flancs cachés sont des retouches de Claude Code (`references/retouches.py` ; peinture d'origine dans le même dossier). Relancer `unite.py pieces` sur cette unité écraserait la carte sud-ouest retouchée : relancer alors `retouches.py`.
 
-**Méthode pour les prochaines unités** : `design/Guide_animation_unites.md`, demandé par le porteur, commun à Claude Code et à Codex. Le lire en entier avant de commencer une unité et recopier ici sa « Fiche de contrôle » (section 3) pour la cocher ; y ajouter ensuite la ligne du journal et tout problème nouveau. Chaîne : `python prototype/tools/animation_3d/unite.py …`. Données par unité : `design/unites_3d/`. L'orc sert de témoin après toute modification des scripts. Éprouvée sur l'orc et le Fantassin seulement.
+**Avis attendus** : du porteur en jeu, sur les quatre marches ; de Codex sur le Colosse (`dist/colosse/`) et le Brise-remparts (`dist/brise-remparts/`). Signalé au porteur, sans demande de sa part : la tête du marteau garde le même angle à l'écran dans les deux vues de face et dans les deux vues de dos ; le Colosse a les jambes décalées de 31 px (case de 1024 px) en nord-ouest.
 
-**À décider par le porteur** : ordre des unités après le Fantassin (O-033) ; neuf autres ont déjà quatre vues peintes par Codex (guide, étape 1). L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
+**Méthode pour les prochaines unités** : `design/Guide_animation_unites.md`, demandé par le porteur, commun à Claude Code et à Codex. Le lire en entier avant de commencer une unité et recopier ici sa « Fiche de contrôle » (section 3) pour la cocher ; y ajouter ensuite la ligne du journal et tout problème nouveau. Chaîne : `python prototype/tools/animation_3d/unite.py …`. Données par unité : `design/unites_3d/`. L'orc, le Fantassin, le Colosse et le Brise-remparts servent de témoins après toute modification des scripts. Éprouvée sur ces quatre unités, toutes trapues.
+
+**À décider par le porteur** : ordre des unités après le Brise-remparts (O-033) ; sept autres ont déjà quatre vues peintes par Codex (guide, étape 1). L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
 
 **Hors dépôt** : `C:/Projet/.tools/essai3d/` (4,9 Go) contient les essais de l'orc, dont l'ancienne chaîne. La nouvelle chaîne n'en dépend plus ; sa suppression demande l'accord du porteur.
 

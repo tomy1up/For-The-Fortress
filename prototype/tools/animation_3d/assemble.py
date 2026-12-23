@@ -32,15 +32,53 @@ def morceaux(d, mini):
                 absorbe(d, k, l, j)
 
 
+def trait_peint(im, d, couches, trait, jambes):
+    """Pièces qui portent déjà leur trait : le noir n'est ajouté qu'aux bords qui n'en ont pas, vers l'intérieur. Jambes contournées, derrière."""
+    net = np.any([c.morpho(d == q, "open", 3) for q in np.unique(d[d > 0])], 0)  # numéros mélangés sur les bords : ni l'une ni l'autre pièce
+    d = np.where(d > 0, c.prolonge(np.where(net, d, 0), net), 0)
+    n, l, st, _ = c.cv().connectedComponentsWithStats((d == 0).astype(np.uint8))  # trou d'aiguille du rendu : sans cela, il serait contourné comme un bord
+    trou = np.isin(l, [i for i in range(1, n) if st[i, 4] < 150])
+    if trou.any():
+        plein = (d > 0) & (im[..., 3] > 250)
+        d = np.where(trou, c.prolonge(np.where(plein, d, 0), plein), d)
+        im = np.where(c.dilate(trou, 3)[..., None] & ~plein[..., None], c.prolonge(im, plein), im)
+    rang = np.zeros(d.shape, int)
+    for i, p in enumerate(couches):
+        rang[d == c.NOMS.index(p) + 1] = i + 1
+    n, l, st, _ = c.cv().connectedComponentsWithStats((rang > 0).astype(np.uint8))  # éclats détachés du corps
+    rang[np.isin(l, [i for i in range(1, n) if st[i, 4] < 150])] = 0
+    haut = rang > 0
+    im = np.dstack([im[..., :3], im[..., 3] * c.dilate(haut, 5)])
+    n, l, st, _ = c.cv().connectedComponentsWithStats((im[..., 3] < 128).astype(np.uint8))  # trous d'aiguille entre deux pièces
+    trou = np.isin(l, [i for i in range(1, n) if st[i, 4] < 150])
+    im[trou] = [*ENCRE, 255]
+    k = np.where(haut, np.clip(trait["peint"] - 2 + .5 - c.profondeur(haut), 0, 1), 0)
+    for i in range(2, len(couches) + 1):
+        ici = rang == i
+        if ici.any():
+            k = np.where(ici, np.maximum(k, np.clip(trait["interieur"] / 2 + .5 - c.distance(haut & (rang < i)), 0, 1)), k)
+    a = im[..., 3:] / 255
+    rgb = im[..., :3] / np.maximum(a, 1e-3) * (1 - k[..., None]) + ENCRE * k[..., None]
+    if jambes is None:
+        return np.dstack([np.where(a > 0, rgb, ENCRE), a * 255])
+    b = jambes[..., 3:] / 255
+    o = a + b * (1 - a)
+    return np.dstack([np.where(o > 0, (rgb * a + jambes[..., :3] * b * (1 - a)) / np.maximum(o, 1e-3), ENCRE), o * 255])
+
+
 def une(a):
     unite, dossier, f, fixe = a
     cv = c.cv()
-    trait = c.charge(unite)["trait"]
+    cfg = c.charge(unite, dossier.name)
+    trait = cfg["trait"]
     num = f.stem[-2:]
     im = c.lire(f).astype(np.float32)
     ide = c.lire(dossier / f"id_{num}.png")
     m = ide[..., 3] > 127
     d = np.where(m, np.round(ide[..., 0] / 15.).astype(int), 0)
+    dx = cfg["vues"][dossier.name].get("decale", 0)
+    if dx and not fixe:  # buste recentré au-dessus des jambes, dans le repère de travail
+        im, d, m = decale(im, 0, dx), decale(d, 0, dx), decale(m, 0, dx)
     if not fixe:  # jambes derrière tout le reste ; ombre portée de la jupe, ou du bas du buste s'il n'y a pas de jupe
         J = np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
         ji, jc = J["id"].astype(int), J["im"].astype(np.float32)
@@ -50,7 +88,7 @@ def une(a):
         ombre = np.zeros(d.shape, np.float32)
         for dy in range(4, 30, 3):
             ombre = np.maximum(ombre, decale(tissu.astype(np.float32), dy, -int(dy * .25)))
-        jc = jc * (1 - (np.where((ji - 1) % 4 == 0, .20, .10) * c.flou(ombre, 4.))[..., None])
+        jc = jc * (1 - (np.where(np.isin(ji, (1, 5)), .20, .10) * c.flou(ombre, 4.))[..., None])
         # la cuisse ne ressort jamais au-dessus du tissu, ni à côté de ses coins
         jy, jx = np.nonzero(tissu)
         YY, XX = np.mgrid[:d.shape[0], :d.shape[1]]
@@ -59,9 +97,14 @@ def une(a):
             by = np.median(jy[np.abs(jx - bx) <= 3])
             cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
         ji[cache] = 0
+        if trait.get("peint"):
+            haut_im, haut_d, im, d, m = im.copy(), d.copy(), np.dstack([jc, 255. * (ji > 0)]), np.where(ji > 0, 20 + ji, 0), ji > 0
         z = (d == 0) & (ji > 0)
         im[z, :3], im[z, 3], d[z] = jc[z], 255, 20 + ji[z]
         m = m | z
+    if trait.get("peint") and fixe:
+        c.ecrire(dossier / f"image_{num}.png", trait_peint(im, d, cfg["vues"][dossier.name]["couches"], trait, None))
+        return
     for p in ("bras.L", "bras.R", "avant.L", "avant.R", "main.L", "main.R", "buste"):  # éclats plus fins que le trait
         q = d == c.NOMS.index(p) + 1
         z = q & ~(cv.morphologyEx(q.astype(np.uint8), cv.MORPH_OPEN, c.disque(11)) > 0)
@@ -79,11 +122,19 @@ def une(a):
     m, ligne = lisse, np.zeros_like(lisse)
     for y, x in ((0, 1), (1, 0)):
         ligne |= m & decale(m, -y, -x) & (decale(d, -y, -x) != d)
-    k = np.clip(trait["interieur"] / 2 + .5 - c.distance(ligne), 0, 1)
+    clou = np.isin(d, (30, 32))  # autour des clous, un trait plus fin
+    k = np.clip(trait.get("jambes", trait["interieur"]) / 2 + .5 - c.distance(ligne & ~c.dilate(clou, 3)), 0, 1)
+    if clou.any():
+        k = np.maximum(k, np.clip(trait.get("clous", 4) / 2 + .5 - c.distance(ligne & c.dilate(clou, 3)), 0, 1))
     k = np.maximum(k, np.clip(1.5 - cv.distanceTransform(m.astype(np.uint8), cv.DIST_L2, 5), 0, 1))[..., None]
     rgb = im[..., :3] / np.maximum(im[..., 3:] / 255, 1e-3)
     out = np.where(m[..., None], rgb * (1 - k) + ENCRE * k, ENCRE)
-    c.ecrire(dossier / f"image_{num}.png", np.dstack([np.clip(out, 0, 255), np.clip(trait["contour"] + .5 - c.distance(m), 0, 1) * 255]))
+    out = np.dstack([np.clip(out, 0, 255), np.clip(trait["contour"] + .5 - c.distance(m), 0, 1) * 255])
+    if trait.get("peint"):  # le contour d'une cuisse cachée par la jupe ne double pas celui du tissu
+        vue = c.morpho(m & ~((haut_d > 0) & (haut_im[..., 3] > 127)), "open", 7)
+        out[..., 3] *= c.distance(vue) <= trait["contour"] + 1
+        out = trait_peint(haut_im, haut_d, cfg["vues"][dossier.name]["couches"], trait, out)
+    c.ecrire(dossier / f"image_{num}.png", out)
 
 
 if __name__ == "__main__":

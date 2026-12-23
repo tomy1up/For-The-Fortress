@@ -168,7 +168,7 @@ def combat(a):
         f.unlink()
 
     def lot(k, t0):
-        temps = ",".join(f"{t0 + i / 60:.4f}" for i in range(60))
+        temps = ",".join((f"{a.vague}:" if a.vague else "") + f"{t0 + i / 60:.4f}" for i in range(60))
         o = c.dossier(a.id, a.sortie, "combat_" + a.campagne, f"lot{k}")
         for f in o.glob("*.png"):
             f.unlink()
@@ -182,7 +182,7 @@ def combat(a):
     film = cv2.VideoWriter(str(f), cv2.VideoWriter_fourcc(*"VP90"), 60, (2 * (x1 - x0), 2 * (y1 - y0)))
     n = 0
     for k in range(len(a.secondes)):
-        for p in sorted((d / f"lot{k}").glob("w_t*.png")):
+        for p in sorted((d / f"lot{k}").glob("w_*t*.png")):
             im = cv2.imdecode(__import__("numpy").fromfile(p, "uint8"), cv2.IMREAD_COLOR)[y0:y1, x0:x1]
             film.write(cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4))
             n += 1
@@ -208,6 +208,7 @@ if __name__ == "__main__":
         if nom == "combat":
             q.add_argument("--campagne", default="marsh41play", help="marsh41play : sud-est, sud-ouest, nord-est ; volcano62play : nord-ouest")
             q.add_argument("--faction", default="alliance", help="camp du joueur ; ses ennemis sont ceux de l'autre camp")
+            q.add_argument("--vague", type=int, default=0, help="vague jouée directement, pour une unité absente des premières (1 à 10)")
             q.add_argument("--secondes", type=lambda x: [float(y) for y in x.split(",")], default=[17., 18., 19.])
             q.add_argument("--cadre", type=lambda x: [int(y) for y in x.split(",")], default=[940, 250, 1840, 810], help="x0,y0,x1,y1 dans l'écran de 2560x1600")
     a = p.parse_args()

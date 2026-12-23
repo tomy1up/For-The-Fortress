@@ -94,6 +94,27 @@ Décision du porteur, 22 décembre 2026 : « Oui, on la garde », à la premièr
 - **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 58,81 (personnage d'environ 34 px en jeu), `foot` = (128 ; 208,8), `stride` = 16,222 px de jeu par cycle, `body` = 64, 60, 128, 157. Quatre planches, 5,0 Mo.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (6,5 Mo), conservées dans Git.
 
+## Colosse troll (22 décembre 2026)
+
+Décision du porteur, 22 décembre 2026 : « Oui, on la garde », à la première présentation. Il avait choisi cette unité le même jour (« Le Colosse troll »).
+
+- **Peintures** : les quatre orientations fixes de Codex du 17 décembre (`design/essais/siege_v0326/siege_colosse.png`, commit `99914681`), séparées sans retouche. Masse dans la main droite partout. Le pied gauche en nord-ouest est peint du mauvais côté (relevé par le porteur) ; il ne sert pas, les jambes étant refaites en volume.
+- **Squelette** : modèle de l'orc, bras droit resserré. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 58,96 (personnage d'environ 34 px en jeu), `foot` = (128 ; 209,6), `stride` = 19,877 px de jeu par cycle, `body` = 63, 61, 137, 160. Quatre planches, 6,2 Mo.
+- **Nouveau dans la chaîne** : trait de Codex gardé au lieu d'être retracé, bottes d'armure (bande, clous, bout large), épaulière lointaine attachée au buste.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (8,2 Mo), conservées dans Git. Publiée en v0.336 à sa demande (« Oui, publie »).
+
+## Brise-remparts nain (23 décembre 2026)
+
+Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la deuxième présentation. Il avait choisi cette unité le 22 décembre (« Le Brise-remparts nain »). À la première, il a jugé l'animation « parfaite » hormis trois défauts, corrigés depuis : textures manquantes entre la barbe et le bras, buste sud-ouest vu de face, jambes désaxées sous le buste.
+
+- **Peintures** : les quatre orientations fixes de Codex du 17 décembre (`design/essais/siege_v0326/siege_brise-remparts.png`, commit `abe96da9`). Marteau dans la main droite partout. **Retouches de Claude Code** : bassin sud-ouest tourné vers la gauche, flancs cachés dessinés ; script et peinture d'origine dans `design/unites_3d/enemy.alliance.siegebreaker/references/`.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 62,23 (personnage d'environ 34 px en jeu, marteau compris), `foot` = (128 ; 200,3), `stride` = 17,642 px de jeu par cycle, `body` = 47, 60, 160, 150. Quatre planches, 6,1 Mo.
+- **Nouveau dans la chaîne** : bottes de plusieurs matières, armure rigide, jonctions de traits, morceaux cachés peints à part, recentrage du buste au-dessus des jambes, contrôle de cet axe.
+- **Réserve signalée au porteur** : la tête du marteau garde le même angle à l'écran en sud-est et en sud-ouest, comme dans les peintures.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (5,7 Mo), conservées dans Git. Publiée en v0.337 à sa demande (« Oui, publie »).
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).

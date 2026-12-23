@@ -8,7 +8,7 @@ Fait partie de `run_regression.py`. 120 parties complètes reproductibles (grain
 
 ## Régression visuelle (`prototype/tests/visual_regression.py`)
 
-Hors `run_regression.py`. 251 captures en tout, environ vingt-cinq minutes. Depuis la v0.321, elle se relance d'elle-même sur un bureau Windows caché (`hidden_desktop.py`) : aucune fenêtre du jeu n'apparaît chez le porteur. `--visible` ouvre le jeu sur l'écran de droite (`--screen 1`, pas de fenêtre minimisée).
+Hors `run_regression.py`. 255 captures en tout, environ vingt-cinq minutes. Depuis la v0.321, elle se relance d'elle-même sur un bureau Windows caché (`hidden_desktop.py`) : aucune fenêtre du jeu n'apparaît chez le porteur. `--visible` ouvre le jeu sur l'écran de droite (`--screen 1`, pas de fenêtre minimisée).
 
 ```
 python prototype/tests/visual_regression.py                      # compare tout aux références
@@ -30,7 +30,7 @@ python prototype/tests/visual_regression.py --exe <dossier export>/For_the_Fortr
 | `missions` | Une mission par chapitre (3, 6, 7, 8, 9, 10, 11, 13, 15, 17, 20), deux défenseurs posés, vagues 1, 5 et 10, pour chaque faction | 66 |
 | `affixes` | Éruptions (mission 71, instants 3 à 17 s), tempête de sable (115), éboulement (135) et brume marine (175), à des instants de combat choisis, pour chaque faction | 28 |
 | `armies` | Armée complète (six défenseurs de niveaux 1 à 3, option `--capture-full-army`) face aux vagues 5 et 10 des missions 31, 94 et 195, pour chaque faction | 12 |
-| `attackers` | Depuis la v0.272 : attaquants des chapitres pairs (missions 34, 74, 114, 134 et 174, vague 4, armée complète, en marche puis au combat) et unité héroïque posée (mission 171 en Héroïque), pour chaque faction | 24 |
+| `attackers` | Depuis la v0.272 : attaquants des chapitres pairs (missions 34, 74, 114, 134 et 174, vague 4, armée complète, en marche puis au combat) et unité héroïque posée (mission 171 en Héroïque), pour chaque faction. Depuis le 22 décembre 2026, mission 62, vague 6 : Colosse troll et Brise-remparts nain, qu'aucune autre capture ne montrait | 28 |
 | `effects` | Élimination (une par faction), signal d'élimination des élites et d'une foule (`--capture-kill`, une série par faction), tic de dégâts, malédiction ; gestes à plusieurs temps (`--capture-secondary`, `--capture-shot-number`) : deux ricochets de la Hache en chaîne, deux bras du Lanceur double troll (tir n° 2 = bras haut, tir n° 3 = bras bas), chaîne du Mage de la foudre | 13 |
 
 - **Références** : vignettes 320 × 200 dans `design/essais/captures_reference/` (environ 7 Mo). Deux captures identiques donnent un écart de 0,00 ; les seuils sont donc serrés (moyenne 0,15 ; tuile de 20 × 20 px : 0,8), de façon à voir un projectile ou un effet déplacé. Exception : les traits de vent des Vents contraires (mission 31) suivent l'horloge réelle (tolérance de 2,0). **Graine fixe depuis la v0.272** : toute scène de campagne est capturée avec `--capture-seed=3`. Sans elle, l'Éruption visait un emplacement au hasard (missions 71 et 74) et deux captures du même jeu différaient ; la tolérance élargie de la mission 71 (12 sur une tuile), attribuée jusque-là à la cadence d'images, venait de ce tirage. Elle est retirée : l'écart de la mission 71 est de 0,00. Un écart est toujours confirmé par une seconde capture avant d'être signalé ; le pied de page (numéro de version) est ignoré.

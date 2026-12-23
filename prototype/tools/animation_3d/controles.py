@@ -47,6 +47,22 @@ for v in c.VUES:
     iou = (a & b).sum() / (a | b).sum()
     note(f"{v} pose fixe / peinture", iou, ">= 0.95", iou >= .95, "carte des pièces ou ordre des couches")
 
+    # 1 bis. les pieds tombent sous la jupe, en moyenne sur le cycle (défaut relevé par le porteur sur le Brise-remparts : 57 px)
+    ecarts = []
+    for f in range(1, N + 1, 3):
+        im = image(v, f)[..., 3] > 127
+        y, x = np.nonzero(im)
+        h = y.max() - y.min()
+        x_pied = x[y > y.max() - .10 * h]
+        milieu = []
+        for r in range(int(y.max() - .36 * h), int(y.max() - .26 * h), 4):  # plus longue suite pleine : sans le manche ni le bras écarté
+            q = np.flatnonzero(im[r])
+            q = max(np.split(q, np.flatnonzero(np.diff(q) > 1) + 1), key=len)
+            milieu.append((q[0] + q[-1]) / 2)
+        ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.mean(milieu))
+    axe = abs(np.mean(ecarts))
+    note(f"{v} pieds sous le buste, écart moyen (px du rendu)", axe, "<= 32", axe <= 32, "vues.VUE.decale")
+
     # 2. à-coups des articulations, en degrés par pose (les deux vues d'une paire ont les mêmes jambes)
     G = Marche(c.charge(unite, v), unite, v)
     J = [G.jambe("R", f) for f in range(1, N + 1)]
@@ -62,14 +78,14 @@ for v in c.VUES:
     dx = foulee / EN_JEU / N / 1.25 ** .5
     sens = 1 if c.base(v) == "se" else -1
     sol = lambda n: np.arange(n)[:, None] * [dx, sens * dx / 2]
-    for cote, lettre, k, poses in (("droit", "R", 4, range(6, 15)), ("gauche", "L", 8, range(6 + N // 2, 15 + N // 2))):
+    for cote, lettre, k, poses in (("droit", "R", (4, 13, 14, 15, 16), range(6, 15)), ("gauche", "L", (8, 17, 18, 19, 20), range(6 + N // 2, 15 + N // 2))):
         P = (G.ecran([G.jambe(lettre, f)["A"] for f in poses]) + sol(len(poses))) * EN_JEU
         d = np.hypot(*np.ptp(P, 0))
         note(f"{v} pied {cote}, glissement du modèle (px de jeu)", d, "<= 0.6", d <= .6, "foulée, pente ou pente_cote")
         pos, prec, aires = [np.zeros(2)], None, []
         for f in poses:
             z = np.load(c.dossier(unite, sortie, c.base(v)) / f"jambes_{f:02d}.npz")
-            m = (z["id"] == k).astype(np.uint8)
+            m = np.isin(z["id"], k).astype(np.uint8)
             aires.append(m.sum())
             g = cv.cvtColor(z["im"], cv.COLOR_RGB2GRAY).astype(np.float32) * m + m * 40
             if prec is not None:
@@ -103,15 +119,17 @@ for v in c.VUES:
     h = np.median([np.ptp(np.nonzero((q[..., 3] > 127).any(1))[0]) for q in cases]) * affiche / CASE
     note(f"{v} hauteur en jeu (px)", h, f"{cfg['taille_jeu']} +- 4", abs(h - cfg["taille_jeu"]) <= 4, "display_height ou échelle de la peinture")
 
+TEINTES = cfg["vues"]["se"].get("teintes")  # botte de plusieurs matières : ce sont ses palettes, relevées de face et de dos, qui se comparent
 # 6. teintes : même matière, même couleur dans les quatre vues ; le métal est compté à part de ce qui est coloré (manche d'acier sur un bras nu)
 def matieres(im, carte):
     r = {}
-    for t in ("jupe", "bras", "cuisse", "botte"):
+    for t in ("jupe", "bras") + (() if TEINTES else ("cuisse", "botte")):
         q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3].astype(np.float32)
         gris = 1 - q.min(-1) / np.maximum(q.max(-1), 1) < .2
-        for nom, k in ((t, ~gris), (t + ", métal", gris)):
+        rouge = ~gris & (q[:, 0] > 2 * q[:, 1])
+        for nom, k in ((t, ~gris & ~rouge), (t + ", tissu rouge", rouge), (t + ", métal", gris)):
             if len(q) and k.mean() > .1:
-                r[nom] = np.median(q[k], 0)
+                r[nom] = np.percentile(q[k], 75, 0)  # partie éclairée : la médiane dépend surtout de la part d'ombre visible dans chaque vue
     return r
 
 
@@ -123,6 +141,11 @@ for t in C["se"]:
     T = {v: C[v][t] for v in C if t in C[v]}
     e = max(np.abs(T[v] - T["se"]).max() for v in T)
     note(f"teinte « {t} », plus grand écart avec la vue sud-est", e, "<= 16", e <= 16, f"{ {v: q.astype(int).tolist() for v, q in T.items()} } : régler teintes_dos ou redemander la peinture")
+if TEINTES:
+    P = {v: np.load(c.dossier(unite, v) / "palette.npz") for v in c.VUES if v not in c.BASE}
+    for t in TEINTES:
+        e = np.abs(P["se"][t][10] - P["ne"][t][10]).max()
+        note(f"teinte « {t} » des jambes, écart entre la face et le dos", e, "<= 16", e <= 16, f"{ {v: P[v][t][10].astype(int).tolist() for v in P} } : autres zones dans « teintes »")
 # 7. l'arme ne change jamais de main : dans les quatre cartes, elle touche la même
 for p, main in cfg["attaches"].items():
     k = {}
