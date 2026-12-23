@@ -88,10 +88,21 @@ JONCTION = cfg["trait"].get("jonction")
 SUITE = cfg["trait"].get("suite")
 if PEINT:  # chaque trait va à la pièce qui passe devant ; le contour extérieur, à toutes celles qu'il borde
     noir = al & (clair < 70)
+    boucl = c.entiere(unite, vue, "bouclier") if JONCTION and "bouclier" in presentes else None
+    if boucl is not None:  # bois presque noir : ce qui se voit du bouclier peint en entier est à lui, pas au trait du bras posé devant
+        a_lui = al & (boucl[..., 3] > 127) & (clair > 40) & (np.abs(rgb.astype(int) - boucl[..., :3]).max(-1) < 7)
+        a_lui = c.morpho(a_lui, "open", 3)
+        n, l, st, _ = cv.connectedComponentsWithStats(a_lui.astype(np.uint8))
+        sien = c.pieces(unite, vue)[0] == c.NOMS.index("bouclier") + 1  # sans les éclats de même teinte sur le bras
+        a_lui = np.isin(l, [i for i in range(1, n) if st[i, 4] > 60 and (sien & (l == i)).sum() > .3 * st[i, 4]])
+        noir &= ~a_lui
+        carte = np.where(a_lui, c.NOMS.index("bouclier") + 1, carte)
     loin = {p: c.distance((carte == c.NOMS.index(p) + 1) & ~noir) for p in presentes}
     jambe = [p for p in presentes if p.split(".")[0] in c.JAMBES]
     brut, qui = c.pieces(unite, vue)[0], np.full((H, L), -1)
     brut = np.where(al, c.prolonge(brut, brut > 0), 0)
+    if boucl is not None:
+        brut = np.where(a_lui, c.NOMS.index("bouclier") + 1, brut)
     for i, p in enumerate(presentes):
         qui[brut == c.NOMS.index(p) + 1] = i
     for p in jambe + couches:  # du fond vers l'avant
@@ -117,6 +128,14 @@ GELULES = {"bras": [["bras", 0, .95], ["bras", 1, .78]], "avant": [["avantbras",
 PORTEE = {"buste": 40, "jupe": 40, "membre": 26}  # au-delà, la partie cachée ressortirait de l'autre côté de la voisine
 RIGIDE = {"buste": ("hanches", "colonne", "poitrine"), "jupe": ("hanches", "colonne", "cuisse.L", "cuisse.R")}
 OS2 = {o: (Z["os2d"][i] - tr) / ech for i, o in enumerate(os_)}
+
+
+def coupe(p):
+    """Partie d'une pièce à retirer (vues.VUE.coupe, en px de la peinture) : tissu peint derrière une jambe, qui passerait devant elle."""
+    im = np.zeros((H, L), np.uint8)
+    for q in c.charge(unite)["vues"][vue].get("coupe", {}).get(p, []):  # propre à la vue : ni héritée, ni partagée
+        cv.fillPoly(im, [np.array(q, np.int32)], 1)
+    return (im[:, ::-1] if vue in c.BASE else im) > 0
 
 
 def gelule(p, m):
@@ -239,7 +258,10 @@ for p in couches:
                 dos = .55 * dos + .45 * np.median(rgb[propre], 0)
             C = np.where((m & ~z & (d > 3))[..., None], dos, C)
     peinte = c.entiere(unite, vue, p)
-    if peinte is not None and JONCTION:  # morceau caché peint à part : il s'ajoute sous les voisines, le reste ne change pas
+    if peinte is not None and JONCTION and t in ("arme", "bouclier"):  # objet rigide peint en entier : pris tel quel, y compris derrière une jambe
+        m = peinte[..., 3] > 127
+        C = c.prolonge(peinte[..., :3].astype(np.float32), m)
+    elif peinte is not None and JONCTION:  # morceau caché peint à part : il s'ajoute sous les voisines, le reste ne change pas
         large = (peinte[..., 3] > 127) & devant & ~z
         m = m | large
         large |= (peinte[..., 3] > 127) & z & reste  # bord recoloré : la vraie matière plutôt que celle d'à côté
@@ -250,6 +272,7 @@ for p in couches:
         m = c.flou(z | (large & (devant | z)), 1.3) > .5
         k = np.clip(c.flou(z & (c.profondeur(z) > 3), 1.5), 0, 1)[..., None]
         C = C * k + c.prolonge(peinte[..., :3].astype(np.float32), large) * (1 - k)
+    m = m & ~coupe(p)
     c.ecrire(sortie / f"{p}.png", np.dstack([C, c.flou(m, .7 if PEINT else 1.6) * 255]))
 
     # maillage : une grille de 4 px pour les pièces qui se déforment, un simple rectangle pour les autres

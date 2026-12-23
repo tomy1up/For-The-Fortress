@@ -127,6 +127,18 @@ Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la premièr
 - **Réserves signalées au porteur** : bottes un peu plus larges que sur la peinture, surtout de dos ; acier et bleu plus sombres de dos, comme dans la peinture.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (7,3 Mo), conservées dans Git. Publiée en v0.338 à sa demande (« Oui, publie »).
 
+## Garde royal (23 décembre 2026)
+
+Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la première présentation de la marche. Il avait choisi cette unité le même jour (« Le Garde royal »), puis demandé d'avancer sans Codex, à court de quota : « si tu peux faire sans lui fait, sinon mets de cote dans le document pour lui transmettre les instructions qu'il executera lorsqu'il le pourra ».
+
+- **Peintures** : étude de Codex `design/essais/gardes_v0325/royal.png`, séparée en quatre vues. **Retouches de Claude Code**, faute de quota chez Codex : épée du sud-ouest retournée dans le sens de la marche et poing droit redessiné ; bouclier agrandi de dos (1,22 en nord-est, 1,11 en nord-ouest) et complété ; bracelet doré au poignet droit de dos ; épée du nord-ouest tournée de 26° et peinte en entier. Script et peintures d'origine dans `design/unites_3d/enemy.alliance.guard/references/`. Le porteur a adopté la marche avec ces retouches ; Codex les relira à son retour.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 61,35, `foot` = (128,0 ; 195,1), `stride` = 18,215 px de jeu par cycle, `body` = 58, 51, 133, 155. Quatre planches, 5 Mo.
+- **Nouveau dans la chaîne** : bouclier sanglé à l'avant-bras (`bras_bouclier`), arme et bouclier peints en entier et pris tels quels, tissu retiré derrière une jambe (`coupe`), bois et cuir sombres distingués du trait.
+- **Bouclier** : son inclinaison varie de ±2,3° au plus pendant la marche, mesurée sur les images dans les quatre vues.
+- **Réserve signalée au porteur** : le poing droit du sud-ouest est un peu plus simple que le trait de Codex.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (6,4 Mo), conservées dans Git. Publiée en v0.339 à sa demande (« Oui, publie »).
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).

@@ -1,42 +1,69 @@
 {
   "version": 1,
   "id": "enemy.alliance.guard",
-  "display_height": 41.51758793969849,
+  "display_height": 61.35,
   "foot": [
-    120.66666666666667,
-    291.3333333333333
+    128.0,
+    195.1
   ],
   "facing": "right",
+  "directions": "four",
+  "body": [
+    58,
+    51,
+    133,
+    155
+  ],
   "animations": {
     "walk": {
-      "file": "walk.png",
-      "frames": 24,
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
-        268,
-        324
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 21.5
+      "stride": 18.215
     },
-    "walk_up": {
-      "file": "walk_up.png",
-      "frames": 24,
+    "walk_se": {
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
-        268,
-        324
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 21.5
+      "stride": 18.215
     },
-    "walk_down": {
-      "file": "walk_down.png",
-      "frames": 24,
+    "walk_sw": {
+      "file": "walk_sw.png",
+      "frames": 48,
       "frame_size": [
-        268,
-        324
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 21.5
+      "stride": 18.215
+    },
+    "walk_ne": {
+      "file": "walk_ne.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 18.215
+    },
+    "walk_nw": {
+      "file": "walk_nw.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 18.215
     }
   }
 }

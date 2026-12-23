@@ -55,6 +55,11 @@ for v in c.VUES:
         h = y.max() - y.min()
         x_pied = x[y > y.max() - .10 * h]
         milieu = []
+        if "bouclier" in K["couches"]:  # il prolonge la jupe d'un côté : la jupe seule, lue sur l'image d'identité
+            ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
+            x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
+            ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean())
+            continue
         for r in range(int(y.max() - .36 * h), int(y.max() - .26 * h), 4):  # plus longue suite pleine : sans le manche ni le bras écarté
             q = np.flatnonzero(im[r])
             q = max(np.split(q, np.flatnonzero(np.diff(q) > 1) + 1), key=len)
@@ -194,7 +199,14 @@ for p, main in () if cfg.get("deux_mains") else cfg["attaches"].items():
         num, _ = c.carte_vers_pieces(c.lire(c.source(unite, f"pieces_{v}.png")))
         if (num == c.NOMS.index(p) + 1).any():
             pres = c.dilate(num == c.NOMS.index(p) + 1, 15)
-            k[v] = max(("main.R", "main.L"), key=lambda m: (pres & (num == c.NOMS.index(m) + 1)).sum())
+            if (num == c.NOMS.index(main) + 1).any():
+                k[v] = max(("main.R", "main.L"), key=lambda m: (pres & (num == c.NOMS.index(m) + 1)).sum())
+            else:  # main cachée, derrière un bouclier par exemple : la plus proche d'après le squelette (noms échangés dans les vues retournées)
+                Z, K = np.load(c.dossier(unite) / f"pose_{v}.npz"), np.load(c.dossier(unite, v) / "pieces.npz")
+                y, x = np.nonzero((num[:, ::-1] if v in c.BASE else num) == c.NOMS.index(p) + 1)
+                loin = {m: np.hypot(*((Z["os2d"][list(Z["os"]).index(m)].mean(0) - K["tr"]) / K["ech"] - (x.mean(), y.mean()))) for m in ("main.R", "main.L")}
+                m = min(loin, key=loin.get)
+                k[v] = c.autre(m) if v in c.BASE else m
     if k:
         faux = [v for v in k if k[v] != main]
         note(f"« {p} » tenue par {main} dans les quatre vues, vues fautives", len(faux), "0", not faux and len(k) == len(c.VUES), f"mains trouvées : {k}")

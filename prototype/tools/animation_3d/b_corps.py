@@ -162,12 +162,13 @@ def place(f):
                 if p in PI:
                     XY[p] = porte(PI[p]["xy"], *t)
         tient = "arme" in PI and ATT["arme"] == m
-        long = lambda o: 1. if tient else float(np.clip(np.linalg.norm(E[o][1] - E[o][0]) / max(np.linalg.norm(S2[o][1] - S2[o][0]), 1), .9, 1.08))
-        A1 = etire(ecart(b), ang(*S2[b]), long(b))
+        sangle = cfg["bras_bouclier"] if "bouclier" in PI and ATT["bouclier"] == m else None  # avant-bras, main et bouclier d'un seul bloc
+        long = lambda o: 1. if tient or sangle else float(np.clip(np.linalg.norm(E[o][1] - E[o][0]) / max(np.linalg.norm(S2[o][1] - S2[o][0]), 1), .9, 1.08))
+        A1 = etire(ecart(b) * (sangle["bras"] if sangle else 1.), ang(*S2[b]), long(b))
         coude = porte(S2[b][1:2], A1, S2[b][0], epaule)[0]
-        A2 = etire(ecart(a, .3 if tient else .6), ang(*S2[a]), long(a))
+        A2 = rot(sangle["incline"] * ecart(b)) if sangle else etire(ecart(a, .3 if tient else .6), ang(*S2[a]), long(a))
         poignet = porte(S2[a][1:2], A2, S2[a][0], coude)[0]
-        A3 = rot(borne(norme(axe - ang(*PRISE)), .25)) if tient else rot(.5 * ecart(a) + .5 * ecart(m))
+        A3 = rot(borne(norme(axe - ang(*PRISE)), .25)) if tient else A2 if sangle else rot(.5 * ecart(a) + .5 * ecart(m))
         for p, A, de, vers in () if DEUX else ((b, A1, S2[b][0], epaule), ("avant." + s, A2, S2[a][0], coude), (m, A3, S2[a][1], poignet)):
             if p in PI:
                 XY[p] = porte(PI[p]["xy"], A, de, vers)

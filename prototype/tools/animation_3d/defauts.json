@@ -30,6 +30,7 @@
     "bassin": [0, 0, -0.06]
   },
   "attaches": {"arme": "main.R", "bouclier": "main.L"},
+  "bras_bouclier": {"bras": 0.5, "incline": 0.12},
   "jupe_suit": 0.6,
   "armure": false,
   "matieres": {"cuisse": "cuisse", "revers": "botte", "tige": "botte", "pied": "botte"},
