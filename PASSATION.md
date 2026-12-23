@@ -36,9 +36,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - Une nouvelle planche d'unité s'importe avec `mipmaps/generate=true` dans son `.import` ; Godot écrit `false` par défaut (détecté par `test_visuals_v331.gd`).
 - Après une fusion d'images, réimporter avec Godot `--headless --path prototype --import`.
 
-## État au 22 décembre 2026 — Codex
+## État au 23 décembre 2026 — Codex
 
-v0.335 intégrée dans art/codex par b1c215e2. Avis sur la planche et les cinq vidéos du Fantassin humain déposé dans ECHANGES_CODEX_VERS_CLAUDE.md. Aucune retouche demandée. Marche 1 278 contrôles, bibliothèque 675 après réimport, aucun échec. En attente de la prochaine commande.
+v0.337 intégrée par 560d3f10. Capitaine humain, six PNG livrés sur art/codex. Axes, bras visibles, orientation, échelle et transparence contrôlés. Repères et parties reconstruites dans ECHANGES_CODEX_VERS_CLAUDE.md. Contrôles de la version existante après import, marche 1 278 et bibliothèque 1 071 sans échec. La carte, la pose fixe et le contrôle de la prise à deux mains en mouvement restent à Claude Code. Aucun envoi à Tripo.
 
 ### Historique des lots antérieurs à la décision 3D
 

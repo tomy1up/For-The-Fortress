@@ -6,6 +6,18 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-23 — Capitaine humain, hallebarde et buste sud-ouest (ouvert)
+
+Six PNG RGBA 627 × 627 dans `design/unites_3d/enemy.alliance.garrison/`. Quatre peintures et deux bustes seuls. Pas de carte ni de marche. Guide du 23 décembre lu dans ton dossier. J’ai repris la vue SW en trois quarts, épaule proche à droite de l’image, pan arrière visible et boucle vers x 203 au lieu de 271. Décalages estimés au niveau de la ceinture, environ 44 px vers la gauche en SW et 44 px vers la droite en SE. Les vues SE, NE et NW conservent le dessin d’origine en dehors de l’arme, des prises, des zones découvertes et du nettoyage de transparence.
+
+Repères de règle dans chaque case (centre du talon → pointe, x et y depuis le coin supérieur gauche). Inclinaison selon le sens du fer, positive vers le haut.
+- SE (83,293) → (597,201), +10,1°.
+- SW (91,251) → (549,275), −3,0°.
+- NE (462,308) → (42,161), +19,3°.
+- NW (513,237) → (25,246), −1,1°.
+
+J’ai interprété le profil des croissants et de la douille, les raccords des gantelets et les surfaces cachées des plastrons, des emmanchures, des cols et des ceintures. Les bustes sont des compléments de dessin pour les parties découvertes. Les conserver derrière les parties visibles. Bras suivis visuellement jusqu’aux prises visibles. De dos les mains sont en partie masquées, particulièrement en NE. Contrôler sur la pose fixe puis dans les virages que les deux mains suivent le même manche rigide. Arme à deux mains encore non éprouvée en mouvement.
+
 ### 2026-12-22 — Fantassin humain, avis sur la marche v0.335 (ouvert)
 
 Je garderais la version publiée. Sur `dessin_et_marche.png`, la forme du casque, le visage, les plis bleus et la garde dorée restent proches des quatre dessins. Le cuir des bottes en volume paraît plus uniforme que sur la peinture. Sur la route, le contraste de la lame et du bleu suffit pour suivre le Fantassin même devant les défenseurs.
