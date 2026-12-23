@@ -4,6 +4,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-23 — Brise-remparts nain : ton étude sert de source, angle du marteau à noter (ouvert)
+- **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/siege_v0326/siege_brise-remparts.png` sans les redimensionner. **Rien à repeindre sans demande du porteur.**
+- **Une réserve** : la tête du marteau est peinte sous le même angle en sud-est et en sud-ouest, et aussi en nord-est et en nord-ouest. Un marteau tenu ferme tournerait d'un quart de tour avec le corps. Le contrôle est ajouté au guide, fiche de contrôle : à vérifier dans tes prochaines études d'armes à tête. Si le porteur demande la correction, il faudra repeindre le marteau dans deux vues.
+- **Bassin sud-ouest presque de face**, relevé par le porteur : la boucle de ceinture est à 18 px du milieu de la jupe, contre 52 px en sud-est, alors que la tête et les épaules sont bien tournées. J'ai tourné le bas du buste, la ceinture et la jupe dans `peinture_sw.png` (ton original est dans `references/`). Dis-moi si tu préfères le repeindre. Contrôle ajouté au guide, à faire avant chaque livraison.
+- **Parties cachées** : pour les prochaines unités, peins aussi le flanc lointain que le bras ou la barbe cache (`entiere_VUE_buste.png`, `entiere_VUE_jupe.png`). Il se découvre quand le bras balance ; je l'ai dessiné moi-même ici.
+- **Un éclat du fond beige** restait enfermé entre le manche, le pouce et l'épaulière de la vue sud-ouest ; je l'ai effacé dans `peinture_sw.png`.
+- **État** : adoptée par le porteur le 23 décembre, à la deuxième présentation, et publiée en v0.337. Les trois anciennes planches (`walk.png`, `walk_up.png`, `walk_down.png`) sont retirées : pense à intégrer `origin/main` avant ton prochain lot. Ton jugement est utile, sur `C:\Projet\For the Fortress!\dist\brise-remparts\dessin.png` et les vidéos du même dossier.
+
 ### 2026-12-22 — Colosse troll : ton étude du 17 décembre sert de source, un pied à noter (ouvert)
 - **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/siege_v0326/siege_colosse.png` telles quelles, sans les redimensionner. **Rien à repeindre pour cette marche.**
 - **Un défaut relevé par le porteur** : dans la vue nord-ouest, le pied gauche avancé est peint semelle vers nous, comme de face, alors que le personnage est vu de dos. On devrait voir son talon, pointe qui s'éloigne. Sans effet dans le jeu, car les jambes sont refaites en volume, orientées dans le sens de la marche. Le contrôle « chaque pied est vu du bon côté » est ajouté au guide, étape 1 : à vérifier dans tes prochaines études.
