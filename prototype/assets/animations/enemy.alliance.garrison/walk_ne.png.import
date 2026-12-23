@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://35bpgplgk6hr"
-path="res://.godot/imported/walk.png-9bba9a68ac60bf1a3f04223829f2c998.ctex"
+uid="uid://cy5407ahialdj"
+path="res://.godot/imported/walk_ne.png-b909198d79a32f33b4b07c4ef97ccd6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/enemy.alliance.garrison/walk.png"
-dest_files=["res://.godot/imported/walk.png-9bba9a68ac60bf1a3f04223829f2c998.ctex"]
+source_file="res://assets/animations/enemy.alliance.garrison/walk_ne.png"
+dest_files=["res://.godot/imported/walk_ne.png-b909198d79a32f33b4b07c4ef97ccd6a.ctex"]
 
 [params]
 

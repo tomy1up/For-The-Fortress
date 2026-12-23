@@ -30,6 +30,7 @@ S2 = dict(zip(K["os"], K["os2d"]))
 M0 = dict(zip(K["os"], K["mats"]))
 PRISE = K["prise"]
 ATT = cfg["attaches"]
+DEUX = cfg.get("deux_mains")  # arme tenue à deux mains : {"retard": poses, "ampl": part de la rotation du buste}
 MA = Marche(cfg, unite, vue)
 BRUT, EGAL = rebond(unite, vue)
 
@@ -112,10 +113,22 @@ def angle_cuisse(s, f):
     return ang(*MA.ecran([j["H"], j["K"]]))
 
 
+def tenue(f):
+    """Arme tenue à deux mains : arme et mains sont un seul objet rigide, porté par la poitrine avec un léger retard. Rend sa rotation à l'écran,
+    son centre dans la peinture et ce centre à la pose f ; les bras suivent, de l'épaule au poignet."""
+    sc.frame_set((f - 1 - DEUX.get("retard", 0)) % N + 1)
+    bpy.context.view_layer.update()
+    porteur = np.array(arm.matrix_world @ pb["poitrine"].matrix) @ np.linalg.inv(M0["poitrine"])
+    mains = [M0["main." + s] @ [0, .45 * pb["main." + s].length, 0, 1] for s in "RL"]
+    a, b = ecran(mains), ecran([porteur @ p for p in mains])
+    return rot(norme(ang(*b) - ang(*a)) * DEUX.get("ampl", 1.)), a.mean(0), b.mean(0)
+
+
 MOY = {s: np.mean([angle_cuisse(s, f) for f in range(1, N + 1, 2)]) for s in "LR"}
 
 
 def place(f):
+    W = tenue(f) if DEUX else None
     sc.frame_set(f)
     bpy.context.view_layer.update()
     mw = arm.matrix_world
@@ -140,6 +153,14 @@ def place(f):
             d = np.linalg.norm(X - S2[b][0], axis=1)
             pres = d < d.min() + 25
             epaule = libre * epaule + (1 - libre) * (S2[b][0] + (XY["buste"] - X)[pres].mean(0))
+        if DEUX:
+            poignet = porte(S2[a][1:2], *W)[0]
+            v0, v = S2[a][1] - S2[b][0], poignet - epaule
+            A = rot(norme(math.atan2(v[1], v[0]) - math.atan2(v0[1], v0[0])))
+            coude = epaule + np.linalg.norm(v) / np.linalg.norm(v0) * A @ (S2[a][0] - S2[b][0])
+            for p, t in ((b, (A, S2[b][0], epaule)), ("avant." + s, (A, S2[a][0], coude)), (m, W), ("arme", W)):
+                if p in PI:
+                    XY[p] = porte(PI[p]["xy"], *t)
         tient = "arme" in PI and ATT["arme"] == m
         long = lambda o: 1. if tient else float(np.clip(np.linalg.norm(E[o][1] - E[o][0]) / max(np.linalg.norm(S2[o][1] - S2[o][0]), 1), .9, 1.08))
         A1 = etire(ecart(b), ang(*S2[b]), long(b))
@@ -147,11 +168,11 @@ def place(f):
         A2 = etire(ecart(a, .3 if tient else .6), ang(*S2[a]), long(a))
         poignet = porte(S2[a][1:2], A2, S2[a][0], coude)[0]
         A3 = rot(borne(norme(axe - ang(*PRISE)), .25)) if tient else rot(.5 * ecart(a) + .5 * ecart(m))
-        for p, A, de, vers in ((b, A1, S2[b][0], epaule), ("avant." + s, A2, S2[a][0], coude), (m, A3, S2[a][1], poignet)):
+        for p, A, de, vers in () if DEUX else ((b, A1, S2[b][0], epaule), ("avant." + s, A2, S2[a][0], coude), (m, A3, S2[a][1], poignet)):
             if p in PI:
                 XY[p] = porte(PI[p]["xy"], A, de, vers)
         for p, tenu in ATT.items():
-            if p in PI and tenu == m:
+            if p in PI and tenu == m and not DEUX:
                 XY[p] = porte(PI[p]["xy"], A3, S2[a][1], poignet)
         o = "cuisse." + s
         TC[s] = (rot(borne(angle_cuisse(s, f) - MOY[s], .5)), S2[o][0], E[o][0])

@@ -41,6 +41,7 @@ func verify_body_hover() -> void:
 	verify_body_of_unit("enemy.alliance.infantry",1,"Fantassin")
 	verify_body_of_unit("enemy.horde.colossus",0,"Colosse")
 	verify_body_of_unit("enemy.alliance.siegebreaker",1,"Brise-remparts")
+	verify_body_of_unit("enemy.alliance.garrison",1,"Capitaine humain")
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
 func verify_body_of_unit(id: String, faction: int, label: String) -> void:
@@ -438,9 +439,10 @@ func verify_warning_rendering() -> void:
 	var broken: Dictionary = captain.duplicate(true)
 	broken.animations.erase("walk_nw")
 	check(Library.validation_error(broken,"enemy.horde.garrison") != "","Capitaine orc : une vue diagonale manquante est refusée")
-	var stray: Dictionary = Library.spec_for("enemy.alliance.garrison").duplicate(true)
-	stray.animations["walk_ne"] = stray.animations.walk
-	check(Library.validation_error(stray,"enemy.alliance.garrison") != "","Une vue diagonale sans directions = four est refusée")
+	var stray: Dictionary = variant_sample() # exemple fictif : les vraies unités passent une à une à quatre vues
+	check(Library.validation_error(stray,stray.id) == "","Témoin : l'exemple sans vue diagonale est valide")
+	stray.animations["walk_ne"] = stray.animations.walk.duplicate(true)
+	check(Library.validation_error(stray,stray.id) != "","Une vue diagonale sans directions = four est refusée")
 	var phases: Array = []
 	for direction in expected:
 		phases.append(Library.frame_index(captain.animations[expected[direction]],Library.phase(captain.animations[expected[direction]],30.0,0.0,0.0)))

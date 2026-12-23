@@ -85,6 +85,7 @@ for p in presentes:
 couches = [p for p in vu["couches"] if p in presentes]
 PEINT = cfg["trait"].get("peint")
 JONCTION = cfg["trait"].get("jonction")
+SUITE = cfg["trait"].get("suite")
 if PEINT:  # chaque trait va à la pièce qui passe devant ; le contour extérieur, à toutes celles qu'il borde
     noir = al & (clair < 70)
     loin = {p: c.distance((carte == c.NOMS.index(p) + 1) & ~noir) for p in presentes}
@@ -94,7 +95,7 @@ if PEINT:  # chaque trait va à la pièce qui passe devant ; le contour extérie
     for i, p in enumerate(presentes):
         qui[brut == c.NOMS.index(p) + 1] = i
     for p in jambe + couches:  # du fond vers l'avant
-        qui[noir & (loin[p] <= PEINT + 1)] = presentes.index(p)
+        qui[noir & (loin[p] <= (cfg["trait"]["interieur"] + .5 if SUITE else PEINT + 1))] = presentes.index(p)
     ourlet = np.minimum.reduce([loin[p] for p in couches])
     haut = np.stack([loin[p] for p in couches]).argmin(0)
     pointe = noir & np.isin(qui, [presentes.index(p) for p in jambe]) & (ourlet <= 1.35 * PEINT) & (bord > PEINT + 2)  # pointe de tissu posée sur une jambe
@@ -197,6 +198,10 @@ for p in couches:
         if JONCTION:  # ce trait gardé continue sous la voisine : pas de filet de couleur entre les deux ; au-delà d'un membre, il n'y a que de l'ombre
             ombre = c.prolonge(garde & z, z) if t in GELULES else c.dilate(garde & (bord > PEINT + 3), 9)
             C = np.where((m & ~z & ombre)[..., None], np.minimum(C, 14), C)
+        if SUITE:  # les traits de la pièce continuent jusque sous la voisine, au lieu de s'arrêter avant son contour
+            bande = z & c.dilate(a_elle, 7) & (bord > PEINT + 1)
+            C = np.where(((bande | (m & ~z)) & (d <= SUITE))[..., None], c.flou(c.prolonge(rgb, z & ~bande), .8), C)
+            C = np.where((~m)[..., None], c.prolonge(C.astype(np.float32), m), C)  # hors de la pièce, la teinte de son bord : pas de filet de couleur le long du trait
     elif t in ("tete", "arme", "bouclier"):  # pièces rigides, jamais recouvertes par ce qui les déplace
         m = z.copy()
         if p == "arme" and manche.any():  # le manche continue sous la main, sans mordre sur ce que la peinture montre à côté
@@ -318,6 +323,9 @@ if teintes:
     zones = np.load(trav / f"zones_{vue}.npy")
     zones = zones[:, ::-1] if vue in c.BASE else zones
     for t, numeros in teintes.items():
+        if isinstance(numeros[0], list):  # teintes données, du sombre au clair : matière trop sombre pour avoir sa zone (semelle)
+            pal[t] = np.stack([np.interp(np.linspace(0, 1, 14), np.linspace(0, 1, len(numeros)), k) for k in np.transpose(numeros)], -1).astype(np.float32)
+            continue
         q = rgb[cv.erode(np.isin(zones, numeros).astype(np.uint8), np.ones((3, 3))) > 0].astype(np.float32)
         q = q[np.argsort(q @ [.3, .59, .11])]
         n = len(q)

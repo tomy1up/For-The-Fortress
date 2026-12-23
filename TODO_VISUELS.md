@@ -8,6 +8,8 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 ## À faire
 
+- [x] **Capitaine humain — sud-ouest à repeindre, hallebarde à redresser** — livré par Codex le 23 décembre (`ac232cc7`) — `enemy.alliance.garrison`, choisi par le porteur le 23 décembre pour la marche en 3D. Arme cassée de 17 à 19° à la main gauche de face, de 7° de dos ; buste sud-ouest vu de face. Fichiers, angles et repères : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée du 23 décembre.
+
 - [ ] [Fluidité des unités](design/Visuels_Fluidite_unites_v0326.md) — contrôler les gestes du Vétéran et du Pillard, puis les autres poses tenues. Distinguer une anticipation volontaire d’un manque de dessins intermédiaires.
 
 - [ ] Guerrier orc — redessiner le pas et les virages image par image. Essais articulés écartés. [Seize dessins et lecture lente](design/Visuels_Guerrier_dessins_v0326.md), poses 6 à 9 reprises. Deux extensions ajoutées. Appuis plats repris sur 18 poses. Poussées contrôlées sur sol défilant. [Foulées à vitesse égale](design/essais/infanterie_v0326/Guerrier_cadence.mp4). Comparaison [30 et 60 dessins](design/essais/infanterie_v0326/Guerrier_60.mp4). Nouvel [essai de raccords](design/essais/infanterie_v0326/Guerrier_raccords.mp4). Conserver le [modèle à 60 dessins](design/essais/infanterie_v0326/Guerrier_reference.mp4). [Marche isométrique à 30 poses](design/essais/guerrier_iso/Marche30.mp4) en attente d’avis. Ancienne étude — quatre [raccords retravaillés](design/essais/infanterie_v0326/Guerrier_liaisons.mp4) en dessins entiers, à revoir en 32–33. Vérifier les appuis avant contrôle sur route.

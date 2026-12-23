@@ -115,6 +115,18 @@ Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la deuxièm
 - **Réserve signalée au porteur** : la tête du marteau garde le même angle à l'écran en sud-est et en sud-ouest, comme dans les peintures.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (5,7 Mo), conservées dans Git. Publiée en v0.337 à sa demande (« Oui, publie »).
 
+## Capitaine humain (23 décembre 2026)
+
+Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la première présentation de la marche. Il avait choisi cette unité le même jour (« Le Capitaine humain ») et relevé un défaut sur la peinture avant toute animation : « attention la hache est tordue ».
+
+- **Peintures** : livraison de Codex `ac232cc7` (branche `art/codex`), sud-ouest repeint en trois quarts et hallebarde droite dans les quatre vues. **Finitions de Claude Code** : plastron sous le manche, contours manquants, bague du fer, restes bleus autour du pouce, or et bleu du sud-ouest accordés au sud-est ; script et peintures d'origine dans `design/unites_3d/enemy.alliance.garrison/references/`.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 63,3 (personnage d'environ 34 px en jeu), `foot` = (128,0 ; 210,0), `stride` = 20,006 px de jeu par cycle, `body` = 42, 71, 169, 149. Quatre planches, 5 Mo.
+- **Nouveau dans la chaîne** : arme à deux mains rigide (`deux_mains`) et sa mesure sur les images, traits prolongés sous les pièces de devant (`trait.suite`).
+- **Rigidité** : dans les deux vues de face, l'écart entre les mains varie de 0,2 px au plus et l'angle avec le manche de 0,16° au plus sur les 48 poses. De dos, une main ou les deux sont cachées : contrôle à l'œil seulement.
+- **Réserves signalées au porteur** : bottes un peu plus larges que sur la peinture, surtout de dos ; acier et bleu plus sombres de dos, comme dans la peinture.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (7,3 Mo), conservées dans Git. Publiée en v0.338 à sa demande (« Oui, publie »).
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).
