@@ -44,6 +44,7 @@ def numeros():
         for coul, e in (((0, 0, 0), 4), ((255, 255, 90), 1)):
             cv.putText(im, str(n), (2 * x - 5 * len(str(n)), 2 * y + 6), cv.FONT_HERSHEY_SIMPLEX, .5, coul, e, cv.LINE_AA)
     c.ecrire(trav / f"zones_{vue}.png", im)
+    np.save(trav / f"zones_{vue}.npy", z.astype(np.int16))
     return z, coeur
 
 

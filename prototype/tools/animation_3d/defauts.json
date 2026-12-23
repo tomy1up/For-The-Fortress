@@ -31,6 +31,7 @@
   },
   "attaches": {"arme": "main.R", "bouclier": "main.L"},
   "jupe_suit": 0.6,
+  "armure": false,
   "matieres": {"cuisse": "cuisse", "revers": "botte", "tige": "botte", "pied": "botte"},
   "teintes_dos": null,
   "vues": {
@@ -122,6 +123,8 @@
       "plis": 1,
       "bande": null,
       "clous": null,
+      "coque": null,
+      "metal": null,
       "eclat": {},
       "semelle": 0,
       "r_pied": [0.70, 0.72],

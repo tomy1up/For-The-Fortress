@@ -1,42 +1,69 @@
 {
   "version": 1,
   "id": "enemy.alliance.siegebreaker",
-  "display_height": 42.473186119873816,
+  "display_height": 62.23,
   "foot": [
-    116.0,
-    229.33333333333334
+    128.0,
+    200.3
   ],
   "facing": "right",
+  "directions": "four",
+  "body": [
+    47,
+    60,
+    160,
+    150
+  ],
   "animations": {
     "walk": {
-      "file": "walk.png",
-      "frames": 24,
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
         256,
-        264
+        256
       ],
       "mode": "distance",
-      "stride": 19.5
+      "stride": 17.642
     },
-    "walk_up": {
-      "file": "walk_up.png",
-      "frames": 24,
+    "walk_se": {
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
         256,
-        264
+        256
       ],
       "mode": "distance",
-      "stride": 19.5
+      "stride": 17.642
     },
-    "walk_down": {
-      "file": "walk_down.png",
-      "frames": 24,
+    "walk_sw": {
+      "file": "walk_sw.png",
+      "frames": 48,
       "frame_size": [
         256,
-        264
+        256
       ],
       "mode": "distance",
-      "stride": 19.5
+      "stride": 17.642
+    },
+    "walk_ne": {
+      "file": "walk_ne.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 17.642
+    },
+    "walk_nw": {
+      "file": "walk_nw.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 17.642
     }
   }
 }

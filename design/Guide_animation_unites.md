@@ -111,6 +111,10 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] Même hauteur de personnage et semelles sur la même ligne dans les quatre vues (orc : 493 px, à 1 px près).
 - [ ] Mêmes teintes par matière que la vue sud-est ; même façon de peindre les ombres, sans facettes dans une vue et dégradés dans une autre.
 - [ ] Arme, sangles, boucles et accessoires du même côté du corps dans les quatre vues ; rien ne disparaît sans raison d'une vue à l'autre.
+- [ ] **La tête de l'arme tourne avec le corps** : une arme à deux faces (marteau, hache) ne présente pas la même face à l'écran quand le personnage change de direction (Brise-remparts : même face en sud-est et en sud-ouest). À signaler ; ce n'est pas un changement de main.
+- [ ] **Le bassin est tourné comme la tête, du même angle dans les deux vues de face.** Mesurer sur la peinture l'écart entre la boucle de ceinture et le milieu de la jupe : il doit être le même en sud-est et en sud-ouest, de signe opposé (Brise-remparts : 52 px contre 18, relevé par le porteur). Même contrôle de dos avec le pan arrière.
+- [ ] **Les pieds tombent sous le buste**, en moyenne sur le cycle, dans chaque vue. Viser moins de 10 px d'écart, sur la case de 1024 px, entre le milieu des pieds et celui de la jupe ; se règle avec `vues.VUE.decale`. `controles.py` alerte au-delà de 32 px, le plus grand écart d'une unité adoptée (Colosse, nord-ouest, 31 px).
+- [ ] **Aucun jour dans le corps, dans les 48 poses de chaque vue** : le décor ne se voit jamais entre la barbe, le flanc et le bras. Regarder surtout les poses où le bras lointain s'écarte le plus.
 - [ ] Chaque bras se suit de l'épaule au poing : épaule ronde qui sort du torse, emmanchure, biceps, coude, brassard, poignet, main.
 - [ ] **Chaque pied est vu du bon côté** : de dos, le pied avancé montre son talon et sa pointe s'éloigne ; la semelle ne se voit que sur le pied arrière, talon levé. De face, c'est l'inverse. Un pied faux ne passe pas dans le jeu, car les jambes sont refaites en volume, mais il se signale au porteur et à Codex (Colosse, nord-ouest).
 - [ ] La carte des pièces couvre exactement la silhouette, en aplats, avec les seules couleurs du tableau.
@@ -172,7 +176,7 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 
 | Unité | Image | À prévoir, d'après un simple coup d'œil |
 | --- | --- | --- |
-| Brise-remparts nain | `design/essais/siege_v0326/` | Une arme dans une main, pas de cape : le cas du Fantassin et du Colosse. Barbe et cornes avec la tête |
+| Brise-remparts nain | `design/essais/siege_v0326/` | Fait le 23 décembre, squelette de l'orc. Barbe avec la tête, épaulières au buste pour le bras lointain |
 | Garde royal, Garde noir | `design/essais/gardes_v0325/` | Bouclier : prévu par l'outil, jamais éprouvé |
 | Éclaireurs elfe et gobelin | `design/essais/eclaireurs_v0326/` | Deux armes, une par main ; course penchée ; cape courte de l'elfe |
 | Capitaine humain | `design/essais/gardes_v0325/` | Arme à deux mains |
@@ -259,7 +263,9 @@ Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une secon
 - **Avant-bras presque caché derrière le poing** : ne pas en faire une pièce. Un croissant de quelques pixels se salit en marchant ; le donner à `main`.
 - Si tout le corps est décalé par rapport au squelette, régler `vues.VUE.place.tr`. Repère : la jupe et la boucle de ceinture, pas la tête, que chaque peinture incline un peu autrement.
 - Si une partie cachée ressort mal pendant la marche (épaule sous la tête, par exemple), fournir la pièce peinte en entier : `entiere_VUE_PIECE.png`, par exemple `entiere_sw_bras.R.png`, mêmes dimensions que la peinture, le reste transparent. La chaîne montre alors cette peinture au lieu d'un remplissage.
-- **Trait peint gardé** : `"trait": {"peint": 8.4}` garde le contour de Codex au lieu de l'effacer et de le retracer. À utiliser dès qu'une unité a des pointes, des piquants ou du tissu en dents : retracé, un angle vif devient rond. La valeur est l'épaisseur du trait dans la peinture (8,4 px chez l'orc, le Fantassin et le Colosse). L'orc et le Fantassin gardent l'ancien réglage, validé.
+- **Trait peint gardé** : `"trait": {"peint": 8.4}` garde le contour de Codex au lieu de l'effacer et de le retracer. À utiliser dès qu'une unité a des pointes, des piquants ou du tissu en dents : retracé, un angle vif devient rond. La valeur est l'épaisseur du trait dans la peinture (8,4 px chez l'orc, le Fantassin et le Colosse). L'orc et le Fantassin gardent l'ancien réglage, validé. **Mesurer le trait, ne pas recopier la valeur** : celui du Brise-remparts est plus fin (7 px).
+- **Jonctions** : `"trait": {"jonction": 4}` garde aussi le trait propre à la pièce de derrière quand le noir entre deux pièces est épais. À mettre pour toute nouvelle unité au trait peint gardé.
+- **Armure de plaques** : `"armure": true` rend le buste et la jupe presque rigides. Sans lui, un liseré droit ondule quand le buste tourne. À mettre pour une unité en plates ; pas pour un torse nu ou du tissu.
 - `fixe/VUE/image_01.png` doit redonner le haut du corps de la peinture. **Point d'arrêt : si ce n'est pas le cas, ne pas animer.**
 
 ### Étape 7 : régler la marche sur huit poses
@@ -271,14 +277,16 @@ Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une secon
 | Jambes trop courtes ou trop longues, orc accroupi | `jambes.commun.hanche_u`, `cuisse`, `tibia` |
 | Jambes trop fines ou trop épaisses | `epais` |
 | Pieds trop serrés ou trop écartés | `voie`, `hanches` |
-| Jambe arrière toujours cachée | `cap` plus petit (marche plus de profil) |
+| Jambe arrière toujours cachée | `cap` plus petit (marche plus de profil), **dans `jambes.se` et `jambes.ne`** : `defauts.json` le fixe pour chaque vue, un `cap` posé dans `jambes.commun` reste sans effet |
 | Jambes décalées sous le corps | `jambes.VUE.x0`, `y0` |
 | Pas trop grand ou trop petit | `recul_px` (longueur), `avant` (part devant le corps) |
 | Pas traînant ou trop levé | `leve` |
 | Genou qui claque | `pli_doux`, `lissage` |
 | Pas de botte à revers | `revers: null` ; matière de la tige dans `matieres.tige` |
 | Botte d'armure (Colosse) | `bande` à la cheville, `clous`, `r_tige`, `r_pied` (largeur et hauteur du pied), `veines` et `reflet` du métal, `fondu` 0,5 pour un dégradé sans paliers, `eclat` par partie, `plis` 0 |
-| Jambes trop sombres ou trop claires | `lumiere_matiere` |
+| Botte de plusieurs matières (Brise-remparts) | `coque` découpe le pied en semelle, liseré, talon et coque d'orteils ; `matieres` donne la teinte de chaque partie ; `vues.se.teintes` et `vues.ne.teintes` relèvent ces teintes dans les zones numérotées (`{"or": [17, 24]}`) ; `metal` dit lesquelles brillent |
+| Personnage court sur pattes (Brise-remparts) | Garder `place.tr` sur la ceinture pour que les épaules tombent juste, puis baisser `hanche_u`, `cuisse`, `tibia`, `recul_px`, et remonter le sol avec `jambes.VUE.y0` |
+| Jambes trop sombres ou trop claires | `lumiere_matiere`, par matière |
 | Épaule qui se décroche du buste en marchant | `vues.VUE.epaule`, par exemple `{"bras.L": 0}` |
 | Corps trop raide ou trop agité | `marche.ampl` (`buste`, `bras.L`, `bras.R`, `tete`, `roulis`) |
 | Pièce devant au lieu de derrière | ordre de `vues.VUE.couches`, du fond vers l'avant |
@@ -340,6 +348,7 @@ Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valide
 | Contrôle | Seuil | Orc |
 | --- | --- | --- |
 | Pose fixe et peinture, surface commune du haut du corps | au moins 0,95 | 0,97 |
+| Pieds sous le buste, écart moyen sur le cycle | au plus 32 px du rendu, viser 10 | 2 à 22 px |
 | Genou, plus grand écart entre deux poses | au plus 11° | 10,2° de face, 5,5° de dos |
 | Genou, pli maximal | au plus 100° | 72° |
 | Pied, plus grand écart entre deux poses | au plus 7° | 6,2° |
@@ -378,6 +387,16 @@ Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valide
 | Contour de la jupe deux fois trop épais, avec un filet de couleur | La cuisse cachée dessous dessinait aussi son contour | Contour des jambes dessiné seulement là où elles se voient (trait peint) | Réglé |
 | Traits en pointillés, jour ou bavure entre deux pièces | Avec le trait peint, des pixels sombres restaient à la pièce de derrière, et rien ne se trouvait sous le trait de devant | Le trait va à la pièce de devant ; celle de derrière continue dessous, avec sa propre teinte (Colosse) | Réglé |
 | **Pied peint du mauvais côté** : semelle vers nous sur un personnage de dos | Erreur de la peinture (Colosse, nord-ouest, pied gauche), trouvée par le porteur et non par l'agent | Sans effet dans le jeu : les jambes sont refaites en volume. Vérifier chaque pied à la livraison et le signaler | À surveiller |
+| Filet de couleur le long d'un trait noir, là où deux pièces se touchent | Le noir épais d'une jonction contient deux traits, un par pièce ; celui de la pièce de derrière était recoloré | `trait.jonction` : ce trait est gardé, et prolongé un peu sous la voisine (Brise-remparts). Le Colosse garde l'ancien réglage, validé | Réglé |
+| Liserés d'armure et traits droits qui ondulent quand le buste tourne (Brise-remparts) | Le relief et les poids du modèle, arrondi, déforment des plaques qui devraient rester rigides | `armure: true` : relief et poids très adoucis. Compléter par une amplitude plus faible (`marche.ampl.buste` 0,52, `bras.L` 0,36, `bras.R` 0,18) | Réglé |
+| Trou entre le bras et le flanc quand le bras s'écarte | La partie cachée du buste s'arrêtait trop près du bras | Avec `jonction`, le buste se prolonge jusqu'à 40 px sous les bras | Réglé |
+| Le décor se voit entre la barbe et le bras lointain, sur une vingtaine de poses (Brise-remparts, relevé par le porteur) | La peinture ne montre pas ce flanc, caché au repos ; la partie cachée calculée s'arrêtait sous la barbe | Peindre le morceau caché : `entiere_VUE_buste.png` et `entiere_VUE_jupe.png` (même taille que la peinture, transparents ailleurs). Avec `jonction`, ils s'ajoutent sous les pièces voisines. L'avant-bras lointain passe alors devant le buste dans `couches`. Exemple : `design/unites_3d/enemy.alliance.siegebreaker/references/retouches.py` | Réglé |
+| Buste vu de face alors que le personnage marche de côté (Brise-remparts, sud-ouest, relevé par le porteur) | Bassin peint presque de face ; tête et épaules, elles, étaient tournées | Rotation du bas du buste, de la ceinture et de la jupe dans la peinture (`references/retouches.py`), peinture de Codex gardée dans `references/`. À vérifier à la livraison pour l'éviter | Réglé, adopté par le porteur |
+| Jambes désaxées par rapport au buste (relevé par le porteur) | `place` cale les épaules sur le squelette, pas la jupe sur les jambes : 57 px d'écart en sud-ouest, sans qu'aucun contrôle ne le signale | `vues.VUE.decale` déplace tout le haut du corps au-dessus des jambes, dans le repère de travail (vues de gauche retournées) | Réglé |
+| Ergots noirs, crochet ou petite boule au bord d'une pièce qui s'écarte (Brise-remparts) | La partie cachée passait sous le contour extérieur de la voisine et en ressortait ; un angle rentrant noir partait avec la mauvaise pièce | Avec `jonction`, rien ne se prolonge sous un contour extérieur, et le noir loin de la matière d'une pièce ne lui appartient pas | Réglé |
+| Tache brune au bord de la tête du marteau | La partie cachée de l'arme prenait partout la couleur du manche | Avec `jonction`, le bois ne se prolonge que depuis le manche | Réglé |
+| Bout de bras qui part avec la barbe | Acier trop sombre pour recevoir un numéro, rattaché à la pièce voisine | Regarder `carte_VUE.png` autour des ombres ; poser un point dans la bonne pièce (`points`) | À surveiller |
+| Éclat beige entre le manche et l'épaulière | Reste du fond de la planche de Codex, enfermé entre deux pièces | Effacé dans `peinture_VUE.png` ; regarder les petites zones numérotées isolées | À surveiller |
 | Contour et traits d'épaisseur variable | Traits de la peinture tournés et réduits avec les pièces | Traits effacés puis retracés à 7,5 et 6 px | Réglé |
 | Taches de peau sur les bottes | Carte des pièces qui déborde sur la matière voisine | Teintes étrangères écartées de la palette ; corriger la carte | Réglé, à surveiller |
 | Éclat sombre sur le manche | Zone du manche qui mord sur la lame | Refaire cette zone de la carte | À surveiller |
@@ -427,7 +446,7 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | Genou qui claque | Pli brutal à la reprise d'appui (18,6° par pose) | Pli lissé sur le cycle | Réglé, contrôlé |
 | Personnage accroupi | Hanche trop basse ou jambes trop longues | `hanche_u`, `cuisse`, `tibia` | À surveiller |
 | Cuisse visible à côté de la ceinture | Jambe dessinée plus haut que la jupe | Masque au-dessus et à côté du tissu | Réglé |
-| Personnage massif qui semble marcher sur un seul pied | Marche vue trop de face : la jambe arrière disparaît derrière la jambe d'appui | `jambes.commun.cap` de 40 à 29 et `voie` élargie (Colosse) | Réglé |
+| Personnage massif qui semble marcher sur un seul pied | Marche vue trop de face : la jambe arrière disparaît derrière la jambe d'appui | `cap` plus petit **dans `jambes.se` et `jambes.ne`** (24 et −26 pour le Brise-remparts) et `voie` modérée : trop large, elle ramène les pieds l'un derrière l'autre. Pour le Colosse, seule la `voie` a joué : son `cap` de 29, posé dans `commun`, n'avait aucun effet | Réglé |
 | Bord de jupe qui se replie | Tissu qui suit trop la cuisse | `jupe_suit` 0,6, amorti sous la ceinture | Réglé |
 | Texture qui grouille sur les jambes | Grain calculé à l'écran | Grain attaché à la surface | Réglé |
 
@@ -506,13 +525,14 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | --- | --- | --- | --- | --- |
 | Guerrier orc `enemy.horde.warrior` | 22 décembre 2026, v0.334 | Carrure, calage, lumière du dos, teintes du dos, place et bras de la vue sud-ouest | Une vingtaine, dont trois rendus, une paire de jambes et sept bras droits refusés (section 8) | Tout le registre ci-dessus |
 | Fantassin humain `enemy.alliance.infantry` | 22 décembre 2026, v0.335, adopté par le porteur (« Oui, on la garde ») | Épaules resserrées, bras de l'épée orientés dans les quatre vues, même échelle partout, épaules attachées au buste | Un seul : adopté à la première présentation | Éclats de carte, avant-bras en croissant, échelle différente par vue, teinte de deux matières. Moins d'une heure, sans commande à Codex ni Tripo |
-| Colosse troll `enemy.horde.colossus` | 22 décembre 2026, adopté par le porteur (« Oui, on la garde ») | Trait peint gardé, bottes d'armure, marche plus de profil, épaulières lointaines au buste | Un pied mal peint, relevé par le porteur avant l'animation ; marche adoptée à la première présentation | Pointes arrondies, traits partagés entre pièces, épaulière lointaine, jambe arrière cachée, pied peint du mauvais côté. Sans commande à Codex ni Tripo |
+| Colosse troll `enemy.horde.colossus` | 22 décembre 2026, adopté par le porteur (« Oui, on la garde ») | Trait peint gardé, bottes d'armure, pieds plus écartés, épaulières lointaines au buste | Un pied mal peint, relevé par le porteur avant l'animation ; marche adoptée à la première présentation | Pointes arrondies, traits partagés entre pièces, épaulière lointaine, jambe arrière cachée, pied peint du mauvais côté. Sans commande à Codex ni Tripo |
+| Brise-remparts nain `enemy.alliance.siegebreaker` | 23 décembre 2026, adopté par le porteur (« Oui, on la garde ») | Trait peint de 7 px avec jonctions, armure rigide, bottes de quatre matières, jambes courtes, balancement réduit | Un seul retour, adopté à la deuxième présentation : flanc manquant sous le bras, bassin sud-ouest peint de face, jambes désaxées | Les trois défauts relevés, liserés qui ondulent, ergots aux jonctions, trou au flanc, couleur du manche sur la tête du marteau, marteau peint sous le même angle dans deux vues. Sans commande à Codex ni Tripo |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 
 ## 10. Ce qui n'est pas encore éprouvé
 
-- **Une morphologie éloignée de l'orc.** Le Fantassin et le Colosse ont pris le squelette de l'orc, mais ils sont trapus comme lui. Un personnage grand et fin, un bouclier, une cape ou deux armes révéleront sans doute d'autres problèmes.
+- **Une morphologie éloignée de l'orc.** Le Fantassin, le Colosse et le Brise-remparts ont pris le squelette de l'orc, mais ils sont trapus comme lui. Un personnage grand et fin, un bouclier, une cape ou deux armes révéleront sans doute d'autres problèmes.
 - **La vue nord-ouest de l'orc** reste composée par Claude Code. Le porteur n'y a rien signalé.
 - **Attaque, mort, coup reçu, repos.** Les pièces et le squelette existent, mais aucune de ces animations n'a été faite ainsi.
 - **Allures différentes** (éclaireur pressé, colosse lourd). La marche source est unique ; `marche.ampl`, `recul_px` et `leve` la modulent. Une course demanderait sans doute une autre source.

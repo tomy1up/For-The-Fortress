@@ -40,6 +40,7 @@ func verify_body_hover() -> void:
 	verify_body_of_unit(id,0,"orc")
 	verify_body_of_unit("enemy.alliance.infantry",1,"Fantassin")
 	verify_body_of_unit("enemy.horde.colossus",0,"Colosse")
+	verify_body_of_unit("enemy.alliance.siegebreaker",1,"Brise-remparts")
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
 func verify_body_of_unit(id: String, faction: int, label: String) -> void:

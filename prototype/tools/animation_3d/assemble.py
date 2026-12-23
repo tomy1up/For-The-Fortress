@@ -76,6 +76,9 @@ def une(a):
     ide = c.lire(dossier / f"id_{num}.png")
     m = ide[..., 3] > 127
     d = np.where(m, np.round(ide[..., 0] / 15.).astype(int), 0)
+    dx = cfg["vues"][dossier.name].get("decale", 0)
+    if dx and not fixe:  # buste recentré au-dessus des jambes, dans le repère de travail
+        im, d, m = decale(im, 0, dx), decale(d, 0, dx), decale(m, 0, dx)
     if not fixe:  # jambes derrière tout le reste ; ombre portée de la jupe, ou du bas du buste s'il n'y a pas de jupe
         J = np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
         ji, jc = J["id"].astype(int), J["im"].astype(np.float32)

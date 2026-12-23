@@ -84,6 +84,7 @@ for p in presentes:
     zone[p] = np.isin(l, [i for i in range(1, n) if st[i, 4] > 120]) & dedans
 couches = [p for p in vu["couches"] if p in presentes]
 PEINT = cfg["trait"].get("peint")
+JONCTION = cfg["trait"].get("jonction")
 if PEINT:  # chaque trait va à la pièce qui passe devant ; le contour extérieur, à toutes celles qu'il borde
     noir = al & (clair < 70)
     loin = {p: c.distance((carte == c.NOMS.index(p) + 1) & ~noir) for p in presentes}
@@ -102,6 +103,8 @@ if PEINT:  # chaque trait va à la pièce qui passe devant ; le contour extérie
     qui[tissu & noir & (ourlet > 2) & (bord > 1) & ~c.morpho(tissu | ~al, "open", 9)] = presentes.index(jambe[0]) if jambe else -1
     for i, p in enumerate(presentes):
         m = al & ((qui == i) | (noir & (bord <= PEINT + 1) & (loin[p] <= PEINT + 1)))
+        if JONCTION and p != "jupe":  # noir d'un angle rentrant, loin de la matière de la pièce : il partirait en ergot avec elle
+            m &= ~(noir & (loin[p] > PEINT + 2) & (bord <= 2 * PEINT))
         n, l, st, _ = cv.connectedComponentsWithStats(m.astype(np.uint8))
         zone[p] = np.isin(l, [k for k in range(1, n) if st[k, 4] > 40])
 manquent = [p for p in presentes if p not in couches and p.split(".")[0] not in c.JAMBES]
@@ -151,8 +154,8 @@ for p in couches:
         else:
             plus = enveloppe(z) & devant & (d <= PORTEE[t])
             if t == "buste":
-                plus |= devant & (d <= 26) & zone.get("tete", np.zeros_like(al))
-                plus &= ~((d > 12) & membres)
+                plus |= devant & (d <= (14 if JONCTION else 26)) & zone.get("tete", np.zeros_like(al))
+                plus &= ~((d > (40 if JONCTION else 12)) & membres)
         if t not in ("arme", "bouclier"):
             if t in GELULES:  # bord caché lisse : il ressort quand le membre s'écarte de sa voisine
                 plus |= devant & (d <= 14) & enveloppe(z)
@@ -163,25 +166,37 @@ for p in couches:
         cache = plus | (devant & (d <= 8))  # toujours un peu sous la voisine : aucun jour entre deux pièces
         if t == "arme":
             cache |= devant & (d <= 14) & (bord > 1.8 * PEINT)
+        if JONCTION:  # rien sous le contour extérieur d'une voisine : la partie cachée en ressortirait en ergot ; un membre, seulement sous la tête
+            cache &= (bord > PEINT + 1) | (t in GELULES and ~zone.get("tete", np.zeros_like(al)))
         m = z | cache
         autres = np.any([zone[q] & ~noir for q in zone if q != p] or [np.zeros_like(al)], 0)
         m &= ~(noir & c.dilate(autres, 41) & ~c.morpho(m, "open", 15))  # coins du contour d'une voisine
         n, l, st, _ = cv.connectedComponentsWithStats((~m).astype(np.uint8))
         m |= np.isin(l, [i for i in range(1, n) if st[i, 4] < 150])
+        if JONCTION:  # filet de trait plus fin que le contour, seul au bord de la pièce
+            m &= ~noir | c.morpho(m, "open", 7)
         # le trait d'une voisine placée devant part avec elle : dessous, la teinte de la pièce continue
         a_elle = devant & noir
         reste = z & c.dilate(a_elle, 9) & (~noir | (bord > PEINT + 1))  # bord du trait resté de ce côté
+        if JONCTION:  # noir assez large pour être le trait de cette pièce, à côté de celui de la voisine : gardé
+            garde = c.dilate(c.morpho(z & noir, "open", JONCTION), 5)
+            reste &= ~garde
         sain = z & ~noir & ~reste
         sain = sain if sain.sum() > 60 else z & ~noir
         plein = c.prolonge(rgb, sain & manche if p == "arme" and (sain & manche).any() else sain)
+        if JONCTION and p == "arme":  # le bois du manche ne se prolonge que depuis le manche, pas depuis la tête de l'arme
+            plein = np.where(c.prolonge(manche, sain)[..., None], plein, c.prolonge(rgb, sain))
         C = np.where((z & ~reste)[..., None], rgb, c.flou(plein, 1.5))
         if t == "tete":  # bas du casque ou du menton, à l'ombre du col
             propre = z & ~c.dilate(noir, 5)
-            C = np.where((m & (~z | reste))[..., None], .62 * c.flou(c.prolonge(rgb, propre), 9), C)
+            C = np.where((m & (~z | reste))[..., None], (.3 if JONCTION else .62) * c.flou(c.prolonge(rgb, propre), 9), C)
         if t not in ("tete", "arme", "bouclier"):  # partie cachée : teinte de la pièce, sans trait
             propre = z & ~c.dilate(noir, 5)
             propre = propre if propre.sum() > 80 else sain
             C = np.where((m & ~z)[..., None], c.flou(c.prolonge(rgb, propre), 2), C)  # épaulière, manche et peau continuent chacune sous la voisine
+        if JONCTION:  # ce trait gardé continue sous la voisine : pas de filet de couleur entre les deux ; au-delà d'un membre, il n'y a que de l'ombre
+            ombre = c.prolonge(garde & z, z) if t in GELULES else c.dilate(garde & (bord > PEINT + 3), 9)
+            C = np.where((m & ~z & ombre)[..., None], np.minimum(C, 14), C)
     elif t in ("tete", "arme", "bouclier"):  # pièces rigides, jamais recouvertes par ce qui les déplace
         m = z.copy()
         if p == "arme" and manche.any():  # le manche continue sous la main, sans mordre sur ce que la peinture montre à côté
@@ -219,7 +234,13 @@ for p in couches:
                 dos = .55 * dos + .45 * np.median(rgb[propre], 0)
             C = np.where((m & ~z & (d > 3))[..., None], dos, C)
     peinte = c.entiere(unite, vue, p)
-    if peinte is not None:  # ce qui se voit vient de la peinture, ce qui est caché vient de la pièce entière
+    if peinte is not None and JONCTION:  # morceau caché peint à part : il s'ajoute sous les voisines, le reste ne change pas
+        large = (peinte[..., 3] > 127) & devant & ~z
+        m = m | large
+        large |= (peinte[..., 3] > 127) & z & reste  # bord recoloré : la vraie matière plutôt que celle d'à côté
+        C = np.where(large[..., None], peinte[..., :3].astype(np.float32), C)
+        C = np.where((~m & c.dilate(large, 9))[..., None], 10., C)  # hors de la pièce, du noir : la teinte voisine bavait sur le trait
+    elif peinte is not None:  # ce qui se voit vient de la peinture, ce qui est caché vient de la pièce entière
         large = peinte[..., 3] > 127
         m = c.flou(z | (large & (devant | z)), 1.3) > .5
         k = np.clip(c.flou(z & (c.profondeur(z) > 3), 1.5), 0, 1)[..., None]
@@ -271,6 +292,8 @@ for p in couches:
         grand = lambda a: cv.warpAffine(a, np.float32([[B, 0, B / 2], [0, B, B / 2]]), (L, H), flags=cv.INTER_LINEAR, borderMode=cv.BORDER_REPLICATE)
         r = np.clip(c.profondeur(m) / 16., 0, 1)
         f = grand((av + ar) / 2) - np.maximum(grand((ar - av) / 2), .15) * np.sqrt(1 - (1 - r) ** 2)
+        if cfg["armure"]:  # plaques rigides : relief et poids très doux, sans arrondi au bord ; sinon les liserés ondulent quand le buste tourne
+            f, w = grand(c.flou(av, 8)), np.stack([c.flou(a, 8) for a in np.moveaxis(w, -1, 0)], -1)
         ex = lambda a: a[y.clip(0, H - 1), x.clip(0, L - 1)]
         wv = np.stack([ex(grand(w[..., j])) for j in range(len(ro))], -1)
         out.update({p + "|f": ex(f), p + "|w": wv / wv.sum(-1, keepdims=True), p + "|k": np.array(RIGIDE[t])})
@@ -290,6 +313,15 @@ for t in c.JAMBES:
     q = q[np.argsort(q @ [.3, .59, .11])]
     n = len(q)
     pal[t] = np.array([np.median(q[max(0, int(n * k) - n // 40):int(n * k) + n // 40 + 1], 0) for k in np.linspace(.03, .985, 14)], np.float32)
+teintes = vu.get("teintes")  # botte de plusieurs matières : teintes relevées dans les zones numérotées de cellules.py
+if teintes:
+    zones = np.load(trav / f"zones_{vue}.npy")
+    zones = zones[:, ::-1] if vue in c.BASE else zones
+    for t, numeros in teintes.items():
+        q = rgb[cv.erode(np.isin(zones, numeros).astype(np.uint8), np.ones((3, 3))) > 0].astype(np.float32)
+        q = q[np.argsort(q @ [.3, .59, .11])]
+        n = len(q)
+        pal[t] = np.array([np.median(q[max(0, int(n * k) - n // 40):int(n * k) + n // 40 + 1], 0) for k in np.linspace(.03, .985, 14)], np.float32)
 np.savez(trav / vue / "palette.npz", **pal)
 
 # contrôle : squelette de la pose fixe posé sur la peinture
