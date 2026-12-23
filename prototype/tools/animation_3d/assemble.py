@@ -58,7 +58,8 @@ def trait_peint(im, d, couches, trait, jambes):
         if ici.any():
             k = np.where(ici, np.maximum(k, np.clip(trait["interieur"] / 2 + .5 - c.distance(haut & (rang < i)), 0, 1)), k)
     a = im[..., 3:] / 255
-    rgb = im[..., :3] / np.maximum(a, 1e-3) * (1 - k[..., None]) + ENCRE * k[..., None]
+    couleur = im[..., :3] if trait.get("suite") else im[..., :3] / np.maximum(a, 1e-3)  # le rendu n'est pas prémultiplié : la division éclaircit le bord des pièces ; gardée pour les unités déjà adoptées
+    rgb = couleur * (1 - k[..., None]) + ENCRE * k[..., None]
     if jambes is None:
         return np.dstack([np.where(a > 0, rgb, ENCRE), a * 255])
     b = jambes[..., 3:] / 255

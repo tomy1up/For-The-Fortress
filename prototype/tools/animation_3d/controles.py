@@ -127,7 +127,8 @@ def matieres(im, carte):
         q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3].astype(np.float32)
         gris = 1 - q.min(-1) / np.maximum(q.max(-1), 1) < .2
         rouge = ~gris & (q[:, 0] > 2 * q[:, 1])
-        for nom, k in ((t, ~gris & ~rouge), (t + ", tissu rouge", rouge), (t + ", métal", gris)):
+        bleu = ~gris & (q[:, 2] > 1.5 * q[:, 0])
+        for nom, k in ((t, ~gris & ~rouge & ~bleu), (t + ", tissu rouge", rouge), (t + ", tissu bleu", bleu), (t + ", métal", gris)):
             if len(q) and k.mean() > .1:
                 r[nom] = np.percentile(q[k], 75, 0)  # partie éclairée : la médiane dépend surtout de la part d'ombre visible dans chaque vue
     return r
@@ -147,7 +148,47 @@ if TEINTES:
         e = np.abs(P["se"][t][10] - P["ne"][t][10]).max()
         note(f"teinte « {t} » des jambes, écart entre la face et le dos", e, "<= 16", e <= 16, f"{ {v: P[v][t][10].astype(int).tolist() for v in P} } : autres zones dans « teintes »")
 # 7. l'arme ne change jamais de main : dans les quatre cartes, elle touche la même
-for p, main in cfg["attaches"].items():
+def fer(num):
+    """Arme à deux mains : milieu et direction de l'arme, du talon vers le fer (le côté large)."""
+    m = num == c.NOMS.index("arme") + 1
+    y, x = np.nonzero(m)
+    p = np.stack([x, y], -1).astype(float)
+    u = np.linalg.svd(p - p.mean(0), full_matrices=False)[2][0]
+    t = (p - p.mean(0)) @ u
+    return (p.mean(0), u) if (t > 0).sum() * np.abs(t[t < 0]).max() > (t < 0).sum() * t.max() else (p.mean(0), -u)
+
+
+if cfg.get("deux_mains"):
+    for v in c.VUES:
+        num, _ = c.carte_vers_pieces(c.lire(c.source(unite, f"pieces_{v}.png")))
+        m0, u = fer(num)
+        rang = {}
+        for s in "RL":
+            for t in ("main", "avant", "bras"):  # de dos, le corps cache souvent la main : à défaut, le bras de ce côté
+                y, x = np.nonzero(num == c.NOMS.index(f"{t}.{s}") + 1)
+                if len(x) > 100:
+                    rang[s] = float((np.array([x.mean(), y.mean()]) - m0) @ u)
+                    break
+        note(f"{v} arme à deux mains, main gauche plus près du fer que la main droite (px)", rang["L"] - rang["R"], "> 40", rang["L"] - rang["R"] > 40, f"mains échangées : {rang}")
+        # le manche reste rigide : sur les images, l'écart entre les mains et leur angle avec l'arme ne changent pas pendant le cycle
+        P = []
+        for f in range(1, N + 1):
+            ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
+            d = np.where(ide[..., 3] > 127, np.round(ide[..., 0] / 15.).astype(int), 0)
+            q = {}
+            for n in ("main.L", "main.R", "arme"):
+                y, x = np.nonzero(d == c.NOMS.index(n) + 1)
+                if len(x) > 300:
+                    q[n] = np.stack([x, y], -1).astype(float)
+            P.append(q)
+        if all("main.L" in q and "main.R" in q for q in P):
+            e = np.array([q["main.L"].mean(0) - q["main.R"].mean(0) for q in P])
+            l, a = np.hypot(*e.T), np.degrees(np.arctan2(e[:, 1], e[:, 0]))
+            axe_ = np.degrees([math.atan(w[1] / w[0]) for w in (np.linalg.svd(q["arme"] - q["arme"].mean(0), full_matrices=False)[2][0] for q in P)])
+            a = np.degrees(np.arctan(np.tan(np.radians(a)))) - axe_
+            note(f"{v} écart entre les deux mains, variation sur le cycle (px du rendu)", np.ptp(l), "<= 2", np.ptp(l) <= 2, "les mains glissent sur le manche")
+            note(f"{v} mains et manche, variation d'angle sur le cycle (°)", np.ptp(a), "<= 1", np.ptp(a) <= 1, "le manche plie entre les mains")
+for p, main in () if cfg.get("deux_mains") else cfg["attaches"].items():
     k = {}
     for v in c.VUES:
         num, _ = c.carte_vers_pieces(c.lire(c.source(unite, f"pieces_{v}.png")))

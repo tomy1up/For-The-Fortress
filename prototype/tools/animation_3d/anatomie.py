@@ -27,6 +27,8 @@ def controle(unite):
     for v in c.VUES:
         cfg = c.charge(unite, v)
         vu, tient = cfg["vues"][v], {m: p for p, m in cfg["attaches"].items()}
+        if cfg.get("deux_mains"):
+            tient = {"main.R": "arme", "main.L": "arme"}
         rang = {p: i for i, p in enumerate(vu["couches"])}
         carte, _ = c.pieces(unite, v)
         la = {p: carte == c.NOMS.index(p) + 1 for p in c.NOMS if (carte == c.NOMS.index(p) + 1).any()}
