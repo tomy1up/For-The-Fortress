@@ -12,6 +12,7 @@ import commun as c
 unite, vue = sys.argv[1:3]
 cv = c.cv()
 trav = c.dossier(unite)
+cfg = c.charge(unite)
 src = c.lire(c.source(unite, f"peinture_{vue}.png"))
 al = src[..., 3] > 127
 fond = np.where(al[..., None], src[..., :3], c.FOND).astype(np.uint8)
@@ -31,7 +32,7 @@ def quadrille(im, points):
 
 def numeros():
     """Zones de couleur entourées de noir, de la plus grande à la plus petite : numéro par pixel, et point le plus au large de chacune."""
-    _, lb, st, _ = cv.connectedComponentsWithStats((al & (fond.max(-1) > 58)).astype(np.uint8), connectivity=4)
+    _, lb, st, _ = cv.connectedComponentsWithStats((al & (c.clarte(fond, cfg) > 58)).astype(np.uint8), connectivity=4)
     ordre = [i for i in np.argsort(-st[1:, 4], kind="stable") + 1 if st[i, 4] >= 14]
     z, coeur = np.zeros(al.shape, np.int32), {}
     for n, i in enumerate(ordre, 1):
@@ -49,7 +50,7 @@ def numeros():
 
 
 zone, coeur = numeros()
-reglages = c.charge(unite)["vues"][vue]
+reglages = cfg["vues"][vue]
 points, attribuees = reglages.get("points", {}), reglages.get("zones", {})
 c.ecrire(trav / f"grille_{vue}.png", quadrille(fond, [q for v in points.values() for q in v]))
 if not points and not attribuees:
@@ -71,7 +72,7 @@ clair = c.flou(fond.max(-1), 1.)
 relief = cv.cvtColor((255 - clair).clip(0, 255).astype(np.uint8), cv.COLOR_GRAY2BGR)
 lab = cv.cvtColor(fond, cv.COLOR_RGB2LAB)
 eau = cv.watershed(cv.addWeighted(lab, .75, relief, .25, 0), germes.copy())
-sur = (eau > 0) & (eau <= len(noms)) & (fond.max(-1) > 62)
+sur = (eau > 0) & (eau <= len(noms)) & (c.clarte(fond, cfg) > 62)
 num = np.where(al, c.prolonge(np.where(sur, eau, 0), sur), 0)  # les traits vont à la pièce la plus proche
 bon = np.zeros_like(al)  # un éclat sans point posé dedans n'est pas à cette pièce : il va à sa voisine
 for i, p in enumerate(noms):

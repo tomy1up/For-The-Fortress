@@ -44,6 +44,9 @@ for v in c.VUES:
     M = np.float32([[float(K["ech"]), 0, K["tr"][0]], [0, float(K["ech"]), K["tr"][1]]])
     a = cv.warpAffine(haut.astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
     b = c.lire(c.dossier(unite, "fixe", v) / "image_01.png")[..., 3] > 127
+    if any(p in c.DERRIERE for p in cfg["vues"][v]["couches"]):  # la cape continue derrière les jambes, absentes ici : cet endroit ne se compare pas
+        jambes = cv.warpAffine((al & ~haut).astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
+        a, b = a & ~jambes, b & ~jambes
     iou = (a & b).sum() / (a | b).sum()
     note(f"{v} pose fixe / peinture", iou, ">= 0.95", iou >= .95, "carte des pièces ou ordre des couches")
 
@@ -58,7 +61,7 @@ for v in c.VUES:
         if "bouclier" in K["couches"]:  # il prolonge la jupe d'un côté : la jupe seule, lue sur l'image d'identité
             ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
             x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
-            ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean())
+            ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean() - (cfg["vues"][v].get("decale") or 0))  # l'image d'identité précède le recentrage
             continue
         for r in range(int(y.max() - .36 * h), int(y.max() - .26 * h), 4):  # plus longue suite pleine : sans le manche ni le bras écarté
             q = np.flatnonzero(im[r])
@@ -129,11 +132,15 @@ TEINTES = cfg["vues"]["se"].get("teintes")  # botte de plusieurs matières : ce 
 def matieres(im, carte):
     r = {}
     for t in ("jupe", "bras") + (() if TEINTES else ("cuisse", "botte")):
-        q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3].astype(np.float32)
+        q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (c.clarte(im[..., :3], cfg) > 78)][:, :3].astype(np.float32)
         gris = 1 - q.min(-1) / np.maximum(q.max(-1), 1) < .2
         rouge = ~gris & (q[:, 0] > 2 * q[:, 1])
         bleu = ~gris & (q[:, 2] > 1.5 * q[:, 0])
-        for nom, k in ((t, ~gris & ~rouge & ~bleu), (t + ", tissu rouge", rouge), (t + ", tissu bleu", bleu), (t + ", métal", gris)):
+        metal = ((t + ", métal", gris),)
+        if cfg["trait"].get("clarte"):  # armure de deux gris, plaque sombre et rebord clair : leur part change d'une vue à l'autre, pas leur teinte
+            coupe = cv.threshold(q[gris].max(-1).astype(np.uint8), 0, 255, cv.THRESH_OTSU)[0] if gris.any() else 0  # propre à chaque vue : une valeur fixe cacherait une vue plus claire
+            metal = ((t + ", métal sombre", gris & (q.max(-1) <= coupe)), (t + ", métal clair", gris & (q.max(-1) > coupe)))
+        for nom, k in ((t, ~gris & ~rouge & ~bleu), (t + ", tissu rouge", rouge), (t + ", tissu bleu", bleu), *metal):
             if len(q) and k.mean() > .1:
                 r[nom] = np.percentile(q[k], 75, 0)  # partie éclairée : la médiane dépend surtout de la part d'ombre visible dans chaque vue
     return r

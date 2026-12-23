@@ -80,6 +80,10 @@ def une(a):
     dx = cfg["vues"][dossier.name].get("decale", 0)
     if dx and not fixe:  # buste recentré au-dessus des jambes, dans le repère de travail
         im, d, m = decale(im, 0, dx), decale(d, 0, dx), decale(m, 0, dx)
+    fond, cape = None, np.isin(d, [c.NOMS.index(p) + 1 for p in c.DERRIERE])
+    if cape.any() and not fixe:  # la cape passe derrière les jambes : retirée ici, remise à la fin sous l'ensemble
+        fond = trait_peint(im.copy(), d.copy(), cfg["vues"][dossier.name]["couches"], trait, None)
+        im[cape, 3], d[cape], m = 0, 0, m & ~cape
     if not fixe:  # jambes derrière tout le reste ; ombre portée de la jupe, ou du bas du buste s'il n'y a pas de jupe
         J = np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
         ji, jc = J["id"].astype(int), J["im"].astype(np.float32)
@@ -135,6 +139,10 @@ def une(a):
         vue = c.morpho(m & ~((haut_d > 0) & (haut_im[..., 3] > 127)), "open", 7)
         out[..., 3] *= c.distance(vue) <= trait["contour"] + 1
         out = trait_peint(haut_im, haut_d, cfg["vues"][dossier.name]["couches"], trait, out)
+    if fond is not None:
+        a, b = out[..., 3:] / 255, fond[..., 3:] / 255
+        o = a + b * (1 - a)
+        out = np.dstack([np.where(o > 0, (out[..., :3] * a + fond[..., :3] * b * (1 - a)) / np.maximum(o, 1e-3), ENCRE), o * 255])
     c.ecrire(dossier / f"image_{num}.png", out)
 
 

@@ -138,7 +138,7 @@ def place(f):
     axe = ang(*ecran([[*g, 1], [*(g + arme.matrix_world.to_3x3().normalized().col[2]), 1]]))
     ecart = lambda o, lim=.6: borne(norme(ang(*E[o]) - ang(*S2[o])), lim)
     XY, TC = {}, {}
-    for t in ("buste", "jupe"):  # tronc : relief et poids du modèle
+    for t in ("buste", "jupe", "cape"):  # tronc : relief et poids du modèle
         if t in PI:
             P0, w = relief(t), K[t + "|w"]
             XY[t] = ecran(sum(w[:, i:i + 1] * (P0 @ (np.array(mw @ pb[o].matrix) @ np.linalg.inv(M0[o])).T) for i, o in enumerate(K[t + "|k"])))
@@ -188,6 +188,11 @@ def place(f):
             d = porte(X, *TC[s]) - XY["jupe"]
             pousse = 1 / (1 + np.exp(-d[:, 0] * sens / 10))
             XY["jupe"] = XY["jupe"] + (bas * ss(sens * trav_, .12, .8) * (.12 + (cfg["jupe_suit"] - .12) * pousse))[:, None] * d
+    if "cape" in PI:  # elle pend aux épaules : l'ourlet balance avec un temps de retard sur le haut
+        X, (large, bat) = PI["cape"]["xy"], cfg["cape_balance"]
+        t = np.clip((X[:, 1] - X[:, 1].min()) / np.ptp(X[:, 1]), 0, 1)
+        ph = 2 * math.pi * (f - 1) / N
+        XY["cape"] = XY["cape"] + np.stack([t ** 2 * (large * np.sin(ph - 1.6 * t) + bat * np.sin(2 * ph - 2.4 * t + X[:, 0] / 60)), t ** 2 * .5 * bat * np.cos(2 * ph - 2.4 * t)], -1)
     return {p: XY[p] + np.array([0., EGAL[f - 1] - BRUT[f - 1]]) for p in XY}  # même rebond sur les deux pas
 
 

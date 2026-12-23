@@ -20,7 +20,7 @@ src = c.peinture(unite, vue)
 rgb = src[..., :3]
 al = src[..., 3] > 127
 H, L = al.shape
-clair = rgb.max(-1)
+clair = c.clarte(rgb, cfg)
 carte, manche = c.pieces(unite, vue)
 carte = np.where(al, c.prolonge(carte, carte > 0), 0)  # chaque pixel peint appartient à la pièce la plus proche
 presentes = [p for p in c.NOMS if (carte == c.NOMS.index(p) + 1).sum() > 100]
@@ -83,6 +83,7 @@ for p in presentes:
     n, l, st, _ = cv.connectedComponentsWithStats(m)
     zone[p] = np.isin(l, [i for i in range(1, n) if st[i, 4] > 120]) & dedans
 couches = [p for p in vu["couches"] if p in presentes]
+fond_, devant_ = [p for p in couches if p in c.DERRIERE], [p for p in couches if p not in c.DERRIERE]  # de part et d'autre des jambes
 PEINT = cfg["trait"].get("peint")
 JONCTION = cfg["trait"].get("jonction")
 SUITE = cfg["trait"].get("suite")
@@ -105,18 +106,20 @@ if PEINT:  # chaque trait va à la pièce qui passe devant ; le contour extérie
         brut = np.where(a_lui, c.NOMS.index("bouclier") + 1, brut)
     for i, p in enumerate(presentes):
         qui[brut == c.NOMS.index(p) + 1] = i
-    for p in jambe + couches:  # du fond vers l'avant
+    for p in fond_ + jambe + devant_:  # du fond vers l'avant
         qui[noir & (loin[p] <= (cfg["trait"]["interieur"] + .5 if SUITE else PEINT + 1))] = presentes.index(p)
-    ourlet = np.minimum.reduce([loin[p] for p in couches])
-    haut = np.stack([loin[p] for p in couches]).argmin(0)
+    ourlet = np.minimum.reduce([loin[p] for p in devant_])
+    haut = np.stack([loin[p] for p in devant_]).argmin(0)
     pointe = noir & np.isin(qui, [presentes.index(p) for p in jambe]) & (ourlet <= 1.35 * PEINT) & (bord > PEINT + 2)  # pointe de tissu posée sur une jambe
-    qui = np.where(pointe, np.array([presentes.index(p) for p in couches])[haut], qui)
-    tissu = np.isin(qui, [presentes.index(p) for p in couches])  # bouts de traits des jambes accrochés à l'ourlet : retirés
+    qui = np.where(pointe, np.array([presentes.index(p) for p in devant_])[haut], qui)
+    tissu = np.isin(qui, [presentes.index(p) for p in devant_])  # bouts de traits des jambes accrochés à l'ourlet : retirés
     qui[tissu & noir & (ourlet > 2) & (bord > 1) & ~c.morpho(tissu | ~al, "open", 9)] = presentes.index(jambe[0]) if jambe else -1
     for i, p in enumerate(presentes):
         m = al & ((qui == i) | (noir & (bord <= PEINT + 1) & (loin[p] <= PEINT + 1)))
         if JONCTION and p != "jupe":  # noir d'un angle rentrant, loin de la matière de la pièce : il partirait en ergot avec elle
             m &= ~(noir & (loin[p] > PEINT + 2) & (bord <= 2 * PEINT))
+        if p == "cape":  # bout du contour d'une voisine : la cape bouge derrière elle et l'emporterait
+            m &= ~(noir & (ourlet < loin[p]))
         n, l, st, _ = cv.connectedComponentsWithStats(m.astype(np.uint8))
         zone[p] = np.isin(l, [k for k in range(1, n) if st[k, 4] > 40])
 manquent = [p for p in presentes if p not in couches and p.split(".")[0] not in c.JAMBES]
@@ -125,8 +128,8 @@ if manquent:
 
 # membres : prolongés en gélule le long de l'os, depuis leur centre ; [os, position le long de l'os, rayon relatif]
 GELULES = {"bras": [["bras", 0, .95], ["bras", 1, .78]], "avant": [["avantbras", 0, .9], ["avantbras", 1, .85]], "main": [["main", 0, .72]]}
-PORTEE = {"buste": 40, "jupe": 40, "membre": 26}  # au-delà, la partie cachée ressortirait de l'autre côté de la voisine
-RIGIDE = {"buste": ("hanches", "colonne", "poitrine"), "jupe": ("hanches", "colonne", "cuisse.L", "cuisse.R")}
+PORTEE = {"buste": 40, "jupe": 40, "cape": 40, "membre": 26}  # au-delà, la partie cachée ressortirait de l'autre côté de la voisine
+RIGIDE = {"buste": ("hanches", "colonne", "poitrine"), "jupe": ("hanches", "colonne", "cuisse.L", "cuisse.R"), "cape": ("hanches", "colonne")}
 OS2 = {o: (Z["os2d"][i] - tr) / ech for i, o in enumerate(os_)}
 
 
@@ -164,7 +167,7 @@ for p in couches:
     z = zone[p]
     if PEINT:
         d = c.distance(z)
-        devant = np.any([zone[q] for q in couches[couches.index(p) + 1:]] or [np.zeros_like(al)], 0) & ~z
+        devant = np.any([zone[q] for q in couches[couches.index(p) + 1:] + (jambe if p in fond_ else [])] or [np.zeros_like(al)], 0) & ~z
         if t in ("arme", "bouclier"):
             plus = enveloppe(manche & al) & devant if p == "arme" and manche.any() else np.zeros_like(al)
         elif t in GELULES:
@@ -263,8 +266,13 @@ for p in couches:
         C = c.prolonge(peinte[..., :3].astype(np.float32), m)
     elif peinte is not None and JONCTION:  # morceau caché peint à part : il s'ajoute sous les voisines, le reste ne change pas
         large = (peinte[..., 3] > 127) & devant & ~z
+        if t == "cape":  # tout au fond : elle continue sous tout, sauf sous le contour extérieur d'un bras ou d'un objet, d'où elle ressortirait en ergot
+            objets = np.any([zone[q] for q in zone if q.split(".")[0] in ("bouclier", "arme", "avant", "main")] or [np.zeros_like(al)], 0)
+            large = (peinte[..., 3] > 127) & al & ~z & ((bord > PEINT + 1) | (c.distance(objets) > 2 * PEINT))
         m = m | large
         large |= (peinte[..., 3] > 127) & z & reste  # bord recoloré : la vraie matière plutôt que celle d'à côté
+        if t == "cape":  # le long des voisines, la cape peinte à part : les restes de leur trait se découvriraient quand elle balance
+            large |= (peinte[..., 3] > 127) & z & c.dilate(a_elle, 21) & (bord > PEINT + 3)
         C = np.where(large[..., None], peinte[..., :3].astype(np.float32), C)
         C = np.where((~m & c.dilate(large, 9))[..., None], 10., C)  # hors de la pièce, du noir : la teinte voisine bavait sur le trait
     elif peinte is not None:  # ce qui se voit vient de la peinture, ce qui est caché vient de la pièce entière
@@ -299,7 +307,7 @@ for p in couches:
         hb, lb = H // B + 2, L // B + 2
         bx, by = (E[:, 0] / B).astype(int), (E[:, 1] / B).astype(int)
         ici = (w0.sum(1) > .5) & (bx >= 0) & (by >= 0) & (bx < lb) & (by < hb)
-        ici[ici] = c.dilate(z, 9)[(by[ici] * B).clip(0, H - 1), (bx[ici] * B).clip(0, L - 1)]
+        ici[ici] = c.dilate(m if t == "cape" else z, 9)[(by[ici] * B).clip(0, H - 1), (bx[ici] * B).clip(0, L - 1)]
         if ici.sum() < 50:
             sys.exit(f"{vue} : aucun relief sous « {p} » ; le modèle n'est pas dans l'attitude de la peinture (voir pose_{vue}.png)")
         w0 = w0.copy()

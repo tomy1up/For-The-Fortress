@@ -15,10 +15,11 @@ CHEVILLE, TALON, BALLE, BOUT = .78, -.62, 1.02, 1.72  # pied, dans son plan : ha
 PARTIES = ["cuisse", "revers", "tige", "pied"]
 # botte d'armure, facultatif (jambes.commun) : « bande » autour de la cheville [hauteur au-dessus d'elle, demi-largeur, rayon, montée vers l'avant],
 # « clous » [[angle en degrés depuis l'avant, vers l'extérieur, distance sous le genou, grosseur], ...]. Numéros des parties, à droite puis à gauche :
-NUMERO = {"R": np.array([1, 2, 3, 4, 9, 10, 13, 14, 15, 16]), "L": np.array([5, 6, 7, 8, 11, 12, 17, 18, 19, 20])}
+NUMERO = {"R": np.array([1, 2, 3, 4, 9, 10, 13, 14, 15, 16, 21]), "L": np.array([5, 6, 7, 8, 11, 12, 17, 18, 19, 20, 22])}
 # botte de plusieurs matières, facultatif : « coque » [départ de la coque d'orteils, son inclinaison, hauteur du liseré, départ du talon] découpe le pied
 # en semelle, liseré, talon et coque ; « matieres » (unite.json) donne la teinte de chaque partie, « metal » celles qui brillent.
-SUITE = ["bande", "clous", "semelle", "lisere", "talon", "coque"]
+# « ecusson » [demi-largeur en degrés, marge] : plaque à cinq pans, pointe en haut, d'une autre teinte, au milieu du revers (genouillère à rebord clair)
+SUITE = ["bande", "clous", "semelle", "lisere", "talon", "coque", "ecusson"]
 rad = math.radians
 
 
@@ -257,6 +258,13 @@ class Forme:
 
     def matiere_du_pied(s, P, N, partie):
         """Pied partagé en semelle (6), liseré (7), talon (8) et coque d'orteils (9) ; le reste continue la tige."""
+        if s.q["ecusson"]:
+            large, marge = s.q["ecusson"]
+            X, (z0, z1) = P - s.j["K"], s.q["revers"]
+            x, y = X @ s.fr, X @ s.co
+            t = (X @ s.ax + .10 * x / s.q["epais"] - z0) / (z1 - z0)  # 0 en haut du revers, 1 en bas
+            w = rad(large) * np.clip((t - marge) / .38, 0, 1)
+            partie = np.where((partie == 1) & (t < 1 - marge) & (np.abs(np.arctan2(y, x)) < w), 10, partie)
         if not s.q["coque"]:
             return partie
         de, pente, haut, arriere = s.q["coque"]
@@ -286,7 +294,7 @@ def bruit(P, g):
 
 def peindre(M, F, P, N, partie, matieres, palette):
     q, e = M.q, M.q["epais"]
-    pied = (partie == 3) | (partie >= 6)
+    pied = (partie == 3) | ((partie >= 6) & (partie < 10))
     nom = [matieres.get(p, "botte") for p in (*PARTIES, *SUITE)]
     peau, cuisse = np.array([m == "cuisse" for m in nom])[partie], partie == 0
     brille = np.array([m in q["metal"] if q["metal"] else m != "cuisse" for m in nom])[partie]
