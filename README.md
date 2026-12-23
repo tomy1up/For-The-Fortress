@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.340**. Marche du Garde noir mort-vivant refaite avec le dessin de Codex : quatre vues peintes, cape qui balance derrière les jambes, bouclier au bras gauche et épée toujours pointée vers la marche, armure rigide, bottes en volume, 48 poses ; règles inchangées. [Notes](design/essais/v0340_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.340).
+
 **Prototype v0.339**. Marche du Garde royal humain refaite avec le dessin de Codex : quatre vues peintes, bouclier au bras gauche et épée toujours pointée vers la marche, armure rigide, bottes d'acier en volume, 48 poses ; règles inchangées. [Notes](design/essais/v0339_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.339).
 
 **Prototype v0.338**. Marche du Capitaine de garnison humain refaite avec le dessin de Codex : quatre vues peintes, hallebarde tenue à deux mains et toujours droite, armure rigide, bottes d'acier en volume, 48 poses ; règles inchangées. [Notes](design/essais/v0338_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.338).

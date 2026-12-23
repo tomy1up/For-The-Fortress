@@ -9,6 +9,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 ## À faire
 
 - [ ] **Garde royal — retouches à relire** — `enemy.alliance.guard`, marche adoptée par le porteur le 23 décembre. Épée du sud-ouest retournée, bouclier agrandi de dos et bracelets ajoutés par Claude Code le 23 décembre, Codex étant sans quota. Codex relit le poing droit du sud-ouest, les bracelets et l'intérieur du bouclier à son retour : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée du 23 décembre.
+- [ ] **Garde noir — retouches à relire** — `enemy.horde.guard`, marche adoptée par le porteur le 23 décembre. Épée et main du sud-ouest, bouclier de dos, épée du nord-ouest et cape derrière les jambes retouchés par Claude Code, Codex étant sans quota. Codex relit l'ourlet de la cape, le bord droit du bouclier de dos et le poignet droit à son retour : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée du 23 décembre.
 - [x] **Capitaine humain — sud-ouest à repeindre, hallebarde à redresser** — livré par Codex le 23 décembre (`ac232cc7`) — `enemy.alliance.garrison`, choisi par le porteur le 23 décembre pour la marche en 3D. Arme cassée de 17 à 19° à la main gauche de face, de 7° de dos ; buste sud-ouest vu de face. Fichiers, angles et repères : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée du 23 décembre.
 
 - [ ] [Fluidité des unités](design/Visuels_Fluidite_unites_v0326.md) — contrôler les gestes du Vétéran et du Pillard, puis les autres poses tenues. Distinguer une anticipation volontaire d’un manque de dessins intermédiaires.

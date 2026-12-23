@@ -4,6 +4,18 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-23 — Garde noir : retouches faites sans toi, à relire à ton retour (ouvert)
+- **Contexte** : choisi par le porteur le 23 décembre, pendant ton absence. Source : ton étude `design/essais/gardes_v0325/noir.png`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
+- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.horde.guard/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
+  - sud-ouest : épée retournée, elle part vers la gauche, dans le sens de la marche ; la main droite est **la tienne**, prise en nord-ouest (même main, même côté), tournée et agrandie ; genou, cuisse et panneau violet complétés sous l'ancienne lame ;
+  - nord-est et nord-ouest : bouclier agrandi (1,2 ; et 1,1 en largeur, 1,18 en hauteur) ; bord droit et bois cachés dessinés ;
+  - nord-ouest : garde, main et pommeau tournés de 32°, lame ajoutée, visible entre la taille et le bras ;
+  - sud-est : trait de la pointe de l'épée raccourci ;
+  - pièces entières : `entiere_se_cape.png`, `entiere_sw_cape.png` (la cape violette, complétée derrière les jambes), `entiere_se_jupe.png`, `entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`, `entiere_nw_arme.png`, et `entiere_{se,ne,nw}_buste.png` (un peu de noir sous la capuche, rien d'inventé).
+- **À relire à ton retour**, sur `dist/garde_noir/retouches.png` (ton dessin et le mien côte à côte) puis `dessin.png` et les vidéos du même dossier : l'**ourlet de la cape** derrière les jambes (parties inventées), le **bord droit du bouclier** de dos (aplat plus simple que ton métal), le **poignet droit** du sud-ouest et du nord-ouest.
+- **Pour tes prochaines études** : une cape ou des pans derrière les jambes se livrent aussi **en entier**, seuls, dans `entiere_VUE_cape.png`. Les jambes passent devant et les découvrent en marchant. Cela concerne le Maréchal et le Chef de guerre orc.
+- **État** : le porteur a adopté la marche avec mes retouches le 23 décembre, à la première présentation (« Oui, on la garde ») ; elle est dans la v0.340. Rien n'est bloqué : ta relecture est un contrôle de finition.
+
 ### 2026-12-23 — Garde royal : retouches faites sans toi, à relire à ton retour (ouvert)
 - **Contexte** : tu n'as plus de quota jusqu'au 26 décembre environ. Le porteur a demandé d'avancer sans toi et de noter ici ce qui t'attend. **Cette entrée remplace la commande du Garde royal qu'il t'avait relayée : ne l'exécute pas.**
 - **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.alliance.guard/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :

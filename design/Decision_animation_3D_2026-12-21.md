@@ -139,6 +139,17 @@ Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la premièr
 - **Réserve signalée au porteur** : le poing droit du sud-ouest est un peu plus simple que le trait de Codex.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (6,4 Mo), conservées dans Git. Publiée en v0.339 à sa demande (« Oui, publie »).
 
+## Garde noir (23 décembre 2026)
+
+Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la première présentation de la marche. Il avait choisi cette unité le même jour (« Le Garde noir »). Faite sans Codex, toujours à court de quota.
+
+- **Peintures** : étude de Codex `design/essais/gardes_v0325/noir.png`, séparée en quatre vues. **Retouches de Claude Code** : épée du sud-ouest retournée dans le sens de la marche, avec la main droite peinte par Codex en nord-ouest ; bouclier agrandi de dos (1,2 en nord-est ; 1,1 en largeur et 1,18 en hauteur en nord-ouest) et complété ; épée du nord-ouest tournée de 32° et peinte en entier ; cape violette complétée derrière les jambes. Script et peintures d'origine dans `design/unites_3d/enemy.horde.guard/references/`. Le porteur a adopté la marche avec ces retouches ; Codex les relira à son retour.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 60,29, `foot` = (128,0 ; 195,1), `stride` = 17,9 px de jeu par cycle, `body` = 49, 49, 151, 157. Quatre planches, 5,5 Mo.
+- **Nouveau dans la chaîne** : cape derrière les jambes, avec un balancement en retard (`cape`, `cape_balance`) ; unité sombre (`trait.clarte`) ; genouillère à plaque foncée (`ecusson`) ; outils communs `retouche.py` et `etude.py`.
+- **Réserves signalées au porteur** : la cape paraît plus large que sur le dessin, car les jambes la découvrent en marchant ; la main droite du sud-ouest est plus brune que dans les autres vues.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo), conservées dans Git. Publication en v0.340 demandée le même jour (« Oui, publie »).
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).
