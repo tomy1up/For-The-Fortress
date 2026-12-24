@@ -264,6 +264,7 @@ L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les t
 
 ### Étape 4 : préparer l'unité
 
+0. **Vérifier que personne d'autre n'anime cette unité.** Plusieurs sessions peuvent travailler en même temps, chacune dans sa copie (`git worktree list`). Chercher l'identifiant dans les noms de branche, dans `design/unites_3d/` de chaque copie et dans `C:\Projet\.tools\animation_3d\` : ce dossier de rendu est commun à toutes les copies, et deux sessions sur la même unité s'y écrasent leurs fichiers (collision sur l'Éclaireur gobelin, 24 décembre 2026). En cas de doute, demander au porteur.
 1. `python unite.py nouvelle ID "Nom" --taille 34`. La taille est la hauteur du personnage en jeu avant l'échelle de son type : pour un ennemi, le jeu multiplie ensuite par 0,55 à 1,7 (`_enemy_scale`, dans `prototype/scripts/valley_view.gd`). Partir de la hauteur du sprite actuel, sans ses marges.
 2. Modèle de l'orc : copier `design/unites_3d/enemy.horde.warrior/modele.glb` dans le dossier de l'unité et passer à l'étape 5. Nouveau modèle : `python unite.py modele ID CHEMIN.glb`. Le modèle passe de 14 à 1,3 Mo ; c'est cette version qui va dans le dépôt.
 3. Ouvrir `modele/articulations.png` et replacer les points dans `unite.json`, `modele.articulations`. Seul le côté droit est à donner. Le personnage doit regarder vers l'avant ; sinon régler `modele.rot_z`.
