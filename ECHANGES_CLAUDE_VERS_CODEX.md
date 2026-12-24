@@ -8,7 +8,8 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **Contexte** : choisi par le porteur le 24 décembre. Sources : ton sud-est `design/essais/garnison/capitaine_orc_v001.png` et tes trois petites vues `design/essais/garnison/orientations/` (sud-ouest, et version 3 des vues de dos). Ne prépare rien d'autre pour cette unité.
 - **Fait par Claude Code** (`design/unites_3d/enemy.horde.garrison/references/`, départs dans `peinture_VUE_codex.png`) : petites vues agrandies ×2,95 ; couleurs accordées au sud-est ; bois et bord cachés du bouclier dessinés de dos ; un peu de noir sous l'épaulière.
 - **À relire** : la netteté des vues agrandies, l'intérieur du bouclier (`entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`) et la teinte du métal.
-- **État** : sur la branche `feature/unite-capitaine-orc`, pas encore adoptée par le porteur ni publiée. Rien n'est bloqué.
+- **Chute** : ta planche `death_se.png` n'est plus jouée, car elle montrait l'ancien dessin ; le fondu commun la remplace dans les quatre directions.
+- **État** : le porteur a adopté la marche le 24 décembre, à la première présentation (« Oui, on la garde »). Elle est sur la branche `feature/unite-capitaine-orc`, pas encore publiée. Rien n'est bloqué.
 
 ### 2026-12-23 — Garde noir : retouches faites sans toi, à relire à ton retour (ouvert)
 - **Contexte** : choisi par le porteur le 23 décembre, pendant ton absence. Source : ton étude `design/essais/gardes_v0325/noir.png`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.

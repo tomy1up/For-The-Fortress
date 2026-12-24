@@ -64,16 +64,6 @@
       ],
       "mode": "distance",
       "stride": 17.639
-    },
-    "death_se": {
-      "file": "death_se.png",
-      "frames": 8,
-      "frame_size": [
-        256,
-        256
-      ],
-      "mode": "event",
-      "duration": 0.25
     }
   }
 }
