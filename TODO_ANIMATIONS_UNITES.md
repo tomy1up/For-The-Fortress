@@ -10,6 +10,7 @@
 > - **Fait en v0.339** : marche du Garde royal, avec l'étude de Codex `gardes_v0325` retouchée par Claude Code (épée du sud-ouest, bouclier de dos), adoptée par le porteur, 23 décembre.
 > - **Fait en v0.340** : marche du Garde noir, avec l'étude de Codex `gardes_v0325` retouchée par Claude Code (épée du sud-ouest, bouclier de dos, cape), adoptée par le porteur, 23 décembre.
 > - **Fait en v0.341** : marche du Chef de guerre orc, avec l'étude de Codex `chefs_v0326` retouchée par Claude Code (manche de dos, épaulière, cape), adoptée par le porteur, 24 décembre.
+> - **Fait en v0.342** : marche du Capitaine orc (études `garnison` de Codex, petites vues agrandies par Claude Code) et course de l'Éclaireur gobelin (étude `eclaireurs_v0326`), adoptées par le porteur, 24 décembre.
 > - **Arrêtés** : appuis, virages et marche dessinée du Guerrier orc ; cycles directionnels du Fantassin humain, du Capitaine humain, du Garde royal, du Garde noir, des Éclaireurs elfe et gobelin, du Colosse troll, du Brise-remparts nain, du Maréchal de l'Alliance et du Chef de guerre orc. Leurs études restent comme documentation.
 > - Les gestes et marches dessinés restent en jeu jusqu'à leur remplacement contrôlé.
 

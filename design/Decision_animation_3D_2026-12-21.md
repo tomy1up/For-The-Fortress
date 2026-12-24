@@ -163,6 +163,26 @@ Unité choisie par le porteur (« Le Chef de guerre orc »). **Adoptée le 24 d�
 - **Réserves** : bottes refaites en volume, plus simples que le dessin (genouillère à chevron presque toujours cachée par la jupe, métal plus lisse) ; de dos, le bout du manche ne ressort plus sous le bras droit.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (9,3 Mo) retirées avec l'accord du porteur (« Oui, publie »), publiées dans la v0.341 le 24 décembre 2026.
 
+## Capitaine orc (24 décembre 2026), adopté par le porteur
+
+Adopté à la première présentation (« Oui, on la garde »). Fait sans Codex, à court de quota.
+
+- **Peintures** : sud-est `design/essais/garnison/capitaine_orc_v001.png` ; trois petites vues de `design/essais/garnison/orientations/`, agrandies ×2,95 et accordées au sud-est par Claude Code, avec le bois et le bord cachés du bouclier de dos. Scripts et peintures d'origine dans `design/unites_3d/enemy.horde.garrison/references/`.
+- **Squelette** : modèle de l'orc, sans Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 59,41, `foot` = (128,0 ; 196,2), `stride` = 17,639 px de jeu par cycle, `body` = 42, 48, 173, 159.
+- **Élimination** : la chute dessinée du sud-est montrait l'ancien dessin ; le fondu commun la remplace dans les quatre directions. `death_se.png` retirée avec l'accord du porteur (« Oui, supprimer »).
+- **Réserve** : les trois vues agrandies partent de petits dessins ; leur netteté est à relire par Codex.
+
+## Éclaireur gobelin (24 décembre 2026), adopté par le porteur
+
+Première unité qui court. Adopté à la première présentation (« Oui, on la garde »). Fait sans Codex.
+
+- **Peintures** : quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png` ; liseré de détourage retiré et écharpe prolongée sous le menton en sud-est, aucune partie visible repeinte.
+- **Squelette** : modèle de l'orc, sans Tripo. Appui court et bond entre deux appuis (`appui`, `marche.course`).
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 62,28, `foot` = (128,0 ; 203,0), `stride` = 28,333 px de jeu par cycle, `body` = 55, 61, 143, 151.
+- **Réserves signalées au porteur avant son accord** : coude droit levé en sud-est, comme sur la peinture, alors qu'il est baissé ailleurs (82° d'écart) ; écart moyen des pieds de 33,1 px en sud-est et 32,7 en sud-ouest, pour 32 admis par un seuil réglé sur des marches.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo) retirées avec l'accord du porteur (« Oui, supprimer »).
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).
