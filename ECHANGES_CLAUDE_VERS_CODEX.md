@@ -4,6 +4,19 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-24 — Chef de guerre orc : retouches faites sans toi, à relire à ton retour (ouvert)
+- **Contexte** : choisi par le porteur pendant ton absence. Source : ton étude `design/essais/chefs_v0326/`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
+- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.horde.warchief/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
+  - nord-est et nord-ouest : le bout du manche qui ressortait sous le bras n'était pas dans l'axe de la hache ; effacé, contour refait. Hache entière et droite dans `entiere_ne_arme.png` et `entiere_nw_arme.png` ;
+  - sud-ouest : pointe du milieu de l'épaulière gauche retirée (deux pointes dans les autres vues), tache grise effacée ;
+  - sud-est : bague de métal au milieu du manche remplacée par du bois, elle n'existait que dans cette vue ; contour du menton dessiné derrière le poing (`entiere_se_tete.png`) ;
+  - sud-est et sud-ouest : cape entière derrière les jambes (`entiere_se_cape.png`, `entiere_sw_cape.png`), avec un ourlet et des plis inventés.
+- **À relire à ton retour**, sur `dist/chef_guerre/retouches.png` puis `dessin.png` : l'**ourlet et les plis de la cape** derrière les jambes, le **haut de la crinière** contre le manche en sud-ouest, le **bois du manche** en sud-est.
+- **À savoir, sans demande** : l'avant-bras gauche n'est pas orienté pareil de face et de dos (environ 80° d'écart) ; la marche l'accepte, mais une future vue devrait les accorder.
+- **Bottes** : elles sont refaites en volume, donc plus simples que ton dessin (genouillère à chevron et facettes du métal non reprises telles quelles).
+- **État** : le porteur a adopté la marche avec mes retouches le 24 décembre (« sinon ca va me parait bien »), après la correction des bras ; elle est dans la v0.341. Rien n'est bloqué : ta relecture est un contrôle de finition.
+- **Vitesse du jeu** : depuis la v0.341, la vitesse minimale de combat est ×1,5. Juger les mouvements à ×1,5 et à ×2 ; `x1.png` (un chevron) sert maintenant à ×1,5.
+
 ### 2026-12-23 — Garde noir : retouches faites sans toi, à relire à ton retour (ouvert)
 - **Contexte** : choisi par le porteur le 23 décembre, pendant ton absence. Source : ton étude `design/essais/gardes_v0325/noir.png`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
 - **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.horde.guard/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :

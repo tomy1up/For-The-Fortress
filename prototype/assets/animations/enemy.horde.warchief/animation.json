@@ -1,42 +1,69 @@
 {
   "version": 1,
   "id": "enemy.horde.warchief",
-  "display_height": 41.58273381294964,
+  "display_height": 66.51,
   "foot": [
-    165.33333333333334,
-    304.6666666666667
+    128.0,
+    197.2
   ],
   "facing": "right",
+  "directions": "four",
+  "body": [
+    57,
+    62,
+    141,
+    149
+  ],
   "animations": {
     "walk": {
-      "file": "walk.png",
-      "frames": 24,
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
-        352,
-        340
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 26.5
+      "stride": 24.843
     },
-    "walk_up": {
-      "file": "walk_up.png",
-      "frames": 24,
+    "walk_se": {
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
-        352,
-        340
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 26.5
+      "stride": 24.843
     },
-    "walk_down": {
-      "file": "walk_down.png",
-      "frames": 24,
+    "walk_sw": {
+      "file": "walk_sw.png",
+      "frames": 48,
       "frame_size": [
-        352,
-        340
+        256,
+        256
       ],
       "mode": "distance",
-      "stride": 26.5
+      "stride": 24.843
+    },
+    "walk_ne": {
+      "file": "walk_ne.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 24.843
+    },
+    "walk_nw": {
+      "file": "walk_nw.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 24.843
     }
   }
 }

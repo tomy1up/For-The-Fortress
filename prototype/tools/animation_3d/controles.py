@@ -44,7 +44,7 @@ for v in c.VUES:
     M = np.float32([[float(K["ech"]), 0, K["tr"][0]], [0, float(K["ech"]), K["tr"][1]]])
     a = cv.warpAffine(haut.astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
     b = c.lire(c.dossier(unite, "fixe", v) / "image_01.png")[..., 3] > 127
-    if any(p in c.DERRIERE for p in cfg["vues"][v]["couches"]):  # la cape continue derrière les jambes, absentes ici : cet endroit ne se compare pas
+    if any(p in c.derriere(cfg["vues"][v]) for p in cfg["vues"][v]["couches"]):  # la cape continue derrière les jambes, absentes ici : cet endroit ne se compare pas
         jambes = cv.warpAffine((al & ~haut).astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
         a, b = a & ~jambes, b & ~jambes
     iou = (a & b).sum() / (a | b).sum()
@@ -181,7 +181,11 @@ if cfg.get("deux_mains"):
                 if len(x) > 100:
                     rang[s] = float((np.array([x.mean(), y.mean()]) - m0) @ u)
                     break
-        note(f"{v} arme à deux mains, main gauche plus près du fer que la main droite (px)", rang["L"] - rang["R"], "> 40", rang["L"] - rang["R"] > 40, f"mains échangées : {rang}")
+        vues_ = [s for s in "RL" if (num == c.NOMS.index(f"main.{s}") + 1).sum() > 100]
+        if len(rang) == 2 and (len(vues_) == 2 or not cfg["vues"][v].get("cape_devant")):
+            note(f"{v} arme à deux mains, main gauche plus près du fer que la main droite (px)", rang["L"] - rang["R"], "> 40", rang["L"] - rang["R"] > 40, f"mains échangées : {rang}")
+        else:  # de dos, la cape cache une main et le bras de ce côté, trop en raccourci pour la remplacer : la main visible doit rester celle du fer
+            note(f"{v} arme à deux mains, seule main visible : la gauche, celle du fer (0 ou 1)", float(vues_ == ["L"]), "= 1", vues_ == ["L"], f"mains visibles : {vues_}")
         # le manche reste rigide : sur les images, l'écart entre les mains et leur angle avec l'arme ne changent pas pendant le cycle
         P = []
         for f in range(1, N + 1):
@@ -193,6 +197,11 @@ if cfg.get("deux_mains"):
                 if len(x) > 300:
                     q[n] = np.stack([x, y], -1).astype(float)
             P.append(q)
+        # l'arme et les bras avancent avec le buste : pas de secousse propre (défaut relevé par le porteur sur le Chef de guerre : 3,6 à 4,4 px)
+        if all("arme" in q for q in P):
+            y = np.array([q["arme"][:, 1].mean() for q in P])
+            y = np.abs(np.roll(y, 1) - 2 * y + np.roll(y, -1)).max()
+            note(f"{v} arme à deux mains, plus forte secousse verticale (px du rendu par pose²)", y, "<= 2", y <= 2, "le bras tremble deux fois par pas : régler deux_mains.rebond")
         if all("main.L" in q and "main.R" in q for q in P):
             e = np.array([q["main.L"].mean(0) - q["main.R"].mean(0) for q in P])
             l, a = np.hypot(*e.T), np.degrees(np.arctan2(e[:, 1], e[:, 0]))

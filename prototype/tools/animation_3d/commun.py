@@ -43,6 +43,11 @@ def fusion(base, dessus):
     return {**base, **{k: fusion(base[k], v) if k in base else v for k, v in dessus.items()}}
 
 
+def derriere(vu):
+    """Pièces qui passent derrière les jambes dans cette vue. « cape_devant » : de dos, la cape couvre le dos et l'arrière des jambes."""
+    return () if vu.get("cape_devant") else DERRIERE
+
+
 def base(vue):
     return BASE.get(vue, vue)
 
