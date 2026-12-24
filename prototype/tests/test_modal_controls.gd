@@ -71,7 +71,7 @@ func run_checks() -> void:
 		scene._close_run_summary()
 		check(scene.reset_button.focus_mode == Control.FOCUS_ALL and not scene.reset_button.disabled,"Rejouer retrouve son état normal après le bilan")
 		scene._reset()
-		check(scene.choosing_faction and scene.model.gold == 150 and scene.speed == 1,"Le redémarrage explicite reste possible après fermeture")
+		check(scene.choosing_faction and scene.model.gold == 150 and scene.speed == 1.5,"Le redémarrage explicite reste possible après fermeture")
 		scene.free()
 	# Les touches passent par le viewport et le système GUI, sans appel au gestionnaire de choix.
 	var scene = Main.new(); root.add_child(scene); scene.set_process(false)

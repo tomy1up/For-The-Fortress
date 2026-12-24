@@ -296,7 +296,8 @@ def run_case(name,state,faction):
         if name in ['alliance_faction_bonuses','horde_faction_bonuses']: command+=['--capture-type=2']
         if name in ['alliance_crossbow_purchase','alliance_mage_purchase','horde_sapper_purchase','horde_shaman_purchase']:
             command+=['--capture-type='+str({'alliance_crossbow_purchase':1,'alliance_mage_purchase':2,'horde_sapper_purchase':4,'horde_shaman_purchase':5}[name])]
-    completed=subprocess.run(command,cwd=folder,capture_output=True,text=True,encoding='utf-8',errors='replace',startupinfo=startup,timeout=30)
+    # Limite contre un vrai blocage, pas une mesure de vitesse : la protection du profil lance PowerShell une dizaine de fois et prend 18 à 30 s sur un PC chargé.
+    completed=subprocess.run(command,cwd=folder,capture_output=True,text=True,encoding='utf-8',errors='replace',startupinfo=startup,timeout=120)
     text=completed.stdout+completed.stderr+(log.read_text(encoding='utf-8') if log.exists() else '')
     (destination/(name+'_process.txt')).write_text(text,encoding='utf-8')
     return completed.returncode,text
@@ -743,7 +744,8 @@ for name,state,faction in cases:
     if state=='elimination': assert 'ELIMINATION_VISIBLE=true' in text,(name,'La dissipation doit suivre une vraie élimination')
     if state=='wave_start':
         notice=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('WAVE_NOTICE_SNAPSHOT=')))
-        assert notice['visible'] and notice['active'] and abs(notice['elapsed']-0.2)<0.000001 and abs(notice['remaining']-1.8)<0.000001
+        # 0,2 s réelle : le combat avance à la vitesse minimale ×1,5 (v0.341), le message garde son temps réel.
+        assert notice['visible'] and notice['active'] and abs(notice['elapsed']-0.2*1.5)<0.000001 and abs(notice['remaining']-1.8)<0.000001
         assert notice['wave']==(10 if name.endswith('_final_start') else 1)
         if name.endswith('_final_start'):
             assert notice['title']=='VAGUE FINALE' and notice['boss'] and ('Chef de guerre orc' if faction=='alliance' else 'Maréchal de l’Alliance') in notice['detail']
