@@ -215,6 +215,23 @@
      26,
      5,
      17
+    ],
+    "semelle": [
+     [
+      67,
+      39,
+      23
+     ],
+     [
+      82,
+      48,
+      28
+     ],
+     [
+      120,
+      66,
+      36
+     ]
     ]
    }
   },
@@ -506,6 +523,23 @@
       70,
       39
      ]
+    ],
+    "semelle": [
+     [
+      67,
+      39,
+      23
+     ],
+     [
+      82,
+      48,
+      28
+     ],
+     [
+      120,
+      66,
+      36
+     ]
     ]
    }
   },
@@ -637,15 +671,48 @@
    "epais": 0.54,
    "cuisse": 1.65,
    "tibia": 1.6,
-   "pied": 0.74,
+   "pied": 0.9,
    "voie": 1.3,
    "hanche_u": 3.85,
    "revers": [
-    0.4,
-    0.78
+    0.12,
+    0.55
    ],
    "loin": 0.96,
-   "r_revers": 1.0
+   "r_revers": 1.15,
+   "r_tige": [
+    0.42,
+    0.36
+   ],
+   "r_pied": [
+    0.62,
+    0.5
+   ],
+   "coque": [
+    0.62,
+    0.3,
+    0.12,
+    -0.05
+   ],
+   "semelle": 0.15,
+   "lumiere_matiere": {
+    "cuisse": [
+     0.12,
+     1.0
+    ],
+    "botte": [
+     0.3,
+     0.98
+    ],
+    "revers": [
+     0.3,
+     1.02
+    ],
+    "semelle": [
+     0.0,
+     1.0
+    ]
+   }
   },
   "ne": {
    "epais": 0.57
@@ -665,6 +732,10 @@
   "cuisse": "cuisse",
   "revers": "revers",
   "tige": "botte",
-  "pied": "botte"
+  "pied": "botte",
+  "lisere": "semelle",
+  "talon": "semelle",
+  "coque": "botte",
+  "semelle": "semelle"
  }
 }
