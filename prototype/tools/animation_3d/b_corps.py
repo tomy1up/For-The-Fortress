@@ -137,7 +137,7 @@ def axe_arme(f):  # angle à l'écran du manche, pose f, rapporté à celui de l
 
 # lissé le long du cycle, raccord compris : la projection du manche tourne vite quand il pointe vers la caméra, et la dernière pose
 # de la marche source se raccordait mal à la première (épée du Maréchal qui sautait en bout de balancement, relevé par le porteur)
-AXE = None if DEUX else adoucit(np.unwrap([axe_arme(f) for f in range(1, N + 1)]), cfg.get("arme_lissage", .03))
+AXE = adoucit(np.unwrap([axe_arme(f) for f in range(1, N + 1)]), cfg.get("arme_lissage", .03))
 
 
 def place(f):
