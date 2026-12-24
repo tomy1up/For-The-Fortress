@@ -83,7 +83,8 @@ for p in presentes:
     n, l, st, _ = cv.connectedComponentsWithStats(m)
     zone[p] = np.isin(l, [i for i in range(1, n) if st[i, 4] > 120]) & dedans
 couches = [p for p in vu["couches"] if p in presentes]
-fond_, devant_ = [p for p in couches if p in c.DERRIERE], [p for p in couches if p not in c.DERRIERE]  # de part et d'autre des jambes
+DERRIERE = c.derriere(vu)
+fond_, devant_ = [p for p in couches if p in DERRIERE], [p for p in couches if p not in DERRIERE]  # de part et d'autre des jambes
 PEINT = cfg["trait"].get("peint")
 JONCTION = cfg["trait"].get("jonction")
 SUITE = cfg["trait"].get("suite")
@@ -118,7 +119,7 @@ if PEINT:  # chaque trait va à la pièce qui passe devant ; le contour extérie
         m = al & ((qui == i) | (noir & (bord <= PEINT + 1) & (loin[p] <= PEINT + 1)))
         if JONCTION and p != "jupe":  # noir d'un angle rentrant, loin de la matière de la pièce : il partirait en ergot avec elle
             m &= ~(noir & (loin[p] > PEINT + 2) & (bord <= 2 * PEINT))
-        if p == "cape":  # bout du contour d'une voisine : la cape bouge derrière elle et l'emporterait
+        if p in DERRIERE:  # bout du contour d'une voisine : la cape bouge derrière elle et l'emporterait
             m &= ~(noir & (ourlet < loin[p]))
         n, l, st, _ = cv.connectedComponentsWithStats(m.astype(np.uint8))
         zone[p] = np.isin(l, [k for k in range(1, n) if st[k, 4] > 40])
@@ -221,7 +222,8 @@ for p in couches:
             ombre = c.prolonge(garde & z, z) if t in GELULES else c.dilate(garde & (bord > PEINT + 3), 9)
             C = np.where((m & ~z & ombre)[..., None], np.minimum(C, 14), C)
         if SUITE:  # les traits de la pièce continuent jusque sous la voisine, au lieu de s'arrêter avant son contour
-            bande = z & c.dilate(a_elle, 7) & (bord > PEINT + 1)
+            lisere = 11 if t == "tete" and cfg["trait"].get("tete_nue") else 7  # peau claire : l'ombre mise au bas d'un casque y laissait un filet sombre
+            bande = z & c.dilate(a_elle, lisere) & (bord > PEINT + 1)
             C = np.where(((bande | (m & ~z)) & (d <= SUITE))[..., None], c.flou(c.prolonge(rgb, z & ~bande), .8), C)
             C = np.where((~m)[..., None], c.prolonge(C.astype(np.float32), m), C)  # hors de la pièce, la teinte de son bord : pas de filet de couleur le long du trait
     elif t in ("tete", "arme", "bouclier"):  # pièces rigides, jamais recouvertes par ce qui les déplace
@@ -269,6 +271,8 @@ for p in couches:
         if t == "cape":  # tout au fond : elle continue sous tout, sauf sous le contour extérieur d'un bras ou d'un objet, d'où elle ressortirait en ergot
             objets = np.any([zone[q] for q in zone if q.split(".")[0] in ("bouclier", "arme", "avant", "main")] or [np.zeros_like(al)], 0)
             large = (peinte[..., 3] > 127) & al & ~z & ((bord > PEINT + 1) | (c.distance(objets) > 2 * PEINT))
+            if cfg["trait"].get("cape_seule"):  # sans le prolongement automatique, qui dépasse en lambeaux sous l'ourlet peint
+                m = z
         m = m | large
         large |= (peinte[..., 3] > 127) & z & reste  # bord recoloré : la vraie matière plutôt que celle d'à côté
         if t == "cape":  # le long des voisines, la cape peinte à part : les restes de leur trait se découvriraient quand elle balance
