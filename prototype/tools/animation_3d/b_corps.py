@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import commun as c
-from jambes import Marche, rebond
+from jambes import Marche, adoucit, rebond
 
 unite, vue, sortie, poses = sys.argv[sys.argv.index("--") + 1:][:4]
 cfg = c.charge(unite, vue)
@@ -127,15 +127,25 @@ def tenue(f):
 MOY = {s: np.mean([angle_cuisse(s, f) for f in range(1, N + 1, 2)]) for s in "LR"}
 
 
+def axe_arme(f):  # angle à l'écran du manche, pose f, rapporté à celui de la peinture
+    sc.frame_set(f)
+    bpy.context.view_layer.update()
+    h, mw = pb[ATT.get("arme", "main.R")], arm.matrix_world
+    g = mw @ (h.head * .55 + h.tail * .45)
+    return norme(ang(*ecran([[*g, 1], [*(g + arme.matrix_world.to_3x3().normalized().col[2]), 1]])) - ang(*PRISE))
+
+
+# lissé le long du cycle, raccord compris : la projection du manche tourne vite quand il pointe vers la caméra, et la dernière pose
+# de la marche source se raccordait mal à la première (épée du Maréchal qui sautait en bout de balancement, relevé par le porteur)
+AXE = None if DEUX else adoucit(np.unwrap([axe_arme(f) for f in range(1, N + 1)]), cfg.get("arme_lissage", .03))
+
+
 def place(f):
     W = tenue(f) if DEUX else None
     sc.frame_set(f)
     bpy.context.view_layer.update()
     mw = arm.matrix_world
     E = {b.name: ecran([[*(mw @ b.head), 1], [*(mw @ b.tail), 1]]) for b in pb}
-    h = pb[ATT.get("arme", "main.R")]
-    g = mw @ (h.head * .55 + h.tail * .45)
-    axe = ang(*ecran([[*g, 1], [*(g + arme.matrix_world.to_3x3().normalized().col[2]), 1]]))
     ecart = lambda o, lim=.6: borne(norme(ang(*E[o]) - ang(*S2[o])), lim)
     XY, TC = {}, {}
     for t in ("buste", "jupe", "cape"):  # tronc : relief et poids du modèle
@@ -168,7 +178,7 @@ def place(f):
         coude = porte(S2[b][1:2], A1, S2[b][0], epaule)[0]
         A2 = rot(sangle["incline"] * ecart(b)) if sangle else etire(ecart(a, .3 if tient else .6), ang(*S2[a]), long(a))
         poignet = porte(S2[a][1:2], A2, S2[a][0], coude)[0]
-        A3 = rot(borne(norme(axe - ang(*PRISE)), .25)) if tient else A2 if sangle else rot(.5 * ecart(a) + .5 * ecart(m))
+        A3 = rot(borne(norme(AXE[f - 1]), .25)) if tient else A2 if sangle else rot(.5 * ecart(a) + .5 * ecart(m))
         for p, A, de, vers in () if DEUX else ((b, A1, S2[b][0], epaule), ("avant." + s, A2, S2[a][0], coude), (m, A3, S2[a][1], poignet)):
             if p in PI:
                 XY[p] = porte(PI[p]["xy"], A, de, vers)

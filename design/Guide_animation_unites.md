@@ -346,7 +346,7 @@ Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une secon
 
 ### Étape 9 : montrer au porteur
 
-`python unite.py installer ID`, puis `python unite.py combat ID`. Montrer `dessin.png` et la vidéo de combat, à vitesse ×1 et ×2. Si l'unité n'apparaît pas dans les premières vagues, ajouter `--vague 6` (Colosse, mission 62) ; capitaines de garnison, `--vague 5` : `garrison95play` montre sud-est, nord-est et sud-ouest, `garrison99play` sud-est, sud-ouest et nord-ouest. Pour le nord-ouest, ajouter `--campagne volcano62play --secondes 14,15,16` : la mission 41 ne montre pas cette direction, et la mission 62 ne la montre qu'à partir de 13 s.
+`python unite.py installer ID`, puis `python unite.py combat ID` et `python presentation.py ID`. Montrer `dessin.png`, la marche en grand (`marche/marche_en_grand.mp4` : quatre directions côte à côte, ×1, ×0,5 et ×0,25) et un combat d'au moins 8 s d'affilée, recadré sur l'unité et agrandi ×2 (`--secondes` en suite continue, par exemple `12.9,13.9,…,19.9`). La vidéo de combat seule, plateau entier pendant une seconde, ne permet pas de juger le mouvement (porteur, 24 décembre 2026). Si l'unité n'apparaît pas dans les premières vagues, ajouter `--vague 6` (Colosse, mission 62) ; capitaines de garnison, `--vague 5` : `garrison95play` montre sud-est, nord-est et sud-ouest, `garrison99play` sud-est, sud-ouest et nord-ouest. Pour le nord-ouest, ajouter `--campagne volcano62play --secondes 14,15,16` : la mission 41 ne montre pas cette direction, et la mission 62 ne la montre qu'à partir de 13 s.
 
 La planche remplacée n'est retirée qu'avec l'accord du porteur, en donnant la liste et la taille des fichiers.
 
@@ -403,6 +403,7 @@ Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valide
 | Glissement du pied à plat | au plus 0,6 px en jeu | 0,26 à 0,32 |
 | Pire saut entre deux poses, par rapport à la médiane | au plus ×2 | ×1,6 et ×1,75 |
 | Raccord de la dernière à la première pose | au plus ×1,5 | ×0,8 |
+| Mains, arme, bouclier : pire pas d'une pose à la suivante, raccord compris, par rapport aux deux poses de chaque côté (1 px de tolérance) | au plus ×1,6 | ×0,8 à ×1,2 (Gardes, Chef de guerre) ; ×2 à ×2,6 au raccord avant correction (Fantassin, Brise-remparts, Colosse) |
 | Marge au bord de la case | au moins 3 px | 38 px |
 | Hauteur en jeu | taille visée ± 4 px | 33,6 et 36,7 |
 | Écart de teinte entre les vues, par matière | au plus 16 sur 255 | 1 à 8 |
@@ -529,6 +530,7 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | Personnage massif qui semble marcher sur un seul pied | Marche vue trop de face : la jambe arrière disparaît derrière la jambe d'appui | `cap` plus petit **dans `jambes.se` et `jambes.ne`** (24 et −26 pour le Brise-remparts) et `voie` modérée : trop large, elle ramène les pieds l'un derrière l'autre. Pour le Colosse, seule la `voie` a joué : son `cap` de 29, posé dans `commun`, n'avait aucun effet | Réglé |
 | Bord de jupe qui se replie | Tissu qui suit trop la cuisse | `jupe_suit` 0,6, amorti sous la ceinture | Réglé |
 | Texture qui grouille sur les jambes | Grain calculé à l'écran | Grain attaché à la surface | Réglé |
+| Épée qui s'arrête en bout de balancement puis saute avant de revenir (relevé par le porteur sur le Maréchal, 24 décembre 2026) | Dans `marche48.json`, la dernière pose de l'avant-bras et de la main droite de la source était fausse (écart 15 à 30 fois le normal) : 9,75° de saut au raccord. Toutes les unités en héritent sur le bras droit du repère de travail ; une longue lame l'agrandit. Le contrôle du raccord sur les images entières ne le voyait pas, les jambes y dominent | Dernière pose refaite au milieu des poses 47 et 1 (seuls `poignet.R`, `main.R`, `LowerArm.R`, `Middle1.R` changent). Angle de l'arme à l'écran lissé le long du cycle, raccord compris (`arme_lissage`, 0,03 du cycle), avant la butée douce. Contrôle 4 bis des mains et objets tenus. Regarder la vidéo en grand au ralenti, pas seulement le combat | Réglé pour le Maréchal ; Fantassin, Brise-remparts, Colosse et Capitaine humain à rendre de nouveau |
 
 ### Jeu et outils
 

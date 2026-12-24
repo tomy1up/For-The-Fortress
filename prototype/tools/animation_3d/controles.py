@@ -120,6 +120,21 @@ for v in c.VUES:
     d = np.array([np.abs(p[i] - p[(i + 1) % N]).mean() for i in range(N)])
     note(f"{v} pire saut entre deux poses", d.max() / np.median(d), "<= 2", d.max() / np.median(d) <= 2, f"regarder la pose {d.argmax() + 1}")
     note(f"{v} raccord {N} -> 1", d[-1] / np.median(d), "<= 1.5", d[-1] / np.median(d) <= 1.5, "cycle mal fermé")
+    # 4 bis. mains et objets tenus : pas d'accroc d'une pose à la suivante, raccord compris (défaut relevé par le porteur sur le Maréchal :
+    # dernière pose du bras droit de la marche source fausse, épée qui saute au raccord). Le raccord des images entières ne le voit pas : les jambes y dominent
+    ids = [np.array(Image.open(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")) for f in range(1, N + 1)]
+    for p in ("main.L", "main.R", "arme", "bouclier"):
+        pts = []
+        for ide in ids:
+            ys, xs = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index(p) + 1))
+            pts.append((xs.mean(), ys.mean()) if len(xs) > 30 else (np.nan, np.nan))
+        a = np.array(pts)
+        if np.isnan(a).any():  # pièce absente ou cachée sur une pose : non mesurable
+            continue
+        s = np.hypot(*np.diff(np.vstack([a, a[:1]]), axis=0).T)
+        r = (s - 1) / np.maximum(np.mean([np.roll(s, k) for k in (-2, -1, 1, 2)], 0), 1e-3)  # pas comparé à ceux des deux poses de chaque côté, 1 px de tolérance
+        i = int(r.argmax())
+        note(f"{v} {p}, pire accroc d'une pose à la suivante", r[i], "<= 1.6", r[i] <= 1.6, f"pose {i + 1} -> {i % N + 2 if i < N - 1 else 1} : {s[i]:.1f} px")
     y, x = np.nonzero(np.max([q[..., 3] for q in cases], 0) > 8)
     marge = min(x.min(), y.min(), CASE - 1 - x.max(), CASE - 1 - y.max())
     note(f"{v} marge au bord de la case (px)", marge, ">= 3", marge >= 3, "arme ou foulée coupée")
