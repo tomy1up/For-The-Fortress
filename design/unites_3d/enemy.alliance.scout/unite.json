@@ -697,8 +697,8 @@
    "semelle": 0.15,
    "lumiere_matiere": {
     "cuisse": [
-     0.12,
-     1.0
+     0.06,
+     1.08
     ],
     "botte": [
      0.3,
@@ -714,7 +714,12 @@
     ]
    },
    "rotule": 0.75,
-   "leve": 0.11
+   "leve": 0.11,
+   "galbe": [
+    0.95,
+    0.5
+   ],
+   "hanches": 1.25
   },
   "ne": {
    "epais": 0.57

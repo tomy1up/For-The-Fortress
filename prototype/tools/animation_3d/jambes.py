@@ -198,7 +198,8 @@ class Forme:
     def parties(s, P):
         q, j, e = s.q, s.j, s.q["epais"]
         H, K, A = j["H"], j["K"], j["A"]
-        cu, h = cone(P, H, K, .80 * e, .62 * e)
+        rh, rb = q.get("galbe", (.80, .62))  # rayon de la cuisse en haut et au genou, rapporté à l'épaisseur
+        cu, h = cone(P, H, K, rh * e, rb * e)
         cu = cu - .08 * e * np.exp(-((h - .36) / .24) ** 2) + .03 * e * np.exp(-((h - .74) / .13) ** 2)
         ro = q.get("rotule", 1.)  # taille de la rotule : 1 pour l'orc, moins pour une jambe fine
         rotule = longueur(P - K + s.ax * .16 - s.gc * .24 * e * ro) - .50 * e * ro
