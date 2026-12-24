@@ -4,6 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-24 — Éclaireur gobelin : course faite sans toi, à relire à ton retour (ouvert)
+- **Contexte** : sources, tes quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png`, découpées à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
+- **Fait par Claude Code** (`design/unites_3d/enemy.horde.scout/references/`) : liseré coloré du détourage retiré ; écharpe prolongée sous le menton en sud-est (`entiere_se_buste.png`). Aucune partie visible n'est repeinte.
+- **À relire** : le bras droit du sud-est a le coude levé à l'horizontale, alors qu'il est baissé dans les trois autres vues (82° d'écart mesuré). Dis si tu veux le reprendre ; rien n'est bloqué.
+- **État** : installé sur la branche `feature/unite-eclaireur-gobelin`, pas encore vu par le porteur ni publié.
+
 ### 2026-12-24 — Capitaine orc : marche faite sans toi, à relire à ton retour (ouvert)
 - **Contexte** : choisi par le porteur le 24 décembre. Sources : ton sud-est `design/essais/garnison/capitaine_orc_v001.png` et tes trois petites vues `design/essais/garnison/orientations/` (sud-ouest, et version 3 des vues de dos). Ne prépare rien d'autre pour cette unité.
 - **Fait par Claude Code** (`design/unites_3d/enemy.horde.garrison/references/`, départs dans `peinture_VUE_codex.png`) : petites vues agrandies ×2,95 ; couleurs accordées au sud-est ; bois et bord cachés du bouclier dessinés de dos ; un peu de noir sous l'épaulière.

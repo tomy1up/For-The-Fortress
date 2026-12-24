@@ -86,8 +86,10 @@ for v in c.VUES:
     # 3. glissement du pied à plat : sur le modèle, puis sur les images quand la botte reste visible
     dx = foulee / EN_JEU / N / 1.25 ** .5
     sens = 1 if c.base(v) == "se" else -1
+    t0, t1 = [x for x, a in G.q["tangage"] if a == 0][:2]  # pied à plat : entre ces deux moments du cycle (poses 6 à 14 pour une marche, moins pour une course)
+    PLAT = range(math.ceil(t0 * N) + 1, math.floor(t1 * N) + 2)
     sol = lambda n: np.arange(n)[:, None] * [dx, sens * dx / 2]
-    for cote, lettre, k, poses in (("droit", "R", (4, 13, 14, 15, 16), range(6, 15)), ("gauche", "L", (8, 17, 18, 19, 20), range(6 + N // 2, 15 + N // 2))):
+    for cote, lettre, k, poses in (("droit", "R", (4, 13, 14, 15, 16), PLAT), ("gauche", "L", (8, 17, 18, 19, 20), [f + N // 2 for f in PLAT])):
         P = (G.ecran([G.jambe(lettre, f)["A"] for f in poses]) + sol(len(poses))) * EN_JEU
         d = np.hypot(*np.ptp(P, 0))
         note(f"{v} pied {cote}, glissement du modèle (px de jeu)", d, "<= 0.6", d <= .6, "foulée, pente ou pente_cote")
@@ -121,6 +123,21 @@ for v in c.VUES:
     d = np.array([np.abs(p[i] - p[(i + 1) % N]).mean() for i in range(N)])
     note(f"{v} pire saut entre deux poses", d.max() / np.median(d), "<= 2", d.max() / np.median(d) <= 2, f"regarder la pose {d.argmax() + 1}")
     note(f"{v} raccord {N} -> 1", d[-1] / np.median(d), "<= 1.5", d[-1] / np.median(d) <= 1.5, "cycle mal fermé")
+    # 4 bis. mains et objets tenus : pas d'accroc d'une pose à la suivante, raccord compris (défaut relevé par le porteur sur le Maréchal :
+    # dernière pose du bras droit de la marche source fausse, épée qui saute au raccord). Le raccord des images entières ne le voit pas : les jambes y dominent
+    ids = [np.array(Image.open(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")) for f in range(1, N + 1)]
+    for p in ("main.L", "main.R", "arme", "bouclier"):
+        pts = []
+        for ide in ids:
+            ys, xs = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index(p) + 1))
+            pts.append((xs.mean(), ys.mean()) if len(xs) > 30 else (np.nan, np.nan))
+        a = np.array(pts)
+        if np.isnan(a).any():  # pièce absente ou cachée sur une pose : non mesurable
+            continue
+        s = np.hypot(*np.diff(np.vstack([a, a[:1]]), axis=0).T)
+        r = (s - 1) / np.maximum(np.mean([np.roll(s, k) for k in (-2, -1, 1, 2)], 0), 1e-3)  # pas comparé à ceux des deux poses de chaque côté, 1 px de tolérance
+        i = int(r.argmax())
+        note(f"{v} {p}, pire accroc d'une pose à la suivante", r[i], "<= 1.6", r[i] <= 1.6, f"pose {i + 1} -> {i % N + 2 if i < N - 1 else 1} : {s[i]:.1f} px")
     y, x = np.nonzero(np.max([q[..., 3] for q in cases], 0) > 8)
     marge = min(x.min(), y.min(), CASE - 1 - x.max(), CASE - 1 - y.max())
     note(f"{v} marge au bord de la case (px)", marge, ">= 3", marge >= 3, "arme ou foulée coupée")

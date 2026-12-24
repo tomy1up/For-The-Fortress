@@ -60,6 +60,9 @@ def controle(unite):
                 trou = float(c.distance(la[p])[la[q]].min())
                 res.append((f"{v} {vrai}, écart entre {p.split('.')[0]} et {q.split('.')[0]} (px)", trou, f"<= {JOINT}", trou <= JOINT, "le bras est coupé : peinture ou carte des pièces"))
             axe = (b - a) / np.hypot(*(b - a))
+            if cfg.get("lame_dans_la_main"):  # dague peinte avec le poing : sans son acier, dont le milieu est bien au-dessus de la main
+                rgb = c.peinture(unite, v)[..., :3].astype(int)
+                la = {**la, pm: la[pm] & (rgb.max(-1) - rgb.min(-1) > .35 * rgb.max(-1)) & (rgb.max(-1) > 60)}
             m = {p: float((np.array([np.nonzero(la[p])[1].mean(), np.nonzero(la[p])[0].mean()]) - a) @ axe) for p in (pa, pm)}
             res.append((f"{v} {vrai}, main au bout de l'avant-bras (px au-delà du bracelet)", m[pm] - m[pa], "> 10", m[pm] - m[pa] > 10, "la main n'est pas dans le prolongement de l'avant-bras"))
     for (vrai, o), d in sens.items():
