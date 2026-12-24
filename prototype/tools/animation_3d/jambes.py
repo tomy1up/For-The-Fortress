@@ -200,7 +200,8 @@ class Forme:
         H, K, A = j["H"], j["K"], j["A"]
         cu, h = cone(P, H, K, .80 * e, .62 * e)
         cu = cu - .08 * e * np.exp(-((h - .36) / .24) ** 2) + .03 * e * np.exp(-((h - .74) / .13) ** 2)
-        rotule = longueur(P - K + s.ax * .16 - s.gc * .24 * e) - .50 * e
+        ro = q.get("rotule", 1.)  # taille de la rotule : 1 pour l'orc, moins pour une jambe fine
+        rotule = longueur(P - K + s.ax * .16 - s.gc * .24 * e * ro) - .50 * e * ro
         mollet = cone(P, K, K + s.ax * .5, .58 * e, .58 * e)[0]
         cu = joint(joint(cu, rotule, .26), mollet, .22)
         X = P - K
