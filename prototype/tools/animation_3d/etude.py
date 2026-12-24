@@ -110,6 +110,9 @@ def centre_vue(a):
         i = c.lire(c.dossier(u, sortie, v) / f"image_{f:02d}.png")[..., 3] > 127
         y, x = np.nonzero(i)
         xp, xj = c.x_pieds(u, sortie, v, f, c.lire(c.dossier(u, sortie, v) / f"id_{f:02d}.png"), i), np.nonzero(numeros(u, sortie, v, f) == c.NOMS.index("jupe") + 1)[1]
+        if c.charge(u, v)["vues"][v].get("cape_devant"):  # de dos, la cape cache la jupe : milieu des hanches, lu sur la silhouette sous les bras
+            r = (y > y.max() - .36 * np.ptp(y)) & (y < y.max() - .26 * np.ptp(y))
+            xj, dx = x[r], 0
         E.append((xp.min() + xp.max()) / 2 - (np.percentile(xj, 2) + np.percentile(xj, 98)) / 2 - dx)
     return f"{v} : pieds {np.mean(E):+.1f} px du milieu de la jupe (repère de travail), decale actuel {c.charge(u, v)['vues'][v].get('decale')}"
 

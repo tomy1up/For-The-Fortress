@@ -90,6 +90,8 @@ def une(a):
         tissu = d == c.NOMS.index("jupe") + 1
         if not tissu.any():
             tissu = d == c.NOMS.index("buste") + 1
+        if cfg["vues"][dossier.name].get("cape_devant"):
+            tissu |= d == c.NOMS.index("cape") + 1
         ombre = np.zeros(d.shape, np.float32)
         for dy in range(4, 30, 3):
             ombre = np.maximum(ombre, decale(tissu.astype(np.float32), dy, -int(dy * .25)))

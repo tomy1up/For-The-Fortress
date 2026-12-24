@@ -137,6 +137,7 @@ func verify_helpers() -> void:
 	var two: Array = [{"first_at":0.0,"last_at":17.5},{"first_at":2.0,"last_at":2.0}]
 	check(Marks.scale_text(two,1.0) == "Apparitions · 0–20 s" and Marks.scale_text(two,2.0) == "Apparitions · 0–10 s" and Marks.scale_text(two,10.0) == "Apparitions · 0–2 s","Libellé de l'échelle aux trois vitesses")
 	check(Marks.scale_text([{"first_at":0.0,"last_at":7.0}],2.0) == "Apparitions · 0–5 s" and Marks.scale_text([{"first_at":0.0,"last_at":17.0}],2.0) == "Apparitions · 0–10 s" and Marks.scale_text([{"first_at":0.0,"last_at":22.0}],2.0) == "Apparitions · 0–12,5 s","Demi-secondes au format de la prévision")
+	check([5.0,10.0,15.0,20.0,25.0,35.0].map(func(last: float) -> String: return Marks.scale_text([{"first_at":0.0,"last_at":last}],1.5)) == ["3,5","6,5","10","13,5","16,5","23,5"].map(func(text: String) -> String: return "Apparitions · 0–%s s" % text),"À la vitesse minimale ×1,5 : demi-seconde la plus proche, jamais de centièmes")
 	check(Marks.span({"first_at":0.0,"last_at":20.0},20.0) == Vector2(0,225) and Marks.span({"first_at":2.0,"last_at":2.0},20.0) == Vector2(23,23) and Marks.span({"first_at":5.0,"last_at":17.5},20.0) == Vector2(56,197),"Positions sur la piste : 0 à 225 px")
 	check(Marks.track_color(3) == View.enemy_color(3).lerp(Color("f0deaa"),0.38),"Couleur d'une piste")
 
@@ -259,7 +260,7 @@ func check_tracks(s: Node, tag: String) -> void:
 	for group in groups: latest = maxf(latest,float(group.last_at))
 	var end: float = maxf(5.0,ceilf(latest/5.0)*5.0)
 	var label: Label = s.forecast_scale
-	check(label.text == "Apparitions · 0–%s s" % s._number(end/s.speed),tag+" : échelle de %s s à ×%s" % [end,s.speed])
+	check(label.text == "Apparitions · 0–%s s" % s._number(roundf(end/s.speed*2.0)/2.0),tag+" : échelle de %s s à ×%s" % [end,s.speed])
 	check(label.position == Vector2(64,28) and label.size == Vector2(227,maxf(13.0,label.get_combined_minimum_size().y)) and label.size.y < 16.0 and label.get_theme_font_size("font_size") == 10 and label.get_theme_color("font_color") == Color("a8c0b5"),tag+" : libellé 10 px en (64, 28), 227 × 13 (hauteur de sa police si plus grande)")
 	check(label.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT and label.vertical_alignment == VERTICAL_ALIGNMENT_CENTER and label.mouse_filter == Control.MOUSE_FILTER_IGNORE and label.get_parent() == s.forecast_panel,tag+" : libellé aligné à droite, transparent à la souris")
 	check(label.get_rect().end.y <= 44.0 and label.get_rect().end.x <= s.forecast_panel.size.x,tag+" : libellé sous le titre, dans le panneau")
@@ -329,9 +330,9 @@ func verify_timeline(side: int) -> void:
 		check(s.forecast_scale.text != label,"×%d : libellé mis à jour" % speed)
 		check(s.forecast_tracks.map(func(track) -> Array: return [track.visible,track.position,track.marks.map(func(mark: ColorRect) -> Array: return [mark.visible,mark.position,mark.size])]) == places,"×%d : groupes à la même place" % speed)
 		check(s.forecast_panel.size.y == height,"×%d : hauteur du panneau inchangée" % speed)
-	s.speed = 1.0
+	s.speed = Main.COMBAT_SPEEDS[0]
 	s._update_wave_forecast(Vector2.ZERO)
-	check(s.forecast_scale.text == label,"Retour à ×1 : libellé d'origine")
+	check(s.forecast_scale.text == label,"Retour à la vitesse minimale : libellé d'origine")
 	s.free()
 	s = scene(side,124,3)
 	check(s.model.routes.size() == 3 and s.forecast_data.groups.size() == 2,"Mission 124, vague 3 : trois entrées, deux groupes")

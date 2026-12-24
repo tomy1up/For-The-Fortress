@@ -1,5 +1,5 @@
 FOR THE FORTRESS! — PROTOTYPE WINDOWS
-Version : 0.340 — 23 décembre 2026
+Version : 0.341 — 24 décembre 2026
 
 ATELIER A DEUX ENTREES
 
@@ -222,7 +222,7 @@ immédiatement ; cet effet ne retarde pas les tirs ni le passage à la vague sui
 Construire, améliorer et vendre uniquement entre les vagues.
 Quatre niveaux par unité ; deux spécialisations au dernier niveau.
 Vendre rend 70 % de l’or réellement investi, arrondi à l’inférieur.
-Vitesse : ×1, ×2 et ×10 de débogage. Le délai de préparation reste de 30 secondes réelles.
+Vitesse : ×1,5 au départ, ×2 et ×10 de débogage. Le délai de préparation reste de 30 secondes réelles.
 Exporter le rapport depuis le bilan pour conserver le détail de la tentative.
 
 LIMITES

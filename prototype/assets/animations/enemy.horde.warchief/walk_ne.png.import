@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chwo1afo2fubo"
-path="res://.godot/imported/walk_up.png-41358328acf220f944035f5037e01729.ctex"
+uid="uid://dacoyan1wwkwn"
+path="res://.godot/imported/walk_ne.png-515f699ce169fdf454c8ac9a19a89ae5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/enemy.horde.warchief/walk_up.png"
-dest_files=["res://.godot/imported/walk_up.png-41358328acf220f944035f5037e01729.ctex"]
+source_file="res://assets/animations/enemy.horde.warchief/walk_ne.png"
+dest_files=["res://.godot/imported/walk_ne.png-515f699ce169fdf454c8ac9a19a89ae5.ctex"]
 
 [params]
 

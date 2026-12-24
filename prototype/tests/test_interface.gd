@@ -90,7 +90,7 @@ func run_checks() -> void:
 	check(scene.model.phase == "finished" and not scene.choosing_faction,"Commande forcée de relance sans effet entre les vagues")
 	scene.model.phase = "defeat" # Fin de partie simulée pour contrôler le nettoyage de l'interface.
 	scene.reset_button.pressed.emit()
-	check(scene.speed == 1 and scene.model.phase == "preparation" and scene.model.gold == 150 and scene.model.fortress_hp == 20, "Nouvel essai propre")
+	check(scene.speed == 1.5 and scene.model.phase == "preparation" and scene.model.gold == 150 and scene.model.fortress_hp == 20, "Nouvel essai propre")
 	check(scene.selected == -1 and scene.model.count_type(0) == 0 and scene.model.count_type(1) == 0, "Défense et sélection réinitialisées")
 	choose(scene,0)
 	select_slot(scene, 5)

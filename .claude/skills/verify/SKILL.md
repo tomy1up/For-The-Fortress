@@ -11,7 +11,7 @@ Le porteur utilise ce PC pendant le travail : aucune fenêtre du jeu ne doit s'o
 
 - **Règle ou calcul** : `python prototype/tests/run_regression.py --test <suite>.gd`.
 - **Écran ou plateau** : capture, ci-dessous.
-- **Animation, effet, projectile** : suite d'images avec `--capture-timeline=<instants>`, mode d'emploi dans `design/Captures_en_combat.md`, aux vitesses ×1 et ×2.
+- **Animation, effet, projectile** : suite d'images avec `--capture-timeline=<instants>`, mode d'emploi dans `design/Captures_en_combat.md`, aux vitesses ×1,5 (minimum du jeu) et ×2.
 - **Effet de bord visuel** : `python prototype/tests/visual_regression.py [--only NOM] [--group GROUPE]` (caché par défaut ; détails dans `design/Regression_visuelle.md`).
 
 ## Capturer

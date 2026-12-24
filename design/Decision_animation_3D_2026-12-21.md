@@ -150,6 +150,19 @@ Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la premièr
 - **Réserves signalées au porteur** : la cape paraît plus large que sur le dessin, car les jambes la découvrent en marchant ; la main droite du sud-ouest est plus brune que dans les autres vues.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo), conservées dans Git. Publication en v0.340 demandée le même jour (« Oui, publie »).
 
+## Chef de guerre orc (24 décembre 2026), adopté par le porteur
+
+Unité choisie par le porteur (« Le Chef de guerre orc »). **Adoptée le 24 décembre** après la correction du bras (« sinon ca va me parait bien »), avec une remarque : à ×1, elle saccade très légèrement (voir plus bas). Faite sans Codex, toujours à court de quota.
+
+- **Peintures** : étude de Codex `design/essais/chefs_v0326/`, séparée en quatre vues. **Retouches de Claude Code** : bout de manche mal aligné retiré de dos, hache peinte en entier ; pointe en trop retirée de l'épaulière en sud-ouest ; bague de métal du manche remplacée par du bois en sud-est ; cape complétée derrière les jambes de face. Script et peintures d'origine dans `design/unites_3d/enemy.horde.warchief/references/`.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 66,51, `foot` = (128,0 ; 197,2), `stride` = 24,843 px de jeu par cycle, `body` = 57, 62, 141, 149. Quatre planches, 6 Mo.
+- **Nouveau dans la chaîne** : cape qui couvre le dos et passe devant les jambes de dos (`cape_devant`), cape de face peinte en entier sans prolongement (`trait.cape_seule`), tête nue (`trait.tete_nue`).
+- **Retour du porteur, 24 décembre** : « on est bon sauf pour un truc, je trouve que l'animation du bras est trop rapide […] pas coordonné avec les mouvements physiques de son corps et de sa marche ». Vérifié : la hache et les bras tremblaient deux fois par pas à contretemps du buste. Corrigé (`deux_mains.rebond`) : plus forte secousse de l'arme ramenée de 3,6–4,4 px du rendu à 0,9–1,1, le niveau du buste ; il ne reste qu'un balancement par cycle, celui des épaules. La vidéo en gros plan montrée ce jour-là jouait en plus la marche cinq fois trop vite (0,6 s par cycle au lieu de 3,1 s) ; elle suit désormais l'allure du jeu.
+- **Saccade à ×1** (porteur, 24 décembre) : « en x1 ca saccade TRES légèrement comme si on était sur du 10fps ». Mesuré : ce boss lent, à longue foulée, ne montre que 15 poses par seconde à ×1, contre 24 à 89 pour les sept autres marches. À la vitesse minimale ×1,5 (`Decision_vitesse_combat_2026-12-24.md`), il en montre 23.
+- **Réserves** : bottes refaites en volume, plus simples que le dessin (genouillère à chevron presque toujours cachée par la jupe, métal plus lisse) ; de dos, le bout du manche ne ressort plus sous le bras droit.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (9,3 Mo) retirées avec l'accord du porteur (« Oui, publie »), publiées dans la v0.341 le 24 décembre 2026.
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).

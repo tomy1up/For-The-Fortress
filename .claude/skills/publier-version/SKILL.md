@@ -36,12 +36,14 @@ git show 9548f68:For_the_Fortress_GDD.docx > For_the_Fortress_GDD.docx
 1. `python prototype/tests/quick_check.py --publication` : `ok=True`.
 2. Défauts volontaires si la version ajoute un test : copier le dernier `C:/Projet/.tools/copieprof/mutationNNN.py`. Lire d'abord la ligne du témoin sans défaut : s'il échoue, le relevé ne vaut rien.
 3. `python prototype/tests/run_regression.py --report dist/v0XXX-regression/report.json` : `REGRESSION ok=True` (10 à 20 minutes selon ce que le porteur a d'ouvert, en arrière-plan). Pendant ce temps, ne modifier ni script, ni test, ni asset, ni `For_the_Fortress_GDD.md` : elle refuse de conclure et il faut tout relancer. Les autres documents sont libres.
-4. Export, puis vérification du paquet (environ 15 minutes) :
+4. Export, puis vérification du paquet (6 à 15 minutes ; `--jobs 6` si le PC sert à autre chose, 8 sinon) :
 
 ```
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File prototype/Exporter_Windows.ps1 -Version 0.XXX -OutputRoot "dist/v0XXX-validation"
 python prototype/tests/verify_windows_export.py dist/v0XXX-validation/For_the_Fortress_v0.XXX_Windows_x64.zip --destination dist/v0XXX-verification --screen 1 --background --source-project prototype
 ```
+
+   Si une attente est fausse, ne pas relancer aussitôt : `python -X utf8 C:/Projet/.tools/copieprof/rejouer_paquet.py` (mêmes arguments, sans `--screen` ni `--background`) refait tous les contrôles sur les captures déjà faites en 12 s et montre les attentes suivantes. Relancer ensuite la vérification entière : elle seule écrit `verification.json`. Un changement de vitesse, de durée ou de libellé demande de chercher ces valeurs dans `verify_windows_export.py`, que la régression ne lance pas (v0.341).
 
 5. Si l'affichage change : `python prototype/tests/visual_regression.py`, puis regarder les captures modifiées dans les deux factions avant `--update`.
 

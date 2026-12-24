@@ -14,21 +14,22 @@ func new_scene(faction: int) -> Node:
 	return scene
 func run_checks() -> void:
 	var scene = new_scene(0)
-	for expected in [2.0,10.0,1.0]:
+	check(scene.speed == 1.5 and scene.speed_button.text == "Vitesse ×1,5","Vitesse minimale ×1,5 dès l'ouverture, écrite avec une virgule")
+	for expected in [2.0,10.0,1.5]:
 		scene.speed_button.pressed.emit()
-		check(scene.speed == expected,"Cycle de vitesse : 1, 2, 10 puis 1")
+		check(scene.speed == expected,"Cycle de vitesse : 1,5, 2, 10 puis 1,5")
 		check(scene.speed_button.text.contains("debug") == (expected == 10.0),"Le mode dix fois est explicitement temporaire de débogage")
 	scene.free()
 	for faction in range(2):
 		var runs: Array[Dictionary] = []
-		for multiplier in [1.0,2.0,10.0]:
+		for multiplier in [1.0,1.5,2.0,10.0]: # 1,0 : durée de référence, plus proposée au joueur
 			scene = new_scene(faction); scene.speed = multiplier
 			scene.selected = 0; scene._buy(0); scene.selected = 1; scene._buy(1)
 			scene._start()
 			var frames := 0
 			while scene.model.active and frames < 2000:
 				scene._process(0.1); frames += 1
-			check(scene.model.phase == "finished" and frames < 2000,"La même première vague se termine aux trois vitesses")
+			check(scene.model.phase == "finished" and frames < 2000,"La même première vague se termine à toutes les vitesses")
 			runs.append({"events":scene.model.event_log.duplicate(),"gold":scene.model.gold,"hp":scene.model.fortress_hp,"killed":scene.model.killed,"escaped":scene.model.escaped,"seconds":scene.model.elapsed})
 			check(scene.countdown_remaining == 30.0,"Le combat rapide conserve 30 secondes réelles de préparation")
 			scene._process(29)
@@ -42,9 +43,9 @@ func run_checks() -> void:
 			scene._reset()
 			check(scene.model.phase == "bonus" and not scene.choosing_faction,"Le choix obligatoire protège aussi le redémarrage forcé")
 			scene._choose_bonus(0); scene.model.phase = "defeat"; scene._reset()
-			check(scene.speed == 1.0 and scene.choosing_faction,"Nouvel essai revient en ×1")
+			check(scene.speed == 1.5 and scene.choosing_faction,"Nouvel essai revient à la vitesse minimale")
 			scene.free()
-		check(runs[0] == runs[1] and runs[1] == runs[2],"Même journal, économie, pertes et durée simulée en ×1, ×2 et ×10")
+		check(runs.all(func(run): return run == runs[0]),"Même journal, économie, pertes et durée simulée en ×1, ×1,5, ×2 et ×10")
 	scene = new_scene(0); scene.speed = 10.0
 	scene.model.spawn_schedule.assign([{"time":0.0,"type":1}]) # Une seule percée pour contrôler sa durée de lecture.
 	scene._start(); scene._process(2.8)

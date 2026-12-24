@@ -36,11 +36,6 @@ NOMS = [p for p in PIECES if p != "manche"]  # le manche fait partie de l'arme
 DERRIERE = ("cape",)  # pièces du haut du corps qui pendent derrière les jambes : premières dans « couches »
 
 
-def derriere(vu):
-    """Pièces qui passent derrière les jambes dans cette vue ; « derriere » en ajoute, par exemple ["bouclier"] de dos."""
-    return DERRIERE + tuple(vu.get("derriere", ()))
-
-
 def x_pieds(unite, sortie, vue, f, ide, vus):
     """Abscisses des pieds. Un bouclier posé devant, aussi bas qu'eux, passait pour un pied : on lit alors les jambes seules."""
     y, x = np.nonzero(vus)
@@ -57,6 +52,12 @@ def fusion(base, dessus):
     if not (isinstance(base, dict) and isinstance(dessus, dict)):
         return dessus
     return {**base, **{k: fusion(base[k], v) if k in base else v for k, v in dessus.items()}}
+
+
+def derriere(vu):
+    """Pièces qui passent derrière les jambes dans cette vue. « cape_devant » : de dos, la cape couvre le dos et l'arrière des jambes.
+    « derriere » en ajoute, par exemple ["bouclier"] de dos."""
+    return (() if vu.get("cape_devant") else DERRIERE) + tuple(vu.get("derriere", ()))
 
 
 def base(vue):

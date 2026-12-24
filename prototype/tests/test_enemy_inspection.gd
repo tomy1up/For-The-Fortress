@@ -81,9 +81,9 @@ func run_checks() -> void:
 	scene._start()
 	var enemy: Dictionary = scene.model.enemies[0]
 	hover(scene,MapView.enemy_bounds(enemy).get_center()); scene._process(1)
-	check(scene.model.elapsed == 1 and scene.model.enemies[0].distance == 1,"Le combat continue pendant la lecture")
+	check(scene.model.elapsed == 1.5 and scene.model.enemies[0].distance == 1.5,"Le combat continue pendant la lecture")
 	scene._toggle_speed(); scene._process(1)
-	check(scene.model.elapsed == 3 and scene.model.enemies[0].distance == 3,"Le x2 reste effectif pendant l'inspection")
+	check(scene.model.elapsed == 3.5 and scene.model.enemies[0].distance == 3.5,"Le x2 reste effectif pendant l'inspection")
 	scene.model.phase = "finished"; scene.model.enemies.clear(); scene._process(1)
 	check(scene.countdown_remaining == 29 and not scene.enemy_inspector.visible,"La préparation automatique reprend sans fiche résiduelle")
 	scene.free()
