@@ -83,7 +83,7 @@ for p in presentes:
     n, l, st, _ = cv.connectedComponentsWithStats(m)
     zone[p] = np.isin(l, [i for i in range(1, n) if st[i, 4] > 120]) & dedans
 couches = [p for p in vu["couches"] if p in presentes]
-fond_, devant_ = [p for p in couches if p in c.DERRIERE], [p for p in couches if p not in c.DERRIERE]  # de part et d'autre des jambes
+fond_, devant_ = [p for p in couches if p in c.derriere(vu)], [p for p in couches if p not in c.derriere(vu)]  # de part et d'autre des jambes
 PEINT = cfg["trait"].get("peint")
 JONCTION = cfg["trait"].get("jonction")
 SUITE = cfg["trait"].get("suite")

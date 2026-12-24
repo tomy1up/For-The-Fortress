@@ -109,7 +109,7 @@ def centre_vue(a):
     for f in range(1, c.POSES + 1, 3):
         i = c.lire(c.dossier(u, sortie, v) / f"image_{f:02d}.png")[..., 3] > 127
         y, x = np.nonzero(i)
-        xp, xj = x[y > y.max() - .1 * np.ptp(y)], np.nonzero(numeros(u, sortie, v, f) == c.NOMS.index("jupe") + 1)[1]
+        xp, xj = c.x_pieds(u, sortie, v, f, c.lire(c.dossier(u, sortie, v) / f"id_{f:02d}.png"), i), np.nonzero(numeros(u, sortie, v, f) == c.NOMS.index("jupe") + 1)[1]
         E.append((xp.min() + xp.max()) / 2 - (np.percentile(xj, 2) + np.percentile(xj, 98)) / 2 - dx)
     return f"{v} : pieds {np.mean(E):+.1f} px du milieu de la jupe (repère de travail), decale actuel {c.charge(u, v)['vues'][v].get('decale')}"
 

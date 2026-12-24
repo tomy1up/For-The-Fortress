@@ -80,7 +80,7 @@ def une(a):
     dx = cfg["vues"][dossier.name].get("decale", 0)
     if dx and not fixe:  # buste recentré au-dessus des jambes, dans le repère de travail
         im, d, m = decale(im, 0, dx), decale(d, 0, dx), decale(m, 0, dx)
-    fond, cape = None, np.isin(d, [c.NOMS.index(p) + 1 for p in c.DERRIERE])
+    fond, cape = None, np.isin(d, [c.NOMS.index(p) + 1 for p in c.derriere(cfg["vues"][dossier.name])])
     if cape.any() and not fixe:  # la cape passe derrière les jambes : retirée ici, remise à la fin sous l'ensemble
         fond = trait_peint(im.copy(), d.copy(), cfg["vues"][dossier.name]["couches"], trait, None)
         im[cape, 3], d[cape], m = 0, 0, m & ~cape

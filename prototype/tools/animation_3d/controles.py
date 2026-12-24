@@ -44,7 +44,7 @@ for v in c.VUES:
     M = np.float32([[float(K["ech"]), 0, K["tr"][0]], [0, float(K["ech"]), K["tr"][1]]])
     a = cv.warpAffine(haut.astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
     b = c.lire(c.dossier(unite, "fixe", v) / "image_01.png")[..., 3] > 127
-    if any(p in c.DERRIERE for p in cfg["vues"][v]["couches"]):  # la cape continue derrière les jambes, absentes ici : cet endroit ne se compare pas
+    if any(p in c.derriere(cfg["vues"][v]) for p in cfg["vues"][v]["couches"]):  # la cape continue derrière les jambes, absentes ici : cet endroit ne se compare pas
         jambes = cv.warpAffine((al & ~haut).astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
         a, b = a & ~jambes, b & ~jambes
     iou = (a & b).sum() / (a | b).sum()
@@ -60,6 +60,7 @@ for v in c.VUES:
         milieu = []
         if "bouclier" in K["couches"]:  # il prolonge la jupe d'un côté : la jupe seule, lue sur l'image d'identité
             ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
+            x_pied = c.x_pieds(unite, sortie, v, f, ide, im)
             x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
             ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean() - (cfg["vues"][v].get("decale") or 0))  # l'image d'identité précède le recentrage
             continue
