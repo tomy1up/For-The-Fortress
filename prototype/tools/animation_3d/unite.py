@@ -184,8 +184,8 @@ def combat(a):
     ensemble(*[(lot, k, t) for k, t in enumerate(a.secondes)])
     import cv2
     x0, y0, x1, y1 = a.cadre
-    f = d / "combat.webm"
-    film = cv2.VideoWriter(str(f), cv2.VideoWriter_fourcc(*"VP90"), 60, (2 * (x1 - x0), 2 * (y1 - y0)))
+    f, brut = d / "combat.mp4", d / "brut.mp4"
+    film = cv2.VideoWriter(str(brut), cv2.VideoWriter_fourcc(*"mp4v"), 60, (2 * (x1 - x0), 2 * (y1 - y0)))
     n = 0
     for k in range(len(a.secondes)):
         for p in sorted((d / f"lot{k}").glob("w_*t*.png")):
@@ -193,6 +193,7 @@ def combat(a):
             film.write(cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4))
             n += 1
     film.release()
+    c.film_lisible(brut, f)
     dit(f"{n} images : {f}")
 
 

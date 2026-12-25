@@ -91,6 +91,16 @@ def dossier(unite, *sous):
     return d
 
 
+def film_lisible(brut, sortie):
+    """Passe en H.264 une vidéo écrite par OpenCV (« mp4v », que seul VLC lit), puis efface le brut."""
+    import subprocess
+    p = subprocess.run([str(BLENDER), "-b", "--factory-startup", "--python-exit-code", "1", "--python", str(ICI / "b_video.py"), "--", str(brut), str(sortie)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if "FILM " not in p.stdout:
+        raise SystemExit("ECHEC b_video.py\n" + (p.stdout + p.stderr)[-2000:])
+    Path(brut).unlink()
+
+
 # --- images (cv2 et PIL ne sont chargés que hors de Blender)
 def cv():
     import cv2

@@ -3,6 +3,7 @@
 Demande du porteur, 24 décembre 2026 : la vidéo de combat seule montre l'unité trop petite et trop peu de temps pour juger le mouvement."""
 import json
 import sys
+from functools import lru_cache
 
 import cv2
 import numpy as np
@@ -30,12 +31,13 @@ def principal(unite):
     w, h = int((x1 - x0) * z), int((y1 - y0) * z)
     cases = {v: [cv2.resize(pl[v][y0:y1, k * w0 + x0:k * w0 + x1], (w, h), interpolation=cv2.INTER_LINEAR) for k in range(n)] for v, _ in VUES}
     sortie = c.dossier(unite, "marche") / "marche_en_grand.mp4"
-    vid = cv2.VideoWriter(str(sortie), cv2.VideoWriter_fourcc(*"mp4v"), 60, (4 * w, h + TITRE))
+    brut = sortie.with_name("brut.mp4")
+    vid = cv2.VideoWriter(str(brut), cv2.VideoWriter_fourcc(*"mp4v"), 60, (4 * w, h + TITRE))
 
-    def image(t, texte):
+    @lru_cache(None)  # 48 poses par vitesse, pas une image par trame
+    def image(k, texte):
         im = np.empty((h + TITRE, 4 * w, 3), np.float32)
         im[:] = FOND
-        k = int(t * n) % n
         for i, (v, _) in enumerate(VUES):
             q = cases[v][k]
             a = q[..., 3:] / 255
@@ -49,8 +51,9 @@ def principal(unite):
     # rythme de présentation : un cycle par seconde à ×1. En jeu, la planche suit la distance parcourue, et le rythme dépend de la vitesse de l'unité
     for secondes, vitesse, texte in ((6, 1, "vitesse x1"), (8, .5, "ralenti x0,5"), (8, .25, "ralenti x0,25")):
         for i in range(60 * secondes):
-            vid.write(image(i / 60 * vitesse, texte))
+            vid.write(image(int(i / 60 * vitesse * n) % n, texte))
     vid.release()
+    c.film_lisible(brut, sortie)
     print("PRESENTATION", sortie)
 
 
