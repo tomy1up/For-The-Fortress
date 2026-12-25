@@ -214,13 +214,13 @@ def installer(a):
 
 
 def combat(a):
-    """Une seconde de combat par lot, soixante images chacune, lots en parallèle."""
+    """Une seconde vue par le joueur et par lot, soixante images chacune, lots en parallèle. À la vitesse V, un lot couvre V secondes de combat : espacer --secondes d'autant."""
     d = c.dossier(a.id, a.sortie, "combat_" + a.campagne)
     for f in d.glob("*.png"):
         f.unlink()
 
     def lot(k, t0):
-        temps = ",".join((f"{a.vague}:" if a.vague else "") + f"{t0 + i / 60:.4f}" for i in range(60))
+        temps = ",".join((f"{a.vague}:" if a.vague else "") + f"{t0 + i * a.vitesse / 60:.4f}" for i in range(60))
         o = c.dossier(a.id, a.sortie, "combat_" + a.campagne, f"lot{k}")
         for f in o.glob("*.png"):
             f.unlink()
@@ -263,6 +263,7 @@ if __name__ == "__main__":
             q.add_argument("--faction", default="alliance", help="camp du joueur ; ses ennemis sont ceux de l'autre camp")
             q.add_argument("--vague", type=int, default=0, help="vague jouée directement, pour une unité absente des premières (1 à 10)")
             q.add_argument("--secondes", type=lambda x: [float(y) for y in x.split(",")], default=[17., 18., 19.])
+            q.add_argument("--vitesse", type=float, default=1., help="vitesse de combat filmée : 1.5 (minimum du jeu) ou 2")
             q.add_argument("--cadre", type=lambda x: [int(y) for y in x.split(",")], default=[940, 250, 1840, 810], help="x0,y0,x1,y1 dans l'écran de 2560x1600")
     a = p.parse_args()
     a.f(a)

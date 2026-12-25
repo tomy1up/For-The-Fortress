@@ -183,6 +183,29 @@ Première unité qui court. Adopté à la première présentation (« Oui, on la
 - **Réserves signalées au porteur avant son accord** : coude droit levé en sud-est, comme sur la peinture, alors qu'il est baissé ailleurs (82° d'écart) ; écart moyen des pieds de 33,1 px en sud-est et 32,7 en sud-ouest, pour 32 admis par un seuil réglé sur des marches.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo) retirées avec l'accord du porteur (« Oui, supprimer »).
 
+## Maréchal de l'Alliance (24 décembre 2026)
+
+Jugé « bien mieux » par le porteur après la correction de l'épée. Fait sans Codex, à court de quota. Prêt sur `feature/unite-marechal`, pas encore publié.
+
+- **Peintures** : étude de Codex `design/essais/chefs_v0326/`, séparée en quatre vues. Cape des deux vues de face complétée derrière les jambes par Claude Code, à relire par Codex. Script et peintures d'origine dans `design/unites_3d/enemy.alliance.marshal/references/`.
+- **Squelette** : modèle de l'orc, sans Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 56,66, `foot` = (128,0 ; 210,0), `stride` = 17,908 px de jeu par cycle, `body` = 70, 56, 122, 164. Quatre planches, 5,3 Mo.
+- **Retour du porteur** : saccade de l'épée en bout de balancement. La dernière pose de la marche commune était fausse au bras droit ; corrigée, puis Fantassin, Brise-remparts et Colosse rendus de nouveau avec la même correction (« sinon c'est bon », avec le marteau du nord-est à repeindre par Codex).
+- **Réserves** : main droite en acier en sud-ouest, en cuir en nord-est, comme sur les peintures ; petite entaille sombre au genou en nord-est et éclat de mollet au bord de la cape en nord-ouest, visibles en gros plan.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (8,9 Mo) ne servent plus ; à retirer avec l'accord du porteur.
+
+## Éclaireur elfe (25 décembre 2026), adopté par le porteur
+
+Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, presque tous sur les jambes. Prêt sur `feature/unite-marechal`, pas encore publié.
+
+- **Peintures** : quatre vues de `design/essais/eclaireurs_v0326/scout_elfe.png`. Peintures d'origine dans `design/unites_3d/enemy.alliance.scout/references/`.
+- **Squelette** : modèle de l'orc pour le tronc et les bras.
+- **Jambes** : modèle Tripo créé par le porteur et Claude Code à partir de la seule peinture sud-est (accord du porteur, 25 décembre). Il fournit la botte (`jambes_maillage.npz`) ; le pantalon est refait d'un seul tenant. Méthode et réglages : étape 4 bis du guide.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 59,70, `foot` = (128,0 ; 208,8), `stride` = 43,455 px de jeu par cycle, `body` = 64, 65, 133, 154. Quatre planches, 4,8 Mo.
+- **Contrôles** : 137 sur 139. Les deux alertes restantes : teinte de la tunique, peinte plus sombre de dos ; petit saut de la main gauche à demi cachée par la cape en nord-ouest.
+- **Réserve** : la dague levée est dans la main gauche en sud-est et dans la main droite en sud-ouest, comme sur les peintures ; elle change donc de main dans un virage.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (6,6 Mo) ne servent plus ; à retirer avec l'accord du porteur.
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).
