@@ -44,6 +44,9 @@ for v in c.VUES:
     M = np.float32([[float(K["ech"]), 0, K["tr"][0]], [0, float(K["ech"]), K["tr"][1]]])
     a = cv.warpAffine(haut.astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
     b = c.lire(c.dossier(unite, "fixe", v) / "image_01.png")[..., 3] > 127
+    if any(p in c.derriere(cfg["vues"][v]) for p in cfg["vues"][v]["couches"]):  # la cape continue derrière les jambes, absentes ici : cet endroit ne se compare pas
+        jambes = cv.warpAffine((al & ~haut).astype(np.uint8) * 255, M, (c.RES, c.RES), flags=cv.INTER_LINEAR) > 127
+        a, b = a & ~jambes, b & ~jambes
     iou = (a & b).sum() / (a | b).sum()
     note(f"{v} pose fixe / peinture", iou, ">= 0.95", iou >= .95, "carte des pièces ou ordre des couches")
 
@@ -55,6 +58,12 @@ for v in c.VUES:
         h = y.max() - y.min()
         x_pied = x[y > y.max() - .10 * h]
         milieu = []
+        if "bouclier" in K["couches"]:  # il prolonge la jupe d'un côté : la jupe seule, lue sur l'image d'identité
+            ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
+            x_pied = c.x_pieds(unite, sortie, v, f, ide, im)
+            x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
+            ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean() - (cfg["vues"][v].get("decale") or 0))  # l'image d'identité précède le recentrage
+            continue
         for r in range(int(y.max() - .36 * h), int(y.max() - .26 * h), 4):  # plus longue suite pleine : sans le manche ni le bras écarté
             q = np.flatnonzero(im[r])
             q = max(np.split(q, np.flatnonzero(np.diff(q) > 1) + 1), key=len)
@@ -77,8 +86,10 @@ for v in c.VUES:
     # 3. glissement du pied à plat : sur le modèle, puis sur les images quand la botte reste visible
     dx = foulee / EN_JEU / N / 1.25 ** .5
     sens = 1 if c.base(v) == "se" else -1
+    t0, t1 = [x for x, a in G.q["tangage"] if a == 0][:2]  # pied à plat : entre ces deux moments du cycle (poses 6 à 14 pour une marche, moins pour une course)
+    PLAT = range(math.ceil(t0 * N) + 1, math.floor(t1 * N) + 2)
     sol = lambda n: np.arange(n)[:, None] * [dx, sens * dx / 2]
-    for cote, lettre, k, poses in (("droit", "R", (4, 13, 14, 15, 16), range(6, 15)), ("gauche", "L", (8, 17, 18, 19, 20), range(6 + N // 2, 15 + N // 2))):
+    for cote, lettre, k, poses in (("droit", "R", (4, 13, 14, 15, 16), PLAT), ("gauche", "L", (8, 17, 18, 19, 20), [f + N // 2 for f in PLAT])):
         P = (G.ecran([G.jambe(lettre, f)["A"] for f in poses]) + sol(len(poses))) * EN_JEU
         d = np.hypot(*np.ptp(P, 0))
         note(f"{v} pied {cote}, glissement du modèle (px de jeu)", d, "<= 0.6", d <= .6, "foulée, pente ou pente_cote")
@@ -112,6 +123,21 @@ for v in c.VUES:
     d = np.array([np.abs(p[i] - p[(i + 1) % N]).mean() for i in range(N)])
     note(f"{v} pire saut entre deux poses", d.max() / np.median(d), "<= 2", d.max() / np.median(d) <= 2, f"regarder la pose {d.argmax() + 1}")
     note(f"{v} raccord {N} -> 1", d[-1] / np.median(d), "<= 1.5", d[-1] / np.median(d) <= 1.5, "cycle mal fermé")
+    # 4 bis. mains et objets tenus : pas d'accroc d'une pose à la suivante, raccord compris (défaut relevé par le porteur sur le Maréchal :
+    # dernière pose du bras droit de la marche source fausse, épée qui saute au raccord). Le raccord des images entières ne le voit pas : les jambes y dominent
+    ids = [np.array(Image.open(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")) for f in range(1, N + 1)]
+    for p in ("main.L", "main.R", "arme", "bouclier"):
+        pts = []
+        for ide in ids:
+            ys, xs = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index(p) + 1))
+            pts.append((xs.mean(), ys.mean()) if len(xs) > 30 else (np.nan, np.nan))
+        a = np.array(pts)
+        if np.isnan(a).any():  # pièce absente ou cachée sur une pose : non mesurable
+            continue
+        s = np.hypot(*np.diff(np.vstack([a, a[:1]]), axis=0).T)
+        r = (s - 1) / np.maximum(np.mean([np.roll(s, k) for k in (-2, -1, 1, 2)], 0), 1e-3)  # pas comparé à ceux des deux poses de chaque côté, 1 px de tolérance
+        i = int(r.argmax())
+        note(f"{v} {p}, pire accroc d'une pose à la suivante", r[i], "<= 1.6", r[i] <= 1.6, f"pose {i + 1} -> {i % N + 2 if i < N - 1 else 1} : {s[i]:.1f} px")
     y, x = np.nonzero(np.max([q[..., 3] for q in cases], 0) > 8)
     marge = min(x.min(), y.min(), CASE - 1 - x.max(), CASE - 1 - y.max())
     note(f"{v} marge au bord de la case (px)", marge, ">= 3", marge >= 3, "arme ou foulée coupée")
@@ -124,11 +150,15 @@ TEINTES = cfg["vues"]["se"].get("teintes")  # botte de plusieurs matières : ce 
 def matieres(im, carte):
     r = {}
     for t in ("jupe", "bras") + (() if TEINTES else ("cuisse", "botte")):
-        q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (im[..., :3].max(-1) > 78)][:, :3].astype(np.float32)
+        q = im[np.isin(carte, [c.NOMS.index(p) + 1 for p in c.NOMS if p.split(".")[0] == t]) & (c.clarte(im[..., :3], cfg) > 78)][:, :3].astype(np.float32)
         gris = 1 - q.min(-1) / np.maximum(q.max(-1), 1) < .2
         rouge = ~gris & (q[:, 0] > 2 * q[:, 1])
         bleu = ~gris & (q[:, 2] > 1.5 * q[:, 0])
-        for nom, k in ((t, ~gris & ~rouge & ~bleu), (t + ", tissu rouge", rouge), (t + ", tissu bleu", bleu), (t + ", métal", gris)):
+        metal = ((t + ", métal", gris),)
+        if cfg["trait"].get("clarte"):  # armure de deux gris, plaque sombre et rebord clair : leur part change d'une vue à l'autre, pas leur teinte
+            coupe = cv.threshold(q[gris].max(-1).astype(np.uint8), 0, 255, cv.THRESH_OTSU)[0] if gris.any() else 0  # propre à chaque vue : une valeur fixe cacherait une vue plus claire
+            metal = ((t + ", métal sombre", gris & (q.max(-1) <= coupe)), (t + ", métal clair", gris & (q.max(-1) > coupe)))
+        for nom, k in ((t, ~gris & ~rouge & ~bleu), (t + ", tissu rouge", rouge), (t + ", tissu bleu", bleu), *metal):
             if len(q) and k.mean() > .1:
                 r[nom] = np.percentile(q[k], 75, 0)  # partie éclairée : la médiane dépend surtout de la part d'ombre visible dans chaque vue
     return r
@@ -169,7 +199,11 @@ if cfg.get("deux_mains"):
                 if len(x) > 100:
                     rang[s] = float((np.array([x.mean(), y.mean()]) - m0) @ u)
                     break
-        note(f"{v} arme à deux mains, main gauche plus près du fer que la main droite (px)", rang["L"] - rang["R"], "> 40", rang["L"] - rang["R"] > 40, f"mains échangées : {rang}")
+        vues_ = [s for s in "RL" if (num == c.NOMS.index(f"main.{s}") + 1).sum() > 100]
+        if len(rang) == 2 and (len(vues_) == 2 or not cfg["vues"][v].get("cape_devant")):
+            note(f"{v} arme à deux mains, main gauche plus près du fer que la main droite (px)", rang["L"] - rang["R"], "> 40", rang["L"] - rang["R"] > 40, f"mains échangées : {rang}")
+        else:  # de dos, la cape cache une main et le bras de ce côté, trop en raccourci pour la remplacer : la main visible doit rester celle du fer
+            note(f"{v} arme à deux mains, seule main visible : la gauche, celle du fer (0 ou 1)", float(vues_ == ["L"]), "= 1", vues_ == ["L"], f"mains visibles : {vues_}")
         # le manche reste rigide : sur les images, l'écart entre les mains et leur angle avec l'arme ne changent pas pendant le cycle
         P = []
         for f in range(1, N + 1):
@@ -181,6 +215,11 @@ if cfg.get("deux_mains"):
                 if len(x) > 300:
                     q[n] = np.stack([x, y], -1).astype(float)
             P.append(q)
+        # l'arme et les bras avancent avec le buste : pas de secousse propre (défaut relevé par le porteur sur le Chef de guerre : 3,6 à 4,4 px)
+        if all("arme" in q for q in P):
+            y = np.array([q["arme"][:, 1].mean() for q in P])
+            y = np.abs(np.roll(y, 1) - 2 * y + np.roll(y, -1)).max()
+            note(f"{v} arme à deux mains, plus forte secousse verticale (px du rendu par pose²)", y, "<= 2", y <= 2, "le bras tremble deux fois par pas : régler deux_mains.rebond")
         if all("main.L" in q and "main.R" in q for q in P):
             e = np.array([q["main.L"].mean(0) - q["main.R"].mean(0) for q in P])
             l, a = np.hypot(*e.T), np.degrees(np.arctan2(e[:, 1], e[:, 0]))
@@ -194,7 +233,14 @@ for p, main in () if cfg.get("deux_mains") else cfg["attaches"].items():
         num, _ = c.carte_vers_pieces(c.lire(c.source(unite, f"pieces_{v}.png")))
         if (num == c.NOMS.index(p) + 1).any():
             pres = c.dilate(num == c.NOMS.index(p) + 1, 15)
-            k[v] = max(("main.R", "main.L"), key=lambda m: (pres & (num == c.NOMS.index(m) + 1)).sum())
+            if (num == c.NOMS.index(main) + 1).any():
+                k[v] = max(("main.R", "main.L"), key=lambda m: (pres & (num == c.NOMS.index(m) + 1)).sum())
+            else:  # main cachée, derrière un bouclier par exemple : la plus proche d'après le squelette (noms échangés dans les vues retournées)
+                Z, K = np.load(c.dossier(unite) / f"pose_{v}.npz"), np.load(c.dossier(unite, v) / "pieces.npz")
+                y, x = np.nonzero((num[:, ::-1] if v in c.BASE else num) == c.NOMS.index(p) + 1)
+                loin = {m: np.hypot(*((Z["os2d"][list(Z["os"]).index(m)].mean(0) - K["tr"]) / K["ech"] - (x.mean(), y.mean()))) for m in ("main.R", "main.L")}
+                m = min(loin, key=loin.get)
+                k[v] = c.autre(m) if v in c.BASE else m
     if k:
         faux = [v for v in k if k[v] != main]
         note(f"« {p} » tenue par {main} dans les quatre vues, vues fautives", len(faux), "0", not faux and len(k) == len(c.VUES), f"mains trouvées : {k}")

@@ -29,10 +29,22 @@ PIECES = {
     "bras.R": (245, 130, 48), "avant.R": (255, 225, 25), "main.R": (128, 128, 0),
     "bras.L": (0, 130, 200), "avant.L": (70, 240, 240), "main.L": (0, 0, 128),
     "cuisse.R": (240, 50, 230), "cuisse.L": (250, 190, 212), "botte.R": (128, 0, 0), "botte.L": (170, 110, 40),
-    "arme": (128, 128, 128), "manche": (255, 255, 255), "bouclier": (170, 255, 195),
+    "arme": (128, 128, 128), "manche": (255, 255, 255), "bouclier": (170, 255, 195), "cape": (0, 90, 40),
 }
 JAMBES = ("cuisse", "botte")  # remplacées par les jambes en volume
 NOMS = [p for p in PIECES if p != "manche"]  # le manche fait partie de l'arme
+DERRIERE = ("cape",)  # pièces du haut du corps qui pendent derrière les jambes : premières dans « couches »
+
+
+def x_pieds(unite, sortie, vue, f, ide, vus):
+    """Abscisses des pieds. Un bouclier posé devant, aussi bas qu'eux, passait pour un pied : on lit alors les jambes seules."""
+    y, x = np.nonzero(vus)
+    bas = y.max() - .10 * np.ptp(y)
+    b = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == NOMS.index("bouclier") + 1))[0]
+    if len(b) and b.max() > bas:
+        y, x = np.nonzero(np.load(dossier(unite, sortie, base(vue)) / f"jambes_{f:02d}.npz")["id"])
+        bas = y.max() - .10 * (np.nonzero(vus)[0].max() - np.nonzero(vus)[0].min())
+    return x[y > bas]
 
 
 def fusion(base, dessus):
@@ -40,6 +52,12 @@ def fusion(base, dessus):
     if not (isinstance(base, dict) and isinstance(dessus, dict)):
         return dessus
     return {**base, **{k: fusion(base[k], v) if k in base else v for k, v in dessus.items()}}
+
+
+def derriere(vu):
+    """Pièces qui passent derrière les jambes dans cette vue. « cape_devant » : de dos, la cape couvre le dos et l'arrière des jambes.
+    « derriere » en ajoute, par exemple ["bouclier"] de dos."""
+    return (() if vu.get("cape_devant") else DERRIERE) + tuple(vu.get("derriere", ()))
 
 
 def base(vue):
@@ -134,6 +152,11 @@ def ouvriers(voulus, go):
         return voulus
     libre = min(m[2], m[4]) / 2 ** 30  # mémoire vive et mémoire engageable
     return max(2, min(voulus, int((libre - 3) / go)))
+
+
+def clarte(rgb, cfg):
+    """Valeur qui sépare la couleur du trait noir. trait.clarte (1 par défaut) la relève pour une unité sombre, dont l'armure passerait pour du trait."""
+    return rgb.max(-1) * cfg["trait"].get("clarte", 1)
 
 
 def disque(k):

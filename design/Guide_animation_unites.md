@@ -113,6 +113,8 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] Mêmes teintes par matière que la vue sud-est ; même façon de peindre les ombres, sans facettes dans une vue et dégradés dans une autre.
 - [ ] Arme, sangles, boucles et accessoires du même côté du corps dans les quatre vues ; rien ne disparaît sans raison d'une vue à l'autre.
 - [ ] **La tête de l'arme tourne avec le corps** : une arme à deux faces (marteau, hache) ne présente pas la même face à l'écran quand le personnage change de direction (Brise-remparts : même face en sud-est et en sud-ouest). À signaler ; ce n'est pas un changement de main. Pour calculer l'angle attendu, prendre la caméra de la chaîne (8° de plongée, personnages peints presque de face), pas les 30° du plateau.
+- [ ] **L'arme garde son sens par rapport à la marche.** Noter dans chaque vue vers où elle pointe : une épée qui pointe devant pointe à droite en sud-est et en nord-est, à gauche en sud-ouest et en nord-ouest. Deux vues opposées (sud-est et nord-ouest, sud-ouest et nord-est) montrent toujours des sens opposés à l'écran (Garde royal, sud-ouest : lame vers l'arrière). Une arme tenue droite vers le haut n'a pas ce problème.
+- [ ] **Bouclier et arme gardent leur taille** d'une vue à l'autre : mesurer leur hauteur, rapportée à celle du corps (Garde royal : bouclier 20 % plus petit de dos en nord-est, 10 % en nord-ouest).
 - [ ] **L'arme est droite** : mesurer la pente du manche et celle du fer **séparément**, dans chaque vue ; elles sont égales à 3° près. Mesurer d'un bout à l'autre cache la cassure (Capitaine humain : manche à 3°, fer à 20°, vu par le porteur).
 - [ ] **Le buste entier est tourné comme la tête** : l'épaulière lointaine est nettement plus petite que la proche, dans les quatre vues (Capitaine humain, sud-ouest : presque égales).
 - [ ] **Le bassin est tourné comme la tête, du même angle dans les deux vues de face.** Mesurer sur la peinture l'écart entre la boucle de ceinture et le milieu de la jupe : il doit être le même en sud-est et en sud-ouest, de signe opposé (Brise-remparts : 52 px contre 18, relevé par le porteur). Même contrôle de dos avec le pan arrière.
@@ -129,7 +131,7 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] `ANATOMIE ok=True`, et `fixe/VUE/image_01.png` redonne la peinture.
 
 **Marche**
-- [ ] Huit poses regardées en gros plan, une articulation à la fois : épaule, coude, poignet, hanche, genou, cheville.
+- [ ] Huit poses regardées en gros plan, une articulation à la fois : épaule, coude, poignet, hanche, genou, cheville. Découper le même carré dans la peinture et dans les huit poses, côte à côte, pour **chaque bras de chaque vue** : une planche entière ne montre pas ces défauts.
 - [ ] L'épaule reste au même endroit du buste ; aucun trou, aucune bosse, aucun trait noir à l'intérieur d'un membre.
 - [ ] Jambes possibles, talon puis pied à plat puis pointe, pas égaux.
 - [ ] Au passage, quand une botte recouvre l'autre, les deux pieds se distinguent encore : bordure, ombre ou contraste (réserve de Codex sur le Fantassin, nord-ouest).
@@ -144,6 +146,29 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] La planche place le rendu à côté de la peinture, à la même hauteur, avec un gros plan de l'endroit délicat.
 - [ ] Le corps entier a été revu, pas seulement l'endroit signalé la fois précédente.
 - [ ] Le message dit ce qui n'est pas vérifié, et n'appelle rien « juste » sur la seule foi des chiffres.
+
+### Quand Codex n'est pas disponible
+
+Demande du porteur, 23 décembre 2026 : « si tu peux faire sans lui fait, sinon mets de cote dans le document pour lui transmettre les instructions », puis « si tu bloques sur une unité et que c'est finalement que Codex qui pourrait résoudre ce problème, ne fait pas de forcing et passe sur une autre unité ».
+
+- **Faisable par Claude Code**, dans `references/retouches.py`, à partir des peintures de Codex : déplacer, tourner ou agrandir un objet déjà peint, refaire son trait, compléter une matière unie, dessiner une partie cachée, une bande dorée ou un petit poing.
+- **À laisser à Codex** : un visage, un buste vu sous un autre angle, un bras entier, une vue manquante, une arme à refaire.
+- Garder les originaux dans `references/peinture_VUE_codex.png`, sans jamais les modifier. Le script repart toujours d'eux.
+- Après deux essais sans résultat propre en gros plan, arrêter, écrire la commande dans `ECHANGES_CLAUDE_VERS_CODEX.md` et passer à une autre unité.
+- Dire au porteur ce qui est retouché, et le faire relire par Codex à son retour.
+
+**Retoucher une peinture.** Les fonctions sont dans `prototype/tools/animation_3d/retouche.py` ; `design/unites_3d/enemy.horde.guard/references/retouches.py` est l'exemple à copier (`python retouches.py se` ne refait qu'une vue).
+
+| Besoin | Fonction |
+| --- | --- |
+| Isoler un objet peint, zone par zone | `region(peinture, points, seuil)` : seuil 66 pour une unité claire, 42 pour une unité sombre, 30 à 34 pour un bois ou un cuir presque noir |
+| Le retirer sans laisser son contour | `sans(peinture, masque, trait, seuil)` |
+| Le remettre ailleurs, tourné, agrandi | `axe(de, vers, long, (direction, rotation), miroir, taille)` puis `deplace(peinture, masque, matrice)` : le trait est refait à l'épaisseur des autres |
+| Continuer une matière sous un autre objet | `etend(peinture, masque, sigma)` |
+| Dessiner un bord, un pli, une planche | `Morceau` : `plein`, `trait`, `image` |
+
+- **Prendre la main d'une autre vue** plutôt que d'en dessiner une : la main droite vue côté paume en nord-ouest sert en sud-ouest, tournée et agrandie, jamais retournée (Garde noir). Seul un objet symétrique, comme une épée, peut être mis en miroir.
+- **Sens des rotations** : un angle positif tourne dans le sens des aiguilles d'une montre à l'écran. Après `miroir`, contrôler sur l'arme entière que pommeau, garde et lame sont sur la même ligne (Garde noir : 26° d'écart au premier essai, vu en gros plan).
 
 ### Ce que le porteur regarde
 
@@ -169,10 +194,12 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 | Morphologie | État |
 | --- | --- |
 | Humanoïde à deux jambes, avec jupe, tunique courte ou pantalon | Couvert. Éprouvé sur l'orc, le Fantassin et le Colosse (massif, armure à pointes, bottes d'acier) ; variantes sans jupe, sans arme et sans revers de botte essayées techniquement le 22 décembre |
-| Bouclier, arme dans la main gauche | Prévu par l'outil (pièce `bouclier`, réglage `attaches`), pas encore éprouvé |
+| Bouclier au bras gauche | Pièce `bouclier`, réglage `bras_bouclier` (étape 6), bouclier peint en entier pour les vues de dos. Éprouvé sur le Garde royal, adopté par le porteur le 23 décembre |
+| Arme dans la main gauche | Prévu par l'outil (réglage `attaches`), pas encore éprouvé |
 | Arme à deux mains | Prévu par l'outil depuis le Capitaine humain : réglage `deux_mains` (étape 6) |
 | Arc | Non éprouvé : la corde et la main qui la tire bougent l'une par rapport à l'autre |
-| Robe longue, cape | Non éprouvé : la jupe suit les cuisses, une robe les cacherait. Une cape n'a pas de pièce |
+| Cape | Pièce `cape` : derrière les jambes (Garde noir), ou devant elles et sur tout le dos (`cape_devant`, Chef de guerre orc) (étape 6) |
+| Robe longue | Non éprouvé : la jupe suit les cuisses, une robe les cacherait |
 | Quadrupèdes, crabe, golem, engins | Non couvert |
 
 ### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
@@ -182,10 +209,12 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 | Unité | Image | À prévoir, d'après un simple coup d'œil |
 | --- | --- | --- |
 | Brise-remparts nain | `design/essais/siege_v0326/` | Fait le 23 décembre, squelette de l'orc. Barbe avec la tête, épaulières au buste pour le bras lointain |
-| Garde royal, Garde noir | `design/essais/gardes_v0325/` | Bouclier : prévu par l'outil, jamais éprouvé |
-| Éclaireurs elfe et gobelin | `design/essais/eclaireurs_v0326/` | Deux armes, une par main ; course penchée ; cape courte de l'elfe |
+| Garde royal | `design/essais/gardes_v0325/` | Fait le 23 décembre, squelette de l'orc. Épée, bouclier de dos et bracelets retouchés par Claude Code, Codex étant sans quota ; à relire par Codex |
+| Garde noir | `design/essais/gardes_v0325/` | Fait le 23 décembre, squelette de l'orc. Épée, bouclier de dos et cape retouchés par Claude Code, Codex étant sans quota ; à relire par Codex |
+| Éclaireurs elfe et gobelin | `design/essais/eclaireurs_v0326/` | Deux armes, une par main ; course penchée, jamais éprouvée ; cape courte de l'elfe. Elfe : la lame levée passe de la main gauche (sud-est) à la main droite (sud-ouest), à reprendre avant toute animation |
 | Capitaine humain | `design/essais/gardes_v0325/` | Choisi le 23 décembre. Arme à deux mains. Fait le 23 décembre, squelette de l'orc, après une livraison de Codex : vue sud-ouest repeinte, hallebarde redressée |
-| Maréchal, Chef de guerre orc | `design/essais/chefs_v0326/` | Cape longue ; main de l'arme à vérifier d'une vue à l'autre |
+| Chef de guerre orc | `design/essais/chefs_v0326/` | Marche faite le 24 décembre, squelette de l'orc, cape longue comprise. Bout de hache de dos, pointe d'épaulière, bague du manche et capes retouchés par Claude Code, Codex étant sans quota ; à relire par Codex |
+| Maréchal | `design/essais/chefs_v0326/` | Même cape longue que le Chef de guerre : reprendre ses réglages. Arme du même côté du corps dans les quatre vues. La main droite est en acier en sud-ouest, en cuir en nord-est, à moitié des deux en sud-est, à accorder |
 | Guerrier orc | `design/essais/infanterie_v0326/infanterie_guerrier.png` | Contient une vraie vue nord-ouest, alors que celle en jeu est composée |
 
 Séparer les quatre personnages, un fichier `peinture_VUE.png` chacun, même taille d'image, semelles sur la même ligne, sans les redimensionner. Vérifier la « Fiche de contrôle », puis passer à l'étape 4. **Ne commander que ce qui manque.**
@@ -265,16 +294,24 @@ Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une secon
 - Si un bras part ailleurs, changer sa direction dans `vues.VUE.statique` : `[vers sa gauche, vers l'arrière, vers le haut]`. Pour ne pas chercher à tâtons, lire les articulations peintes sur `pose_VUE.png` et lancer `python -X utf8 orientation.py ID VUE bras.L=x1,y1,x2,y2 avantbras.L=…` : l'outil donne les lignes à copier.
 - **Avant-bras vu en raccourci** (poing devant le coude) : ajouter `,avant` si l'os vient vers l'œil, `,arriere` s'il s'éloigne : `avantbras.R=480,738,428,722,avant`. L'outil respecte alors la longueur peinte et en déduit la profondeur.
 - **Même taille dans les quatre vues.** Le calage automatique donne une échelle par vue (de 0,997 à 1,042 pour le Fantassin), et l'unité grossirait en tournant. Si les quatre peintures sont à la même échelle, imposer le même `place.ech` partout et régler `place.tr` pour que la ceinture soit à la même hauteur.
-- **Arme tenue à deux mains** : `"deux_mains": {"retard": 2}`. L'arme et les deux mains deviennent un seul objet rigide, porté par la poitrine avec deux poses de retard ; chaque bras suit de l'épaule au poignet. Le manche ne peut donc ni plier ni glisser. Placer d'abord les os de main **sur le manche**, y compris les mains cachées de dos : c'est de là que l'outil calcule le mouvement. Dans `couches`, l'arme passe devant le buste et derrière les mains de face ; de dos, elle est tout au fond.
+- **Arme tenue à deux mains** : `"deux_mains": {"retard": 2, "rebond": 0}`. L'arme et les deux mains deviennent un seul objet rigide, porté par la poitrine ; chaque bras suit de l'épaule au poignet. `retard` ne concerne que le balancement des épaules, une fois par cycle. `rebond` : 0 donne à l'arme le même rebond que le buste, au même moment. **Toujours l'écrire** : sans lui, l'arme reçoit le rebond brut du squelette en retard, et les bras tremblent deux fois par pas (retour du porteur sur le Chef de guerre). Le manche ne peut donc ni plier ni glisser. Placer d'abord les os de main **sur le manche**, y compris les mains cachées de dos : c'est de là que l'outil calcule le mouvement. Dans `couches`, l'arme passe devant le buste et derrière les mains de face ; de dos, elle est tout au fond.
+- **Bouclier** : l'avant-bras, la main et le bouclier forment un seul bloc, comme avec de vraies sangles ; seuls l'épaule et le coude jouent. Réglage commun `"bras_bouclier": {"bras": 0.5, "incline": 0.12}` : part du balancement du bras, et part de cette rotation transmise au bouclier. Il s'applique dès qu'une pièce `bouclier` existe. Ordre des `couches` à fixer dans chaque vue : de face, le bouclier passe devant tout ; de dos, derrière le bras qui le porte (il est tout au fond en nord-est). Placer l'os de l'avant-bras gauche plié devant le ventre, la main vers la poignée.
 - **Traits qui traversent deux pièces** (plis d'une écharpe, sangle sous un manche) : `"trait": {"suite": 12}`. Les traits de la pièce de derrière continuent jusque sous la voisine ; sans lui, une bande unie de quelques pixels borde la pièce de devant. À mettre pour toute nouvelle unité.
 - **Médaillon ou boucle à cheval sur deux pièces** : le donner à la pièce de devant, avec son contour. Sinon son cercle noir est coupé en deux.
-- **Bras lointain dont on ne voit qu'un bout** (manche et coude, de dos) : une seule pièce `bras`, sans `avant`. Deux petites pièces s'écartent en marchant et découvrent du noir entre elles.
+- **Bras lointain dont on ne voit qu'un bout** (manche et coude, de dos) : une seule pièce `bras`, sans `avant`. Deux petites pièces s'écartent en marchant et découvrent du noir entre elles. **S'il tient une arme à deux mains**, tout donner à `main` : poing, brassard et bout de coude suivent alors l'arme d'un seul bloc, et leur bout caché glisse sous l'épaule (Chef de guerre, nord-est).
 - **Avant-bras presque caché derrière le poing** : ne pas en faire une pièce. Un croissant de quelques pixels se salit en marchant ; le donner à `main`.
 - Si tout le corps est décalé par rapport au squelette, régler `vues.VUE.place.tr`. Repère : la jupe et la boucle de ceinture, pas la tête, que chaque peinture incline un peu autrement.
-- Si une partie cachée ressort mal pendant la marche (épaule sous la tête, par exemple), fournir la pièce peinte en entier : `entiere_VUE_PIECE.png`, par exemple `entiere_sw_bras.R.png`, mêmes dimensions que la peinture, le reste transparent. La chaîne montre alors cette peinture au lieu d'un remplissage.
+- Si une partie cachée ressort mal pendant la marche (épaule sous la tête, par exemple), fournir la pièce peinte en entier : `entiere_VUE_PIECE.png`, par exemple `entiere_sw_bras.R.png`, mêmes dimensions que la peinture, le reste transparent. La chaîne montre alors cette peinture au lieu d'un remplissage. Pour `arme` et `bouclier`, objets rigides, la pièce entière remplace tout, visible compris : elle doit se superposer au pixel près à la peinture.
+- **Après une retouche de peinture**, même minime, les numéros de zones changent (Chef de guerre : la pièce rouge et la plaque ont échangé leurs numéros après l'effacement d'une petite pointe). Les reprendre par recouvrement avec l'ancienne peinture, puis relire une à une les zones couvertes à moins de 80 %.
 - **Trait peint gardé** : `"trait": {"peint": 8.4}` garde le contour de Codex au lieu de l'effacer et de le retracer. À utiliser dès qu'une unité a des pointes, des piquants ou du tissu en dents : retracé, un angle vif devient rond. La valeur est l'épaisseur du trait dans la peinture (8,4 px chez l'orc, le Fantassin et le Colosse). L'orc et le Fantassin gardent l'ancien réglage, validé. **Mesurer le trait, ne pas recopier la valeur** : celui du Brise-remparts est plus fin (7 px).
 - **Jonctions** : `"trait": {"jonction": 4}` garde aussi le trait propre à la pièce de derrière quand le noir entre deux pièces est épais. À mettre pour toute nouvelle unité au trait peint gardé.
 - **Armure de plaques** : `"armure": true` rend le buste et la jupe presque rigides. Sans lui, un liseré droit ondule quand le buste tourne. À mettre pour une unité en plates ; pas pour un torse nu ou du tissu.
+- **Tissu peint derrière une jambe** (pan arrière aperçu entre la jambe et le bouclier) : la jupe est dessinée devant les jambes, il les cacherait. Le retirer avec `vues.VUE.coupe` : `"coupe": {"jupe": [[[430, 499], [462, 474], …]]}`, polygones en pixels de la peinture. Ce réglage reste propre à sa vue.
+- **Cape ou pans qui pendent derrière les deux jambes** (Garde noir) : ne pas les couper, en faire une pièce `cape`, première dans `couches`. Elle passe derrière les jambes, tout le reste devant. Fournir `entiere_VUE_cape.png` : la cape complète, y compris ce que les jambes et le corps cachent, sinon le décor se voit quand une jambe s'écarte. Son ourlet balance avec un temps de retard : `"cape_balance": [6, 3]`, en pixels du rendu, une fois par cycle et une fois par pas.
+- **Cape longue vue de dos** (Chef de guerre orc) : elle couvre le dos **et** l'arrière des jambes. Mettre `"cape_devant": true` dans la vue de dos : la cape passe alors devant les jambes, comme une jupe, et sa place dans `couches` est libre (après `jupe`, avant `buste`). Les deux vues de face gardent l'ordre habituel, cape au fond. Le réglage est propre à chaque vue ; `decoupe.py`, `assemble.py` et `controles.py` le suivent.
+- **Cape de face peinte en entier** : ajouter `"trait": {"cape_seule": true}`. Sans lui, l'outil prolonge en plus la partie visible, et des lambeaux sans contour dépassent sous l'ourlet peint.
+- **Tête nue** : `"trait": {"tete_nue": true}`. L'ombre que l'outil pose au bas d'un casque laissait un filet sombre dans la peau claire de la nuque et de l'oreille.
+- **Unité sombre** : `"trait": {"clarte": 1.7}`. L'outil sépare la couleur du trait à la luminosité 58 à 78 ; une armure presque noire passait tout entière pour du trait. Ce réglage relève la luminosité lue, sans changer une couleur. Le choisir pour que l'aplat le plus sombre du dessin, multiplié par lui, dépasse 75 (Garde noir : bouclier à 44, armure à 60).
 - `fixe/VUE/image_01.png` doit redonner le haut du corps de la peinture. **Point d'arrêt : si ce n'est pas le cas, ne pas animer.**
 
 ### Étape 7 : régler la marche sur huit poses
@@ -296,6 +333,9 @@ Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une secon
 | Semelle trop sombre pour recevoir un numéro de zone | Donner ses teintes dans `teintes`, du sombre au clair : `"semelle": [[34, 24, 18], [58, 41, 31], [74, 53, 40]]` (Capitaine) |
 | Pied plus long que sur la peinture, surtout de dos | `pied` dans `jambes.commun`, et une valeur propre dans `jambes.ne` ; écrit ailleurs, il est ignoré sans alerte (Capitaine : 0,66 et 0,62) |
 | Botte d'acier à bandes d'or (Capitaine) | `revers` pour la bande du genou, `bande` pour celle de la cheville (son 4e nombre l'incline vers le cou-de-pied), `coque` avec un 4e nombre très négatif pour un liseré qui fait tout le tour du pied, `r_tige` plus étroit en bas |
+| Genouillère à rebord clair et plaque foncée (Garde noir) | `ecusson` [demi-largeur en degrés, marge] : plaque à cinq pans, pointe en haut, au milieu du `revers` ; sa teinte dans `matieres.ecusson` |
+| Bosses noires au genou et au bord de la tige, de dos (Chef de guerre) | Genouillère et clous vus par la tranche : `"ecusson": null` et `"clous": [[82, 0.66, 0.12], …]` dans `jambes.ne`, sur le côté de la jambe comme sur la peinture |
+| Métal des bottes plus sombre de dos | La peinture de dos ne montre que le talon à l'ombre : donner en `teintes` de `vues.ne` trois teintes de la vue de face, assombries de 5 % |
 | Bande de cuisse visible sous le revers, de dos | Le mollet dépasse de la tige : allonger `revers` ou élargir le haut de `r_tige` |
 | Botte de plusieurs matières (Brise-remparts) | `coque` découpe le pied en semelle, liseré, talon et coque d'orteils ; `matieres` donne la teinte de chaque partie ; `vues.se.teintes` et `vues.ne.teintes` relèvent ces teintes dans les zones numérotées (`{"or": [17, 24]}`) ; `metal` dit lesquelles brillent |
 | Personnage court sur pattes (Brise-remparts) | Garder `place.tr` sur la ceinture pour que les épaules tombent juste, puis baisser `hanche_u`, `cuisse`, `tibia`, `recul_px`, et remonter le sol avec `jambes.VUE.y0` |
@@ -308,6 +348,12 @@ Sur l'orc, une première passe à l'œil donne 95 % de bonne découpe, une secon
 ### Étape 8 : rendre et contrôler
 
 `python unite.py tout ID`. Les contrôles chiffrés doivent tous être `ok`. Puis regarder, dans cet ordre : `dessin.png`, les quatre `poses_VUE.png`, `jambes.png`, `gros_plan.webm`.
+
+**Allure de la vidéo.** Écrire dans `unite.json` `"jeu": {"vitesse": …, "taille": …}` : la vitesse du profil en cases par seconde (`ENEMY_TYPES` de `valley_model.gd`, ou le fichier `*_encounters.gd` de l'unité) et sa taille (`_enemy_scale` de `valley_view.gd`). `gros_plan.webm` tourne alors à l'allure du jeu à vitesse ×1 : un cycle dure 0,6 s pour le Guerrier orc et 3,1 s pour le Chef de guerre. Un mouvement se juge à cette allure, puis à ×2.
+
+**Poses par seconde.** Calculer `48 × vitesse × 30,19 / (foulée × taille)` : c'est le nombre de poses visibles par seconde à ×1. Sous 20, le porteur voit une légère saccade (Chef de guerre : 15 ; Colosse, accepté : 24). La vitesse minimale du jeu est ×1,5 depuis le 24 décembre 2026 : multiplier ce nombre par 1,5.
+
+**Accord des gestes.** Regarder un bras à la fois, par rapport à son épaule, puis à la jambe opposée : un seul balancement par cycle, au rythme des épaules, et le même rebond que le buste.
 
 **Point d'arrêt.** Se poser les questions du porteur : est-ce bien le même personnage ? Sa main droite est-elle la même dans les quatre directions ? Peut-on suivre chaque bras de l'épaule au poing, sans trou ni saut, dans chaque pose ? Les tissus, sangles et bottes sont-ils propres ? Cette jambe est-elle possible ? Le mouvement est-il naturel, pas robotique ?
 
@@ -351,6 +397,8 @@ Ajouter la ligne du journal, compléter le registre, et remonter dans `defauts.j
 | `orientation.py` | Oriente les os d'un bras sur la peinture |
 | `anatomie.py` | Cahier des charges du corps, squelette posé sur les quatre peintures |
 | `controles.py`, `video.py` | Contrôles, images et gros plan |
+| `etude.py` | Examiner une marche : `grand` (peinture et poses, même échelle), `zoom`, `trous`, `mouvement`, `centre` |
+| `retouche.py` | Déplacer, effacer ou compléter un objet peint |
 
 Valeurs de référence de l'orc : 48 poses, cases de 256 px, `display_height` 63,32, appui (128 ; 208,8), foulée 17,466 px de jeu, 5,3 Mo pour quatre planches, 34 px de haut en jeu.
 
@@ -376,6 +424,7 @@ Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valide
 | Arme à deux mains : écart entre les mains, variation sur le cycle | au plus 2 px du rendu | sans objet (Capitaine : 0,2) |
 | Arme à deux mains : angle entre les mains et le manche, variation sur le cycle | au plus 1° | sans objet (Capitaine : 0,16°) |
 | Arme à deux mains : main gauche plus près du fer que la droite, dans les quatre cartes | plus de 40 px de peinture | sans objet (Capitaine : 230 à 264) |
+| Arme à deux mains : plus forte secousse verticale de l'arme, d'une pose à l'autre | au plus 2 px du rendu | sans objet (Chef de guerre : 0,9 à 1,1, contre 3,6 à 4,4 avant réglage) |
 | Écart entre deux pièces voisines d'un bras | au plus 16 px de peinture | 1 px |
 | Main au-delà du brassard, dans l'axe de l'avant-bras | plus de 10 px de peinture | 31 à 63 px |
 | Main devant le poignet si l'avant-bras vient vers l'œil, derrière s'il s'éloigne | toujours | oui |
@@ -409,6 +458,17 @@ Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valide
 | Le décor se voit entre la barbe et le bras lointain, sur une vingtaine de poses (Brise-remparts, relevé par le porteur) | La peinture ne montre pas ce flanc, caché au repos ; la partie cachée calculée s'arrêtait sous la barbe | Peindre le morceau caché : `entiere_VUE_buste.png` et `entiere_VUE_jupe.png` (même taille que la peinture, transparents ailleurs). Avec `jonction`, ils s'ajoutent sous les pièces voisines. L'avant-bras lointain passe alors devant le buste dans `couches`. Exemple : `design/unites_3d/enemy.alliance.siegebreaker/references/retouches.py` | Réglé |
 | Buste vu de face alors que le personnage marche de côté (Brise-remparts, sud-ouest, relevé par le porteur) | Bassin peint presque de face ; tête et épaules, elles, étaient tournées | Rotation du bas du buste, de la ceinture et de la jupe dans la peinture (`references/retouches.py`), peinture de Codex gardée dans `references/`. À vérifier à la livraison pour l'éviter | Réglé, adopté par le porteur |
 | **Arme tordue** : le fer ne prolonge pas le manche (Capitaine humain, relevé par le porteur) | Manche et fer peints séparément de chaque côté de la main, 17 à 19° d'écart de face, 7° de dos | Peinture à reprendre par Codex avant toute découpe : l'arme est une pièce rigide, l'outil garderait la cassure dans les 48 poses. Livré droit du premier coup, avec la règle talon → pointe demandée à Codex | Réglé |
+| Épée qui pointe vers l'arrière dans une seule vue (Garde royal, sud-ouest) | Vue peinte comme l'autre vue de face : la lame part vers la droite dans les deux | Lame, garde et pommeau de Codex repris d'une autre vue et retournés, une épée étant symétrique ; **la main ne se retourne pas** : poing redessiné du côté du pouce. Ce que l'ancienne lame cachait est dessiné dessous (`epee_sw` dans `references/retouches.py`) | Réglé, main à relire par Codex |
+| Bouclier plus petit de dos que de face (Garde royal) | Tailles non comparées entre les vues | Bouclier peint agrandi autour de la poignée (1,22 en nord-est, 1,11 en nord-ouest), trait refait à 7 px, bras et corps reposés par-dessus (`bouclier` et `sans` dans `references/retouches.py`) | Réglé |
+| Bouclier qui bascule d'environ 35° à chaque pas (Garde royal, premier essai) | L'outil le tournait avec la main, comme une arme | Bloc rigide avant-bras, main et bouclier, inclinaison réduite à 12 % de celle du bras (`bras_bouclier`) : ±2,3° au plus | Réglé |
+| Jour entre le bouclier et la hanche de dos, pointe du bouclier coupée (Garde royal) | Ce que le corps et la jambe cachent n'est pas peint ; cela se découvre en marchant | `entiere_VUE_bouclier.png` : bouclier entier, pris tel quel par l'outil. **À demander dans la première commande de toute unité à bouclier** | Réglé |
+| Fin filet noir qui dessine l'ancien contour du bras sur le bois du bouclier (Garde royal, de dos) | Bois presque noir (59, 50, 46), pris pour le trait du bras et emporté avec lui | `decoupe.py` : ce qui se voit du bouclier peint en entier lui appartient. Autour du bras, garder au moins 9 px de trait sur la peinture, sinon son contour est grignoté | Réglé |
+| Gant de cuir réduit à des miettes brunes (Garde royal, nord-ouest) | Même cause : cuir presque noir | Cuir éclairci d'environ 30 % sur la peinture. **Une matière sous 70 de luminosité maximale se confond avec le trait** | Réglé |
+| Bavures noires et dorées au bout d'une épée à moitié cachée (Garde royal, nord-ouest) | L'arme n'est peinte que par morceaux ; l'outil inventait la suite | `entiere_VUE_arme.png` : arme entière, d'un seul bloc | Réglé |
+| Alerte « pieds sous le buste » à 47 px alors que le corps est droit (Garde royal, sud-ouest) | Le contrôle mesurait la jupe et le bouclier ensemble | `controles.py` mesure la jupe seule quand il y a un bouclier : 4 à 10 px | Réglé |
+| Tache dorée et point noir sur la jupe, sous l'épée (Garde royal) | L'épée cache l'ourlet et la bordure ; l'outil prolongeait la couleur la plus proche. Le trait de la pointe, plus long que les autres, restait sur le tissu | Morceau caché dessiné dans `entiere_se_jupe.png`, pointe du trait raccourcie (`references/retouches.py`) | Réglé en sud-est |
+| Filet noir et pointillés bleus à côté de la jupe (Garde royal) | Pan arrière visible derrière la jambe, partagé à moitié entre la jupe et la jambe | `vues.VUE.coupe` | Réglé en sud-est |
+| Bottes à liseré doré que le dessin n'a pas (Garde royal) | Réglages repris du Capitaine sans relire la peinture | `matieres.lisere` et troisième valeur de `coque` à relire sur chaque peinture ; `teintes` à relever zone par zone, en mesurant la couleur de chaque numéro | Réglé |
 | Buste, épaules et bras vus de face en sud-ouest (Capitaine humain) | Même défaut que le bassin du Brise-remparts, étendu à tout le haut du corps | Vue à repeindre par Codex : une rotation de la peinture ne suffit plus quand les épaules et les bras sont en cause. Livré juste du premier coup, avec un repère d'orientation | Réglé |
 | Traits du buste coupés avant le manche ou la main, bande unie au bord (Capitaine) | L'outil recolorait une bande de 4 à 12 px au bord de la voisine, sans les traits ; tout trait proche était aussi donné à la pièce de devant | `trait.suite` : seul le contour de la voisine part avec elle, les autres traits continuent dessous | Réglé |
 | Morceau « entier » de Codex décalé de quelques pixels par rapport à la peinture (bustes seuls du Capitaine) | Le morceau caché est un nouveau dessin, pas un calque | Ne pas l'utiliser au bord visible. Il a servi à refaire le plastron sous le manche, puis `trait.suite` a suffi | À savoir |
@@ -423,6 +483,30 @@ Les seuils viennent de l'orc adopté. Ils signalent un problème ; ils ne valide
 | Tache brune au bord de la tête du marteau | La partie cachée de l'arme prenait partout la couleur du manche | Avec `jonction`, le bois ne se prolonge que depuis le manche | Réglé |
 | Bout de bras qui part avec la barbe | Acier trop sombre pour recevoir un numéro, rattaché à la pièce voisine | Regarder `carte_VUE.png` autour des ombres ; poser un point dans la bonne pièce (`points`) | À surveiller |
 | Éclat beige entre le manche et l'épaulière | Reste du fond de la planche de Codex, enfermé entre deux pièces | Effacé dans `peinture_VUE.png` ; regarder les petites zones numérotées isolées | À surveiller |
+| Cape qui passe devant les jambes, ou décor visible quand une jambe s'écarte (Garde noir) | Une seule pièce de tissu dans la chaîne, la jupe, toujours devant les jambes | Pièce `cape` au fond, peinte en entier (`entiere_VUE_cape.png`) ; elle s'arrête sous le contour extérieur du bouclier, d'un bras ou de l'arme, sinon elle en ressort en ergot | Réglé |
+| Griffures sombres sur la partie dessinée de la cape (Garde noir) | Bords mêlés de trait prolongés avec la couleur | Ne prolonger que l'intérieur franc de la matière, loin du trait (`cape` dans `references/retouches.py`) | Réglé |
+| Trait mangé et métal en dents de scie entre l'écharpe et l'épaulière (Garde noir) | Sous la tête, l'outil prolonge le métal ; le trait peint s'amincit dès que la tête bouge | `entiere_VUE_buste.png` : le trait peint, puis du noir sous la capuche (`sous_la_capuche`), jamais à moins de 11 px du bord du personnage | Réglé |
+| Ligne en dents de scie au milieu de la capuche (Garde noir) | Capuche et écharpe séparées par des points alors qu'aucun trait ne les sépare | Toute la zone à `tete` ; **relancer `pieces` après chaque changement de `zones`** : `tout` ne refait pas la carte | Réglé |
+| Rivet de l'épaulière mordu par le bras, de dos (Garde noir) | Rivet donné au buste, alors que le bras passe devant lui | Le donner au bras, avec son contour | Réglé |
+| Vues d'origine de 218 px de haut, trois fois plus petites que le sud-est (Capitaine orc) | Études de garnison dessinées à la taille de l'ancienne animation | Agrandies ×2,95 (`references/prepare.py`), bords resserrés : assez pour un rendu de 150 px. Accorder ensuite rouge, peau, cuir et les **deux** gris du métal, chacun à part | Réglé |
+| Pièces ou teintes fausses après une retouche de couleur (Capitaine orc) | Les numéros de `zones` et de `teintes` suivent la taille des zones : une retouche les renumérote, souvent sans message | Régler les couleurs **avant** d'attribuer les zones. Sinon, faire correspondre anciens et nouveaux numéros par recouvrement, puis comparer les cartes des pièces | À surveiller |
+| Bouclier devant la jambe, de dos (Capitaine orc) | Les jambes étaient dessinées sous tout le haut du corps | `vues.VUE.derriere` : `["bouclier"]` le place derrière les jambes, comme la cape | Réglé |
+| « Pieds sous le buste » : 116 px d'écart annoncés à tort (Capitaine orc) | Un bouclier posé devant, aussi bas que les pieds, comptait comme un pied | Les pieds se lisent alors sur les jambes seules (`commun.x_pieds`) | Réglé |
+| Bord dentelé de l'épaulière, ou traînées dessous, quand elle s'écarte (Capitaine orc) | Partie cachée prolongée au hasard | `entiere_VUE_PIECE.png` par `dessous()` de `references/retouches.py` : le trait, puis du noir ; `coupe` retire l'ergot sur la silhouette | Réglé |
+| `installer` refusait une unité qui a une chute dessinée (Capitaine orc) | Autre taille de case | `installer` ramène ces planches à la nouvelle case et au même appui | Réglé |
+| Pose sortie avec un buste rongé et un bras détaché (Éclaireur gobelin) | Deux sessions préparaient la même unité : le dossier de rendu `C:\Projet\.tools\animation_3d\ID` est commun à toutes les copies du dépôt | Une unité, une seule session. Après une collision, relancer `pose` avant de juger | À surveiller |
+| « Main au bout de l'avant-bras » annoncée fausse alors que le bras est juste (Éclaireur gobelin) | Dague peinte avec le poing, dans la même pièce : la lame déplace le milieu de la main | `lame_dans_la_main: true` dans `unite.json` : `anatomie.py` mesure la main sans son acier | Réglé |
+| Pieds toujours annoncés décalés malgré `decale` (Garde noir) | Pour une unité à bouclier, la jupe était lue sur une image faite avant le recentrage | `controles.py` et `etude.py centre` ajoutent `decale` | Réglé |
+| Armure ou bouclier découpés n'importe comment (Garde noir) | Matières presque noires, prises pour du trait | `trait.clarte` | Réglé |
+| Fausse alerte « pose fixe » à 0,89 et teinte « métal » à 21 (Garde noir) | La cape complète apparaît là où les jambes la cachent ; armure de deux gris, dont la part change selon la vue | `controles.py` : zone des jambes écartée quand il y a une cape ; gris sombre et gris clair comparés à part quand `trait.clarte` est réglé | Réglé, contrôlé |
+| « L'animation du bras est trop rapide, pas coordonnée avec son corps et sa marche » (porteur, Chef de guerre) | 1. `deux_mains` appliquait le retard au rebond brut du squelette, puis la correction du rebond sans retard : l'arme montait et descendait deux fois par pas à contretemps du buste. 2. `gros_plan.webm` jouait toutes les unités à l'allure du Guerrier : cinq fois trop vite pour ce boss | `deux_mains.rebond: 0` ; nouveau contrôle « plus forte secousse verticale » ; `jeu` dans `unite.json` donne l'allure réelle à la vidéo | Réglé. Le Capitaine humain, adopté, a la même secousse (3,8 à 4,7 px) : ne le changer qu'avec l'accord du porteur |
+| Éclats verts et rouges au coude, poignet qui s'ouvre, de dos (Chef de guerre) | Bras lointain coupé en trois petites pièces, dont une main fixée à l'arme. `CONTROLES` était au vert : seul le gros plan de chaque articulation, sur huit poses, l'a montré | Tout le bras visible dans `main`, sans `bras` ni `avant` | Réglé, à surveiller |
+| Lambeaux rouges sans contour sous l'ourlet de la cape, de face (Chef de guerre) | La partie visible était prolongée en plus de la cape peinte en entier | `trait.cape_seule` | Réglé |
+| Filet noir en zigzag dans la nuque, l'oreille ou la crinière quand la tête bouge (Chef de guerre) | Ombre prévue pour le bas d'un casque, posée 1 px trop loin dans une peau claire | `trait.tete_nue` | Réglé |
+| Menton qui coule vers la main quand le visage touche le poing (Chef de guerre) | Sous la main, le menton n'a pas de contour peint : sa teinte s'y prolonge | Dessiner le contour caché dans `entiere_VUE_tete.png` et limiter la tête avec `coupe` | Réglé |
+| Petite pointe noire au bout de la jupe, près d'un bras (Chef de guerre) | Bout de contour du bras donné à la jupe | `vues.VUE.coupe` sur cet endroit | Réglé, à surveiller |
+| Contrôle des deux mains qui s'arrête ou crie à l'échange, de dos (Chef de guerre) | La cape cache la main droite et presque tout le bras | `controles.py` : avec `cape_devant` et une main cachée, il vérifie que la main visible est la gauche | Réglé, contrôlé |
+| « Pieds à 140 px de la jupe » alors qu'ils sont centrés, de dos (Chef de guerre) | `etude.py centre` lisait le petit pan de jupe qui dépasse de la cape | Avec `cape_devant`, il lit la silhouette sous les bras, comme `controles.py` | Réglé, contrôlé |
 | Contour et traits d'épaisseur variable | Traits de la peinture tournés et réduits avec les pièces | Traits effacés puis retracés à 7,5 et 6 px | Réglé |
 | Taches de peau sur les bottes | Carte des pièces qui déborde sur la matière voisine | Teintes étrangères écartées de la palette ; corriger la carte | Réglé, à surveiller |
 | Éclat sombre sur le manche | Zone du manche qui mord sur la lame | Refaire cette zone de la carte | À surveiller |
@@ -475,6 +559,8 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | Personnage massif qui semble marcher sur un seul pied | Marche vue trop de face : la jambe arrière disparaît derrière la jambe d'appui | `cap` plus petit **dans `jambes.se` et `jambes.ne`** (24 et −26 pour le Brise-remparts) et `voie` modérée : trop large, elle ramène les pieds l'un derrière l'autre. Pour le Colosse, seule la `voie` a joué : son `cap` de 29, posé dans `commun`, n'avait aucun effet | Réglé |
 | Bord de jupe qui se replie | Tissu qui suit trop la cuisse | `jupe_suit` 0,6, amorti sous la ceinture | Réglé |
 | Texture qui grouille sur les jambes | Grain calculé à l'écran | Grain attaché à la surface | Réglé |
+| Unité qui court au lieu de marcher (Éclaireur gobelin) | La marche commune garde toujours un pied au sol | `jambes.commun.appui` sous 0,5 (0,36) : les deux pieds quittent le sol entre deux appuis ; `marche.course` : [hauteur du bond en px, moment du sommet dans le cycle], et `tangage` recalé sur l'appui court. `controles.py` lit les poses de pied à plat dans `tangage` | Réglé, contrôlé |
+| Pli de tige dessiné en travers de la pointe du pied (Éclaireur gobelin) | Avec `coque`, le dessus du pied porte le même numéro de partie que la tige | Pli limité à la tige dans `jambes.py` | Réglé |
 
 ### Jeu et outils
 
@@ -554,12 +640,17 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | Colosse troll `enemy.horde.colossus` | 22 décembre 2026, adopté par le porteur (« Oui, on la garde ») | Trait peint gardé, bottes d'armure, pieds plus écartés, épaulières lointaines au buste | Un pied mal peint, relevé par le porteur avant l'animation ; marche adoptée à la première présentation | Pointes arrondies, traits partagés entre pièces, épaulière lointaine, jambe arrière cachée, pied peint du mauvais côté. Sans commande à Codex ni Tripo |
 | Brise-remparts nain `enemy.alliance.siegebreaker` | 23 décembre 2026, adopté par le porteur (« Oui, on la garde ») | Trait peint de 7 px avec jonctions, armure rigide, bottes de quatre matières, jambes courtes, balancement réduit | Un seul retour, adopté à la deuxième présentation : flanc manquant sous le bras, bassin sud-ouest peint de face, jambes désaxées | Les trois défauts relevés, liserés qui ondulent, ergots aux jonctions, trou au flanc, couleur du manche sur la tête du marteau, marteau peint sous le même angle dans deux vues. Sans commande à Codex ni Tripo |
 | Capitaine humain `enemy.alliance.garrison` | 23 décembre 2026, v0.338, adopté par le porteur (« Oui, on la garde ») | Arme à deux mains (`deux_mains`), traits prolongés (`trait.suite`), bras lointains d'un seul bloc, armure rigide, bottes d'acier à bandes d'or, pied réduit (0,66 de face, 0,62 de dos) | Un retour avant l'animation : hallebarde tordue sur la peinture ; une livraison de Codex. Marche adoptée à la première présentation | Arme tordue, vue sud-ouest de face, traits coupés au bord des pièces, taches noires au coude lointain, galon caché par la main, filet clair au bord des pièces, teintes d'une vue repeinte à part |
+| Garde royal `enemy.alliance.guard` | 23 décembre 2026, v0.339, adopté par le porteur (« Oui, on la garde ») | Bouclier sanglé (`bras_bouclier`), bouclier et épée peints en entier de dos, jupe coupée derrière une jambe (`coupe`), armure rigide, bottes d'acier | Adopté à la première présentation, sans retour ; retouches de peinture faites sans Codex, faute de quota | Bouclier : bascule, taille, partie cachée ; matières presque noires prises pour du trait ; épée à contresens dans une vue |
+| Garde noir `enemy.horde.guard` | 23 décembre 2026, v0.340, adopté par le porteur (« Oui, on la garde ») | Cape derrière les jambes (`cape`), unité sombre (`trait.clarte`), genouillère (`ecusson`), haut du corps recentré de dos (`decale` 26) | Adopté à la première présentation, sans retour ; retouches de peinture faites sans Codex, faute de quota | Cape, trait mangé sous la capuche, rivet mordu par le bras, carte des pièces non refaite, trois contrôles à corriger |
+| Chef de guerre orc `enemy.horde.warchief` | 24 décembre 2026, v0.341, adoptée par le porteur (« sinon ca va me parait bien ») | Cape sur tout le dos (`cape_devant`), hache à deux mains, trait de 7 px, bottes cloutées, menton et jupe limités (`coupe`) | À venir ; retouches de peinture faites sans Codex, faute de quota | Lambeaux sous l'ourlet, filet dans la nuque, menton qui coule vers la main, bosses au genou de dos, deux contrôles à corriger |
+| Capitaine orc `enemy.horde.garrison` | 24 décembre 2026, adopté par le porteur (« Oui, on la garde »), v0.342 | Petites vues agrandies et accordées, bouclier devant de face et derrière les jambes de dos (`derriere`), bottes massives, sans cape. Chute dessinée du sud-est remplacée par le fondu commun | Adopté à la première présentation, sans retour ; choisi à la place de l'Éclaireur gobelin, jugé moins simple | Zones renumérotées, faux écart des pieds, bord d'épaulière, chute à remettre à l'échelle. Sans commande à Codex ni Tripo |
+| Éclaireur gobelin `enemy.horde.scout` | 24 décembre 2026, adopté par le porteur (« Oui, on la garde »), v0.342 | Première unité qui court : appui court et bond (`appui`, `marche.course`). Une dague peinte dans chaque poing, sans cape. Peintures de Codex reprises de `design/essais/eclaireurs_v0326/scout_gobelin.png` | Adopté à la première présentation, sans retour ; écarts du coude et des pieds signalés au porteur avant son accord | Trois contrôles restent à revoir : coude droit plus haut en sud-est que dans les autres peintures ; écart moyen des pieds de 33,1 px en sud-est et 32,7 en sud-ouest pour 32 admis, seuil réglé pour des marches. Sans commande à Codex ni Tripo |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 
 ## 10. Ce qui n'est pas encore éprouvé
 
-- **Une morphologie éloignée de l'orc.** Le Fantassin, le Colosse, le Brise-remparts et le Capitaine ont pris le squelette de l'orc, mais ils sont trapus comme lui. Un personnage grand et fin, un bouclier, une cape longue ou deux armes révéleront sans doute d'autres problèmes. La cape courte du Capitaine est peinte avec le buste et ne flotte pas.
+- **Une morphologie éloignée de l'orc.** Le Fantassin, le Colosse, le Brise-remparts, le Capitaine, le Garde royal, le Garde noir et le Chef de guerre ont pris le squelette de l'orc, mais ils sont trapus comme lui. Un personnage grand et fin, ou deux armes, révéleront sans doute d'autres problèmes. Les capes du Garde noir et du Chef de guerre s'arrêtent aux mollets ; une cape qui traîne au sol n'est pas éprouvée.
 - **La vue nord-ouest de l'orc** reste composée par Claude Code. Le porteur n'y a rien signalé.
 - **Attaque, mort, coup reçu, repos.** Les pièces et le squelette existent, mais aucune de ces animations n'a été faite ainsi.
 - **Allures différentes** (éclaireur pressé, colosse lourd). La marche source est unique ; `marche.ampl`, `recul_px` et `leve` la modulent. Une course demanderait sans doute une autre source.

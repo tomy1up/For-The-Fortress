@@ -138,17 +138,51 @@ def godot(*args):
     return lance("Godot", [c.GODOT, "--headless", "--path", c.DEPOT / "prototype", *args])
 
 
+def autres_animations(vieux, neuf, but):
+    """Animations dessinées à garder (chute, par exemple), ramenées à la case et à l'appui des nouvelles planches : même taille en jeu.
+    Une planche déjà à la bonne case est gardée telle quelle : réinstaller ne l'abîme pas."""
+    from PIL import Image
+    L, H = neuf["animations"]["walk"]["frame_size"]
+    r = {}
+    for nom, d in vieux["animations"].items():
+        if nom.startswith("walk"):
+            continue
+        im, (l, h) = Image.open(but / d["file"]).convert("RGBa"), d["frame_size"]
+        im.load()
+        k = vieux["display_height"] / h / (neuf["display_height"] / H)
+        if [l, h] != [L, H] or abs(k - 1) > .002 or any(abs(x - y) > .5 for x, y in zip(vieux["foot"], neuf["foot"])):
+            par_ligne, sortie = im.width // l, Image.new("RGBa", (d["frames"] * L, H))
+            for i in range(d["frames"]):
+                x, y = i % par_ligne * l, i // par_ligne * h
+                case = im.crop((x, y, x + l, y + h)).resize((round(l * k), round(h * k)), Image.LANCZOS)
+                bx, by = [round(n - v * k) for n, v in zip(neuf["foot"], vieux["foot"])]
+                x0, y0, x1, y1 = case.getbbox() or (-bx, -by, -bx, -by)  # image vide : fin d'une disparition
+                if min(bx + x0, by + y0) < 0 or bx + x1 > L or by + y1 > H:
+                    raise SystemExit(f"{nom} : la pose {i + 1} déborde de la case de {L}x{H}")
+                plein = Image.new("RGBa", (L, H))
+                plein.paste(case, (bx, by))
+                sortie.paste(plein, (i * L, 0))
+            im, d = sortie, {k_: v for k_, v in d.items() if k_ != "columns"}
+        r[nom] = {**d, "frame_size": [L, H]}, im.convert("RGBA")
+    return r
+
+
 def installer(a):
     origine, but = c.dossier(a.id, a.sortie, "planches"), c.JEU / a.id
     ancien = but / "animation.json"
+    neuf, gardees = json.loads((origine / "animation.json").read_text(encoding="utf-8")), {}
     if ancien.exists():
-        autres = [n for n in json.loads(ancien.read_text(encoding="utf-8"))["animations"] if not n.startswith("walk")]
-        if autres:
-            raise SystemExit(f"{a.id} a d'autres animations ({autres}) : même taille d'image et même appui exigés, à fusionner à la main")
+        gardees = autres_animations(json.loads(ancien.read_text(encoding="utf-8")), neuf, but)
     but.mkdir(exist_ok=True)
     for f in list(origine.glob("walk_*.png")) + [origine / "animation.json"]:
         shutil.copy2(f, but / f.name)
-    restes = [f.name for f in but.glob("*.png") if not (origine / f.name).exists()]
+    if gardees:
+        neuf["animations"].update({n: r for n, (r, _) in gardees.items()})
+        for r, im in gardees.values():
+            im.save(but / r["file"])
+        ancien.write_text(json.dumps(neuf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        dit(f"animations gardées, remises à l'échelle : {list(gardees)}")
+    restes = [f.name for f in but.glob("*.png") if not (origine / f.name).exists() and f.name not in {r["file"] for r, _ in gardees.values()}]
     godot("--import")
     for f in but.glob("walk_*.png.import"):  # Godot écrit « false » pour un nouveau fichier ; le jeu réduit les images, il lui faut les niveaux
         t = f.read_text(encoding="utf-8")

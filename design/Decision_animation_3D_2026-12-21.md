@@ -127,6 +127,62 @@ Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la premièr
 - **Réserves signalées au porteur** : bottes un peu plus larges que sur la peinture, surtout de dos ; acier et bleu plus sombres de dos, comme dans la peinture.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (7,3 Mo), conservées dans Git. Publiée en v0.338 à sa demande (« Oui, publie »).
 
+## Garde royal (23 décembre 2026)
+
+Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la première présentation de la marche. Il avait choisi cette unité le même jour (« Le Garde royal »), puis demandé d'avancer sans Codex, à court de quota : « si tu peux faire sans lui fait, sinon mets de cote dans le document pour lui transmettre les instructions qu'il executera lorsqu'il le pourra ».
+
+- **Peintures** : étude de Codex `design/essais/gardes_v0325/royal.png`, séparée en quatre vues. **Retouches de Claude Code**, faute de quota chez Codex : épée du sud-ouest retournée dans le sens de la marche et poing droit redessiné ; bouclier agrandi de dos (1,22 en nord-est, 1,11 en nord-ouest) et complété ; bracelet doré au poignet droit de dos ; épée du nord-ouest tournée de 26° et peinte en entier. Script et peintures d'origine dans `design/unites_3d/enemy.alliance.guard/references/`. Le porteur a adopté la marche avec ces retouches ; Codex les relira à son retour.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 61,35, `foot` = (128,0 ; 195,1), `stride` = 18,215 px de jeu par cycle, `body` = 58, 51, 133, 155. Quatre planches, 5 Mo.
+- **Nouveau dans la chaîne** : bouclier sanglé à l'avant-bras (`bras_bouclier`), arme et bouclier peints en entier et pris tels quels, tissu retiré derrière une jambe (`coupe`), bois et cuir sombres distingués du trait.
+- **Bouclier** : son inclinaison varie de ±2,3° au plus pendant la marche, mesurée sur les images dans les quatre vues.
+- **Réserve signalée au porteur** : le poing droit du sud-ouest est un peu plus simple que le trait de Codex.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (6,4 Mo), conservées dans Git. Publiée en v0.339 à sa demande (« Oui, publie »).
+
+## Garde noir (23 décembre 2026)
+
+Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la première présentation de la marche. Il avait choisi cette unité le même jour (« Le Garde noir »). Faite sans Codex, toujours à court de quota.
+
+- **Peintures** : étude de Codex `design/essais/gardes_v0325/noir.png`, séparée en quatre vues. **Retouches de Claude Code** : épée du sud-ouest retournée dans le sens de la marche, avec la main droite peinte par Codex en nord-ouest ; bouclier agrandi de dos (1,2 en nord-est ; 1,1 en largeur et 1,18 en hauteur en nord-ouest) et complété ; épée du nord-ouest tournée de 32° et peinte en entier ; cape violette complétée derrière les jambes. Script et peintures d'origine dans `design/unites_3d/enemy.horde.guard/references/`. Le porteur a adopté la marche avec ces retouches ; Codex les relira à son retour.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 60,29, `foot` = (128,0 ; 195,1), `stride` = 17,9 px de jeu par cycle, `body` = 49, 49, 151, 157. Quatre planches, 5,5 Mo.
+- **Nouveau dans la chaîne** : cape derrière les jambes, avec un balancement en retard (`cape`, `cape_balance`) ; unité sombre (`trait.clarte`) ; genouillère à plaque foncée (`ecusson`) ; outils communs `retouche.py` et `etude.py`.
+- **Réserves signalées au porteur** : la cape paraît plus large que sur le dessin, car les jambes la découvrent en marchant ; la main droite du sud-ouest est plus brune que dans les autres vues.
+- **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo), conservées dans Git. Publication en v0.340 demandée le même jour (« Oui, publie »).
+
+## Chef de guerre orc (24 décembre 2026), adopté par le porteur
+
+Unité choisie par le porteur (« Le Chef de guerre orc »). **Adoptée le 24 décembre** après la correction du bras (« sinon ca va me parait bien »), avec une remarque : à ×1, elle saccade très légèrement (voir plus bas). Faite sans Codex, toujours à court de quota.
+
+- **Peintures** : étude de Codex `design/essais/chefs_v0326/`, séparée en quatre vues. **Retouches de Claude Code** : bout de manche mal aligné retiré de dos, hache peinte en entier ; pointe en trop retirée de l'épaulière en sud-ouest ; bague de métal du manche remplacée par du bois en sud-est ; cape complétée derrière les jambes de face. Script et peintures d'origine dans `design/unites_3d/enemy.horde.warchief/references/`.
+- **Squelette** : modèle de l'orc. Rien n'a été envoyé à Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 66,51, `foot` = (128,0 ; 197,2), `stride` = 24,843 px de jeu par cycle, `body` = 57, 62, 141, 149. Quatre planches, 6 Mo.
+- **Nouveau dans la chaîne** : cape qui couvre le dos et passe devant les jambes de dos (`cape_devant`), cape de face peinte en entier sans prolongement (`trait.cape_seule`), tête nue (`trait.tete_nue`).
+- **Retour du porteur, 24 décembre** : « on est bon sauf pour un truc, je trouve que l'animation du bras est trop rapide […] pas coordonné avec les mouvements physiques de son corps et de sa marche ». Vérifié : la hache et les bras tremblaient deux fois par pas à contretemps du buste. Corrigé (`deux_mains.rebond`) : plus forte secousse de l'arme ramenée de 3,6–4,4 px du rendu à 0,9–1,1, le niveau du buste ; il ne reste qu'un balancement par cycle, celui des épaules. La vidéo en gros plan montrée ce jour-là jouait en plus la marche cinq fois trop vite (0,6 s par cycle au lieu de 3,1 s) ; elle suit désormais l'allure du jeu.
+- **Saccade à ×1** (porteur, 24 décembre) : « en x1 ca saccade TRES légèrement comme si on était sur du 10fps ». Mesuré : ce boss lent, à longue foulée, ne montre que 15 poses par seconde à ×1, contre 24 à 89 pour les sept autres marches. À la vitesse minimale ×1,5 (`Decision_vitesse_combat_2026-12-24.md`), il en montre 23.
+- **Réserves** : bottes refaites en volume, plus simples que le dessin (genouillère à chevron presque toujours cachée par la jupe, métal plus lisse) ; de dos, le bout du manche ne ressort plus sous le bras droit.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (9,3 Mo) retirées avec l'accord du porteur (« Oui, publie »), publiées dans la v0.341 le 24 décembre 2026.
+
+## Capitaine orc (24 décembre 2026), adopté par le porteur
+
+Adopté à la première présentation (« Oui, on la garde »). Fait sans Codex, à court de quota.
+
+- **Peintures** : sud-est `design/essais/garnison/capitaine_orc_v001.png` ; trois petites vues de `design/essais/garnison/orientations/`, agrandies ×2,95 et accordées au sud-est par Claude Code, avec le bois et le bord cachés du bouclier de dos. Scripts et peintures d'origine dans `design/unites_3d/enemy.horde.garrison/references/`.
+- **Squelette** : modèle de l'orc, sans Tripo.
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 59,41, `foot` = (128,0 ; 196,2), `stride` = 17,639 px de jeu par cycle, `body` = 42, 48, 173, 159.
+- **Élimination** : la chute dessinée du sud-est montrait l'ancien dessin ; le fondu commun la remplace dans les quatre directions. `death_se.png` retirée avec l'accord du porteur (« Oui, supprimer »).
+- **Réserve** : les trois vues agrandies partent de petits dessins ; leur netteté est à relire par Codex.
+
+## Éclaireur gobelin (24 décembre 2026), adopté par le porteur
+
+Première unité qui court. Adopté à la première présentation (« Oui, on la garde »). Fait sans Codex.
+
+- **Peintures** : quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png` ; liseré de détourage retiré et écharpe prolongée sous le menton en sud-est, aucune partie visible repeinte.
+- **Squelette** : modèle de l'orc, sans Tripo. Appui court et bond entre deux appuis (`appui`, `marche.course`).
+- **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 62,28, `foot` = (128,0 ; 203,0), `stride` = 28,333 px de jeu par cycle, `body` = 55, 61, 143, 151.
+- **Réserves signalées au porteur avant son accord** : coude droit levé en sud-est, comme sur la peinture, alors qu'il est baissé ailleurs (82° d'écart) ; écart moyen des pieds de 33,1 px en sud-est et 32,7 en sud-ouest, pour 32 admis par un seuil réglé sur des marches.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo) retirées avec l'accord du porteur (« Oui, supprimer »).
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).

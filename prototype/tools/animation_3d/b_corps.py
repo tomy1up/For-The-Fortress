@@ -30,7 +30,7 @@ S2 = dict(zip(K["os"], K["os2d"]))
 M0 = dict(zip(K["os"], K["mats"]))
 PRISE = K["prise"]
 ATT = cfg["attaches"]
-DEUX = cfg.get("deux_mains")  # arme tenue à deux mains : {"retard": poses, "ampl": part de la rotation du buste}
+DEUX = cfg.get("deux_mains")  # arme tenue à deux mains : {"retard": poses, "ampl": part de la rotation du buste, "rebond": retard, en poses, sur le rebond du buste}
 MA = Marche(cfg, unite, vue)
 BRUT, EGAL = rebond(unite, vue)
 
@@ -121,6 +121,9 @@ def tenue(f):
     porteur = np.array(arm.matrix_world @ pb["poitrine"].matrix) @ np.linalg.inv(M0["poitrine"])
     mains = [M0["main." + s] @ [0, .45 * pb["main." + s].length, 0, 1] for s in "RL"]
     a, b = ecran(mains), ecran([porteur @ p for p in mains])
+    if "rebond" in DEUX:  # le même rebond que le buste ; sans ce réglage, l'arme reçoit le rebond brut en retard et tremble deux fois par pas
+        g = f - 1 - DEUX["retard"]
+        b = b + [0, EGAL[(f - 1 - DEUX["rebond"]) % N] - BRUT[g % N] - (EGAL[f - 1] - BRUT[f - 1])]
     return rot(norme(ang(*b) - ang(*a)) * DEUX.get("ampl", 1.)), a.mean(0), b.mean(0)
 
 
@@ -138,7 +141,7 @@ def place(f):
     axe = ang(*ecran([[*g, 1], [*(g + arme.matrix_world.to_3x3().normalized().col[2]), 1]]))
     ecart = lambda o, lim=.6: borne(norme(ang(*E[o]) - ang(*S2[o])), lim)
     XY, TC = {}, {}
-    for t in ("buste", "jupe"):  # tronc : relief et poids du modèle
+    for t in ("buste", "jupe", "cape"):  # tronc : relief et poids du modèle
         if t in PI:
             P0, w = relief(t), K[t + "|w"]
             XY[t] = ecran(sum(w[:, i:i + 1] * (P0 @ (np.array(mw @ pb[o].matrix) @ np.linalg.inv(M0[o])).T) for i, o in enumerate(K[t + "|k"])))
@@ -162,12 +165,13 @@ def place(f):
                 if p in PI:
                     XY[p] = porte(PI[p]["xy"], *t)
         tient = "arme" in PI and ATT["arme"] == m
-        long = lambda o: 1. if tient else float(np.clip(np.linalg.norm(E[o][1] - E[o][0]) / max(np.linalg.norm(S2[o][1] - S2[o][0]), 1), .9, 1.08))
-        A1 = etire(ecart(b), ang(*S2[b]), long(b))
+        sangle = cfg["bras_bouclier"] if "bouclier" in PI and ATT["bouclier"] == m else None  # avant-bras, main et bouclier d'un seul bloc
+        long = lambda o: 1. if tient or sangle else float(np.clip(np.linalg.norm(E[o][1] - E[o][0]) / max(np.linalg.norm(S2[o][1] - S2[o][0]), 1), .9, 1.08))
+        A1 = etire(ecart(b) * (sangle["bras"] if sangle else 1.), ang(*S2[b]), long(b))
         coude = porte(S2[b][1:2], A1, S2[b][0], epaule)[0]
-        A2 = etire(ecart(a, .3 if tient else .6), ang(*S2[a]), long(a))
+        A2 = rot(sangle["incline"] * ecart(b)) if sangle else etire(ecart(a, .3 if tient else .6), ang(*S2[a]), long(a))
         poignet = porte(S2[a][1:2], A2, S2[a][0], coude)[0]
-        A3 = rot(borne(norme(axe - ang(*PRISE)), .25)) if tient else rot(.5 * ecart(a) + .5 * ecart(m))
+        A3 = rot(borne(norme(axe - ang(*PRISE)), .25)) if tient else A2 if sangle else rot(.5 * ecart(a) + .5 * ecart(m))
         for p, A, de, vers in () if DEUX else ((b, A1, S2[b][0], epaule), ("avant." + s, A2, S2[a][0], coude), (m, A3, S2[a][1], poignet)):
             if p in PI:
                 XY[p] = porte(PI[p]["xy"], A, de, vers)
@@ -187,6 +191,11 @@ def place(f):
             d = porte(X, *TC[s]) - XY["jupe"]
             pousse = 1 / (1 + np.exp(-d[:, 0] * sens / 10))
             XY["jupe"] = XY["jupe"] + (bas * ss(sens * trav_, .12, .8) * (.12 + (cfg["jupe_suit"] - .12) * pousse))[:, None] * d
+    if "cape" in PI:  # elle pend aux épaules : l'ourlet balance avec un temps de retard sur le haut
+        X, (large, bat) = PI["cape"]["xy"], cfg["cape_balance"]
+        t = np.clip((X[:, 1] - X[:, 1].min()) / np.ptp(X[:, 1]), 0, 1)
+        ph = 2 * math.pi * (f - 1) / N
+        XY["cape"] = XY["cape"] + np.stack([t ** 2 * (large * np.sin(ph - 1.6 * t) + bat * np.sin(2 * ph - 2.4 * t + X[:, 0] / 60)), t ** 2 * .5 * bat * np.cos(2 * ph - 2.4 * t)], -1)
     return {p: XY[p] + np.array([0., EGAL[f - 1] - BRUT[f - 1]]) for p in XY}  # même rebond sur les deux pas
 
 

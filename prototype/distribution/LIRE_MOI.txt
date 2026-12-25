@@ -1,5 +1,5 @@
 FOR THE FORTRESS! — PROTOTYPE WINDOWS
-Version : 0.338 — 23 décembre 2026
+Version : 0.343 — 25 décembre 2026
 
 ATELIER A DEUX ENTREES
 
@@ -169,6 +169,9 @@ Le profil est conservé dans le dossier de données de l’utilisateur, hors des
 Son contenu est désormais chiffré et protégé par Windows pour le compte utilisateur.
 Malgré son extension historique .json, il ne se modifie pas dans un éditeur de texte.
 Modifier ses données le rend invalide ; un secours protégé valide peut être récupéré.
+Si Windows ne répond pas à temps au démarrage, le jeu l’indique et n’écrit rien : la
+progression est intacte, il suffit de fermer puis de relancer le jeu.
+Un fichier principal réellement abîmé est gardé à part, sous le nom .refuse.bak.
 Un ancien JSON en clair n’est pas importé automatiquement : il est conservé et signalé
 pour conversion contrôlée. Aucune progression existante n’est remise à zéro en silence.
 Un fichier .bak, lui aussi protégé, garde l’état valide précédent. La copie .v067.bak conserve le profil
@@ -222,7 +225,7 @@ immédiatement ; cet effet ne retarde pas les tirs ni le passage à la vague sui
 Construire, améliorer et vendre uniquement entre les vagues.
 Quatre niveaux par unité ; deux spécialisations au dernier niveau.
 Vendre rend 70 % de l’or réellement investi, arrondi à l’inférieur.
-Vitesse : ×1, ×2 et ×10 de débogage. Le délai de préparation reste de 30 secondes réelles.
+Vitesse : ×1,5 au départ, ×2 et ×10 de débogage. Le délai de préparation reste de 30 secondes réelles.
 Exporter le rapport depuis le bilan pour conserver le détail de la tentative.
 
 LIMITES

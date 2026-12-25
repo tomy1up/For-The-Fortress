@@ -1,5 +1,5 @@
 extends SceneTree
-## Signal bref d'élimination (décision du porteur, 15 novembre 2026) : durées par catégorie, regroupement des éclats, choix de la planche de mort du Capitaine orc
+## Signal bref d'élimination (décision du porteur, 15 novembre 2026) : durées par catégorie, regroupement des éclats, choix de la planche de mort
 ## par diagonale et repli sur le fondu de la pose courante. Rendu seulement.
 const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
@@ -20,13 +20,19 @@ func run_checks() -> void:
 	check(crowd.size() == single.size() and crowd[0].radius > single[0].radius and crowd[0].radius < single[0].radius*2.0,"Un éclat regroupé est plus large sans multiplier les particules")
 	var elite := {"time":1.0,"enemy_id":4,"type":10,"point":Vector2(4,3),"distance":4.0,"route_id":""}
 	check(not View.elimination_particles(elite,0.2).is_empty() and View.elimination_particles(elite,0.25).is_empty(),"Éclat d'élite jusqu'à 0,25 s")
-	# Capitaine orc : planche dessinée pour le sud-est seulement.
-	var spec: Dictionary = Library.spec_for("enemy.horde.garrison")
-	check(not spec.is_empty() and spec.animations.has("death_se") and not spec.animations.has("death_nw"),"Capitaine orc : planche de mort pour le sud-est seulement")
+	# Capitaine orc : fondu de la pose courante dans toutes les directions depuis la marche peinte (décision du porteur, 24 décembre 2026).
+	var captain: Dictionary = Library.spec_for("enemy.horde.garrison")
+	check(not captain.is_empty() and Library.is_four_view(captain),"Capitaine orc : description à quatre vues chargée")
+	for direction in [Vector2(1,1),Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1)]:
+		check(Library.death_state(captain,direction) == "","Capitaine orc, direction %s : fondu de la pose courante" % direction)
+	# Exemple fictif : planche dessinée pour le sud-est seulement.
+	var spec: Dictionary = captain.duplicate(true)
+	spec.animations["death_se"] = {"file":"death_se.png","frames":8,"frame_size":captain.animations.walk.frame_size,"mode":"event","duration":0.25}
 	check(Library.death_state(spec,Vector2(1,1)) == "death_se","Direction sud-est : planche dessinée")
 	for direction in [Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1),Vector2(1,0),Vector2.ZERO]:
 		check(Library.death_state(spec,direction) == "","Autre direction (%s) : fondu de la pose courante" % direction)
 	check(Library.death_state({},Vector2(1,1)) == "" and Library.death_state(Library.spec_for("enemy.horde.warrior"),Vector2(1,1)) == Library.death_state(Library.spec_for("enemy.horde.warrior"),Vector2(-1,-1)),"Ennemi sans planche de mort : repli ; ennemi sans quatre vues : même choix partout")
+	Library.register_for_test("exemple.mort",spec)
 	check(Library.death_window() >= 0.25,"La fenêtre de mort couvre la planche de 0,25 s")
 	# Dessin complet : élites et ennemis ordinaires éliminés à différents âges, sans erreur ni modification du combat.
 	var m = Model.new(true,Model.Maps.for_id("garrison_hall"))

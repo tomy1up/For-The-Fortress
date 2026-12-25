@@ -29,7 +29,7 @@ Branchement demandé le 7 décembre 2026 (« Prévision des biomes »).
 ![Mission 1 à ×1 et ×2, mission 124 à trois entrées, mission 197 Héroïque à cinq groupes, avant et après](essais/prevision_v0311/Chronologie.png)
 
 - **Quand.** Dès deux groupes ; rien avec un seul groupe.
-- **Échelle commune.** La plus tardive des dernières apparitions, arrondie aux 5 s supérieures (5 s au moins). Libellé « Apparitions · 0–N s » en 10 px (`a8c0b5`), aligné à droite en (64, 28) sous le titre ; N est l'échelle divisée par la vitesse choisie : passer de ×1 à ×2 change le libellé, pas la place des groupes.
+- **Échelle commune.** La plus tardive des dernières apparitions, arrondie aux 5 s supérieures (5 s au moins). Libellé « Apparitions · 0–N s » en 10 px (`a8c0b5`), aligné à droite en (64, 28) sous le titre ; N est l'échelle divisée par la vitesse choisie, à la demi-seconde la plus proche depuis la vitesse minimale ×1,5 (24 décembre 2026) : passer de ×1 à ×2 change le libellé, pas la place des groupes.
 - **Pistes.** Au bas de chaque ligne (y = hauteur de la ligne − 1), à x = 51 : fond de 229 × 2 px (`2d4740`), intervalle de la première à la dernière apparition en 4 px, apparitions en carrés de 4 × 4, un seul point quand les deux horaires sont égaux. Couleur du groupe éclaircie de 38 % vers `f0deaa`. Les horaires exacts restent dans l'infobulle.
 
 ## Survol croisé des entrées

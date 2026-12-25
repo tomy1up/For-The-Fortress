@@ -126,10 +126,10 @@ const BREACH_NOTICE_SECONDS: float = 2.5
 ## de moins de 0,40 s de combat s'additionnent dans la même bulle ; une arrivée plus tardive ouvre un nouveau groupe. Réglage de prototype à confirmer.
 const BREACH_MERGE_SECONDS: float = 0.40
 # Temporaire, demandé pour le débogage. Retirer 10.0 après les essais.
-const COMBAT_SPEEDS: Array[float] = [1.0,2.0,10.0]
+const COMBAT_SPEEDS: Array[float] = [1.5,2.0,10.0] # minimum ×1,5 : demande du porteur, 24 décembre 2026 (×1 jugé trop lent)
 var model = Model.new()
 var map_view = MapView.new()
-var speed: float = 1.0
+var speed: float = COMBAT_SPEEDS[0]
 var selected: int = -1
 var choosing_faction: bool = true
 var faction_panel: ColorRect
@@ -204,7 +204,7 @@ var start_button: Button
 var countdown_bar: ProgressBar
 var countdown_fill: StyleBoxFlat
 var speed_button: Button
-const SPEED_ICONS: Dictionary = {1:preload("res://assets/ui/combat/speed/x1.png"),2:preload("res://assets/ui/combat/speed/x2.png"),10:preload("res://assets/ui/combat/speed/x10.png")}
+const SPEED_ICONS: Dictionary = {1.5:preload("res://assets/ui/combat/speed/x1.png"),2.0:preload("res://assets/ui/combat/speed/x2.png"),10.0:preload("res://assets/ui/combat/speed/x10.png")} # un chevron : vitesse minimale
 var speed_icon: TextureRect
 var reset_button: Button
 var upgrade_button: Button
@@ -1412,7 +1412,7 @@ func _build_interface() -> void:
 	protection_rows = GateCues.ProtectionRows.new();side.add_child(protection_rows) # sous « Chiffres du combat » ou sous le temps de combat (v0.308)
 	meta_progress_label = _label(side,"",Vector2(22,406),Vector2(238,18),12,Color("cdb47e"))
 	time_label.mouse_filter = Control.MOUSE_FILTER_STOP
-	time_label.tooltip_text = "Temps passé dans les combats, hors préparations et choix.\nEn ×2 ou ×10, ce compteur avance plus vite que le temps réel."
+	time_label.tooltip_text = "Temps de jeu passé dans les combats, hors préparations et choix.\nIl avance plus vite que le temps réel, selon la vitesse choisie."
 	start_button = _button(side, "Lancer la vague 1", Rect2(22, 428, 234, 44), _start)
 	start_button.mouse_exited.connect(func(): start_button.tooltip_quiet = false)
 	countdown_bar = ProgressBar.new()
@@ -1431,7 +1431,7 @@ func _build_interface() -> void:
 	countdown_bar.add_theme_stylebox_override("fill",countdown_fill)
 	side.add_child(countdown_bar)
 	countdown_bar.size = Vector2(234,4)
-	speed_button = _button(side, "Vitesse ×1", Rect2(22, 482, 234, 40), _toggle_speed)
+	speed_button = _button(side, "Vitesse ×1,5", Rect2(22, 482, 234, 40), _toggle_speed)
 	speed_icon = _picture(speed_button,Rect2(13,8,24,24))
 	reset_button = _button(side, "Rejouer", Rect2(22, 532, 234, 40), _reset)
 	summary_button = _button(side,"Bilan",Rect2(144,532,112,40),_show_run_summary)
@@ -1740,7 +1740,7 @@ func _update_wave_forecast(pointer := Vector2.INF) -> void:
 			forecast_rows[index].tooltip_text += "\nEntrée %d : %d ennemi%s · de %s à %s s après le départ."%[entry.number,entry.count,"" if entry.count==1 else "s",_number(entry.first_at),_number(entry.last_at)]
 		forecast_routes[index].text = " / ".join(routes_text)
 		if split_routes: _show_forecast_chips(index,group.get("entries",[]))
-		forecast_rows[index].tooltip_text += "\nHoraires et intervalles à vitesse ×1 ; divisés par 2 en ×2 et par 10 en ×10 debug."
+		forecast_rows[index].tooltip_text += "\nHoraires et intervalles en secondes de jeu ; divisés par 1,5 en ×1,5, par 2 en ×2 et par 10 en ×10 debug."
 	# Chronologie (v0.311, maquette fa26ce63) : dès deux groupes, une piste par ligne sur une échelle commune, libellée à la vitesse choisie.
 	forecast_scale.visible = forecast_data.groups.size() > 1
 	if forecast_scale.visible:
@@ -3415,7 +3415,7 @@ func _reset() -> void:
 	report_button.text = "Exporter le rapport"
 	report_button.tooltip_text = "Enregistrer localement les vagues, bonus proposés et décisions de cette partie."
 	choosing_faction = true
-	speed = 1.0
+	speed = COMBAT_SPEEDS[0]
 	selected = -1
 	map_view.selected = -1
 	_update_interface()
@@ -3698,14 +3698,14 @@ func _update_interface() -> void:
 	var preview: Array[String] = []
 	for group in Model.Campaign.groups_for(preview_wave,model.wave_set_id,model.extra_groups()):
 		preview.append("%d %s · %s" % [group[1],Model.Enemies.for_profile(group[0],model.faction).name,"ennemi unique" if group[1] == 1 else "intervalle %s s" % _number(group[2])])
-	start_button.tooltip_text = "Vague %d\n%s\n4 s entre la dernière apparition d’un groupe et la première du suivant.\nHoraires et intervalles à vitesse ×1 ; divisés par 2 en ×2 et par 10 en ×10 debug." % [preview_wave,"\n".join(preview)]
+	start_button.tooltip_text = "Vague %d\n%s\n4 s entre la dernière apparition d’un groupe et la première du suivant.\nHoraires et intervalles en secondes de jeu ; divisés par 1,5 en ×1,5, par 2 en ×2 et par 10 en ×10 debug." % [preview_wave,"\n".join(preview)]
 	if countdown_remaining >= 0.0:
 		start_button.tooltip_text += "\nDépart automatique après le décompte. Cliquez pour lancer maintenant."
-	speed_button.text = "Vitesse ×%d%s" % [int(speed)," · debug" if speed == 10.0 else ""]
+	speed_button.text = "Vitesse ×%s%s" % [_number(speed)," · debug" if speed == 10.0 else ""]
 	speed_button.disabled = modal
-	speed_icon.texture = SPEED_ICONS[int(speed)]
+	speed_icon.texture = SPEED_ICONS.get(speed,SPEED_ICONS[COMBAT_SPEEDS[0]])
 	speed_icon.modulate.a = 0.42 if modal else 1.0
-	speed_button.tooltip_text = "Alterner entre ×1, ×2 et ×10 (débogage temporaire).\nSeul le combat accélère ; les 30 secondes de préparation restent inchangées."
+	speed_button.tooltip_text = "Alterner entre ×1,5, ×2 et ×10 (débogage temporaire).\nSeul le combat accélère ; les 30 secondes de préparation restent inchangées."
 	reset_button.disabled = not _run_finished() or modal
 	reset_button.visible = _run_finished()
 	reset_button.tooltip_text = "Retour au parcours après le résultat de la mission. Vos PO, XP et talents sont conservés." if campaign_navigation else "Retour à l’accueil uniquement après la victoire finale ou la défaite. Vos PO et vos talents permanents sont conservés."

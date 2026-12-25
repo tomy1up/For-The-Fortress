@@ -15,6 +15,7 @@ var path: String
 var error: String = ""
 var blocked: bool = false
 var migration_notice: String = ""
+var unread: bool = false # Dernière lecture sans verdict : fichier occupé ou Windows sans réponse. Ne jamais conclure à un fichier abîmé.
 var data: Dictionary = fresh()
 
 static func fresh() -> Dictionary:
@@ -79,17 +80,27 @@ static func valid(value: Variant) -> bool:
 	return true
 
 func _read(file_path: String) -> Variant:
+	unread = false
 	if not FileAccess.file_exists(file_path): return null
 	var file := FileAccess.open(file_path,FileAccess.READ)
-	if file == null or file.get_length() > 1048576: return null
-	return Codec.decode(file.get_buffer(file.get_length()))
+	if file == null: unread = true;return null
+	if file.get_length() > 1048576: return null
+	var value: Variant = Codec.decode(file.get_buffer(file.get_length()))
+	unread = Codec.unanswered
+	return value
 
 func load_profile() -> bool:
 	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path+".bak"): return true
 	var value: Variant = _read(path)
 	if valid(value): return _accept_loaded(value)
+	if unread: return _wait_for_windows()
 	value = _read(path+".bak")
+	if unread: return _wait_for_windows()
 	if valid(value):
+		# Le fichier refusé est gardé à part : le prochain enregistrement remplacera le principal.
+		if FileAccess.file_exists(path) and DirAccess.copy_absolute(path,path+".refuse.bak") != OK:
+			blocked = true;error = "Profil illisible et copie impossible : progression protégée. Aucun fichier n’a été remplacé."
+			return false
 		if not _accept_loaded(value): return false
 		error = "Profil restauré depuis sa sauvegarde de secours."
 		return true
@@ -97,6 +108,12 @@ func load_profile() -> bool:
 	error = "Profil illisible ou modifié : progression protégée. Aucun fichier n’a été remplacé."
 	if _legacy_json(path) or _legacy_json(path+".bak"):
 		error = "Ancien profil non protégé : conversion contrôlée nécessaire. Fichiers conservés."
+	return false
+
+## Le secours est plus ancien que le principal : le reprendre faute de réponse effacerait la progression récente.
+func _wait_for_windows() -> bool:
+	blocked = true
+	error = "Sauvegarde intacte, mais Windows n’a pas répondu à temps. Fermez puis relancez le jeu."
 	return false
 
 func _legacy_json(file_path: String) -> bool:
@@ -240,7 +257,7 @@ func _commit(candidate: Dictionary) -> bool:
 		return false
 	if path.is_empty(): data = candidate;error = "";return true # Profil éphémère réservé aux tests/captures.
 	var sealed: PackedByteArray = Codec.encode(candidate)
-	if sealed.is_empty(): error = "Protection Windows indisponible : enregistrement annulé.";return false
+	if sealed.is_empty(): error = "Windows n’a pas répondu : enregistrement annulé, à réessayer.";return false
 	var file := FileAccess.open(path+".tmp",FileAccess.WRITE)
 	if file == null: error = "Impossible d’enregistrer la progression."; return false
 	file.store_buffer(sealed);file.flush()
@@ -251,6 +268,8 @@ func _commit(candidate: Dictionary) -> bool:
 	if valid(_read(path)):
 		if DirAccess.copy_absolute(path,path+".bak") != OK:
 			error = "Copie de secours impossible : opération annulée."; return false
+	elif unread:
+		error = "Sauvegarde occupée : enregistrement annulé, à réessayer."; return false
 	# Renommage de remplacement du fichier temporaire, sur le même volume.
 	if DirAccess.rename_absolute(path+".tmp",path) != OK:
 		error = "Remplacement du profil impossible : opération annulée."; return false
