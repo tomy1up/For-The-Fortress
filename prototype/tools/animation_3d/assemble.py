@@ -118,6 +118,8 @@ def une(a):
             cache |= coin & J["haut"] if "haut" in J else coin  # une course lève le genou et la botte jusque-là : seul le haut de la cuisse est coupé
         if "haut" in J:  # pas d'encoche entre le coin du tissu et le genou levé
             cache &= ~(c.morpho(((ji > 0) & ~cache) | tissu, "close", 31) & J["haut"] & (YY > jy.min()))
+            jupe = d == c.NOMS.index("jupe") + 1  # ni entre la cape et la tunique
+            cache |= J["haut"] & (np.cumsum(jupe[::-1], 0)[::-1] > 0) & ~(np.cumsum(jupe, 0) > 0)
         ji[cache] = 0
         if trait.get("peint"):
             haut_im, haut_d, im, d, m = im.copy(), d.copy(), np.dstack([jc, 255. * (ji > 0)]), np.where(ji > 0, 20 + ji, 0), ji > 0

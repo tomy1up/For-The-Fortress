@@ -165,7 +165,7 @@ class Marche:
         i = int(round(p * s.n)) % s.n
         a = 2 * math.pi * p
         bob = np.interp((f - 1) % s.N, np.arange(s.N + 1), np.r_[s.bob, s.bob[0]])
-        H = np.array([q["bassin_f"] + q["lacet"] * math.cos(a), sg * q["hanches"] / 2, q["hanche_u"] + bob - q["bascule"] * math.cos(a - .9)])
+        H = np.array([q["bassin_f"] + q["lacet"] * math.cos(a), sg * q["hanches"] / 2, q["hanche_u"] + bob - q["bascule"] * math.cos(a - .9) + sg * q.get("roulis", 0)])  # roulis : la hanche du fond redescend sous la tunique quand les jambes sont vues de plus haut que le corps peint
         vol = min(max((p - q["appui"]) / (1 - q["appui"]), 0), 1)
         fq, sq = s.F[i], sg * (q["voie"] / 2 + q["ecart_vol"] * math.sin(math.pi * vol) ** 2)
         A = np.array([fq, sq, s.U[i] + s.kF * fq + s.kS * sq])

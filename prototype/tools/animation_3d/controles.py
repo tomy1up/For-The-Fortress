@@ -95,6 +95,12 @@ for v in c.VUES:
         note(f"{v} genou d'appui, pli max (°)", genou[appui].max(), "<= 60", genou[appui].max() <= 60, "personnage accroupi : relever hanche_u, raccourcir recul_px, avancer « avant »")
         note(f"{v} genou, écart entre jambe levée et jambe d'appui (°)", genou.max() - genou[appui].max(), ">= 30", genou.max() - genou[appui].max() >= 30, "les deux jambes se confondent : envol")
         note(f"{v} cheville d'appui, pli max (°)", (pied - tibia)[appui].max(), "<= 40", (pied - tibia)[appui].max() <= 40, "pied trop loin derrière le corps, ou talon levé trop tard : avant, tangage")
+        bassin = []  # milieu des deux hanches, comparé au milieu de la jupe : sinon la cuisse sort à côté du corps
+        for f in range(1, N + 1, 6):
+            ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
+            x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
+            bassin.append(G.ecran([(G.jambe("R", f)["H"] + G.jambe("L", f)["H"]) / 2])[0, 0] - np.percentile(x_jupe, [1, 99]).mean() - (cfg["vues"][v].get("decale") or 0))
+        note(f"{v} bassin sous la tunique, écart moyen (px du rendu)", abs(np.mean(bassin)), "<= 16", abs(np.mean(bassin)) <= 16, "x0 des jambes, ou vues.VUE.decale")
         for nom, a in (("hanche", "H"), ("genou", "K"), ("cheville", "A")):  # chemin à l'écran sans coin : un pied demandé hors de portée tombe d'un coup au contact et entraîne la hanche
             P = G.ecran([j[a] for j in J])
             s = np.hypot(*(np.roll(P, -1, 0) - 2 * P + np.roll(P, 1, 0)).T)
