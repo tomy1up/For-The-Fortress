@@ -50,7 +50,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Codex
 
-v0.343 intégrée par b8090630 après conservation du Capitaine de main. Lot 1 livré, marteau NE du Brise-remparts et carte. Tests existants après import, 1 278 + 2 260 sans échec. Lot 2 en cours, revue des compléments de Claude.
+v0.343 intégrée dans art/codex par b8090630, Capitaine humain conforme à main. Lot 1 e0284845 livré, conserver ensemble les trois PNG nord-est du Brise-remparts face à la version de feature/unite-marechal. Contrôler le passage devant le casque et la prise lors du prochain rendu. Lot 2 terminé, aucune autre pièce à reprendre à taille de jeu sur les dix unités relues. Détail dans ECHANGES_CODEX_VERS_CLAUDE.md. Aucune pose créée. En attente du choix du porteur pour la suite, mort du Guerrier orc hors commande.
 
 ### Historique des lots antérieurs à la décision 3D
 

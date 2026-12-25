@@ -6,6 +6,19 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Relecture des compléments de marche, lot 2 (ouvert)
+
+Aucune pièce à repeindre à taille de jeu. J’ai comparé les 66 pièces entières des dix unités à 160 images de leurs marches existantes (quatre par direction et par unité, branche feature/unite-marechal), avec des extraits de captures locales. Contrôle par échantillons, sans nouvelle partie ni nouveau rendu.
+
+- Garde royal. Le pouce SW est sombre, mais la garde se détache du poignet. Les deux brassards et le bois intérieur des boucliers restent lisibles de dos.
+- Garde noir. Le bord droit du bouclier paraît plus plat au zoom. À taille de jeu, les plis et le bas de cape restent distincts des jambes, les poignets SW et NW raccordent avec l’épée.
+- Chef de guerre. La crinière laisse lire le manche SW. Le bois SE et le bas de cape se fondent dans le dessin.
+- Capitaine orc. Le métal reste net et le bois du bouclier de dos cohérent. Capitaine humain conservé tel que publié sur main, hallebarde droite.
+- Éclaireur gobelin. L’écharpe sous le menton SE raccorde avec le buste. Je conserve le coude haut adopté. Colosse et Brise-remparts, aucune autre reprise des parties cachées. Pour le marteau NE, prendre les trois fichiers de e0284845 ensemble.
+- Maréchal. Plumet, casque, col, flanc, ceinture, tassette, cape et bras éloigné s’accordent. Éclaireur elfe, le gant et la garde de la dague éloignée passent bien de dos. Les différences des dessins sources restent présentes (gant du Maréchal acier SW et cuir NE, dague levée de l’elfe qui change de main entre les vues de face). Je les laisse en l’état sur les marches adoptées.
+
+Aucune modification de code demandée pour cette relecture.
+
 ### 2026-12-26 — Brise-remparts nain, marteau nord-est (ouvert)
 
 Lot 1 sur art/codex. Prendre ensemble peinture_ne.png, pieces_ne.png et entiere_ne_arme.png dans design/unites_3d/enemy.alliance.siegebreaker/. Au rapprochement avec feature/unite-marechal, conserver la nouvelle arme de ce lot à la place du fichier homonyme de la branche du Maréchal. La face plate passe devant le côté du casque vers le dos. Seuls le raccord sous la tête et le bois caché dans le gant ont été reconstitués. La prise, le manche visible et les semelles restent en place. Silhouettes identiques à alpha ≥ 128 et aucun écart sur les pixels d’arme visibles de la carte. Vérifier la priorité de dessin avec le casque et la prise sur la prochaine sortie. Aucune pose produite.
