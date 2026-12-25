@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwkw1sdrff2em"
-path="res://.godot/imported/death_se.png-3e290322c4d37ac24a84711a661ecb56.ctex"
+uid="uid://dfpfqiiernpey"
+path="res://.godot/imported/walk_nw.png-fcd3b9937e89e6ee2ccb4ef044366ae3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/enemy.horde.garrison/death_se.png"
-dest_files=["res://.godot/imported/death_se.png-3e290322c4d37ac24a84711a661ecb56.ctex"]
+source_file="res://assets/animations/enemy.horde.scout/walk_nw.png"
+dest_files=["res://.godot/imported/walk_nw.png-fcd3b9937e89e6ee2ccb4ef044366ae3.ctex"]
 
 [params]
 

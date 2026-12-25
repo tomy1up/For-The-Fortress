@@ -63,6 +63,9 @@ def rebond(unite, vue):
     y = np.array(json.loads((c.dossier(unite) / f"bassin_{vue}.json").read_text()))
     n = len(y)
     y = y - y.mean()
+    course = c.charge(unite)["marche"].get("course")  # « course » [hauteur en px, moment du sommet] : le corps monte quand les deux pieds quittent le sol
+    if course:
+        return y, -course[0] * np.cos(4 * math.pi * (np.arange(n) / n - course[1]))
     F = np.fft.rfft((y + np.roll(y, n // 2)) / 2)
     F[[k for k in range(len(F)) if k not in (2, 4)]] = 0
     F[4] *= .5
@@ -341,7 +344,8 @@ def peindre(M, F, P, N, partie, matieres, palette):
     f = q["plis"] * coup(cuisse & (X[:, 0] > 0), (np.sqrt(ry**2 + rz**2) - 1) * .37, (np.arctan2(rz, ry * sg) - .15) / .95, .030)
     if q["revers"] and q["plis"]:
         zt = X[:, 2] - z1
-        f = f + .9 * coup(partie == 2, zt - .20 - .10 * np.sin(az + .6), (az - .5) / 1.25, .052) + .7 * coup(partie == 2, zt - .30 + .08 * np.cos(az), (az + 2.2) / .8, .045)
+        tige = (partie == 2) & (np.hypot(X[:, 0], X[:, 1]) < e)  # avec « coque », le dessus du pied porte aussi ce numéro : pas de pli sur la pointe
+        f = f + .9 * coup(tige, zt - .20 - .10 * np.sin(az + .6), (az - .5) / 1.25, .052) + .7 * coup(tige, zt - .30 + .08 * np.cos(az), (az + 2.2) / .8, .045)
     return o * (1 - .80 * np.clip(f, 0, 1)[:, None])
 
 

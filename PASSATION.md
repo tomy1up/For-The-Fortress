@@ -2,15 +2,17 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 24 décembre 2026 — Claude Code (v0.341 publiée)
+## État au 24 décembre 2026 — Claude Code (v0.342 publiée)
 
-**v0.341 publiée** à la demande du porteur (« Oui, publie »). Tout est commité sur `main`. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
+**v0.342 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/unite-eclaireur-gobelin`). Intégrée au dossier principal le 25 décembre. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
 
-**Contenu** :
-- Marche du Chef de guerre orc (`enemy.horde.warchief`), choisi par le porteur et adopté le 24 décembre à la seconde présentation (« sinon ca va me parait bien »), après la correction des bras. Quatre vues de l'étude de Codex `chefs_v0326`, retouchées par Claude Code (`design/unites_3d/enemy.horde.warchief/references/retouches.py`, originaux dans le même dossier). Squelette de l'orc, sans Tripo ; 48 poses. Premier boss, première cape sur tout le dos. Ajouts à la chaîne : `cape_devant`, `trait.cape_seule`, `trait.tete_nue`, `deux_mains.rebond`, `jeu` (vidéo à l'allure du jeu), contrôle de la secousse d'une arme à deux mains. Anciennes planches retirées avec son accord (9,3 Mo). Fiche `design/Decision_animation_3D_2026-12-21.md`, « Chef de guerre orc » ; GDD 1.83 (MAJ-199, O-033).
-- Vitesse minimale de combat à ×1,5 au lieu de ×1, à sa demande (`COMBAT_SPEEDS` dans `main.gd`) : `design/Decision_vitesse_combat_2026-12-24.md` ; GDD MAJ-200.
+**Contenu** : marche du Capitaine orc (`enemy.horde.garrison`) et course de l'Éclaireur gobelin (`enemy.horde.scout`), adoptées par le porteur le 24 décembre à la première présentation. Fiche `design/Decision_animation_3D_2026-12-21.md` ; GDD 1.84 (MAJ-201, MAJ-202, O-033). Ajouts à la chaîne : `vues.VUE.derriere`, `marche.course`, `lame_dans_la_main`, `commun.x_pieds`. `marche48.json` est la version corrigée de la branche du Maréchal : les témoins des huit unités précédentes ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
 
-**Contrôles** : `ANATOMIE ok=True` (46), `CONTROLES ok=True` (117) ; témoins des sept autres unités à écart 0 (poses 5, 20 et 41, quatre vues) ; régression complète 215 suites sur 215, 2 200 828 contrôles ; défauts volontaires 13 sur 13 ; régression visuelle 255 captures : 243 changées, 14 pour le nouveau Chef de guerre et toutes les autres pour le seul libellé « Vitesse ×1,5 » ; captures regardées, références renouvelées, puis 255 sur 255 sans écart depuis les sources et dans le jeu exporté ; paquet : 1 050 cas réussis sur 1 050, 1 049 captures sans erreur, 1 247 sources conformes au projet ; les 23 captures qui changent ailleurs que sur le bouton ont été regardées. Détail : `design/essais/v0341_release_notes.md`.
+**Contrôles** : régression 215 suites sur 215, 2 201 228 contrôles ; défauts volontaires 9 sur 9 ; régression visuelle 255 sur 255 sans écart depuis les sources et dans le jeu exporté, après renouvellement de 16 références ; paquet 1 050 cas sur 1 050. Détail : `design/essais/v0342_release_notes.md`.
+
+**Dans `main` depuis le 25 décembre, pas encore publié** : sauvegarde fiabilisée (`feature/sauvegarde-fiable`). Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit) ; corrigé et testé. Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; à porter au GDD à la prochaine version (section 54).
+
+**En cours ailleurs** : branche `feature/unite-marechal`, Maréchal et Éclaireur elfe, en attente de l'avis du porteur. À la fusion, réunir `b_corps.py` et `controles.py` (axe d'arme lissé).
 
 **Adopté par le porteur le 25 décembre 2026, pas encore publié : Capitaine humain corrigé** (`enemy.alliance.garrison`, « Oui, on la garde »). Quatre corrections :
 - Bras (« Oui, corrige », 24 décembre) : `deux_mains.rebond: 0`, secousse de 3,8–4,7 px à 0,9–1,1 px.
@@ -24,7 +26,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **À décider par le porteur** : remplacer ×2 par ×3, maintenant que ×2 n'accélère que d'un tiers ; signalé, il a publié avec ×2.
 
-**Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s. La capture `fortress_breach` avance de 28 s réelles : à ×1,5, elle montre six arrivées et non plus la première ; à ramener à 28 / ×1,5 dans `main.gd` à la prochaine version. Dans le jeu, `profile_codec.gd` abandonne un chiffrement au bout de 5 s : sur un PC très chargé, une sauvegarde pourrait échouer ; jamais observé, à étudier.
+**Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s. La capture `fortress_breach` avance de 28 s réelles : à ×1,5, elle montre six arrivées et non plus la première ; à ramener à 28 / ×1,5 dans `main.gd` à la prochaine version.
 
 **Codex est sans quota** jusqu'au 26 décembre environ. Consigne du porteur : avancer sans lui, noter ce qui l'attend dans `ECHANGES_CLAUDE_VERS_CODEX.md`, et passer à une autre unité si l'une bloque sur une peinture. Il relira les retouches du Garde royal, du Garde noir et du Chef de guerre à son retour.
 
@@ -34,7 +36,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Méthode pour les prochaines unités** : `design/Guide_animation_unites.md`, demandé par le porteur, commun à Claude Code et à Codex. Le lire en entier avant de commencer une unité et recopier ici sa « Fiche de contrôle » (section 3) pour la cocher ; y ajouter ensuite la ligne du journal et tout problème nouveau. Chaîne : `python prototype/tools/animation_3d/unite.py …`. Données par unité : `design/unites_3d/`. L'orc, le Fantassin, le Colosse, le Brise-remparts, le Capitaine, le Garde royal, le Garde noir et le Chef de guerre servent de témoins après toute modification des scripts. Éprouvée sur ces huit unités, toutes trapues.
 
-**À décider par le porteur** : ordre des unités après le Chef de guerre (O-033). Deux sont déjà faites dans d'autres sessions, chacune dans sa copie du dépôt et sur sa branche, à partir de v0.340 : le **Capitaine orc** (`feature/unite-capitaine-orc`, noté adopté par le porteur le 24 décembre) et le **Maréchal** (`feature/unite-marechal`, en attente de son avis ; cette branche corrige aussi le raccord du bras droit dans `marche48.json` et refait les planches du Fantassin, du Brise-remparts et du Colosse). Aucune n'est dans v0.341. Elles modifient les mêmes scripts d'animation que v0.341 : à la fusion, réunir les ajouts, puis refaire les témoins. Restent, avec quatre vues peintes par Codex, les Éclaireurs elfe et gobelin : ils courent et ont deux armes ; la dague de l'elfe change de main, à voir avec Codex. L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
+**À décider par le porteur** : ordre des unités après celles-ci (O-033). Aucune autre n'a quatre vues peintes par Codex. L'abonnement Tripo expire le 21 janvier 2027 : les modèles sont à créer et à exporter avant.
 
 **Hors dépôt** : `C:/Projet/.tools/essai3d/` (4,9 Go) contient les essais de l'orc, dont l'ancienne chaîne. La nouvelle chaîne n'en dépend plus ; sa suppression demande l'accord du porteur.
 
