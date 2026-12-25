@@ -2,6 +2,7 @@
 
 python unite.py nouvelle ID "Nom"      crée le dossier de l'unité (design/unites_3d/ID)
 python unite.py modele ID SOURCE.glb   allège le modèle de Tripo et rend ses vues quadrillées
+python unite.py jambes ID SOURCE.glb   prend les bottes de l'unité dans son modèle de Tripo (unite.json, jambes_maillage)
 python unite.py pieces ID              carte des pièces à partir de points, si Codex ne l'a pas livrée
 python unite.py pose ID                squelette, découpe, pose fixe comparée à la peinture
 python unite.py essai ID               huit poses, pour régler
@@ -83,6 +84,11 @@ def modele(a):
         t.text((2 * x + 10, 2 * y - 6), nom, fill=(255, 0, 255))
     g.save(d / "articulations.png")
     dit(f"à regarder : {d / 'articulations.png'} (points à replacer dans unite.json, modele.articulations), profil.png, dos.png")
+
+
+def jambes(a):
+    blender("b_jambes_maillage.py", a.id, Path(a.source).resolve(), garde="REVERS|JAMBES_MAILLAGE|Error")
+    dit("à activer dans unite.json : jambes.commun.maillage")
 
 
 def pieces(a):
@@ -195,7 +201,7 @@ if __name__ == "__main__":
         flux.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="etape", required=True)
-    for nom, f in (("nouvelle", nouvelle), ("modele", modele), ("pieces", pieces), ("pose", pose), ("essai", essai), ("tout", tout), ("installer", installer), ("combat", combat)):
+    for nom, f in (("nouvelle", nouvelle), ("modele", modele), ("jambes", jambes), ("pieces", pieces), ("pose", pose), ("essai", essai), ("tout", tout), ("installer", installer), ("combat", combat)):
         q = s.add_parser(nom)
         q.set_defaults(f=f)
         q.add_argument("id")
@@ -203,7 +209,7 @@ if __name__ == "__main__":
         if nom == "nouvelle":
             q.add_argument("nom")
             q.add_argument("--taille", type=float, default=34., help="hauteur du personnage en jeu, en px")
-        if nom == "modele":
+        if nom in ("modele", "jambes"):
             q.add_argument("source")
         if nom == "combat":
             q.add_argument("--campagne", default="marsh41play", help="marsh41play : sud-est, sud-ouest, nord-est ; volcano62play : nord-ouest")

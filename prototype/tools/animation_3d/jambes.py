@@ -74,7 +74,7 @@ class Marche:
 
     def __init__(s, cfg, unite, vue, pas=480):
         q = s.q = reglages(cfg, vue)
-        s.n = pas
+        s.n, s.unite = pas, unite
         arriere = q["recul_px"] / (PX * math.cos(rad(q["cap"]))) - q["avant"]
         ph = np.arange(pas) / pas
         du = q["appui"]
@@ -278,6 +278,64 @@ class Forme:
         return np.where(partie == 3, k, partie)
 
 
+def grille(G, b, x, y, z):
+    """Lecture trilinéaire d'une grille de distances ; hors de la grille, distance au bord plus la valeur du bord."""
+    n = np.array(G.shape) - 1
+    t = [np.clip((v - b[2 * i]) / (b[2 * i + 1] - b[2 * i]), 0, 1) * n[i] for i, v in enumerate((x, y, z))]
+    hors = sum(np.maximum(v - b[2 * i + 1], 0) ** 2 + np.maximum(b[2 * i] - v, 0) ** 2 for i, v in enumerate((x, y, z))) ** .5
+    i = [np.minimum(v.astype(int), n[k] - 1) for k, v in enumerate(t)]
+    f = [v - j for v, j in zip(t, i)]
+    o = 0
+    for a in range(8):
+        d = (a & 1, a >> 1 & 1, a >> 2 & 1)
+        o = o + G[i[0] + d[0], i[1] + d[1], i[2] + d[2]] * np.prod([f[k] if d[k] else 1 - f[k] for k in range(3)], 0)
+    return o + hors
+
+
+_MAILLAGE = {}
+
+
+class FormeMaillage(Forme):
+    """Une jambe prise dans le modèle de Tripo (b_jambes_maillage.py) : cuisse, tibia et pied rigides, portés par la même marche."""
+
+    def __init__(s, j, q, unite):
+        super().__init__(j, q)
+        if unite not in _MAILLAGE:
+            _MAILLAGE[unite] = dict(np.load(c.source(unite, "jambes_maillage.npz")))
+        s.g = _MAILLAGE[unite]
+        s.c = j["cote"] if "long." + j["cote"] in s.g else "RL"["RL".index(j["cote"]) ^ 1]
+        s.m = 1. if s.c == j["cote"] else -1.  # l'autre jambe en miroir
+        s.k = (q["cuisse"] + q["tibia"]) / s.g["long." + s.c].sum() * q["maillage"].get("epais", 1.)  # unités de jambe par unité du modèle, en travers
+
+    def local(s, P, a, b, devant):
+        ax = unitaire(b - a)
+        fr = unitaire(devant - ax * (devant @ ax))
+        X = P - a
+        return X @ ax / np.linalg.norm(b - a), X @ fr / s.k, s.m * (X @ np.cross(ax, fr)) / s.k
+
+    def tibia(s, P, suite=""):
+        u0, u1, w0, w1, _ = s.g[f"tibia.{s.c}|b"]
+        return grille(s.g[f"tibia.{s.c}{suite}"], (u0, u1, w0, w1, w0, w1), *s.local(P, s.j["K"], s.j["A"], s.fr))
+
+    def parties(s, P):
+        H, K, m = s.j["H"], s.j["K"], s.q["maillage"]
+        rh, rb = m["cuisse"]  # rayons de la cuisse, à la hanche et au genou, qui entre dans le revers
+        cu, h = cone(P, H, K, rh, rb)
+        bosse = np.exp(-((h - .45) / .3) ** 2)  # galbe : muscle devant à mi-cuisse
+        cu = cu - .07 * bosse * np.clip((P - H) @ s.gc / rh, 0, 1)
+        cu = joint(cu, longueur(P - K - s.gc * .08) - rb * 1.05, .15)
+        Q = P - s.j["A"]
+        x, y, zz = s.deplie(Q @ s.pf, Q @ s.ps, Q @ s.ph)
+        pied = grille(s.g["pied." + s.c], s.g[f"pied.{s.c}|b"][:6], x / s.k, s.m * y / s.k, (zz + CHEVILLE) / s.k) * s.k
+        return cu, np.full(len(P), 1e3), s.tibia(P) * s.k, pied
+
+    def matiere_du_pied(s, P, N, partie):
+        """Le revers est là où le modèle est peint en revers."""
+        m = partie == 2
+        partie[m] = np.where(s.tibia(P[m], "|e") > .5, 1, 2)
+        return super().matiere_du_pied(P, N, partie)
+
+
 def bruit(P, g):
     """Bruit doux attaché à la surface : il suit la jambe au lieu de grouiller."""
     P = P * g
@@ -358,7 +416,7 @@ def rendu(M, jambes, matieres, palette):
     n = len(O)
     prof, ide, col = np.full(n, -1e9), np.zeros(n, np.int32), np.zeros((n, 3), np.float32)
     for kj, j in enumerate(jambes):
-        F = Forme(j, q)
+        F = FormeMaillage(j, q, M.unite) if q.get("maillage") else Forme(j, q)
         a = pts[kj * 3:kj * 3 + 3]
         pres = np.min([np.hypot(X.ravel() - u, Y.ravel() - v) for u, v in np.r_[a, [(a[0] + a[1]) / 2]]], 0) < 150
         t, act, touche = np.full(n, 4.5), np.nonzero(pres)[0], []

@@ -668,6 +668,7 @@
  },
  "jambes": {
   "commun": {
+   "maillage": {"epais": 1.0, "cuisse": [0.62, 0.42]},
    "epais": 0.54,
    "cuisse": 1.65,
    "tibia": 1.6,
@@ -688,12 +689,8 @@
     0.62,
     0.5
    ],
-   "coque": [
-    0.62,
-    0.3,
-    0.12,
-    -0.05
-   ],
+   "coque": [9.0, 0.3, 0.12, -0.05],
+   "plis": 0,
    "semelle": 0.15,
    "lumiere_matiere": {
     "cuisse": [
@@ -705,8 +702,8 @@
      0.98
     ],
     "revers": [
-     0.45,
-     1.1
+     0.3,
+     1.0
     ],
     "semelle": [
      0.0,
@@ -744,5 +741,6 @@
   "talon": "semelle",
   "coque": "botte",
   "semelle": "semelle"
- }
+ },
+  "jambes_maillage": {"miroir": "L", "avant": [0, -1, 0], "points": {"hanche.L": [0.08, 0.02, 0.38], "genou.L": [0.17, -0.16, 0.27], "cheville.L": [0.205, -0.185, 0.1], "orteil.L": [0.29, -0.342, 0.03]}}
 }
