@@ -65,13 +65,13 @@ func verify_panels(faction: int) -> void:
 	var scene = scene_for(faction)
 	var m = scene.model
 	# Bouton de vitesse
-	for speed in [1.0,2.0,10.0]:
+	for speed in Main.COMBAT_SPEEDS:
 		scene.speed = speed;scene._update_interface()
-		check(scene.speed_icon.texture == Main.SPEED_ICONS[int(speed)] and scene.speed_icon.modulate.a == 1.0,"Vitesse ×%d : son pictogramme" % int(speed))
+		check(scene.speed_icon.texture == Main.SPEED_ICONS[speed] and scene.speed_icon.modulate.a == 1.0,"Vitesse ×%s : son pictogramme" % speed)
 	check(scene.speed_icon.mouse_filter == Control.MOUSE_FILTER_IGNORE and Rect2(Vector2.ZERO,scene.speed_button.size).encloses(scene.speed_icon.get_rect()),"Le pictogramme de vitesse ne capte pas la souris et tient dans le bouton")
 	scene._show_bonuses()
 	check(scene.speed_button.disabled and is_equal_approx(scene.speed_icon.modulate.a,0.42),"Bouton désactivé : pictogramme atténué")
-	scene._close_bonuses();scene.speed = 1.0
+	scene._close_bonuses();scene.speed = Main.COMBAT_SPEEDS[0]
 	# Annonces de vague
 	scene._start()
 	check(scene.wave_notice_icon.texture == Main.WAVE_ICONS.start and scene.wave_notice_frame.get_theme_stylebox("panel") == scene.wave_notice_styles[0],"Départ ordinaire : chevrons")

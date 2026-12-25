@@ -60,6 +60,7 @@ for v in c.VUES:
         milieu = []
         if "bouclier" in K["couches"]:  # il prolonge la jupe d'un côté : la jupe seule, lue sur l'image d'identité
             ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
+            x_pied = c.x_pieds(unite, sortie, v, f, ide, im)
             x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
             ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean() - (cfg["vues"][v].get("decale") or 0))  # l'image d'identité précède le recentrage
             continue
@@ -85,8 +86,10 @@ for v in c.VUES:
     # 3. glissement du pied à plat : sur le modèle, puis sur les images quand la botte reste visible
     dx = foulee / EN_JEU / N / 1.25 ** .5
     sens = 1 if c.base(v) == "se" else -1
+    t0, t1 = [x for x, a in G.q["tangage"] if a == 0][:2]  # pied à plat : entre ces deux moments du cycle (poses 6 à 14 pour une marche, moins pour une course)
+    PLAT = range(math.ceil(t0 * N) + 1, math.floor(t1 * N) + 2)
     sol = lambda n: np.arange(n)[:, None] * [dx, sens * dx / 2]
-    for cote, lettre, k, poses in (("droit", "R", (4, 13, 14, 15, 16), range(6, 15)), ("gauche", "L", (8, 17, 18, 19, 20), range(6 + N // 2, 15 + N // 2))):
+    for cote, lettre, k, poses in (("droit", "R", (4, 13, 14, 15, 16), PLAT), ("gauche", "L", (8, 17, 18, 19, 20), [f + N // 2 for f in PLAT])):
         P = (G.ecran([G.jambe(lettre, f)["A"] for f in poses]) + sol(len(poses))) * EN_JEU
         d = np.hypot(*np.ptp(P, 0))
         note(f"{v} pied {cote}, glissement du modèle (px de jeu)", d, "<= 0.6", d <= .6, "foulée, pente ou pente_cote")
@@ -212,6 +215,11 @@ if cfg.get("deux_mains"):
                 if len(x) > 300:
                     q[n] = np.stack([x, y], -1).astype(float)
             P.append(q)
+        # l'arme et les bras avancent avec le buste : pas de secousse propre (défaut relevé par le porteur sur le Chef de guerre : 3,6 à 4,4 px)
+        if all("arme" in q for q in P):
+            y = np.array([q["arme"][:, 1].mean() for q in P])
+            y = np.abs(np.roll(y, 1) - 2 * y + np.roll(y, -1)).max()
+            note(f"{v} arme à deux mains, plus forte secousse verticale (px du rendu par pose²)", y, "<= 2", y <= 2, "le bras tremble deux fois par pas : régler deux_mains.rebond")
         if all("main.L" in q and "main.R" in q for q in P):
             e = np.array([q["main.L"].mean(0) - q["main.R"].mean(0) for q in P])
             l, a = np.hypot(*e.T), np.degrees(np.arctan2(e[:, 1], e[:, 0]))

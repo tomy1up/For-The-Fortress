@@ -103,9 +103,9 @@ static func scale_end(groups: Array) -> float:
 	for group in groups: end = maxf(end,float(group.last_at))
 	return maxf(SCALE_STEP,ceilf(end/SCALE_STEP)*SCALE_STEP)
 
-## Libellé de l'échelle à la vitesse choisie.
+## Libellé de l'échelle à la vitesse choisie, à la demi-seconde la plus proche (×1,5 donnerait sinon « 16,67 s »).
 static func scale_text(groups: Array, speed: float) -> String:
-	return "Apparitions · 0–%s s" % number(scale_end(groups)/speed)
+	return "Apparitions · 0–%s s" % number(snappedf(scale_end(groups)/speed,0.5))
 
 ## Première et dernière apparition projetées sur la piste (pixels depuis son bord gauche).
 static func span(group: Dictionary, end: float) -> Vector2:

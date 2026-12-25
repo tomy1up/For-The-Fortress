@@ -30,7 +30,7 @@ S2 = dict(zip(K["os"], K["os2d"]))
 M0 = dict(zip(K["os"], K["mats"]))
 PRISE = K["prise"]
 ATT = cfg["attaches"]
-DEUX = cfg.get("deux_mains")  # arme tenue à deux mains : {"retard": poses, "ampl": part de la rotation du buste}
+DEUX = cfg.get("deux_mains")  # arme tenue à deux mains : {"retard": poses, "ampl": part de la rotation du buste, "rebond": retard, en poses, sur le rebond du buste}
 MA = Marche(cfg, unite, vue)
 BRUT, EGAL = rebond(unite, vue)
 
@@ -121,6 +121,9 @@ def tenue(f):
     porteur = np.array(arm.matrix_world @ pb["poitrine"].matrix) @ np.linalg.inv(M0["poitrine"])
     mains = [M0["main." + s] @ [0, .45 * pb["main." + s].length, 0, 1] for s in "RL"]
     a, b = ecran(mains), ecran([porteur @ p for p in mains])
+    if "rebond" in DEUX:  # le même rebond que le buste ; sans ce réglage, l'arme reçoit le rebond brut en retard et tremble deux fois par pas
+        g = f - 1 - DEUX["retard"]
+        b = b + [0, EGAL[(f - 1 - DEUX["rebond"]) % N] - BRUT[g % N] - (EGAL[f - 1] - BRUT[f - 1])]
     return rot(norme(ang(*b) - ang(*a)) * DEUX.get("ampl", 1.)), a.mean(0), b.mean(0)
 
 

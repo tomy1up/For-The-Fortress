@@ -237,8 +237,7 @@ func verify_report() -> void:
 		check(fractional,"Faction %d : la partie produit des contributions à décimales, gardées dans le rapport de rejeu" % faction)
 		var table: String = text.split("## Activité des défenseurs")[1].split("## Défense finale")[0]
 		var columns: int = 0
-		for line in table.split("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")[1].strip_edges().split("
-"):
+		for line in table.split("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")[1].strip_edges().split("\n"):
 			if not line.begins_with("| "): continue
 			var cells: PackedStringArray = line.split(" | ")
 			for column in range(4,8): # coups directs, rebonds ou explosions, malédiction, part du boss ; « Vagues jouées » est une liste
