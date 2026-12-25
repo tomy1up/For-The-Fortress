@@ -322,32 +322,43 @@ class Maillage:
         V, F, m = vers(d["sommets"].astype(float)), d["faces"], d["matiere"].astype(int)
         s.J = H, K, A, T = vers(d["points"])
         s.k = (q["cuisse"] + q["tibia"]) / (np.linalg.norm(K - H) + np.linalg.norm(A - K))
-        ac, at = unitaire(K - H), unitaire(A - K)
-        # haut de cuisse, ouvert sous la tunique dans le modèle : un fuseau de même matière le ferme
-        rh, rk = np.array(q["maillage"].get("fuseau", [.075, .05]))
-        x = unitaire(np.cross(ac, [0, 1., 0]))
-        y, n, tours = np.cross(ac, x), 28, []
-        for h, r in [(-rh * math.cos(u), rh * math.sin(u)) for u in np.linspace(.05, math.pi / 2, 7)] + [(h * np.linalg.norm(K - H), rh + (rk - rh) * h) for h in np.linspace(.08, 1, 12)]:
-            w = np.linspace(0, 2 * math.pi, n, endpoint=False)[:, None]
-            tours.append(H + ac * h + r * (np.cos(w) * x + np.sin(w) * y))
+        ma, ac, at, L = q["maillage"], unitaire(K - H), unitaire(A - K), np.linalg.norm(A - K)
+        # botte du modèle, tassée vers la cheville : sur la peinture, le pantalon descend encore sous le genou avant d'entrer dans le revers
+        garde = np.unique(F[m > 0])
+        rang = np.zeros(len(V), int)
+        rang[garde] = np.arange(len(garde))
+        V, F, m = V[garde], rang[F[m > 0]], m[m > 0]
+        ti = (V - K) @ at / L
+        s.wp = 1 - pas_doux(V[:, 2], A[2] - .012, A[2] + .045)
+        V = V + at * (ma.get("botte", .25) * np.maximum(1 - ti, 0) * L)[:, None]
+        s.botte, s.arrondi = V, ma.get("arrondi", .22)
+        # pantalon d'un seul tenant : cuisse, genou arrondi, haut du mollet ; anneaux (morceau, position, rayon devant, derrière, de côté)
+        a, b, d_, e = ma.get("rayons", [38., 31., 29., 27.])  # hanche, mi-cuisse, genou, entrée du revers, en pixels du rendu
+        n, ro, tours = 40, ma.get("rotule", .10), []
+        for u in np.linspace(.05, math.pi / 2, 7):  # haut fermé sous la tunique
+            tours.append((0, -a / PX / q["cuisse"] * math.cos(u), *[a * math.sin(u)] * 3))
+        for h in np.linspace(.06, 1, 20):
+            r = np.interp(h, [0, .5, 1], [a, b, d_])
+            tours.append((0, h, r * (1 + ro * .5 * pas_doux(h, .7, 1.)), r, r))
+        for h in np.linspace(0, 1, 18)[1:]:
+            tours.append((1, h, d_ * (1 + ro * (.5 + .5 * math.sin(math.pi * h))), d_, d_))
+        for h in np.linspace(0, .5, 12)[1:]:
+            r = np.interp(h, [0, .28], [d_, e])
+            tours.append((2, h, r * (1 + ro * .5 * (1 - pas_doux(h, 0, .2))), r, r))
+        s.tours = np.repeat(np.array(tours), n, 0)
+        s.tours[:, 2:] /= PX
+        w = np.tile(np.linspace(0, 2 * math.pi, n, endpoint=False), len(tours))
+        s.tour = np.cos(w), np.sin(w)
         i, u = np.meshgrid(np.arange(len(tours) - 1), np.arange(n), indexing="ij")
         i, u, w = i.ravel(), u.ravel(), (u.ravel() + 1) % n
         q0 = np.stack([i * n + u, i * n + w, (i + 1) * n + w, (i + 1) * n + u], -1) + len(V)
-        s.modele = np.arange(len(V) + len(tours) * n) < len(V)
-        m = np.r_[m, np.zeros(2 * len(q0), int)]
-        F = np.r_[F, q0[:, [0, 1, 2]], q0[:, [0, 2, 3]]]
-        s.V, s.F, s.m = V, F, m = np.r_[V, np.concatenate(tours)], F, m
-        # poids : pantalon plié au genou, botte à la cheville
-        pantalon = np.ones(len(V), bool)
-        pantalon[F[m > 0].ravel()] = False
-        g = q["maillage"].get("genou", .04)
-        pli = (V - K) @ unitaire(ac + at) + q["maillage"].get("genou_haut", .02)
-        s.wt = np.where(pantalon, pas_doux(pli, -g, g), 1.)
-        axe = H + ac * ((V - H) @ ac)[:, None]  # cuisse plus fine que dans le modèle
-        s.V = V = np.where(pantalon[:, None], V + (axe - V) * ((1 - q["maillage"].get("finesse", 1)) * (1 - pas_doux(pli, -2 * g, 0)))[:, None], V)
-        axe = K + at * ((V - K) @ at)[:, None]  # le pantalon s'amincit dans le revers : il ne le perce pas quand le genou plie
-        s.V = V = np.where(pantalon[:, None], V + (axe - V) * (.30 * pas_doux(pli, 0, g))[:, None], V)
-        s.wp = np.where(pantalon, 0, 1 - pas_doux(V[:, 2], A[2] - .012, A[2] + .045))
+        mo, h = s.tours[:, 0], s.tours[:, 1]
+        s.modele = np.arange(len(V) + len(h)) < len(V)
+        s.m = m = np.r_[m, np.zeros(2 * len(q0), int)]
+        s.F = F = np.r_[F, q0[:, [0, 1, 2]], q0[:, [0, 2, 3]]]
+        droit = np.where(mo == 0, h - 1, np.where(mo == 1, .12 * h, .12 + h))  # repos, jambe tendue : ne sert qu'au grain et aux ombres
+        s.V = V = np.r_[V, K + at * (droit * L)[:, None] + s.tours[:, 4:] / s.k * np.stack([s.tour[0], s.tour[1], 0 * droit], -1)]
+        s.long = np.r_[ti, np.where(mo == 2, h, 0)], np.r_[np.full(len(ti), 1.), np.where(mo == 0, h, 1.)], np.r_[ti, droit], np.r_[0 * ti, s.tour[0]]
         # creux et bosses du modèle : les plis peints
         lisse, ar = V.copy(), np.r_[F[:, :2], F[:, 1:], F[:, ::2]]
         nb = np.maximum(np.bincount(ar.ravel(), minlength=len(V)), 1)[:, None]
@@ -364,7 +375,6 @@ class Maillage:
         for _ in range(3):  # traits sans pointillés
             s.creux = voisins(s.creux)
         s.creux = s.creux[:, 0]
-        s.long = (V - K) @ at / np.linalg.norm(A - K), (V - H) @ ac / np.linalg.norm(K - H)
 
     def normales(s, P):
         a, b, d = (P[s.F[:, i]] for i in range(3))
@@ -380,23 +390,25 @@ class Maillage:
         F = Forme(j, dict(revers=None))
         base = lambda ax, g: (lambda f: np.stack([ax, f, np.cross(ax, f)], -1))(unitaire(g - ax * (g @ ax)))
         g0 = K - H - unitaire(A - H) * ((K - H) @ unitaire(A - H))
-        ac0, at0 = unitaire(K - H), unitaire(A - K)
-        # du repos à la pose : rotation de la cuisse, puis du tibia par rapport à elle ; entre les deux, le genou tourne d'une part de l'angle, sans s'écraser
-        Rc = base(F.cu, j["g"]) @ base(ac0 * mi, g0 * mi).T
-        Rt = Rc.T @ base(F.ax, j["g"]) @ base(at0 * mi, g0 * mi).T
-        an = math.acos(np.clip((np.trace(Rt) - 1) / 2, -1, 1))
-        ax = np.array([Rt[2, 1] - Rt[1, 2], Rt[0, 2] - Rt[2, 0], Rt[1, 0] - Rt[0, 1]]) / max(2 * math.sin(an), 1e-9)
-        W = s.k * (V - K) * mi
-        co, si = np.cos(an * s.wt)[:, None], np.sin(an * s.wt)[:, None]
-        genou = j["K"] + (W * co + np.cross(ax, W) * si + ax * (W @ ax)[:, None] * (1 - co)) @ Rc.T
+        mollet = j["A"] + s.k * ((s.botte - A) * mi) @ (base(F.ax, j["g"]) @ base(unitaire(A - K) * mi, g0 * mi).T).T
         pf = unitaire((T - A) * np.array([1, 1, 0]))
-        Q = (V - A) * s.k
+        Q = (s.botte - A) * s.k
         x, y, z = Q @ pf, Q @ np.cross(pf, [0, 0, 1.]) * cote, Q[:, 2]
         w = pas_doux(x, BALLE - .4, BALLE + .4) * j["pli"]
         cx, cz = x - BALLE, z + CHEVILLE
         x, z = BALLE + cx * np.cos(w) - cz * np.sin(w), -CHEVILLE + cx * np.sin(w) + cz * np.cos(w)
         pi = j["A"] + x[:, None] * F.pf + y[:, None] * F.ps + z[:, None] * F.ph
-        return genou * (1 - s.wp)[:, None] + pi * s.wp[:, None]
+        # pantalon : la ligne du genou est une courbe, et les anneaux tournent avec elle
+        mo, h, av, ar, co = s.tours.T
+        axe, de = unitaire(np.cross(j["g"], F.cu)), s.arrondi
+        u = np.where(mo == 0, 0, np.where(mo == 1, h, 1))[:, None]
+        d = F.cu * (1 - u) + F.ax * u
+        d /= longueur(d)[:, None]
+        P = j["K"] - de * F.cu * (1 - u) ** 2 + de * F.ax * u ** 2
+        P = P + np.where(mo == 0, (h - 1) * (np.linalg.norm(j["K"] - j["H"]) - de), 0)[:, None] * F.cu + np.where(mo == 2, h * np.linalg.norm(j["A"] - j["K"]), 0)[:, None] * F.ax
+        f, c_, s_ = np.cross(d, axe), s.tour[0], s.tour[1]
+        P = P + f * (c_ * np.where(c_ > 0, av, ar))[:, None] + axe * (s_ * co)[:, None]
+        return np.r_[mollet * (1 - s.wp)[:, None] + pi * s.wp[:, None], P]
 
 
 def rendu_maillage(M, jambes, matieres, palette):
@@ -436,9 +448,21 @@ def rendu_maillage(M, jambes, matieres, palette):
     lum = lum + np.clip(lis(deux(G.creux)) * G.k * ma.get("relief", 9.), -.55, .25)
     ti, cu, de = lis(deux(G.long[0])), lis(deux(G.long[1])), lis(np.stack([P @ M.w], -1))[:, 0]
     lum = lum - ma.get("fond", .16) * np.clip(-de / 2.2 + .2, -.3, 1)  # la jambe la plus éloignée est plus sombre
+    # genou plié : rotule éclairée, creux sombre, et trait là où la cuisse recouvre le mollet
+    plie = np.array([math.acos(np.clip(unitaire(j["K"] - j["H"]) @ unitaire(j["A"] - j["K"]), -1, 1)) for j in jambes])[f // len(G.F)]
+    long, face, pant = lis(deux(G.long[2])), lis(deux(G.long[3])), m == 0
+    pres = np.exp(-((long - .06) / .24) ** 2) * pas_doux(plie, .3, 1.4) * pant
+    lum = lum + pres * (ma.get("rotule_claire", .14) * np.clip(face, 0, 1) - ma.get("creux_sombre", .34) * np.clip(.15 - face, 0, 1))
+    carte = np.full((n, n), np.nan, np.float32)
+    carte[Y, X] = np.where(pant, long + 10 * (f // len(G.F)), np.nan)
+    saut = np.zeros((n, n), np.float32)
+    for dy, dx in ((0, 3), (3, 0), (2, 2), (2, -2)):
+        e_ = np.abs(np.roll(carte, (-dy, -dx), (0, 1)) - np.roll(carte, (dy, dx), (0, 1)))
+        saut = np.maximum(saut, np.where(e_ < 5, e_, 0))
+    pli = pas_doux(saut[Y, X], .16, .42) * pant
     encre = pas_doux(-lis(deux(G.creux)) * G.k, *ma.get("encre", [.05, .085])) * (m != 1)  # plis du cuir au trait, comme sur la peinture
     lum = np.where(m == 2, lum - .30 * (1 - pas_doux(ti, ma.get("bas_revers", .42), ma.get("bas_revers", .42) + .16)), lum)  # ombre du revers sur la tige
-    lum = np.where(m == 0, lum - .22 * pas_doux(cu, .78, .98), lum)  # et de la cuisse qui entre dans le revers
+    lum = np.where(m == 0, lum - .22 * pas_doux(ti, .16, .32), lum)  # et du pantalon qui entre dans le revers
     noms = [matieres.get(k, "botte") for k in G.MAT]
     bornes = np.array([q["lumiere_matiere"].get(k, q["lumiere_matiere"]["botte"]) for k in noms])[m]
     v = np.clip((lum - bornes[:, 0]) / (bornes[:, 1] - bornes[:, 0]), 0, 1) * 6.
@@ -450,7 +474,7 @@ def rendu_maillage(M, jambes, matieres, palette):
         x = np.clip(v[s_], 0, 1) * (len(pal) - 1)
         i = np.minimum(x.astype(int), len(pal) - 2)
         o[s_] = pal[i] + (pal[i + 1] - pal[i]) * (x - i)[:, None]
-    o += (np.array([16., 10., 7.]) - o) * (.85 * encre)[:, None]
+    o += (np.array([16., 10., 7.]) - o) * np.maximum(.85 * encre, .9 * pli)[:, None]
     im, ide = np.zeros((n, n, 3), np.float32), np.zeros((n, n), np.uint8)
     haut = np.zeros((n, n), np.float32)
     haut[Y, X] = (m == 0) & (cu < ma.get("sous_tunique", .4))

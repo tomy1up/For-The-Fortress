@@ -1,10 +1,10 @@
 {
   "version": 1,
   "id": "enemy.alliance.scout",
-  "display_height": 59.91,
+  "display_height": 59.97,
   "foot": [
     128.0,
-    209.1
+    208.8
   ],
   "facing": "right",
   "directions": "four",
@@ -23,7 +23,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 43.608
+      "stride": 43.651
     },
     "walk_se": {
       "file": "walk_se.png",
@@ -33,7 +33,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 43.608
+      "stride": 43.651
     },
     "walk_sw": {
       "file": "walk_sw.png",
@@ -43,7 +43,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 43.608
+      "stride": 43.651
     },
     "walk_ne": {
       "file": "walk_ne.png",
@@ -53,7 +53,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 43.608
+      "stride": 43.651
     },
     "walk_nw": {
       "file": "walk_nw.png",
@@ -63,7 +63,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 43.608
+      "stride": 43.651
     }
   }
 }

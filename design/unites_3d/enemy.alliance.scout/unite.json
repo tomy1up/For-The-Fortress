@@ -218,14 +218,16 @@
  "jambes": {
   "commun": {
    "maillage": {
-    "fuseau": [0.07, 0.05],
-    "finesse": 0.86,
     "encre": [0.01, 0.021],
     "sous_tunique": 0.62,
-    "fond": 0.34
+    "fond": 0.34,
+    "botte": 0.2,
+    "rayons": [38, 31, 29, 27],
+    "rotule": 0.1,
+    "arrondi": 0.22
    },
-   "cuisse": 2.08,
-   "tibia": 1.79,
+   "cuisse": 1.95,
+   "tibia": 1.92,
    "voie": 0.9,
    "hanche_u": 4.38,
    "lumiere_matiere": {
