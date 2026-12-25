@@ -30,7 +30,7 @@ Document de travail commun à **Claude Code** et à **Codex**, demandé par le p
 | --- | --- | --- |
 | `python unite.py nouvelle ID "Nom"` | Crée le dossier de l'unité | immédiat |
 | `python unite.py modele ID SOURCE.glb` | Allège le modèle de Tripo, rend ses vues quadrillées | 10 s |
-| `python unite.py jambes ID SOURCE.glb` | Prend les bottes de l'unité dans son modèle de Tripo (facultatif, étape 4 bis) | 10 s |
+| `python unite.py jambes ID SOURCE.glb` | Prend la jambe entière de l'unité dans son modèle de Tripo (facultatif, étape 4 bis) | 10 s |
 | `python unite.py pieces ID` | Fabrique la carte des pièces à partir de points, si Codex ne l'a pas livrée | 2 s |
 | `python unite.py pose ID` | Squelette, découpe, pose fixe comparée à la peinture | 10 s |
 | `python unite.py essai ID` | Huit poses par vue, pour régler | 37 s |
@@ -250,7 +250,7 @@ Couleurs de la carte des pièces. « Droite » (`.R`) et « gauche » (`.L`) son
 
 ### Étapes 2 et 3 : seulement si le modèle de l'orc ne convient pas
 
-Le modèle 3D n'est jamais montré : il donne la place des articulations et le relief du tronc. **Pour un humanoïde trapu, copier `modele.glb` de l'orc** et resserrer les épaules dans `modele.articulations` : c'est ce qui a été fait pour le Fantassin. Rien n'est alors envoyé à Tripo. Un nouveau modèle se justifie dans deux cas : la pose fixe ne tombe pas dans les bons membres (étape 6), ou les bottes en volume ne ressemblent pas à la peinture (étape 4 bis).
+Le modèle 3D n'est jamais montré : il donne la place des articulations et le relief du tronc. **Pour un humanoïde trapu, copier `modele.glb` de l'orc** et resserrer les épaules dans `modele.articulations` : c'est ce qui a été fait pour le Fantassin. Rien n'est alors envoyé à Tripo. Un nouveau modèle se justifie dans deux cas : la pose fixe ne tombe pas dans les bons membres (étape 6), ou les jambes en volume ne ressemblent pas à la peinture (étape 4 bis).
 
 ### Étape 2 : demander l'accord d'envoi, une seule fois
 
@@ -272,16 +272,16 @@ L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les t
 2. Modèle de l'orc : copier `design/unites_3d/enemy.horde.warrior/modele.glb` dans le dossier de l'unité et passer à l'étape 5. Nouveau modèle : `python unite.py modele ID CHEMIN.glb`. Le modèle passe de 14 à 1,3 Mo ; c'est cette version qui va dans le dépôt.
 3. Ouvrir `modele/articulations.png` et replacer les points dans `unite.json`, `modele.articulations`. Seul le côté droit est à donner. Le personnage doit regarder vers l'avant ; sinon régler `modele.rot_z`.
 
-### Étape 4 bis : prendre les bottes dans le modèle (facultatif)
+### Étape 4 bis : prendre la jambe entière dans le modèle (facultatif)
 
-À utiliser quand les jambes de `jambes.py`, dessinées par des formules, ne donnent pas la botte peinte : revers retourné, tige plissée, pied chaussé. Fait pour l'Éclaireur elfe le 25 décembre 2026, **à partir de la seule peinture sud-est** (mode « une image » de Tripo, 75 crédits, 4 minutes). Le `modele.glb` de l'orc peut rester pour le squelette et le tronc.
+À utiliser quand les jambes de `jambes.py`, dessinées par des formules, ne donnent pas la jambe peinte : proportions, genou, revers retourné, tige plissée, pied chaussé. Fait pour l'Éclaireur elfe le 25 décembre 2026, **à partir de la seule peinture sud-est** (mode « une image » de Tripo, 75 crédits, 4 minutes). Le `modele.glb` de l'orc peut rester pour le squelette et le tronc.
 
-1. Rendre le modèle de face et de profil avec une grille en coordonnées du modèle, et relever hanche, genou, cheville et orteils de **la jambe la mieux formée**, souvent celle de devant. Le pied doit être à plat, le tibia presque droit.
-2. Dans `unite.json` : `"jambes_maillage": {"miroir": "L", "avant": [0, -1, 0], "points": {"hanche.L": [x, y, z], "genou.L": …, "cheville.L": …, "orteil.L": …}}`. « miroir » donne la même botte aux deux jambes ; à n'employer que si elles sont pareilles. Hauteur de la cheville : 0,78 × (cuisse + tibia du modèle) ÷ (cuisse + tibia de `jambes.commun`).
-3. `python unite.py jambes ID CHEMIN.glb`. La ligne `REVERS bord` doit donner un écart sous 0,01 ; plus, c'est qu'un autre cuir clair est pris pour le revers.
-4. Dans `jambes.commun` : `"maillage": {"epais": 1, "cuisse": [rayon à la hanche, rayon au genou]}`, `"plis": 0` (le modèle a déjà les siens) et `coque` reculée à 9 si la botte peinte n'a pas de bout rapporté.
+1. Rendre le modèle de face et de profil avec une grille en coordonnées du modèle, et relever hanche, genou, cheville et orteils de **la jambe la mieux formée**, souvent celle de devant. Le pied doit être à plat.
+2. Dans `unite.json` : `"jambes_maillage": {"cote": "L", "points": {"hanche": [x, y, z], "genou": …, "cheville": …, "orteil": …}}`. La jambe « cote » sert aux deux côtés, en miroir ; à n'employer que si les deux jambes sont pareilles.
+3. `python unite.py jambes ID CHEMIN.glb`. La ligne `JAMBES_MAILLAGE` donne la longueur de la cuisse et du tibia dans le modèle (hauteur du personnage = 1).
+4. **Garder ces proportions** dans `jambes.commun` : cuisse et tibia dans le même rapport que le modèle, à l'échelle de la hauteur peinte (elfe : 2,08 et 1,79). `"maillage"` active cette jambe : `finesse` amincit la cuisse, `fuseau` ferme le haut sous la tunique, `encre` règle les plis dessinés au trait, `fond` assombrit la jambe éloignée, `sous_tunique` dit jusqu'où la cuisse est cachée par le tissu. `trait.semelle` donne un trait plus fin à la semelle.
 
-La marche, la peinture en aplats, le contour et les contrôles restent ceux de `jambes.py`. La cuisse reste un volume calculé : dans le modèle, elle est ouverte sous la tunique. Limite actuelle : l'outil sépare tige et revers par leur teinte brune ; une botte d'une autre couleur demandera d'adapter ce tri.
+La trajectoire, les teintes prises sur la peinture, le contour et les contrôles restent ceux de `jambes.py`. Limite actuelle : l'outil sépare tige, revers et cuisse par leur teinte brune et leur place ; une jambe d'une autre couleur demandera d'adapter ce tri.
 
 ### Étape 5 : obtenir la carte des pièces
 
@@ -405,7 +405,7 @@ Ajouter la ligne du journal, compléter le registre, et remonter dans `defauts.j
 | `b_modele.py`, `b_squelette.py`, `b_corps.py` | Étapes Blender 4.5.18 |
 | `marche48.json` | Marche de référence, 48 poses (orc de Quaternius, CC0) |
 | `cellules.py`, `decoupe.py` | Carte des pièces, découpe et palettes |
-| `b_jambes_maillage.py` | Bottes prises dans un modèle de Tripo, en grilles de distances lues par `jambes.py` |
+| `b_jambes_maillage.py` | Jambe entière prise dans un modèle de Tripo, pliée et peinte par `jambes.py` |
 | `jambes.py` | Jambes en volume |
 | `assemble.py`, `planches.py` | Traits et contour, planches du jeu |
 | `orientation.py` | Oriente les os d'un bras sur la peinture |
@@ -581,8 +581,10 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | Bottes de cuir dessinées comme des chaussons : pied arrondi, revers en simple anneau, pantalon uniforme (« mal designées », porteur, Éclaireur elfe, 24 décembre 2026) | Réglages de botte de l'orc gardés : pas de semelle ni de talon, tige fine, revers étroit et bas | Copier la botte peinte : `coque` (semelle, liseré, talon) avec `matieres` liseré et talon « semelle » et la teinte de la semelle prise sur la peinture, `r_tige` droit, `revers` haut sous le genou avec `r_revers` 1,15, `pied` plus long et `r_pied` plus plat, `lumiere_matiere.cuisse` plus contrastée. Comparer la moitié basse à la peinture **à la même hauteur de personnage**, pose par pose | Réglé, contrôlé |
 | Pendant le pas : revers en bouée qui entoure le genou plié, botte tassée, genou en boule à côté de la tunique (porteur, Éclaireur elfe, 24 décembre 2026) | Revers trop large (`r_revers` 1,15) et collé au genou, tige courte dessous ; rotule de l'orc trop grosse pour une jambe fine ; genou levé haut | `revers` [0,28 ; 0,56] et `r_revers` 1,07 ; nouveau réglage `rotule` (1 par défaut, 0,75 pour l'elfe) ; `leve` 0,11. Contrôler au pixel les poses où le genou plie (13 et 25), pas seulement la pose de départ | Réglé, contrôlé |
 | Cuisses en « pilones » vues de dos : droites, parallèles, aussi larges en haut qu'au genou (porteur, Éclaireur elfe, 24 décembre 2026) | Cuisse de l'orc presque cylindrique (rayons 0,80 et 0,62) et hanches écartées (1,8) : deux poteaux séparés dès l'entrejambe | Nouveau réglage `galbe` [haut, genou] (0,80 et 0,62 par défaut ; elfe 0,95 et 0,5) et `hanches` 1,25 : les cuisses partent de l'entrejambe et s'écartent vers les pieds ; modelé plus marqué (`lumiere_matiere.cuisse` 0,06 à 1,08) | Réglé, contrôlé |
-| Jambes calculées qui restent des « pilones » malgré les réglages (porteur, Éclaireur elfe, 25 décembre 2026) | Une somme de cônes et d'ellipsoïdes ne donne ni revers retourné, ni plis, ni pied chaussé | Bottes prises dans un modèle de Tripo et portées par la même marche : étape 4 bis, `b_jambes_maillage.py` | Réglé par la méthode, à juger par le porteur |
-| Croûte ou pointes au-dessus du revers (Éclaireur elfe, 25 décembre 2026) | Revers ouvert en haut dans le modèle : dedans et dehors s'y confondent ; reflets clairs du pantalon et sacoche pris pour le revers | Revers réduit à son plus grand morceau d'un seul tenant, volume coupé au plan de son bord | Réglé par l'outil |
+| Jambes calculées qui restent des « pilones » malgré les réglages (porteur, Éclaireur elfe, 25 décembre 2026) | Une somme de cônes et d'ellipsoïdes ne donne ni genou, ni revers retourné, ni plis, ni pied chaussé | Jambe entière prise dans un modèle de Tripo : étape 4 bis. Un premier essai ne prenait que la botte et gardait la cuisse et les proportions calculées : refusé | Réglé par la méthode, à juger par le porteur |
+| Bottes justes, mais personnage raide, court sur pattes, « pas réaliste » à côté de la peinture (porteur, Éclaireur elfe, 25 décembre 2026) | **Posture fausse** : peint en fente basse, pieds écartés de 0,68 à 0,81 fois sa hauteur, il marchait debout sur des jambes raccourcies (écart 0,36 en moyenne) | Mesurer d'abord sur la peinture la longueur des jambes et l'écart des pieds. Une unité peinte en fente **court** : `appui` 0,38, `marche.course`, `recul_px` et `avant` agrandis jusqu'à retrouver l'écart peint (elfe : 0,60 à 0,76), jambes à leur vraie longueur, bassin bas | Réglé par la méthode, à juger par le porteur |
+| Botte levée coupée en ligne droite à côté de la tunique (Éclaireur elfe, 25 décembre 2026) | La règle qui empêche la cuisse de dépasser des coins du tissu s'appliquait à toute la jambe ; une course lève la botte jusque-là | `jambes.py` marque le haut de la cuisse (`haut`), seul coupé par `assemble.py` | Réglé par l'outil |
+| Contrôle « pieds sous le buste » faux sur une longue fente : 90 à 107 px alors que la pose est centrée (Éclaireur elfe, 25 décembre 2026) | Il ne lisait que le pied le plus bas à l'écran : toujours celui de devant de face, celui de derrière de dos | Avec `maillage`, `controles.py` lit les deux pieds dans les jambes rendues (3 à 17 px) | Réglé par l'outil |
 | Vidéo `.mp4` illisible dans le lecteur de Claude : cadre noir à 0:00 (porteur, 25 décembre 2026) | OpenCV écrit du MPEG-4 « Part 2 », que seul VLC lit | Passage en H.264 par `b_video.py` (`commun.film_lisible`), appelé par `presentation.py` et `unite.py combat` | Réglé par l'outil |
 | Revers de botte confondu avec la tige | `matieres` par défaut donne la même matière à la tige et au revers | `matieres.revers` « revers » et zones du revers dans `teintes` | Réglé |
 | Unité qui court au lieu de marcher (Éclaireur gobelin) | La marche commune garde toujours un pied au sol | `jambes.commun.appui` sous 0,5 (0,36) : les deux pieds quittent le sol entre deux appuis ; `marche.course` : [hauteur du bond en px, moment du sommet dans le cycle], et `tangage` recalé sur l'appui court. `controles.py` lit les poses de pied à plat dans `tangage` | Réglé, contrôlé |

@@ -2,7 +2,7 @@
 
 python unite.py nouvelle ID "Nom"      crée le dossier de l'unité (design/unites_3d/ID)
 python unite.py modele ID SOURCE.glb   allège le modèle de Tripo et rend ses vues quadrillées
-python unite.py jambes ID SOURCE.glb   prend les bottes de l'unité dans son modèle de Tripo (unite.json, jambes_maillage)
+python unite.py jambes ID SOURCE.glb   prend la jambe entière de l'unité dans son modèle de Tripo (unite.json, jambes_maillage)
 python unite.py pieces ID              carte des pièces à partir de points, si Codex ne l'a pas livrée
 python unite.py pose ID                squelette, découpe, pose fixe comparée à la peinture
 python unite.py essai ID               huit poses, pour régler
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import commun as c
 
-SANS_FENETRE = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+SANS_FENETRE = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)  # le porteur se sert du PC pendant le rendu
 debut = time.time()
 
 
@@ -87,7 +87,7 @@ def modele(a):
 
 
 def jambes(a):
-    blender("b_jambes_maillage.py", a.id, Path(a.source).resolve(), garde="REVERS|JAMBES_MAILLAGE|Error")
+    blender("b_jambes_maillage.py", a.id, Path(a.source).resolve(), garde="JAMBES_MAILLAGE|Error")
     dit("à activer dans unite.json : jambes.commun.maillage")
 
 

@@ -102,7 +102,8 @@ def une(a):
         cache = (np.cumsum(tissu[::-1], 0)[::-1] > 0) & ~(np.cumsum(tissu, 0) > 0)
         for bx, sens in ((jx.max(), 1), (jx.min(), -1)):
             by = np.median(jy[np.abs(jx - bx) <= 3])
-            cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
+            coin = ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
+            cache |= coin & J["haut"] if "haut" in J else coin  # une course lève le genou et la botte jusque-là : seul le haut de la cuisse est coupé
         ji[cache] = 0
         if trait.get("peint"):
             haut_im, haut_d, im, d, m = im.copy(), d.copy(), np.dstack([jc, 255. * (ji > 0)]), np.where(ji > 0, 20 + ji, 0), ji > 0
@@ -133,6 +134,10 @@ def une(a):
     k = np.clip(trait.get("jambes", trait["interieur"]) / 2 + .5 - c.distance(ligne & ~c.dilate(clou, 3)), 0, 1)
     if clou.any():
         k = np.maximum(k, np.clip(trait.get("clous", 4) / 2 + .5 - c.distance(ligne & c.dilate(clou, 3)), 0, 1))
+    if trait.get("semelle"):  # ligne de semelle plus fine que les autres traits des jambes
+        sem = np.isin(d, (33, 37))
+        autres = c.distance(ligne & ~c.dilate(sem, 3)) if (ligne & ~c.dilate(sem, 3)).any() else 99.
+        k = np.maximum(np.clip(trait.get("jambes", trait["interieur"]) / 2 + .5 - autres, 0, 1), np.clip(trait["semelle"] / 2 + .5 - c.distance(ligne), 0, 1))
     k = np.maximum(k, np.clip(1.5 - cv.distanceTransform(m.astype(np.uint8), cv.DIST_L2, 5), 0, 1))[..., None]
     rgb = im[..., :3] / np.maximum(im[..., 3:] / 255, 1e-3)
     out = np.where(m[..., None], rgb * (1 - k) + ENCRE * k, ENCRE)

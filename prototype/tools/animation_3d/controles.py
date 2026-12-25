@@ -58,6 +58,12 @@ for v in c.VUES:
         h = y.max() - y.min()
         x_pied = x[y > y.max() - .10 * h]
         milieu = []
+        if cfg["jambes"]["commun"].get("maillage"):  # longue fente : le pied le plus bas à l'écran est toujours le même, celui de devant de face, de derrière de dos ; on lit les deux
+            ide, z = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png"), np.load(c.dossier(unite, sortie, c.base(v)) / f"jambes_{f:02d}.npz")["id"]
+            x_pied = np.nonzero(np.isin(z, (3, 13, 7, 17)))[1]
+            x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
+            ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean() - (cfg["vues"][v].get("decale") or 0))
+            continue
         if "bouclier" in K["couches"]:  # il prolonge la jupe d'un côté : la jupe seule, lue sur l'image d'identité
             ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
             x_pied = c.x_pieds(unite, sortie, v, f, ide, im)
