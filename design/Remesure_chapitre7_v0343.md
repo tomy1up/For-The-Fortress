@@ -87,12 +87,12 @@ La comparaison est généreuse pour ces deux arbres : ils choisissent parmi dava
 | Normal, avisé | 52 % | 5 % | 59 % | | 53 % | 61 % | 24 % |
 | Héroïque, avisé | 29 % | 1 % | 48 % | | 30 % | 34 % | 7 % |
 
-**Ce n'est sans doute pas propre au chapitre 7.** Dans l'étude complète de la v0.236, l'arbre du chaman est déjà à 5 % ou moins dans presque tous les chapitres à partir du quatrième, contre 14 à 62 % pour les deux autres arbres de la Horde. Cette étude est indicative : trois tirages, règles plus anciennes, chaman acheté tard. La règle du porteur (10 novembre 2026) veut que les trois arbres d'une faction se valent pendant toute l'aventure. Le test de parité ne le voit pas : il compare les arbres sans bonus temporaires, sans affixe et avec 51 points de talent. **La cause n'est pas établie.**
+**Ce n'est sans doute pas propre au chapitre 7.** Dans l'étude complète de la v0.236, l'arbre du chaman est déjà à 5 % ou moins dans presque tous les chapitres à partir du quatrième, contre 14 à 62 % pour les deux autres arbres de la Horde. Cette étude est indicative : trois tirages, règles plus anciennes, chaman acheté tard. La règle du porteur (10 novembre 2026) veut que les trois arbres d'une faction se valent pendant toute l'aventure. Le test de parité ne le voit pas : il compare les arbres sur trois cartes sans affixe, avec 51 points de talent et un seul tirage de bonus. **Suite, le même jour** : mesuré sur toute la campagne, cause trouvée et réglage proposé dans [Arbres_Horde_campagne_v0343.md](Arbres_Horde_campagne_v0343.md).
 
 ## Décisions à prendre par le porteur
 
 1. **Pont d'Obsidienne** : clore la question, sans changement (proposition).
-2. **Arbre du chaman** : mesurer les trois arbres de la Horde sur toute la campagne avec les règles actuelles, chaman acheté à l'ouverture et amélioré plus tôt, puis proposer un réglage (recommandé).
+2. **Arbre du chaman** : mesuré à la demande du porteur ; réglage proposé dans [Arbres_Horde_campagne_v0343.md](Arbres_Horde_campagne_v0343.md), à décider.
 3. **Horde, missions 64 et 68** (facultatif) : un peu plus de PV ennemis à la 64, un peu moins à la 68. À faire après l'arbre du chaman, dont le réglage pourrait changer les PV de la Horde.
 
 ## Limites

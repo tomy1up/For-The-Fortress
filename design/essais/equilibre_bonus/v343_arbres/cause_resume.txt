@@ -1,0 +1,8 @@
+cause — 5 missions, 30 tirages, 9 configurations
+ni talents ni bonus  Fureur  51 Maléfices  55 Démolition  47   Maléfices/Fureur   +7 % [  +7 ;   +8]  Maléfices/Démolition  +16 % [ +15 ;  +16]
+bonus seuls          Fureur  61 Maléfices  63 Démolition  59   Maléfices/Fureur   +4 % [  +2 ;   +5]  Maléfices/Démolition   +6 % [  +4 ;   +9]
+talents seuls        Fureur  85 Maléfices  81 Démolition  93   Maléfices/Fureur   -4 % [  -5 ;   -4]  Maléfices/Démolition  -13 % [ -13 ;  -13]
+jeu réel             Fureur 101 Maléfices  91 Démolition 112   Maléfices/Fureur  -10 % [ -12 ;   -9]  Maléfices/Démolition  -19 % [ -20 ;  -17]
+Fureur 0:002:1: gain des talents (avec bonus)  +67 % [ +65 ;  +69]  gain des bonus (avec talents)  +20 % [ +18 ;  +22]
+Maléfices 1:202:1: gain des talents (avec bonus)  +44 % [ +43 ;  +46]  gain des bonus (avec talents)  +12 % [ +10 ;  +15]
+Démolition 2:110:1: gain des talents (avec bonus)  +88 % [ +86 ;  +91]  gain des bonus (avec talents)  +20 % [ +18 ;  +22]

@@ -38,7 +38,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 **Questions ouvertes pour le porteur**, à confirmer en jeu
 - Éruptions : 4 s toutes les 12 s, 3 s d'avertissement.
 - Chapitre 7 remesuré le 25 décembre 2026 (v0.343, 30 tirages, `design/Remesure_chapitre7_v0343.md`) : dans la cible (56 % Alliance, 61 % Horde), le Pont d'Obsidienne (66) n'est plus un pic de difficulté. Proposé : clore la question. Facultatif, côté Horde seulement : la 64 est trop facile (80 %) et la 68 la plus dure (41 %).
-- Arbre du chaman (Voie des maléfices) : il ne gagne presque jamais au chapitre 7, même acheté à l'ouverture, et sans doute dès le chapitre 4 (étude v0.236, indicative). Proposé : mesurer les trois arbres de la Horde sur toute la campagne avant tout réglage.
+- Arbre du chaman (Voie des maléfices) : mesuré le 25 décembre 2026 sur toute la campagne (`design/Arbres_Horde_campagne_v0343.md`). Trop faible dès le chapitre 4 (40 % de parties gagnées, contre 86 et 96 %), car le second chaman coûte 100 or. **Réglage proposé, non appliqué** : `TREE_SCALE` de 1,15 / 1,0 à 2,0 / 1,2 ; missions 95 et 155 à recalibrer ensuite. Le test de parité ne le voit pas : il joue un seul exemplaire de chaque unité.
 - Arbres du mage et du chaman : ils supposent d'acheter cette unité (100 or) à l'ouverture.
 - Talents des deux factions aux chapitres 4 à 7 ; chapitres 1 à 3 non remesurés avec les talents abaissés de l'Alliance.
 
