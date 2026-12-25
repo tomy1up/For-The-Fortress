@@ -206,7 +206,20 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 | Arc | Non éprouvé : la corde et la main qui la tire bougent l'une par rapport à l'autre |
 | Cape | Pièce `cape` : derrière les jambes (Garde noir), ou devant elles et sur tout le dos (`cape_devant`, Chef de guerre orc) (étape 6) |
 | Robe longue | Non éprouvé : la jupe suit les cuisses, une robe les cacherait |
-| Quadrupèdes, crabe, golem, engins | Non couvert |
+| Quadrupède | Autre outil, `quadrupede.py` (étape 0 bis). Essayé sur le Sanglier sauvage, deux vues sur quatre, pas encore jugé par le porteur ni vu en jeu |
+| Crabe, golem, engins | Non couvert |
+
+### Étape 0 bis : un animal à quatre pattes
+
+Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran : elle est découpée en couches (queue, pattes éloignées, tronc, pattes proches, tête), et chaque patte est une peau continue tirée par un squelette calculé. Ni jambes en volume, ni modèle 3D dans le rendu.
+
+1. **Peintures** : quatre vues réelles, regard vers le chemin, les **quatre pattes entières, écartées et à plat**, contour fermé. Une patte presque cachée oblige à la composer (Sanglier, nord-est : avant éloignée). Les vues de gauche sont travaillées retournées par l'outil, puis remises à l'endroit : ce n'est pas un miroir de la vue de droite.
+2. **`unite.json`**, bloc `quadrupede` ; copier celui du Sanglier. `python quadrupede.py zones ID` numérote les aplats, `loupe` donne les coordonnées. Par vue : `pieces` (zones, `contour` de la patte dans la fourrure, `coupe` au-dessous de laquelle elle quitte le tronc, `fondu_y`), `os` (cinq points par patte : épaule ou hanche, coude ou genou, poignet ou jarret, boulet, sabot), `attache` (haut de patte solidaire du tronc), `dessous` et `traits` (ventre caché, à compléter), `camera`, `gains` (teintes ramenées au sud-est).
+3. **`camera`** : `F` est l'avancée à l'écran d'un pas d'une unité, `Z` la hauteur. Se mesure sur les sabots de la peinture, ou se lit sur un modèle Tripo tourné jusqu'à lui ressembler.
+4. **`allure`** : `demi_pas` et `appui` (part du cycle au sol) donnent la foulée. Régler d'abord le rythme : environ 2,7 cycles par seconde à ×1,5 pour le Sanglier ; à 3,4, les pattes battaient trop vite. Garder l'extension sous 1,1.
+5. `decoupe`, `anime ID SORTIE`, `planche`, `film` : environ une minute en tout pour deux vues.
+
+**Contrôles** : la pose au repos redonne la peinture ; les 48 poses de chaque vue, regardées une à une ; gros plan ×4 sur la queue, le haut des pattes, les paturons et le ventre découvert ; sabot à plat sans glissement (Sanglier : 0,06 px du jeu par image au plus).
 
 ### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
 
@@ -267,6 +280,7 @@ L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les t
 - **Navigateur** : Chrome avec l'extension Claude. Le navigateur intégré refuse la connexion Google, et Opera n'est pas pris en charge. Le porteur se connecte lui-même.
 - Copier d'abord les images dans le dossier temporaire de la session : l'extension refuse d'envoyer depuis `Téléchargements`.
 - Mode **« Images multi-vues vers 3D »** : face dans « Avant », profil dans « Droite », dos dans « Retour », « Gauche » vide.
+- **Un animal : une seule image suffit**, le trois-quarts avant qui montre les quatre pattes (mode image simple). En multi-vues, une vue « gauche » qui n'est pas un vrai profil a donné un sanglier à **deux têtes**. Sans la vue de gauche, ce côté de la tête peut sortir taché : le modèle sert de repère de pose, pas de couleur.
 - **Privé**. Modèle H3.5, maillage Ultra, 300 000 polygones, texture 8K, sans PBR, « Supprimer l'éclairage ».
 - 75 crédits affichés, environ 4 minutes. Export GLB, environ 14 Mo.
 
@@ -651,6 +665,10 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | « Cette bottine parfois perd de la texture à la jonction de la jambe » (porteur, Capitaine humain) : contour entaillé au bord du tabard, or de la genouillère qui apparaît d'un coup | Pour ne pas doubler le trait de la jupe, `assemble.py` effaçait le contour de la jambe là où elle dépasse de moins de 7 px (image de 1024). Un croisement en biais finit toujours par une pointe plus fine : elle perdait son contour | `trait.raccord` : tibia, genouillère et botte passent entiers derrière le tissu, la cuisse garde son contour partout où elle se voit. Effacement supprimé sur la cuisse aussi : essayé, il épaissit le noir à la ceinture | Réglé sur le Capitaine. Posé le 25 décembre 2026, avec l'accord du porteur, sur le Garde royal, le Colosse, le Garde noir, le Brise-remparts, le Chef de guerre, le Capitaine orc et l'Éclaireur gobelin |
 | Unité qui court au lieu de marcher (Éclaireur gobelin) | La marche commune garde toujours un pied au sol | `jambes.commun.appui` sous 0,5 (0,36) : les deux pieds quittent le sol entre deux appuis ; `marche.course` : [hauteur du bond en px, moment du sommet dans le cycle], et `tangage` recalé sur l'appui court. `controles.py` lit les poses de pied à plat dans `tangage` | Réglé, contrôlé |
 | Pli de tige dessiné en travers de la pointe du pied (Éclaireur gobelin) | Avec `coque`, le dessus du pied porte le même numéro de partie que la tige | Pli limité à la tige dans `jambes.py` | Réglé en partie ; complété le 25 décembre 2026 (« Trait sombre qui clignote ») |
+| Quadrupède : trait noir ou pixels épars au pli d'une patte (cuisse, paturon) | La peau se replie sur elle-même et ses triangles se dessinent dans le désordre | Triangles retournés dessinés d'abord, puis du haut vers le bas de la patte ; attache haute et souple | Réglé dans `quadrupede.py` |
+| Quadrupède : miettes noires sur le ventre ou les joues | Trait de la patte ou de la tête resté dans le tronc | Trait partagé donné à la pièce de devant, filets fins refermés ; regarder les poses où la patte s'écarte | Réglé, à surveiller |
+| Quadrupède : la patte éloignée dépasse devant la cuisse, de dos | Elle est peinte devant le tronc, mais passe derrière quand elle avance | `cache` : le ventre la recouvre | Réglé |
+| Quadrupède : liseré de fourrure au bord de la queue | Le tronc complété sous la queue dépasse quand elle balance | `efface` et `traits` : contour de la croupe prolongé sous la queue | Réglé, à surveiller |
 
 ### Jeu et outils
 
@@ -735,6 +753,7 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | Chef de guerre orc `enemy.horde.warchief` | 24 décembre 2026, v0.341, adoptée par le porteur (« sinon ca va me parait bien ») | Cape sur tout le dos (`cape_devant`), hache à deux mains, trait de 7 px, bottes cloutées, menton et jupe limités (`coupe`) | À venir ; retouches de peinture faites sans Codex, faute de quota | Lambeaux sous l'ourlet, filet dans la nuque, menton qui coule vers la main, bosses au genou de dos, deux contrôles à corriger ; botte arrière de face, revers de dos et contour repris le 25 décembre 2026, adopté par le porteur le 25 décembre 2026 (« Oui, avec le Capitaine ») |
 | Capitaine orc `enemy.horde.garrison` | 24 décembre 2026, adopté par le porteur (« Oui, on la garde »), v0.342 | Petites vues agrandies et accordées, bouclier devant de face et derrière les jambes de dos (`derriere`), bottes massives, sans cape. Chute dessinée du sud-est remplacée par le fondu commun | Adopté à la première présentation, sans retour ; choisi à la place de l'Éclaireur gobelin, jugé moins simple | Zones renumérotées, faux écart des pieds, bord d'épaulière, chute à remettre à l'échelle. Sans commande à Codex ni Tripo ; bout de botte de dos et contour repris le 25 décembre 2026, adopté par le porteur le 25 décembre 2026 (« Oui, avec le Capitaine ») |
 | Éclaireur gobelin `enemy.horde.scout` | 24 décembre 2026, adopté par le porteur (« Oui, on la garde »), v0.342 | Première unité qui court : appui court et bond (`appui`, `marche.course`). Une dague peinte dans chaque poing, sans cape. Peintures de Codex reprises de `design/essais/eclaireurs_v0326/scout_gobelin.png` | Adopté à la première présentation, sans retour ; écarts du coude et des pieds signalés au porteur avant son accord | Trois contrôles restent à revoir : coude droit plus haut en sud-est que dans les autres peintures ; écart moyen des pieds de 33,1 px en sud-est et 32,7 en sud-ouest pour 32 admis, seuil réglé pour des marches (45 px depuis la reprise de la cuisse, mesurés à hauteur de cuisse ; 21 et 18 px par rapport à la jupe). Sans commande à Codex ni Tripo ; haut de botte de dos et contour repris le 25 décembre 2026, adopté par le porteur le 25 décembre 2026 (« Oui, avec le Capitaine ») |
+| Sanglier sauvage `enemy.neutral.boar` | Commencé le 26 décembre 2026, **pas encore jugé par le porteur** | Premier quadrupède, trot. Deux vues animées (sud-est, nord-est) depuis `design/essais/sanglier_virages/` ; sud-ouest et nord-ouest à peindre par Codex | Aucun pour l'instant | Un modèle Tripo retenu sur deux essais, utilisé comme repère de pose. Avant éloignée du nord-est composée, sabot arrière éloigné complété. Planches du jeu, tests et combat : à faire avec les quatre vues |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 

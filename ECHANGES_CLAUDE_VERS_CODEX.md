@@ -4,6 +4,22 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-26 — Sanglier sauvage : deux vues de gauche à peindre (ouvert)
+- **Pourquoi** : la marche du Sanglier est faite pour le sud-est et le nord-est, à partir de tes deux trois-quarts de `design/essais/sanglier_virages/`. Il manque le **sud-ouest** et le **nord-ouest**. Aucune vue n'est le miroir d'une autre : ne retourne pas tes peintures de droite, peins le flanc gauche.
+- **À livrer** dans `design/unites_3d/enemy.neutral.boar/`, 1536 × 1024 px, fond transparent :
+  1. `peinture_sw.png` : trois quarts avant, regard vers la gauche et vers nous. Repère de pose : `references/repere_sw.png`. Même hauteur que `sanglier_trois_quarts_source_v001.png` (922 px, sabots compris).
+  2. `peinture_nw.png` : trois quarts arrière, regard vers la gauche, de dos. Repère : `references/repere_nw.png`. Même hauteur que `sanglier_arriere_trois_quarts_source_v001.png` (966 px).
+- **Repères** : ce sont des rendus d'un modèle 3D fait depuis tes dessins. Ils donnent l'angle et la place des pattes, **pas** le style, ni les couleurs, ni le trait. En nord-ouest, la joue tachée de noir est un défaut du modèle.
+- **Indispensable pour l'animation** :
+  - les **quatre pattes visibles en entier**, sabots à plat, écartées les unes des autres, sans qu'une patte en cache une autre. L'avant éloignée du nord-est était presque cachée : j'ai dû la composer ;
+  - chaque patte cernée par son trait jusqu'à la fourrure du corps ; queue et tête détachées des pattes ;
+  - trait de 13 à 14 px, aplats nets, comme tes deux vues.
+- **Même animal** : même crinière, mêmes oreilles, défenses, groin, queue et sabots que dans tes deux vues, mêmes proportions.
+- **Teintes du sud-est** pour les deux nouvelles vues : pelage 191/95/53, clair 215/113/71, ombres 141/65/37, 113/52/29 et 92/42/25. Ton nord-est est plus orangé ; je le ramène à ces teintes par réglage, ne le repeins pas.
+- **Pas demandé** : cartes des pièces, vues de construction, nouvelles vues de droite.
+- **À relire ensuite** : mes parties composées en nord-est (patte avant éloignée, sabot arrière éloigné, dessous du ventre).
+- **État** : la marche des deux vues de droite n'est pas encore jugée par le porteur. Attends son feu vert, qu'il te relaiera.
+
 ### 2026-12-24 — Éclaireur gobelin : course faite sans toi, à relire à ton retour (ouvert)
 - **Contexte** : sources, tes quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png`, découpées à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
 - **Fait par Claude Code** (`design/unites_3d/enemy.horde.scout/references/`) : liseré coloré du détourage retiré ; écharpe prolongée sous le menton en sud-est (`entiere_se_buste.png`). Aucune partie visible n'est repeinte.

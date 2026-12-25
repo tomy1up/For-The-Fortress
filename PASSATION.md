@@ -31,6 +31,11 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Laissés tels quels** : un ergot sur l'épaulière droite sud-est des deux gardes et une ombre au brassard nord-ouest du Garde noir, d'un pixel environ dans les planches du jeu.
 - **Suite** : l'autre session (« [ForTheFortress] Dev ») réunit cette branche avec `feature/unite-marechal`, règle le genou du Maréchal et prépare la version commune ; elle demandera l'accord du porteur avant de pousser `main` et de publier. Prendre mes planches pour le Fantassin, le Colosse et le Brise-remparts, et les deux côtés d'`assemble.py` et du guide. Vidéos : `dist/genoux/` ; planches d'avant : `git show 476caae7:…`.
 
+**En cours, 26 décembre 2026 : Sanglier sauvage** (`enemy.neutral.boar`), copie `C:\Projet\For the Fortress! - Sanglier`, branche `feature/unite-sanglier`. Premier quadrupède : outil nouveau `quadrupede.py`, guide étape 0 bis. **Pas encore jugé par le porteur, rien n'est installé en jeu.**
+- **Fait** : trot de 48 poses en sud-est et nord-est, regardées une à une ; comparé à la peinture ; sabot à plat sans glissement (0,06 px du jeu par image au plus) ; environ 2,7 cycles par seconde à ×1,5. Rendus : `C:/Projet/.tools/animation_3d/enemy.neutral.boar/quadrupede/trot/`. Modèle Tripo (`…/tripo/modele_1vue.glb`, hors dépôt) : deux essais sur les trois autorisés.
+- **Reste** : peintures sud-ouest et nord-ouest par Codex (commande écrite dans sa boîte) ; planches et `animation.json`, `verify_body_of_unit`, combat filmé, régression. L'écriture des planches du jeu n'est pas encore dans `quadrupede.py`.
+- **À signaler** : le Sanglier est aujourd'hui une image fixe, tournée vers le bas même en montée.
+
 **À proposer au porteur** : le petit saut de la main droite au raccord de la boucle ne reste que sur le Guerrier orc (arme 3,8 px en nord-est, main 5,8 en nord-ouest, image de 1024). Ses vues de droite viennent de la première chaîne : il faudrait les refaire.
 
 **À décider par le porteur** : remplacer ×2 par ×3, maintenant que ×2 n'accélère que d'un tiers ; signalé, il a publié avec ×2.
