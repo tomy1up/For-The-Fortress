@@ -1,6 +1,7 @@
 """Retouches de Claude Code sur les peintures de Codex du Maréchal. Lit references/peinture_VUE_codex.png, écrit peinture_VUE.png et entiere_VUE_cape.png.
 Faites le 24 décembre 2026 sans Codex (quota épuisé), à relire par lui. Les peintures restent celles de Codex ; seule la cape des deux vues de face est
-complétée derrière les jambes et le corps, à ses propres teintes, sans dépasser la silhouette peinte."""
+complétée derrière les jambes et le corps, à ses propres teintes, sans dépasser la silhouette peinte.
+Corrige aussi la carte des pièces du nord-est : à relancer après « unite.py pieces », qui la refait."""
 import sys
 from pathlib import Path
 
@@ -46,10 +47,27 @@ def cape(a, v, sombre, epaules):
     return r.pose(e, t)
 
 
+def tassette(a, v="ne"):
+    """Coin du pantalon rangé dans la jupe, sous le bord doré de la tassette : rendu à la cuisse, sinon il reste collé au bassin pendant la marche."""
+    q = c.lire(D / f"pieces_{v}.png")
+    jupe = (q[..., :3] == c.PIECES["jupe"]).all(-1)
+    r_, g, b = (a[..., i].astype(int) for i in range(3))
+    dore = jupe & (r_ > 150) & (r_ - b > 70)
+    for x in np.nonzero(jupe.any(0))[0]:
+        x0 = min(max(x, np.nonzero(dore.any(0))[0].min()), np.nonzero(dore.any(0))[0].max())
+        bas = np.nonzero(dore[:, x0])[0].max() + 5  # l'or, puis la moitié de son trait
+        z = jupe[:, x].copy()
+        z[:bas] = False
+        q[z, x, :3] = c.PIECES["cuisse.R"]
+    r.ecrit(q, D / f"pieces_{v}.png")
+
+
 def une(v):
     a = lit(v)
     if v in ("se", "sw"):
         r.ecrit(cape(a, v, 150, EPAULES[v]), D / f"entiere_{v}_cape.png", True)
+    if v == "ne":
+        tassette(a)
     r.ecrit(a, D / f"peinture_{v}.png")
 
 

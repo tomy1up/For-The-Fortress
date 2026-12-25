@@ -263,7 +263,9 @@ def une(a):
 if __name__ == "__main__":
     unite, sortie = sys.argv[1:3]
     fixe = "fixe" in sys.argv[3:]
+    poses = {int(p) for a in sys.argv[3:] if a[0].isdigit() for p in a.split(",")}  # « 1,7,13 » : ces poses seulement, pour un essai
     taches = [(unite, c.dossier(unite, sortie, v), f, fixe) for v in c.VUES for f in sorted(c.dossier(unite, sortie, v).glob("peint_*.png")) if re.search(r"_\d\d$", f.stem)]
+    taches = [t for t in taches if not poses or int(t[2].stem[-2:]) in poses]
     with Pool(c.ouvriers(16, .8)) as p:
         p.map(une, taches, chunksize=2)
     print("ASSEMBLE", len(taches), "images")

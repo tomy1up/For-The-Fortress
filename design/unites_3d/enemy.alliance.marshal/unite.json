@@ -56,6 +56,7 @@
  },
  "vues": {
   "se": {
+   "entieres": ["bras.L", "buste", "bras.R"],
    "couches": [
     "cape",
     "jupe",
@@ -264,6 +265,7 @@
    }
   },
   "sw": {
+   "entieres": ["bras.L", "avant.L", "jupe", "buste", "tete", "bras.R"],
    "couches": [
     "cape",
     "bras.L",
@@ -415,6 +417,7 @@
    }
   },
   "ne": {
+   "entieres": ["jupe", "cape", "tete"],
    "couches": [
     "arme",
     "bras.L",
@@ -577,6 +580,7 @@
    }
   },
   "nw": {
+   "entieres": ["main.L", "avant.L", "jupe", "cape", "tete", "avant.R"],
    "couches": [
     "main.L",
     "avant.L",
@@ -715,6 +719,8 @@
  },
  "jambes": {
   "commun": {
+   "genou": 9,
+   "genou_fin": 21,
    "hanche_u": 3.3,
    "cuisse": 0.85,
    "tibia": 1.75,
@@ -807,6 +813,7 @@
   "arme": "main.L"
  },
  "trait": {
+  "raccord": true,
   "peint": 7.0,
   "contour": 7.0,
   "interieur": 5.0,

@@ -122,6 +122,7 @@
    }
   },
   "ne": {
+   "entieres": ["main.L"],
    "couches": [
     "main.L",
     "jupe",
@@ -171,6 +172,7 @@
    }
   },
   "nw": {
+   "entieres": ["main.L"],
    "couches": [
     "main.L",
     "jupe",

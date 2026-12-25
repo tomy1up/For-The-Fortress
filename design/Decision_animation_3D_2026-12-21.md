@@ -196,7 +196,8 @@ Jugé « bien mieux » par le porteur après la correction de l'épée. Fait san
 - **Squelette** : modèle de l'orc, sans Tripo.
 - **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 56,66, `foot` = (128,0 ; 210,0), `stride` = 17,908 px de jeu par cycle, `body` = 70, 56, 122, 164. Quatre planches, 5,3 Mo.
 - **Retour du porteur** : saccade de l'épée en bout de balancement. La dernière pose de la marche commune était fausse au bras droit ; corrigée, puis Fantassin, Brise-remparts et Colosse rendus de nouveau avec la même correction (« sinon c'est bon », avec le marteau du nord-est à repeindre par Codex).
-- **Réserves** : main droite en acier en sud-ouest, en cuir en nord-est, comme sur les peintures ; petite entaille sombre au genou en nord-est et éclat de mollet au bord de la cape en nord-ouest, visibles en gros plan.
+- **Reprise du 26 décembre 2026**, avant publication, pas encore jugée par le porteur : genou et bottes au réglage des dix autres unités ; parties cachées complétées dans les quatre vues (plumet, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos). Fait par Claude Code à partir des peintures de Codex, à relire par lui.
+- **Réserve** : main droite en acier en sud-ouest, en cuir en nord-est, comme sur les peintures.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (8,9 Mo) ne servent plus ; à retirer avec l'accord du porteur.
 
 ## Éclaireur elfe (25 décembre 2026), adopté par le porteur
@@ -207,7 +208,8 @@ Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, p
 - **Squelette** : modèle de l'orc pour le tronc et les bras.
 - **Jambes** : modèle Tripo créé par le porteur et Claude Code à partir de la seule peinture sud-est (accord du porteur, 25 décembre). Il fournit la botte (`jambes_maillage.npz`) ; le pantalon est refait d'un seul tenant. Méthode et réglages : étape 4 bis du guide.
 - **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 59,70, `foot` = (128,0 ; 208,8), `stride` = 43,455 px de jeu par cycle, `body` = 64, 65, 133, 154. Quatre planches, 4,8 Mo.
-- **Contrôles** : 137 sur 139. Les deux alertes restantes : teinte de la tunique, peinte plus sombre de dos ; petit saut de la main gauche à demi cachée par la cape en nord-ouest.
+- **Reprise du 26 décembre 2026**, après l'adoption : garde de la dague éloignée dessinée dans les deux vues de dos ; une masse sombre y ressortait de la cape. Les deux planches de face ne changent pas.
+- **Contrôles** : 137 sur 139. Les deux alertes restantes : teinte de la tunique, peinte plus sombre de dos ; main éloignée à demi cachée par la cape en nord-est, mesurée sur sa partie visible.
 - **Réserve** : la dague levée est dans la main gauche en sud-est et dans la main droite en sud-ouest, comme sur les peintures ; elle change donc de main dans un virage.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (6,6 Mo) ne servent plus ; à retirer avec l'accord du porteur.
 
