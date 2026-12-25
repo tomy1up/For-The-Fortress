@@ -126,6 +126,11 @@ Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la premièr
 - **Rigidité** : dans les deux vues de face, l'écart entre les mains varie de 0,2 px au plus et l'angle avec le manche de 0,16° au plus sur les 48 poses. De dos, une main ou les deux sont cachées : contrôle à l'œil seulement.
 - **Réserves signalées au porteur** : bottes un peu plus larges que sur la peinture, surtout de dos ; acier et bleu plus sombres de dos, comme dans la peinture.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (7,3 Mo), conservées dans Git. Publiée en v0.338 à sa demande (« Oui, publie »).
+- **Bras repris le 24 décembre 2026**, avec son accord (« Oui, corrige ») : l'arme et les bras montaient et descendaient deux fois par pas à contretemps du buste, comme chez le Chef de guerre. Réglage `deux_mains.rebond: 0` : la plus forte secousse passe de 3,8–4,7 px à 0,9–1,1 px dans les quatre vues ; aucun pixel ne change en dehors des bras et de l'arme.
+- **Bottes reprises le 24 décembre 2026**, à sa demande (« cette botine parfois perd de la texture à la jonction de la jambe, ca se joue sur quelques pixels ») : le contour de la jambe s'arrêtait avant de toucher le tabard. Il passe maintenant entier derrière le tissu, dans les quatre vues (`trait.raccord`). Seuls des pixels de trait manquants ont été ajoutés.
+- **Genou repris le 25 décembre 2026**, à sa demande (« le genou est tronqué comme si un rectangle empechait le genou de monter ») : de dos, un masque destiné à cacher la hanche coupait en biais la cuisse et la genouillère quand le genou se lève. La limite suit maintenant le squelette et reste arrondie (`jambes.commun.genou`). 22 poses changent en nord-est et 20 en nord-ouest, uniquement autour du genou ; aucune de face ; aucun pixel retiré. Le porteur : « ca me parait propre par contre lors de la montée du genou je vois qu'il manque un chouillat de contour ou de texture encore ».
+- **Creux du genou levé repris le 25 décembre 2026**, à cette demande : un ou deux pixels de fond clignotaient entre la cuisse, la ceinture et l'avant-bras. Le trait remplit maintenant ce creux progressivement, de dos seulement.
+- **Marche corrigée adoptée par le porteur le 25 décembre 2026** (« Oui, on la garde ») : bras, bottes, genou et creux. Pas encore publiée.
 
 ## Garde royal (23 décembre 2026)
 

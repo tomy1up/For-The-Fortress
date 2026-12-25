@@ -2,11 +2,13 @@
 python assemble.py UNITE SORTIE [fixe]  -> image_XX.png (1024 px)"""
 import re
 import sys
+from functools import lru_cache
 from multiprocessing import Pool
 
 import numpy as np
 
 import commun as c
+import jambes
 
 ENCRE = np.array([8, 6, 5], np.float32)
 
@@ -67,6 +69,36 @@ def trait_peint(im, d, couches, trait, jambes):
     return np.dstack([np.where(o > 0, (rgb * a + jambes[..., :3] * b * (1 - a)) / np.maximum(o, 1e-3), ENCRE), o * 255])
 
 
+@lru_cache(None)
+def marche(unite, vue):
+    return jambes.Marche(c.charge(unite), unite, vue)
+
+
+def genou(unite, vue, pose, ji, part):
+    """Jambe à garder même au-dessus de la jupe : la botte, et la cuisse au-delà de « part » de sa longueur, arrondie comme un genou."""
+    M, garde = marche(unite, vue), (ji > 0) & ~np.isin(ji, (1, 5))
+    YY, XX = np.mgrid[:ji.shape[0], :ji.shape[1]]
+    for cote, k in (("R", 1), ("L", 5)):
+        j = M.jambe(cote, pose)
+        H, K = M.ecran(j["H"]), M.ecran(j["K"])
+        O, l = H + part * (K - H), max(np.hypot(*(K - H)), 1.)
+        loin = ((XX - O[0]) * (K - H)[0] + (YY - O[1]) * (K - H)[1]) / l
+        rayon = (.80 - .18 * part) * M.q["epais"] * jambes.PX
+        garde |= (ji == k) & ((loin >= 0) | (np.hypot(XX - O[0], YY - O[1]) <= rayon))
+    return garde
+
+
+def comble(out, leve):
+    """Creux étroit entre le genou levé et le haut du corps : l'encre le remplit peu à peu quand il se resserre, sinon il clignote."""
+    plein, k = out[..., 3] > 127, np.zeros(leve.shape, np.float32)
+    for r in range(3, 7):  # tout à fait plein sous 6 px de large, vide au-delà de 12
+        k = np.maximum(k, c.morpho(plein, "close", 2 * r + 1) * (1 - (r - 3) / 4))
+    k = (k * np.clip((30 - c.distance(leve)) / 12, 0, 1))[..., None]
+    a = out[..., 3:] / 255
+    o = a + k * (1 - a)
+    return np.dstack([(out[..., :3] * a + ENCRE * k * (1 - a)) / np.maximum(o, 1e-3), o * 255])
+
+
 def une(a):
     unite, dossier, f, fixe = a
     cv = c.cv()
@@ -80,7 +112,7 @@ def une(a):
     dx = cfg["vues"][dossier.name].get("decale", 0)
     if dx and not fixe:  # buste recentré au-dessus des jambes, dans le repère de travail
         im, d, m = decale(im, 0, dx), decale(d, 0, dx), decale(m, 0, dx)
-    fond, cape = None, np.isin(d, [c.NOMS.index(p) + 1 for p in c.derriere(cfg["vues"][dossier.name])])
+    leve, fond, cape = None, None, np.isin(d, [c.NOMS.index(p) + 1 for p in c.derriere(cfg["vues"][dossier.name])])
     if cape.any() and not fixe:  # la cape passe derrière les jambes : retirée ici, remise à la fin sous l'ensemble
         fond = trait_peint(im.copy(), d.copy(), cfg["vues"][dossier.name]["couches"], trait, None)
         im[cape, 3], d[cape], m = 0, 0, m & ~cape
@@ -103,6 +135,10 @@ def une(a):
         for bx, sens in ((jx.max(), 1), (jx.min(), -1)):
             by = np.median(jy[np.abs(jx - bx) <= 3])
             cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
+        part = cfg["jambes"]["commun"].get("genou")
+        if part is not None:  # sinon la ligne droite tranche le genou levé, de dos surtout
+            garde = genou(unite, c.base(dossier.name), int(num), ji, part)
+            leve, cache = cache & garde & (d == 0), cache & ~garde
         ji[cache] = 0
         if trait.get("peint"):
             haut_im, haut_d, im, d, m = im.copy(), d.copy(), np.dstack([jc, 255. * (ji > 0)]), np.where(ji > 0, 20 + ji, 0), ji > 0
@@ -138,9 +174,16 @@ def une(a):
     out = np.where(m[..., None], rgb * (1 - k) + ENCRE * k, ENCRE)
     out = np.dstack([np.clip(out, 0, 255), np.clip(trait["contour"] + .5 - c.distance(m), 0, 1) * 255])
     if trait.get("peint"):  # le contour d'une cuisse cachée par la jupe ne double pas celui du tissu
-        vue = c.morpho(m & ~((haut_d > 0) & (haut_im[..., 3] > 127)), "open", 7)
+        libre = m & ~((haut_d > 0) & (haut_im[..., 3] > 127))
+        vue = c.morpho(libre, "open", 7)
+        if trait.get("raccord"):  # sinon le trait s'arrête avant de toucher le tissu : botte et genouillère passent entières derrière, la cuisse partout où elle se voit
+            vue |= m & ~np.isin(d, (21, 25)) | c.morpho(libre, "open", 3)
         out[..., 3] *= c.distance(vue) <= trait["contour"] + 1
+        if leve is not None and leve.any():  # filet de cuisse plus mince que le trait, au ras de la ceinture : encre
+            out[leve & ~c.morpho(libre, "open", 7), :3] = ENCRE
         out = trait_peint(haut_im, haut_d, cfg["vues"][dossier.name]["couches"], trait, out)
+        if leve is not None and leve.any():
+            out = comble(out, leve)
     if fond is not None:
         a, b = out[..., 3:] / 255, fond[..., 3:] / 255
         o = a + b * (1 - a)

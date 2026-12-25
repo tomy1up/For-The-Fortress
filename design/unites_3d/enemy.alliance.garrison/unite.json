@@ -684,6 +684,7 @@
  },
  "jambes": {
   "commun": {
+   "genou": 0.75,
    "hanche_u": 3.3,
    "cuisse": 1.25,
    "tibia": 1.45,
@@ -775,7 +776,8 @@
   "jambes": 5.0,
   "clous": 4.0,
   "jonction": 4,
-  "suite": 12
+  "suite": 12,
+  "raccord": true
  },
  "armure": true,
  "matieres": {
@@ -797,6 +799,11 @@
   }
  },
  "deux_mains": {
-  "retard": 2
+  "retard": 2,
+  "rebond": 0
+ },
+ "jeu": {
+  "vitesse": 0.6,
+  "taille": 1.6
  }
 }
