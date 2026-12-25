@@ -1,6 +1,6 @@
 # Sauvegarde : Windows sans réponse
 
-Correction demandée par le porteur le 25 décembre 2026 (« Fiabiliser la sauvegarde »). Branche `feature/sauvegarde-fiable`, à partir de la v0.342 ; pas encore publiée.
+Correction demandée par le porteur le 25 décembre 2026 (« Fiabiliser la sauvegarde »). Fusionnée dans `main` à sa demande le même jour (« Oui, fusionne »), après la v0.342 ; pas encore publiée.
 
 ## Problème
 

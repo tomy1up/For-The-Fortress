@@ -10,7 +10,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Contrôles** : régression 215 suites sur 215, 2 201 228 contrôles ; défauts volontaires 9 sur 9 ; régression visuelle 255 sur 255 sans écart depuis les sources et dans le jeu exporté, après renouvellement de 16 références ; paquet 1 050 cas sur 1 050. Détail : `design/essais/v0342_release_notes.md`.
 
-**Fait, pas fusionné ni publié** : `feature/sauvegarde-fiable`, même copie. Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit) ; corrigé et testé. Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; à porter au GDD à la prochaine version (section 54).
+**Dans `main` depuis le 25 décembre, pas encore publié** : sauvegarde fiabilisée (`feature/sauvegarde-fiable`). Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit) ; corrigé et testé. Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; à porter au GDD à la prochaine version (section 54).
 
 **En cours ailleurs** : dossier principal, retouche du Capitaine humain ; branche `feature/unite-marechal`, Maréchal et Éclaireur elfe, en attente de l'avis du porteur. À la fusion, réunir `b_corps.py` et `controles.py` (axe d'arme lissé).
 
