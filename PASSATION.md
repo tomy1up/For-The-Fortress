@@ -14,8 +14,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Version commune en préparation (0.344 prévue), 26 décembre 2026** : branche `feature/unite-marechal`, copie `C:\Projet\For the Fortress! - Marechal`. Demande du porteur : « Avec Dev2 ». Rien n'est poussé sur `main`, rien n'est publié.
 - **Contenu réuni** : v0.343 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, dont la reprise du 26 décembre attend l'avis du porteur. Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), à relire par Codex.
-- **Attendu** : la chute du Guerrier orc (`feature/unite-orc-chute`, Dev4), à refaire avec le code réuni. Conflit connu : `assemble.py`.
-- **Contrôles faits** : douze unités identiques au pixel avant et après la réunion du code ; `test_animation_library` 2 656 ; `quick_check.py` réussi ; combats filmés, Maréchal à ×1,5 et ×2, elfe à ×1,5. **À faire** : régression complète après la chute, export et vérification du paquet, régression visuelle, GDD 1.86 et docx, notes de version, `fortress_breach` à 28 / ×1,5.
+- **En pause** : la chute du Guerrier orc (`feature/unite-orc-chute`, Dev4). Le porteur remet en question l'idée de la chute et cherche une mort plus authentique : ne pas intégrer `7df54726`. Il doit dire si la version commune l'attend ou part sans elle.
+- **Contrôles faits** : douze unités identiques au pixel avant et après la réunion du code ; `test_animation_library` 2 656 ; `quick_check.py` réussi ; combats filmés, Maréchal à ×1,5 et ×2, elfe à ×1,5. **À faire** : régression complète sur le contenu final, export et vérification du paquet, régression visuelle, GDD 1.86 et docx, notes de version, `fortress_breach` à 28 / ×1,5.
 - **Numéro** : la recalibration de l'arbre du chaman (`feature/mesure-chapitre-7`, Dev3) vise aussi 0.344 ; la première version que le porteur accepte de publier le prend, l'autre se renumérote.
 - **Accord à demander avant de publier** : retrait des six anciennes planches `walk*.png` du Maréchal (8,9 Mo) et de l'elfe (6,6 Mo).
 
