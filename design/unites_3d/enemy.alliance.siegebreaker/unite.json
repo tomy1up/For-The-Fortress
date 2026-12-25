@@ -1,4 +1,8 @@
 {
+  "jeu": {
+    "vitesse": 0.5,
+    "taille": 1.5
+  },
   "id": "enemy.alliance.siegebreaker",
   "nom": "Brise-remparts nain",
   "taille_jeu": 34.0,
@@ -246,7 +250,29 @@
           73
         ]
       },
-      "decale": 15
+      "decale": 15,
+      "coupe": {
+        "bras.R": [
+          [
+            [
+              318,
+              226
+            ],
+            [
+              327,
+              226
+            ],
+            [
+              327,
+              237
+            ],
+            [
+              318,
+              238
+            ]
+          ]
+        ]
+      }
     },
     "sw": {
       "zones": {
@@ -423,7 +449,33 @@
           ]
         ]
       },
-      "decale": 69
+      "decale": 69,
+      "coupe": {
+        "bras.R": [
+          [
+            [
+              439,
+              245
+            ],
+            [
+              427,
+              245
+            ],
+            [
+              427,
+              255
+            ],
+            [
+              434,
+              257
+            ],
+            [
+              439,
+              257
+            ]
+          ]
+        ]
+      }
     },
     "ne": {
       "zones": {
@@ -588,7 +640,10 @@
         "semelle": [
           48
         ]
-      }
+      },
+      "entieres": [
+        "main.R"
+      ]
     },
     "nw": {
       "zones": {
@@ -733,11 +788,42 @@
           -0.61,
           0.56
         ]
-      }
+      },
+      "coupe": {
+        "tete": [
+          [
+            [
+              203,
+              342
+            ],
+            [
+              192,
+              342
+            ],
+            [
+              192,
+              358
+            ],
+            [
+              199,
+              358
+            ],
+            [
+              202,
+              350
+            ]
+          ]
+        ]
+      },
+      "entieres": [
+        "main.L"
+      ]
     }
   },
   "jambes": {
     "commun": {
+      "genou": 9,
+      "genou_fin": 21,
       "hanche_u": 2.75,
       "cuisse": 1.05,
       "tibia": 0.95,
@@ -820,6 +906,7 @@
     }
   },
   "trait": {
+    "raccord": true,
     "peint": 7.0,
     "contour": 7.0,
     "interieur": 5.0,

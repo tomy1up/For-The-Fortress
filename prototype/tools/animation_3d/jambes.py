@@ -14,7 +14,8 @@ import commun as c
 PX = 60.
 CHEVILLE, TALON, BALLE, BOUT = .78, -.62, 1.02, 1.72  # pied, dans son plan : hauteur de cheville, talon, pli des orteils, pointe
 PARTIES = ["cuisse", "revers", "tige", "pied"]
-# botte d'armure, facultatif (jambes.commun) : « bande » autour de la cheville [hauteur au-dessus d'elle, demi-largeur, rayon, montée vers l'avant],
+# botte d'armure, facultatif (jambes.commun) : « bande » autour de la cheville [hauteur au-dessus d'elle, demi-largeur, rayon, montée vers l'avant, suivi du pied],
+# (suivi, 0 par défaut : à 1, l'anneau bascule avec le pied quand le talon se lève ; tenu au seul tibia, il se fait avaler par le talon)
 # « clous » [[angle en degrés depuis l'avant, vers l'extérieur, distance sous le genou, grosseur], ...]. Numéros des parties, à droite puis à gauche :
 NUMERO = {"R": np.array([1, 2, 3, 4, 9, 10, 13, 14, 15, 16, 21]), "L": np.array([5, 6, 7, 8, 11, 12, 17, 18, 19, 20, 22])}
 # botte de plusieurs matières, facultatif : « coque » [départ de la coque d'orteils, son inclinaison, hauteur du liseré, départ du talon] découpe le pied
@@ -228,13 +229,15 @@ class Forme:
         av, up, th = j["av"], np.array([0, 0, 1.]), j["th"]
         s.pf, s.ph = unitaire(av * math.cos(th) + up * math.sin(th)), unitaire(up * math.cos(th) - av * math.sin(th))
         s.ps = np.cross(s.pf, s.ph)
+        if q["bande"]:
+            flexion = math.degrees(math.asin(np.clip(s.pf @ s.ax, -1, 1)))  # pointe vers le bas : positif
+            s.monte = q["bande"][3] - sum(q["bande"][4:]) * math.tan(rad(3 * math.log1p(math.exp((flexion + 6) / 3))))
 
     def parties(s, P):
         q, j, e = s.q, s.j, s.q["epais"]
         H, K, A = j["H"], j["K"], j["A"]
-        rh, rb = q.get("galbe", (.80, .62))  # rayon de la cuisse en haut et au genou, rapporté à l'épaisseur
-        cu, h = cone(P, H, K, rh * e, rb * e)
-        cu = cu - .08 * e * np.exp(-((h - .36) / .24) ** 2) + .03 * e * np.exp(-((h - .74) / .13) ** 2)
+        cu, h = cone(P, H, K, q["r_cuisse"] * e, .62 * e)
+        cu = cu - q["galbe"] * e * np.exp(-((h - .36) / .24) ** 2) + .03 * e * np.exp(-((h - .74) / .13) ** 2)
         ro = q.get("rotule", 1.)  # taille de la rotule : 1 pour l'orc, moins pour une jambe fine
         rotule = longueur(P - K + s.ax * .16 - s.gc * .24 * e * ro) - .50 * e * ro
         mollet = cone(P, K, K + s.ax * .5, .58 * e, .58 * e)[0]
@@ -269,8 +272,8 @@ class Forme:
             return cu, rev, tige, pied
         bande = clous = np.full(len(P), 1e3)
         if q["bande"]:
-            haut, demi, rayon, monte = q["bande"]
-            zi = z - (np.linalg.norm(A - K) - haut) + monte * xf
+            haut, demi, rayon = q["bande"][:3]
+            zi = z - (np.linalg.norm(A - K) - haut) + s.monte * xf
             a, b = r - rayon + .07, np.abs(zi) - demi + .07
             bande = np.minimum(np.maximum(a, b), 0) + np.sqrt(np.maximum(a, 0)**2 + np.maximum(b, 0)**2) - .07
         for az, bas, gros in q["clous"] or []:
@@ -387,7 +390,7 @@ class Maillage:
         H, K, A, T = s.J
         V, cote = s.V, 1. if j["cote"] == "R" else -1.
         mi = np.array([1, cote, 1])  # jambe gauche : miroir
-        F = Forme(j, dict(revers=None))
+        F = Forme(j, dict(revers=None, bande=None))
         base = lambda ax, g: (lambda f: np.stack([ax, f, np.cross(ax, f)], -1))(unitaire(g - ax * (g @ ax)))
         g0 = K - H - unitaire(A - H) * ((K - H) @ unitaire(A - H))
         mollet = j["A"] + s.k * ((s.botte - A) * mi) @ (base(F.ax, j["g"]) @ base(unitaire(A - K) * mi, g0 * mi).T).T
@@ -549,7 +552,9 @@ def peindre(M, F, P, N, partie, matieres, palette):
     f = q["plis"] * coup(cuisse & (X[:, 0] > 0), (np.sqrt(ry**2 + rz**2) - 1) * .37, (np.arctan2(rz, ry * sg) - .15) / .95, .030)
     if q["revers"] and q["plis"]:
         zt = X[:, 2] - z1
-        tige = (partie == 2) & (np.hypot(X[:, 0], X[:, 1]) < e)  # avec « coque », le dessus du pied porte aussi ce numéro : pas de pli sur la pointe
+        tige = (partie == 2) & (np.hypot(X[:, 0], X[:, 1]) < e)
+        if q["coque"]:  # le dessus du pied porte aussi ce numéro : le pli s'efface en y arrivant, sinon il fait une tache qui clignote
+            tige = tige * pas_doux(F.parties(P)[3], .02, .10)
         f = f + .9 * coup(tige, zt - .20 - .10 * np.sin(az + .6), (az - .5) / 1.25, .052) + .7 * coup(tige, zt - .30 + .08 * np.cos(az), (az + 2.2) / .8, .045)
     return o * (1 - .80 * np.clip(f, 0, 1)[:, None])
 

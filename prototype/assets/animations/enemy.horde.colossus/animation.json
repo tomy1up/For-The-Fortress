@@ -1,10 +1,10 @@
 {
   "version": 1,
   "id": "enemy.horde.colossus",
-  "display_height": 58.96,
+  "display_height": 59.62,
   "foot": [
     128.0,
-    209.6
+    209.7
   ],
   "facing": "right",
   "directions": "four",
@@ -12,7 +12,7 @@
     63,
     61,
     137,
-    160
+    161
   ],
   "animations": {
     "walk": {
@@ -23,7 +23,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 19.877
+      "stride": 20.099
     },
     "walk_se": {
       "file": "walk_se.png",
@@ -33,7 +33,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 19.877
+      "stride": 20.099
     },
     "walk_sw": {
       "file": "walk_sw.png",
@@ -43,7 +43,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 19.877
+      "stride": 20.099
     },
     "walk_ne": {
       "file": "walk_ne.png",
@@ -53,7 +53,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 19.877
+      "stride": 20.099
     },
     "walk_nw": {
       "file": "walk_nw.png",
@@ -63,7 +63,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 19.877
+      "stride": 20.099
     }
   }
 }
