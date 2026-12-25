@@ -1,13 +1,13 @@
 # Les trois arbres de la Horde sur toute la campagne — v0.343
 
-**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Aucun réglage du jeu n'a changé.** Le réglage proposé plus bas attend sa décision. Parties simulées, pas un avis de jeu.
+**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Réglage accepté par le porteur le même jour (« Oui, applique »), écrit pour la v0.344 sur la branche `feature/mesure-chapitre-7`, ni fusionné ni publié.** Les PV ennemis ne sont pas encore recalibrés : voir « Effet mesuré sur la difficulté ». Parties simulées, pas un avis de jeu.
 
 ## Réponse courte
 
 - **L'arbre du chaman (Voie des maléfices) est nettement plus faible que les deux autres à partir du chapitre 4.** À difficulté normale, il gagne 40 % des parties, contre 86 % pour Fureur de guerre et 96 % pour Démolition.
 - **L'unité n'est pas en cause, son arbre non plus pris seul : c'est le second chaman qui coûte trop cher.** Il vaut 100 or, contre 50 pour une hache et 75 pour un sapeur. Avec l'or de départ, on ouvre avec deux haches ou deux sapeurs, jamais avec deux chamans.
 - **Proposition : renforcer les talents de l'arbre du chaman**, surtout les premiers. L'arbre se place alors entre les deux autres et gagne 88 % des parties (au lieu de 38 % sur les mêmes tirages).
-- **La difficulté générale bouge peu** : la meilleure armée de la Horde gagne 2 % de force en moyenne. Deux des 20 missions essayées, la 95 et la 155, deviendraient plus faciles avec le chaman et seraient à recalibrer.
+- **Correction, après mesure des 200 missions** : la difficulté bouge plus que ne le laissait croire l'essai sur 20 missions. En Normal, 20 missions de plus dépassent la cible ; en Héroïque, 9.
 
 ## Méthode
 
@@ -85,7 +85,22 @@ Le chaman finit à +4 % [+3 ; +6] de Fureur et à −3 % [−4 ; −2] de Démol
 
 **Écarté sans mesure : baisser le prix du chaman.** Le prix concerne tous les joueurs de la Horde, et le chaman fait partie de l'armée qui sert à régler les missions : il faudrait revoir les PV de toute la campagne.
 
-## Si le porteur accepte
+## Effet mesuré sur la difficulté
+
+PV de forteresse restants de la meilleure armée de la Horde (cible : 40 à 70 %). Repérage des 200 missions sur 6 tirages, puis 30 tirages pour celles que le réglage déplace (97 à 98 % de l'effet total).
+
+| Mode | Missions à 30 tirages | Meilleure armée, avant → après | Arbre du chaman | Au-dessus de 70 % |
+| --- | --- | --- | --- | --- |
+| Normal | 80 | 66 → 74 % | 26 → 61 % | 22 → 42 |
+| Héroïque | 58 | 53 → 61 % | 8 → 42 % | 1 → 10 |
+
+- **Normal, sortent de la cible (20)** : 4, 14, 24, 25, 26, 32, 37, 43, 56, 57, 62, 86, 101, 109, 112, 115, 119, 161, 182, 198. **Déjà au-dessus et encore montées (16)** : 9, 10, 13, 19, 30, 36, 72, 91, 95, 97, 118, 128, 142, 149, 155, 165.
+- **Héroïque, sortent de la cible (9)** : 27, 34, 37, 92, 95, 101, 128, 142, 191.
+- **Hausses essayées en Normal** (+4, +8 et +13 % de PV, 12 tirages) : +4 % ramène une bonne partie de ces missions sous 70 %, mais coûte cher aux deux autres arbres (mission 4 : Fureur de 55 à 22 %). Les missions 95, 101, 142 et 155 restent au-dessus de 70 % même à +13 %.
+
+Données : `design/essais/equilibre_bonus/v344/`.
+
+## Suite prévue
 
 1. Nouveaux facteurs, avec un nouveau jeu de règles pour que les anciens rapports se rejouent à l'identique.
 2. Test de parité complété avec deux exemplaires de l'unité, pour qu'il voie ce genre d'écart.
