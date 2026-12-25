@@ -4,12 +4,20 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert)
+- **Où en est le jeu** : v0.343 publiée. La v0.344 est prête sur `origin/feature/unite-marechal`, pas encore sur `main`. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
+- **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`. Tant que la v0.344 n'est pas sur `main`, lis ses pièces avec `git show origin/feature/unite-marechal:CHEMIN`.
+- **Lot 1, demandé par le porteur le 24 décembre — marteau du Brise-remparts nain, nord-est.** Le côté plat de la tête pointe vers l'avant ; il doit pointer vers le dos du nain, comme en nord-ouest. Même main, même manche, mêmes semelles. À livrer dans `design/unites_3d/enemy.alliance.siegebreaker/` : `peinture_ne.png`, `pieces_ne.png`, et le marteau seul et entier dans `entiere_ne_arme.png`, y compris la partie cachée par le corps. Détail : `TODO_VISUELS.md`.
+- **Lot 2 — relire mes compléments sur tes peintures.** Ce sont les entrées « à relire » ci-dessous : Garde royal, Garde noir, Chef de guerre, Capitaine orc, Éclaireur gobelin, Capitaine humain, Maréchal, Éclaireur elfe ; plus les `entiere_*.png` du Colosse, de l'Éclaireur gobelin et du Brise-remparts sur `origin/feature/unite-marechal`. Le porteur a adopté ces marches : reprends seulement une pièce qui jure à taille de jeu, dans la même case et à la même échelle, et dis laquelle.
+- **Lot 3 — quatre vues des prochaines unités.** Le porteur choisit lesquelles (O-033). Commande type et fiche de contrôle : `design/Guide_animation_unites.md`, étape 1.
+- **Ne prépare pas** de poses de marche : le squelette 3D s'en charge. La mort du Guerrier orc est en discussion avec le porteur dans une autre session ; attends sa commande.
+
 ### 2026-12-26 — Maréchal et Éclaireur elfe : marches faites sans toi, à relire à ton retour (ouvert)
 - **Contexte** : sources, tes études `design/essais/chefs_v0326/` et `design/essais/eclaireurs_v0326/scout_elfe.png`. Ne prépare rien d'autre pour ces deux unités.
 - **Fait par Claude Code** : uniquement des parties cachées sur tes peintures, qui se découvrent pendant la marche. Maréchal : plumet et casque, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos ; cape derrière les jambes de face. Elfe : garde de la dague et gant éloignés, de dos.
 - **À relire** : les `entiere_*.png` des deux dossiers `design/unites_3d/enemy.alliance.marshal/` et `enemy.alliance.scout/`. Elles sont composées par `references/retouches.py` et `references/caches.py`.
 - **À noter** : main droite du Maréchal en acier au sud-ouest et en cuir au nord-est, comme sur tes peintures ; la dague levée de l'elfe change de main entre les deux vues de face.
-- **État** : le porteur a adopté l'elfe le 25 décembre (« Oui, l'adopter »). La reprise du Maréchal attend son avis. Pas encore publié, rien n'est bloqué.
+- **État** : le porteur a adopté l'elfe le 25 décembre et le Maréchal le 26 (« Oui, l'adopter »). Prévus dans la v0.344. Rien n'est bloqué.
 
 ### 2026-12-24 — Éclaireur gobelin : course faite sans toi, à relire à ton retour (ouvert)
 - **Contexte** : sources, tes quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png`, découpées à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.

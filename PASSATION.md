@@ -13,11 +13,11 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 **Animation, depuis la v0.342** : `marche48.json` est la version corrigée de la branche du Maréchal ; les témoins des huit premières unités ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
 
 **Version commune en préparation (0.344 prévue), 26 décembre 2026** : branche `feature/unite-marechal`, copie `C:\Projet\For the Fortress! - Marechal`. Demande du porteur : « Avec Dev2 ». Rien n'est poussé sur `main`, rien n'est publié.
-- **Contenu réuni** : v0.343 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, dont la reprise du 26 décembre attend l'avis du porteur. Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), à relire par Codex.
-- **En pause** : la chute du Guerrier orc (`feature/unite-orc-chute`, Dev4). Le porteur remet en question l'idée de la chute et cherche une mort plus authentique : ne pas intégrer `7df54726`. Il doit dire si la version commune l'attend ou part sans elle.
-- **Contrôles faits** : douze unités identiques au pixel avant et après la réunion du code ; `test_animation_library` 2 656 ; `quick_check.py` réussi ; combats filmés, Maréchal à ×1,5 et ×2, elfe à ×1,5. **À faire** : régression complète sur le contenu final, export et vérification du paquet, régression visuelle, GDD 1.86 et docx, notes de version, `fortress_breach` à 28 / ×1,5.
+- **Contenu réuni** : v0.343 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), à relire par Codex.
+- **En pause** : la chute du Guerrier orc (`feature/unite-orc-chute`, Dev4). Le porteur remet en question l'idée de la chute et cherche une mort plus authentique : ne pas intégrer `7df54726`. La version commune se prépare sans elle, ce qui lui a été annoncé.
+- **Contrôles** : `design/essais/v0344_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
 - **Numéro** : la recalibration de l'arbre du chaman (`feature/mesure-chapitre-7`, Dev3) vise aussi 0.344 ; la première version que le porteur accepte de publier le prend, l'autre se renumérote.
-- **Accord à demander avant de publier** : retrait des six anciennes planches `walk*.png` du Maréchal (8,9 Mo) et de l'elfe (6,6 Mo).
+- **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
 
 **Adopté par le porteur le 25 décembre 2026, pas encore publié : Capitaine humain corrigé** (`enemy.alliance.garrison`, « Oui, on la garde »). Quatre corrections :
 - Bras (« Oui, corrige », 24 décembre) : `deux_mains.rebond: 0`, secousse de 3,8–4,7 px à 0,9–1,1 px.
@@ -40,9 +40,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **À décider par le porteur** : remplacer ×2 par ×3, maintenant que ×2 n'accélère que d'un tiers ; signalé, il a publié avec ×2.
 
-**Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s. La capture `fortress_breach` avance de 28 s réelles : à ×1,5, elle montre six arrivées et non plus la première ; à ramener à 28 / ×1,5 dans `main.gd` à la prochaine version.
+**Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s.
 
-**Codex est sans quota** jusqu'au 26 décembre environ. Consigne du porteur : avancer sans lui, noter ce qui l'attend dans `ECHANGES_CLAUDE_VERS_CODEX.md`, et passer à une autre unité si l'une bloque sur une peinture. Il relira les retouches du Garde royal, du Garde noir et du Chef de guerre à son retour.
+**Codex a de nouveau du quota**, annoncé par le porteur le 26 décembre. Ordre des lots : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée « Reprise après ta pause ». D'abord le marteau du Brise-remparts en nord-est, puis la relecture des compléments peints par Claude Code. Les unités suivantes restent à choisir par le porteur (O-033).
 
 **Attention, fusion de `art/codex`** : garder les `peinture_VUE.png` du Capitaine de `main` (retouchées par `references/retouches.py` ; originaux dans `references/`), et ne pas reprendre l'`entiere_se_buste.png` ni l'`entiere_sw_buste.png` de Codex. Même prudence pour le Brise-remparts : relancer `unite.py pieces` écraserait sa carte sud-ouest retouchée, relancer alors son `retouches.py`.
 

@@ -635,7 +635,7 @@ func _ready() -> void:
 			selected = -1
 			map_view.selected = -1
 			_start()
-			_process(28.0) # Première arrivée réelle sans défenseurs, budget normal.
+			_process(28.0/speed) # Première arrivée réelle sans défenseurs, budget normal : 28 s de jeu quelle que soit la vitesse.
 		if capture_state == "bonus_preview":
 			model.reset(); model.select_faction(capture_faction)
 			model.gold = 10000 # Fixture pour vérifier six défenseurs, jamais en jeu normal.

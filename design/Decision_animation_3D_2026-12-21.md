@@ -188,21 +188,21 @@ Première unité qui court. Adopté à la première présentation (« Oui, on la
 - **Réserves signalées au porteur avant son accord** : coude droit levé en sud-est, comme sur la peinture, alors qu'il est baissé ailleurs (82° d'écart) ; écart moyen des pieds de 33,1 px en sud-est et 32,7 en sud-ouest, pour 32 admis par un seuil réglé sur des marches.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo) retirées avec l'accord du porteur (« Oui, supprimer »).
 
-## Maréchal de l'Alliance (24 décembre 2026)
+## Maréchal de l'Alliance (24 décembre 2026), adopté par le porteur
 
-Jugé « bien mieux » par le porteur après la correction de l'épée. Fait sans Codex, à court de quota. Prêt sur `feature/unite-marechal`, pas encore publié.
+Jugé « bien mieux » par le porteur après la correction de l'épée, puis adopté le 26 décembre après la reprise ci-dessous (« Oui, l'adopter »). Fait sans Codex, à court de quota. Prévu dans la v0.344.
 
 - **Peintures** : étude de Codex `design/essais/chefs_v0326/`, séparée en quatre vues. Cape des deux vues de face complétée derrière les jambes par Claude Code, à relire par Codex. Script et peintures d'origine dans `design/unites_3d/enemy.alliance.marshal/references/`.
 - **Squelette** : modèle de l'orc, sans Tripo.
 - **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 56,66, `foot` = (128,0 ; 210,0), `stride` = 17,908 px de jeu par cycle, `body` = 70, 56, 122, 164. Quatre planches, 5,3 Mo.
 - **Retour du porteur** : saccade de l'épée en bout de balancement. La dernière pose de la marche commune était fausse au bras droit ; corrigée, puis Fantassin, Brise-remparts et Colosse rendus de nouveau avec la même correction (« sinon c'est bon », avec le marteau du nord-est à repeindre par Codex).
-- **Reprise du 26 décembre 2026**, avant publication, pas encore jugée par le porteur : genou et bottes au réglage des dix autres unités ; parties cachées complétées dans les quatre vues (plumet, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos). Fait par Claude Code à partir des peintures de Codex, à relire par lui.
+- **Reprise du 26 décembre 2026**, avant publication, adoptée par le porteur le même jour : genou et bottes au réglage des dix autres unités ; parties cachées complétées dans les quatre vues (plumet, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos). Fait par Claude Code à partir des peintures de Codex, à relire par lui.
 - **Réserve** : main droite en acier en sud-ouest, en cuir en nord-est, comme sur les peintures.
-- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (8,9 Mo) ne servent plus ; à retirer avec l'accord du porteur.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (8,9 Mo) retirées avec l'accord du porteur le 26 décembre (« Oui, supprimer »).
 
 ## Éclaireur elfe (25 décembre 2026), adopté par le porteur
 
-Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, presque tous sur les jambes. Prêt sur `feature/unite-marechal`, pas encore publié.
+Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, presque tous sur les jambes. Prévu dans la v0.344.
 
 - **Peintures** : quatre vues de `design/essais/eclaireurs_v0326/scout_elfe.png`. Peintures d'origine dans `design/unites_3d/enemy.alliance.scout/references/`.
 - **Squelette** : modèle de l'orc pour le tronc et les bras.
@@ -211,11 +211,11 @@ Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, p
 - **Reprise du 26 décembre 2026**, après l'adoption : garde de la dague éloignée dessinée dans les deux vues de dos ; une masse sombre y ressortait de la cape. Les deux planches de face ne changent pas.
 - **Contrôles** : 137 sur 139. Les deux alertes restantes : teinte de la tunique, peinte plus sombre de dos ; main éloignée à demi cachée par la cape en nord-est, mesurée sur sa partie visible.
 - **Réserve** : la dague levée est dans la main gauche en sud-est et dans la main droite en sud-ouest, comme sur les peintures ; elle change donc de main dans un virage.
-- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (6,6 Mo) ne servent plus ; à retirer avec l'accord du porteur.
+- **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (6,6 Mo) retirées avec l'accord du porteur le 26 décembre (« Oui, supprimer »).
 
 ## Genoux, bottes, bras et cuisses des dix unités (25 décembre 2026), adoptés par le porteur
 
-Adopté après huit présentations (« Oui, avec le Capitaine »), à sa demande (« Oui, corrige-les »). Pas encore publié. Fait sans Codex.
+Adopté après huit présentations (« Oui, avec le Capitaine »), à sa demande (« Oui, corrige-les »). Prévu dans la v0.344. Fait sans Codex.
 
 - **Unités** : Fantassin, Guerrier orc, Colosse, Garde royal, Garde noir, Brise-remparts, Chef de guerre, Capitaine orc, Éclaireur gobelin et Capitaine humain. Seules les planches de marche et les réglages changent ; règles, vitesses et équilibrage sont intacts.
 - **Genoux et bottes** : genou levé qui n'est plus tranché, contour des bottes qui passe entier derrière le tissu, genou moins haut sur le Colosse et l'Éclaireur gobelin, anneau de cheville qui suit la botte.
