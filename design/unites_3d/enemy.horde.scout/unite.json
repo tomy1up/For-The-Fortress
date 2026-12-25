@@ -1,4 +1,8 @@
 {
+ "jeu": {
+  "vitesse": 1.2,
+  "taille": 1.0
+ },
  "id": "enemy.horde.scout",
  "nom": "Éclaireur gobelin",
  "taille_jeu": 34.0,
@@ -55,6 +59,7 @@
   }
  },
  "trait": {
+  "raccord": true,
   "peint": 7.0,
   "contour": 7.0,
   "interieur": 5.0,
@@ -233,6 +238,7 @@
    }
   },
   "sw": {
+   "filet": 11,
    "zones": {
     "tete": [
      1,
@@ -353,9 +359,16 @@
      -0.96,
      -0.17
     ]
-   }
+   },
+   "entieres": [
+    "bras.L"
+   ]
   },
   "ne": {
+   "entieres": [
+    "bras.L",
+    "bras.R"
+   ],
    "zones": {
     "tete": [
      1,
@@ -501,6 +514,10 @@
    }
   },
   "nw": {
+   "entieres": [
+    "bras.L",
+    "bras.R"
+   ],
    "zones": {
     "tete": [
      1,
@@ -632,6 +649,8 @@
  },
  "jambes": {
   "commun": {
+   "genou": 9,
+   "genou_fin": 21,
    "appui": 0.36,
    "tangage": [
     [
@@ -656,15 +675,19 @@
     ],
     [
      0.46,
-     -62
-    ],
-    [
-     0.6,
      -56
     ],
     [
-     0.76,
-     -18
+     0.58,
+     -36
+    ],
+    [
+     0.68,
+     -10
+    ],
+    [
+     0.78,
+     2
     ],
     [
      0.9,
@@ -701,7 +724,7 @@
      3
     ]
    ],
-   "leve": 0.4,
+   "leve": 0.1,
    "recul_px": 150,
    "hanche_u": 2.98,
    "cuisse": 1.28,
@@ -743,15 +766,33 @@
    "x0": 480,
    "y0": 796,
    "cap": 30,
-   "avant": 1.3
+   "avant": 1.0,
+   "hanche_u": 4.6,
+   "cuisse": 1.9,
+   "tibia": 1.15,
+   "voie": 1.1,
+   "hanches": 0.5,
+   "r_cuisse": 0.82,
+   "galbe": -0.1,
+   "ilot": 11
   },
   "ne": {
+   "genou": 0.6,
+   "genou_fin": 15,
+   "comble": false,
+   "sous_jupe": true,
+   "galbe": -0.25,
    "x0": 512,
    "y0": 806,
    "cap": -30,
-   "avant": 1.3,
+   "avant": 0.95,
+   "cuisse": 1.8,
+   "tibia": 1.15,
+   "voie": 1.0,
    "epais": 0.8,
-   "hanche_u": 3.4
+   "hanche_u": 4.6,
+   "hanches": 0.5,
+   "r_cuisse": 0.75
   }
  },
  "marche": {

@@ -763,9 +763,16 @@
   "ne": {
    "x0": 520,
    "y0": 833,
-   "hanche_u": 3.5,
    "cap": -30,
-   "avant": 1.25,
+   "hanche_u": 4.8,
+   "cuisse": 2.05,
+   "tibia": 1.25,
+   "voie": 1.0,
+   "avant": 0.95,
+   "hanches": 0.5,
+   "r_cuisse": 0.7,
+   "galbe": -0.12,
+   "bande": [0.1, 0.13, 0.74, 0.4, 1],
    "pied": 0.62
   }
  },

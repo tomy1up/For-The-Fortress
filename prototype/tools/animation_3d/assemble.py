@@ -25,9 +25,11 @@ def absorbe(d, k, l, j):  # petit morceau isolé : rendu à la pièce qui l'ento
         d[z] = np.bincount(v).argmax()
 
 
-def morceaux(d, mini):
+def morceaux(d, mini, garde=()):
     cv = c.cv()
     for k in np.unique(d[d > 0]):
+        if k in garde:
+            continue
         n, l, st, _ = cv.connectedComponentsWithStats((d == k).astype(np.uint8), connectivity=4)
         for j in range(1, n):
             if st[j, 4] < mini:
@@ -95,6 +97,53 @@ def genou(unite, vue, pose, ji, part, jambe=None):
     return garde
 
 
+def cachees(unite, cfg, vue, pose, ji, d, tissu):
+    """Partie des jambes à cacher parce que la jupe ne la couvre pas d'elle-même ; et genou levé gardé au-dessus d'elle."""
+    cv, leve = c.cv(), None
+    # la cuisse ne ressort jamais au-dessus du tissu, ni à côté de ses coins
+    jy, jx = np.nonzero(tissu)
+    YY, XX = np.mgrid[:d.shape[0], :d.shape[1]]
+    cache = (np.cumsum(tissu[::-1], 0)[::-1] > 0) & ~(np.cumsum(tissu, 0) > 0)
+    dessus = cache.copy()
+    for bx, sens in ((jx.max(), 1), (jx.min(), -1)):
+        by = np.median(jy[np.abs(jx - bx) <= 3])
+        cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
+    reglage = marche(unite, c.base(vue)).q
+    part = reglage.get("genou")
+    if part is not None:  # sinon la ligne droite tranche le genou levé, de dos surtout
+        garde = genou(unite, c.base(vue), pose, ji, part)
+        if reglage.get("sous_jupe"):  # la peau ne passe pas par-dessus la jupe, contre la ceinture : elle y surgirait d'une pose à l'autre
+            garde &= ~(dessus & np.isin(ji, (1, 5)))
+        fin = cfg["vues"][vue].get("genou_fin", reglage.get("genou_fin"))
+        if fin:  # corne ou éclat plus mince que « genou_fin » entre la jupe et le vide : laissé caché
+            vus = (ji > 0) & (d == 0) & (garde | ~cache)
+            garde &= c.morpho(vus, "open", fin) | (d > 0) | ((part < 2) & ~np.isin(ji, (1, 5)))
+        if fin and part < 2:  # éclat de cuisse isolé, entre la ceinture et le coude par exemple : caché
+            vus = (ji > 0) & (d == 0) & (garde | ~cache)
+            n, lot = cv.connectedComponents(vus.astype(np.uint8), connectivity=4)
+            garde &= np.isin(lot, np.unique(lot[vus & (~np.isin(ji, (1, 5)) | ~cache)])) | (d > 0)
+        leve, cache = cache & garde & (d == 0), cache & ~garde
+    ilot = cfg["vues"][vue].get("ilot", reglage.get("ilot"))
+    if ilot:  # morceau de jambe plus mince que « ilot », coupé du reste par la jupe et posé contre le vide : bosse sans suite, cachée
+        vus = (ji > 0) & (d == 0) & (~cache | (leve if leve is not None else False))
+        n, lot = cv.connectedComponents(vus.astype(np.uint8), connectivity=8)
+        bord = c.dilate((d == 0) & ~vus, 5) > 0
+        seul = vus & bord & ~np.isin(lot, np.unique(lot[c.morpho(vus, "open", ilot)]))
+        seul = vus & np.isin(lot, np.unique(lot[seul]))
+        cache = cache | seul
+        leve = leve & ~seul if leve is not None else None
+    filet = cfg["vues"][vue].get("filet", reglage.get("filet"))
+    if filet:  # bande de la cuisse la plus éloignée, plus mince que « filet », qui remonte le long de la jupe, contre le vide : on ne voit qu'un trait de couleur, caché
+        vus = (ji > 0) & (d == 0) & (~cache | (leve if leve is not None else False))
+        peau = vus & (ji == 5)
+        n, lot, st, _ = cv.connectedComponentsWithStats((peau & ~c.morpho(peau, "open", filet)).astype(np.uint8), connectivity=8)
+        jupe, vide = c.dilate(tissu, 5) > 0, c.dilate((d == 0) & ~vus, 5) > 0
+        bande = np.isin(lot, [i for i in np.unique(lot[jupe & (lot > 0)]) if st[i, cv.CC_STAT_HEIGHT] > 1.5 * filet and vide[lot == i].any()])
+        cache = cache | bande
+        leve = leve & ~bande if leve is not None else None
+    return cache, leve
+
+
 def comble(out, leve):
     """Creux étroit entre le genou levé et le haut du corps : l'encre le remplit peu à peu quand il se resserre, sinon il clignote."""
     plein, k = out[..., 3] > 127, np.zeros(leve.shape, np.float32)
@@ -135,23 +184,17 @@ def une(a):
         for dy in range(4, 30, 3):
             ombre = np.maximum(ombre, decale(tissu.astype(np.float32), dy, -int(dy * .25)))
         jc = jc * (1 - (np.where(np.isin(ji, (1, 5)), .20, .10) * c.flou(ombre, 4.))[..., None])
-        # la cuisse ne ressort jamais au-dessus du tissu, ni à côté de ses coins
-        jy, jx = np.nonzero(tissu)
-        YY, XX = np.mgrid[:d.shape[0], :d.shape[1]]
-        cache = (np.cumsum(tissu[::-1], 0)[::-1] > 0) & ~(np.cumsum(tissu, 0) > 0)
-        for bx, sens in ((jx.max(), 1), (jx.min(), -1)):
-            by = np.median(jy[np.abs(jx - bx) <= 3])
-            cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
-        if chute:  # corps incliné : la hanche ne dépasse pas du côté du tronc, dans l'axe du corps
-            G = chutes(unite, dossier.name, dossier.parent.name)
+        reglage = marche(unite, c.base(dossier.name)).q
+        part = reglage.get("genou")
+        G = chutes(unite, dossier.name, dossier.parent.name) if chute else None
+        if G and int(num) > 1:  # corps incliné : la hanche ne dépasse pas du côté du tronc, dans l'axe du corps ; le genou levé reste entier
+            YY, XX = np.mgrid[:d.shape[0], :d.shape[1]]
             _, P, an, _ = G.tronc(int(num))
-            cache = (XX - P[0]) * np.sin(an) - (YY - P[1]) * np.cos(an) > -.25 * jambes.PX
-            cache &= ~genou(unite, c.base(dossier.name), int(num), ji, .5, G.jambe)  # le genou levé reste entier
-        part = None if chute else cfg["jambes"]["commun"].get("genou")
-        if part is not None:  # sinon la ligne droite tranche le genou levé, de dos surtout
-            garde = genou(unite, c.base(dossier.name), int(num), ji, part)
-            leve, cache = cache & garde & (d == 0), cache & ~garde
-        ji[cache & np.isin(ji, (1, 5)) if chute else cache] = 0
+            cache = np.isin(ji, (1, 5)) & ((XX - P[0]) * np.sin(an) - (YY - P[1]) * np.cos(an) > -.25 * jambes.PX)
+            cache &= ~genou(unite, c.base(dossier.name), int(num), ji, .5, G.jambe)
+        else:
+            cache, leve = cachees(unite, cfg, dossier.name, G.p0 if G else int(num), ji, d, tissu)  # première image d'une chute : comme la marche
+        ji[cache] = 0
         if trait.get("peint"):
             haut_im, haut_d, im, d, m = im.copy(), d.copy(), np.dstack([jc, 255. * (ji > 0)]), np.where(ji > 0, 20 + ji, 0), ji > 0
         z = (d == 0) & (ji > 0)
@@ -165,11 +208,12 @@ def une(a):
         z = q & ~(cv.morphologyEx(q.astype(np.uint8), cv.MORPH_OPEN, c.disque(11)) > 0)
         d[z] = 0
         m &= ~z
-    morceaux(d, 90)
+    bords = [k for k in (21, 22, 25, 26) if trait.get("cuisse")]  # « cuisse » : un reste de cuisse ou de revers au bord de la jupe garde son trait ; rendu à la jupe, il gardait sa couleur sans trait
+    morceaux(d, 90, bords)
     ks = np.unique(d[d > 0])  # frontières lissées
     lisse = c.flou(m, 2.2) > .5
     d = np.where(lisse, ks[np.stack([c.flou(d == k, 2.2) for k in ks], -1).argmax(-1)], 0)
-    morceaux(d, 120)
+    morceaux(d, 120, bords)
     plein = m & (im[..., 3] > 200)
     trou = lisse & (~m | (im[..., 3] < 200))
     if trou.any():
@@ -194,9 +238,14 @@ def une(a):
         if leve is not None and leve.any():  # filet de cuisse plus mince que le trait, au ras de la ceinture : encre
             out[leve & ~c.morpho(libre, "open", 7), :3] = ENCRE
         out = trait_peint(haut_im, haut_d, cfg["vues"][dossier.name]["couches"], trait, out)
-        if leve is not None and leve.any():
+        if leve is not None and leve.any() and part < 2 and reglage.get("comble", True) and c.base(dossier.name) == "ne":  # genou visible, de dos : ailleurs, il noircissait l'espace entre la botte levée et la main
             out = comble(out, leve)
     if fond is not None:
+        bout = cfg["vues"][dossier.name].get("bout")
+        if bout:  # coin de bouclier ou de cape de moins de « bout » pixels, coupé du reste par une jambe et posé contre le vide : morceau perdu, caché
+            n, lot, st, _ = cv.connectedComponentsWithStats(((fond[..., 3] > 0) & (out[..., 3] < 255)).astype(np.uint8), connectivity=4)
+            vide = c.dilate((fond[..., 3] == 0) & (out[..., 3] == 0), 15) > 0
+            fond[np.isin(lot, [i for i in np.unique(lot[vide & cape]) if i and st[i, 4] < bout]), 3] = 0
         a, b = out[..., 3:] / 255, fond[..., 3:] / 255
         o = a + b * (1 - a)
         out = np.dstack([np.where(o > 0, (out[..., :3] * a + fond[..., :3] * b * (1 - a)) / np.maximum(o, 1e-3), ENCRE), o * 255])
