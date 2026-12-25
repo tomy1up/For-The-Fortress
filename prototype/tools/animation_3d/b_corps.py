@@ -199,7 +199,12 @@ def place(f):
     return {p: XY[p] + np.array([0., EGAL[f - 1] - BRUT[f - 1]]) for p in XY}  # même rebond sur les deux pas
 
 
-images = {1: {p: PI[p]["xy"] for p in PI}} if poses == "fixe" else {f: place(f) for f in (int(x) for x in poses.split(","))}
+if poses.startswith("chute:"):  # geste joué une fois, à partir d'une pose de marche
+    import geste
+    G, XY0 = geste.Chute(unite, vue), place(geste.depart(vue))
+    images = {i: G.pieces(i, XY0, {p: PI[p]["xy"] for p in PI}, S2, ATT) for i in (int(x) for x in poses[6:].split(","))}
+else:
+    images = {1: {p: PI[p]["xy"] for p in PI}} if poses == "fixe" else {f: place(f) for f in (int(x) for x in poses.split(","))}
 sc.render.engine = "BLENDER_EEVEE_NEXT"
 sc.render.film_transparent = True
 sc.render.resolution_x = sc.render.resolution_y = c.RES

@@ -24,6 +24,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **À proposer au porteur** : `trait.raccord` et `jambes.commun.genou` ensemble sur les unités adoptées qui ont les mêmes défauts (Garde royal, Colosse, Fantassin, Brise-remparts, Chef de guerre, Garde noir, et Guerrier orc à regarder ; mesures dans le registre du guide). Vérifier aussi le Capitaine orc et l'Éclaireur gobelin, fusionnés sur `origin/main`, et les unités elfes en cours dans l'autre session.
 
+**Chute du Guerrier orc, essai (25 décembre 2026, branche `feature/unite-orc-chute`, copie `C:\Projet\For the Fortress! - Chute orc`)** : quatre directions, versions 0,25 s et 0,8 s, réglages de prototype à confirmer. **Pas installée dans le jeu** : la règle du 15 novembre (0,15 s pour un ennemi courant) reste en vigueur, au porteur de trancher sur `dist/chute_orc/*.webm`. Méthode : guide, « Chute ». Contrôles : quatre suites ciblées (3 831), `quick_check.py`, 4 captures d'élimination sans écart, 56 images témoins de marche identiques à l'assemblage. Pas faits : régression complète, export. Connu : pas d'ombre au sol pendant la chute ; départ toujours sur la même pose du pas.
+
 **À décider par le porteur** : remplacer ×2 par ×3, maintenant que ×2 n'accélère que d'un tiers ; signalé, il a publié avec ×2.
 
 **Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s. La capture `fortress_breach` avance de 28 s réelles : à ×1,5, elle montre six arrivées et non plus la première ; à ramener à 28 / ×1,5 dans `main.gd` à la prochaine version.

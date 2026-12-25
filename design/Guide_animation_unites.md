@@ -386,6 +386,24 @@ Seulement avec l'accord du porteur. Fait pour la première fois sur le Capitaine
 4. Régression complète (10 à 20 minutes selon ce qui tourne sur le PC), export et publication selon `.claude/skills/publier-version/SKILL.md`.
    Ne modifier **aucun** script, test, asset ni le GDD pendant la régression : elle refuse alors de conclure et il faut tout relancer. Les autres documents ne la gênent pas.
 
+### Chute (essai du 25 décembre 2026, réglages de prototype à confirmer)
+
+Premier geste autre que la marche, essayé sur le Guerrier orc. **Pas installé dans le jeu** : la décision du 15 novembre 2026 (signal bref de 0,15 s pour un ennemi courant, chute réservée à un boss) reste en vigueur tant que le porteur ne l'a pas changée.
+
+1. `python geste.py ID chute` : 48 images par vue, à partir de la pose de marche 13. Pour régler : `python geste.py ID chute 13,21,27,36 sw,ne`, puis `python voir.py ID chute 13,21,27,36 sw,ne ESSAI.png`.
+2. `python geste_planches.py ID chute` : planches `death_VUE.png`, en version complète (0,8 s) et courte (0,25 s), disparition comprise.
+3. `python geste_video.py ID chute FICHIER.webm 1,1.5` : fondu, courte et complète côte à côte.
+4. `python geste_installer.py ID chute complete|courte|retirer` : pose ou retire les planches dans la copie de travail. Le jeu les joue sans changement de code (`death_state`, `_draw_sheet_death`).
+
+- **Vu de face, le personnage tombe en arrière ; vu de dos, en avant.** On voit alors toujours le côté du corps qui est peint : aucune peinture à commander.
+- Le squelette des jambes est posé en 3D. Le tronc, la tête, les bras et l'arme tournent autour de leurs articulations, sans être redessinés. Les clés (seconde, valeur) sont dans `CHUTES`, `geste.py` ; `chute` dans `unite.json` les remplace pour une unité.
+- Quand le bras se couche, vérifier où finit l'arme : elle restait dressée en l'air au premier essai dans trois vues. Elle se règle par `main` et `avant`.
+- L'arme et le poing arrivent vite au bord de la case de 256 px : `geste_planches.py` le signale. Ramener le bassin (`avance`) ou replier le bras.
+- **Genou levé quand le corps bascule** : la cuisse ne se cache que du côté du tronc, dans l'axe du corps, et le genou reste toujours entier. Au premier essai, il était coupé en biais dans les vues de face.
+- **Coude** : plier l'avant-bras de plus de 20° dans le sens contraire de la peinture fait ressortir la pointe du coude (vue sud-est). Lever le bras depuis l'épaule plutôt que depuis le coude.
+- **Film en combat** : `python geste_combat.py ID chute DOSSIER`. Vérifier que les ennemis meurent vraiment : dans un premier film, ils disparaissaient en atteignant la forteresse et aucune chute ne se jouait. L'option de capture `--capture-kills` impose les éliminations à des instants choisis.
+- La chute part toujours de la même pose : un ennemi tué à un autre moment du pas change de jambes d'un coup.
+
 ### Étape 11 : consolider
 
 Ajouter la ligne du journal, compléter le registre, et remonter dans `defauts.json` ou dans les scripts ce qui servira à toutes les unités.

@@ -74,12 +74,19 @@ def marche(unite, vue):
     return jambes.Marche(c.charge(unite), unite, vue)
 
 
-def genou(unite, vue, pose, ji, part):
+@lru_cache(None)
+def chutes(unite, vue):
+    import geste
+    return geste.Chute(unite, vue)
+
+
+def genou(unite, vue, pose, ji, part, jambe=None):
     """Jambe à garder même au-dessus de la jupe : la botte, et la cuisse au-delà de « part » de sa longueur, arrondie comme un genou."""
     M, garde = marche(unite, vue), (ji > 0) & ~np.isin(ji, (1, 5))
+    jambe = jambe or M.jambe
     YY, XX = np.mgrid[:ji.shape[0], :ji.shape[1]]
     for cote, k in (("R", 1), ("L", 5)):
-        j = M.jambe(cote, pose)
+        j = jambe(cote, pose)
         H, K = M.ecran(j["H"]), M.ecran(j["K"])
         O, l = H + part * (K - H), max(np.hypot(*(K - H)), 1.)
         loin = ((XX - O[0]) * (K - H)[0] + (YY - O[1]) * (K - H)[1]) / l
@@ -100,7 +107,7 @@ def comble(out, leve):
 
 
 def une(a):
-    unite, dossier, f, fixe = a
+    unite, dossier, f, fixe, chute = a
     cv = c.cv()
     cfg = c.charge(unite, dossier.name)
     trait = cfg["trait"]
@@ -117,7 +124,7 @@ def une(a):
         fond = trait_peint(im.copy(), d.copy(), cfg["vues"][dossier.name]["couches"], trait, None)
         im[cape, 3], d[cape], m = 0, 0, m & ~cape
     if not fixe:  # jambes derrière tout le reste ; ombre portée de la jupe, ou du bas du buste s'il n'y a pas de jupe
-        J = np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
+        J = np.load(c.dossier(unite, dossier.parent.name, dossier.name if chute else c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
         ji, jc = J["id"].astype(int), J["im"].astype(np.float32)
         tissu = d == c.NOMS.index("jupe") + 1
         if not tissu.any():
@@ -135,11 +142,16 @@ def une(a):
         for bx, sens in ((jx.max(), 1), (jx.min(), -1)):
             by = np.median(jy[np.abs(jx - bx) <= 3])
             cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
-        part = cfg["jambes"]["commun"].get("genou")
+        if chute:  # corps incliné : la hanche ne dépasse pas du côté du tronc, dans l'axe du corps
+            G = chutes(unite, dossier.name)
+            _, P, an, _ = G.tronc(int(num))
+            cache = (XX - P[0]) * np.sin(an) - (YY - P[1]) * np.cos(an) > -.25 * jambes.PX
+            cache &= ~genou(unite, c.base(dossier.name), int(num), ji, .5, G.jambe)  # le genou levé reste entier
+        part = None if chute else cfg["jambes"]["commun"].get("genou")
         if part is not None:  # sinon la ligne droite tranche le genou levé, de dos surtout
             garde = genou(unite, c.base(dossier.name), int(num), ji, part)
             leve, cache = cache & garde & (d == 0), cache & ~garde
-        ji[cache] = 0
+        ji[cache & np.isin(ji, (1, 5)) if chute else cache] = 0
         if trait.get("peint"):
             haut_im, haut_d, im, d, m = im.copy(), d.copy(), np.dstack([jc, 255. * (ji > 0)]), np.where(ji > 0, 20 + ji, 0), ji > 0
         z = (d == 0) & (ji > 0)
@@ -194,7 +206,7 @@ def une(a):
 if __name__ == "__main__":
     unite, sortie = sys.argv[1:3]
     fixe = "fixe" in sys.argv[3:]
-    taches = [(unite, c.dossier(unite, sortie, v), f, fixe) for v in c.VUES for f in sorted(c.dossier(unite, sortie, v).glob("peint_*.png")) if re.search(r"_\d\d$", f.stem)]
+    taches = [(unite, c.dossier(unite, sortie, v), f, fixe, "chute" in sys.argv[3:]) for v in [x for x in sys.argv[3:] if x in c.VUES] or c.VUES for f in sorted(c.dossier(unite, sortie, v).glob("peint_*.png")) if re.search(r"_\d\d$", f.stem)]
     with Pool(c.ouvriers(16, .8)) as p:
         p.map(une, taches, chunksize=2)
     print("ASSEMBLE", len(taches), "images")
