@@ -2,7 +2,7 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 25 décembre 2026 — Claude Code (v0.343 publiée)
+## État au 26 décembre 2026 — Claude Code (v0.343 publiée)
 
 **v0.343 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/sauvegarde-fiable`). Le dossier principal doit intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
 
@@ -12,7 +12,12 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Animation, depuis la v0.342** : `marche48.json` est la version corrigée de la branche du Maréchal ; les témoins des huit premières unités ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
 
-**En cours ailleurs** : branche `feature/unite-marechal`, Maréchal et Éclaireur elfe, en attente de l'avis du porteur. À la fusion, réunir `b_corps.py` et `controles.py` (axe d'arme lissé).
+**Version commune en préparation (0.344 prévue), 26 décembre 2026** : branche `feature/unite-marechal`, copie `C:\Projet\For the Fortress! - Marechal`. Demande du porteur : « Avec Dev2 ». Rien n'est poussé sur `main`, rien n'est publié.
+- **Contenu réuni** : v0.343 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, dont la reprise du 26 décembre attend l'avis du porteur. Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), à relire par Codex.
+- **Attendu** : la chute du Guerrier orc (`feature/unite-orc-chute`, Dev4), à refaire avec le code réuni. Conflit connu : `assemble.py`.
+- **Contrôles faits** : douze unités identiques au pixel avant et après la réunion du code ; `test_animation_library` 2 656 ; `quick_check.py` réussi ; combats filmés, Maréchal à ×1,5 et ×2, elfe à ×1,5. **À faire** : régression complète après la chute, export et vérification du paquet, régression visuelle, GDD 1.86 et docx, notes de version, `fortress_breach` à 28 / ×1,5.
+- **Numéro** : la recalibration de l'arbre du chaman (`feature/mesure-chapitre-7`, Dev3) vise aussi 0.344 ; la première version que le porteur accepte de publier le prend, l'autre se renumérote.
+- **Accord à demander avant de publier** : retrait des six anciennes planches `walk*.png` du Maréchal (8,9 Mo) et de l'elfe (6,6 Mo).
 
 **Adopté par le porteur le 25 décembre 2026, pas encore publié : Capitaine humain corrigé** (`enemy.alliance.garrison`, « Oui, on la garde »). Quatre corrections :
 - Bras (« Oui, corrige », 24 décembre) : `deux_mains.rebond: 0`, secousse de 3,8–4,7 px à 0,9–1,1 px.
@@ -29,7 +34,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Contrôles** : régression 215 suites sur 215, 2 201 240 vérifications ; quatre suites d'animation, 4 209 vérifications ; `quick_check.py` réussi. 255 captures (`genoux_scripts/visuel10_*.txt`) : 232 sans écart, 23 au-dessus du seuil, regardées zone par zone : seuls le Fantassin, le Colosse et l'Éclaireur gobelin y changent ; ces 23 références sont renouvelées. 48 poses regardées dans les quatre vues ; combats filmés à ×1,5 dans les deux factions, et à ×2 pour l'Éclaireur gobelin et le Capitaine humain. Pas fait : export.
 - **Points de `controles.py` encore signalés, connus** : Éclaireur gobelin 3 (coude, « pieds sous le buste » en sud-est et sud-ouest : 45 px, mesurés à hauteur de cuisse, 21 et 18 px par rapport à la jupe), Guerrier orc 2, Capitaine humain 2 (teintes de la peinture).
 - **Laissés tels quels** : un ergot sur l'épaulière droite sud-est des deux gardes et une ombre au brassard nord-ouest du Garde noir, d'un pixel environ dans les planches du jeu.
-- **Suite** : l'autre session (« [ForTheFortress] Dev ») réunit cette branche avec `feature/unite-marechal`, règle le genou du Maréchal et prépare la version commune ; elle demandera l'accord du porteur avant de pousser `main` et de publier. Prendre mes planches pour le Fantassin, le Colosse et le Brise-remparts, et les deux côtés d'`assemble.py` et du guide. Vidéos : `dist/genoux/` ; planches d'avant : `git show 476caae7:…`.
+- **Suite** : l'autre session (« [ForTheFortress] Dev ») a réuni cette branche avec `feature/unite-marechal` (voir plus haut) et prépare la version commune ; elle demandera l'accord du porteur avant de pousser `main` et de publier. Prendre mes planches pour le Fantassin, le Colosse et le Brise-remparts, et les deux côtés d'`assemble.py` et du guide. Vidéos : `dist/genoux/` ; planches d'avant : `git show 476caae7:…`.
 
 **À proposer au porteur** : le petit saut de la main droite au raccord de la boucle ne reste que sur le Guerrier orc (arme 3,8 px en nord-est, main 5,8 en nord-ouest, image de 1024). Ses vues de droite viennent de la première chaîne : il faudrait les refaire.
 

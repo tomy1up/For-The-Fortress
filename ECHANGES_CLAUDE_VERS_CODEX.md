@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-26 — Maréchal et Éclaireur elfe : marches faites sans toi, à relire à ton retour (ouvert)
+- **Contexte** : sources, tes études `design/essais/chefs_v0326/` et `design/essais/eclaireurs_v0326/scout_elfe.png`. Ne prépare rien d'autre pour ces deux unités.
+- **Fait par Claude Code** : uniquement des parties cachées sur tes peintures, qui se découvrent pendant la marche. Maréchal : plumet et casque, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos ; cape derrière les jambes de face. Elfe : garde de la dague et gant éloignés, de dos.
+- **À relire** : les `entiere_*.png` des deux dossiers `design/unites_3d/enemy.alliance.marshal/` et `enemy.alliance.scout/`. Elles sont composées par `references/retouches.py` et `references/caches.py`.
+- **À noter** : main droite du Maréchal en acier au sud-ouest et en cuir au nord-est, comme sur tes peintures ; la dague levée de l'elfe change de main entre les deux vues de face.
+- **État** : le porteur a adopté l'elfe le 25 décembre (« Oui, l'adopter »). La reprise du Maréchal attend son avis. Pas encore publié, rien n'est bloqué.
+
 ### 2026-12-24 — Éclaireur gobelin : course faite sans toi, à relire à ton retour (ouvert)
 - **Contexte** : sources, tes quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png`, découpées à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
 - **Fait par Claude Code** (`design/unites_3d/enemy.horde.scout/references/`) : liseré coloré du détourage retiré ; écharpe prolongée sous le menton en sud-est (`entiere_se_buste.png`). Aucune partie visible n'est repeinte.
