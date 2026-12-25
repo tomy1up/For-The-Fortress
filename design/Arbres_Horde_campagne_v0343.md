@@ -1,13 +1,13 @@
 # Les trois arbres de la Horde sur toute la campagne — v0.343
 
-**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Réglage accepté par le porteur le même jour (« Oui, applique »), écrit pour la v0.344 sur la branche `feature/mesure-chapitre-7`, ni fusionné ni publié.** Les PV ennemis ne sont pas encore recalibrés : voir « Effet mesuré sur la difficulté ». Parties simulées, pas un avis de jeu.
+**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Réglage accepté par le porteur le même jour (« Oui, applique »), écrit pour la v0.344 sur la branche `feature/mesure-chapitre-7`, ni fusionné ni publié.** PV ennemis recalibrés dans la foulée. Parties simulées, pas un avis de jeu.
 
 ## Réponse courte
 
 - **L'arbre du chaman (Voie des maléfices) est nettement plus faible que les deux autres à partir du chapitre 4.** À difficulté normale, il gagne 40 % des parties, contre 86 % pour Fureur de guerre et 96 % pour Démolition.
 - **L'unité n'est pas en cause, son arbre non plus pris seul : c'est le second chaman qui coûte trop cher.** Il vaut 100 or, contre 50 pour une hache et 75 pour un sapeur. Avec l'or de départ, on ouvre avec deux haches ou deux sapeurs, jamais avec deux chamans.
 - **Proposition : renforcer les talents de l'arbre du chaman**, surtout les premiers. L'arbre se place alors entre les deux autres et gagne 88 % des parties (au lieu de 38 % sur les mêmes tirages).
-- **Correction, après mesure des 200 missions** : la difficulté bouge plus que ne le laissait croire l'essai sur 20 missions. En Normal, 20 missions de plus dépassent la cible ; en Héroïque, 9.
+- **Correction, après mesure des 200 missions** : la difficulté bouge plus que ne le laissait croire l'essai sur 20 missions. En Normal, 20 missions de plus dépassaient 70 % ; en Héroïque, 9. Après recalibrage des PV, le Normal revient au niveau d'avant (21 missions au-dessus, contre 22) et l'Héroïque en garde 4 (contre 1).
 
 ## Méthode
 
@@ -48,11 +48,11 @@ Un arbre ne renforce que son unité : il rapporte donc surtout à qui en aligne 
 
 **Pourquoi le test de parité ne voit rien** (175, 179 et 189, donc équilibré) : il joue un seul exemplaire de chaque unité, le cas où les arbres se valent.
 
-## Réglage proposé
+## Réglage appliqué
 
-Prototype à confirmer. Les facteurs de l'arbre (`TREE_SCALE`) passent de **1,15 / 1,0 à 2,0 / 1,2** (premiers talents / derniers talents). Exemples de valeurs affichées :
+Réglage de prototype, accepté par le porteur. Les facteurs de l'arbre (`TREE_SCALE`) passent de **1,15 / 1,0 à 2,0 / 1,2** (premiers talents / derniers talents). Exemples de valeurs affichées :
 
-| Talent | Aujourd'hui | Proposé |
+| Talent | Jusqu'à la v0.343 | v0.344 |
 | --- | --- | --- |
 | Rituels (5 rangs) | +3,4 % par rang | +6 % par rang |
 | Choc initial | +9,2 % | +16 % |
@@ -77,7 +77,7 @@ Contrôle sur les 20 missions, avec 12 tirages qui n'ont pas servi à choisir le
 Le chaman finit à +4 % [+3 ; +6] de Fureur et à −3 % [−4 ; −2] de Démolition.
 
 **Ce qui reste imparfait**
-- Missions 95 et 155 : le chaman y devient le meilleur arbre et augmente la force de la meilleure armée de 13 % et 9 %. PV ennemis à revoir.
+- Missions 95 et 155 : le chaman y devient le meilleur arbre et augmente la force de la meilleure armée de 13 % et 9 %. Voir le recalibrage ci-dessous.
 - Mission 135 : il n'y gagne toujours aucune partie (force 94).
 - Démolition garde son avance sur les deux autres aux chapitres 11 à 20.
 
@@ -94,23 +94,58 @@ PV de forteresse restants de la meilleure armée de la Horde (cible : 40 à 70 %
 | Normal | 80 | 66 → 74 % | 26 → 61 % | 22 → 42 |
 | Héroïque | 58 | 53 → 61 % | 8 → 42 % | 1 → 10 |
 
-- **Normal, sortent de la cible (20)** : 4, 14, 24, 25, 26, 32, 37, 43, 56, 57, 62, 86, 101, 109, 112, 115, 119, 161, 182, 198. **Déjà au-dessus et encore montées (16)** : 9, 10, 13, 19, 30, 36, 72, 91, 95, 97, 118, 128, 142, 149, 155, 165.
-- **Héroïque, sortent de la cible (9)** : 27, 34, 37, 92, 95, 101, 128, 142, 191.
-- **Hausses essayées en Normal** (+4, +8 et +13 % de PV, 12 tirages) : +4 % ramène une bonne partie de ces missions sous 70 %, mais coûte cher aux deux autres arbres (mission 4 : Fureur de 55 à 22 %). Les missions 95, 101, 142 et 155 restent au-dessus de 70 % même à +13 %.
+Ce sont les valeurs **avant recalibrage**. Une remarque pour la suite : la difficulté monte par paliers. Un point de coefficient de plus peut coûter 40 points de PV à un arbre (mission 109 : le chaman passe de 92 à 49 % entre 116 et 117).
 
-Données : `design/essais/equilibre_bonus/v344/`.
+## Recalibrage des PV ennemis
 
-## Suite prévue
+Demandé par le porteur le 25 décembre 2026 (« Oui, applique », puis « Oui, continue »). Valeurs choisies par Claude Code : réglages de prototype à confirmer.
 
-1. Nouveaux facteurs, avec un nouveau jeu de règles pour que les anciens rapports se rejouent à l'identique.
-2. Test de parité complété avec deux exemplaires de l'unité, pour qu'il voie ce genre d'écart.
-3. Remesure de la difficulté et recalibrage des missions qui sortent de la cible, dont la 95 et la 155.
+**Règle suivie.** La plus petite hausse qui ramène la meilleure armée vers 70 %, à deux conditions : un deuxième arbre finit encore avec au moins 35 % de ses PV, et l'armée de référence des tests gagne toujours. Sinon, la mission garde ses PV : la durcir pénaliserait surtout Fureur et Démolition.
+
+| | Avant le réglage | Chaman renforcé seul | PV recalibrés |
+| --- | --- | --- | --- |
+| **Normal** (80 missions, 30 tirages) : meilleure armée | 66 % | 74 % | 70 % |
+| Chaman / Fureur / Démolition | 26 / 47 / 46 % | 61 / 47 / 46 % | 56 / 44 / 44 % |
+| Missions au-dessus de la cible | 22 | 39 | 21 |
+| **Héroïque** (58 missions, 30 tirages) : meilleure armée | 53 % | 61 % | 59 % |
+| Chaman / Fureur / Démolition | 8 / 34 / 47 % | 42 / 34 / 47 % | 41 / 32 / 46 % |
+| Missions au-dessus de la cible | 1 | 10 | 4 |
+
+Une mission compte au-dessus de la cible à partir de 70,5 % ; les missions 14, 43 et 182, à 70 %, ne changent pas.
+
+- **Normal, 19 missions relevées** (coefficient) : 4 (117 → 119), 13 (115 → 120), 24 (114 → 118), 25 (100 → 104), 26 (109 → 110), 32 (102 → 105), 57 (107 → 109), 62 (115 → 118), 86 (100 → 103), 97 (100 → 107), 109 (111 → 117), 112 (123 → 125), 115 (140 → 143), 118 (100 → 104), 119 (106 → 112), 149 (104 → 111), 161 (147 → 149), 165 (139 → 146), 198 (121 → 122). Toutes finissent entre 55 et 70 %, sauf la 62 (75 %).
+- **Héroïque, 9 missions relevées** de 2 à 7 % de PV : 27, 34, 37, 92, 95, 101, 128, 142, 191. Elles finissent entre 64 et 71 %, sauf la 37 (75 %).
+- **L'Héroïque des 19 missions du Normal garde ses PV** (à 1 % près), sauf la 109 (+5 %, de 58 à 45 %) et la 161 (+1 %, 54 %), déjà au plancher de 105 % du Normal.
+- **Armée de référence** : elle perdait les missions 36 et 37 dès un point de plus, et la 62 au-delà de 118. Les deux premières gardent donc leurs PV.
+
+**Restent au-dessus de la cible en Normal** (avant le réglage → maintenant) :
+- sorties à cause du chaman : 37 (67 → 82), 56 (62 → 89), 62 (67 → 75), 101 (68 → 95) ;
+- déjà au-dessus avant, et montées d'au moins 3 points : 9 (79 → 88), 10 (84 → 91), 19 (82 → 87), 30 (80 → 89), 36 (73 → 79), 72 (73 → 78), 91 (71 → 88), 95 (94 → 100), 128 (73 → 89), 142 (77 → 100), 155 (78 → 90) ;
+- déjà au-dessus avant, presque inchangées : 8, 16, 85, 92, 151, 192.
+
+En Héroïque : 37 (75), 92 (71), 95 (71) et 155 (78, contre 74 avant).
+
+## Proposition pour cinq missions : des sprinters en renfort
+
+**Non appliquée, décision du porteur attendue** : elle change le contenu des vagues. C'est la méthode qu'il avait demandée en v0.252 et v0.256 pour les missions que les PV ne règlent pas. Les sprinters, rapides et peu résistants, gênent surtout le chaman ; ils pénalisent moins les deux autres arbres qu'une hausse des PV. Renforts aux vagues 3, 5 et 7.
+
+| Mission (Normal) | Sprinters par vague | Meilleure armée | Chaman | Fureur | Démolition |
+| --- | --- | --- | --- | --- | --- |
+| 56 | 11 | 89 → 68 % | 88 → 64 | 59 → 56 | 47 → 36 |
+| 95 | 16 | 100 → 74 % | 100 → 71 | 78 → 60 | 81 → 54 |
+| 101 | 11 | 95 → 70 % | 95 → 70 | 62 → 41 | 44 → 12 |
+| 128 | 5 | 89 → 65 % | 88 → 57 | 28 → 14 | 71 → 59 |
+| 142 | 14 | 100 → 67 % | 100 → 67 | 42 → 10 | 68 → 41 |
+
+30 tirages. À vérifier avant de l'appliquer : la victoire de l'armée de référence et l'effet sur l'Héroïque, qui reçoit les mêmes renforts. Les missions 30 et 155 répondent aussi (10 sprinters : 70 % ; 8 sprinters : 63 % sur 12 tirages).
+
+Données et scripts : `design/essais/equilibre_bonus/v344/` (`marges.py` mesure, `coefs.py` compare les réglages essayés, `bilan.py` refait le tableau ci-dessus).
 
 ## Limites
 
 - Une mission par chapitre, unités de base, trois défenseurs, emplacements fixes, première carte de bonus, mode Normal.
 - Le réglage renforce aussi le Brûleur de cendres et le Chaman des marais (boutique), de la même famille : effet non mesuré.
-- Non mesurés avec le réglage : PV de forteresse restants, six défenseurs, joueur avisé, mode Héroïque.
-- L'arbre du mage (Alliance) coûte aussi 100 or par unité et paraît faible au chapitre 7 (35 %). La même cause est probable, sans être vérifiée.
+- Non mesurés avec le réglage : six défenseurs. Les 120 missions que le repérage n'a presque pas déplacées en Normal (142 en Héroïque) n'ont eu que 6 tirages : elles ne sont pas jugées ici.
+- L'arbre du mage (Alliance) coûte aussi 100 or par unité et paraît faible au chapitre 7 (35 %). Le test de parité à une et deux unités le trouve pourtant équilibré ; la cause n'est pas établie.
 
 Données et scripts : `design/essais/equilibre_bonus/v343_arbres/`. `banc.py` mesure les arbres du jeu, `essai.py` essaie un réglage sur une copie ; `essai_sans_affixe.txt` a été obtenu avec `MODE=4`, `essai_nu.txt` avec `MODE=44`.
