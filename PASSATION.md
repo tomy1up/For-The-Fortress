@@ -10,11 +10,13 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Contrôles** : régression 215 suites sur 215, 2 201 228 contrôles ; défauts volontaires 9 sur 9 ; régression visuelle 255 sur 255 sans écart depuis les sources et dans le jeu exporté, après renouvellement de 16 références ; paquet 1 050 cas sur 1 050. Détail : `design/essais/v0342_release_notes.md`.
 
+**Fait, pas fusionné ni publié** : `feature/sauvegarde-fiable`, même copie. Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit) ; corrigé et testé. Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; à porter au GDD à la prochaine version (section 54).
+
 **En cours ailleurs** : dossier principal, retouche du Capitaine humain ; branche `feature/unite-marechal`, Maréchal et Éclaireur elfe, en attente de l'avis du porteur. À la fusion, réunir `b_corps.py` et `controles.py` (axe d'arme lissé).
 
 **À proposer au porteur** : le réglage `deux_mains.rebond` pour le Capitaine humain, adopté et publié avec la même secousse des bras (3,8 à 4,7 px). Ne pas y toucher sans son accord. Et remplacer ×2 par ×3, maintenant que ×2 n'accélère que d'un tiers : signalé, il a publié avec ×2.
 
-**Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s. La capture `fortress_breach` avance de 28 s réelles : à ×1,5, elle montre six arrivées et non plus la première ; à ramener à 28 / ×1,5 dans `main.gd` à la prochaine version. Dans le jeu, `profile_codec.gd` abandonne un chiffrement au bout de 5 s : sur un PC très chargé, une sauvegarde pourrait échouer ; jamais observé, à étudier.
+**Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s. La capture `fortress_breach` avance de 28 s réelles : à ×1,5, elle montre six arrivées et non plus la première ; à ramener à 28 / ×1,5 dans `main.gd` à la prochaine version.
 
 **Codex est sans quota** jusqu'au 26 décembre environ. Consigne du porteur : avancer sans lui, noter ce qui l'attend dans `ECHANGES_CLAUDE_VERS_CODEX.md`, et passer à une autre unité si l'une bloque sur une peinture. Il relira les retouches du Garde royal, du Garde noir et du Chef de guerre à son retour.
 
