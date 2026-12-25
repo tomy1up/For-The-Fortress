@@ -2,9 +2,9 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 24 décembre 2026 — Claude Code (v0.342 préparée)
+## État au 24 décembre 2026 — Claude Code (v0.342 publiée)
 
-**v0.342 préparée** à la demande du porteur sur `feature/unite-eclaireur-gobelin`, copie `C:\Projet\For the Fortress! - Capitaine orc` ; ZIP contrôlé dans son `dist/v0342-validation/`. Publication (main, tag, release) à son accord : `gh release list` fait foi. Dernière version avant elle : v0.341. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
+**v0.342 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/unite-eclaireur-gobelin`). Le dossier principal doit intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
 
 **Contenu** : marche du Capitaine orc (`enemy.horde.garrison`) et course de l'Éclaireur gobelin (`enemy.horde.scout`), adoptées par le porteur le 24 décembre à la première présentation. Fiche `design/Decision_animation_3D_2026-12-21.md` ; GDD 1.84 (MAJ-201, MAJ-202, O-033). Ajouts à la chaîne : `vues.VUE.derriere`, `marche.course`, `lame_dans_la_main`, `commun.x_pieds`. `marche48.json` est la version corrigée de la branche du Maréchal : les témoins des huit unités précédentes ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
 
