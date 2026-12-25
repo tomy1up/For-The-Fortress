@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "enemy.alliance.siegebreaker",
-  "display_height": 62.23,
+  "display_height": 62.28,
   "foot": [
     128.0,
     200.3
@@ -23,7 +23,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 17.642
+      "stride": 17.656
     },
     "walk_se": {
       "file": "walk_se.png",
@@ -33,7 +33,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 17.642
+      "stride": 17.656
     },
     "walk_sw": {
       "file": "walk_sw.png",
@@ -43,7 +43,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 17.642
+      "stride": 17.656
     },
     "walk_ne": {
       "file": "walk_ne.png",
@@ -53,7 +53,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 17.642
+      "stride": 17.656
     },
     "walk_nw": {
       "file": "walk_nw.png",
@@ -63,7 +63,7 @@
         256
       ],
       "mode": "distance",
-      "stride": 17.642
+      "stride": 17.656
     }
   }
 }

@@ -161,6 +161,7 @@ def enveloppe(m):
     return cv.fillConvexPoly(np.zeros(m.shape, np.uint8), cv.convexHull(np.argwhere(m)[:, ::-1].astype(np.int32)), 1) > 0
 
 
+ENTIERES = c.charge(unite)["vues"][vue].get("entieres", [])  # membres à prendre tels quels dans « entiere_VUE_PIECE.png » : ni contour ni moignon d'une voisine
 out = {}
 membres = np.any([zone[p] for p in zone if p.split(".")[0] in ("bras", "avant", "main")] or [np.zeros_like(al)], 0)
 for p in couches:
@@ -263,7 +264,7 @@ for p in couches:
                 dos = .55 * dos + .45 * np.median(rgb[propre], 0)
             C = np.where((m & ~z & (d > 3))[..., None], dos, C)
     peinte = c.entiere(unite, vue, p)
-    if peinte is not None and JONCTION and t in ("arme", "bouclier"):  # objet rigide peint en entier : pris tel quel, y compris derrière une jambe
+    if peinte is not None and (p in ENTIERES or JONCTION and t in ("arme", "bouclier")):  # objet rigide ou membre peint en entier : pris tel quel, y compris derrière une jambe
         m = peinte[..., 3] > 127
         C = c.prolonge(peinte[..., :3].astype(np.float32), m)
     elif peinte is not None and JONCTION:  # morceau caché peint à part : il s'ajoute sous les voisines, le reste ne change pas
@@ -282,7 +283,8 @@ for p in couches:
     elif peinte is not None:  # ce qui se voit vient de la peinture, ce qui est caché vient de la pièce entière
         large = peinte[..., 3] > 127
         m = c.flou(z | (large & (devant | z)), 1.3) > .5
-        k = np.clip(c.flou(z & (c.profondeur(z) > 3), 1.5), 0, 1)[..., None]
+        vu = z & ~reste if PEINT else z  # ni la partie cachée, ni le bord recoloré : la pièce peinte plutôt que la teinte d'à côté
+        k = (vu * np.clip(c.flou(z & (c.profondeur(z) > 3), 1.5), 0, 1))[..., None]
         C = C * k + c.prolonge(peinte[..., :3].astype(np.float32), large) * (1 - k)
     m = m & ~coupe(p)
     c.ecrire(sortie / f"{p}.png", np.dstack([C, c.flou(m, .7 if PEINT else 1.6) * 255]))

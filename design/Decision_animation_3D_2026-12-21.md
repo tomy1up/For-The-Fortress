@@ -188,6 +188,16 @@ Première unité qui court. Adopté à la première présentation (« Oui, on la
 - **Réserves signalées au porteur avant son accord** : coude droit levé en sud-est, comme sur la peinture, alors qu'il est baissé ailleurs (82° d'écart) ; écart moyen des pieds de 33,1 px en sud-est et 32,7 en sud-ouest, pour 32 admis par un seuil réglé sur des marches.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (5,4 Mo) retirées avec l'accord du porteur (« Oui, supprimer »).
 
+## Genoux, bottes, bras et cuisses des dix unités (25 décembre 2026), adoptés par le porteur
+
+Adopté après huit présentations (« Oui, avec le Capitaine »), à sa demande (« Oui, corrige-les »). Pas encore publié. Fait sans Codex.
+
+- **Unités** : Fantassin, Guerrier orc, Colosse, Garde royal, Garde noir, Brise-remparts, Chef de guerre, Capitaine orc, Éclaireur gobelin et Capitaine humain. Seules les planches de marche et les réglages changent ; règles, vitesses et équilibrage sont intacts.
+- **Genoux et bottes** : genou levé qui n'est plus tranché, contour des bottes qui passe entier derrière le tissu, genou moins haut sur le Colosse et l'Éclaireur gobelin, anneau de cheville qui suit la botte.
+- **Bras** : membres peints en entier sous le torse (Colosse, Éclaireur gobelin, Brise-remparts), pour qu'aucun morceau n'apparaisse coupé quand le bras balance. Ces pièces complétées par Claude Code sont à relire par Codex.
+- **Cuisses** : la cuisse descend de sous la jupe au lieu de sortir sur le côté. De dos : Colosse, Guerrier orc, Fantassin, Éclaireur gobelin, Capitaine humain. De face : Colosse, Guerrier orc, Fantassin, Éclaireur gobelin.
+- **Causes, remèdes et réglages** : [guide d'animation](Guide_animation_unites.md), étape 6 et registre.
+
 ## Points ouverts
 
 - **Autres unités** : le porteur a demandé le 22 décembre 2026 de consigner la méthode et de l'industrialiser pour les prochaines unités ; c'est l'objet du [guide](Guide_animation_unites.md). Leur ordre reste à décider par lui (O-033).
