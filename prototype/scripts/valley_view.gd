@@ -2569,7 +2569,8 @@ func _stage_eliminations(falls: Array[Dictionary]) -> void:
 			if event.has(key): enemy[key] = event[key]
 		if event.has("boost_until"): enemy.charge_time = float(event.time)
 		var motion := EnemyWalkArt.path_motion(enemy.distance,model.enemy_route_points(enemy),AXIS)
-		var state: String = SheetAnimations.death_state(spec,motion.get("direction",Vector2.ZERO))
+		var step: float = SheetAnimations.phase(spec.animations.walk,float(motion.get("travel",0.0))/_enemy_scale(enemy),0.0,0.0,fposmod(float(enemy.id)*0.37,1.0)) if SheetAnimations.is_four_view(spec) else -1.0
+		var state: String = SheetAnimations.death_state(spec,motion.get("direction",Vector2.ZERO),step)
 		if type == Model.Garrison.TYPE and glint_duration > 0.0 and age >= 0.0 and age < glint_duration: merge_glint(glints,project(event.point),age)
 		if type == Model.Attackers.IBEX and dust_duration > 0.0 and age >= 0.0 and age < dust_duration: merge_glint(dusts,project(event.point),age)
 		var sheet: Dictionary = elimination_sheet(type)
@@ -2578,6 +2579,7 @@ func _stage_eliminations(falls: Array[Dictionary]) -> void:
 			merge_glint(group,project(event.point),age,float(sheet.distance),float(sheet.time),route_facing(motion.direction) if sheet.oriented else 1.0)
 			puffs[type] = group
 		if state != "" and age >= 0.0:
+			_mark(foot.y,_draw_enemy_shadow.bind(foot,enemy,fall_shadow(age,float(spec.animations[SheetAnimations.death_sheet(spec,state,INF)].duration))))
 			_at(foot.y,STAGE_BEHIND,"death",_draw_sheet_death.bind(id,state,event,age))
 			continue
 		var duration: float = elimination_duration(type)
@@ -2622,6 +2624,11 @@ func _stage_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, durat
 	var foot: Vector2 = project(event.point)
 	_mark(foot.y,_draw_enemy_shadow.bind(foot,enemy,1.0-clampf(age/duration,0.0,1.0)))
 	_at(foot.y,STAGE_BEHIND,"death",_draw_fading_enemy.bind(enemy,event,age,duration,flex,flash,collapse))
+
+## Opacité de l'ombre pendant une chute dessinée : elle reste sous le corps, puis s'efface avec lui dans le dernier cinquième (disparition peinte dans la planche). Jamais 1 : pas d'anneau
+## d'inspection sous un ennemi mort.
+static func fall_shadow(age: float, duration: float) -> float:
+	return 0.99*(1.0-smoothstep(0.8*duration,duration,age))
 
 ## Pose courante de l'ennemi éliminé, qui s'éclaircit jusqu'à disparaître ; les élites fléchissent légèrement sur place.
 func _draw_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, duration: float, flex: bool, flash: bool = true, collapse: float = 0.0) -> void:
@@ -4214,7 +4221,7 @@ func _draw_regeneration_swirl(enemy: Dictionary) -> void:
 ## Mort d'un ennemi par planche : jouée une fois à l'endroit de l'élimination, dans le sens du chemin.
 func _draw_sheet_death(id: String, state: String, event: Dictionary, age: float) -> void:
 	var spec: Dictionary = SheetAnimations.spec_for(id)
-	var anim: Dictionary = spec.animations[state]
+	var anim: Dictionary = spec.animations[SheetAnimations.death_sheet(spec,state,age)]
 	if age < 0.0 or age >= float(anim.duration): return
 	var texture: Texture2D = SheetAnimations.texture_for(id,anim)
 	if texture == null: return

@@ -7,7 +7,9 @@ const VERSION := 1
 ## Noms d'animations connus, tous pilotés par le jeu depuis la v0.175.
 ## Ennemis : walk, hurt, spawn, death. Défenseurs : idle, attack, disabled, buy, level_up, sell, cry (cri de guerre, v0.274).
 ## Variantes de marche selon la pente du trajet à l'écran (`walk_up` : le trajet monte, `walk_down` : il descend) ; `warning` : effet d'avertissement lié à un événement de jeu (mode progress).
-const NAMES: Array[String] = ["walk","walk_up","walk_down","idle","attack","disabled","death","hurt","spawn","buy","sell","level_up","warning","regen","storm","blocked","mist","rise","walk_nw","walk_ne","walk_sw","walk_se","death_nw","death_ne","death_sw","death_se","attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","idle_up","idle_down","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down","cry"]
+const NAMES: Array[String] = ["walk","walk_up","walk_down","idle","attack","disabled","death","hurt","spawn","buy","sell","level_up","warning","regen","storm","blocked","mist","rise","walk_nw","walk_ne","walk_sw","walk_se","death_nw","death_ne","death_sw","death_se","death_nw_b","death_ne_b","death_sw_b","death_se_b","death_nw_c","death_ne_c","death_sw_c","death_se_c","attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","idle_up","idle_down","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down","cry"]
+## Autres débuts d'une chute à quatre vues : `death_se_b` part d'une autre pose de marche (phases du pas dans `phases`), puis `death_se` prend la suite au même âge.
+const DEATH_STARTS: Array[String] = ["death_nw_b","death_ne_b","death_sw_b","death_se_b","death_nw_c","death_ne_c","death_sw_c","death_se_c"]
 ## Animations jouées une seule fois sur un événement : le mode `event` est obligatoire.
 const ATTACK_VARIANTS: Array[String] = ["attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down"] # attaque inclinée selon la hauteur de la cible à l'écran (Tireur d'élite elfe)
 const EVENT_ONLY: Array[String] = ["attack_up36","attack_down36","attack_up12","attack_down12","attack_up8","attack_up16","attack_up24","attack_down8","attack_down16","attack_down24","attack_up","attack_down","attack_close","attack_far","attack_close_up","attack_close_down","death","death_nw","death_ne","death_sw","death_se","hurt","spawn","buy","sell","level_up","rise","cry"]
@@ -73,6 +75,13 @@ static func validation_error(data: Variant, expected_id: String = "") -> String:
 		if name == "regen" and data.animations[name].mode != "time": return "regen : les remous de régénération bouclent sur le temps de combat (mode time obligatoire)."
 		if name == "warning" and data.animations[name].mode != "progress": return "warning : l'avertissement suit la progression d'un événement du jeu (mode progress obligatoire)."
 		if name != "warning" and data.animations[name].mode == "progress": return "%s : le mode progress est réservé à l'animation warning." % name
+		if name in DEATH_STARTS:
+			var fall: Variant = data.animations.get(name.left(-2))
+			var start: Dictionary = data.animations[name]
+			if not fall is Dictionary: return "%s : la chute %s est obligatoire." % [name,name.left(-2)]
+			if not start.has("phases"): return "%s : phases du pas absentes." % name
+			if start.mode != "event" or _animation_error(fall) != "" or fall.mode != "event" or float(start.duration) >= float(fall.duration) or absf(float(start.frames)/float(start.duration)-float(fall.frames)/float(fall.duration)) > 0.01: return "%s : début plus court que la chute, à la même cadence." % name
+		elif data.animations[name].has("phases"): return "%s : phases est réservé aux débuts de chute." % name
 		if name in EVENT_ONLY and data.animations[name].mode != "event": return "%s : cette animation se joue une fois sur un événement (mode event obligatoire)." % name
 		if name in ["death","death_nw","death_ne","death_sw","death_se","hurt","spawn","buy","sell","level_up","rise","cry"] and float(data.animations[name].duration) > 3.0: return "%s : durée limitée à 3 s." % name
 	var four_names: Array = ["walk_nw","walk_ne","walk_sw","walk_se"]
@@ -109,7 +118,7 @@ static func _animation_error(anim: Variant) -> String:
 	for key in ["file","frames","frame_size","mode"]:
 		if not anim.has(key): return "champ obligatoire absent : %s." % key
 	for key in anim:
-		if key not in ["file","frames","frame_size","mode","loop","stride","fps","duration","columns"]: return "champ inconnu : %s." % str(key)
+		if key not in ["file","frames","frame_size","mode","loop","stride","fps","duration","columns","phases"]: return "champ inconnu : %s." % str(key)
 	if not anim.file is String or anim.file == "" or not anim.file.ends_with(".png") or "/" in anim.file or "\\" in anim.file or anim.file.begins_with("."): return "fichier invalide (un nom de PNG du dossier de l'unité)."
 	var limit: int = MAX_GRID_FRAMES if anim.has("columns") else MAX_FRAMES
 	if not _is_whole(anim.frames) or int(anim.frames) < 1 or int(anim.frames) > limit: return "nombre d'images invalide (1 à %d)." % limit
@@ -118,6 +127,8 @@ static func _animation_error(anim: Variant) -> String:
 	if not size is Array or size.size() != 2 or not _is_whole(size[0]) or not _is_whole(size[1]) or int(size[0]) < 1 or int(size[1]) < 1 or int(size[0]) > MAX_FRAME_SIDE or int(size[1]) > MAX_FRAME_SIDE: return "taille d'image invalide."
 	if anim.mode not in MODES: return "mode invalide."
 	if anim.has("loop") and not anim.loop is bool: return "indicateur de boucle invalide."
+	if anim.has("phases"):
+		if not anim.phases is Array or anim.phases.is_empty() or not anim.phases.all(func(span): return _point(span) and span[0] >= 0 and span[0] < span[1] and span[1] <= 1): return "phases : intervalles [début, fin] entre 0 et 1 attendus."
 	var loops: bool = anim.get("loop",anim.mode not in ["event","progress"])
 	if anim.mode in ["event","progress"] and loops: return "une animation événementielle ou de progression ne boucle pas."
 	if anim.mode not in ["event","progress"] and not loops: return "une animation en distance ou en temps boucle."
@@ -224,13 +235,23 @@ static func enemy_state(spec: Dictionary, info: Dictionary) -> String:
 
 ## Animation de mort à jouer pour un ennemi éliminé en se déplaçant dans `direction` (à l'écran), ou "" : l'unité à quatre vues n'a que les planches
 ## dessinées pour certaines diagonales (death_se…) ; les autres diagonales retombent sur le fondu de la pose courante, qui conserve l'orientation et l'équipement.
-static func death_state(spec: Dictionary, direction: Vector2) -> String:
+## `walk_phase` : phase du pas à l'instant de la mort ; un autre début de chute (DEATH_STARTS) est joué s'il couvre cette phase.
+static func death_state(spec: Dictionary, direction: Vector2, walk_phase: float = -1.0) -> String:
 	if spec.is_empty(): return ""
 	if is_four_view(spec):
 		if absf(direction.x) <= 0.000001 or absf(direction.y) <= 0.000001: return ""
 		var variant: String = "death_" + ("n" if direction.y < 0.0 else "s") + ("e" if direction.x > 0.0 else "w")
-		return variant if spec.animations.has(variant) else ""
+		if not spec.animations.has(variant): return ""
+		for suffix in ["_b","_c"]:
+			if not spec.animations.has(variant+suffix): continue
+			for span in spec.animations[variant+suffix].phases:
+				if walk_phase >= float(span[0]) and walk_phase < float(span[1]): return variant+suffix
+		return variant
 	return "death" if spec.animations.has("death") else ""
+
+## Planche à dessiner à cet âge : un début de chute passe la main à la chute principale quand il est fini.
+static func death_sheet(spec: Dictionary, state: String, age: float) -> String:
+	return state.left(-2) if state in DEATH_STARTS and age >= float(spec.animations[state].duration) else state
 
 ## Vrai pour une unité à quatre vues diagonales dessinées (équipement asymétrique) : aucun miroir horizontal n'est appliqué.
 static func is_four_view(spec: Dictionary) -> bool:

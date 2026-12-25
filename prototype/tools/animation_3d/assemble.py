@@ -75,9 +75,9 @@ def marche(unite, vue):
 
 
 @lru_cache(None)
-def chutes(unite, vue):
+def chutes(unite, vue, sortie):
     import geste
-    return geste.Chute(unite, vue)
+    return geste.Chute(unite, vue, sortie)
 
 
 def genou(unite, vue, pose, ji, part, jambe=None):
@@ -143,7 +143,7 @@ def une(a):
             by = np.median(jy[np.abs(jx - bx) <= 3])
             cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
         if chute:  # corps incliné : la hanche ne dépasse pas du côté du tronc, dans l'axe du corps
-            G = chutes(unite, dossier.name)
+            G = chutes(unite, dossier.name, dossier.parent.name)
             _, P, an, _ = G.tronc(int(num))
             cache = (XX - P[0]) * np.sin(an) - (YY - P[1]) * np.cos(an) > -.25 * jambes.PX
             cache &= ~genou(unite, c.base(dossier.name), int(num), ji, .5, G.jambe)  # le genou levé reste entier

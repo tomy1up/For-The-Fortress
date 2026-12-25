@@ -40,6 +40,25 @@ func run_checks() -> void:
 		var toward: Vector2 = views[view_name]
 		var state: String = Library.death_state(warrior,toward)
 		check(state == "death_"+view_name and is_equal_approx(float(warrior.animations[state].duration),0.8) and Library.texture_for("enemy.horde.warrior",warrior.animations[state]) != null,"Guerrier orc, vue %s : chute de 0,8 s" % view_name)
+		# Trois débuts selon la pose du pas : jambes croisées (chute principale) ou écartées (b et c), chacun assez court pour rejoindre la chute principale.
+		var used: Dictionary = {}
+		for pose in range(48): used[Library.death_state(warrior,toward,(pose+0.5)/48.0)] = true
+		check(used.size() == 3 and used.has(state) and used.has(state+"_b") and used.has(state+"_c"),"Guerrier orc, vue %s : les trois débuts servent" % view_name)
+		for suffix in ["_b","_c"]:
+			var start: Dictionary = warrior.animations[state+suffix]
+			check(Library.death_sheet(warrior,state+suffix,float(start.duration)-0.001) == state+suffix and Library.death_sheet(warrior,state+suffix,float(start.duration)) == state and Library.texture_for("enemy.horde.warrior",start) != null,"Guerrier orc, vue %s%s : passe la main à la chute principale" % [view_name,suffix])
+			check(Library.frame_index(warrior.animations[state],Library.phase(warrior.animations[state],0.0,0.0,float(start.duration)+0.001)) == int(start.frames),"Guerrier orc, vue %s%s : aucune image sautée au raccord" % [view_name,suffix])
+	var broken: Dictionary = warrior.duplicate(true)
+	broken.animations.death_se_b.erase("phases")
+	check(Library.validation_error(broken).contains("phases"),"Début de chute sans phases : refusé")
+	broken = warrior.duplicate(true);broken.animations.death_se_b.phases = [[0.6,0.2]]
+	check(Library.validation_error(broken).contains("phases"),"Phases à l'envers : refusées")
+	broken = warrior.duplicate(true);broken.animations.death_se_b.duration = 0.2
+	check(Library.validation_error(broken).contains("cadence"),"Début de chute à une autre cadence : refusé")
+	broken = warrior.duplicate(true);broken.animations.erase("death_se")
+	check(Library.validation_error(broken).contains("obligatoire"),"Début de chute sans la chute : refusé")
+	# L'ombre reste sous le corps pendant la chute, puis s'efface avec lui, sans anneau d'inspection.
+	check(View.fall_shadow(0.0,0.8) == 0.99 and View.fall_shadow(0.6,0.8) == 0.99 and View.fall_shadow(0.72,0.8) < 0.6 and View.fall_shadow(0.8,0.8) == 0.0,"Ombre de la chute : présente jusqu'à 0,64 s, effacée à 0,8 s")
 	for other in ["enemy.horde.guard","enemy.horde.scout","enemy.alliance.infantry","enemy.alliance.guard"]:
 		check(Library.death_state(Library.spec_for(other),Vector2(1,1)) == "","%s : fondu conservé" % other)
 	Library.register_for_test("exemple.mort",spec)

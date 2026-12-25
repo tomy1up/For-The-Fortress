@@ -68,6 +68,8 @@ Toutes sont pilotées par le jeu depuis la v0.175.
 | `hurt` | Ennemis | Après une perte de PV, pendant sa durée | `event` |
 | `spawn` | Ennemis | À l'apparition à l'entrée, pendant sa durée | `event` |
 | `death` | Ennemis | À l'élimination : jouée une fois à l'endroit de la mort, dans le sens du chemin (remplace les particules génériques) | `event` |
+| `death_se`, `death_sw`, `death_ne`, `death_nw` | Ennemis à quatre vues (`directions: four`) | À l'élimination, dans la diagonale du trajet. Une diagonale sans planche garde le fondu de la pose courante. L'ombre reste au sol, puis s'efface dans le dernier cinquième | `event` |
+| `death_se_b`, `death_se_c` (de même pour les trois autres vues) | Ennemis à quatre vues | Autre début de la même chute, à partir d'une autre pose du pas. `phases` donne les phases du pas concernées, en intervalles entre 0 et 1 : `[[0.4, 0.6]]`. À la fin de sa durée, `death_se` prend la suite au même âge : même cadence obligatoire, durée plus courte (validé) | `event` |
 | `idle` | Défenseurs | Au repos | `time` conseillé |
 | `attack` | Défenseurs | Tir en cours ; côté de tir par miroir | `event` jusqu'au bout de sa durée, ou `time` pendant l'impulsion de tir (0,26 s) |
 | `disabled` | Défenseurs | Désactivés par l'affixe Éruptions, depuis le début de la désactivation | `event` (5 s aujourd'hui) ou `time` |

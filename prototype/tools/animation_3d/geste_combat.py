@@ -1,5 +1,5 @@
 """Le même combat avec le fondu actuel, la chute courte et la chute complète. python geste_combat.py UNITE SORTIE DOSSIER [VERSIONS à refaire]
-Éliminations imposées aux mêmes instants (--capture-kills), sur le bureau caché. Scènes réglées pour un attaquant de la Horde courant.
+Éliminations imposées aux mêmes instants (--capture-kills) et mêmes tirages (--capture-seed), sur le bureau caché. Scènes réglées pour un attaquant de la Horde courant.
 Pose chaque version dans la copie de travail, puis la retire. Images : DOSSIER/combat ; vidéos : DOSSIER/combat_x1.5.webm et combat_x2.webm."""
 import subprocess
 import sys
@@ -26,7 +26,7 @@ def capture(dossier, camp, vit, lot, temps):
         f.unlink()
     vague, _, _, morts = SCENES[camp][:4]
     p = subprocess.run([sys.executable, str(c.DEPOT / "prototype/tests/hidden_desktop.py"), str(c.GODOT), "--path", str(c.DEPOT / "prototype"), "--screen", "1", "--resolution", "2560x1600", "--",
-                        f"--capture={o / 'w.png'}", "--capture-state=campaign_menu", "--capture-faction=alliance", f"--capture-campaign={camp}", "--capture-mountain-defence", f"--capture-kills={morts}",
+                        f"--capture={o / 'w.png'}", "--capture-state=campaign_menu", "--capture-faction=alliance", f"--capture-campaign={camp}", "--capture-seed=1", "--capture-mountain-defence", f"--capture-kills={morts}",
                         "--capture-timeline=" + ",".join((f"{vague}:" if vague else "") + f"{t:.4f}" for t in temps)], capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=0x08000000)
     n = len(list(o.glob("w_*t*.png")))
     if n != len(temps) or "SCRIPT ERROR" in p.stdout + p.stderr:

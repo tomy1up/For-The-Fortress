@@ -75,6 +75,42 @@
       "mode": "event",
       "duration": 0.8
     },
+    "death_se_b": {
+      "file": "death_se_b.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.375,
+          0.6875
+        ]
+      ]
+    },
+    "death_se_c": {
+      "file": "death_se_c.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.0,
+          0.1875
+        ],
+        [
+          0.875,
+          1.0
+        ]
+      ]
+    },
     "death_sw": {
       "file": "death_sw.png",
       "frames": 48,
@@ -84,6 +120,42 @@
       ],
       "mode": "event",
       "duration": 0.8
+    },
+    "death_sw_b": {
+      "file": "death_sw_b.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.375,
+          0.7083
+        ]
+      ]
+    },
+    "death_sw_c": {
+      "file": "death_sw_c.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.0,
+          0.1875
+        ],
+        [
+          0.8958,
+          1.0
+        ]
+      ]
     },
     "death_ne": {
       "file": "death_ne.png",
@@ -95,6 +167,42 @@
       "mode": "event",
       "duration": 0.8
     },
+    "death_ne_b": {
+      "file": "death_ne_b.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.375,
+          0.6875
+        ]
+      ]
+    },
+    "death_ne_c": {
+      "file": "death_ne_c.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.0,
+          0.1875
+        ],
+        [
+          0.875,
+          1.0
+        ]
+      ]
+    },
     "death_nw": {
       "file": "death_nw.png",
       "frames": 48,
@@ -104,6 +212,42 @@
       ],
       "mode": "event",
       "duration": 0.8
+    },
+    "death_nw_b": {
+      "file": "death_nw_b.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.375,
+          0.6875
+        ]
+      ]
+    },
+    "death_nw_c": {
+      "file": "death_nw_c.png",
+      "frames": 24,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.4,
+      "phases": [
+        [
+          0.0,
+          0.1875
+        ],
+        [
+          0.875,
+          1.0
+        ]
+      ]
     }
   }
 }

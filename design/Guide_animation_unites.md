@@ -388,7 +388,7 @@ Seulement avec l'accord du porteur. Fait pour la première fois sur le Capitaine
 
 ### Chute (Guerrier orc, décision du porteur du 25 décembre 2026)
 
-Premier geste autre que la marche. Après comparaison en vidéo du fondu actuel (0,15 s), de la chute courte (0,25 s) et de la chute complète (0,8 s), le porteur a retenu la **chute complète pour le Guerrier orc**, telle que montrée. Il s'était d'abord inquiété des corps qui restent à l'écran quand il y a beaucoup d'unités, puis a jugé que « ça passe » en revoyant les vidéos. Pour les autres ennemis courants, la décision du 15 novembre 2026 (signal bref de 0,15 s) reste en vigueur : ne pas étendre la chute à une autre unité sans son accord.
+Premier geste autre que la marche. Après comparaison en vidéo du fondu actuel (0,15 s), de la chute courte (0,25 s) et de la chute complète (0,8 s), le porteur a retenu la **chute complète pour le Guerrier orc**, telle que montrée. Il s'était d'abord inquiété des corps qui restent à l'écran quand il y a beaucoup d'unités, puis a jugé que « ça passe » en revoyant les vidéos. Il a ensuite adopté l'ombre et les trois débuts de chute (« Oui, on la garde »). Pour les autres ennemis courants, la décision du 15 novembre 2026 (signal bref de 0,15 s) reste en vigueur : ne pas étendre la chute à une autre unité sans son accord.
 
 1. `python geste.py ID chute` : 48 images par vue, à partir de la pose de marche 13. Pour régler : `python geste.py ID chute 13,21,27,36 sw,ne`, puis `python voir.py ID chute 13,21,27,36 sw,ne ESSAI.png`.
 2. `python geste_planches.py ID chute` : planches `death_VUE.png`, en version complète (0,8 s) et courte (0,25 s), disparition comprise.
@@ -402,7 +402,10 @@ Premier geste autre que la marche. Après comparaison en vidéo du fondu actuel 
 - **Genou levé quand le corps bascule** : la cuisse ne se cache que du côté du tronc, dans l'axe du corps, et le genou reste toujours entier. Au premier essai, il était coupé en biais dans les vues de face.
 - **Coude** : plier l'avant-bras de plus de 20° dans le sens contraire de la peinture fait ressortir la pointe du coude (vue sud-est). Lever le bras depuis l'épaule plutôt que depuis le coude.
 - **Film en combat** : `python geste_combat.py ID chute DOSSIER`. Vérifier que les ennemis meurent vraiment : dans un premier film, ils disparaissaient en atteignant la forteresse et aucune chute ne se jouait. L'option de capture `--capture-kills` impose les éliminations à des instants choisis.
-- La chute part toujours de la même pose : un ennemi tué à un autre moment du pas change de jambes d'un coup.
+- **Départ de la chute** : partie d'une seule pose, la chute change les jambes d'un coup quand l'ennemi meurt à un autre moment du pas. Rendre deux autres départs, `python geste.py ID chute_24` puis `chute_48` : ils rejoignent la chute principale à l'image 25, au pixel près. `geste_planches.py` choisit pour chaque pose du pas le départ le plus proche à l'œil (`phases`, voir [Format_animations.md](Format_animations.md)). Guerrier orc : écart moyen divisé par 2,5, pour 5,5 Mo.
+- **Choisir les départs en mesurant, pas par symétrie** : l'autre jambe, un demi-pas plus loin (pose 37), ne change presque rien, car les deux poses ont les jambes croisées. Il faut croisées (13) et écartées (24 et 48).
+- **Ombre** : le jeu la garde sous le corps pendant la chute et l'efface avec lui (`fall_shadow`). Elle disparaissait d'un coup au premier essai.
+- **Comparer deux films de combat** : fixer les tirages avec `--capture-seed`, sinon les PV des survivants changent d'un lancement à l'autre.
 
 ### Étape 11 : consolider
 

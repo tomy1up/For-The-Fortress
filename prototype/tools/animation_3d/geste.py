@@ -3,8 +3,10 @@ python geste.py UNITE SORTIE [IMAGES|tout] [VUES]   ex. : python geste.py enemy.
 
 Vu de face, le personnage tombe en arrière ; vu de dos, il tombe en avant : la peinture montre alors toujours le côté du corps que l'œil verrait.
 Le squelette des jambes est posé en 3D ; le tronc, la tête, les bras et l'arme suivent par rotation autour de leurs articulations.
+Autre départ : SORTIE_24 part de la pose de marche 24 et rejoint la chute de SORTIE à l'image RACCORD. Rendre les images 1 à RACCORD - 1.
 Blender importe aussi ce fichier (numpy seul)."""
 import math
+import re
 import subprocess
 import sys
 import tempfile
@@ -16,6 +18,7 @@ import jambes
 
 IMAGES, CADENCE = 48, 60
 DEPART = 13  # pose de marche de départ, dans le jeu ; les vues retournées partent de la même
+RACCORD = 25  # image à partir de laquelle un autre départ est identique à la chute principale
 
 
 def courbe(cles, t):
@@ -73,18 +76,23 @@ CHUTES = {
 }
 
 
-def depart(vue):
-    return (DEPART - 1 + c.POSES // 2) % c.POSES + 1 if vue in c.BASE else DEPART
+def pose(sortie):
+    m = re.search(r"_(\d\d)$", sortie)
+    return int(m[1]) if m else DEPART
+
+
+def depart(vue, p=DEPART):
+    return (p - 1 + c.POSES // 2) % c.POSES + 1 if vue in c.BASE else p
 
 
 class Chute:
-    def __init__(s, unite, vue):
+    def __init__(s, unite, vue, sortie=""):
         cfg = c.charge(unite)
         s.b = c.base(vue)
         s.M = jambes.Marche(cfg, unite, s.b)
         s.C = c.fusion(c.fusion(c.fusion(CHUTES[s.b], CHUTES[vue]), cfg.get("chute", {}).get(s.b, {})), cfg.get("chute", {}).get(vue, {}))
-        s.J0 = {k: s.M.jambe(k, depart(vue)) for k in "RL"}
-        s.H0 = (s.J0["R"]["H"] + s.J0["L"]["H"]) / 2
+        s.p0 = depart(vue, pose(sortie))
+        s.J0 = [{k: s.M.jambe(k, p) for k in "RL"} for p in (s.p0, depart(vue))]
         s.sol = lambda f, y: s.M.kF * f + s.M.kS * y  # pente du plateau
 
     def t(s, i):
@@ -93,9 +101,22 @@ class Chute:
     def v(s, nom, i):
         return float(courbe(s.C[nom], s.t(i)))
 
+    def part(s, i):
+        """0 à la première image d'un autre départ, 1 quand il a rejoint la chute principale."""
+        t = min((i - 1) / (RACCORD - 1), 1)
+        return t * t * (3 - 2 * t)
+
+    def j0(s, k, i):
+        a, b = s.J0[0][k], s.J0[1][k]
+        return {n: a[n] + (b[n] - a[n]) * s.part(i) for n in ("H", "K", "A", "av", "th", "pli")} if s.J0[0] is not s.J0[1] else a
+
+    def H0(s, i):
+        return (s.j0("R", i)["H"] + s.j0("L", i)["H"]) / 2
+
     def bassin(s, i):
-        P = s.H0 + [s.v("avance", i), 0, s.v("haut", i)]
-        P[2] += s.sol(P[0] - s.H0[0], 0)
+        H0 = s.H0(i)
+        P = H0 + [s.v("avance", i), 0, s.v("haut", i)]
+        P[2] += s.sol(P[0] - H0[0], 0)
         return P
 
     def tronc(s, i):
@@ -104,18 +125,18 @@ class Chute:
         d = np.array([math.sin(a), 0, math.cos(a) + s.M.kF * math.sin(a)])
         p, q = [np.array([x @ s.M.r, -(x @ s.M.u)]) for x in (np.array([0, 0, 1.]), d)]
         an = math.atan2(q[1], q[0]) - math.atan2(p[1], p[0])
-        return s.M.ecran(s.H0), s.M.ecran(s.bassin(i)), (an + math.pi) % (2 * math.pi) - math.pi, np.linalg.norm(q) / np.linalg.norm(p)
+        return s.M.ecran(s.H0(i)), s.M.ecran(s.bassin(i)), (an + math.pi) % (2 * math.pi) - math.pi, np.linalg.norm(q) / np.linalg.norm(p)
 
     def jambe(s, k, i):
-        j, q = s.J0[k], s.M.q
         if i <= 1:
-            return j
+            return s.J0[0][k]
+        j, q = s.j0(k, i), s.M.q
         f, y, u, th = s.C["pied"][k]
         w = s.v("trajet", i)
         A0 = j["A"] - [0, 0, s.sol(*j["A"][:2])]
         A = A0 + (np.array([f, y, u]) - A0) * w + [0, 0, s.v("leve", i)]
         A[2] += s.sol(*A[:2])
-        H = j["H"] + s.bassin(i) - s.H0
+        H = j["H"] + s.bassin(i) - s.H0(i)
         L1, L2 = q["cuisse"], q["tibia"]
         e = A - H
         d = np.linalg.norm(e)
@@ -152,8 +173,8 @@ class Chute:
             X = XY["jupe"]
             t = np.clip((X[:, 1] - X[:, 1].min()) / np.ptp(X[:, 1]), 0, 1)
             dirs = []
-            for q in (1, i):
-                v = sum(s.M.ecran(s.jambe(z, q)["K"]) - s.M.ecran(s.jambe(z, q)["H"]) for z in "RL")
+            for J in ([s.j0(z, i) for z in "RL"], [s.jambe(z, i) for z in "RL"]):
+                v = sum(s.M.ecran(j["K"]) - s.M.ecran(j["H"]) for j in J)
                 dirs.append(math.atan2(v[1], v[0]))
             de = (dirs[1] - dirs[0] - an + math.pi) % (2 * math.pi) - math.pi
             de = np.clip(de, -1.1, 1.1) * .45 * t * t * (3 - 2 * t)
@@ -183,7 +204,7 @@ class Chute:
 def une(a):
     unite, vue, sortie, i = a
     cfg = c.charge(unite)
-    C = Chute(unite, vue)
+    C = Chute(unite, vue, sortie)
     im, ide = jambes.rendu(C.M, [C.jambe("L", i), C.jambe("R", i)], cfg["matieres"], np.load(c.dossier(unite, c.base(vue)) / "palette.npz"))
     np.savez_compressed(c.dossier(unite, sortie, vue) / f"jambes_{i:02d}.npz", im=im, id=ide)
 
@@ -191,7 +212,7 @@ def une(a):
 if __name__ == "__main__":
     from multiprocessing import Pool
     unite, sortie = sys.argv[1:3]
-    images = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "tout" else ",".join(map(str, range(1, IMAGES + 1)))
+    images = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != "tout" else ",".join(map(str, range(1, IMAGES + 1 if pose(sortie) == DEPART else RACCORD)))
     vues = sys.argv[4].split(",") if len(sys.argv) > 4 else c.VUES
     if sortie in ("marche", "genou", "fixe"):
         raise SystemExit("choisir un autre nom de sortie : ce dossier est celui de la marche")
