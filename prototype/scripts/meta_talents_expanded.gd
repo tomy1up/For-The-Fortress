@@ -10,16 +10,19 @@ const THRESHOLDS: Array[int] = [0,5,10,15,20,25,30]
 const EXCLUSIONS: Array = [[3,4],[15,16,17],[18,19,20]]
 ## Rééquilibrage des arbres, réglages de prototype : facteurs appliqués aux dégâts, rebonds, malédictions et portée,
 ## indexés [faction][arbre] = [début, fin] ; « début » concerne les talents EARLY_LOCALS (lignes 0 à 2), « fin » tous les
-## autres. Les PV de forteresse ne sont pas modifiés. Trois jeux de règles pour rejouer chaque rapport avec les valeurs de sa
+## autres. Les PV de forteresse ne sont pas modifiés. Quatre jeux de règles pour rejouer chaque rapport avec les valeurs de sa
 ## version (voir Model.talent_rules et Replay.talent_rules_for) :
 ##  - RULES_HISTORICAL : valeurs d'origine, rapports antérieurs à la v0.168 ;
 ##  - RULES_V168 : arbres de l'Alliance et de la Horde équilibrés entre eux, rapports de la v0.168 ;
-##  - RULES_CURRENT : valeurs en vigueur depuis la v0.169, talents de l'Alliance alignés sur ceux de la Horde.
+##  - RULES_V169 : talents de l'Alliance alignés sur ceux de la Horde, rapports de la v0.169 à la v0.343 ;
+##  - RULES_CURRENT : valeurs en vigueur depuis la v0.344, arbre du chaman renforcé (décision du porteur, 25 décembre 2026 ; `design/Arbres_Horde_campagne_v0343.md`).
 const RULES_HISTORICAL: int = 0
 const RULES_V168: int = 1
-const RULES_CURRENT: int = 2
+const RULES_V169: int = 2
+const RULES_CURRENT: int = 3
 const TREE_SCALE_V168: Array = [[[3.800,1.200],[1.000,1.000],[2.000,2.150]],[[1.000,1.000],[1.150,1.000],[1.000,1.400]]]
-const TREE_SCALE: Array = [[[2.400,0.380],[0.580,0.520],[1.100,1.050]],[[1.000,1.000],[1.150,1.000],[1.000,1.400]]]
+const TREE_SCALE_V169: Array = [[[2.400,0.380],[0.580,0.520],[1.100,1.050]],[[1.000,1.000],[1.150,1.000],[1.000,1.400]]]
+const TREE_SCALE: Array = [[[2.400,0.380],[0.580,0.520],[1.100,1.050]],[[1.000,1.000],[2.000,1.200],[1.000,1.400]]]
 const EARLY_LOCALS: Array[int] = [0,1,2,3,4,5,6,7,8]
 const SCALED_COMPONENTS: Array[String] = ["direct","secondary","curse","range"]
 const UNIT_NAMES: Array[String] = ["Archer elfe","Arbalétrier nain","Mage humain","Lanceur de haches","Sapeur gobelin","Chaman orc"]
@@ -1163,7 +1166,7 @@ static func allocation_error(ranks: Array, index: int, points: int) -> String:
 
 static func tree_scale(faction: int, tree: int, local: int, rules: int = RULES_CURRENT) -> float:
 	if rules == RULES_HISTORICAL: return 1.0
-	var table: Array = TREE_SCALE if rules >= RULES_CURRENT else TREE_SCALE_V168
+	var table: Array = TREE_SCALE if rules >= RULES_CURRENT else TREE_SCALE_V169 if rules == RULES_V169 else TREE_SCALE_V168
 	return float(table[faction][tree][0 if local in EARLY_LOCALS else 1])
 
 static func effect_for(faction: int, index: int, rules: int = RULES_CURRENT) -> Dictionary:
