@@ -2,9 +2,9 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 25 décembre 2026 — Claude Code (v0.343 préparée)
+## État au 25 décembre 2026 — Claude Code (v0.343 publiée)
 
-**v0.343 préparée** à la demande du porteur, depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/sauvegarde-fiable`) ; ZIP contrôlé dans son `dist/v0343-validation/`. Publication (main, tag, release) à son accord : `gh release list` fait foi. Dernière version avant elle : v0.342. Le dossier principal doit intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
+**v0.343 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/sauvegarde-fiable`). Le dossier principal doit intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
 
 **Contenu** : sauvegarde fiabilisée. Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit sur un profil d'essai). Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; GDD 1.85 (MAJ-203, section 54). Le script du docx réécrit désormais aussi la section 54 et accepte `GDD_DEPOT` pour viser une autre copie.
 
