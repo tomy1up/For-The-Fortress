@@ -37,7 +37,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Questions ouvertes pour le porteur**, à confirmer en jeu
 - Éruptions : 4 s toutes les 12 s, 3 s d'avertissement.
-- Courbe du chapitre 7 : le Pont d'Obsidienne (66) était la carte la plus dure des deux factions, d'autres presque toujours gagnées. Mesure de novembre, à refaire avant de décider.
+- Chapitre 7 remesuré le 25 décembre 2026 (v0.343, 30 tirages, `design/Remesure_chapitre7_v0343.md`) : dans la cible (56 % Alliance, 61 % Horde), le Pont d'Obsidienne (66) n'est plus un pic de difficulté. Proposé : clore la question. Facultatif, côté Horde seulement : la 64 est trop facile (80 %) et la 68 la plus dure (41 %).
+- Arbre du chaman (Voie des maléfices) : il ne gagne presque jamais au chapitre 7, même acheté à l'ouverture, et sans doute dès le chapitre 4 (étude v0.236, indicative). Proposé : mesurer les trois arbres de la Horde sur toute la campagne avant tout réglage.
 - Arbres du mage et du chaman : ils supposent d'acheter cette unité (100 or) à l'ouverture.
 - Talents des deux factions aux chapitres 4 à 7 ; chapitres 1 à 3 non remesurés avec les talents abaissés de l'Alliance.
 
