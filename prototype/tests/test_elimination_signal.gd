@@ -31,7 +31,17 @@ func run_checks() -> void:
 	check(Library.death_state(spec,Vector2(1,1)) == "death_se","Direction sud-est : planche dessinée")
 	for direction in [Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1),Vector2(1,0),Vector2.ZERO]:
 		check(Library.death_state(spec,direction) == "","Autre direction (%s) : fondu de la pose courante" % direction)
-	check(Library.death_state({},Vector2(1,1)) == "" and Library.death_state(Library.spec_for("enemy.horde.warrior"),Vector2(1,1)) == Library.death_state(Library.spec_for("enemy.horde.warrior"),Vector2(-1,-1)),"Ennemi sans planche de mort : repli ; ennemi sans quatre vues : même choix partout")
+	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
+	check(Library.death_state({},Vector2(1,1)) == "" and not bear.is_empty() and not Library.is_four_view(bear) and Library.death_state(bear,Vector2(1,1)) == Library.death_state(bear,Vector2(-1,-1)),"Ennemi sans planche de mort : repli ; ennemi sans quatre vues : même choix partout")
+	# Guerrier orc : chute dessinée de 0,8 s dans les quatre diagonales (décision du porteur, 25 décembre 2026). Les autres ennemis à quatre vues gardent le fondu.
+	var warrior: Dictionary = Library.spec_for("enemy.horde.warrior")
+	var views: Dictionary = {"se":Vector2(1,1),"sw":Vector2(-1,1),"ne":Vector2(1,-1),"nw":Vector2(-1,-1)}
+	for view_name in views:
+		var toward: Vector2 = views[view_name]
+		var state: String = Library.death_state(warrior,toward)
+		check(state == "death_"+view_name and is_equal_approx(float(warrior.animations[state].duration),0.8) and Library.texture_for("enemy.horde.warrior",warrior.animations[state]) != null,"Guerrier orc, vue %s : chute de 0,8 s" % view_name)
+	for other in ["enemy.horde.guard","enemy.horde.scout","enemy.alliance.infantry","enemy.alliance.guard"]:
+		check(Library.death_state(Library.spec_for(other),Vector2(1,1)) == "","%s : fondu conservé" % other)
 	Library.register_for_test("exemple.mort",spec)
 	check(Library.death_window() >= 0.25,"La fenêtre de mort couvre la planche de 0,25 s")
 	# Dessin complet : élites et ennemis ordinaires éliminés à différents âges, sans erreur ni modification du combat.

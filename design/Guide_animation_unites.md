@@ -386,14 +386,14 @@ Seulement avec l'accord du porteur. Fait pour la première fois sur le Capitaine
 4. Régression complète (10 à 20 minutes selon ce qui tourne sur le PC), export et publication selon `.claude/skills/publier-version/SKILL.md`.
    Ne modifier **aucun** script, test, asset ni le GDD pendant la régression : elle refuse alors de conclure et il faut tout relancer. Les autres documents ne la gênent pas.
 
-### Chute (essai du 25 décembre 2026, réglages de prototype à confirmer)
+### Chute (Guerrier orc, décision du porteur du 25 décembre 2026)
 
-Premier geste autre que la marche, essayé sur le Guerrier orc. **Pas installé dans le jeu** : la décision du 15 novembre 2026 (signal bref de 0,15 s pour un ennemi courant, chute réservée à un boss) reste en vigueur tant que le porteur ne l'a pas changée.
+Premier geste autre que la marche. Après comparaison en vidéo du fondu actuel (0,15 s), de la chute courte (0,25 s) et de la chute complète (0,8 s), le porteur a retenu la **chute complète pour le Guerrier orc**, telle que montrée. Il s'était d'abord inquiété des corps qui restent à l'écran quand il y a beaucoup d'unités, puis a jugé que « ça passe » en revoyant les vidéos. Pour les autres ennemis courants, la décision du 15 novembre 2026 (signal bref de 0,15 s) reste en vigueur : ne pas étendre la chute à une autre unité sans son accord.
 
 1. `python geste.py ID chute` : 48 images par vue, à partir de la pose de marche 13. Pour régler : `python geste.py ID chute 13,21,27,36 sw,ne`, puis `python voir.py ID chute 13,21,27,36 sw,ne ESSAI.png`.
 2. `python geste_planches.py ID chute` : planches `death_VUE.png`, en version complète (0,8 s) et courte (0,25 s), disparition comprise.
 3. `python geste_video.py ID chute FICHIER.webm 1,1.5` : fondu, courte et complète côte à côte.
-4. `python geste_installer.py ID chute complete|courte|retirer` : pose ou retire les planches dans la copie de travail. Le jeu les joue sans changement de code (`death_state`, `_draw_sheet_death`).
+4. `python geste_installer.py ID chute complete|courte|retirer` : pose ou retire les planches dans la copie de travail. Le jeu les joue sans changement de code (`death_state`, `_draw_sheet_death`). `geste_combat.py` finit par `retirer` : réinstaller ensuite la version retenue. `test_elimination_signal.gd` contrôle les unités qui ont une chute.
 
 - **Vu de face, le personnage tombe en arrière ; vu de dos, en avant.** On voit alors toujours le côté du corps qui est peint : aucune peinture à commander.
 - Le squelette des jambes est posé en 3D. Le tronc, la tête, les bras et l'arme tournent autour de leurs articulations, sans être redessinés. Les clés (seconde, valeur) sont dans `CHUTES`, `geste.py` ; `chute` dans `unite.json` les remplace pour une unité.

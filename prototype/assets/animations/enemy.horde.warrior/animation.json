@@ -64,6 +64,46 @@
       ],
       "mode": "distance",
       "stride": 17.466
+    },
+    "death_se": {
+      "file": "death_se.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.8
+    },
+    "death_sw": {
+      "file": "death_sw.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.8
+    },
+    "death_ne": {
+      "file": "death_ne.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.8
+    },
+    "death_nw": {
+      "file": "death_nw.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "event",
+      "duration": 0.8
     }
   }
 }
