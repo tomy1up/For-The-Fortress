@@ -75,6 +75,19 @@ def une(a):
     num = f.stem[-2:]
     im = c.lire(f).astype(np.float32)
     ide = c.lire(dossier / f"id_{num}.png")
+    J = None if fixe else dict(np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz"))  # mêmes jambes dans les deux vues d'une paire
+    # seule la fenêtre du personnage est calculée, avec une marge pour le trait, l'ombre et le recentrage
+    y, x = np.nonzero((im[..., 3] > 0) | (ide[..., 3] > 0) | (False if fixe else J["id"] > 0))
+    marge = 72 + abs(cfg["vues"][dossier.name].get("decale", 0))
+    fen = np.s_[max(y.min() - marge, 0):y.max() + marge, max(x.min() - marge, 0):x.max() + marge]
+    im, ide, J = im[fen], ide[fen], J and {k: v[fen] for k, v in J.items()}
+
+    def ecrit(image):
+        tout = np.zeros((c.RES, c.RES, 4), image.dtype)
+        tout[..., :3] = ENCRE
+        tout[fen] = image
+        c.ecrire(dossier / f"image_{num}.png", tout)
+
     m = ide[..., 3] > 127
     d = np.where(m, np.round(ide[..., 0] / 15.).astype(int), 0)
     dx = cfg["vues"][dossier.name].get("decale", 0)
@@ -85,7 +98,6 @@ def une(a):
         fond = trait_peint(im.copy(), d.copy(), cfg["vues"][dossier.name]["couches"], trait, None)
         im[cape, 3], d[cape], m = 0, 0, m & ~cape
     if not fixe:  # jambes derrière tout le reste ; ombre portée de la jupe, ou du bas du buste s'il n'y a pas de jupe
-        J = np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
         ji, jc = J["id"].astype(int), J["im"].astype(np.float32)
         tissu = d == c.NOMS.index("jupe") + 1
         if not tissu.any():
@@ -104,6 +116,8 @@ def une(a):
             by = np.median(jy[np.abs(jx - bx) <= 3])
             coin = ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
             cache |= coin & J["haut"] if "haut" in J else coin  # une course lève le genou et la botte jusque-là : seul le haut de la cuisse est coupé
+        if "haut" in J:  # pas d'encoche entre le coin du tissu et le genou levé
+            cache &= ~(c.morpho(((ji > 0) & ~cache) | tissu, "close", 31) & J["haut"] & (YY > jy.min()))
         ji[cache] = 0
         if trait.get("peint"):
             haut_im, haut_d, im, d, m = im.copy(), d.copy(), np.dstack([jc, 255. * (ji > 0)]), np.where(ji > 0, 20 + ji, 0), ji > 0
@@ -111,7 +125,7 @@ def une(a):
         im[z, :3], im[z, 3], d[z] = jc[z], 255, 20 + ji[z]
         m = m | z
     if trait.get("peint") and fixe:
-        c.ecrire(dossier / f"image_{num}.png", trait_peint(im, d, cfg["vues"][dossier.name]["couches"], trait, None))
+        ecrit(trait_peint(im, d, cfg["vues"][dossier.name]["couches"], trait, None))
         return
     for p in ("bras.L", "bras.R", "avant.L", "avant.R", "main.L", "main.R", "buste"):  # éclats plus fins que le trait
         q = d == c.NOMS.index(p) + 1
@@ -150,7 +164,7 @@ def une(a):
         a, b = out[..., 3:] / 255, fond[..., 3:] / 255
         o = a + b * (1 - a)
         out = np.dstack([np.where(o > 0, (out[..., :3] * a + fond[..., :3] * b * (1 - a)) / np.maximum(o, 1e-3), ENCRE), o * 255])
-    c.ecrire(dossier / f"image_{num}.png", out)
+    ecrit(out)
 
 
 if __name__ == "__main__":

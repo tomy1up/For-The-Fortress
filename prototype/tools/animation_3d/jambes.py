@@ -102,7 +102,7 @@ class Marche:
         U = np.array([-min(p[1] for p in semelle(a, b)) for a, b in zip(th, pli)])  # la semelle touche le sol sans le traverser
         U += q["leve"] * np.sin(math.pi * np.clip((ph - du) / (1 - du), 0, 1)) ** 2
         s.F, s.U, s.th, s.pli = adoucit(F, .006), adoucit(U, .006), th, pli
-        s.bob = -rebond(unite, vue)[1] / PX
+        s.bob = -rebond(unite, vue)[1] / PX * q.get("rebond", 1)  # part du rebond du corps suivie par la hanche, cachée sous la jupe
         s.N = len(s.bob)
         s.phi, el = rad(q["cap"]), rad(q["elev"])
         co, si, ce, se = math.cos(s.phi), math.sin(s.phi), math.cos(el), math.sin(el)
@@ -113,6 +113,8 @@ class Marche:
         pe = q["pente"]
         s.kF = (-pe * co - s.u[0]) / s.u[2]
         s.kS = (-pe * abs(si) - s.u[1]) / s.u[2] * q["pente_cote"]
+        if q.get("envol"):
+            s.envol(ph)
         # pli du genou lissé sur le cycle : ni coup sec, ni genou replié à l'excès ; l'écart est repris par la hanche, sous la jupe
         s.portee = {}
         for cote in "RL":
@@ -120,6 +122,34 @@ class Marche:
             k = np.where(k > q["pli_doux"], q["pli_doux"] + (k - q["pli_doux"]) * .45, k)
             k = np.radians(adoucit(k, q["lissage"]))
             s.portee[cote] = np.sqrt(q["cuisse"]**2 + q["tibia"]**2 + 2 * q["cuisse"] * q["tibia"] * np.cos(k))
+
+    def envol(s, ph):
+        """Jambe levée d'un coureur : « envol » donne [moment du cycle, angle de la cuisse, pli du genou] ; le pied en découle, au lieu de l'inverse.
+        Les angles partent de ceux de l'appui et y reviennent, avec la même vitesse : la jambe ne marque pas d'arrêt."""
+        q, L1, L2, n = s.q, s.q["cuisse"], s.q["tibia"], s.n
+        hx, hz = q["bassin_f"], q["hanche_u"] + np.interp(ph * s.N, np.arange(s.N + 1), np.r_[s.bob, s.bob[0]])
+        x, z = s.F - hx, s.U + s.kF * s.F - hz
+        d = np.minimum(np.hypot(x, z), .985 * (L1 + L2))
+        g = np.arccos(np.clip((d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1))
+        a = np.arctan2(x, -z) + np.arctan2(L2 * np.sin(g), L1 + L2 * np.cos(g))
+        i0 = int(np.nonzero(ph <= q["appui"])[0][-1])
+        vol = np.arange(i0, n + 1)
+        r = []
+        for t, k in ((a, 1), (g, 2)):
+            xs = np.r_[ph[i0], [e[0] for e in q["envol"]], 1.]
+            ys = np.r_[t[i0], np.radians([e[k] for e in q["envol"]]), t[0]]
+            pe = np.gradient(ys, xs)
+            pe[0], pe[-1] = (t[i0] - t[i0 - 6]) * n / 6, (t[6] - t[0]) * n / 6
+            j = np.clip(np.searchsorted(xs, vol / n, "right") - 1, 0, len(xs) - 2)
+            h = xs[j + 1] - xs[j]
+            u = (vol / n - xs[j]) / h
+            r.append((2 * u**3 - 3 * u**2 + 1) * ys[j] + (u**3 - 2 * u**2 + u) * h * pe[j] + (3 * u**2 - 2 * u**3) * ys[j + 1] + (u**3 - u**2) * h * pe[j + 1])
+        a, g = r
+        v = vol[1:-1]
+        F, Z = s.F.copy(), s.U + s.kF * s.F
+        F[v] = hx + (L1 * np.sin(a) + L2 * np.sin(a - g))[1:-1]
+        Z[v] = hz[v] - (L1 * np.cos(a) + L2 * np.cos(a - g))[1:-1]
+        s.F, s.U = adoucit(F, .006), adoucit(Z - s.kF * F, .006)
 
     def ecran(s, P):
         P = np.asarray(P, float)
@@ -350,10 +380,15 @@ class Maillage:
         F = Forme(j, dict(revers=None))
         base = lambda ax, g: (lambda f: np.stack([ax, f, np.cross(ax, f)], -1))(unitaire(g - ax * (g @ ax)))
         g0 = K - H - unitaire(A - H) * ((K - H) @ unitaire(A - H))
-        porte = lambda P, J0, B0, J1, B1: J1 + s.k * ((P - J0) * mi) @ (B1 @ B0.T).T
         ac0, at0 = unitaire(K - H), unitaire(A - K)
-        cu = porte(V, H, base(ac0 * mi, g0 * mi), j["H"], base(F.cu, j["g"]))
-        ti = porte(V, K, base(at0 * mi, g0 * mi), j["K"], base(F.ax, j["g"]))
+        # du repos à la pose : rotation de la cuisse, puis du tibia par rapport à elle ; entre les deux, le genou tourne d'une part de l'angle, sans s'écraser
+        Rc = base(F.cu, j["g"]) @ base(ac0 * mi, g0 * mi).T
+        Rt = Rc.T @ base(F.ax, j["g"]) @ base(at0 * mi, g0 * mi).T
+        an = math.acos(np.clip((np.trace(Rt) - 1) / 2, -1, 1))
+        ax = np.array([Rt[2, 1] - Rt[1, 2], Rt[0, 2] - Rt[2, 0], Rt[1, 0] - Rt[0, 1]]) / max(2 * math.sin(an), 1e-9)
+        W = s.k * (V - K) * mi
+        co, si = np.cos(an * s.wt)[:, None], np.sin(an * s.wt)[:, None]
+        genou = j["K"] + (W * co + np.cross(ax, W) * si + ax * (W @ ax)[:, None] * (1 - co)) @ Rc.T
         pf = unitaire((T - A) * np.array([1, 1, 0]))
         Q = (V - A) * s.k
         x, y, z = Q @ pf, Q @ np.cross(pf, [0, 0, 1.]) * cote, Q[:, 2]
@@ -361,8 +396,7 @@ class Maillage:
         cx, cz = x - BALLE, z + CHEVILLE
         x, z = BALLE + cx * np.cos(w) - cz * np.sin(w), -CHEVILLE + cx * np.sin(w) + cz * np.cos(w)
         pi = j["A"] + x[:, None] * F.pf + y[:, None] * F.ps + z[:, None] * F.ph
-        P = cu * (1 - s.wt)[:, None] + ti * s.wt[:, None]
-        return P * (1 - s.wp)[:, None] + pi * s.wp[:, None]
+        return genou * (1 - s.wp)[:, None] + pi * s.wp[:, None]
 
 
 def rendu_maillage(M, jambes, matieres, palette):

@@ -89,6 +89,17 @@ for v in c.VUES:
     pied = np.degrees([j["th"] for j in J])
     note(f"{v} pied, à-coup max (°/pose)", pas(pied), "<= 7", pas(pied) <= 7, "clés de tangage trop rapprochées")
 
+    if G.q.get("envol"):  # course : jambe d'appui presque tendue, jambe levée bien repliée, cheville qui ne se plie pas au-delà du possible
+        appui = np.arange(N) / N <= G.q["appui"]
+        tibia = np.degrees([math.atan2(*((j["A"] - j["K"]) * [1, 0, -1])[[0, 2]]) for j in J])
+        note(f"{v} genou d'appui, pli max (°)", genou[appui].max(), "<= 60", genou[appui].max() <= 60, "personnage accroupi : relever hanche_u, raccourcir recul_px, avancer « avant »")
+        note(f"{v} genou, écart entre jambe levée et jambe d'appui (°)", genou.max() - genou[appui].max(), ">= 30", genou.max() - genou[appui].max() >= 30, "les deux jambes se confondent : envol")
+        note(f"{v} cheville d'appui, pli max (°)", (pied - tibia)[appui].max(), "<= 40", (pied - tibia)[appui].max() <= 40, "pied trop loin derrière le corps, ou talon levé trop tard : avant, tangage")
+        for nom, a in (("hanche", "H"), ("genou", "K"), ("cheville", "A")):  # chemin à l'écran sans coin : un pied demandé hors de portée tombe d'un coup au contact et entraîne la hanche
+            P = G.ecran([j[a] for j in J])
+            s = np.hypot(*(np.roll(P, -1, 0) - 2 * P + np.roll(P, 1, 0)).T)
+            note(f"{v} {nom}, secousse max (px du rendu par pose²)", s.max(), "<= 6", s.max() <= 6, f"pose {s.argmax() + 1} : jambe hors de portée, baisser hanche_u ou avant")
+
     # 3. glissement du pied à plat : sur le modèle, puis sur les images quand la botte reste visible
     dx = foulee / EN_JEU / N / 1.25 ** .5
     sens = 1 if c.base(v) == "se" else -1

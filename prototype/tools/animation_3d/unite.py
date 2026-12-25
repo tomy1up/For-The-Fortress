@@ -7,6 +7,7 @@ python unite.py pieces ID              carte des pièces à partir de points, si
 python unite.py pose ID                squelette, découpe, pose fixe comparée à la peinture
 python unite.py essai ID               huit poses, pour régler
 python unite.py tout ID                quarante-huit poses, planches, contrôles, images et vidéo à regarder
+python unite.py foulee ID              jambes seules refaites sur un corps déjà rendu, puis planches et contrôles
 python unite.py installer ID           copie les planches dans le jeu, importe et valide
 python unite.py combat ID              images de combat à 60 images/s, sur le bureau caché
 """
@@ -133,9 +134,20 @@ def essai(a):
     dit(f"à regarder : {d / 'essai.png'}, à côté de la peinture")
 
 
+def foulee(a):
+    """Jambes seules, sur un corps déjà rendu par « tout » : à condition que ni la peinture, ni « marche » n'aient changé."""
+    ensemble(*[(python, "jambes.py", a.id, a.sortie, ",".join(map(str, range(i, c.POSES + 1, 2)))) for i in (1, 2)])
+    python("assemble.py", a.id, a.sortie)
+    finit(a)
+
+
 def tout(a):
     pose(a)
     rend(a, list(range(1, c.POSES + 1)), 2)
+    finit(a)
+
+
+def finit(a):
     python("planches.py", a.id, a.sortie)
     ensemble((python, "controles.py", a.id, a.sortie), (python, "video.py", a.id, a.sortie))
 
@@ -236,7 +248,7 @@ if __name__ == "__main__":
         flux.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="etape", required=True)
-    for nom, f in (("nouvelle", nouvelle), ("modele", modele), ("jambes", jambes), ("pieces", pieces), ("pose", pose), ("essai", essai), ("tout", tout), ("installer", installer), ("combat", combat)):
+    for nom, f in (("nouvelle", nouvelle), ("modele", modele), ("jambes", jambes), ("pieces", pieces), ("pose", pose), ("essai", essai), ("tout", tout), ("foulee", foulee), ("installer", installer), ("combat", combat)):
         q = s.add_parser(nom)
         q.set_defaults(f=f)
         q.add_argument("id")
