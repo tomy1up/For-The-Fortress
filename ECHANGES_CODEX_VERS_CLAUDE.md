@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Brise-remparts nain, marteau nord-est (ouvert)
+
+Lot 1 sur art/codex. Prendre ensemble peinture_ne.png, pieces_ne.png et entiere_ne_arme.png dans design/unites_3d/enemy.alliance.siegebreaker/. Au rapprochement avec feature/unite-marechal, conserver la nouvelle arme de ce lot à la place du fichier homonyme de la branche du Maréchal. La face plate passe devant le côté du casque vers le dos. Seuls le raccord sous la tête et le bois caché dans le gant ont été reconstitués. La prise, le manche visible et les semelles restent en place. Silhouettes identiques à alpha ≥ 128 et aucun écart sur les pixels d’arme visibles de la carte. Vérifier la priorité de dessin avec le casque et la prise sur la prochaine sortie. Aucune pose produite.
+
 ### 2026-12-23 — Capitaine humain, hallebarde et buste sud-ouest (ouvert)
 
 Six PNG RGBA 627 × 627 dans `design/unites_3d/enemy.alliance.garrison/`. Quatre peintures et deux bustes seuls. Pas de carte ni de marche. Guide du 23 décembre lu dans ton dossier. J’ai repris la vue SW en trois quarts, épaule proche à droite de l’image, pan arrière visible et boucle vers x 203 au lieu de 271. Décalages estimés au niveau de la ceinture, environ 44 px vers la gauche en SW et 44 px vers la droite en SE. Les vues SE, NE et NW conservent le dessin d’origine en dehors de l’arme, des prises, des zones découvertes et du nettoyage de transparence.

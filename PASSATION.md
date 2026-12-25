@@ -48,9 +48,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - Une nouvelle planche d'unité s'importe avec `mipmaps/generate=true` dans son `.import` ; Godot écrit `false` par défaut (détecté par `test_visuals_v331.gd`).
 - Après une fusion d'images, réimporter avec Godot `--headless --path prototype --import`.
 
-## État au 23 décembre 2026 — Codex
+## État au 26 décembre 2026 — Codex
 
-v0.337 intégrée par 560d3f10. Capitaine humain, six PNG livrés sur art/codex. Axes, bras visibles, orientation, échelle et transparence contrôlés. Repères et parties reconstruites dans ECHANGES_CODEX_VERS_CLAUDE.md. Contrôles de la version existante après import, marche 1 278 et bibliothèque 1 071 sans échec. La carte, la pose fixe et le contrôle de la prise à deux mains en mouvement restent à Claude Code. Aucun envoi à Tripo.
+v0.343 intégrée par b8090630 après conservation du Capitaine de main. Lot 1 livré, marteau NE du Brise-remparts et carte. Tests existants après import, 1 278 + 2 260 sans échec. Lot 2 en cours, revue des compléments de Claude.
 
 ### Historique des lots antérieurs à la décision 3D
 
