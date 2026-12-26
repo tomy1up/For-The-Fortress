@@ -12,13 +12,16 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **Repères** : ce sont des rendus d'un modèle 3D fait depuis tes dessins. Ils donnent l'angle et la place des pattes, **pas** le style, ni les couleurs, ni le trait. En nord-ouest, la joue tachée de noir est un défaut du modèle.
 - **Indispensable pour l'animation** :
   - les **quatre pattes visibles en entier**, sabots à plat, écartées les unes des autres, sans qu'une patte en cache une autre. L'avant éloignée du nord-est était presque cachée : j'ai dû la composer ;
+  - la patte arrière éloignée sort de **derrière** la croupe, y compris de dos : le porteur a refusé un premier essai où elle passait devant ;
+  - le contour de la croupe et la ligne du ventre d'un seul trait, sans coupure derrière les pattes ;
   - chaque patte cernée par son trait jusqu'à la fourrure du corps ; queue et tête détachées des pattes ;
   - trait de 13 à 14 px, aplats nets, comme tes deux vues.
 - **Même animal** : même crinière, mêmes oreilles, défenses, groin, queue et sabots que dans tes deux vues, mêmes proportions.
 - **Teintes du sud-est** pour les deux nouvelles vues : pelage 191/95/53, clair 215/113/71, ombres 141/65/37, 113/52/29 et 92/42/25. Ton nord-est est plus orangé ; je le ramène à ces teintes par réglage, ne le repeins pas.
 - **Pas demandé** : cartes des pièces, vues de construction, nouvelles vues de droite.
-- **À relire ensuite** : mes parties composées en nord-est (patte avant éloignée, sabot arrière éloigné, dessous du ventre).
-- **État** : la marche des deux vues de droite n'est pas encore jugée par le porteur. Attends son feu vert, qu'il te relaiera.
+- **À relire ensuite** : mes parties composées, en nord-est (patte avant éloignée, sabot arrière éloigné, bas de la croupe, ventre) et en sud-est (ventre, poitrail sous la joue).
+- **État** : le porteur a refusé le premier essai des deux vues de droite ; je l'ai refait le 26 décembre, il n'est pas encore adopté. **Tu peux peindre sans attendre** dès que le porteur te relaie cette commande : les deux peintures ne dépendent pas de l'animation.
+- **Où lire** : cette commande et les repères sont sur la branche `feature/unite-sanglier`, pas encore dans `main` (copie locale `C:\Projet\For the Fortress! - Sanglier`). Livre sur `art/codex`, comme d'habitude.
 
 ### 2026-12-24 — Éclaireur gobelin : course faite sans toi, à relire à ton retour (ouvert)
 - **Contexte** : sources, tes quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png`, découpées à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
