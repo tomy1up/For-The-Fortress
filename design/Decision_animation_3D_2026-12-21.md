@@ -192,7 +192,7 @@ Première unité qui court. Adopté à la première présentation (« Oui, on la
 
 ## Maréchal de l'Alliance (24 décembre 2026), adopté par le porteur
 
-Jugé « bien mieux » par le porteur après la correction de l'épée, puis adopté le 26 décembre après la reprise ci-dessous (« Oui, l'adopter »). Fait sans Codex, à court de quota. Prévu dans la v0.344.
+Jugé « bien mieux » par le porteur après la correction de l'épée, puis adopté le 26 décembre après la reprise ci-dessous (« Oui, l'adopter »). Fait sans Codex, à court de quota. Prévu dans la v0.345.
 
 - **Peintures** : étude de Codex `design/essais/chefs_v0326/`, séparée en quatre vues. Cape des deux vues de face complétée derrière les jambes par Claude Code, relue par Codex le 26 décembre 2026. Script et peintures d'origine dans `design/unites_3d/enemy.alliance.marshal/references/`.
 - **Squelette** : modèle de l'orc, sans Tripo.
@@ -204,7 +204,7 @@ Jugé « bien mieux » par le porteur après la correction de l'épée, puis ado
 
 ## Éclaireur elfe (25 décembre 2026), adopté par le porteur
 
-Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, presque tous sur les jambes. Prévu dans la v0.344.
+Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, presque tous sur les jambes. Prévu dans la v0.345.
 
 - **Peintures** : quatre vues de `design/essais/eclaireurs_v0326/scout_elfe.png`. Peintures d'origine dans `design/unites_3d/enemy.alliance.scout/references/`.
 - **Squelette** : modèle de l'orc pour le tronc et les bras.
@@ -217,7 +217,7 @@ Adopté le 25 décembre (« Oui, l'adopter »), après une dizaine de retours, p
 
 ## Genoux, bottes, bras et cuisses des dix unités (25 décembre 2026), adoptés par le porteur
 
-Adopté après huit présentations (« Oui, avec le Capitaine »), à sa demande (« Oui, corrige-les »). Prévu dans la v0.344. Fait sans Codex.
+Adopté après huit présentations (« Oui, avec le Capitaine »), à sa demande (« Oui, corrige-les »). Prévu dans la v0.345. Fait sans Codex.
 
 - **Unités** : Fantassin, Guerrier orc, Colosse, Garde royal, Garde noir, Brise-remparts, Chef de guerre, Capitaine orc, Éclaireur gobelin et Capitaine humain. Seules les planches de marche et les réglages changent ; règles, vitesses et équilibrage sont intacts.
 - **Genoux et bottes** : genou levé qui n'est plus tranché, contour des bottes qui passe entier derrière le tissu, genou moins haut sur le Colosse et l'Éclaireur gobelin, anneau de cheville qui suit la botte.

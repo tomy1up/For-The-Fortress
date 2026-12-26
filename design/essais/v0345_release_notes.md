@@ -1,4 +1,4 @@
-# Prototype v0.344 — Le Maréchal et l'Éclaireur elfe bougent avec leur vrai dessin, et dix marches sont corrigées
+# Prototype v0.345 — Le Maréchal et l'Éclaireur elfe bougent avec leur vrai dessin, et dix marches sont corrigées
 
 **En combat, côté Horde : deux nouvelles animations**
 - Le Maréchal de l'Alliance, le boss, marche avec le dessin peint par Codex. Il garde son épée dans la même main dans les quatre directions, et sa grande cape suit le pas.
@@ -19,7 +19,7 @@ Animations et corrections de Claude Code sur les peintures de Codex, qui a relu 
 
 ## Contrôles
 
-À compléter à la publication : cette version prendra le numéro 0.345 si la recalibration de l'arbre du chaman sort avant elle.
+À compléter à la publication, sur le contenu réuni avec la v0.344 (recalibration de la Horde).
 
 ## Limites
 

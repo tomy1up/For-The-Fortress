@@ -1,6 +1,6 @@
 # For the Fortress!
 
-**Prototype v0.344**. Marches du Maréchal de l'Alliance et de l'Éclaireur elfe refaites avec les dessins de Codex : quatre vues peintes par unité, 48 poses. Genoux, bottes, cuisses et bras corrigés sur les dix unités déjà refaites, marteau du Brise-remparts nain orienté comme son corps dans les quatre directions. Règles inchangées. [Notes](design/essais/v0344_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.344).
+**Prototype v0.345**. Marches du Maréchal de l'Alliance et de l'Éclaireur elfe refaites avec les dessins de Codex : quatre vues peintes par unité, 48 poses. Genoux, bottes, cuisses et bras corrigés sur les dix unités déjà refaites, marteau du Brise-remparts nain orienté comme son corps dans les quatre directions. Règles inchangées. [Notes](design/essais/v0345_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.345).
 
 **Prototype v0.343**. Sauvegarde fiabilisée : si Windows répond trop lentement au démarrage, le jeu ne reprend plus une copie plus ancienne de la progression ; il n'écrit rien et demande de relancer. Règles inchangées. [Notes](design/essais/v0343_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.343).
 
