@@ -11,14 +11,13 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Animation, depuis la v0.342** : `marche48.json` est la version corrigée de la branche du Maréchal ; les témoins des huit premières unités ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
 
-**Version commune en préparation (0.345), 26 décembre 2026** : branche `feature/unite-marechal`, copie `C:\Projet\For the Fortress! - Marechal`. Demande du porteur : « Avec Dev2 ». Rien n'est poussé sur `main`, rien n'est publié.
+**v0.345 prête, ni fusionnée dans `main` ni publiée**, 26 décembre 2026 : branche `feature/unite-marechal`, copie `C:\Projet\For the Fortress! - Marechal`. Reste : l'accord du porteur, puis `main`, tag et publication avec `dist/v0345-validation/`.
 - **Contenu réuni** : v0.344 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), relue par Codex le 26 décembre, rien à reprendre. Marteau du Brise-remparts repeint par Codex en nord-est (`e0284845`) et en sud-est (`901f7b1b`) : ces deux vues sont rendues de nouveau et installées ; rendu dans `C:/Projet/.tools/animation_3d/enemy.alliance.siegebreaker/marteau2/`, les deux autres planches restent celles de `genou/`.
 - **Hors de cette version** : la mort des ennemis. Dev4 rapporte que le porteur a retenu une pierre tombale propre à chaque unité (`feature/mort-tombe`, issue de cette branche). `feature/unite-orc-chute` est une archive : ne jamais intégrer `7df54726`.
-- **Contrôles** : `design/essais/v0345_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
+- **Contrôles**, sur le contenu réuni : régression 217 suites sur 217, 2 202 525 contrôles, 22 tests Python ; 259 captures comparées, trois changées comme prévu et renouvelées ; paquet 1 050 cas sur 1 050, aucun relancé, 1 254 sources conformes. Détail : `design/essais/v0345_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
 - **Sanglier sauvage** (`feature/unite-sanglier`, Dev2) : trot **adopté** le 26 décembre (« Oui, on le garde »), puis **ajouté à cette version** par le porteur le même jour, dans la session de Dev2 (« Oui, avec la 0.345 »). Fusionné ici (`50c52afe`), MAJ-208.
 - **Numéro** : 0.345, GDD 1.87, MAJ-205 à MAJ-208. `origin/main` (v0.344) est intégrée ; seuil 344 de `Replay.talent_rules_for` laissé tel quel.
-- **Attendu avant la publication** : les contrôles sur le contenu réuni, puis l'accord du porteur.
-- **Tests en cours** sur le contenu réuni. Un PC saturé par plusieurs sessions fait échouer les suites qui lisent la sauvegarde protégée : ne pas superposer les régressions.
+- **À savoir** : un PC saturé par plusieurs sessions fait échouer les suites qui lisent la sauvegarde protégée ; ne pas superposer les régressions.
 - **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
 
 **Adopté par le porteur le 25 décembre 2026, pas encore publié : Capitaine humain corrigé** (`enemy.alliance.garrison`, « Oui, on la garde »). Quatre corrections :

@@ -19,11 +19,15 @@
 
 **Aucune règle ni valeur de jeu ne change.**
 
-Animations et corrections de Claude Code sur les peintures de Codex, qui a relu toutes les pièces cachées complétées. Adopté par le porteur les 25 et 26 décembre 2026 : Capitaine humain (« Oui, on la garde »), jambes et bras des dix unités (« Oui, avec le Capitaine »), Éclaireur elfe, Maréchal et marteau du Brise-remparts (« Oui, l'adopter »), Sanglier sauvage (« Oui, on le garde »). Fiches : `design/Decision_animation_3D_2026-12-21.md` et `design/Guide_animation_unites.md`.
+Animations et corrections de Claude Code sur les peintures de Codex, qui a relu les pièces cachées complétées des douze attaquants de faction ; celles des deux vues de gauche du Sanglier restent à relire. Adopté par le porteur les 25 et 26 décembre 2026 : Capitaine humain (« Oui, on la garde »), jambes et bras des dix unités (« Oui, avec le Capitaine »), Éclaireur elfe, Maréchal et marteau du Brise-remparts (« Oui, l'adopter »), Sanglier sauvage (« Oui, on le garde »). Fiches : `design/Decision_animation_3D_2026-12-21.md` et `design/Guide_animation_unites.md`.
 
 ## Contrôles
 
-À compléter à la publication, sur le contenu réuni avec la v0.344 (recalibration de la Horde).
+- **Régression complète**, sur le contenu réuni avec la v0.344 : 217 suites sur 217, 2 202 525 contrôles Godot, 22 tests Python.
+- **Animations** : Brise-remparts, 110 contrôles sur 110. Maréchal, Éclaireur elfe et Sanglier regardés pose par pose, puis filmés en combat.
+- **Vague dense** : mission 95 de la Horde, avec les Sangliers ajoutés par la v0.344 ; mission 62 dans les deux camps.
+- **Régression visuelle** : 259 écrans comparés sur la version finale. Trois changent, comme prévu : les PV du boss de la mission 165 (v0.344) et deux vues du nain avec son nouveau marteau.
+- **Paquet** : 1 050 cas réussis sur 1 050, aucun relancé ; 1 254 sources conformes au projet. Face à la v0.344, 54 captures sur 1 049 changent : les unités de cette version, et la première arrivée à la forteresse, de nouveau montrée au bon instant.
 
 ## Limites
 
