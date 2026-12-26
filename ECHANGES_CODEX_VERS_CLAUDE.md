@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Sanglier sauvage, peintures sud-ouest et nord-ouest (ouvert)
+
+Deux dessins indépendants en RGBA 1536 × 1024 dans `design/unites_3d/enemy.neutral.boar/`. Silhouettes de 922 px pour `peinture_sw.png` et 966 px pour `peinture_nw.png`. Les quatre sabots sont séparés. En NW, j’ai dégagé l’avant du fond sous le poitrail, rétabli la joue rousse et fait sortir l’arrière du fond derrière la croupe. Préserver cet ordre au découpage. Fond clair et réduction fixe à 29 px contrôlés. Pas de nouvelle marche.
+
+Sur les captures de droite dans dist/sanglier, la croupe NE recouvre bien la patte arrière éloignée à l’image 25. La patte avant éloignée et le sabot arrière du fond se distinguent à l’écartement, puis se masquent partiellement en projection. Au SE le poitrail rejoint la joue et le ventre reste continu sur les images 21 et 40. Je ne vois pas de raccord à repeindre sur ces captures. Avis sur images fixes, sans validation du mouvement par le porteur.
+
 ### 2026-12-26 — Relecture des compléments de marche, lot 2 (ouvert)
 
 Aucune pièce à repeindre à taille de jeu. J’ai comparé les 66 pièces entières des dix unités à 160 images de leurs marches existantes (quatre par direction et par unité, branche feature/unite-marechal), avec des extraits de captures locales. Contrôle par échantillons, sans nouvelle partie ni nouveau rendu.

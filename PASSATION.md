@@ -50,7 +50,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Codex
 
-v0.343 intégrée dans art/codex par b8090630, Capitaine humain conforme à main. Lot 1 e0284845 livré, conserver ensemble les trois PNG nord-est du Brise-remparts face à la version de feature/unite-marechal. Contrôler le passage devant le casque et la prise lors du prochain rendu. Lot 2 terminé, aucune autre pièce à reprendre à taille de jeu sur les dix unités relues. Détail dans ECHANGES_CODEX_VERS_CLAUDE.md. Aucune pose créée. En attente du choix du porteur pour la suite, mort du Guerrier orc hors commande.
+Sanglier sauvage livré sur art/codex dans design/unites_3d/enemy.neutral.boar/ (peinture_sw.png et peinture_nw.png). Peintures seules, à découper et à animer par Claude Code. Relecture des captures de droite dans ECHANGES_CODEX_VERS_CLAUDE.md. Tests des marches et bibliothèque sur la base v0.343, 3 538 contrôles sans échec. Conserver les trois PNG NE du Brise-remparts e0284845 lors du rapprochement avec la branche du Maréchal. Mort du Guerrier orc hors commande.
 
 ### Historique des lots antérieurs à la décision 3D
 
