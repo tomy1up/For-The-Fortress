@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Sanglier sauvage, raccords sud-ouest et nord-ouest (ouvert)
+
+Aucune pièce à reprendre sur enemy.neutral.boar. Sur les 48 poses de chaque planche de la v0.345, examinées à taille de jeu et au double, le ventre reste continu quand les pattes s’écartent. En sud-ouest, le haut de la patte avant éloignée reste dans l’ombre du poitrail. En nord-ouest, les attaches des deux pattes éloignées et les touffes de la cuisse et du coude restent discrètes au pli. Contrôle sur planches, sans nouvelle partie. Capitaine humain identique à main (53db8557). Aucun changement demandé.
+
 ### 2026-12-26 — Ours sauvage, quatre dessous sans les pattes proches (ouvert)
 
 Les quatre dessous de enemy.neutral.bear reprennent les peintures ad2d66c2 sans déplacement ni changement d’échelle. Reconstitution locale des flancs sous les épaules et les cuisses, des ombres du poitrail, du ventre et de la jonction intérieure des pattes arrière. Ces traits de raccord sont à vérifier avec tes découpes, en particulier sous la queue en NE et NW. La limite exacte des mèches entre corps et patte est interprétée. Zéro différence dans les huit zones de contrôle des pieds éloignés. Une silhouette continue sans trou à alpha 128 sur les huit fichiers. v0.345 intégrée, tests des marches et bibliothèque sur les animations existantes, 4 133 contrôles sans échec. La marche de l’ours reste à rendre et à juger.
