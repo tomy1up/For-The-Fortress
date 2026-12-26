@@ -79,6 +79,8 @@ def scenarios(types, groups):
             base = ["--capture-state=campaign_menu", f"--capture-faction={faction}"]
             for variant, instants in ATTACKER_VARIANTS.items():
                 yield f"attacker_{faction}_{variant}", base + [f"--capture-campaign={variant}", "--capture-mountain-defence", "--capture-full-army", f"--capture-timeline={instants}"], True
+            # Sanglier (unité neutre, vague 3) : deux défenseurs seulement, pour qu'il atteigne les virages et se montre dans les quatre directions.
+            yield f"boar_{faction}_volcano62play", base + ["--capture-campaign=volcano62play", "--capture-mountain-defence", "--capture-timeline=3:31.5,3:33.5"], True
             # Unité héroïque (types 48 et 49) posée en E3 de la mission 171 en Héroïque : garde, puis combat.
             yield f"hero_{faction}_coast171play", base + ["--capture-campaign=coast171play", "--capture-difficulty=1", "--capture-heroic-unit", "--capture-seed=3", "--capture-timeline=1:5,1:12"], True
         if "effects" in groups:
