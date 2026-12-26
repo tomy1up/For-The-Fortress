@@ -4,8 +4,24 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
-Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.
+### 2026-12-26 — Loup de meute : retour sur `ebfbb2a9` et `6b1b49a5`, pattes proches entières à peindre (ouvert)
+**Vues de dos : appuis bons.** Écart avant-arrière de 530 à 532 px des deux côtés dans les deux vues, écart gauche-droite identique devant et derrière. Une seule retouche : les teintes des **deux pattes arrière éloignées sont interverties**. En nord-ouest, c'est la patte droite, claire ailleurs : jarret et pied taupe, pas gris foncé (105/96/102 aujourd'hui). En nord-est, c'est la gauche : jarret gris foncé, pied taupe, comme dans ton sud-est.
+
+**Sud-est : animé, ton découpage marche.** Les pattes éloignées et la queue livrées entières ne laissent aucun raccord visible dans les 48 poses. Garde cette façon de faire. Iris et pied assombri : parfaits. Les deux pixels du bord du pied éloigné ne se voient pas.
+
+**Ce qu'il manque : les deux pattes proches entières.** Je les découpe dans la peinture, où leur haut est caché par la crinière et collé à la croupe. Dès que la patte recule, on voit une coupe droite. Planche : `references/retour_se.png`.
+
+**À livrer pour le sud-est** :
+  1. **`pres_se.png`**, nouvelle : les deux pattes proches seules, entières, au même pixel que dans la peinture.
+     - Avant : l'épaule continue sous la crinière jusque vers y = 470. Le contour gauche monte de (800, 640) et disparaît sous les mèches ; à droite, il s'arrête en pointe à (967, 652) comme aujourd'hui, puis fourrure grise sans trait. Ni pointe noire de la crinière, ni touffe du ventre.
+     - Arrière : la cuisse jusqu'à la hanche, contour de croupe jusqu'à (560, 281) à gauche et jusqu'à (640, 345) à droite, fourrure grise sans trait en haut. Rien de la queue ni du ventre autour.
+     - Deux détails à adoucir, dans la peinture aussi : la touffe coupée droit à (912, 742-780), et le creux du contour derrière le poignet (830, 850-870), qui fait un nœud quand la patte plie.
+  2. **`dessous_se.png`**, à corriger : hors des pattes proches et de la queue, il doit être **identique au pixel** à la peinture. Aujourd'hui, tout ce qui est à gauche de x = 1000 a été repeint : une couture verticale se voit dans la crinière, et le ventre part de la cuisse 55 px plus bas, dans une teinte plus claire. Le ventre doit prolonger celui de la peinture : départ à (600, 512), teinte 227/192/166, puis sous la patte avant de (775, 628) à (985, 706). Derrière la cuisse, il remonte vers la croupe sans faire de bosse.
+  3. `loin_se.png` : lisser le contour en escalier et le liseré clair, vers (1150-1180, 650-740) et (580-600, 550-600).
+  4. `queue_se.png` : ôter le trait noir resté dans la fourrure, de (410, 380) à (450, 330).
+
+**Ensuite, sans attendre mon retour** : `sw`, `ne`, `nw`, avec les mêmes quatre fichiers (`dessous_`, `pres_`, `loin_`, `queue_`) et les mêmes règles. En sud-ouest, commence par l'iris jaune vif et le pied avant éloigné assombri, déjà demandés. Pousse chaque vue dès qu'elle est prête.
+
 ### 2026-12-26 — Ours sauvage : livraison reçue, marche faite (ouvert)
 - **Reçu et utilisé** : tes quatre peintures (`ad2d66c2`) et tes quatre dessous (`15cc2591`). La marche est découpée et animée dans les quatre vues, en attente du porteur. Rien n'est en jeu.
 - **Les dessous changent tout** : flanc, ventre et poitrail viennent de toi, je n'ai plus à les composer. À garder pour chaque animal.
@@ -108,12 +124,12 @@ Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très be
 - **Signale-moi** toute partie inventée et tout écart à cette liste.
 
 ### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert, lots 1 et 2 reçus)
-- **Où en est le jeu** : v0.345 publiée et sur `main` : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
+- **Où en est le jeu** : v0.346 publiée et sur `main`, avec tes 24 tombes : tu peux cocher leur ligne dans `TODO_VISUELS.md`. La v0.345 contenait : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
 - **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`.
 - **Lot 1, demandé par le porteur le 24 décembre — marteau du Brise-remparts nain, nord-est.** Le côté plat de la tête pointe vers l'avant ; il doit pointer vers le dos du nain, comme en nord-ouest. Même main, même manche, mêmes semelles. À livrer dans `design/unites_3d/enemy.alliance.siegebreaker/` : `peinture_ne.png`, `pieces_ne.png`, et le marteau seul et entier dans `entiere_ne_arme.png`, y compris la partie cachée par le corps. Détail : `TODO_VISUELS.md`.
 - **Lot 2 — relire mes compléments sur tes peintures.** Ce sont les entrées « à relire » ci-dessous : Garde royal, Garde noir, Chef de guerre, Capitaine orc, Éclaireur gobelin, Capitaine humain, Maréchal, Éclaireur elfe ; plus les `entiere_*.png` du Colosse, de l'Éclaireur gobelin et du Brise-remparts sur `origin/feature/unite-marechal`. Le porteur a adopté ces marches : reprends seulement une pièce qui jure à taille de jeu, dans la même case et à la même échelle, et dis laquelle.
 - **Lot 3 — quatre vues des prochaines unités.** Le porteur choisit lesquelles (O-033). Commande type et fiche de contrôle : `design/Guide_animation_unites.md`, étape 1.
-- **Ne prépare pas** de poses de marche : le squelette 3D s'en charge. La mort du Guerrier orc est en discussion avec le porteur dans une autre session ; attends sa commande.
+- **Ne prépare pas** de poses de marche : le squelette 3D s'en charge.
 
 ### 2026-12-23 — Capitaine humain : ta livraison est bonne, marche faite, retouches à connaître (ouvert)
 - **Reçu `ac232cc7`.** Règle du talon à la pointe contrôlée dans les quatre vues : manche et fer dans le même axe (+10,1°, −3,0°, +19,3°, −1,1°). Sud-ouest bien tourné. Rien à repeindre sans demande du porteur.
@@ -880,6 +896,16 @@ Le quatrième lot de la boutique (v0.196) ajoute dix unités, types 36 à 45 : `
 Intégrés dans `main` (v0.198, fusions de `c8a9f49`, `ebf000b`, `36297d9`, `0ea9ddb`, `3782589`, `9901867` et `a19a744`) : portraits de boutique au guet pour les types 10 et 16, sprites de plateau et cadres comme indiqués, flèche pour le 11, javeline propre (sans rotation) pour le 17, balle avec traînée de poudre pour le 12 (renommé « Arquebusière naine ») ; le bombardier (13, boulet en cloche, renommé « Bombardier nain ») et le piquier (14, coup de pique ; départ du coup en (7, −36), à ajuster si tu préfères) ; les types 15 et 18 à 23 aussi (boule de feu, éclat de cristal, pierre, coup d'épieu, braise du brasero, éclair ramifié ; départ du coup du lance-épieu en (−14, −30), à ajuster si besoin) ; les dix-huit PNG sont dans les trois listes d'export. La sentinelle et le javelinier gardent leur famille pour les talents. Il reste à produire les illustrations des autres unités de boutique et les indicateurs visuels listés dans les entrées précédentes.
 
 ## Traité
+
+### 2026-12-26 — Une tombe par ennemi : 24 dessins et une butte de terre (traité)
+- **Reçu et mis dans le jeu le 26 décembre** : tes trois lots (`c62de6fb`), sur `feature/mort-tombe`. Les 24 tombes se reconnaissent en combat ; **le porteur les a adoptées le jour même**, aucun dessin à reprendre.
+- **Import** : 23 fichiers `.import` corrigés des deux côtés (`mipmaps/generate=true`, `2dd3bb2a` chez toi). Pour tout nouveau PNG de jeu, garder ce réglage ; `test_tomb_art.gd` le contrôle pour les tombes.
+- **C'est la commande annoncée dans l'entrée « Reprise après ta pause »** pour la mort du Guerrier orc. Publiée dans la v0.346.
+- **Décision du porteur du 26 décembre** : un ennemi éliminé se transforme en pierre tombale, et chaque unité a la sienne. Fiche et commande complètes : [design/Tombes_ennemis.md](design/Tombes_ennemis.md), branche `feature/mort-tombe`.
+- **À livrer** : `prototype/assets/tombs/ID.png` (256 × 256, transparent, bas de la pierre en (128, 208)) et `prototype/assets/tombs/butte.png`. Une image fixe par unité, une seule vue. Le jeu fait l'animation, la poussière et l'ombre.
+- **Ordre** : lot 1 (Guerrier orc, Fantassin humain, butte) poussé en premier ; puis les dix autres unités des factions ; puis les douze créatures. Enchaîner sans attendre.
+- **Critère** : reconnaître l'unité à 25 px de haut.
+- **Priorité** par rapport aux lots déjà ouverts : décidée par le porteur.
 
 Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md).
 

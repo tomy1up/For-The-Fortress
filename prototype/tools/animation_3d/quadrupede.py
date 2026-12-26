@@ -31,7 +31,9 @@ MOYEN = [.3, .59, .11]
 
 class Unite:
     def __init__(self, ide):
+        global CAN, SOL
         self.ide, self.cfg = ide, json.loads((c.UNITES / ide / "unite.json").read_text(encoding="utf-8"))["quadrupede"]
+        CAN, SOL = self.cfg.get("toile", (1400, 1080))  # une seule unité par lancement ; un animal long, comme le Loup, demande plus large
         self.vues, self.allure = self.cfg["vues"], self.cfg["allure"]
         self.travail = c.TRAVAIL / ide / "quadrupede"
         (self.travail / "couches").mkdir(parents=True, exist_ok=True)
@@ -77,7 +79,7 @@ def decoupe_dessous(u, v):
     l'autre, le corps est le dessous. Seul le haut des pattes éloignées, caché par le corps, est prolongé."""
     c, P, D = u.vues[v], u.peinture(v).astype(float), u.peinture(v, "dessous_source").astype(float)
     sh, noyau = P.shape[:2], lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "queue") if k + "_source" in c}  # pattes éloignées et queue livrées seules, entières
+    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "pres", "queue") if k + "_source" in c}  # pattes et queue livrées seules, entières
     for a in (P, D, *part.values()):
         a[a[..., 3] < 6, :3] = ENCRE  # le noir du contour se prolonge dans le vide : pas de liseré clair
     flou = lambda m, s: cv2.GaussianBlur(m.astype(np.float32), (0, 0), s)
@@ -124,6 +126,9 @@ def decoupe_dessous(u, v):
         T = T * (1 - A) + P * A
     for nom, d in c["proches"].items():
         z = poly(sh, d["zone"]) > .5
+        if "pres" in part:  # la patte proche entière, avec son haut peint sous le corps ; « haut » l'estompe dans la fourrure
+            F[nom] = np.dstack([part["pres"][..., :3], part["pres"][..., 3] * np.maximum(flou(z, .8), flou(poly(sh, d["haut"]), d.get("fondu", 9)))])
+            continue
         m = change & z
         for q in d.get("bord", []):  # contour de la patte laissé dans le dessous
             m |= poly(sh, q) > .5
