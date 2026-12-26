@@ -13,10 +13,10 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **À savoir** : un PC saturé par plusieurs sessions fait échouer les suites qui lisent la sauvegarde protégée ; ne pas superposer les régressions.
 - **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
 
-**v0.346 en préparation : mort des ennemis en pierre tombale**, 26 décembre 2026 : branche `feature/mort-tombe`, copie `C:\Projet\For the Fortress! - Chute orc` (Dev4), `origin/main` (v0.345) intégrée. Ni sur `main`, ni publiée : l'accord du porteur est à demander.
+**v0.346 en préparation : mort des ennemis en pierre tombale**, 26 décembre 2026 : branche `feature/mort-tombe`, copie `C:\Projet\For the Fortress! - Chute orc` (Dev4), `origin/main` (v0.345) intégrée. Prête, ni sur `main`, ni publiée : l'accord du porteur est à demander. Reste ensuite `main`, tag et publication avec `dist/v0346-validation/`.
 - **Décisions du porteur, 26 décembre** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité ; « Garder l'éclatement » pour le Golem de magma ; « Oui, je les adopte » pour les 24 dessins ; « Dans la 0.346 ». Fiche : `design/Tombes_ennemis.md`.
 - **Fait** : `tomb_art.gd`, `_draw_tomb` et `crushed_in_view` (`valley_view.gd`), poussière `effect.tomb_dust` (outil `tomb_dust.py`), dossier `prototype/assets/tombs/` (24 tombes et la butte de Codex, identiques à `art/codex` `2dd3bb2a`, mipmaps compris). GDD 1.88, MAJ-209.
-- **Contrôles** : @@CONTROLES@@
+- **Contrôles** : régression 218 suites sur 218, 2 203 574 contrôles, 22 tests Python ; défauts volontaires 16 sur 16 (`C:/Projet/.tools/copieprof/mutation346.py`) ; 259 captures comparées, 24 références changées par les tombes et renouvelées ; paquet 1 050 cas sur 1 050, aucun relancé, 1 282 sources conformes (`dist/v0346-validation/`, `dist/v0346-verification/`). Détail : `design/essais/v0346_release_notes.md`.
 - **Outil** : `--capture-kills=T:rang+rang` élimine des ennemis choisis pendant une capture (`design/Captures_en_combat.md`).
 - **Devenus inutiles** en jeu, conservés tant que le porteur n'a pas décidé : `effect.ember_extinction`, `effect.scorpion_elimination`, `effect.mole_elimination`, `effect.crab_elimination`, `effect.ibex_elimination`, `effect.garrison_elimination` et leur code dans `_stage_eliminations` (environ 0,2 Mo en tout). Ils servent encore de secours si une image de tombe manque.
 - **Question ouverte** : durées (réglage de prototype à confirmer).
