@@ -14,10 +14,18 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Version commune en préparation (0.344 prévue), 26 décembre 2026** : branche `feature/unite-marechal`, copie `C:\Projet\For the Fortress! - Marechal`. Demande du porteur : « Avec Dev2 ». Rien n'est poussé sur `main`, rien n'est publié.
 - **Contenu réuni** : v0.343 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), à relire par Codex.
-- **En pause** : la chute du Guerrier orc (`feature/unite-orc-chute`, Dev4). Le porteur remet en question l'idée de la chute et cherche une mort plus authentique : ne pas intégrer `7df54726`. La version commune se prépare sans elle, ce qui lui a été annoncé.
+- **Sans la mort des ennemis** : la chute du Guerrier orc est abandonnée au profit de la tombe, voir juste après. Ne pas intégrer `feature/unite-orc-chute`, conservée comme archive.
 - **Contrôles** : `design/essais/v0344_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
 - **Numéro** : la recalibration de l'arbre du chaman (`feature/mesure-chapitre-7`, Dev3) vise aussi 0.344 ; la première version que le porteur accepte de publier le prend, l'autre se renumérote.
 - **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
+
+**Mort des ennemis en pierre tombale, en cours (Dev4), 26 décembre 2026** : branche `feature/mort-tombe`, issue de `feature/unite-marechal` (`abca60d7`), copie `C:\Projet\For the Fortress! - Chute orc`. Rien n'est sur `main`.
+- **Décision du porteur** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité. Fiche et commande à Codex : `design/Tombes_ennemis.md`.
+- **Fait** : `tomb_art.gd` et `_draw_tomb` (`valley_view.gd`), poussière `effect.tomb_dust` (outil `tomb_dust.py`), dossier `prototype/assets/tombs/` déclaré pour l'export. Une image posée dans ce dossier est prise par le jeu ; sans image, l'ennemi garde sa mort d'avant. Seul le Guerrier orc a une tombe, provisoire, dessinée par Claude Code.
+- **Outil** : `--capture-kills=T:rang+rang` élimine des ennemis choisis pendant une capture (`design/Captures_en_combat.md`).
+- **Contrôles** : régression 216 suites sur 216, 2 201 866 contrôles, 17 tests Python ; ensuite, seule la planche de poussière a changé (points noirs en fin de nuage), cinq suites ciblées relancées et réussies. Captures d'effets : 12 sur 13 conformes ; `effect_horde_kill_crowd` s'écarte de sa référence à l'identique avec le code d'avant (marches corrigées de la v0.344, référence à renouveler). Regardé en jeu à ×1,5 et ×2 : foule, boss, ours, tombe devant et derrière un ennemi vivant, les deux camps avec des tombes d'essai. Pas fait : export, Taupe et Braise en jeu.
+- **Suite** : intégrer chaque lot de Codex, le montrer au porteur en combat, puis GDD (MAJ-50) et docx à la version qui l'embarque.
+- **Questions ouvertes** : durées (réglage de prototype à confirmer) ; éclatement du Golem de magma conservé (proposition).
 
 **Adopté par le porteur le 25 décembre 2026, pas encore publié : Capitaine humain corrigé** (`enemy.alliance.garrison`, « Oui, on la garde »). Quatre corrections :
 - Bras (« Oui, corrige », 24 décembre) : `deux_mains.rebond: 0`, secousse de 3,8–4,7 px à 0,9–1,1 px.

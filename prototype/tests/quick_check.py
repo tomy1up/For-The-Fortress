@@ -20,7 +20,7 @@ from gdd_contracts import check_contracts
 
 REPO = Path(__file__).resolve().parents[2]
 # Dossiers embarqués en bloc par le filtre d'inclusion, sans déclaration fichier par fichier.
-RAW_FOLDERS = ('assets/animations/', 'assets/decor/', 'assets/audio/')
+RAW_FOLDERS = ('assets/animations/', 'assets/decor/', 'assets/audio/', 'assets/tombs/')
 MAX_PARSED = 12
 
 

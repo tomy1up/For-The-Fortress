@@ -12,6 +12,7 @@ const EnemyArt = preload("res://scripts/enemy_art.gd")
 const EnemyWalkArt = preload("res://scripts/enemy_walk_art.gd")
 const SheetAnimations = preload("res://scripts/animation_library.gd")
 const DecorArt = preload("res://scripts/decor_art.gd")
+const TombArt = preload("res://scripts/tomb_art.gd")
 var walking_meshes:=EnemyWalkArt.new()
 var wolf_turn_preview := Callable()
 const ShopArt = preload("res://scripts/shop_art.gd")
@@ -35,6 +36,7 @@ const BOSS_TYPES: Array[int] = [7]
 const BURST_MERGE_DISTANCE := 20.0 # px d'écran : des éclats plus proches (et simultanés) n'en forment qu'un
 var _ghost_alpha: float = 1.0
 var _ghost_squash: float = 1.0
+var _ghost_stretch: float = 1.0
 const MAX_ELIMINATION_EFFECTS := 24
 var elimination_tail: float = 0.0
 var sound_player: Node = null
@@ -98,8 +100,8 @@ func _process(delta: float) -> void:
 	if not frozen_ambient: flag_phase = fmod(flag_phase+maxf(0.0,delta),TAU)
 	if model == null or model.active or model.phase not in ["finished","bonus","victory","defeat"]:
 		elimination_tail = 0.0
-	elif elimination_tail < maxf(BOSS_ELIMINATION_DURATION,SheetAnimations.death_window())+LONGEST_LANDING:
-		elimination_tail = minf(maxf(BOSS_ELIMINATION_DURATION,SheetAnimations.death_window())+LONGEST_LANDING,elimination_tail+maxf(0.0,delta))
+	elif elimination_tail < elimination_window()+LONGEST_LANDING:
+		elimination_tail = minf(elimination_window()+LONGEST_LANDING,elimination_tail+maxf(0.0,delta))
 		queue_redraw()
 
 ## Sons de combat (banques libres, voir `sound_bank.gd`) : détectés d'après les événements du modèle, jamais écrits dans le modèle.
@@ -182,6 +184,10 @@ func displayed_fall(event: Dictionary, raw_age: float) -> Dictionary:
 	shown.distance = minf(float(event.distance)+maxf(0.0,moved),length)
 	shown.point = model.position_at(shown.distance,model.enemy_route_points(walker),length)
 	return shown
+
+## Temps pendant lequel une élimination peut encore se dessiner : tombe, planche de mort ou effet de boss.
+static func elimination_window() -> float:
+	return maxf(maxf(BOSS_ELIMINATION_DURATION,TombArt.DURATION),SheetAnimations.death_window())
 
 static func elimination_duration(type: int) -> float:
 	return BOSS_ELIMINATION_DURATION if type in BOSS_TYPES else ELITE_ELIMINATION_DURATION if type in ELITE_TYPES else ELIMINATION_DURATION
@@ -2412,7 +2418,7 @@ func _stage_effects(protection_positions: Dictionary) -> void:
 	_stage_eruption()
 	var rocks: Vector2 = rockfall_origin()
 	if rocks.is_finite(): _at(rocks.y,STAGE_BEHIND,"rockfall",_draw_rockfall)
-	var falls: Array[Dictionary] = recent_eliminations(maxf(BOSS_ELIMINATION_DURATION,SheetAnimations.death_window()))
+	var falls: Array[Dictionary] = recent_eliminations(elimination_window())
 	for fall in falls: _feet[int(fall.event.enemy_id)] = project(fall.event.point) # l'impact suit aussi un ennemi qui tombe
 	_stage_golem_bursts()
 	_stage_volatile_bursts()
@@ -2568,6 +2574,13 @@ func _stage_eliminations(falls: Array[Dictionary]) -> void:
 		for key in ["charged","boost_start","boost_until","boost_rate"]:
 			if event.has(key): enemy[key] = event[key]
 		if event.has("boost_until"): enemy.charge_time = float(event.time)
+		if has_tomb(type):
+			if age < 0.0: # le projectile n'est pas encore arrivé : l'ennemi reste intact, ou sous terre
+				if not model.enemy_underground(enemy): _stage_fading_enemy(enemy,event,0.0,1.0,false,false)
+			elif age < TombArt.DURATION:
+				_mark(foot.y,_draw_enemy_shadow.bind(foot,enemy,TombArt.shadow(age)))
+				_at(foot.y,STAGE_BEHIND,"death",_draw_tomb.bind(id,enemy,event,age))
+			continue
 		var motion := EnemyWalkArt.path_motion(enemy.distance,model.enemy_route_points(enemy),AXIS)
 		var state: String = SheetAnimations.death_state(spec,motion.get("direction",Vector2.ZERO))
 		if type == Model.Garrison.TYPE and glint_duration > 0.0 and age >= 0.0 and age < glint_duration: merge_glint(glints,project(event.point),age)
@@ -2617,6 +2630,37 @@ func _stage_eliminations(falls: Array[Dictionary]) -> void:
 		_at(dust.point.y,STAGE_ABOVE,"death_effect",draw_texture_rect_region.bind(SheetAnimations.texture_for(IBEX_DUST_ID,anim),Rect2(dust.point+rect.position*scale,rect.size*scale),region))
 	for type in puffs:
 		for puff in puffs[type]: _at(puff.point.y,STAGE_ABOVE,"death_effect",_draw_ground_sheet.bind(str(ELIMINATION_SHEETS[type].id),puff.point,float(puff.age),float(ELIMINATION_SHEETS[type].scale)*glint_scale(int(puff.count)),float(puff.side)))
+
+## Vrai si cet ennemi se transforme en tombe. Le Golem éclate toujours : on doit voir naître ses deux Braises.
+func has_tomb(type: int) -> bool:
+	return type != Model.Attackers.GOLEM and TombArt.ready(enemy_art_id({"type":type},model.faction))
+
+## Élimination en pierre tombale (voir `tomb_art.gd`), du fond vers l'avant : pierre, butte de terre, ennemi qui s'écrase dans sa pose du moment, poussière.
+func _draw_tomb(id: String, enemy: Dictionary, event: Dictionary, age: float) -> void:
+	var foot: Vector2 = project(event.point)
+	var size: float = TombArt.size_for(_enemy_scale(enemy))
+	var stone: Dictionary = TombArt.stone(age)
+	if stone.visible:
+		var shown: float = TombArt.BASE-float(stone.sunk) # la pierre s'enfonce : seul le haut dépasse du sol
+		if shown > 0.0:
+			draw_set_transform(foot,deg_to_rad(float(stone.tilt)),Vector2(stone.stretch)*TombArt.PIXEL*size)
+			draw_texture_rect_region(TombArt.texture(id),Rect2(Vector2(-TombArt.FOOT.x,TombArt.BASE-shown-TombArt.FOOT.y),Vector2(TombArt.SIDE,shown)),Rect2(0,0,TombArt.SIDE,shown))
+		var mound: Dictionary = TombArt.mound(age)
+		draw_set_transform(foot,0.0,Vector2.ONE*float(mound.size)*TombArt.PIXEL*size)
+		draw_texture_rect(TombArt.texture(TombArt.MOUND),Rect2(-TombArt.FOOT,Vector2.ONE*TombArt.SIDE),false,Color(1,1,1,float(mound.alpha)))
+	if age < TombArt.CRUSHED and not model.enemy_underground(enemy): # tué sous terre : la tombe sort directement du sol
+		var crushed: Vector2 = TombArt.crush(age)
+		_ghost_alpha = 0.99 # sans les effets d'un ennemi vivant
+		_ghost_stretch = crushed.x
+		_ghost_squash = crushed.y
+		_draw_pillager(foot,enemy,0.5*(1.0-age/TombArt.CRUSHED),{})
+		_ghost_alpha = 1.0
+		_ghost_stretch = 1.0
+		_ghost_squash = 1.0
+	draw_set_transform(Vector2.ZERO)
+	if not SheetAnimations.has_animation(TombArt.DUST_ID,"death"): return
+	if age >= TombArt.LAST_DUST.x: _draw_ground_sheet(TombArt.DUST_ID,foot,(age-TombArt.LAST_DUST.x)*TombArt.LAST_DUST.z,size*TombArt.LAST_DUST.y)
+	elif age >= TombArt.DUST_AT: _draw_ground_sheet(TombArt.DUST_ID,foot,age-TombArt.DUST_AT,size)
 
 func _stage_fading_enemy(enemy: Dictionary, event: Dictionary, age: float, duration: float, flex: bool, flash: bool = true, collapse: float = 0.0) -> void:
 	var foot: Vector2 = project(event.point)
@@ -3269,7 +3313,7 @@ func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.
 		break
 	if _ghost_alpha >= 1.0: _draw_regeneration_swirl(enemy)
 	var body: Transform2D = enemy_body_transform(enemy,facing,pose,model.elapsed,model.active and not walking and not sheet_walk, motion.get("direction", Vector2.ZERO))
-	if _ghost_squash != 1.0: body = body.scaled_local(Vector2(1.0,_ghost_squash))
+	if _ghost_squash != 1.0 or _ghost_stretch != 1.0: body = body.scaled_local(Vector2(_ghost_stretch,_ghost_squash))
 	body.origin += center-Vector2(0,updraft_lift(enemy)) # l'ombre reste sur la route
 	if sheet_walk and id in ROUTE_TILTED_WALKERS: body = route_tilted(body,motion.direction)
 	draw_set_transform_matrix(body)

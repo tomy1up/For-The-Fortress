@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "effect.tomb_dust",
+  "foot": [
+    84,
+    82
+  ],
+  "display_height": 27.694,
+  "animations": {
+    "death": {
+      "file": "death.png",
+      "frames": 18,
+      "frame_size": [
+        168,
+        112
+      ],
+      "mode": "event",
+      "duration": 0.3
+    }
+  }
+}
