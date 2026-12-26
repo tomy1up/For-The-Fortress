@@ -4,6 +4,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-26 — Une tombe par ennemi : 24 dessins et une butte de terre (ouvert)
+- **C'est la commande annoncée dans l'entrée « Reprise après ta pause »** pour la mort du Guerrier orc. Pour la lire avant qu'elle soit sur `main` : `git show origin/feature/mort-tombe:design/Tombes_ennemis.md`.
+- **Décision du porteur du 26 décembre** : un ennemi éliminé se transforme en pierre tombale, et chaque unité a la sienne. Fiche et commande complètes : [design/Tombes_ennemis.md](design/Tombes_ennemis.md), branche `feature/mort-tombe`.
+- **À livrer** : `prototype/assets/tombs/ID.png` (256 × 256, transparent, bas de la pierre en (128, 208)) et `prototype/assets/tombs/butte.png`. Une image fixe par unité, une seule vue. Le jeu fait l'animation, la poussière et l'ombre.
+- **Ordre** : lot 1 (Guerrier orc, Fantassin humain, butte) poussé en premier ; puis les dix autres unités des factions ; puis les douze créatures. Enchaîner sans attendre.
+- **Critère** : reconnaître l'unité à 25 px de haut.
+- **Priorité** par rapport aux lots déjà ouverts : décidée par le porteur.
+
 ### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert)
 - **Où en est le jeu** : v0.343 publiée. La v0.344 est prête sur `origin/feature/unite-marechal`, pas encore sur `main`. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
 - **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`. Tant que la v0.344 n'est pas sur `main`, lis ses pièces avec `git show origin/feature/unite-marechal:CHEMIN`.

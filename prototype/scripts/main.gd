@@ -1076,6 +1076,7 @@ func _capture_timeline(base: String, entries: Array[Dictionary]) -> void:
 			model.wave = wave_number-1
 			if not model.prepare_next_wave(): return
 		if model.phase == "preparation" and not model.start(): return
+		_capture_timed_kills(time)
 		if time > model.elapsed and model.active: model.advance(time-model.elapsed)
 		_capture_forced_kills()
 		_update_interface()
@@ -1085,6 +1086,21 @@ func _capture_timeline(base: String, entries: Array[Dictionary]) -> void:
 		var path: String = ("%s_t%05.2f.png" if wave_number == 0 else "%s_v%02d_t%05.2f.png") % ([base.get_basename(),time] if wave_number == 0 else [base.get_basename(),wave_number,time])
 		var error: Error = get_viewport().get_texture().get_image().save_png(path)
 		print("TIMELINE_FRAME=",JSON.stringify({"time":time,"wave":model.wave,"enemies":model.enemies.size(),"elapsed":model.elapsed,"phase":model.phase,"file":path,"result":error,"eruption":model.eruption_status() if model.eruption_enabled() else {}}))
+
+## Film d'éliminations : `--capture-kills=16:0+2,17.5:1` élimine à 16 s les ennemis de rang 0 et 2 (dans l'ordre d'arrivée), puis à 17,5 s celui de rang 1.
+## Chaque instant se joue une seule fois, à la seconde simulée exacte : des captures lancées séparément montrent le même combat.
+func _capture_timed_kills(until: float) -> void:
+	for argument in OS.get_cmdline_user_args():
+		if not argument.begins_with("--capture-kills="): continue
+		for part in argument.trim_prefix("--capture-kills=").split(","):
+			var pair: PackedStringArray = part.split(":")
+			var instant: float = float(pair[0])
+			if pair.size() < 2 or instant > until or instant <= model.elapsed or not model.active: continue
+			model.advance(instant-model.elapsed)
+			var damage := {}
+			for rank in pair[1].split("+"):
+				if int(rank) < model.enemies.size(): damage[model.enemies[int(rank)].id] = 1000000.0
+			model._apply_damage(damage)
 
 ## Contrôle visuel du signal d'élimination : `--capture-kill=N,AGE` retire les N premiers ennemis à l'instant de l'image, puis laisse passer AGE secondes simulées.
 func _capture_forced_kills() -> void:
