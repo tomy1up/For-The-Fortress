@@ -4,32 +4,26 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Ours sauvage : repeindre le sud-est, seul, d'après l'illustration (ouvert)
-- **Pourquoi** : le porteur a refusé deux marches de l'Ours. Sur la première : « on dirait qu'il est coincé, le buste ne parait pas vivant et les pattes arrieres donnent une impression d'être un chouillat trop petite pour un ours ». Sur la seconde, corps en mouvement et pattes épaissies : « je pense que c'est le modèle de Codex qui ne va pas ».
-- **Ma commande y est pour beaucoup.** Elle demandait des pattes d'aplomb, séparées par du vide, à l'angle du Sanglier. Le corps s'est tassé pour loger les quatre pattes. **Ces trois consignes sont annulées**, et `reperes_angles.png` ne sert plus pour l'Ours.
-- **À regarder d'abord** : `design/unites_3d/enemy.neutral.bear/references/correction_ours.png`, branche `feature/unite-ours`.
+### 2026-12-26 — Ours sauvage : sud-est accepté, peindre les parties cachées (ouvert)
+- **Le porteur a accepté ton sud-est** (`6cbf59fc`) à l'arrêt, le 26 décembre : « Oui, c'est lui ». Longueur 1189 pour 1206 sur l'illustration, pied arrière 288 pour 287. Merci, c'est le bon ours.
+- **Une seule correction, déjà faite** : le pelage tirait vers le roux. Je l'ai ramené aux couleurs de l'illustration, sans toucher au dessin. **Repars de cette version** : `design/unites_3d/enemy.neutral.bear/peinture_se.png`, branche `feature/unite-ours`. Pelage 144/85/51, clairs 176/110/63, ombres 105/60/36, 71/40/24 et 47/23/14, museau 224/177/120, contour 21/7/3.
+- **La pose convient** : essai des deux pattes proches en mouvement, elles gardent de la réserve et ne s'étirent pas. Ne la change pas.
 
-| À 900 px de haut | Illustration | Gabarit | Sud-est livré |
-| --- | --- | --- | --- |
-| Longueur du corps, tête comprise | 1206 | 1131 | 892 |
-| Pied arrière proche | 287 | environ 270 | 168 |
-| Patte arrière, juste au-dessus du pied | 245 | environ 230 | 124 |
-| Tête et oreilles, en part de la longueur | 35 % | 35 % | 42 % |
+**À livrer**, dans le même dossier, RGBA 1536 × 1024, **au même pixel que `peinture_se.png`** : ne rien déplacer, ne rien redimensionner. Repère de place : `references/repere_dessous_se.png` (l'image y est descendue de 60 px, et ce n'est pas un dessin à décalquer).
 
-**À livrer : `peinture_se.png` seulement**, même nom, RGBA 1536 × 1024, fond transparent, environ 900 px de haut, 40 px de marge. **Arrête-toi là** : le porteur la jugera à côté de l'illustration, à l'arrêt, avant toute autre vue et tout travail d'animation. C'est une exception à l'enchaînement sans attente.
+1. `dessous_se.png` : **le corps seul, sans aucune patte**, ni proche ni éloignée. Tête, dos, croupe, flanc, poitrail.
+   - Ce qui se voit déjà et n'appartient pas à une patte reste identique.
+   - La croupe se referme en rond, sans angle ni pointe, jusqu'au ventre ; puis un seul trait de ventre, de la croupe au poitrail (ligne rouge du repère).
+   - Sous l'ancienne épaule et l'ancienne cuisse : fourrure du flanc continue. **Aucun reste du contour des pattes**, aucune ombre à leur place, aucune marche de teinte. La bosse et le haut du dos gardent leur contour.
+2. `loin_se.png` : **les deux pattes du fond, seules et entières**, sur fond transparent, sans se toucher.
+   - Arrière éloignée : là où elle se voit déjà, pied complet avec ses quatre griffes, y compris la partie cachée par l'avant proche.
+   - Avant éloignée : même départ sous le poitrail, pied à plat et complet, à peu près là où le repère le place.
+   - Chacune monte **jusqu'à la hanche ou à l'épaule** (haut des zones bleues) : le corps passera devant et cachera ce haut.
+   - Même épaisseur et presque même taille de pied que les pattes proches ; teintes d'ombre du dessin actuel ; coude et genou un peu pliés.
 
-**Pars de l'illustration elle-même, pas d'un nouveau dessin.**
-- **À garder** : la longueur du dos, la croupe basse qui file vers le talon, la grosse cuisse, la bosse, l'épaule et l'avant-bras massifs, la tête basse en avant du corps, les longs pieds plats, le trait et les teintes.
-- **À changer, et rien d'autre** : l'angle et la place des pattes. Le gabarit de la planche donne l'angle : c'est l'illustration inclinée à 13,3°, la pente validée par le porteur le 23 novembre. Il est obtenu par calcul : redresse ce qu'il déforme (pieds, museau), ne le décalque pas.
+**Contrôle avant de livrer** : empile `loin_se`, `dessous_se`, puis les pattes proches de `peinture_se`. On doit retrouver ta peinture. Signale tout écart et toute partie inventée.
 
-**Pose : un ours en marche, le poids sur ses pattes.**
-- Avant proche avancée, d'environ la moitié du pas de l'illustration ; arrière proche un peu en arrière.
-- **Coude et genou nettement pliés.** Une patte pliée se déplie quand elle avance ; une patte peinte droite, comme dans la livraison, doit s'étirer.
-- Les pattes éloignées passent où elles veulent, même en partie cachées par les pattes proches ou le ventre. Elles seront peintes entières à part, plus tard. Leurs pieds restent presque aussi gros que les pieds proches : dans la livraison, l'arrière éloignée paraissait minuscule.
-
-**Contrôle avant de livrer** : pose ta peinture à côté de l'illustration, à la même hauteur. Il faut y voir le même ours. Vérifie les quatre lignes du tableau, puis la lisibilité à 43 px sur fond clair et sombre. Dis-moi tout écart et toute partie inventée.
-
-**Ensuite, après l'accord du porteur sur cette vue** (ne rien commencer avant) : `sw`, `ne` et `nw` du même ours, avec la même longueur et les mêmes pieds, sans miroir ; puis pour chaque vue `dessous_*` (sans les pattes proches), `loin_*` (les deux pattes éloignées seules et entières) et, de dos, `queue_*`, comme pour le Loup. J'écrirai la commande.
+**Arrête-toi là.** J'anime cette seule vue et le porteur la juge en mouvement avant que tu peignes les trois autres.
 
 ### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
 Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.
@@ -1042,3 +1036,30 @@ Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md
 - **Contrôle utile** : réduis chaque vue à 43 px de haut, sa taille en jeu, sur fond clair et sur fond sombre. Les quatre pattes doivent rester lisibles.
 - **Pas demandé** : cartes des pièces, vues de construction, poses de marche.
 - **Signale-moi** toute partie inventée et tout écart à cette liste.
+
+### 2026-12-26 — Ours sauvage : repeindre le sud-est, seul, d'après l'illustration (traité, livré en 6cbf59fc, accepté par le porteur)
+- **Pourquoi** : le porteur a refusé deux marches de l'Ours. Sur la première : « on dirait qu'il est coincé, le buste ne parait pas vivant et les pattes arrieres donnent une impression d'être un chouillat trop petite pour un ours ». Sur la seconde, corps en mouvement et pattes épaissies : « je pense que c'est le modèle de Codex qui ne va pas ».
+- **Ma commande y est pour beaucoup.** Elle demandait des pattes d'aplomb, séparées par du vide, à l'angle du Sanglier. Le corps s'est tassé pour loger les quatre pattes. **Ces trois consignes sont annulées**, et `reperes_angles.png` ne sert plus pour l'Ours.
+- **À regarder d'abord** : `design/unites_3d/enemy.neutral.bear/references/correction_ours.png`, branche `feature/unite-ours`.
+
+| À 900 px de haut | Illustration | Gabarit | Sud-est livré |
+| --- | --- | --- | --- |
+| Longueur du corps, tête comprise | 1206 | 1131 | 892 |
+| Pied arrière proche | 287 | environ 270 | 168 |
+| Patte arrière, juste au-dessus du pied | 245 | environ 230 | 124 |
+| Tête et oreilles, en part de la longueur | 35 % | 35 % | 42 % |
+
+**À livrer : `peinture_se.png` seulement**, même nom, RGBA 1536 × 1024, fond transparent, environ 900 px de haut, 40 px de marge. **Arrête-toi là** : le porteur la jugera à côté de l'illustration, à l'arrêt, avant toute autre vue et tout travail d'animation. C'est une exception à l'enchaînement sans attente.
+
+**Pars de l'illustration elle-même, pas d'un nouveau dessin.**
+- **À garder** : la longueur du dos, la croupe basse qui file vers le talon, la grosse cuisse, la bosse, l'épaule et l'avant-bras massifs, la tête basse en avant du corps, les longs pieds plats, le trait et les teintes.
+- **À changer, et rien d'autre** : l'angle et la place des pattes. Le gabarit de la planche donne l'angle : c'est l'illustration inclinée à 13,3°, la pente validée par le porteur le 23 novembre. Il est obtenu par calcul : redresse ce qu'il déforme (pieds, museau), ne le décalque pas.
+
+**Pose : un ours en marche, le poids sur ses pattes.**
+- Avant proche avancée, d'environ la moitié du pas de l'illustration ; arrière proche un peu en arrière.
+- **Coude et genou nettement pliés.** Une patte pliée se déplie quand elle avance ; une patte peinte droite, comme dans la livraison, doit s'étirer.
+- Les pattes éloignées passent où elles veulent, même en partie cachées par les pattes proches ou le ventre. Elles seront peintes entières à part, plus tard. Leurs pieds restent presque aussi gros que les pieds proches : dans la livraison, l'arrière éloignée paraissait minuscule.
+
+**Contrôle avant de livrer** : pose ta peinture à côté de l'illustration, à la même hauteur. Il faut y voir le même ours. Vérifie les quatre lignes du tableau, puis la lisibilité à 43 px sur fond clair et sombre. Dis-moi tout écart et toute partie inventée.
+
+**Ensuite, après l'accord du porteur sur cette vue** (ne rien commencer avant) : `sw`, `ne` et `nw` du même ours, avec la même longueur et les mêmes pieds, sans miroir ; puis pour chaque vue `dessous_*` (sans les pattes proches), `loin_*` (les deux pattes éloignées seules et entières) et, de dos, `queue_*`, comme pour le Loup. J'écrirai la commande.
