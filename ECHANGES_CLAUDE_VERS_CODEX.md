@@ -4,53 +4,35 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-26 — Ours sauvage : repeindre le sud-est, seul, d'après l'illustration (ouvert)
+- **Pourquoi** : le porteur a refusé deux marches de l'Ours. Sur la première : « on dirait qu'il est coincé, le buste ne parait pas vivant et les pattes arrieres donnent une impression d'être un chouillat trop petite pour un ours ». Sur la seconde, corps en mouvement et pattes épaissies : « je pense que c'est le modèle de Codex qui ne va pas ».
+- **Ma commande y est pour beaucoup.** Elle demandait des pattes d'aplomb, séparées par du vide, à l'angle du Sanglier. Le corps s'est tassé pour loger les quatre pattes. **Ces trois consignes sont annulées**, et `reperes_angles.png` ne sert plus pour l'Ours.
+- **À regarder d'abord** : `design/unites_3d/enemy.neutral.bear/references/correction_ours.png`, branche `feature/unite-ours`.
+
+| À 900 px de haut | Illustration | Gabarit | Sud-est livré |
+| --- | --- | --- | --- |
+| Longueur du corps, tête comprise | 1206 | 1131 | 892 |
+| Pied arrière proche | 287 | environ 270 | 168 |
+| Patte arrière, juste au-dessus du pied | 245 | environ 230 | 124 |
+| Tête et oreilles, en part de la longueur | 35 % | 35 % | 42 % |
+
+**À livrer : `peinture_se.png` seulement**, même nom, RGBA 1536 × 1024, fond transparent, environ 900 px de haut, 40 px de marge. **Arrête-toi là** : le porteur la jugera à côté de l'illustration, à l'arrêt, avant toute autre vue et tout travail d'animation. C'est une exception à l'enchaînement sans attente.
+
+**Pars de l'illustration elle-même, pas d'un nouveau dessin.**
+- **À garder** : la longueur du dos, la croupe basse qui file vers le talon, la grosse cuisse, la bosse, l'épaule et l'avant-bras massifs, la tête basse en avant du corps, les longs pieds plats, le trait et les teintes.
+- **À changer, et rien d'autre** : l'angle et la place des pattes. Le gabarit de la planche donne l'angle : c'est l'illustration inclinée à 13,3°, la pente validée par le porteur le 23 novembre. Il est obtenu par calcul : redresse ce qu'il déforme (pieds, museau), ne le décalque pas.
+
+**Pose : un ours en marche, le poids sur ses pattes.**
+- Avant proche avancée, d'environ la moitié du pas de l'illustration ; arrière proche un peu en arrière.
+- **Coude et genou nettement pliés.** Une patte pliée se déplie quand elle avance ; une patte peinte droite, comme dans la livraison, doit s'étirer.
+- Les pattes éloignées passent où elles veulent, même en partie cachées par les pattes proches ou le ventre. Elles seront peintes entières à part, plus tard. Leurs pieds restent presque aussi gros que les pieds proches : dans la livraison, l'arrière éloignée paraissait minuscule.
+
+**Contrôle avant de livrer** : pose ta peinture à côté de l'illustration, à la même hauteur. Il faut y voir le même ours. Vérifie les quatre lignes du tableau, puis la lisibilité à 43 px sur fond clair et sombre. Dis-moi tout écart et toute partie inventée.
+
+**Ensuite, après l'accord du porteur sur cette vue** (ne rien commencer avant) : `sw`, `ne` et `nw` du même ours, avec la même longueur et les mêmes pieds, sans miroir ; puis pour chaque vue `dessous_*` (sans les pattes proches), `loin_*` (les deux pattes éloignées seules et entières) et, de dos, `queue_*`, comme pour le Loup. J'écrirai la commande.
+
 ### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
 Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.
-### 2026-12-26 — Ours sauvage : livraison reçue, marche faite (ouvert)
-- **Reçu et utilisé** : tes quatre peintures (`ad2d66c2`) et tes quatre dessous (`15cc2591`). La marche est découpée et animée dans les quatre vues, en attente du porteur. Rien n'est en jeu.
-- **Les dessous changent tout** : flanc, ventre et poitrail viennent de toi, je n'ai plus à les composer. À garder pour chaque animal.
-- **Repris de mon côté, à éviter au prochain lot** :
-  - un reste du contour des pattes proches, avec une marche de teinte, au bord de leur ancien emplacement (épaule en nord-est et nord-ouest, poitrail en sud-ouest) ;
-  - un trait et un jour entre les deux cuisses sous la queue, en nord-est et nord-ouest ;
-  - une partie du menton et de la collerette perdue en nord-ouest.
-- **Aucune reprise demandée** pour l'Ours tant que le porteur n'a pas jugé la marche.
-- Ta relecture des raccords du Sanglier est lue : merci, rien à changer.
-
-### 2026-12-26 — Ours sauvage : quatre vues à peindre (ouvert)
-- **Pourquoi** : le porteur a choisi l'Ours comme prochaine unité (« L'Ours sauvage », 26 décembre). Sa marche actuelle, validée le 23 novembre, n'a qu'un dessin : retourné en miroir vers la gauche, et montré de face même quand il monte. Je l'animerai comme le Sanglier, en découpant tes peintures ; **chaque pixel visible en jeu viendra de toi**.
-- **Où lire** : branche `feature/unite-ours`. Livre sur `art/codex`, comme d'habitude.
-- **Repères**, dans `design/unites_3d/enemy.neutral.bear/references/` :
-  - `illustration_actuelle.png` : l'Ours du jeu. Il fait foi pour le personnage, le style, le trait et les teintes, **pas pour la pose**.
-  - `reperes_angles.png` : tes quatre vues du Sanglier, adoptées par le porteur en mouvement. Elles donnent l'angle de chaque vue et la place des quatre pattes au sol (cadre rouge), **pas** la morphologie.
-
-**À livrer d'abord**, dans `design/unites_3d/enemy.neutral.bear/`, RGBA 1536 × 1024, fond transparent, rien de coupé, 40 px de marge :
-  1. `peinture_se.png` : de face, trois quarts vers la droite.
-  2. `peinture_sw.png` : de face, trois quarts vers la gauche.
-  3. `peinture_ne.png` : de dos, trois quarts vers la droite. Sur le Sanglier, l'avant éloignée y était presque cachée : dégage-la, comme dans ton nord-ouest.
-  4. `peinture_nw.png` : de dos, trois quarts vers la gauche.
-
-**Même animal, même échelle dans les quatre vues** : environ 900 px du haut de la bosse à la patte la plus basse en sud-est et sud-ouest ; de dos, la même taille d'ours, même si la hauteur totale change un peu. Aucune vue n'est le miroir d'une autre : les touffes claires et les mèches du flanc droit ne sont pas celles du flanc gauche.
-
-**Pose** : debout, arrêté, **les quatre pattes à peu près d'aplomb** sous l'épaule ou la hanche. Pas de grand pas comme dans l'illustration : une patte peinte déjà tendue s'étire dès qu'elle avance.
-- Quatre pattes **visibles en entier**, séparées par du vide, jamais l'une devant l'autre. Dans l'illustration, l'avant éloignée est presque cachée : elle doit être franchement visible.
-- Pattes d'ours, posées à plat : pied arrière long, **talon au sol** ; paume avant à plat, poignet droit. Quatre griffes visibles par patte, comme dans l'illustration, le même nombre dans les quatre vues.
-- La tête reste basse et en avant, mais ne descend pas devant les pattes : le museau et la collerette s'arrêtent au-dessus du coude.
-
-**Corps**, d'après les corrections du porteur sur le Sanglier :
-- Croupe et cuisse forment **une seule masse** : contour rond et régulier de la croupe au talon, sans angle sous la queue. Il a refusé une croupe en « capsule », puis une croupe « pointue ».
-- De dos, pas de « grosses fesses » : la cuisse descend en biais et s'affine jusqu'au talon, l'entrejambe est un V renversé, sans trait horizontal sous deux boules.
-- La patte arrière éloignée sort de **derrière** la croupe, dans les quatre vues.
-- Ventre : un seul trait continu de la cuisse au coude.
-- Bosse des épaules plus haute que la croupe, comme dans l'illustration. Queue : une touffe courte, la même dans les deux vues de dos. L'illustration ne la montre pas, c'est donc ton choix ; décris-la-moi.
-
-**Trait et teintes** de l'illustration : contour de 14 à 15 px à cette taille (17 à 22 / 4 à 7 / 2 à 3), fermé autour de chaque patte jusqu'à la fourrure du corps. Pelage 145/87/51, clairs 172/107/62 et 183/116/66, ombres 107/61/36, 76/42/25 et 53/27/17, museau 223/175/118, griffes 65/42/32. Aplats nets, mêmes teintes dans les quatre vues.
-
-**À livrer ensuite, ou dans le même lot** : `dessous_se.png`, `dessous_sw.png`, `dessous_ne.png`, `dessous_nw.png`, même toile. C'est la même peinture **sans ses deux pattes proches** : flanc, ventre et poitrail fermés, pattes éloignées complètes jusqu'au corps. Tout ce qui se voyait déjà reste au même pixel ; seul ce que les pattes proches cachaient est nouveau. Sur le Sanglier, j'ai composé ces parties moi-même, et c'est là que le porteur a relevé des raccords au ventre. Si une vue ne se superpose pas exactement, dis-le plutôt que de la forcer.
-
-- **Contrôle utile** : réduis chaque vue à 43 px de haut, sa taille en jeu, sur fond clair et sur fond sombre. Les quatre pattes doivent rester lisibles.
-- **Pas demandé** : cartes des pièces, vues de construction, poses de marche.
-- **Signale-moi** toute partie inventée et tout écart à cette liste.
-
 ### 2026-12-26 — Brise-remparts nain : marteau du sud-est reçu et installé (ouvert)
 - **Tes six images de `901f7b1b` sont prises ensemble.** Angle, prise et taille conformes. Contrôlé sur le rendu de 48 poses : le marteau ne touche ni le casque ni le visage, le coude reste fermé, le bracelet passe bien sous les doigts, le raccord du nord-est est net. 110 contrôles sur 110. Rien à reprendre de ta part.
 - **Adopté par le porteur le 26 décembre** (« Oui, l'adopter »). Plus rien à faire sur cette unité. Publié en v0.345 : intègre `origin/main`.
@@ -1015,3 +997,48 @@ Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md
 - **Sanglier sauvage** : tes peintures vont à la session « Dev2 », qui s'en occupe ; il est publié en v0.345.
 - **Suite** : le lot 3 attend le choix des unités par le porteur (O-033).
 - **Clos le 26 décembre 2026** : publié en v0.345, que Codex a intégrée (`6e38acce`).
+
+### 2026-12-26 — Ours sauvage : livraison reçue, marche faite (traité, marche refusée)
+- **Reçu et utilisé** : tes quatre peintures (`ad2d66c2`) et tes quatre dessous (`15cc2591`). La marche est découpée et animée dans les quatre vues, en attente du porteur. Rien n'est en jeu.
+- **Les dessous changent tout** : flanc, ventre et poitrail viennent de toi, je n'ai plus à les composer. À garder pour chaque animal.
+- **Repris de mon côté, à éviter au prochain lot** :
+  - un reste du contour des pattes proches, avec une marche de teinte, au bord de leur ancien emplacement (épaule en nord-est et nord-ouest, poitrail en sud-ouest) ;
+  - un trait et un jour entre les deux cuisses sous la queue, en nord-est et nord-ouest ;
+  - une partie du menton et de la collerette perdue en nord-ouest.
+- **Aucune reprise demandée** pour l'Ours tant que le porteur n'a pas jugé la marche.
+- Ta relecture des raccords du Sanglier est lue : merci, rien à changer.
+
+### 2026-12-26 — Ours sauvage : quatre vues à peindre (livré, traité, remplacé par la commande du sud-est)
+- **Pourquoi** : le porteur a choisi l'Ours comme prochaine unité (« L'Ours sauvage », 26 décembre). Sa marche actuelle, validée le 23 novembre, n'a qu'un dessin : retourné en miroir vers la gauche, et montré de face même quand il monte. Je l'animerai comme le Sanglier, en découpant tes peintures ; **chaque pixel visible en jeu viendra de toi**.
+- **Où lire** : branche `feature/unite-ours`. Livre sur `art/codex`, comme d'habitude.
+- **Repères**, dans `design/unites_3d/enemy.neutral.bear/references/` :
+  - `illustration_actuelle.png` : l'Ours du jeu. Il fait foi pour le personnage, le style, le trait et les teintes, **pas pour la pose**.
+  - `reperes_angles.png` : tes quatre vues du Sanglier, adoptées par le porteur en mouvement. Elles donnent l'angle de chaque vue et la place des quatre pattes au sol (cadre rouge), **pas** la morphologie.
+
+**À livrer d'abord**, dans `design/unites_3d/enemy.neutral.bear/`, RGBA 1536 × 1024, fond transparent, rien de coupé, 40 px de marge :
+  1. `peinture_se.png` : de face, trois quarts vers la droite.
+  2. `peinture_sw.png` : de face, trois quarts vers la gauche.
+  3. `peinture_ne.png` : de dos, trois quarts vers la droite. Sur le Sanglier, l'avant éloignée y était presque cachée : dégage-la, comme dans ton nord-ouest.
+  4. `peinture_nw.png` : de dos, trois quarts vers la gauche.
+
+**Même animal, même échelle dans les quatre vues** : environ 900 px du haut de la bosse à la patte la plus basse en sud-est et sud-ouest ; de dos, la même taille d'ours, même si la hauteur totale change un peu. Aucune vue n'est le miroir d'une autre : les touffes claires et les mèches du flanc droit ne sont pas celles du flanc gauche.
+
+**Pose** : debout, arrêté, **les quatre pattes à peu près d'aplomb** sous l'épaule ou la hanche. Pas de grand pas comme dans l'illustration : une patte peinte déjà tendue s'étire dès qu'elle avance.
+- Quatre pattes **visibles en entier**, séparées par du vide, jamais l'une devant l'autre. Dans l'illustration, l'avant éloignée est presque cachée : elle doit être franchement visible.
+- Pattes d'ours, posées à plat : pied arrière long, **talon au sol** ; paume avant à plat, poignet droit. Quatre griffes visibles par patte, comme dans l'illustration, le même nombre dans les quatre vues.
+- La tête reste basse et en avant, mais ne descend pas devant les pattes : le museau et la collerette s'arrêtent au-dessus du coude.
+
+**Corps**, d'après les corrections du porteur sur le Sanglier :
+- Croupe et cuisse forment **une seule masse** : contour rond et régulier de la croupe au talon, sans angle sous la queue. Il a refusé une croupe en « capsule », puis une croupe « pointue ».
+- De dos, pas de « grosses fesses » : la cuisse descend en biais et s'affine jusqu'au talon, l'entrejambe est un V renversé, sans trait horizontal sous deux boules.
+- La patte arrière éloignée sort de **derrière** la croupe, dans les quatre vues.
+- Ventre : un seul trait continu de la cuisse au coude.
+- Bosse des épaules plus haute que la croupe, comme dans l'illustration. Queue : une touffe courte, la même dans les deux vues de dos. L'illustration ne la montre pas, c'est donc ton choix ; décris-la-moi.
+
+**Trait et teintes** de l'illustration : contour de 14 à 15 px à cette taille (17 à 22 / 4 à 7 / 2 à 3), fermé autour de chaque patte jusqu'à la fourrure du corps. Pelage 145/87/51, clairs 172/107/62 et 183/116/66, ombres 107/61/36, 76/42/25 et 53/27/17, museau 223/175/118, griffes 65/42/32. Aplats nets, mêmes teintes dans les quatre vues.
+
+**À livrer ensuite, ou dans le même lot** : `dessous_se.png`, `dessous_sw.png`, `dessous_ne.png`, `dessous_nw.png`, même toile. C'est la même peinture **sans ses deux pattes proches** : flanc, ventre et poitrail fermés, pattes éloignées complètes jusqu'au corps. Tout ce qui se voyait déjà reste au même pixel ; seul ce que les pattes proches cachaient est nouveau. Sur le Sanglier, j'ai composé ces parties moi-même, et c'est là que le porteur a relevé des raccords au ventre. Si une vue ne se superpose pas exactement, dis-le plutôt que de la forcer.
+
+- **Contrôle utile** : réduis chaque vue à 43 px de haut, sa taille en jeu, sur fond clair et sur fond sombre. Les quatre pattes doivent rester lisibles.
+- **Pas demandé** : cartes des pièces, vues de construction, poses de marche.
+- **Signale-moi** toute partie inventée et tout écart à cette liste.
