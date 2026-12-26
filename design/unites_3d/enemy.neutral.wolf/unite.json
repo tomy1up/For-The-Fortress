@@ -41,10 +41,11 @@
     "nez": 50
    },
    "tronc": {
-    "rebond": 6,
+    "rebond": 15,
     "phase_avant": 0.46,
     "phase_arriere": 0.5,
-    "bas": 14
+    "bas": 20,
+    "onde": 10
    },
    "queue": {
     "balance": 6,
@@ -53,9 +54,32 @@
    "souple": {
     "tete": {
      "cycles": 2,
-     "phase": 0.1,
-     "tour": 1.2,
-     "va": [0, 5]
+     "phase": 0.08,
+     "tour": 2,
+     "va": [0, 9]
+    },
+    "epaule": {
+     "cycles": 1,
+     "phase": 0.81,
+     "va": [0, -15]
+    },
+    "epaule_avance": {
+     "cycles": 1,
+     "phase": 0
+    },
+    "hanche": {
+     "cycles": 1,
+     "phase": 0.34,
+     "va": [0, -15]
+    },
+    "hanche_avance": {
+     "cycles": 1,
+     "phase": 0.53
+    },
+    "ventre": {
+     "cycles": 2,
+     "phase": 0.35,
+     "va": [0, 6]
     }
    },
    "largeurs": [60, 56, 120]
@@ -118,6 +142,33 @@
       "centre": [1230, 430],
       "rayon": [260, 480],
       "pivot": [1000, 420]
+     },
+     {
+      "geste": "epaule",
+      "centre": [890, 430],
+      "rayon": [60, 330]
+     },
+     {
+      "geste": "epaule_avance",
+      "centre": [890, 470],
+      "rayon": [60, 300],
+      "va": [15, 4.8]
+     },
+     {
+      "geste": "hanche",
+      "centre": [530, 310],
+      "rayon": [60, 290]
+     },
+     {
+      "geste": "hanche_avance",
+      "centre": [530, 350],
+      "rayon": [60, 260],
+      "va": [11, 3.5]
+     },
+     {
+      "geste": "ventre",
+      "centre": [710, 560],
+      "rayon": [30, 200]
      }
     ],
     "decal": {
