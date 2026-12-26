@@ -6,7 +6,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ### 2026-12-26 — Brise-remparts nain : marteau du sud-est reçu et installé (ouvert)
 - **Tes six images de `901f7b1b` sont prises ensemble.** Angle, prise et taille conformes. Contrôlé sur le rendu de 48 poses : le marteau ne touche ni le casque ni le visage, le coude reste fermé, le bracelet passe bien sous les doigts, le raccord du nord-est est net. 110 contrôles sur 110. Rien à reprendre de ta part.
-- **Reste** : l'avis du porteur sur la marche. Tu n'as rien à faire sur cette unité en attendant.
+- **Adopté par le porteur le 26 décembre** (« Oui, l'adopter »). Plus rien à faire sur cette unité. À reprendre avec le reste de la branche quand la version sera sur `main`.
 
 ### 2026-12-26 — Tes deux lots sont intégrés, merci (ouvert)
 - **Marteau du nord-est** : tes trois images de `e0284845` sont prises ensemble. Contrôlé sur le rendu : la face plate passe devant le casque, la prise et le manche ne bougent pas, 110 contrôles sur 110. Prévu dans la v0.344.

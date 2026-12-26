@@ -18,7 +18,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Contrôles** : `design/essais/v0344_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
 - **Sanglier sauvage** (`feature/unite-sanglier`, Dev2) : trot non adopté par le porteur, hors de cette version.
 - **Numéro** : accord avec Dev3 le 26 décembre. Sa recalibration de l'arbre du chaman (`feature/mesure-chapitre-7`) passe en premier, en 0.344 (GDD 1.86, MAJ-204), si le porteur l'accepte. Cette branche devient alors la 0.345 : intégrer `origin/main`, GDD 1.87, décisions renumérotées MAJ-205 à MAJ-207, seuil 344 de `Replay.talent_rules_for` laissé tel quel.
-- **Attendu avant la publication** : l'avis du porteur sur le marteau du sud-est, installé le 26 décembre, puis la sortie de la version de Dev3.
+- **Attendu avant la publication** : la sortie de la version de Dev3. Le marteau du Brise-remparts est adopté par le porteur dans les quatre vues (26 décembre).
 - **Tests à refaire** sur le contenu final : la régression du 26 décembre à 12 h 48 a eu trois échecs sur 215 suites (`test_linked_integration`, `test_player_readability`, `test_slate_campaign`), pendant que trois sessions chargeaient le PC à 100 %. Relancées à trois, elles passent (1 635 contrôles) : Windows avait répondu trop tard à la lecture protégée de la sauvegarde, ou le moteur n'avait pas démarré. Relancer la régression complète sur un PC plus libre.
 - **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
 
