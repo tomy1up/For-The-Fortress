@@ -1,4 +1,5 @@
 {
+  "jeu": {"vitesse": 1.0, "taille": 1.0},
   "id": "enemy.alliance.infantry",
   "nom": "Fantassin humain",
   "taille_jeu": 34.0,
@@ -1312,5 +1313,6 @@
       }
     }
   },
-  "jambes": {}
+  "trait": {"cuisse": true},
+  "jambes": {"se": {"hanche_u": 4.0, "cuisse": 1.4, "tibia": 1.25, "voie": 1.2, "avant": 0.95}, "ne": {"genou": 0.75, "hanche_u": 4.7, "cuisse": 1.9, "tibia": 1.25, "voie": 1.2, "avant": 1.25, "hanches": 0.3, "r_cuisse": 0.62, "galbe": -0.12}}
 }

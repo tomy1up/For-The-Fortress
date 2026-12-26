@@ -927,6 +927,8 @@
  },
  "jambes": {
   "commun": {
+   "genou": 9,
+   "genou_fin": 41,
    "hanche_u": 3.15,
    "cuisse": 1.0,
    "tibia": 1.52,
@@ -1046,6 +1048,7 @@
    ]
   },
   "ne": {
+   "genou_fin": 21,
    "x0": 520,
    "y0": 778,
    "cap": -32,
@@ -1068,10 +1071,19 @@
      0.12
     ]
    ],
-   "pied": 0.78
+   "pied": 0.78,
+   "bande": [
+    -0.02,
+    0.17,
+    0.74,
+    0.42,
+    0.7
+   ],
+   "ilot": 11
   }
  },
  "trait": {
+  "raccord": true,
   "peint": 7.0,
   "contour": 7.0,
   "interieur": 5.0,

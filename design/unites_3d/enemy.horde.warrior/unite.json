@@ -1,4 +1,5 @@
 {
+  "jeu": {"vitesse": 1.0, "taille": 1.0},
   "id": "enemy.horde.warrior",
   "nom": "Guerrier orc",
   "display_height": 63.32,
@@ -35,9 +36,10 @@
     "se": {"place": {"ech": 1.1152, "tr": [135.3, 118.9]}},
     "ne": {"place": {"ech": 1.2129, "tr": [242.1, 233.6]}},
     "sw": {"contour_peinture": 7.0, "place": {"tr": [122.0, 118.0]}, "epaule": {"bras.L": 0.0}, "statique": {"bras.L": [0.01, -0.14, -0.99], "avantbras.L": [0.68, -0.65, 0.32], "main.L": [0.63, -0.47, 0.61], "bras.R": [-0.59, -0.02, -0.81], "avantbras.R": [-0.68, -0.13, -0.72], "main.R": [-0.19, -0.15, -0.97]}},
-    "nw": {"contour_peinture": 6.4, "statique": {"bras.L": [0.45, 0.32, -0.8], "avantbras.L": [0.7, -0.44, 0.56], "main.L": [0.38, -0.46, 0.8]}}
+    "nw": {"contour_peinture": 6.4, "genou_fin": 21, "statique": {"bras.L": [0.45, 0.32, -0.8], "avantbras.L": [0.7, -0.44, 0.56], "main.L": [0.38, -0.46, 0.8]}}
   },
-  "jambes": {"ne": {"lumiere_matiere": {"cuisse": [0.04, 0.8], "botte": [0.24, 0.96]}}},
+  "jambes": {"se": {"hanche_u": 4.0, "cuisse": 1.4, "tibia": 1.25, "voie": 1.2, "avant": 0.95}, "ne": {"genou": 0.75, "hanche_u": 4.7, "cuisse": 1.9, "tibia": 1.25, "voie": 1.2, "avant": 1.25, "lumiere_matiere": {"cuisse": [0.04, 0.8], "botte": [0.24, 0.96]}, "hanches": 0.3, "r_cuisse": 0.62, "galbe": -0.12}},
+  "trait": {"cuisse": true},
   "teintes_dos": {
     "rouge": [0.824, 0.77, 0.787],
     "brun": [0.879, 0.87, 0.846],

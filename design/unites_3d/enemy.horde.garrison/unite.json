@@ -1,4 +1,8 @@
 {
+ "jeu": {
+  "vitesse": 0.6,
+  "taille": 1.6
+ },
  "id": "enemy.horde.garrison",
  "nom": "Capitaine orc",
  "taille_jeu": 34.0,
@@ -292,6 +296,24 @@
       [
        420,
        100
+      ]
+     ],
+     [
+      [
+       303,
+       370
+      ],
+      [
+       315,
+       370
+      ],
+      [
+       315,
+       385
+      ],
+      [
+       303,
+       385
       ]
      ]
     ]
@@ -826,13 +848,37 @@
      53
     ]
    },
-   "derriere": [
+   "bout": 2500, "derriere": [
     "bouclier"
-   ]
+   ],
+   "coupe": {
+    "main.L": [
+     [
+      [
+       502,
+       449
+      ],
+      [
+       489,
+       449
+      ],
+      [
+       489,
+       466
+      ],
+      [
+       502,
+       466
+      ]
+     ]
+    ]
+   }
   }
  },
  "jambes": {
   "commun": {
+   "genou": 9,
+   "genou_fin": 21,
    "hanche_u": 3.3,
    "cuisse": 1.15,
    "tibia": 1.4,
@@ -919,10 +965,18 @@
    "avant": 1.25,
    "pied": 0.8,
    "cuisse": 1.49,
-   "tibia": 1.27
+   "tibia": 1.27,
+   "bande": [
+    0.05,
+    0.19,
+    0.7,
+    0.42,
+    1
+   ]
   }
  },
  "trait": {
+  "raccord": true,
   "peint": 7.0,
   "contour": 7.0,
   "interieur": 5.0,

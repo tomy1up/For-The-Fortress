@@ -9,7 +9,7 @@ ICI = Path(__file__).resolve().parent
 DEPOT = ICI.parents[2]
 OUTILS = DEPOT.parent / ".tools"
 UNITES = DEPOT / "design" / "unites_3d"
-TRAVAIL = OUTILS / "animation_3d"
+TRAVAIL = Path(os.environ.get("ANIMATION_TRAVAIL", OUTILS / "animation_3d"))  # un autre dossier isole un essai du rendu d'une autre session
 JEU = DEPOT / "prototype" / "assets" / "animations"
 BLENDER = OUTILS / "blender-4.5.18-windows-x64" / "blender.exe"
 GODOT = OUTILS / "Godot-4.7.2" / "Godot_v4.7.2-stable_win64_console.exe"
@@ -101,6 +101,16 @@ def dossier(unite, *sous):
     d = TRAVAIL.joinpath(unite, *sous)
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def film_lisible(brut, sortie):
+    """Passe en H.264 une vidéo écrite par OpenCV (« mp4v », que seul VLC lit), puis efface le brut."""
+    import subprocess
+    p = subprocess.run([str(BLENDER), "-b", "--factory-startup", "--python-exit-code", "1", "--python", str(ICI / "b_video.py"), "--", str(brut), str(sortie)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if "FILM " not in p.stdout:
+        raise SystemExit("ECHEC b_video.py\n" + (p.stdout + p.stderr)[-2000:])
+    Path(brut).unlink()
 
 
 # --- images (cv2 et PIL ne sont chargés que hors de Blender)

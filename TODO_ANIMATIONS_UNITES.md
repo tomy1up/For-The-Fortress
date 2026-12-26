@@ -11,6 +11,7 @@
 > - **Fait en v0.340** : marche du Garde noir, avec l'étude de Codex `gardes_v0325` retouchée par Claude Code (épée du sud-ouest, bouclier de dos, cape), adoptée par le porteur, 23 décembre.
 > - **Fait en v0.341** : marche du Chef de guerre orc, avec l'étude de Codex `chefs_v0326` retouchée par Claude Code (manche de dos, épaulière, cape), adoptée par le porteur, 24 décembre.
 > - **Fait en v0.342** : marche du Capitaine orc (études `garnison` de Codex, petites vues agrandies par Claude Code) et course de l'Éclaireur gobelin (étude `eclaireurs_v0326`), adoptées par le porteur, 24 décembre.
+> - **Prêts sur `feature/unite-marechal`, pas encore publiés** : marche du Maréchal (étude `chefs_v0326`, jugée « bien mieux » par le porteur, 24 décembre) et course de l'Éclaireur elfe (étude `eclaireurs_v0326`, adoptée par le porteur, 25 décembre).
 > - **Arrêtés** : appuis, virages et marche dessinée du Guerrier orc ; cycles directionnels du Fantassin humain, du Capitaine humain, du Garde royal, du Garde noir, des Éclaireurs elfe et gobelin, du Colosse troll, du Brise-remparts nain, du Maréchal de l'Alliance et du Chef de guerre orc. Leurs études restent comme documentation.
 > - Les gestes et marches dessinés restent en jeu jusqu'à leur remplacement contrôlé.
 
@@ -92,7 +93,7 @@ Les attaquants sont ceux du camp opposé au joueur. Chaque profil a donc **deux 
 | 7 (boss) | Maréchal de l'Alliance | Chef de guerre orc | Image fixe |
 | **10 (nouveau)** | **Capitaine de garnison humain** | **Capitaine de garnison orc** | **Silhouette provisoire du maréchal / chef de guerre** |
 
-Neutres : Loup de meute (profil 0 ; **seule marche approuvée**, `design/Marche_loup_v0108.md`, `Orientation_loup_v0109.md`), Sanglier sauvage (profil 2 ; études non approuvées dans `design/essais/sanglier_*`), Ours sauvage (profil 3 ; image fixe), Tortue gardienne des berges (profil 8 ; image fixe), **Noyé (profil 9 ; nouveau, silhouette de tortue provisoire)**.
+Neutres : Loup de meute (profil 0 ; **seule marche approuvée**, `design/Marche_loup_v0108.md`, `Orientation_loup_v0109.md`), Sanglier sauvage (profil 2 ; **trot adopté le 26 décembre 2026**, v0.345, guide étape 0 bis), Ours sauvage (profil 3 ; image fixe), Tortue gardienne des berges (profil 8 ; image fixe), **Noyé (profil 9 ; nouveau, silhouette de tortue provisoire)**.
 
 Anciennes illustrations non rattachées à un profil actuel : `assets/enemies/grouillant_v001.png`, `pillard_v001.png`, `sprinter_v001.png` (à relier ou retirer, à décider avec Claude Code).
 

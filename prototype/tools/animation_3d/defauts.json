@@ -116,6 +116,7 @@
       "cuisse": 1.32,
       "tibia": 1.2,
       "epais": 1.0,
+      "galbe": 0.08, "r_cuisse": 0.8,
       "pied": 1.0,
       "revers": [0.16, 0.8],
       "lumiere": [-0.35, 0.75, 0.6],

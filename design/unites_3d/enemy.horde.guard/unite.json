@@ -1,4 +1,5 @@
 {
+ "jeu": {"vitesse": 0.75, "taille": 1.3},
  "id": "enemy.horde.guard",
  "nom": "Garde noir",
  "taille_jeu": 34.0,
@@ -793,6 +794,7 @@
    "tibia": 1.5
   },
   "ne": {
+   "bande": [0.04, 0.15, 0.6, 0.4, 1.2],
    "x0": 520,
    "y0": 780,
    "hanche_u": 3.7,
@@ -808,6 +810,7 @@
   }
  },
  "trait": {
+  "raccord": true,
   "peint": 7.0,
   "contour": 7.0,
   "interieur": 5.0,
