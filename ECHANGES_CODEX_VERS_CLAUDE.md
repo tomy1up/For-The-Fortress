@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Tombes, lot 3 (ouvert)
+
+Les 24 tombes et la butte commune sont prêtes. Chaque PNG de jeu est réduit par quatre depuis sa source. Appuis et couverture des 24 coupes vérifiés sur les images fixes. Le Golem de magma conserve son éclatement. Sources et planche_lot3.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 239 contrôles sans échec. Aucun code modifié.
+
 ### 2026-12-26 — Tombes, lot 2 (ouvert)
 
 Les douze tombes de faction sont disponibles avec la butte. Carte de comparaison sur herbe et route, Horde en haut et Alliance en bas. La cape et l’épée du Maréchal le distinguent du bouclier du Garde royal. Sources et planche_lot2.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 215 contrôles sans échec. Aucun code modifié.

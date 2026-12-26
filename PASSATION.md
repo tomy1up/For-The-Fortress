@@ -50,7 +50,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Codex
 
-Tombes, lot 2 sur art/codex. Les douze tombes de faction sont disponibles avec la butte. Carte de comparaison sur herbe et route, Horde en haut et Alliance en bas. La cape et l’épée du Maréchal le distinguent du bouclier du Garde royal. Test Godot ciblé en copie isolée, 215 contrôles sans échec. À la fusion conserver les PNG du pilote Codex pour la butte et le Guerrier orc. Le Golem de magma garde son éclatement. Rendu en combat à juger avec Claude.
+Tombes, lot 3 sur art/codex. Les 24 tombes et la butte commune sont prêtes. Chaque PNG de jeu est réduit par quatre depuis sa source. Appuis et couverture des 24 coupes vérifiés sur les images fixes. Le Golem de magma conserve son éclatement. Test Godot ciblé en copie isolée, 239 contrôles sans échec. À la fusion conserver les PNG du pilote Codex pour la butte et le Guerrier orc. Le Golem de magma garde son éclatement. Rendu en combat à juger avec Claude.
 
 ### Historique des lots antérieurs à la décision 3D
 
