@@ -323,6 +323,18 @@ func verify_talents() -> void:
 	check(menu.next_rank == null or menu.next_rank.get_child(1).get_child(1).text == menu._rank_gain(open_index).replace(" et ses alternatives",""),"Après investissement : gains du rang suivant")
 	check(gain_before != menu._rank_gain(open_index),"Le rang investi change les gains affichés")
 	note("rank_invested")
+	# Repli en 13 px : depuis la v0.344 (talents du chaman), plus aucune fiche ne tombe juste dans cette taille à la largeur de l'écran. Une vraie fiche, rétrécie, y passe.
+	var full_width: float = menu.detail_text.size.x
+	menu._inspect(open_index)
+	var open_gain: String = menu._rank_gain(open_index)
+	for narrow in range(int(full_width),200,-4):
+		menu.detail_text.size.x = narrow
+		menu._show_next_rank(open_gain,menu._node_state(open_index) == "available")
+		if menu.next_rank != null and menu.next_rank.get_child(0).get_theme_font_size("font_size") == 13:
+			check_band(menu,open_index,"Fiche rétrécie à %d px" % narrow)
+			break
+	menu.detail_text.size.x = full_width
+	menu._inspect(open_index)
 	# Rien ne tient, même en 11 px : description sur deux lignes en 11 px (2 × 16 + 3), bandeau d'une ligne (16 + 6), coût d'une ligne (16) font 73 px,
 	# 79 px avec les deux écarts de 3 px. La fiche d'origine reste.
 	var source: Label = menu.detail_text

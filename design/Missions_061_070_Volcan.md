@@ -94,6 +94,7 @@ Ces résultats décrivent les stratégies automatiques essayées. Ils ne constit
 **Points à retenir.**
 - Les deux factions ont maintenant une difficulté comparable : la Horde ne retarde plus et l'Alliance n'écrase plus les cartes.
 - Missions les plus difficiles dans les deux factions : le Pont d'Obsidienne (66, 7 et 12 victoires sur 108), le Cratère Jumeau (68) et la Route des Cendres (69). Le Seuil des Cendres, les Coulées Figées et le Cœur du Volcan, côté Horde, sont gagnés presque à tous coups.
+- **Remesuré le 25 décembre 2026 sur la v0.343** : le Pont d'Obsidienne n'est plus un pic de difficulté, voir [Remesure_chapitre7_v0343.md](Remesure_chapitre7_v0343.md). Les points ci-dessus et le suivant décrivent la v0.169.
 - La courbe de difficulté du chapitre n'est pas croissante : le Pont d'Obsidienne, au milieu, est la carte la plus dure. Ajuster ces cartes reste possible après décision du porteur.
 
 ## Vérifications

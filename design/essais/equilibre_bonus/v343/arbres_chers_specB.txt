@@ -1,0 +1,22 @@
+== mage parties 022 identiques à l'étude principale (témoin en spécialisation A) : 300 / 300
+  ordre 020 marge 6.6, victoires 25 %
+  ordre 021 marge 11.3, victoires 35 %
+  ordre 022 marge 14.0, victoires 41 %
+  ordre 200 marge 23.4, victoires 55 %
+  ordre 201 marge 20.3, victoires 48 %
+  ordre 202 marge 20.2, victoires 50 %
+  meilleure armée par tirage, par mission : {61: 47.7, 62: 7.3, 63: 27.2, 64: 30.6, 65: 41.1, 66: 6.7, 67: 56.2, 68: 22.4, 69: 58.2, 70: 52.4} moyenne 35.0
+  arbre 0 (étude principale) moyenne 43.4
+  arbre 1 (étude principale) moyenne 49.1
+  arbre 2 (étude principale) moyenne 14.0
+== chaman parties 022 identiques à l'étude principale (témoin en spécialisation A) : 300 / 300
+  ordre 020 marge 2.9, victoires 11 %
+  ordre 021 marge 2.5, victoires 7 %
+  ordre 022 marge 2.4, victoires 7 %
+  ordre 200 marge 4.3, victoires 17 %
+  ordre 201 marge 3.1, victoires 9 %
+  ordre 202 marge 2.4, victoires 5 %
+  meilleure armée par tirage, par mission : {61: 10.9, 62: 20.5, 63: 6.1, 64: 19.8, 65: 0.9, 66: 1.2, 67: 17.5, 68: 0.3, 69: 10.6, 70: 0.7} moyenne 8.8
+  arbre 0 (étude principale) moyenne 44.5
+  arbre 1 (étude principale) moyenne 2.6
+  arbre 2 (étude principale) moyenne 48.9
