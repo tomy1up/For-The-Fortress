@@ -162,7 +162,7 @@ def decoupe(u,v):
     for nom,pts in c.get("efface",{}).items():  # un contour, ou une liste de contours
         for q in (pts if isinstance(pts[0][0],list) else [pts]): F[nom][...,3]*=1-poly(sh,q)
     for nom,q in ((n,q) for n,l in c.get("contour_vivant",{}).items() for q in l):  # l'encre qui se froisserait au pli est ôtée ici, puis redessinée après la déformation
-        G=F[nom]; k=file(q["ligne"],3)[:-int(q["l"]/3+3)]; m=(trait(sh,k,2*q["l"]+6)>.5)&(G[...,3]>8); sain=(G[...,3]>250)&(G[...,:3]@np.array([.3,.59,.11])>48); sain=cv2.erode(sain.astype(np.uint8),np.ones((3,3),np.uint8))>0; m&=~sain
+        G=F[nom]; k=file(q["ligne"],3)[:-int((q["l"]+3+q["pointe"])/3+3 if "pointe" in q else q["l"]/3+3)]; m=(trait(sh,k,2*q["l"]+6)>.5)&(G[...,3]>8); sain=(G[...,3]>250)&(G[...,:3]@np.array([.3,.59,.11])>48); sain=cv2.erode(sain.astype(np.uint8),np.ones((3,3),np.uint8))>0; m&=~sain
         G[...,:3][m]=proche(G[...,:3],sain)[m]
     for nom,l in c.get("complements",{}).items():  # moignons des pattes éloignées
         G=F[nom]
@@ -193,17 +193,24 @@ def file(pts,pas):
     p=np.array(pts,float); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]; t=np.linspace(0,d[-1],max(2,int(d[-1]/pas)+1)); return np.stack([np.interp(t,d,p[:,i]) for i in (0,1)],1)
 def doux(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def bosse(s,c,l,r): return np.where(s<c,doux(s,c-l,c),1-doux(s,c,c+r))
+def clothoide(A,th0,B,th1,a):
+    """Points et tangentes d'une courbe de courbure régulière, de A (angle th0) à B (angle th1), aux abscisses a de 0 à 1."""
+    d=B-A; r=np.hypot(*d); ph=np.arctan2(d[1],d[0]); w=lambda x:(x+np.pi)%(2*np.pi)-np.pi; p0,p1=w(th0-ph),w(th1-ph); t=np.linspace(0,1,401); c=3*(p0+p1); an=lambda c:c*t*t+(p1-p0-c)*t+p0
+    I=lambda y:np.r_[0,np.cumsum((y[1:]+y[:-1])/2)]/400
+    for _ in range(12): c-=I(np.sin(an(c)))[-1]/I(np.cos(an(c))*(t*t-t))[-1]
+    X,Y=I(np.cos(an(c))),I(np.sin(an(c))); L=r/X[-1]; o=np.interp(a,t,an(c)); x,y=np.interp(a,t,X)*L,np.interp(a,t,Y)*L; ca,sa=np.cos(ph),np.sin(ph)
+    return A+np.stack([x*ca-y*sa,x*sa+y*ca],1),np.stack([np.cos(o+ph),np.sin(o+ph)],1)
 class Patte:
     def __init__(s,u,v,nom):
         V,s.C=u.vues,u.allure; C=s.C; c=V[v]["camera"]; s.nom=nom; s.F=np.array(c["F"]); s.Zs=c["Z"]; s.J=np.array(V[v]["os"][nom],float); s.av=nom.startswith("avant")
         s.r=np.array([s.plan(p) for p in s.J]); s.L=[np.linalg.norm(s.r[i+1]-s.r[i]) for i in range(4)]
         s.pente=(np.array([1,.5]) if s.F[1]>0 else np.array([1,-.5]))*s.F[0]  # avancée du sabot le long du chemin
         s.k=C["pente"]
-        s.phase=C["phase"][nom]; s.decal=V[v].get("decal",{}).get(nom,0)
+        s.phase=C["phase"][nom]; s.decal=V[v].get("decal",{}).get(nom,0); s.part=V[v].get("foulee",{}).get(nom,1)  # foulée plus courte à la même vitesse au sol
     def plan(s,p): X=(p[0]-s.J[4,0])/s.F[0]; return np.array([X,-((p[1]-s.J[4,1])-X*s.F[1])/s.Zs])
     def ecran(s,q,glisse=0): return s.J[4]+np.array([q[0]*s.F[0],q[0]*s.F[1]-q[1]*s.Zs])+glisse
     def pose(s,t,corps):
-        C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"],C["appui"]; f=(t+s.phase)%1
+        C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
         if f<d: u=f/d; x=A*(1-2*u); z=0.; w=0.; leve=doux(u,.78,1)
         else:
             w=(f-d)/(1-d); m=-2*A/d*(1-d)*C.get("elan",1); h=w; x=(2*h**3-3*h**2+1)*-A+(h**3-2*h**2+h)*m+(-2*h**3+3*h**2)*A+(h**3-h**2)*m
@@ -276,10 +283,9 @@ class Peau:
             if f<=0: return X
             c=A2+np.outer(a*L2,v2)+np.outer(b*(1-(1-galbe)*f),[-v2[1],v2[0]]); g=(f*(1-doux(a,.7,1)))[:,None]; return s.resout(Q,sab,tronc,s.w2,s.inv2,(k,X[k]*(1-g)+c*g))
         if s.courbe:
-            k,q,a,el,la,g=s.courbe; A2,B2=tronc(q[[0,5]]); H2,G2=s.points(X,q[[-1,-9]]); v=(q[-1]-q[0])/np.linalg.norm(q[-1]-q[0]); D=np.linalg.norm(H2-A2); f=float(doux(((H2-A2)/D-v)@s.sens,0,g.get("course",.5)))
+            k,q,a,el,la,g=s.courbe; A2,B2=tronc(q[[0,5]]); H2=s.points(X,q[-1:])[0]; v=(q[-1]-q[0])/np.linalg.norm(q[-1]-q[0]); D=np.linalg.norm(H2-A2); f=float(doux(((H2-A2)/D-v)@s.sens,0,g.get("course",.5)))
             if f<=0: return X
-            m0=(B2-A2)/np.linalg.norm(B2-A2)*D*g["depart"]; m1=(H2-G2)/np.linalg.norm(H2-G2)*D*g["arrivee"]; t=a[:,None]
-            C=(2*t**3-3*t**2+1)*A2+(t**3-2*t**2+t)*m0+(3*t**2-2*t**3)*H2+(t**3-t**2)*m1; T=(6*t**2-6*t)*A2+(3*t**2-4*t+1)*m0+(6*t-6*t**2)*H2+(3*t**2-2*t)*m1; T/=np.linalg.norm(T,axis=1)[:,None]
+            C,T=clothoide(A2,np.arctan2(*(B2-A2)[::-1]),H2,np.arctan2(*(H2-A2)[::-1])-np.radians(g["fin"]),a)
             C=C+T*el[:,None]+np.stack([-T[:,1],T[:,0]],1)*la[:,None]; z=(f*(1-doux(a,.75,1)))[:,None]; return s.resout(Q,sab,tronc,s.w2,s.inv2,(k,X[k]*(1-z)+C*z))
         if s.retenu is None: return X
         k,suit=s.retenu; corps=tronc(s.P[k]); d=X[k]-corps; f=np.maximum(d@s.sens,0)
@@ -337,7 +343,7 @@ def une(a):
             if vif:  # points vides laissés par la peau repliée
                 al=im[...,3]; m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))>.98)&(al<.98); im[m]=proche(im,al>.98)[m]
             for q in vif:
-                L=pe[n].points(X,file(q["ligne"],3)); z=np.exp(-.5*(np.arange(-12,13)/(q["lisse"]/3))**2); z/=z.sum(); L=np.stack([np.convolve(np.pad(L[:,i],12,mode="reflect",reflect_type="odd"),z,"valid") for i in (0,1)],1); m=trait((CAN,CAN),L+dec,q["l"])[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m])
+                L=pe[n].points(X,file(q["ligne"],3)); z=np.exp(-.5*(np.arange(-12,13)/(q["lisse"]/3))**2); z/=z.sum(); L=np.stack([np.convolve(np.pad(L[:,i],12,mode="reflect",reflect_type="odd"),z,"valid") for i in (0,1)],1); m=(effile((CAN,CAN),L[::-1]+dec,q["l"],q["pointe"]) if "pointe" in q else trait((CAN,CAN),L+dec,q["l"]))[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m])
             inf[n]=(Q.tolist(),bool(app),float(pa[n].tendu))
         else:
             P,T=ma[n]; o=2*np.pi*t
