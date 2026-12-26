@@ -15,8 +15,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Contenu réuni** : v0.344 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), relue par Codex le 26 décembre, rien à reprendre. Marteau du Brise-remparts repeint par Codex en nord-est (`e0284845`) et en sud-est (`901f7b1b`) : ces deux vues sont rendues de nouveau et installées ; rendu dans `C:/Projet/.tools/animation_3d/enemy.alliance.siegebreaker/marteau2/`, les deux autres planches restent celles de `genou/`.
 - **Hors de cette version** : la mort des ennemis. Dev4 rapporte que le porteur a retenu une pierre tombale propre à chaque unité (`feature/mort-tombe`, issue de cette branche). `feature/unite-orc-chute` est une archive : ne jamais intégrer `7df54726`.
 - **Contrôles** : `design/essais/v0345_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
-- **Sanglier sauvage** (`feature/unite-sanglier`, Dev2) : trot non adopté par le porteur, hors de cette version.
-- **Numéro** : 0.345, GDD 1.87, MAJ-205 à MAJ-207. `origin/main` (v0.344) est intégrée ; seuil 344 de `Replay.talent_rules_for` laissé tel quel.
+- **Sanglier sauvage** (`feature/unite-sanglier`, Dev2) : trot **adopté** le 26 décembre (« Oui, on le garde »), puis **ajouté à cette version** par le porteur le même jour, dans la session de Dev2 (« Oui, avec la 0.345 »). Fusionné ici (`50c52afe`), MAJ-208.
+- **Numéro** : 0.345, GDD 1.87, MAJ-205 à MAJ-208. `origin/main` (v0.344) est intégrée ; seuil 344 de `Replay.talent_rules_for` laissé tel quel.
 - **Attendu avant la publication** : les contrôles sur le contenu réuni, puis l'accord du porteur.
 - **Tests en cours** sur le contenu réuni. Un PC saturé par plusieurs sessions fait échouer les suites qui lisent la sauvegarde protégée : ne pas superposer les régressions.
 - **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
@@ -38,13 +38,20 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Laissés tels quels** : un ergot sur l'épaulière droite sud-est des deux gardes et une ombre au brassard nord-ouest du Garde noir, d'un pixel environ dans les planches du jeu.
 - **Suite** : l'autre session (« [ForTheFortress] Dev ») a réuni cette branche avec `feature/unite-marechal` (voir plus haut) et prépare la version commune ; elle demandera l'accord du porteur avant de pousser `main` et de publier. Prendre mes planches pour le Fantassin, le Colosse et le Brise-remparts, et les deux côtés d'`assemble.py` et du guide. Vidéos : `dist/genoux/` ; planches d'avant : `git show 476caae7:…`.
 
+**Adopté par le porteur le 26 décembre 2026 (« Oui, on le garde »), pas encore publié : Sanglier sauvage** (`enemy.neutral.boar`), copie `C:\Projet\For the Fortress! - Sanglier`, branche `feature/unite-sanglier`, qui contient `origin/main` (v0.343). Premier quadrupède : outil `quadrupede.py`, guide étape 0 bis.
+- **Contenu** : trot de 48 poses dans quatre vues réelles, à la place d'une image fixe tournée vers le bas même en montée ; aucune ancienne planche à retirer. Taille affichée inchangée (29 px). Commande `quadrupede.py jeu` ajoutée pour écrire les planches.
+- **Rendus** : `C:/Projet/.tools/animation_3d/enemy.neutral.boar/quadrupede/trot/`. Modèle Tripo (`…/tripo/modele_1vue.glb`, hors dépôt) : deux essais sur les trois autorisés.
+- **Contrôles** : régression complète 215 suites sur 215, 2 201 439 vérifications ; six suites ciblées, 24 098 vérifications ; régression visuelle, 256 captures identiques et trois changées, regardées en pleine taille : seuls les Sangliers y diffèrent, références renouvelées. Nouvelle série `boar_*` (mission 62, deux camps), qui signale l'ancien dessin. Combats filmés à ×1,5 et ×2 côté Alliance, captures côté Horde, virages regardés image par image ; chaque vue comparée au dessin à taille de jeu.
+- **Après réunion avec `feature/unite-marechal`** (`7908def0`) : six suites ciblées, 24 498 vérifications ; sept captures du Sanglier identiques aux références ; vague 10 de la mission 62 regardée dans les deux camps. Régression complète et régression visuelle entière **pas** relancées sur ce contenu réuni.
+- **Reste** : sortie avec la version commune 0.345 (section « Version commune en préparation »), que prépare la session « [ForTheFortress] Dev ». Elle demandera l'accord du porteur avant de publier.
+
 **À proposer au porteur** : le petit saut de la main droite au raccord de la boucle ne reste que sur le Guerrier orc (arme 3,8 px en nord-est, main 5,8 en nord-ouest, image de 1024). Ses vues de droite viennent de la première chaîne : il faudrait les refaire.
 
 **À décider par le porteur** : remplacer ×2 par ×3, maintenant que ×2 n'accélère que d'un tiers ; signalé, il a publié avec ×2.
 
 **Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s.
 
-**Codex a de nouveau du quota**, annoncé par le porteur le 26 décembre. Ordre des lots : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée « Reprise après ta pause ». Le marteau du Brise-remparts et la relecture des compléments peints par Claude Code sont livrés et intégrés. Les unités suivantes restent à choisir par le porteur (O-033).
+**Codex a de nouveau du quota**, annoncé par le porteur le 26 décembre. Ordre des lots : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée « Reprise après ta pause ». Le marteau du Brise-remparts et la relecture des compléments peints par Claude Code sont livrés et intégrés, comme les deux vues de gauche du Sanglier. Les unités suivantes restent à choisir par le porteur (O-033).
 
 **Attention, fusion de `art/codex`** : garder les `peinture_VUE.png` du Capitaine de `main` (retouchées par `references/retouches.py` ; originaux dans `references/`), et ne pas reprendre l'`entiere_se_buste.png` ni l'`entiere_sw_buste.png` de Codex. Même prudence pour le Brise-remparts : relancer `unite.py pieces` écraserait sa carte sud-ouest retouchée, relancer alors son `retouches.py`.
 
