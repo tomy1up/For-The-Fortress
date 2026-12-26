@@ -221,6 +221,7 @@ class Patte:
         st=x/A
         # canon : penché avec la patte à l'appui, replié pendant le retour
         a=np.radians(-g["canon"]*st*(1 if f<d else 1-.6*np.sin(np.pi*w))-(g["pli"]*bosse(w,g["pic"],g["pic"],1-g["pic"]) if f>=d else 0))
+        if g.get("talon"): a-=np.radians(g["talon"]*(doux(u,g.get("depart_talon",.55),1) if f<d else 1-doux(w,0,.7)))  # pied posé à plat (ours) : le talon quitte le sol en fin d'appui et revient à plat avant la pose
         sab=np.radians(-(g["pointe"]*leve+(g["pli_sabot"]*bosse(w,g["pic"]+.05,g["pic"]+.05,.95-g["pic"]) if f>=d else 0)))
         rot=lambda q,b:np.array([q[0]*np.cos(b)-q[1]*np.sin(b),q[0]*np.sin(b)+q[1]*np.cos(b)])
         T=np.array([x,z]); r=s.r
