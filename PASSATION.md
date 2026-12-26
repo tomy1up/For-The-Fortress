@@ -2,24 +2,23 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 26 décembre 2026 — Claude Code (v0.343 publiée)
+## État au 26 décembre 2026 — Claude Code (v0.344 publiée)
 
-**v0.343 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/sauvegarde-fiable`). Le dossier principal doit intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
-
-**Contenu** : sauvegarde fiabilisée. Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit sur un profil d'essai). Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; GDD 1.85 (MAJ-203, section 54). Le script du docx réécrit désormais aussi la section 54 et accepte `GDD_DEPOT` pour viser une autre copie.
-
-**Contrôles** : régression 215 suites sur 215, 2 201 240 contrôles ; défauts volontaires 7 sur 7 ; paquet 1 050 cas sur 1 050. Détail : `design/essais/v0343_release_notes.md`.
+**v0.344 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/mesure-chapitre-7`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
+- **Contenu** (Horde seulement) : arbre du chaman renforcé (`TREE_SCALE` à 2,0 / 1,2, anciennes valeurs dans `RULES_V169` pour les rapports jusqu'à la v0.343) ; PV relevés sur 19 missions en Normal et 5 en Héroïque ; sprinters (« Sanglier sauvage » à l'écran) aux missions 56, 95, 101, 128 et 142, avec PV héroïques baissés pour 56, 95 et 142. GDD 1.86 (MAJ-204). Fiche `design/Arbres_Horde_campagne_v0343.md`.
+- **Contrôles** : régression 217 suites sur 217, 2 201 912 contrôles ; défauts volontaires 12 sur 12 (`C:/Projet/.tools/copieprof/mutation344_chaman.py`) ; régression visuelle 255 captures, une seule changée (PV du boss, mission 165), référence renouvelée ; paquet 1 050 cas sur 1 050, 1 247 sources conformes, un cas relancé (démarrage raté par Windows, voir les pièges techniques) ; 22 tests Python. Détail : `design/essais/v0344_release_notes.md`.
+- **Non protégé par un test** : les coefficients de PV un par un. Les suites vérifient les bornes et la victoire de l'armée de référence, pas la valeur exacte.
 
 **Animation, depuis la v0.342** : `marche48.json` est la version corrigée de la branche du Maréchal ; les témoins des huit premières unités ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
 
 **Version commune en préparation (0.345), 26 décembre 2026** : branche `feature/unite-marechal`, copie `C:\Projet\For the Fortress! - Marechal`. Demande du porteur : « Avec Dev2 ». Rien n'est poussé sur `main`, rien n'est publié.
-- **Contenu réuni** : v0.343 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), relue par Codex le 26 décembre, rien à reprendre. Marteau du Brise-remparts repeint par Codex en nord-est (`e0284845`) et en sud-est (`901f7b1b`) : ces deux vues sont rendues de nouveau et installées ; rendu dans `C:/Projet/.tools/animation_3d/enemy.alliance.siegebreaker/marteau2/`, les deux autres planches restent celles de `genou/`.
+- **Contenu réuni** : v0.344 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), relue par Codex le 26 décembre, rien à reprendre. Marteau du Brise-remparts repeint par Codex en nord-est (`e0284845`) et en sud-est (`901f7b1b`) : ces deux vues sont rendues de nouveau et installées ; rendu dans `C:/Projet/.tools/animation_3d/enemy.alliance.siegebreaker/marteau2/`, les deux autres planches restent celles de `genou/`.
 - **Hors de cette version** : la mort des ennemis. Dev4 rapporte que le porteur a retenu une pierre tombale propre à chaque unité (`feature/mort-tombe`, issue de cette branche). `feature/unite-orc-chute` est une archive : ne jamais intégrer `7df54726`.
 - **Contrôles** : `design/essais/v0345_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
 - **Sanglier sauvage** (`feature/unite-sanglier`, Dev2) : trot non adopté par le porteur, hors de cette version.
-- **Numéro** : accord avec Dev3 le 26 décembre. Sa recalibration de l'arbre du chaman (`feature/mesure-chapitre-7`) passe en premier, en 0.344 (GDD 1.86, MAJ-204), si le porteur l'accepte. Cette branche est déjà renumérotée en 0.345 (GDD 1.87, MAJ-205 à MAJ-207). Reste à intégrer `origin/main` quand la 0.344 y est ; les captures d'écran qui affichent le numéro de version seront à renouveler ; seuil 344 de `Replay.talent_rules_for` laissé tel quel.
-- **Attendu avant la publication** : la sortie de la version de Dev3. Le marteau du Brise-remparts est adopté par le porteur dans les quatre vues (26 décembre).
-- **Tests à refaire** sur le contenu final : la régression du 26 décembre à 12 h 48 a eu trois échecs sur 215 suites (`test_linked_integration`, `test_player_readability`, `test_slate_campaign`), pendant que trois sessions chargeaient le PC à 100 %. Relancées à trois, elles passent (1 635 contrôles) : Windows avait répondu trop tard à la lecture protégée de la sauvegarde, ou le moteur n'avait pas démarré. Relancer la régression complète sur un PC plus libre.
+- **Numéro** : 0.345, GDD 1.87, MAJ-205 à MAJ-207. `origin/main` (v0.344) est intégrée ; seuil 344 de `Replay.talent_rules_for` laissé tel quel.
+- **Attendu avant la publication** : les contrôles sur le contenu réuni, puis l'accord du porteur.
+- **Tests en cours** sur le contenu réuni. Un PC saturé par plusieurs sessions fait échouer les suites qui lisent la sauvegarde protégée : ne pas superposer les régressions.
 - **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
 
 **Adopté par le porteur le 25 décembre 2026, pas encore publié : Capitaine humain corrigé** (`enemy.alliance.garrison`, « Oui, on la garde »). Quatre corrections :
@@ -64,7 +63,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Questions ouvertes pour le porteur**, à confirmer en jeu
 - Éruptions : 4 s toutes les 12 s, 3 s d'avertissement.
-- Courbe du chapitre 7 : le Pont d'Obsidienne (66) était la carte la plus dure des deux factions, d'autres presque toujours gagnées. Mesure de novembre, à refaire avant de décider.
+- Chapitre 7 remesuré le 25 décembre 2026 (v0.343, 30 tirages, `design/Remesure_chapitre7_v0343.md`) : dans la cible (56 % Alliance, 61 % Horde), le Pont d'Obsidienne (66) n'est plus un pic de difficulté. Proposé : clore la question. Facultatif, côté Horde seulement : la 64 est trop facile (80 %) et la 68 la plus dure (41 %).
+- Horde après la v0.344 : seize missions restent trop faciles en Normal (8, 9, 10, 16, 19, 30, 36, 37, 62, 72, 85, 91, 92, 151, 155, 192) et trois en Héroïque (37, 92, 155). La 30 et la 155 répondraient aux sprinters ; non demandé.
 - Arbres du mage et du chaman : ils supposent d'acheter cette unité (100 or) à l'ouverture.
 - Talents des deux factions aux chapitres 4 à 7 ; chapitres 1 à 3 non remesurés avec les talents abaissés de l'Alliance.
 
@@ -73,6 +73,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - Emplacements des cartes 52 à 80 choisis par simulation avec les talents réels : refaire la simulation si une carte change.
 - Tout nouveau type d'ennemi doit être couvert par les tableaux indexés de `valley_view.gd` (`_enemy_scale`, `enemy_color`).
 - Une nouvelle planche d'unité s'importe avec `mipmaps/generate=true` dans son `.import` ; Godot écrit `false` par défaut (détecté par `test_visuals_v331.gd`).
+- Depuis le 26 décembre 2026, environ un démarrage de Godot sur mille échoue aussitôt sur ce PC, code 0xC06D007F (3 228 369 023), sans message ni journal : quatre fois, sur deux branches, paquet et moteur seul, à charge forte ou modérée. Jamais relevé avant ; cause exacte non trouvée. S'il revient après un redémarrage du PC, l'étudier. Le vérificateur du paquet reprend ce cas précis et l'inscrit dans `restarted_cases` (`tests/game_launch.py`) ; `run_regression.py` ne le fait pas : y relancer la suite concernée.
+- Depuis une autre copie du dépôt, lancer le script du docx avec `GDD_DEPOT="<dossier de la copie>/"` ; sinon il écrit dans le dossier principal.
 - Après une fusion d'images, réimporter avec Godot `--headless --path prototype --import`.
 
 ## État au 19 décembre 2026 — Codex
