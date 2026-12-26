@@ -16,7 +16,7 @@ Durée totale : 0,8 s de combat, pour toutes les unités.
 
 La tombe disparaît, contrairement à *Worms* : sur la route, des tombes qui restent cacheraient les ennemis suivants.
 
-Un ennemi dont la tombe n'est pas encore livrée garde sa mort actuelle. **Le Golem de magma garde son éclatement** : il montre la naissance de ses deux Braises, une information de jeu (proposition de Claude Code, à confirmer par le porteur).
+Un ennemi dont la tombe n'est pas encore livrée garde sa mort actuelle. **Le Golem de magma garde son éclatement, sans tombe** (décision du porteur, 26 décembre 2026 : « Garder l'éclatement ») : il montre la naissance de ses deux Braises, une information de jeu.
 
 ## Commande à Codex
 

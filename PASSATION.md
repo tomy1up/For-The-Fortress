@@ -25,7 +25,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Outil** : `--capture-kills=T:rang+rang` élimine des ennemis choisis pendant une capture (`design/Captures_en_combat.md`).
 - **Contrôles** : régression 216 suites sur 216, 2 201 866 contrôles, 17 tests Python ; ensuite, seule la planche de poussière a changé (points noirs en fin de nuage), cinq suites ciblées relancées et réussies. Captures d'effets : 12 sur 13 conformes ; `effect_horde_kill_crowd` s'écarte de sa référence à l'identique avec le code d'avant (marches corrigées de la v0.344, référence à renouveler). Regardé en jeu à ×1,5 et ×2 : foule, boss, ours, tombe devant et derrière un ennemi vivant, les deux camps avec des tombes d'essai. Pas fait : export, Taupe et Braise en jeu.
 - **Suite** : intégrer chaque lot de Codex, le montrer au porteur en combat, puis GDD (MAJ-50) et docx à la version qui l'embarque.
-- **Questions ouvertes** : durées (réglage de prototype à confirmer) ; éclatement du Golem de magma conservé (proposition).
+- **Golem de magma** : il garde son éclatement, sans tombe (décision du porteur, 26 décembre 2026).
+- **Question ouverte** : durées (réglage de prototype à confirmer).
 
 **Adopté par le porteur le 25 décembre 2026, pas encore publié : Capitaine humain corrigé** (`enemy.alliance.garrison`, « Oui, on la garde »). Quatre corrections :
 - Bras (« Oui, corrige », 24 décembre) : `deux_mains.rebond: 0`, secousse de 3,8–4,7 px à 0,9–1,1 px.
