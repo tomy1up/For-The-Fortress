@@ -8,6 +8,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Pourquoi lui** : attaquant le plus nombreux des vagues ; un seul profil, basculé et retourné en miroir selon la pente, jamais vu de dos. Dev2 confirme qu'il est libre.
 - **État en jeu** : marche calculée par le jeu (`enemy_walk_art.gd`), approuvée par le porteur le 2 novembre 2026. Elle reste en place jusqu'à ce qu'il choisisse la nouvelle.
 - **Fait** : commande à Codex et deux planches de repères. Aucun envoi à Tripo.
+- **Rythme approuvé, à reprendre** (relevé dans `loup_marche_v002.bin` et `design/essais/loup_peau_continue/walk_skin.gd`) : foulée de 23,0 px à l'écran, soit 1,51 cycle par seconde à ×1 et 2,26 à ×1,5. Marche à quatre temps ; début d'appui, en part du cycle : arrière proche 0,81, avant proche 0,97, arrière éloignée 0,31, avant éloignée 0,53 ; part du cycle au sol : 0,61 à l'arrière, 0,58 et 0,53 à l'avant.
 - **Reste** : livraison de Codex (quatre peintures d'abord, puis dessous, pattes éloignées et queue). Outil : `quadrupede.py` de Dev2, en cours de modification sur `feature/unite-ours` ; attendre son commit et ne pas le modifier ici.
 
 **v0.345 publiée** à la demande du porteur (« Oui, publier »), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-marechal`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
