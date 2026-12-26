@@ -9,7 +9,7 @@ Part des PV de forteresse qui reste à la meilleure armée (cible : 40 à 70 %),
 | | Avant (v0.344) | Après |
 | --- | --- | --- |
 | Normal, moyenne des seize | 84 % | 63 % (de 57 à 68) |
-| Normal, chaman / Fureur / Démolition | 73 / 50 / 44 % | 46 / 39 / 34 % |
+| Normal, chaman / Fureur / Démolition | 73 / 50 / 44 % | 47 / 38 / 35 % |
 | Héroïque, moyenne des seize | 62 % | 53 % (de 44 à 62) |
 
 Les trois missions trop faciles en Héroïque rentrent aussi dans la cible : 37 (75 → 60), 92 (71 → 60) et 155 (78 → 62).
@@ -24,7 +24,7 @@ La Horde seule est concernée. Des ennemis s'ajoutent après ceux de la vague, a
 | 9 | 2 éclaireurs elfes (4, 6, 8) | 119 | 205 → 187 | 88 → 68 % | 67 / 13 / 8 | 16 → 14 |
 | 10 | 2 éclaireurs elfes (4, 6, 8) | 122 | 202 → 186 | 91 → 66 % | 66 / 30 / 0 | 23 → 21 |
 | 16 | 14 sangliers (3, 5, 7) et 3 éclaireurs elfes (4, 6, 8) | 112 → 106 | 202 → 178 | 84 → 68 % | 65 / 54 / 22 | 10 → 4 |
-| 19 | 14 sangliers (3, 4, 5, 6, 7) | 108 → 102 | 202 → 171 | 87 → 62 % | 56 / 54 / 37 | 3 → 12 |
+| 19 | 10 sangliers (3, 5, 7) et 4 éclaireurs elfes (4, 6, 8) | 108 → 104 | 202 → 182 | 87 → 68 % | 65 / 40 / 44 | 3 → 3 |
 | 30 | 2 éclaireurs elfes (4, 6, 8) | 100 | 166 → 157 | 89 → 59 % | 57 / 24 / 23 | 14 → 6 |
 | 36 | 1 éclaireur elfe (4, 6, 8) | 119 | 150 | 79 → 60 % | 49 / 54 / 40 | 8 → 4 |
 | 37 | 2 éclaireurs elfes (4, 6, 8) | 119 → 118 | 147 → 148 | 82 → 58 % | 49 / 54 / 28 | 10 → 6 |
@@ -44,10 +44,18 @@ La Horde seule est concernée. Des ennemis s'ajoutent après ceux de la vague, a
 - **Les PV ennemis touchent surtout le boss.** L'armée de référence des tests perdait contre lui dès un point de plus, alors que le chaman gagnait toujours.
 - **Les renforts pèsent sur les vagues, pas sur le boss.** Presque toutes les missions supportent plusieurs renforts sans faire perdre l'armée de référence.
 - **Missions 16, 19, 37 et 91 : un échange.** Leurs PV baissent un peu, donc le boss est plus simple, et les renforts durcissent les vagues.
-- **Mission 19** : rien d'autre n'agissait, le chaman finissait à 89 % avec huit renforts différents (6 tirages). Des sangliers sur cinq vagues de suite la ramènent à 62 %, avec Fureur au niveau du chaman (54 et 56).
+- **Mission 19** : la plus difficile à régler. Un premier réglage (14 sangliers sur cinq vagues de suite, PV baissés à 102) donnait 62 % à trois défenseurs, mais 99 % à six : la baisse des PV facilitait la fin de partie plus que les renforts ne la durcissaient. Il est remplacé par dix sangliers et quatre éclaireurs, avec 104 % de PV : 68 % à trois défenseurs, 75 % à six.
 - **Mission 91** : 13 sangliers seuls ramenaient la marge, mais écrasaient le chaman (20 %). Le mélange avec deux éclaireurs lui laisse 37 %.
 
 L'Héroïque reçoit les mêmes renforts. Neuf missions y devenaient trop dures (de 8 à 44 %, 12 tirages) ; leurs PV héroïques baissent donc. Le coefficient de la 37 compense seulement la baisse de son Normal.
+
+## À six défenseurs
+
+Les réglages sont calés sur trois défenseurs. Contrôle avec jusqu'à six défenseurs, en Normal, sur les tirages 1 à 12, avant et après (`six_resume.txt`) :
+
+- la meilleure armée passe de 88 à 76 % en moyenne, et baisse dans les seize missions ;
+- douze missions sur 16 y restent au-dessus de 70 %, surtout 30 (92), 10 (86), 8 (85) et 9 (84). Ces douze tirages sont plus cléments que la moyenne des trente, donc ces chiffres sont plutôt hauts ;
+- la cible du porteur (MAJ-69, MAJ-79) est appliquée ici, comme en v0.344, à des armées de trois défenseurs. Aucune décision ne dit si elle doit aussi tenir à six.
 
 ## Ce qui reste au-dessus de la cible
 
@@ -63,18 +71,18 @@ En Héroïque, aucune mission connue ne dépasse 70 %. Six étaient douteuses (5
 ## Contrôles
 
 - Réglages essayés sur la partie témoin de chaque mission (celle des suites de campagne) avant toute mesure : la copie redonne les PV restants des suites sur les neuf missions où elles les affichent (30, 62, 72, 85, 91, 92, 151, 155, 192), et les limites connues des missions 36, 37 et 62.
-- 576 marges rejouées sur le catalogue du jeu : toutes identiques aux essais.
+- 576 marges rejouées sur le catalogue du jeu : toutes identiques aux essais. Mission 19 rejouée après son changement : 270 marges à trois défenseurs et 108 à six, toutes identiques.
 - `test_wave_reinforcements.gd` contrôle les renforts et les coefficients des seize missions. Défauts volontaires : 8 sur 8 détectés (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`).
-- Régression complète : 217 suites sur 217, 2 205 102 contrôles, 22 tests Python. L'armée de référence gagne toutes les missions que les suites lui font jouer.
+- Régression complète, v0.346 réunie : 218 suites sur 218, 2 206 237 contrôles, 22 tests Python. L'armée de référence gagne toutes les missions que les suites lui font jouer.
 - Régression visuelle ciblée sur la seule mission modifiée qui a des captures (62) : deux images changées sur quatre, les 8 sangliers ajoutés en vague 3 ; références renouvelées après regard. La régression visuelle entière reste à faire à la préparation de la version.
-- Plateau regardé aux missions 8, 16 et 19, vagues renforcées : lisible.
+- Plateau regardé aux missions 8, 16 et 19, vagues renforcées : lisible (la 19 avec son réglage définitif).
 
 ## Limites
 
-- **Les seize missions ne sont pas toutes les missions trop faciles.** Voir la section suivante.
+- **Les seize missions ne sont pas toutes les missions trop faciles.** Voir « Ce qui reste au-dessus de la cible ».
 - **Un seul arbre finit au-dessus de 40 % dans huit missions** : 8, 9, 10, 30, 72, 91, 151 et 192. C'était déjà le cas aux missions 9, 151 et 192 ; aux cinq autres, c'est le prix de la correction. À la mission 30, les trois arbres dépassaient 40 % avant.
 - Le chaman reste faible aux missions 151 et 192 (14 et 16 %) ; il l'était déjà (30 et 27 %).
 - Missions 11 à 20 : aucune suite ne fait jouer l'armée de référence. Elle a servi de témoin dans les essais, pas dans les tests.
-- Unités de base, trois défenseurs, emplacements fixes, première carte de bonus en Normal.
+- Unités de base, emplacements fixes, première carte de bonus en Normal.
 
-Données et scripts : `design/essais/equilibre_bonus/faciles_horde/` (`marges.py` mesure, `coefs.py` compare les réglages essayés, `bilan.py` refait le tableau, `reste.py` la liste des missions restantes, `applique.py` écrit les valeurs).
+Données et scripts : `design/essais/equilibre_bonus/faciles_horde/` (`marges.py` mesure, `coefs.py` compare les réglages essayés, `bilan.py` refait le tableau, `reste.py` la liste des missions restantes, `six.py` le tableau à six défenseurs, `applique.py` écrit les valeurs).

@@ -141,7 +141,7 @@ func verify_catalogue() -> void:
 ## La victoire de l'armée de référence ne suffit pas à protéger ces valeurs : elle gagne aussi avec beaucoup d'autres.
 func verify_easy_horde_missions() -> void:
 	var early: Array = [3,5,7];var late: Array = [4,6,8]
-	var expected: Dictionary = {8:[[[late,4,2]],124,186],9:[[[late,4,2]],119,187],10:[[[late,4,2]],122,186],16:[[[early,2,14],[late,4,3]],106,178],19:[[[[3,4,5,6,7],2,14]],102,171],30:[[[late,4,2]],100,157],36:[[[late,4,1]],119,150],37:[[[late,4,2]],118,148],62:[[[early,2,8]],118,121],72:[[[early,2,8]],118,123],85:[[[late,4,2]],121,120],91:[[[early,2,10],[late,4,2]],100,122],92:[[[early,2,16]],103,111],151:[[[early,2,7]],132,105],155:[[[early,2,8]],133,113],192:[[[early,2,5]],132,109]}
+	var expected: Dictionary = {8:[[[late,4,2]],124,186],9:[[[late,4,2]],119,187],10:[[[late,4,2]],122,186],16:[[[early,2,14],[late,4,3]],106,178],19:[[[early,2,10],[late,4,4]],104,182],30:[[[late,4,2]],100,157],36:[[[late,4,1]],119,150],37:[[[late,4,2]],118,148],62:[[[early,2,8]],118,121],72:[[[early,2,8]],118,123],85:[[[late,4,2]],121,120],91:[[[early,2,10],[late,4,2]],100,122],92:[[[early,2,16]],103,111],151:[[[early,2,7]],132,105],155:[[[early,2,8]],133,113],192:[[[early,2,5]],132,109]}
 	for number in expected:
 		var groups: Array = []
 		for part in expected[number][0]:

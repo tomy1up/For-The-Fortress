@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.346**. Chaque ennemi vaincu se change en pierre tombale : 24 tombes dessinées par Codex, une par unité, qui surgissent d'un nuage de poussière puis s'enfoncent en 0,8 s. Le Golem de magma garde son éclatement. Règles inchangées. [Notes](design/essais/v0346_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.346).
+
 **Prototype v0.345**. Marches du Maréchal de l'Alliance et de l'Éclaireur elfe refaites avec les dessins de Codex : quatre vues peintes par unité, 48 poses. Genoux, bottes, cuisses et bras corrigés sur les dix unités déjà refaites, marteau du Brise-remparts nain orienté comme son corps dans les quatre directions. Le Sanglier sauvage trotte dans quatre vues et regarde où il va. Règles inchangées. [Notes](design/essais/v0345_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.345).
 
 **Prototype v0.344**. Horde : l'arbre du chaman, trop faible, est nettement renforcé ; pour garder la difficulté, PV ennemis relevés sur 19 missions en Normal et 5 en Héroïque, et sangliers sauvages ajoutés à cinq missions. L'Alliance ne change pas. [Notes](design/essais/v0344_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.344).

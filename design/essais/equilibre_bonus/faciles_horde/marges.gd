@@ -10,7 +10,7 @@ extends "res://tools/faction_study.gd"
 const WAVES: Dictionary = {0:[3,5,7],1:[3,5,7],2:[3,5,7],3:[4,6,8],4:[4,6,8],5:[5,7,9],6:[5,7,9]}
 const GAPS: Dictionary = {0:0.4,1:0.8,2:0.6,3:2.0,4:1.5,5:3.0,6:3.0}
 func _initialize() -> void:
-	for key in ["POLICY","SIX"]: OS.set_environment(key,"")
+	OS.set_environment("POLICY","") # SIX=1 : jusqu'à six défenseurs (`faction_study.gd`)
 	var hard: bool = OS.get_environment("HARD") == "1"
 	if hard: OS.set_environment("POLICY","refwise")
 	for mission_text in OS.get_environment("MISSIONS").split(","):
@@ -47,7 +47,7 @@ func prepared(mission: int, setting: String, hard: bool):
 		m.configure_difficulty(1);m.configure_champions(chapter)
 	if k.begins_with("c"): m.enemy_hp_percent = hp_with(mission,k.substr(1).split("h"),hard)
 	elif k != "100": m.enemy_hp_percent = int(round(m.enemy_hp_percent*float(k)/100.0))
-	var extra: Array = Catalogue.wave_reinforcements(mission,faction)
+	var extra: Array = [] if OS.get_environment("BARE") == "1" else Catalogue.wave_reinforcements(mission,faction) # BARE=1 : sans les renforts du catalogue
 	for part in parts.slice(1):
 		var type := int(part.split("x")[0]);var tail: PackedStringArray = part.split("x")[1].split("@")
 		var waves: Array = WAVES[type] if tail.size() == 1 else Array(tail[1].split(".")).map(func(w): return int(w))

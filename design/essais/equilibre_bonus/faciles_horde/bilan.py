@@ -1,7 +1,7 @@
 """Bilan des seize missions : avant (v0.344) et après, Normal et Héroïque. `python bilan.py`. Meilleure armée [intervalle à 95 %], chaman / Fureur / Démolition, partie témoin."""
 import collections, pathlib, statistics as st
 H = pathlib.Path(__file__).resolve().parent
-KEEP = {8: "100r4x2", 9: "100r4x2", 10: "100r4x2", 16: "c106r2x14r4x3", 19: "c102r2x14@3.4.5.6.7", 30: "100r4x2", 36: "100r4x1", 37: "c118r4x2", 62: "100r2x8", 72: "100r2x8", 85: "100r4x2", 91: "c100r2x10r4x2", 92: "100r2x16", 151: "100r2x7", 155: "100r2x8", 192: "100r2x5"}
+KEEP = {8: "100r4x2", 9: "100r4x2", 10: "100r4x2", 16: "c106r2x14r4x3", 19: "c104r2x10r4x4", 30: "100r4x2", 36: "100r4x1", 37: "c118r4x2", 62: "100r2x8", 72: "100r2x8", 85: "100r4x2", 91: "c100r2x10r4x2", 92: "100r2x16", 151: "100r2x7", 155: "100r2x8", 192: "100r2x5"}
 def read(*names):
     d = collections.defaultdict(lambda: collections.defaultdict(dict))
     for p in names:
