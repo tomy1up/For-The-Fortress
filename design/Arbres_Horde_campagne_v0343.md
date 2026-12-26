@@ -1,13 +1,13 @@
 # Les trois arbres de la Horde sur toute la campagne — v0.343
 
-**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Réglage accepté par le porteur le même jour (« Oui, applique »), écrit pour la v0.344 sur la branche `feature/mesure-chapitre-7`, ni fusionné ni publié.** PV ennemis recalibrés dans la foulée. Parties simulées, pas un avis de jeu.
+**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Réglage accepté par le porteur le même jour (« Oui, applique »), écrit pour la v0.344 sur la branche `feature/mesure-chapitre-7`, ni fusionné ni publié.** PV ennemis recalibrés dans la foulée, puis cinq missions renforcées en sprinters (« Oui, ajoute-les », 26 décembre 2026). Parties simulées, pas un avis de jeu.
 
 ## Réponse courte
 
 - **L'arbre du chaman (Voie des maléfices) est nettement plus faible que les deux autres à partir du chapitre 4.** À difficulté normale, il gagne 40 % des parties, contre 86 % pour Fureur de guerre et 96 % pour Démolition.
 - **L'unité n'est pas en cause, son arbre non plus pris seul : c'est le second chaman qui coûte trop cher.** Il vaut 100 or, contre 50 pour une hache et 75 pour un sapeur. Avec l'or de départ, on ouvre avec deux haches ou deux sapeurs, jamais avec deux chamans.
 - **Proposition : renforcer les talents de l'arbre du chaman**, surtout les premiers. L'arbre se place alors entre les deux autres et gagne 88 % des parties (au lieu de 38 % sur les mêmes tirages).
-- **Correction, après mesure des 200 missions** : la difficulté bouge plus que ne le laissait croire l'essai sur 20 missions. En Normal, 20 missions de plus dépassaient 70 % ; en Héroïque, 9. Après recalibrage des PV, le Normal revient au niveau d'avant (21 missions au-dessus, contre 22) et l'Héroïque en garde 4 (contre 1).
+- **Correction, après mesure des 200 missions** : la difficulté bouge plus que ne le laissait croire l'essai sur 20 missions. En Normal, 20 missions de plus dépassaient 70 % ; en Héroïque, 9. Après recalibrage des PV et ajout de sprinters à cinq missions, le Normal compte 16 missions au-dessus (contre 22 avant le réglage) et l'Héroïque 3 (contre 1).
 
 ## Méthode
 
@@ -102,42 +102,56 @@ Demandé par le porteur le 25 décembre 2026 (« Oui, applique », puis « Oui, 
 
 **Règle suivie.** La plus petite hausse qui ramène la meilleure armée vers 70 %, à deux conditions : un deuxième arbre finit encore avec au moins 35 % de ses PV, et l'armée de référence des tests gagne toujours. Sinon, la mission garde ses PV : la durcir pénaliserait surtout Fureur et Démolition.
 
-| | Avant le réglage | Chaman renforcé seul | PV recalibrés |
+| | Avant le réglage | Chaman renforcé seul | PV recalibrés et sprinters |
 | --- | --- | --- | --- |
-| **Normal** (80 missions, 30 tirages) : meilleure armée | 66 % | 74 % | 70 % |
-| Chaman / Fureur / Démolition | 26 / 47 / 46 % | 61 / 47 / 46 % | 56 / 44 / 44 % |
-| Missions au-dessus de la cible | 22 | 39 | 21 |
+| **Normal** (80 missions, 30 tirages) : meilleure armée | 66 % | 74 % | 69 % |
+| Chaman / Fureur / Démolition | 26 / 47 / 46 % | 61 / 47 / 46 % | 54 / 43 / 43 % |
+| Missions au-dessus de la cible | 22 | 39 | 16 |
 | **Héroïque** (58 missions, 30 tirages) : meilleure armée | 53 % | 61 % | 59 % |
-| Chaman / Fureur / Démolition | 8 / 34 / 47 % | 42 / 34 / 47 % | 41 / 32 / 46 % |
-| Missions au-dessus de la cible | 1 | 10 | 4 |
+| Chaman / Fureur / Démolition | 8 / 34 / 47 % | 42 / 34 / 47 % | 40 / 32 / 46 % |
+| Missions au-dessus de la cible | 1 | 10 | 3 |
 
 Une mission compte au-dessus de la cible à partir de 70,5 % ; les missions 14, 43 et 182, à 70 %, ne changent pas.
 
 - **Normal, 19 missions relevées** (coefficient) : 4 (117 → 119), 13 (115 → 120), 24 (114 → 118), 25 (100 → 104), 26 (109 → 110), 32 (102 → 105), 57 (107 → 109), 62 (115 → 118), 86 (100 → 103), 97 (100 → 107), 109 (111 → 117), 112 (123 → 125), 115 (140 → 143), 118 (100 → 104), 119 (106 → 112), 149 (104 → 111), 161 (147 → 149), 165 (139 → 146), 198 (121 → 122). Toutes finissent entre 55 et 70 %, sauf la 62 (75 %).
-- **Héroïque, 9 missions relevées** de 2 à 7 % de PV : 27, 34, 37, 92, 95, 101, 128, 142, 191. Elles finissent entre 64 et 71 %, sauf la 37 (75 %).
+- **Héroïque, 5 missions relevées** de 2 à 5 % de PV : 27, 34, 37, 92, 191. Elles finissent entre 64 et 71 %, sauf la 37 (75 %). Pour les missions à sprinters, voir plus bas.
 - **L'Héroïque des 19 missions du Normal garde ses PV** (à 1 % près), sauf la 109 (+5 %, de 58 à 45 %) et la 161 (+1 %, 54 %), déjà au plancher de 105 % du Normal.
 - **Armée de référence** : elle perdait les missions 36 et 37 dès un point de plus, et la 62 au-delà de 118. Les deux premières gardent donc leurs PV.
 
 **Restent au-dessus de la cible en Normal** (avant le réglage → maintenant) :
-- sorties à cause du chaman : 37 (67 → 82), 56 (62 → 89), 62 (67 → 75), 101 (68 → 95) ;
-- déjà au-dessus avant, et montées d'au moins 3 points : 9 (79 → 88), 10 (84 → 91), 19 (82 → 87), 30 (80 → 89), 36 (73 → 79), 72 (73 → 78), 91 (71 → 88), 95 (94 → 100), 128 (73 → 89), 142 (77 → 100), 155 (78 → 90) ;
+- sorties à cause du chaman : 37 (67 → 82), 62 (67 → 75) ;
+- déjà au-dessus avant, et montées d'au moins 3 points : 9 (79 → 88), 10 (84 → 91), 19 (82 → 87), 30 (80 → 89), 36 (73 → 79), 72 (73 → 78), 91 (71 → 88), 155 (78 → 90) ;
 - déjà au-dessus avant, presque inchangées : 8, 16, 85, 92, 151, 192.
 
-En Héroïque : 37 (75), 92 (71), 95 (71) et 155 (78, contre 74 avant).
+En Héroïque : 37 (75), 92 (71) et 155 (78, contre 74 avant).
 
-## Proposition pour cinq missions : des sprinters en renfort
+## Sprinters en renfort dans cinq missions
 
-**Non appliquée, décision du porteur attendue** : elle change le contenu des vagues. C'est la méthode qu'il avait demandée en v0.252 et v0.256 pour les missions que les PV ne règlent pas. Les sprinters, rapides et peu résistants, gênent surtout le chaman ; ils pénalisent moins les deux autres arbres qu'une hausse des PV. Renforts aux vagues 3, 5 et 7.
+**Décision du porteur, 26 décembre 2026 (« Oui, ajoute-les »).** C'est la méthode qu'il avait demandée en v0.252 et v0.256 pour les missions que les PV ne règlent pas. Les sprinters, rapides et peu résistants, gênent surtout le chaman. Renforts aux vagues 3, 5 et 7, pour la Horde seulement. Quantités : réglages de prototype à confirmer.
 
 | Mission (Normal) | Sprinters par vague | Meilleure armée | Chaman | Fureur | Démolition |
 | --- | --- | --- | --- | --- | --- |
 | 56 | 11 | 89 → 68 % | 88 → 64 | 59 → 56 | 47 → 36 |
-| 95 | 16 | 100 → 74 % | 100 → 71 | 78 → 60 | 81 → 54 |
+| 95 | 17 | 100 → 68 % | 100 → 63 | 78 → 55 | 81 → 55 |
 | 101 | 11 | 95 → 70 % | 95 → 70 | 62 → 41 | 44 → 12 |
 | 128 | 5 | 89 → 65 % | 88 → 57 | 28 → 14 | 71 → 59 |
 | 142 | 14 | 100 → 67 % | 100 → 67 | 42 → 10 | 68 → 41 |
 
-30 tirages. À vérifier avant de l'appliquer : la victoire de l'armée de référence et l'effet sur l'Héroïque, qui reçoit les mêmes renforts. Les missions 30 et 155 répondent aussi (10 sprinters : 70 % ; 8 sprinters : 63 % sur 12 tirages).
+La proposition donnait 16 sprinters à la 95, qui restait à 74 % ; elle en reçoit 17.
+
+L'Héroïque reçoit les mêmes sprinters. Sans correction, les missions 56 et 95 devenaient beaucoup trop dures (17 et 28 %) ; leurs PV héroïques baissent donc, comme ceux de la 142.
+
+| Mission (Héroïque) | Coefficient héroïque, v0.343 → v0.344 | Meilleure armée | Chaman | Fureur | Démolition |
+| --- | --- | --- | --- | --- | --- |
+| 56 | 163 → 138 | 60 % | 18 | 56 | 52 |
+| 95 | 134 → 118 | 61 % | 56 | 38 | 42 |
+| 101 | 105 (inchangé) | 52 % | 50 | 10 | 14 |
+| 128 | 121 (inchangé) | 56 % | 50 | 21 | 44 |
+| 142 | 123 → 113 | 63 % | 53 | 18 | 45 |
+
+30 tirages. L'armée de référence gagne les cinq missions dans les suites de chapitre. Contrôle : 120 marges rejouées avec le catalogue du jeu, toutes identiques aux essais. Les missions 30 et 155 répondraient aussi aux sprinters (10 sprinters : 70 % ; 8 sprinters : 63 % sur 12 tirages) ; elles ne sont pas changées.
+
+**Point faible** : en Normal, un seul autre arbre que celui du chaman reste à l'aise aux missions 101 (Fureur), 128 et 142 (Démolition). À la 101 héroïque, ni Fureur ni Démolition ne suit (10 et 14 %) ; elles y étaient déjà faibles avant ces changements (20 et 22 %).
 
 Données et scripts : `design/essais/equilibre_bonus/v344/` (`marges.py` mesure, `coefs.py` compare les réglages essayés, `bilan.py` refait le tableau ci-dessus).
 
