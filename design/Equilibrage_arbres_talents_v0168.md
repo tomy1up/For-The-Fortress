@@ -5,6 +5,8 @@
 - **v0.168** : les trois arbres de chaque faction sont réglés pour se valoir (voir ci-dessous).
 - **v0.169** : sur décision du porteur, les talents de l'Alliance sont abaissés pour rejoindre ceux de la Horde (section « Écart entre factions », en fin de fiche). Les arbres de l'Alliance restent équilibrés entre eux.
 
+- **v0.344** : sur décision du porteur (25 décembre 2026), la Voie des maléfices passe de 1,15 / 1,0 à **2,0 / 1,2**, car elle perdait la plupart des missions à partir du chapitre 4. Le tableau « Réglage retenu » ci-dessous donne donc l'ancienne valeur. Le test de parité (`prototype/tests/talent_parity.gd`) joue désormais une puis deux unités de chaque arbre. Fiche : `design/Arbres_Horde_campagne_v0343.md`.
+
 ## Demande du porteur
 
 Le 10 novembre 2026, le porteur demande que les arbres de talents se valent pendant toute l'aventure : si une spécialisation est meilleure que les autres, les autres n'ont aucun intérêt. Cette fiche décrit la mesure, le réglage retenu et ses limites. Les valeurs sont des réglages de prototype à confirmer en jeu.
