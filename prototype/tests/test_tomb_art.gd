@@ -26,13 +26,15 @@ func run_checks() -> void:
 		var name: String = file.trim_suffix(".png")
 		var image := Image.load_from_file(ProjectSettings.globalize_path(Tomb.ROOT+file))
 		check((name == Tomb.MOUND or name in ids) and image.get_size() == Vector2i(256,256) and Tomb.texture(name) != null,"%s : nom et taille" % file)
+		check(FileAccess.get_file_as_string(Tomb.ROOT+file+".import").contains("mipmaps/generate=true"),"%s : importée sans versions réduites, elle scintillerait à taille de jeu" % file)
 		var used: Rect2i = image.get_used_rect()
 		if name == Tomb.MOUND:
 			check(used.position.y < 208 and used.end.y > 212 and used.end.y <= 230 and absf(used.get_center().x-128.0) <= 8.0,"Butte : elle couvre le bas de la pierre (%s)" % used)
 			continue
 		delivered += 1
 		check(used.end.y >= 208 and used.end.y <= 213 and used.size.x <= 124 and used.size.y <= 109 and absf(used.get_center().x-128.0) <= 20.0,"%s : appui en (128, 208), 120 × 105 px au plus (%s)" % [file,used])
-	check(delivered >= 1 and Tomb.ready("enemy.horde.warrior"),"Le Guerrier orc a sa tombe")
+	for id in ids: check(Tomb.ready(id) == (id != "enemy.neutral.magma_golem"),"%s : une tombe pour chaque ennemi, sauf le Golem de magma, qui éclate (décisions du porteur, 26 décembre 2026)" % id)
+	check(delivered == 24,"24 tombes livrées")
 	# Mouvement : continu, l'ennemi a disparu avant la fin du nuage, la tombe tient debout au milieu, tout est rentré à la fin.
 	var last: Dictionary = Tomb.stone(Tomb.RISE)
 	check(not Tomb.stone(Tomb.RISE-0.001).visible and last.visible and Vector2(last.stretch).y < 0.2,"La tombe sort du sol à 0,10 s")

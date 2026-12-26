@@ -5,6 +5,8 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 ## Ouvert
 
 ### 2026-12-26 — Une tombe par ennemi : 24 dessins et une butte de terre (ouvert)
+- **Reçu et mis dans le jeu le 26 décembre** : tes trois lots (`c62de6fb`), sur `feature/mort-tombe`. Les 24 tombes se reconnaissent en combat ; aucun dessin à reprendre avant l'avis du porteur.
+- **À corriger chez toi** : 23 fichiers `.import` avaient `mipmaps/generate=false`, l'image scintille alors à taille de jeu. Reprends ceux de cette branche : `git checkout origin/feature/mort-tombe -- prototype/assets/tombs`. Pour tout nouveau PNG de jeu, mets `mipmaps/generate=true` ; `test_tomb_art.gd` le contrôle désormais pour les tombes.
 - **C'est la commande annoncée dans l'entrée « Reprise après ta pause »** pour la mort du Guerrier orc. Pour la lire avant qu'elle soit sur `main` : `git show origin/feature/mort-tombe:design/Tombes_ennemis.md`.
 - **Décision du porteur du 26 décembre** : un ennemi éliminé se transforme en pierre tombale, et chaque unité a la sienne. Fiche et commande complètes : [design/Tombes_ennemis.md](design/Tombes_ennemis.md), branche `feature/mort-tombe`.
 - **À livrer** : `prototype/assets/tombs/ID.png` (256 × 256, transparent, bas de la pierre en (128, 208)) et `prototype/assets/tombs/butte.png`. Une image fixe par unité, une seule vue. Le jeu fait l'animation, la poussière et l'ombre.
