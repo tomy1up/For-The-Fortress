@@ -46,6 +46,11 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Après réunion avec `feature/unite-marechal`** (`7908def0`) : six suites ciblées, 24 498 vérifications ; sept captures du Sanglier identiques aux références ; vague 10 de la mission 62 regardée dans les deux camps. Régression complète et régression visuelle entière **pas** relancées sur ce contenu réuni.
 - **Reste** : sortie avec la version commune 0.345 (section « Version commune en préparation »), que prépare la session « [ForTheFortress] Dev ». Elle demandera l'accord du porteur avant de publier.
 
+**En cours, 26 décembre 2026 : Ours sauvage** (`enemy.neutral.bear`), choisi par le porteur (« L'Ours sauvage »), branche `feature/unite-ours`, issue de `feature/unite-sanglier`, même copie `C:\Projet\For the Fortress! - Sanglier`.
+- **Fait** : commande à Codex (quatre vues, puis les mêmes sans les pattes proches) et planche de repères d'angle. Aucun envoi à Tripo.
+- **État en jeu** : une marche de Codex, validée le 23 novembre (`walk.png`, `walk_up.png`, 60 images), retournée en miroir et inclinée de 13,3° (`ROUTE_TILTED_WALKERS`). Elle reste en place jusqu'au remplacement ; le retrait des deux planches demandera l'accord du porteur.
+- **Reste** : livraison de Codex ; puis découpe, marche à quatre temps (arrière puis avant du même côté, ordre déjà validé) et non trot, pied plantigrade : `quadrupede.py` n'a encore été éprouvé que sur un trot et des sabots. Tests à adapter : `verify_route_tilted_walkers` dans `test_animation_library.gd`.
+
 **À proposer au porteur** : le petit saut de la main droite au raccord de la boucle ne reste que sur le Guerrier orc (arme 3,8 px en nord-est, main 5,8 en nord-ouest, image de 1024). Ses vues de droite viennent de la première chaîne : il faudrait les refaire.
 
 **À décider par le porteur** : remplacer ×2 par ×3, maintenant que ×2 n'accélère que d'un tiers ; signalé, il a publié avec ×2.

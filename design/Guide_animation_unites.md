@@ -213,6 +213,8 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 
 ### Étape 0 bis : un animal à quatre pattes
 
+**Commande à Codex** : reprendre celle de l'Ours sauvage (`ECHANGES_CLAUDE_VERS_CODEX.md`, 26 décembre 2026), avec les quatre vues du Sanglier comme repères d'angle (`design/unites_3d/enemy.neutral.bear/references/reperes_angles.png`) ; un modèle Tripo n'est alors pas nécessaire. Elle reprend les corrections du porteur : pattes d'aplomb, croupe et cuisse d'une seule masse, patte éloignée derrière la croupe, ventre d'un seul trait. Les vues `dessous_*`, sans les pattes proches, sont **demandées pour la première fois : à éprouver**.
+
 Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran : elle est découpée en couches (queue, pattes éloignées, tronc, pattes proches, tête), et chaque patte est une peau continue tirée par un squelette calculé. Ni jambes en volume, ni modèle 3D dans le rendu.
 
 1. **Peintures** : quatre vues réelles, regard vers le chemin, les **quatre pattes entières, écartées et à plat**, contour fermé. Une patte presque cachée oblige à la composer (Sanglier, nord-est : avant éloignée). Les vues de gauche sont travaillées retournées par l'outil, puis remises à l'endroit : ce n'est pas un miroir de la vue de droite. Dans ces deux vues, les coordonnées de `unite.json` sont celles de la peinture retournée, et la patte **proche est la gauche** (`avant.L`, `arriere.L`).
@@ -242,6 +244,8 @@ Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran :
 **Contrôles** : la pose au repos redonne la peinture ; les 48 poses de chaque vue, regardées une à une à **480 px de large au moins**, et une pose sur six à 900 px : les planches à 320 px ont laissé passer une croupe en double et une patte devant le corps. Gros plan ×4 sur la queue, la croupe, l'épaule contre la joue, les paturons et le ventre découvert, aux poses où la patte est le plus en avant et le plus en arrière. Sabot à plat sans glissement.
 
 ### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
+
+**Avant de proposer une unité au porteur, vérifier son état** dans `prototype/assets/animations/ID/animation.json` : `"directions": "four"` veut dire quatre vues réelles. L'Ours lui a été présenté à tort comme une image fixe, alors qu'il a une marche depuis la v0.247. Au 26 décembre 2026, sur cette branche, restent dessinés avec un miroir : Ours, Tortue, Gueule-de-Vase, Aigle, Revenant, Bouquetin, Golem de magma, Braise, Scorpion, Taupe. Le Loup a sa marche propre, calculée par le jeu.
 
 **Avant toute commande, regarder les études « quatre orientations fixes » de Codex** (`design/Visuels_*_angles_v0325.md` et `_v0326.md`). Celle du Fantassin humain a suffi, sans nouvelle peinture ni carte des pièces. Il en existe pour :
 
