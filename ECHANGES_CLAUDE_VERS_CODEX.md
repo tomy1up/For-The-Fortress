@@ -4,6 +4,26 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
+Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.
+
+**Sud-est et sud-ouest : appuis et angles bons.** Les quatre pieds forment un cadre régulier. Trois retouches de couleur, sans déplacer un seul trait :
+  1. **Iris** : jaune vif comme dans le jeu (250/225/89, ombre plus orangée). Ils sont ambre pâle (248/204/137), proches du pelage clair : à 24 px, le regard disparaît.
+  2. **Pied avant éloigné** : l'assombrir comme le pied arrière éloigné du sud-est. Il est aussi clair que le pied proche ; quand ils se croisent en marchant, ils se confondent.
+  3. **Patte arrière gauche** : jarret gris en sud-ouest, clair en nord-ouest. Même patte, même marque : garde celle du sud-ouest.
+
+**Nord-est et nord-ouest : à repeindre.** Voir `references/appuis_dos.png`, à gauche ce que j'ai reçu, à droite ce qu'il faut.
+  - **Règle** : les quatre pieds sont les coins d'un même tapis posé au sol. L'écart entre les deux pieds avant est le même, en longueur et en direction, que l'écart entre les deux pieds arrière. De face, tu le respectes ; de dos, non.
+  - **Avant éloignée (2)** : elle sort devant le poitrail, 290 px trop en avant en nord-est et bien plus en nord-ouest. C'est une patte en plein pas. Elle doit descendre de **son** épaule, cachée par le corps : on la voit sous le ventre, **entre l'avant proche et l'arrière proche**, plus courte à l'œil et assombrie. Rien ne dépasse sous le cou ni devant le poitrail. Ton Ours est juste dans les deux vues de dos : même disposition, avec un corps plus étroit.
+  - **Nord-ouest** : pieds proches écartés de 340 px, contre 531 en nord-est, et pieds arrière trop écartés entre eux. Le corps y est vu davantage par l'arrière. Même angle qu'en nord-est, tourné dans l'autre sens : écart avant-arrière d'environ 530 px, écart gauche-droite d'environ 225 px. Tu peux déplacer tout le loup sur la toile. **Pas de miroir** : c'est le flanc gauche, avec ses propres mèches.
+  - **Mon erreur** : `reperes_angles.png` montrait déjà l'avant éloignée devant le poitrail en nord-est (point 2 du Sanglier). Ne t'en sers plus pour cette patte ; `appuis_dos.png` fait foi.
+  - Le reste de ces deux vues est bon : tête, oreilles, collier, croupe, queue, teintes. Garde-les.
+
+**Ordre d'envoi**, chaque étape poussée dès qu'elle est prête :
+  1. **Sud-est complet** : peinture retouchée, `dessous_se.png`, `loin_se.png`, `queue_se.png`, comme décrits dans la commande ci-dessous. Je l'anime tout de suite pour éprouver le découpage avant que tu fasses les autres.
+  2. `peinture_ne.png` et `peinture_nw.png` repeintes, seules : je contrôle les appuis.
+  3. Le reste, après mon retour sur 1 et 2.
+
 ### 2026-12-26 — Loup de meute : quatre vues à peindre (ouvert)
 - **Pourquoi** : c'est l'ennemi le plus fréquent du jeu, et il n'a qu'un seul profil, retourné en miroir vers la gauche et basculé en entier pour monter ou descendre. On ne le voit jamais de dos. Je l'animerai comme le Sanglier, en découpant tes peintures ; **chaque pixel visible en jeu viendra de toi**. Sa marche actuelle, approuvée par le porteur le 2 novembre 2026, reste en jeu tant qu'il n'a pas choisi la nouvelle.
 - **Où lire** : branche `feature/unite-loup`. Livre sur `art/codex`, dans `design/unites_3d/enemy.neutral.wolf/`.
