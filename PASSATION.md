@@ -4,6 +4,12 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Claude Code (v0.345 publiée)
 
+**En cours, 26 décembre 2026 : Loup de meute** (`enemy.neutral.wolf`), branche `feature/unite-loup`, copie `C:\Projet\For the Fortress! - Marechal`. Le porteur a demandé « une autre unité » sans la nommer ; le choix du Loup est celui de Claude Code, à confirmer par lui.
+- **Pourquoi lui** : attaquant le plus nombreux des vagues ; un seul profil, basculé et retourné en miroir selon la pente, jamais vu de dos. Dev2 confirme qu'il est libre.
+- **État en jeu** : marche calculée par le jeu (`enemy_walk_art.gd`), approuvée par le porteur le 2 novembre 2026. Elle reste en place jusqu'à ce qu'il choisisse la nouvelle.
+- **Fait** : commande à Codex et deux planches de repères. Aucun envoi à Tripo.
+- **Reste** : livraison de Codex (quatre peintures d'abord, puis dessous, pattes éloignées et queue). Outil : `quadrupede.py` de Dev2, en cours de modification sur `feature/unite-ours` ; attendre son commit et ne pas le modifier ici.
+
 **v0.345 publiée** à la demande du porteur (« Oui, publier »), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-marechal`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
 - **Contenu réuni** : v0.344 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), relue par Codex le 26 décembre, rien à reprendre. Marteau du Brise-remparts repeint par Codex en nord-est (`e0284845`) et en sud-est (`901f7b1b`) : ces deux vues sont rendues de nouveau et installées ; rendu dans `C:/Projet/.tools/animation_3d/enemy.alliance.siegebreaker/marteau2/`, les deux autres planches restent celles de `genou/`.
 - **Hors de cette version** : les 24 tombes (`feature/mort-tombe`, `bbf03f3f`, Dev4), que Dev4 dit adoptées par le porteur le 26 décembre ; prévues pour une version suivante. `feature/unite-orc-chute` est une archive : ne jamais intégrer `7df54726`.
