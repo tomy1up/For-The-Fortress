@@ -4,6 +4,11 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Claude Code (v0.345 publiée)
 
+**En attente, hors version : seize missions trop faciles de la Horde corrigées** (demande du porteur, 26 décembre), branche `feature/horde-missions-faciles`, copie `C:\Projet\For the Fortress! - Capitaine orc`, à jour de la v0.345. Fiche `design/Missions_faciles_Horde.md`.
+- **Contenu** : renforts en sangliers sauvages et éclaireurs elfes, PV légèrement baissés aux missions 16, 19, 37 et 91, PV héroïques recalés sur dix missions. De 84 à 63 % en Normal et de 62 à 53 % en Héroïque, en moyenne.
+- **Contrôles** : régression 217 suites sur 217, 2 205 102 contrôles ; défauts volontaires 8 sur 8 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; 576 marges rejouées à l'identique sur le jeu ; captures de la mission 62 renouvelées. Régression visuelle entière, export et paquet non faits.
+- **Reste** : version, GDD, notes et paquet, à la demande du porteur. Numéro convenu : 0.347 (la 0.346 est celle des tombes, Dev4, GDD 1.88, MAJ-209), donc GDD 1.89 et décisions à partir de MAJ-210, après intégration de la 0.346.
+
 **v0.345 publiée** à la demande du porteur (« Oui, publier »), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-marechal`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
 - **Contenu réuni** : v0.344 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), relue par Codex le 26 décembre, rien à reprendre. Marteau du Brise-remparts repeint par Codex en nord-est (`e0284845`) et en sud-est (`901f7b1b`) : ces deux vues sont rendues de nouveau et installées ; rendu dans `C:/Projet/.tools/animation_3d/enemy.alliance.siegebreaker/marteau2/`, les deux autres planches restent celles de `genou/`.
 - **Hors de cette version** : les 24 tombes (`feature/mort-tombe`, `bbf03f3f`, Dev4), que Dev4 dit adoptées par le porteur le 26 décembre ; prévues pour une version suivante. `feature/unite-orc-chute` est une archive : ne jamais intégrer `7df54726`.
@@ -69,7 +74,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 **Questions ouvertes pour le porteur**, à confirmer en jeu
 - Éruptions : 4 s toutes les 12 s, 3 s d'avertissement.
 - Chapitre 7 remesuré le 25 décembre 2026 (v0.343, 30 tirages, `design/Remesure_chapitre7_v0343.md`) : dans la cible (56 % Alliance, 61 % Horde), le Pont d'Obsidienne (66) n'est plus un pic de difficulté. Proposé : clore la question. Facultatif, côté Horde seulement : la 64 est trop facile (80 %) et la 68 la plus dure (41 %).
-- Horde après la v0.344 : seize missions restent trop faciles en Normal (8, 9, 10, 16, 19, 30, 36, 37, 62, 72, 85, 91, 92, 151, 155, 192) et trois en Héroïque (37, 92, 155). La 30 et la 155 répondraient aux sprinters ; non demandé.
+- Horde, mesure complète du 26 décembre 2026 (30 tirages, `design/Missions_faciles_Horde.md`) : après la correction des seize missions, 36 autres dépassent encore 70 % en Normal, dont 15 nettement (1, 2, 3, 5, 6, 20, 31, 64, 79, 117, 136, 158, 172, 176, 194 ; 2 et 3 faciles exprès). Les corriger ou non : au porteur.
 - Arbres du mage et du chaman : ils supposent d'acheter cette unité (100 or) à l'ouverture.
 - Talents des deux factions aux chapitres 4 à 7 ; chapitres 1 à 3 non remesurés avec les talents abaissés de l'Alliance.
 

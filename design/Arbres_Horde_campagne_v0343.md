@@ -7,7 +7,7 @@
 - **L'arbre du chaman (Voie des maléfices) est nettement plus faible que les deux autres à partir du chapitre 4.** À difficulté normale, il gagne 40 % des parties, contre 86 % pour Fureur de guerre et 96 % pour Démolition.
 - **L'unité n'est pas en cause, son arbre non plus pris seul : c'est le second chaman qui coûte trop cher.** Il vaut 100 or, contre 50 pour une hache et 75 pour un sapeur. Avec l'or de départ, on ouvre avec deux haches ou deux sapeurs, jamais avec deux chamans.
 - **Proposition : renforcer les talents de l'arbre du chaman**, surtout les premiers. L'arbre se place alors entre les deux autres et gagne 88 % des parties (au lieu de 38 % sur les mêmes tirages).
-- **Correction, après mesure des 200 missions** : la difficulté bouge plus que ne le laissait croire l'essai sur 20 missions. En Normal, 20 missions de plus dépassaient 70 % ; en Héroïque, 9. Après recalibrage des PV et ajout de sprinters à cinq missions, le Normal compte 16 missions au-dessus (contre 22 avant le réglage) et l'Héroïque 3 (contre 1).
+- **Correction, après mesure des 200 missions** : la difficulté bouge plus que ne le laissait croire l'essai sur 20 missions. En Normal, 20 missions de plus dépassaient 70 % ; en Héroïque, 9. Après recalibrage des PV et ajout de sprinters à cinq missions, le Normal compte 16 missions au-dessus (contre 22 avant le réglage) et l'Héroïque 3 (contre 1), **parmi les 80 et 58 missions mesurées sur 30 tirages seulement**. Ces missions sont corrigées depuis : `design/Missions_faciles_Horde.md`, qui donne aussi l'état des autres.
 
 ## Méthode
 
