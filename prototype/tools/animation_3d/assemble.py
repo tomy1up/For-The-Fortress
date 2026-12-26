@@ -76,13 +76,13 @@ def marche(unite, vue):
     return jambes.Marche(c.charge(unite), unite, vue)
 
 
-def genou(unite, vue, pose, ji, part):
-    """Jambe à garder même au-dessus de la jupe : la botte, et la cuisse au-delà de « part » de sa longueur, arrondie comme un genou."""
+def genou(unite, vue, pose, ji, part, coin):
+    """Jambe à garder même au-dessus de la jupe : la botte, et la cuisse au-delà de « part » de sa longueur, arrondie comme un genou. « coin » : début (x, y) de la fenêtre calculée dans l'image entière."""
     M, garde = marche(unite, vue), (ji > 0) & ~np.isin(ji, (1, 5))
     YY, XX = np.mgrid[:ji.shape[0], :ji.shape[1]]
     for cote, k in (("R", 1), ("L", 5)):
         j = M.jambe(cote, pose)
-        H, K = M.ecran(j["H"]), M.ecran(j["K"])
+        H, K = M.ecran(j["H"]) - coin, M.ecran(j["K"]) - coin
         O, l = H + part * (K - H), max(np.hypot(*(K - H)), 1.)
         loin = ((XX - O[0]) * (K - H)[0] + (YY - O[1]) * (K - H)[1]) / l
         rayon = (.80 - .18 * part) * M.q["epais"] * jambes.PX
@@ -90,8 +90,9 @@ def genou(unite, vue, pose, ji, part):
     return garde
 
 
-def cachees(unite, cfg, vue, pose, ji, d, tissu):
-    """Partie des jambes à cacher parce que la jupe ne la couvre pas d'elle-même ; et genou levé gardé au-dessus d'elle."""
+def cachees(unite, cfg, vue, pose, ji, d, tissu, haut=None, coin=(0, 0)):
+    """Partie des jambes à cacher parce que la jupe ne la couvre pas d'elle-même ; et genou levé gardé au-dessus d'elle.
+    « haut » : haut de la cuisse d'un modèle entier ; une course lève le genou et la botte jusqu'à la jupe, lui seul est coupé."""
     cv, leve = c.cv(), None
     # la cuisse ne ressort jamais au-dessus du tissu, ni à côté de ses coins
     jy, jx = np.nonzero(tissu)
@@ -100,11 +101,16 @@ def cachees(unite, cfg, vue, pose, ji, d, tissu):
     dessus = cache.copy()
     for bx, sens in ((jx.max(), 1), (jx.min(), -1)):
         by = np.median(jy[np.abs(jx - bx) <= 3])
-        cache |= ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
+        angle = ((XX - bx) * sens > -3) & (YY < by + 1 + .8 * np.abs(XX - bx))
+        cache |= angle if haut is None else angle & haut
+    if haut is not None:  # pas d'encoche entre le coin du tissu et le genou levé
+        cache &= ~(c.morpho(((ji > 0) & ~cache) | tissu, "close", 31) & haut & (YY > jy.min()))
+        jupe = d == c.NOMS.index("jupe") + 1  # ni entre la cape et la tunique
+        cache |= haut & (np.cumsum(jupe[::-1], 0)[::-1] > 0) & ~(np.cumsum(jupe, 0) > 0)
     reglage = marche(unite, c.base(vue)).q
     part = reglage.get("genou")
     if part is not None:  # sinon la ligne droite tranche le genou levé, de dos surtout
-        garde = genou(unite, c.base(vue), pose, ji, part)
+        garde = genou(unite, c.base(vue), pose, ji, part, coin)
         if reglage.get("sous_jupe"):  # la peau ne passe pas par-dessus la jupe, contre la ceinture : elle y surgirait d'une pose à l'autre
             garde &= ~(dessus & np.isin(ji, (1, 5)))
         fin = cfg["vues"][vue].get("genou_fin", reglage.get("genou_fin"))
@@ -156,6 +162,19 @@ def une(a):
     num = f.stem[-2:]
     im = c.lire(f).astype(np.float32)
     ide = c.lire(dossier / f"id_{num}.png")
+    J = None if fixe else dict(np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz"))  # mêmes jambes dans les deux vues d'une paire
+    # seule la fenêtre du personnage est calculée, avec une marge pour le trait, l'ombre et le recentrage
+    y, x = np.nonzero((im[..., 3] > 0) | (ide[..., 3] > 0) | (False if fixe else J["id"] > 0))
+    marge = 72 + abs(cfg["vues"][dossier.name].get("decale", 0))
+    fen = np.s_[max(y.min() - marge, 0):y.max() + marge, max(x.min() - marge, 0):x.max() + marge]
+    im, ide, J = im[fen], ide[fen], J and {k: v[fen] for k, v in J.items()}
+
+    def ecrit(image):
+        tout = np.zeros((c.RES, c.RES, 4), image.dtype)
+        tout[..., :3] = ENCRE
+        tout[fen] = image
+        c.ecrire(dossier / f"image_{num}.png", tout)
+
     m = ide[..., 3] > 127
     d = np.where(m, np.round(ide[..., 0] / 15.).astype(int), 0)
     dx = cfg["vues"][dossier.name].get("decale", 0)
@@ -166,7 +185,6 @@ def une(a):
         fond = trait_peint(im.copy(), d.copy(), cfg["vues"][dossier.name]["couches"], trait, None)
         im[cape, 3], d[cape], m = 0, 0, m & ~cape
     if not fixe:  # jambes derrière tout le reste ; ombre portée de la jupe, ou du bas du buste s'il n'y a pas de jupe
-        J = np.load(c.dossier(unite, dossier.parent.name, c.base(dossier.name)) / f"jambes_{num}.npz")  # mêmes jambes dans les deux vues d'une paire
         ji, jc = J["id"].astype(int), J["im"].astype(np.float32)
         tissu = d == c.NOMS.index("jupe") + 1
         if not tissu.any():
@@ -177,7 +195,7 @@ def une(a):
         for dy in range(4, 30, 3):
             ombre = np.maximum(ombre, decale(tissu.astype(np.float32), dy, -int(dy * .25)))
         jc = jc * (1 - (np.where(np.isin(ji, (1, 5)), .20, .10) * c.flou(ombre, 4.))[..., None])
-        cache, leve = cachees(unite, cfg, dossier.name, int(num), ji, d, tissu)
+        cache, leve = cachees(unite, cfg, dossier.name, int(num), ji, d, tissu, J.get("haut"), (fen[1].start, fen[0].start))
         reglage = marche(unite, c.base(dossier.name)).q
         part = reglage.get("genou")
         ji[cache] = 0
@@ -187,7 +205,7 @@ def une(a):
         im[z, :3], im[z, 3], d[z] = jc[z], 255, 20 + ji[z]
         m = m | z
     if trait.get("peint") and fixe:
-        c.ecrire(dossier / f"image_{num}.png", trait_peint(im, d, cfg["vues"][dossier.name]["couches"], trait, None))
+        ecrit(trait_peint(im, d, cfg["vues"][dossier.name]["couches"], trait, None))
         return
     for p in ("bras.L", "bras.R", "avant.L", "avant.R", "main.L", "main.R", "buste"):  # éclats plus fins que le trait
         q = d == c.NOMS.index(p) + 1
@@ -211,6 +229,10 @@ def une(a):
     k = np.clip(trait.get("jambes", trait["interieur"]) / 2 + .5 - c.distance(ligne & ~c.dilate(clou, 3)), 0, 1)
     if clou.any():
         k = np.maximum(k, np.clip(trait.get("clous", 4) / 2 + .5 - c.distance(ligne & c.dilate(clou, 3)), 0, 1))
+    if trait.get("semelle"):  # ligne de semelle plus fine que les autres traits des jambes
+        sem = np.isin(d, (33, 37))
+        autres = c.distance(ligne & ~c.dilate(sem, 3)) if (ligne & ~c.dilate(sem, 3)).any() else 99.
+        k = np.maximum(np.clip(trait.get("jambes", trait["interieur"]) / 2 + .5 - autres, 0, 1), np.clip(trait["semelle"] / 2 + .5 - c.distance(ligne), 0, 1))
     k = np.maximum(k, np.clip(1.5 - cv.distanceTransform(m.astype(np.uint8), cv.DIST_L2, 5), 0, 1))[..., None]
     rgb = im[..., :3] / np.maximum(im[..., 3:] / 255, 1e-3)
     out = np.where(m[..., None], rgb * (1 - k) + ENCRE * k, ENCRE)
@@ -235,13 +257,15 @@ def une(a):
         a, b = out[..., 3:] / 255, fond[..., 3:] / 255
         o = a + b * (1 - a)
         out = np.dstack([np.where(o > 0, (out[..., :3] * a + fond[..., :3] * b * (1 - a)) / np.maximum(o, 1e-3), ENCRE), o * 255])
-    c.ecrire(dossier / f"image_{num}.png", out)
+    ecrit(out)
 
 
 if __name__ == "__main__":
     unite, sortie = sys.argv[1:3]
     fixe = "fixe" in sys.argv[3:]
+    poses = {int(p) for a in sys.argv[3:] if a[0].isdigit() for p in a.split(",")}  # « 1,7,13 » : ces poses seulement, pour un essai
     taches = [(unite, c.dossier(unite, sortie, v), f, fixe) for v in c.VUES for f in sorted(c.dossier(unite, sortie, v).glob("peint_*.png")) if re.search(r"_\d\d$", f.stem)]
+    taches = [t for t in taches if not poses or int(t[2].stem[-2:]) in poses]
     with Pool(c.ouvriers(16, .8)) as p:
         p.map(une, taches, chunksize=2)
     print("ASSEMBLE", len(taches), "images")

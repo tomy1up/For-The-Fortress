@@ -58,6 +58,12 @@ for v in c.VUES:
         h = y.max() - y.min()
         x_pied = x[y > y.max() - .10 * h]
         milieu = []
+        if cfg["jambes"]["commun"].get("maillage"):  # longue fente : le pied le plus bas à l'écran est toujours le même, celui de devant de face, de derrière de dos ; on lit les deux
+            ide, z = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png"), np.load(c.dossier(unite, sortie, c.base(v)) / f"jambes_{f:02d}.npz")["id"]
+            x_pied = np.nonzero(np.isin(z, (3, 13, 7, 17)))[1]
+            x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
+            ecarts.append((x_pied.min() + x_pied.max()) / 2 - np.percentile(x_jupe, [2, 98]).mean() - (cfg["vues"][v].get("decale") or 0))
+            continue
         if "bouclier" in K["couches"]:  # il prolonge la jupe d'un côté : la jupe seule, lue sur l'image d'identité
             ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
             x_pied = c.x_pieds(unite, sortie, v, f, ide, im)
@@ -82,6 +88,23 @@ for v in c.VUES:
     note(f"{v} genou, pli max (°)", genou.max(), "<= 100", genou.max() <= 100, "genou replié : baisser leve, relever hanche_u")
     pied = np.degrees([j["th"] for j in J])
     note(f"{v} pied, à-coup max (°/pose)", pas(pied), "<= 7", pas(pied) <= 7, "clés de tangage trop rapprochées")
+
+    if G.q.get("envol"):  # course : jambe d'appui presque tendue, jambe levée bien repliée, cheville qui ne se plie pas au-delà du possible
+        appui = np.arange(N) / N <= G.q["appui"]
+        tibia = np.degrees([math.atan2(*((j["A"] - j["K"]) * [1, 0, -1])[[0, 2]]) for j in J])
+        note(f"{v} genou d'appui, pli max (°)", genou[appui].max(), "<= 60", genou[appui].max() <= 60, "personnage accroupi : relever hanche_u, raccourcir recul_px, avancer « avant »")
+        note(f"{v} genou, écart entre jambe levée et jambe d'appui (°)", genou.max() - genou[appui].max(), ">= 30", genou.max() - genou[appui].max() >= 30, "les deux jambes se confondent : envol")
+        note(f"{v} cheville d'appui, pli max (°)", (pied - tibia)[appui].max(), "<= 40", (pied - tibia)[appui].max() <= 40, "pied trop loin derrière le corps, ou talon levé trop tard : avant, tangage")
+        bassin = []  # milieu des deux hanches, comparé au milieu de la jupe : sinon la cuisse sort à côté du corps
+        for f in range(1, N + 1, 6):
+            ide = c.lire(c.dossier(unite, sortie, v) / f"id_{f:02d}.png")
+            x_jupe = np.nonzero((ide[..., 3] > 127) & (np.round(ide[..., 0] / 15.) == c.NOMS.index("jupe") + 1))[1]
+            bassin.append(G.ecran([(G.jambe("R", f)["H"] + G.jambe("L", f)["H"]) / 2])[0, 0] - np.percentile(x_jupe, [1, 99]).mean() - (cfg["vues"][v].get("decale") or 0))
+        note(f"{v} bassin sous la tunique, écart moyen (px du rendu)", abs(np.mean(bassin)), "<= 16", abs(np.mean(bassin)) <= 16, "x0 des jambes, ou vues.VUE.decale")
+        for nom, a in (("hanche", "H"), ("genou", "K"), ("cheville", "A")):  # chemin à l'écran sans coin : un pied demandé hors de portée tombe d'un coup au contact et entraîne la hanche
+            P = G.ecran([j[a] for j in J])
+            s = np.hypot(*(np.roll(P, -1, 0) - 2 * P + np.roll(P, 1, 0)).T)
+            note(f"{v} {nom}, secousse max (px du rendu par pose²)", s.max(), "<= 6", s.max() <= 6, f"pose {s.argmax() + 1} : jambe hors de portée, baisser hanche_u ou avant")
 
     # 3. glissement du pied à plat : sur le modèle, puis sur les images quand la botte reste visible
     dx = foulee / EN_JEU / N / 1.25 ** .5

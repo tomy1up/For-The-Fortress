@@ -2,10 +2,12 @@
 
 python unite.py nouvelle ID "Nom"      crée le dossier de l'unité (design/unites_3d/ID)
 python unite.py modele ID SOURCE.glb   allège le modèle de Tripo et rend ses vues quadrillées
+python unite.py jambes ID SOURCE.glb   prend la jambe entière de l'unité dans son modèle de Tripo (unite.json, jambes_maillage)
 python unite.py pieces ID              carte des pièces à partir de points, si Codex ne l'a pas livrée
 python unite.py pose ID                squelette, découpe, pose fixe comparée à la peinture
 python unite.py essai ID               huit poses, pour régler
 python unite.py tout ID                quarante-huit poses, planches, contrôles, images et vidéo à regarder
+python unite.py foulee ID              jambes seules refaites sur un corps déjà rendu, puis planches et contrôles
 python unite.py installer ID           copie les planches dans le jeu, importe et valide
 python unite.py combat ID              images de combat à 60 images/s, sur le bureau caché
 """
@@ -21,7 +23,7 @@ from pathlib import Path
 
 import commun as c
 
-SANS_FENETRE = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+SANS_FENETRE = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)  # le porteur se sert du PC pendant le rendu
 debut = time.time()
 
 
@@ -85,6 +87,11 @@ def modele(a):
     dit(f"à regarder : {d / 'articulations.png'} (points à replacer dans unite.json, modele.articulations), profil.png, dos.png")
 
 
+def jambes(a):
+    blender("b_jambes_maillage.py", a.id, Path(a.source).resolve(), garde="JAMBES_MAILLAGE|Error")
+    dit("à activer dans unite.json : jambes.commun.maillage")
+
+
 def pieces(a):
     ensemble(*[(python, "cellules.py", a.id, v) for v in c.VUES])
 
@@ -127,9 +134,20 @@ def essai(a):
     dit(f"à regarder : {d / 'essai.png'}, à côté de la peinture")
 
 
+def foulee(a):
+    """Jambes seules, sur un corps déjà rendu par « tout » : à condition que ni la peinture, ni « marche » n'aient changé."""
+    ensemble(*[(python, "jambes.py", a.id, a.sortie, ",".join(map(str, range(i, c.POSES + 1, 2)))) for i in (1, 2)])
+    python("assemble.py", a.id, a.sortie)
+    finit(a)
+
+
 def tout(a):
     pose(a)
     rend(a, list(range(1, c.POSES + 1)), 2)
+    finit(a)
+
+
+def finit(a):
     python("planches.py", a.id, a.sortie)
     ensemble((python, "controles.py", a.id, a.sortie), (python, "video.py", a.id, a.sortie))
 
@@ -196,13 +214,13 @@ def installer(a):
 
 
 def combat(a):
-    """Une seconde de combat par lot, soixante images chacune, lots en parallèle."""
+    """Une seconde vue par le joueur et par lot, soixante images chacune, lots en parallèle. À la vitesse V, un lot couvre V secondes de combat : espacer --secondes d'autant."""
     d = c.dossier(a.id, a.sortie, "combat_" + a.campagne)
     for f in d.glob("*.png"):
         f.unlink()
 
     def lot(k, t0):
-        temps = ",".join((f"{a.vague}:" if a.vague else "") + f"{t0 + i / 60:.4f}" for i in range(60))
+        temps = ",".join((f"{a.vague}:" if a.vague else "") + f"{t0 + i * a.vitesse / 60:.4f}" for i in range(60))
         o = c.dossier(a.id, a.sortie, "combat_" + a.campagne, f"lot{k}")
         for f in o.glob("*.png"):
             f.unlink()
@@ -212,8 +230,8 @@ def combat(a):
     ensemble(*[(lot, k, t) for k, t in enumerate(a.secondes)])
     import cv2
     x0, y0, x1, y1 = a.cadre
-    f = d / "combat.webm"
-    film = cv2.VideoWriter(str(f), cv2.VideoWriter_fourcc(*"VP90"), 60, (2 * (x1 - x0), 2 * (y1 - y0)))
+    f, brut = d / "combat.mp4", d / "brut.mp4"
+    film = cv2.VideoWriter(str(brut), cv2.VideoWriter_fourcc(*"mp4v"), 60, (2 * (x1 - x0), 2 * (y1 - y0)))
     n = 0
     for k in range(len(a.secondes)):
         for p in sorted((d / f"lot{k}").glob("w_*t*.png")):
@@ -221,6 +239,7 @@ def combat(a):
             film.write(cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4))
             n += 1
     film.release()
+    c.film_lisible(brut, f)
     dit(f"{n} images : {f}")
 
 
@@ -229,7 +248,7 @@ if __name__ == "__main__":
         flux.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="etape", required=True)
-    for nom, f in (("nouvelle", nouvelle), ("modele", modele), ("pieces", pieces), ("pose", pose), ("essai", essai), ("tout", tout), ("installer", installer), ("combat", combat)):
+    for nom, f in (("nouvelle", nouvelle), ("modele", modele), ("jambes", jambes), ("pieces", pieces), ("pose", pose), ("essai", essai), ("tout", tout), ("foulee", foulee), ("installer", installer), ("combat", combat)):
         q = s.add_parser(nom)
         q.set_defaults(f=f)
         q.add_argument("id")
@@ -237,13 +256,14 @@ if __name__ == "__main__":
         if nom == "nouvelle":
             q.add_argument("nom")
             q.add_argument("--taille", type=float, default=34., help="hauteur du personnage en jeu, en px")
-        if nom == "modele":
+        if nom in ("modele", "jambes"):
             q.add_argument("source")
         if nom == "combat":
             q.add_argument("--campagne", default="marsh41play", help="marsh41play : sud-est, sud-ouest, nord-est ; volcano62play : nord-ouest")
             q.add_argument("--faction", default="alliance", help="camp du joueur ; ses ennemis sont ceux de l'autre camp")
             q.add_argument("--vague", type=int, default=0, help="vague jouée directement, pour une unité absente des premières (1 à 10)")
             q.add_argument("--secondes", type=lambda x: [float(y) for y in x.split(",")], default=[17., 18., 19.])
+            q.add_argument("--vitesse", type=float, default=1., help="vitesse de combat filmée : 1.5 (minimum du jeu) ou 2")
             q.add_argument("--cadre", type=lambda x: [int(y) for y in x.split(",")], default=[940, 250, 1840, 810], help="x0,y0,x1,y1 dans l'écran de 2560x1600")
     a = p.parse_args()
     a.f(a)
