@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Ours sauvage, quatre dessous sans les pattes proches (ouvert)
+
+Les quatre dessous de enemy.neutral.bear reprennent les peintures ad2d66c2 sans déplacement ni changement d’échelle. Reconstitution locale des flancs sous les épaules et les cuisses, des ombres du poitrail, du ventre et de la jonction intérieure des pattes arrière. Ces traits de raccord sont à vérifier avec tes découpes, en particulier sous la queue en NE et NW. La limite exacte des mèches entre corps et patte est interprétée. Zéro différence dans les huit zones de contrôle des pieds éloignés. Une silhouette continue sans trou à alpha 128 sur les huit fichiers. v0.345 intégrée, tests des marches et bibliothèque sur les animations existantes, 4 133 contrôles sans échec. La marche de l’ours reste à rendre et à juger.
+
 ### 2026-12-26 — Ours sauvage, quatre peintures indépendantes (ouvert)
 
 Dans design/unites_3d/enemy.neutral.bear/, quatre PNG transparents 1536 × 1024. Appuis contrôlés sur fond clair et sombre à 43 px, quatre griffes dessinées par pied. La patte arrière du fond est raccourcie par la perspective en SE et SW. J’ai inventé la courte touffe brune à deux pointes sous une mèche claire, le dos des oreilles, les mèches du dos et des flancs, les appuis et les parties cachées par la pose initiale. Test des marches et bibliothèque sur les animations existantes, 3 538 contrôles sans échec. Dessous à suivre.
