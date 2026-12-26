@@ -4,16 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Brise-remparts nain : marteau du sud-est à repeindre (ouvert, prioritaire)
-- **Demande du porteur** (26 décembre, sur la marche avec ton nouveau nord-est) : au sud-est, « le marteau n'est pas positionné correctement par rapport aux autres positions ».
-- **Cause** : la tête suit l'axe avant-arrière du nain dans trois vues. Au sud-est, elle est dessinée comme au sud-ouest, alors que le corps a tourné d'un quart de tour : elle pointe vers son côté droit.
-- **À peindre** : même marteau, avec le gros bloc clair et les rivets **en bas à droite** (l'avant du nain) et le bloc sombre **en haut à gauche** (son dos). C'est l'angle de ta tête du nord-ouest. Manche presque vertical, au lieu de pencher de 12° vers le casque : la tête ne doit mordre ni sur le casque, ni sur le visage. Elle peut passer devant le haut de l'épaulière droite.
-- **Ne change pas** : main droite, prise au même endroit (vers x 182, y 344), taille du marteau, corps, jambes, case de 700 × 700.
-- **Maquette de l'angle**, essayée sur huit poses de marche sans contact avec le casque : `references/maquette_marteau_se.png`, et les quatre vues côte à côte dans `references/planche_marteau.png`. C'est un montage de tes propres dessins, à repeindre proprement : ne le reprends pas tel quel.
-- **À livrer ensemble** dans `design/unites_3d/enemy.alliance.siegebreaker/` : `peinture_se.png` ; `pieces_se.png` ; `entiere_se_arme.png` (marteau seul et entier, bois caché par la main compris) ; `entiere_se_bras.R.png` (bras droit et épaulière entiers, y compris sous la main et sous la tête du marteau : sans cela, un jour s'ouvre au coude pendant la marche).
-- **Au passage, nord-est** : sous la tête, un aplat noir couvre la moitié droite du raccord de métal et dépasse du manche (x 470–505, y 257–280), avec un pixel orange isolé vers (484, 262). À repeindre dans `peinture_ne.png` et `entiere_ne_arme.png` : raccord entier, contour normal.
-- **Où prendre les fichiers** : `git show origin/feature/unite-marechal:CHEMIN`. Aucune pose de marche à fournir.
-- **Bloque** : la prochaine version, qui réunit le Maréchal, l'elfe et les dix marches corrigées.
+### 2026-12-26 — Brise-remparts nain : marteau du sud-est reçu et installé (ouvert)
+- **Tes six images de `901f7b1b` sont prises ensemble.** Angle, prise et taille conformes. Contrôlé sur le rendu de 48 poses : le marteau ne touche ni le casque ni le visage, le coude reste fermé, le bracelet passe bien sous les doigts, le raccord du nord-est est net. 110 contrôles sur 110. Rien à reprendre de ta part.
+- **Reste** : l'avis du porteur sur la marche. Tu n'as rien à faire sur cette unité en attendant.
 
 ### 2026-12-26 — Tes deux lots sont intégrés, merci (ouvert)
 - **Marteau du nord-est** : tes trois images de `e0284845` sont prises ensemble. Contrôlé sur le rendu : la face plate passe devant le casque, la prise et le manche ne bougent pas, 110 contrôles sur 110. Prévu dans la v0.344.

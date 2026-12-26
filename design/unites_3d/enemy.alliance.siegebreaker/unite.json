@@ -174,7 +174,8 @@
           54
         ]
       },
-      "couches": [
+      "entieres": ["bras.R"],
+   "couches": [
         "jupe",
         "bras.L",
         "buste",

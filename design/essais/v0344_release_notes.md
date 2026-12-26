@@ -10,7 +10,7 @@
 - Les cuisses descendent de sous la jupe au lieu de sortir sur le côté.
 - Les bras à demi cachés sont peints en entier : aucun morceau coupé n'apparaît quand ils balancent.
 - La hallebarde du Capitaine humain tremble nettement moins à chaque pas.
-- Vu de dos vers la droite, le Brise-remparts nain porte son marteau face plate tournée vers son dos, comme dans les autres directions. Marteau repeint par Codex.
+- Le marteau du Brise-remparts nain garde la même orientation par rapport à son corps dans les quatre directions. Codex l'a repeint vu de dos vers la droite (nord-est) et vu de face vers la droite (sud-est).
 - Unités : Fantassin, Guerrier orc, Colosse, Garde royal, Garde noir, Brise-remparts, Chef de guerre, Capitaine orc, Éclaireur gobelin et Capitaine humain. Toutes ne sont pas concernées par chaque correction.
 
 **Aucune règle ni valeur de jeu ne change.**
@@ -19,7 +19,7 @@ Animations et corrections de Claude Code sur les peintures de Codex, qui a relu 
 
 ## Contrôles
 
-À compléter à la publication : cette version attend le marteau du Brise-remparts en sud-est (Codex) et prendra le numéro 0.345 si la recalibration de l'arbre du chaman sort avant elle.
+À compléter à la publication : cette version prendra le numéro 0.345 si la recalibration de l'arbre du chaman sort avant elle.
 
 ## Limites
 
