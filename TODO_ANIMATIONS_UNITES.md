@@ -92,7 +92,7 @@ Les attaquants sont ceux du camp opposé au joueur. Chaque profil a donc **deux 
 | 7 (boss) | Maréchal de l'Alliance | Chef de guerre orc | Image fixe |
 | **10 (nouveau)** | **Capitaine de garnison humain** | **Capitaine de garnison orc** | **Silhouette provisoire du maréchal / chef de guerre** |
 
-Neutres : Loup de meute (profil 0 ; **seule marche approuvée**, `design/Marche_loup_v0108.md`, `Orientation_loup_v0109.md`), Sanglier sauvage (profil 2 ; études non approuvées dans `design/essais/sanglier_*`), Ours sauvage (profil 3 ; image fixe), Tortue gardienne des berges (profil 8 ; image fixe), **Noyé (profil 9 ; nouveau, silhouette de tortue provisoire)**.
+Neutres : Loup de meute (profil 0 ; **seule marche approuvée**, `design/Marche_loup_v0108.md`, `Orientation_loup_v0109.md`), Sanglier sauvage (profil 2 ; **trot adopté le 26 décembre 2026**, pas encore publié, guide étape 0 bis), Ours sauvage (profil 3 ; image fixe), Tortue gardienne des berges (profil 8 ; image fixe), **Noyé (profil 9 ; nouveau, silhouette de tortue provisoire)**.
 
 Anciennes illustrations non rattachées à un profil actuel : `assets/enemies/grouillant_v001.png`, `pillard_v001.png`, `sprinter_v001.png` (à relier ou retirer, à décider avec Claude Code).
 

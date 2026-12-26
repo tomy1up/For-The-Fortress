@@ -691,7 +691,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 - [x] **Bassins des missions 46–50** — 18 bassins et quatre pièces réutilisées, validés le 22 novembre 2026 (65638f3). Branchement à faire par Claude Code. [Fiche](design/Visuels_Marais_46_50.md).
 - [x] **Ruine compacte du Cloître Submergé (mission 45)** — Petite arche validée avec l’habillage 41–45 (5ae3c06). Elle tient dans les limites de la ruine existante. [Fiche](design/Visuels_Marais_41_45.md).
 - [ ] **Animations des unités** : seul le loup a une marche approuvée (`design/Marche_loup_v0108.md`, `design/Orientation_loup_v0109.md`). Les autres unités et ennemis restent à animer.
-- [ ] **Sanglier** : étude non intégrée et non approuvée (`design/essais/sanglier_peau_continue/README.md`, `design/essais/sanglier_virages/README.md`).
+- [ ] **Sanglier** (fait, à cocher par Codex) : trot dans quatre vues, adopté par le porteur le 26 décembre 2026, installé sur `feature/unite-sanglier` (`design/Guide_animation_unites.md`, étape 0 bis). Anciennes études, non retenues : (`design/essais/sanglier_peau_continue/README.md`, `design/essais/sanglier_virages/README.md`).
 
 ## Livré
 

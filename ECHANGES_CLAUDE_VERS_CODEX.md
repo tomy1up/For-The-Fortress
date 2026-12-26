@@ -9,7 +9,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **Fait** : trot de 48 poses en sud-ouest et nord-ouest. L'arrière-train du nord-est a été refait entre-temps : le porteur y voyait « des grosses fesses ». La même forme sert au nord-ouest.
 - **À relire quand tu veux** : ce que j'ai composé sous tes peintures, visible seulement quand une patte s'écarte. En sud-ouest : ventre et haut de la patte avant éloignée. En nord-ouest : haut des deux pattes éloignées et ventre ; j'ai aussi descendu une touffe d'ombre sur la cuisse éloignée et une au coude avant, qui se froissaient au pli.
 - **Où regarder** : `C:\Projet\For the Fortress!\dist\sanglier\` (`trot.webm`, `comparaison.png`, `poses_*.png`).
-- **État** : le porteur n'a pas encore jugé les quatre vues. Rien n'est installé en jeu, rien n'est bloqué.
+- **État** : adopté par le porteur le 26 décembre 2026 (« Oui, on le garde »), installé en jeu sur `feature/unite-sanglier`, pas encore publié. L'arrière-train des deux vues de face a été repris deux fois depuis.
 
 ### 2026-12-26 — Sanglier sauvage : deux vues de gauche à peindre (livré, traité)
 - **Pourquoi** : la marche du Sanglier est faite pour le sud-est et le nord-est, à partir de tes deux trois-quarts de `design/essais/sanglier_virages/`. Il manque le **sud-ouest** et le **nord-ouest**. Aucune vue n'est le miroir d'une autre : ne retourne pas tes peintures de droite, peins le flanc gauche.

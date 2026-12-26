@@ -3,6 +3,7 @@
  "quadrupede": {
   "vitesse": 49.81,
   "hauteur_jeu": 29,
+  "echelle_jeu": 0.85,
   "hauteur_peinture": 923,
   "allure": {
    "demi_pas": 162,

@@ -7,6 +7,7 @@ squelette calculé. Rien n'est redessiné : pas de jambes en volume, pas de mod�
     python quadrupede.py anime   ID SORTIE [VUES] [POSES]   48 images par vue dans SORTIE/VUE/
     python quadrupede.py planche ID SORTIE   48 poses par vue, à regarder une à une
     python quadrupede.py film    ID SORTIE   ×1,5 puis ralenti, sur un sol qui défile sous les sabots
+    python quadrupede.py jeu     ID SORTIE   planches/ et animation.json, puis `unite.py installer ID --sortie quadrupede/SORTIE`
 
 Réglages : design/unites_3d/ID/unite.json (« quadrupede »). Travail : C:/Projet/.tools/animation_3d/ID/quadrupede/."""
 import json
@@ -24,6 +25,7 @@ import commun as c  # noqa: E402
 ENCRE = np.array([22, 7, 4], float)
 N, RES, CAN, PAS, SOL = c.POSES, c.RES, 1400, 12, 1080  # toile de travail en pixels de peinture, sol à 1080
 FOND = (120, 150, 140)
+CASE = 256  # côté d'une image dans les planches du jeu
 MOYEN = [.3, .59, .11]
 
 
@@ -479,6 +481,32 @@ def film(u, sortie, T=600):
     w.release()
 
 
+def planche_jeu(a):
+    """Une direction : 48 cases à l'endroit. Les phases suivent le nom des pattes : la même patte se pose à la même image dans les quatre vues."""
+    ide, sortie, v = a
+    u = Unite(ide)
+    A = Image.new("RGBA", (CASE * N, CASE))
+    for i in range(N):
+        im = Image.open(u.travail / sortie / v / f"image_{i + 1:02d}.png").convert("RGBa").resize((CASE, CASE), Image.LANCZOS).convert("RGBA")
+        A.paste(im.transpose(Image.FLIP_LEFT_RIGHT) if v in c.BASE else im, (CASE * i, 0))
+    A.save(c.dossier(ide, u.travail / sortie, "planches") / f"walk_{v}.png", optimize=True)
+    return (np.asarray(A)[..., 3] > 16).reshape(CASE, N, CASE).any(1)
+
+
+def jeu(u, sortie):
+    """Planches et animation.json, au format de design/Format_animations.md, pour `unite.py installer ID --sortie quadrupede/SORTIE`."""
+    with Pool(4) as p:
+        ys, xs = np.nonzero(np.any(p.map(planche_jeu, [(u.ide, sortie, v) for v in c.VUES]), axis=0))
+    affiche = round(u.cfg["hauteur_jeu"] / u.cfg["echelle_jeu"] * CAN / u.cfg["hauteur_peinture"], 2)  # le jeu réduit ensuite l'unité et sa foulée
+    pas = round(float(np.mean([foulee(u, v) for v in c.VUES])) / c_pente() * affiche / CAN, 3)
+    marche = lambda v: {"file": f"walk_{v}.png", "frames": N, "frame_size": [CASE, CASE], "mode": "distance", "stride": pas}
+    (u.travail / sortie / "planches" / "animation.json").write_text(json.dumps({
+        "version": 1, "id": u.ide, "display_height": affiche, "foot": [CASE / 2, round(SOL * CASE / CAN, 1)], "facing": "right", "directions": "four",
+        "body": [int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)],  # corps dans toutes les poses : zone de survol
+        "animations": {"walk": marche("se"), **{f"walk_{v}": marche(v) for v in c.VUES}}}, indent=2), encoding="utf-8", newline="\n")
+    print("PLANCHES display_height", affiche, "foulée", pas, "écart de foulée entre vues", [round(foulee(u, v) / c_pente() * affiche / CAN / pas, 3) for v in c.VUES])
+
+
 def c_pente():
     return np.cos(np.arctan(.5))  # part horizontale d'un pas le long d'un chemin isométrique
 
@@ -508,3 +536,5 @@ if __name__ == "__main__":
             p.map(planche, [(u.ide, reste[0], v, d) for v in u.vues for d in (1, 25)])
     elif cmd == "film":
         film(u, reste[0])
+    elif cmd == "jeu":
+        jeu(u, reste[0])
