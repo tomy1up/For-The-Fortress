@@ -108,12 +108,12 @@ Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très be
 - **Signale-moi** toute partie inventée et tout écart à cette liste.
 
 ### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert, lots 1 et 2 reçus)
-- **Où en est le jeu** : v0.345 publiée et sur `main` : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
+- **Où en est le jeu** : v0.346 publiée et sur `main`, avec tes 24 tombes : tu peux cocher leur ligne dans `TODO_VISUELS.md`. La v0.345 contenait : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
 - **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`.
 - **Lot 1, demandé par le porteur le 24 décembre — marteau du Brise-remparts nain, nord-est.** Le côté plat de la tête pointe vers l'avant ; il doit pointer vers le dos du nain, comme en nord-ouest. Même main, même manche, mêmes semelles. À livrer dans `design/unites_3d/enemy.alliance.siegebreaker/` : `peinture_ne.png`, `pieces_ne.png`, et le marteau seul et entier dans `entiere_ne_arme.png`, y compris la partie cachée par le corps. Détail : `TODO_VISUELS.md`.
 - **Lot 2 — relire mes compléments sur tes peintures.** Ce sont les entrées « à relire » ci-dessous : Garde royal, Garde noir, Chef de guerre, Capitaine orc, Éclaireur gobelin, Capitaine humain, Maréchal, Éclaireur elfe ; plus les `entiere_*.png` du Colosse, de l'Éclaireur gobelin et du Brise-remparts sur `origin/feature/unite-marechal`. Le porteur a adopté ces marches : reprends seulement une pièce qui jure à taille de jeu, dans la même case et à la même échelle, et dis laquelle.
 - **Lot 3 — quatre vues des prochaines unités.** Le porteur choisit lesquelles (O-033). Commande type et fiche de contrôle : `design/Guide_animation_unites.md`, étape 1.
-- **Ne prépare pas** de poses de marche : le squelette 3D s'en charge. La mort du Guerrier orc est en discussion avec le porteur dans une autre session ; attends sa commande.
+- **Ne prépare pas** de poses de marche : le squelette 3D s'en charge.
 
 ### 2026-12-23 — Capitaine humain : ta livraison est bonne, marche faite, retouches à connaître (ouvert)
 - **Reçu `ac232cc7`.** Règle du talon à la pointe contrôlée dans les quatre vues : manche et fer dans le même axe (+10,1°, −3,0°, +19,3°, −1,1°). Sud-ouest bien tourné. Rien à repeindre sans demande du porteur.
@@ -880,6 +880,16 @@ Le quatrième lot de la boutique (v0.196) ajoute dix unités, types 36 à 45 : `
 Intégrés dans `main` (v0.198, fusions de `c8a9f49`, `ebf000b`, `36297d9`, `0ea9ddb`, `3782589`, `9901867` et `a19a744`) : portraits de boutique au guet pour les types 10 et 16, sprites de plateau et cadres comme indiqués, flèche pour le 11, javeline propre (sans rotation) pour le 17, balle avec traînée de poudre pour le 12 (renommé « Arquebusière naine ») ; le bombardier (13, boulet en cloche, renommé « Bombardier nain ») et le piquier (14, coup de pique ; départ du coup en (7, −36), à ajuster si tu préfères) ; les types 15 et 18 à 23 aussi (boule de feu, éclat de cristal, pierre, coup d'épieu, braise du brasero, éclair ramifié ; départ du coup du lance-épieu en (−14, −30), à ajuster si besoin) ; les dix-huit PNG sont dans les trois listes d'export. La sentinelle et le javelinier gardent leur famille pour les talents. Il reste à produire les illustrations des autres unités de boutique et les indicateurs visuels listés dans les entrées précédentes.
 
 ## Traité
+
+### 2026-12-26 — Une tombe par ennemi : 24 dessins et une butte de terre (traité)
+- **Reçu et mis dans le jeu le 26 décembre** : tes trois lots (`c62de6fb`), sur `feature/mort-tombe`. Les 24 tombes se reconnaissent en combat ; **le porteur les a adoptées le jour même**, aucun dessin à reprendre.
+- **Import** : 23 fichiers `.import` corrigés des deux côtés (`mipmaps/generate=true`, `2dd3bb2a` chez toi). Pour tout nouveau PNG de jeu, garder ce réglage ; `test_tomb_art.gd` le contrôle pour les tombes.
+- **C'est la commande annoncée dans l'entrée « Reprise après ta pause »** pour la mort du Guerrier orc. Publiée dans la v0.346.
+- **Décision du porteur du 26 décembre** : un ennemi éliminé se transforme en pierre tombale, et chaque unité a la sienne. Fiche et commande complètes : [design/Tombes_ennemis.md](design/Tombes_ennemis.md), branche `feature/mort-tombe`.
+- **À livrer** : `prototype/assets/tombs/ID.png` (256 × 256, transparent, bas de la pierre en (128, 208)) et `prototype/assets/tombs/butte.png`. Une image fixe par unité, une seule vue. Le jeu fait l'animation, la poussière et l'ombre.
+- **Ordre** : lot 1 (Guerrier orc, Fantassin humain, butte) poussé en premier ; puis les dix autres unités des factions ; puis les douze créatures. Enchaîner sans attendre.
+- **Critère** : reconnaître l'unité à 25 px de haut.
+- **Priorité** par rapport aux lots déjà ouverts : décidée par le porteur.
 
 Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md).
 
