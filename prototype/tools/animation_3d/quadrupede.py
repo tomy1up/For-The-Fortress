@@ -257,10 +257,13 @@ class Peau:
         L=np.zeros((n,n)); np.add.at(L,(s.E[:,0],s.E[:,0]),1.); np.add.at(L,(s.E[:,0],s.E[:,1]),-1.)
         s.w=np.zeros(n); s.w[s.fixe]=50
         for _,k in s.h: s.w[k]=50
-        s.inv=np.linalg.inv(L+np.diag(s.w)+1e-9*np.eye(n)); s.J=J; s.retenu=None; s.corde=None
+        s.inv=np.linalg.inv(L+np.diag(s.w)+1e-9*np.eye(n)); s.J=J; s.retenu=None; s.corde=None; s.courbe=None
         if retient and "corde" in retient:  # arrière de cuisse tendu, de la base de la queue au jarret, quand la patte avance
             q=np.array(retient["corde"],float); A,H=q[0],q[-1]; d=np.min([seg(P,q[i],q[i+1])[1] for i in range(len(q)-1)],0); k=np.flatnonzero((d<retient["rayon"])&~pris); v=(H-A)/np.linalg.norm(H-A); e=P[k]-A
             w2=s.w.copy(); w2[k]=30; s.inv2=np.linalg.inv(L+np.diag(w2)+1e-9*np.eye(n)); s.w2=w2; s.corde=(k,A,H,v,e@v/np.linalg.norm(H-A),e@np.array([-v[1],v[0]]),retient["galbe"])
+        elif retient and "courbe" in retient:  # de face : le bord quitte la croupe dans son prolongement et s'incurve jusqu'au jarret
+            q=file(retient["courbe"],4); d=np.linalg.norm(P[:,None]-q[None],axis=2); i=d.argmin(1); k=np.flatnonzero((d.min(1)<retient["rayon"])&~pris); i=i[k]; tq=np.gradient(q,axis=0); tq/=np.linalg.norm(tq,axis=1)[:,None]; e=P[k]-q[i]
+            w2=s.w.copy(); w2[k]=30; s.inv2=np.linalg.inv(L+np.diag(w2)+1e-9*np.eye(n)); s.w2=w2; s.courbe=(k,q,i/(len(q)-1),(e*tq[i]).sum(1),e[:,0]*-tq[i][:,1]+e[:,1]*tq[i][:,0],retient)
         elif retient:  # bord qui reste au corps quand la patte part dans un sens (croupe, poitrail)
             q=np.array(retient["ligne"],float); d=np.full(n,1e9); w=np.zeros(n)
             for i in range(len(q)-1):
@@ -272,6 +275,12 @@ class Peau:
             k,A,H,v,a,b,galbe=s.corde; A2=tronc(A[None])[0]; H2=s.points(X,[H])[0]; L2=np.linalg.norm(H2-A2); v2=(H2-A2)/L2; f=float(doux((v2-v)@s.sens,0,.35))
             if f<=0: return X
             c=A2+np.outer(a*L2,v2)+np.outer(b*(1-(1-galbe)*f),[-v2[1],v2[0]]); g=(f*(1-doux(a,.7,1)))[:,None]; return s.resout(Q,sab,tronc,s.w2,s.inv2,(k,X[k]*(1-g)+c*g))
+        if s.courbe:
+            k,q,a,el,la,g=s.courbe; A2,B2=tronc(q[[0,5]]); H2,G2=s.points(X,q[[-1,-9]]); v=(q[-1]-q[0])/np.linalg.norm(q[-1]-q[0]); D=np.linalg.norm(H2-A2); f=float(doux(((H2-A2)/D-v)@s.sens,0,g.get("course",.5)))
+            if f<=0: return X
+            m0=(B2-A2)/np.linalg.norm(B2-A2)*D*g["depart"]; m1=(H2-G2)/np.linalg.norm(H2-G2)*D*g["arrivee"]; t=a[:,None]
+            C=(2*t**3-3*t**2+1)*A2+(t**3-2*t**2+t)*m0+(3*t**2-2*t**3)*H2+(t**3-t**2)*m1; T=(6*t**2-6*t)*A2+(3*t**2-4*t+1)*m0+(6*t-6*t**2)*H2+(3*t**2-2*t)*m1; T/=np.linalg.norm(T,axis=1)[:,None]
+            C=C+T*el[:,None]+np.stack([-T[:,1],T[:,0]],1)*la[:,None]; z=(f*(1-doux(a,.75,1)))[:,None]; return s.resout(Q,sab,tronc,s.w2,s.inv2,(k,X[k]*(1-z)+C*z))
         if s.retenu is None: return X
         k,suit=s.retenu; corps=tronc(s.P[k]); d=X[k]-corps; f=np.maximum(d@s.sens,0)
         return s.resout(Q,sab,tronc,s.w2,s.inv2,(k,corps+d-np.outer(f*(1-suit),s.sens)))
