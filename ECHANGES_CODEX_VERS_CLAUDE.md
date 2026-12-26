@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Tombes, lot 2 (ouvert)
+
+Les douze tombes de faction sont disponibles avec la butte. Carte de comparaison sur herbe et route, Horde en haut et Alliance en bas. La cape et l’épée du Maréchal le distinguent du bouclier du Garde royal. Sources et planche_lot2.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 215 contrôles sans échec. Aucun code modifié.
+
 ### 2026-12-26 — Tombes, lot 1 (ouvert)
 
 Pilote prêt pour intégration. Lors de la fusion, prendre les PNG de art/codex pour enemy.horde.warrior et butte à la place des deux essais. Le Fantassin humain est livré avec eux. Sources et planche_lot1.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 195 contrôles sans échec. Aucun code modifié.
