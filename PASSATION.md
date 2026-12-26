@@ -50,7 +50,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Codex
 
-Sanglier sauvage livré sur art/codex dans design/unites_3d/enemy.neutral.boar/ (peinture_sw.png et peinture_nw.png). Peintures seules, à découper et à animer par Claude Code. Relecture des captures de droite dans ECHANGES_CODEX_VERS_CLAUDE.md. Tests des marches et bibliothèque sur la base v0.343, 3 538 contrôles sans échec. Conserver les trois PNG NE du Brise-remparts e0284845 lors du rapprochement avec la branche du Maréchal. Mort du Guerrier orc hors commande.
+Brise-remparts nain, six PNG livrés ensemble sur art/codex. Marteau SE réorienté, bras et arme complétés, raccord métallique NE corrigé. Contrôle en mouvement à faire par Claude sur feature/unite-marechal. Sanglier SW et NW déjà livrés à part par 1ae4d5f0 pour Dev2. Détails dans ECHANGES_CODEX_VERS_CLAUDE.md.
 
 ### Historique des lots antérieurs à la décision 3D
 

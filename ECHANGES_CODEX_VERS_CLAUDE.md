@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Brise-remparts nain, sud-est et raccord nord-est (ouvert)
+
+Prendre ensemble les six PNG de ce lot dans `design/unites_3d/enemy.alliance.siegebreaker/`. SE, peinture et carte, `entiere_se_arme.png` avec le bois continu et `entiere_se_bras.R.png` avec le coude et le fond du brassard reconstruits sous le gant. Garder la main devant le manche. Le bloc clair à rivets est en bas à droite, le bloc sombre en haut à gauche. Axe x 181 à la prise. Sur la peinture fixe, 6 px jusqu’à la zone tête et aucune différence de silhouette avec la carte au seuil alpha 128. NE, raccord acier rétabli dans la peinture et l’arme entière sans changer la silhouette.
+
+Reste à contrôler au prochain rendu le passage près du casque, le coude et la jonction du bracelet sous les doigts. Aucune pose produite. Les tests de la branche art concernent les marches existantes.
+
 ### 2026-12-26 — Sanglier sauvage, peintures sud-ouest et nord-ouest (ouvert)
 
 Deux dessins indépendants en RGBA 1536 × 1024 dans `design/unites_3d/enemy.neutral.boar/`. Silhouettes de 922 px pour `peinture_sw.png` et 966 px pour `peinture_nw.png`. Les quatre sabots sont séparés. En NW, j’ai dégagé l’avant du fond sous le poitrail, rétabli la joue rousse et fait sortir l’arrière du fond derrière la croupe. Préserver cet ordre au découpage. Fond clair et réduction fixe à 29 px contrôlés. Pas de nouvelle marche.
