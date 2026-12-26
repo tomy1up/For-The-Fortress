@@ -158,13 +158,18 @@ def decoupe(u,v):
     for nom,q in c.get("sous_tete",{}).items():  # haut de patte caché par la tête : la teinte unie de l'épaule
         x,y=q["teinte_de"]; m=(cv2.GaussianBlur((ED(devant,q["bord"])&(poly(sh,q["forme"])>.5)).astype(np.float32),(0,0),2))[...,None]; F[nom][...,:3]=F[nom][...,:3]*(1-m)+np.median(rgb[y-4:y+5,x-4:x+5].reshape(-1,3),0)*m
     for nom,pts in c.get("efface",{}).items(): F[nom][...,3]*=1-poly(sh,pts)
+    for nom,q in ((n,q) for n,l in c.get("contour_vivant",{}).items() for q in l):  # l'encre qui se froisserait au pli est ôtée ici, puis redessinée après la déformation
+        G=F[nom]; k=file(q["ligne"],3)[:-int(q["l"]/3+3)]; m=(trait(sh,k,2*q["l"]+6)>.5)&(G[...,3]>8); sain=(G[...,3]>250)&(G[...,:3]@np.array([.3,.59,.11])>48); sain=cv2.erode(sain.astype(np.uint8),np.ones((3,3),np.uint8))>0; m&=~sain
+        G[...,:3][m]=proche(G[...,:3],sain)[m]
     for nom,l in c.get("complements",{}).items():  # moignons des pattes éloignées
         G=F[nom]
         fond=np.zeros_like(G)
         for q in l:
+            if "coupe" in q: G[...,3]*=1-poly(sh,q["coupe"]); continue
             if q.get("devant"): m=effile(sh,q["ligne"],q.get("l",16),q.get("bout",40))[...,None]; a0=G[...,3:]/255; a2=m+a0*(1-m); G[...,:3]=np.divide(ENCRE*m+G[...,:3]*a0*(1-m),a2,out=G[...,:3].copy(),where=a2>.004); G[...,3:]=a2*255; continue
-            if "forme" in q: m=poly(sh,lisse(q["forme"],8) if q.get("lisse",1) else q["forme"]); col=np.array(q["couleur"],float)
+            if "forme" in q: m=poly(sh,lisse(q["forme"],8) if q.get("lisse",1) else q["forme"]); col=np.array(q.get("couleur",ENCRE),float)
             else: m=trait(sh,q["ligne"],q.get("l",14)); col=ENCRE
+            if "teinte_de" in q: x,y=q["teinte_de"]; col=np.median(F["tronc"][y-4:y+5,x-4:x+5,:3].reshape(-1,3),0)
             fond[...,:3]=fond[...,:3]*(1-m[...,None])+col*m[...,None]; fond[...,3]=np.maximum(fond[...,3],m*255)
         a1=G[...,3:]/255; af=fond[...,3:]/255*(1-a1); a2=a1+af; out=np.dstack([np.divide(G[...,:3]*a1+fond[...,:3]*af,a2,out=G[...,:3].copy(),where=a2>.004),a2*255]); F[nom]=out
     for nom,d in c.get("copies",{}).items():
@@ -180,6 +185,9 @@ def decoupe(u,v):
     return F
 
 
+def file(pts,pas):
+    """Points régulièrement espacés le long d'une ligne."""
+    p=np.array(pts,float); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]; t=np.linspace(0,d[-1],max(2,int(d[-1]/pas)+1)); return np.stack([np.interp(t,d,p[:,i]) for i in (0,1)],1)
 def doux(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def bosse(s,c,l,r): return np.where(s<c,doux(s,c-l,c),1-doux(s,c,c+r))
 class Patte:
@@ -246,14 +254,21 @@ class Peau:
         L=np.zeros((n,n)); np.add.at(L,(s.E[:,0],s.E[:,0]),1.); np.add.at(L,(s.E[:,0],s.E[:,1]),-1.)
         s.w=np.zeros(n); s.w[s.fixe]=50
         for _,k in s.h: s.w[k]=50
-        s.inv=np.linalg.inv(L+np.diag(s.w)+1e-9*np.eye(n)); s.J=J; s.retenu=None
-        if retient:  # bord qui reste au corps quand la patte part dans un sens (croupe, poitrail)
+        s.inv=np.linalg.inv(L+np.diag(s.w)+1e-9*np.eye(n)); s.J=J; s.retenu=None; s.corde=None
+        if retient and "corde" in retient:  # arrière de cuisse tendu, de la base de la queue au jarret, quand la patte avance
+            q=np.array(retient["corde"],float); A,H=q[0],q[-1]; d=np.min([seg(P,q[i],q[i+1])[1] for i in range(len(q)-1)],0); k=np.flatnonzero((d<retient["rayon"])&~pris); v=(H-A)/np.linalg.norm(H-A); e=P[k]-A
+            w2=s.w.copy(); w2[k]=30; s.inv2=np.linalg.inv(L+np.diag(w2)+1e-9*np.eye(n)); s.w2=w2; s.corde=(k,A,H,v,e@v/np.linalg.norm(H-A),e@np.array([-v[1],v[0]]),retient["galbe"])
+        elif retient:  # bord qui reste au corps quand la patte part dans un sens (croupe, poitrail)
             q=np.array(retient["ligne"],float); d=np.full(n,1e9); w=np.zeros(n)
             for i in range(len(q)-1):
                 t,e=seg(P,q[i],q[i+1]); m=e<d; d[m]=e[m]; w[m]=((i+np.clip(t,0,1))/(len(q)-1))[m]
             k=np.flatnonzero((d<retient["rayon"])&~pris); s.retenu=(k,retient["suit"]*w[k]**2); w2=s.w.copy(); w2[k]=30; s.inv2=np.linalg.inv(L+np.diag(w2)+1e-9*np.eye(n)); s.w2=w2
     def pose(s,Q,sab,tronc):
         X=s.resout(Q,sab,tronc,s.w,s.inv)
+        if s.corde:
+            k,A,H,v,a,b,galbe=s.corde; A2=tronc(A[None])[0]; H2=s.points(X,[H])[0]; L2=np.linalg.norm(H2-A2); v2=(H2-A2)/L2; f=float(doux((v2-v)@s.sens,0,.35))
+            if f<=0: return X
+            c=A2+np.outer(a*L2,v2)+np.outer(b*(1-(1-galbe)*f),[-v2[1],v2[0]]); g=(f*(1-doux(a,.7,1)))[:,None]; return s.resout(Q,sab,tronc,s.w2,s.inv2,(k,X[k]*(1-g)+c*g))
         if s.retenu is None: return X
         k,suit=s.retenu; corps=tronc(s.P[k]); d=X[k]-corps; f=np.maximum(d@s.sens,0)
         return s.resout(Q,sab,tronc,s.w2,s.inv2,(k,corps+d-np.outer(f*(1-suit),s.sens)))
@@ -304,6 +319,11 @@ def une(a):
     for n in c["ordre"]:
         if n in pe:
             Q,sab,app,X=pose[n]; im=tisse(F[n],pe[n].P,pe[n].T,X,dec)
+            vif=c.get("contour_vivant",{}).get(n,[])
+            if vif:  # points vides laissés par la peau repliée
+                al=im[...,3]; m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))>.98)&(al<.98); im[m]=proche(im,al>.98)[m]
+            for q in vif:
+                L=pe[n].points(X,file(q["ligne"],3)); z=np.exp(-.5*(np.arange(-12,13)/(q["lisse"]/3))**2); z/=z.sum(); L=np.stack([np.convolve(np.pad(L[:,i],12,mode="reflect",reflect_type="odd"),z,"valid") for i in (0,1)],1); m=trait((CAN,CAN),L+dec,q["l"])[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m])
             inf[n]=(Q.tolist(),bool(app),float(pa[n].tendu))
         else:
             P,T=ma[n]; o=2*np.pi*t
