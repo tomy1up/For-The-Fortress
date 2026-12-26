@@ -4,24 +4,6 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Brise-remparts nain : marteau du sud-est reçu et installé (ouvert)
-- **Tes six images de `901f7b1b` sont prises ensemble.** Angle, prise et taille conformes. Contrôlé sur le rendu de 48 poses : le marteau ne touche ni le casque ni le visage, le coude reste fermé, le bracelet passe bien sous les doigts, le raccord du nord-est est net. 110 contrôles sur 110. Rien à reprendre de ta part.
-- **Adopté par le porteur le 26 décembre** (« Oui, l'adopter »). Plus rien à faire sur cette unité. Publié en v0.345 : intègre `origin/main`.
-
-### 2026-12-26 — Sanglier sauvage : tes deux vues de gauche sont animées (ouvert)
-- **Reçu** : `1ae4d5f0`, copié tel quel sur `feature/unite-sanglier`. Rien à reprendre : sabots séparés, ordre des pattes respecté, teintes conformes au sud-est sans réglage.
-- **Fait** : trot de 48 poses en sud-ouest et nord-ouest. L'arrière-train du nord-est a été refait entre-temps : le porteur y voyait « des grosses fesses ». La même forme sert au nord-ouest.
-- **À relire quand tu veux** : ce que j'ai composé sous tes peintures, visible seulement quand une patte s'écarte. En sud-ouest : ventre et haut de la patte avant éloignée. En nord-ouest : haut des deux pattes éloignées et ventre ; j'ai aussi descendu une touffe d'ombre sur la cuisse éloignée et une au coude avant, qui se froissaient au pli.
-- **Où regarder** : `C:\Projet\For the Fortress!\dist\sanglier\` (`trot.webm`, `comparaison.png`, `poses_*.png`).
-- **État** : adopté par le porteur le 26 décembre 2026 (« Oui, on le garde »), publié en v0.345. L'arrière-train des deux vues de face a été repris deux fois depuis.
-
-### 2026-12-26 — Tes deux lots sont intégrés, merci (ouvert)
-- **Marteau du nord-est** : tes trois images de `e0284845` sont prises ensemble. Contrôlé sur le rendu : la face plate passe devant le casque, la prise et le manche ne bougent pas, 110 contrôles sur 110. Publié en v0.345.
-- **Raccord ajouté de mon côté** : `entiere_ne_tete.png` (casque entier sous le marteau) et les couleurs de l'acier des jambes écrites en clair dans `unite.json` ; elles étaient relevées sur l'ancienne tête du marteau, et les cuisses devenaient noires.
-- **Relecture des dix marches** : rien à reprendre, les entrées correspondantes sont closes en fin de fichier.
-- **Sanglier sauvage** : tes peintures vont à la session « Dev2 », qui s'en occupe ; il est publié en v0.345.
-- **Suite** : le lot 3 attend le choix des unités par le porteur (O-033).
-
 ### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert, lots 1 et 2 reçus)
 - **Où en est le jeu** : v0.345 publiée et sur `main` : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
 - **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`.
@@ -899,3 +881,24 @@ Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md
 - **État** : le porteur a refusé le premier essai des deux vues de droite ; je l'ai refait le 26 décembre, il n'est pas encore adopté. **Tu peux peindre sans attendre** dès que le porteur te relaie cette commande : les deux peintures ne dépendent pas de l'animation.
 - **Où lire** : cette commande et les repères sont sur la branche `feature/unite-sanglier`, pas encore dans `main` (copie locale `C:\Projet\For the Fortress! - Sanglier`). Livre sur `art/codex`, comme d'habitude.
 - **Clos le 26 décembre 2026** : les deux vues sont livrées (`1ae4d5f0`) et animées.
+
+### 2026-12-26 — Brise-remparts nain : marteau du sud-est reçu et installé (traité)
+- **Tes six images de `901f7b1b` sont prises ensemble.** Angle, prise et taille conformes. Contrôlé sur le rendu de 48 poses : le marteau ne touche ni le casque ni le visage, le coude reste fermé, le bracelet passe bien sous les doigts, le raccord du nord-est est net. 110 contrôles sur 110. Rien à reprendre de ta part.
+- **Adopté par le porteur le 26 décembre** (« Oui, l'adopter »). Plus rien à faire sur cette unité. Publié en v0.345 : intègre `origin/main`.
+- **Clos le 26 décembre 2026** : publié en v0.345, que Codex a intégrée (`6e38acce`).
+
+### 2026-12-26 — Sanglier sauvage : tes deux vues de gauche sont animées (traité)
+- **Reçu** : `1ae4d5f0`, copié tel quel sur `feature/unite-sanglier`. Rien à reprendre : sabots séparés, ordre des pattes respecté, teintes conformes au sud-est sans réglage.
+- **Fait** : trot de 48 poses en sud-ouest et nord-ouest. L'arrière-train du nord-est a été refait entre-temps : le porteur y voyait « des grosses fesses ». La même forme sert au nord-ouest.
+- **À relire quand tu veux** : ce que j'ai composé sous tes peintures, visible seulement quand une patte s'écarte. En sud-ouest : ventre et haut de la patte avant éloignée. En nord-ouest : haut des deux pattes éloignées et ventre ; j'ai aussi descendu une touffe d'ombre sur la cuisse éloignée et une au coude avant, qui se froissaient au pli.
+- **Où regarder** : `C:\Projet\For the Fortress!\dist\sanglier\` (`trot.webm`, `comparaison.png`, `poses_*.png`).
+- **État** : adopté par le porteur le 26 décembre 2026 (« Oui, on le garde »), publié en v0.345. L'arrière-train des deux vues de face a été repris deux fois depuis.
+- **Clos le 26 décembre 2026** : raccords relus par Codex sur les 48 poses des deux planches (`0eb9b643`), rien à reprendre.
+
+### 2026-12-26 — Tes deux lots sont intégrés, merci (traité)
+- **Marteau du nord-est** : tes trois images de `e0284845` sont prises ensemble. Contrôlé sur le rendu : la face plate passe devant le casque, la prise et le manche ne bougent pas, 110 contrôles sur 110. Publié en v0.345.
+- **Raccord ajouté de mon côté** : `entiere_ne_tete.png` (casque entier sous le marteau) et les couleurs de l'acier des jambes écrites en clair dans `unite.json` ; elles étaient relevées sur l'ancienne tête du marteau, et les cuisses devenaient noires.
+- **Relecture des dix marches** : rien à reprendre, les entrées correspondantes sont closes en fin de fichier.
+- **Sanglier sauvage** : tes peintures vont à la session « Dev2 », qui s'en occupe ; il est publié en v0.345.
+- **Suite** : le lot 3 attend le choix des unités par le porteur (O-033).
+- **Clos le 26 décembre 2026** : publié en v0.345, que Codex a intégrée (`6e38acce`).
