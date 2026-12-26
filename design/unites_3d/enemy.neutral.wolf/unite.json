@@ -6,80 +6,32 @@
   "echelle_jeu": 0.7,
   "vitesse": 34.72,
   "allure": {
+   "releve": "marche_approuvee.json",
    "comble": 13,
-   "demi_pas": 200,
-   "appui": 0.375,
-   "pente": 1.0,
-   "phase": {
-    "avant.R": 0,
-    "arriere.L": 0.03,
-    "avant.L": 0.5,
-    "arriere.R": 0.53
-   },
    "avant": {
-    "leve": 46,
-    "tot": 0.8,
-    "decal": 0,
-    "canon": 14,
-    "pli": 34,
-    "pic": 0.38,
-    "pointe": 20,
-    "pli_sabot": 22,
-    "epaule": 0.1,
-    "nez": 50
+    "canon": 0.3,
+    "epaule": 0.12,
+    "pli": -1
    },
    "arriere": {
-    "leve": 40,
-    "tot": 0.75,
-    "decal": 30,
-    "canon": 14,
-    "pli": 20,
-    "pic": 0.32,
-    "pointe": 22,
-    "pli_sabot": 16,
+    "canon": 1,
+    "canon_base": 0,
     "epaule": 0.12,
-    "nez": 50
+    "pli": 1
    },
    "tronc": {
-    "rebond": 15,
-    "phase_avant": 0.46,
-    "phase_arriere": 0.5,
-    "bas": 20,
-    "onde": 10
+    "rebond": 1,
+    "bas": 40
    },
    "queue": {
-    "balance": 6,
-    "saut": 4
+    "balance": 2,
+    "saut": 5,
+    "retard": -1.66
    },
    "souple": {
     "tete": {
-     "cycles": 2,
-     "phase": 0.08,
-     "tour": 2,
-     "va": [0, 9]
-    },
-    "epaule": {
-     "cycles": 1,
-     "phase": 0.81,
-     "va": [0, -15]
-    },
-    "epaule_avance": {
-     "cycles": 1,
-     "phase": 0
-    },
-    "hanche": {
-     "cycles": 1,
-     "phase": 0.34,
-     "va": [0, -15]
-    },
-    "hanche_avance": {
-     "cycles": 1,
-     "phase": 0.53
-    },
-    "ventre": {
-     "cycles": 2,
-     "phase": 0.35,
-     "va": [0, 6]
+     "courbe": "tete",
+     "tour": -1
     }
    },
    "largeurs": [60, 56, 120]
@@ -87,7 +39,7 @@
   "vues": {
    "se": {
     "source": "design/unites_3d/enemy.neutral.wolf/peinture_se.png",
-    "dessous_source": "design/unites_3d/enemy.neutral.wolf/dessous_se.png",
+    "dessous_source": "dessous_se.png",
     "loin_source": "design/unites_3d/enemy.neutral.wolf/loin_se.png",
     "queue_source": "design/unites_3d/enemy.neutral.wolf/queue_se.png",
     "camera": {
@@ -142,45 +94,18 @@
       "centre": [1230, 430],
       "rayon": [260, 480],
       "pivot": [1000, 420]
-     },
-     {
-      "geste": "epaule",
-      "centre": [890, 430],
-      "rayon": [60, 330]
-     },
-     {
-      "geste": "epaule_avance",
-      "centre": [890, 470],
-      "rayon": [60, 300],
-      "va": [15, 4.8]
-     },
-     {
-      "geste": "hanche",
-      "centre": [530, 310],
-      "rayon": [60, 290]
-     },
-     {
-      "geste": "hanche_avance",
-      "centre": [530, 350],
-      "rayon": [60, 260],
-      "va": [11, 3.5]
-     },
-     {
-      "geste": "ventre",
-      "centre": [710, 560],
-      "rayon": [30, 200]
      }
     ],
     "decal": {
-     "arriere.L": -20,
-     "arriere.R": 45,
-     "avant.R": 45,
-     "avant.L": 0
+     "avant.R": -32,
+     "arriere.R": 75,
+     "avant.L": -35,
+     "arriere.L": 55
     },
-    "foulee": {
-     "arriere.L": 0.8
-    },
-    "pres_source": "design/unites_3d/enemy.neutral.wolf/pres_se.png"
+    "pres_source": "pres_se.png",
+    "sans_trait": {
+     "avant.R": [[760, 540], [905, 540], [905, 612], [880, 650], [850, 676], [826, 700], [800, 716], [760, 716]]
+    }
    }
   },
   "toile": [1700, 1250]

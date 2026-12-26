@@ -70,6 +70,7 @@ class Unite:
                 for q in v.get("contour_vivant", {}).get(n, []):
                     q["ligne"] = va(q["ligne"]).tolist()
                 v["os"][n] = va(v["os"][n]).tolist()
+        self.releve = json.loads((c.UNITES / ide / self.allure["releve"]).read_text(encoding="utf-8")) if "releve" in self.allure else None
         self.travail = c.TRAVAIL / ide / "quadrupede"
         (self.travail / "couches").mkdir(parents=True, exist_ok=True)
 
@@ -358,6 +359,7 @@ def file(pts,pas):
     """Points régulièrement espacés le long d'une ligne."""
     p=np.array(pts,float); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]; t=np.linspace(0,d[-1],max(2,int(d[-1]/pas)+1)); return np.stack([np.interp(t,d,p[:,i]) for i in (0,1)],1)
 def doux(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
+def lit(courbe,t): return float(np.interp(t%1*len(courbe),np.arange(len(courbe)+1),list(courbe)+[courbe[0]]))  # courbe relevée, en boucle
 def bosse(s,c,l,r): return np.where(s<c,doux(s,c-l,c),1-doux(s,c,c+r))
 def clothoide(A,th0,B,th1,a):
     """Points et tangentes d'une courbe de courbure régulière, de A (angle th0) à B (angle th1), aux abscisses a de 0 à 1."""
@@ -371,11 +373,21 @@ class Patte:
         V,s.C=u.vues,u.allure; C=s.C; c=V[v]["camera"]; s.nom=nom; s.F=np.array(c["F"]); s.Zs=c["Z"]; s.J=np.array(V[v]["os"][nom],float); s.av=nom.startswith("avant")
         s.r=np.array([s.plan(p) for p in s.J]); s.L=[np.linalg.norm(s.r[i+1]-s.r[i]) for i in range(4)]
         s.pente=(np.array([1,.5]) if s.F[1]>0 else np.array([1,-.5]))*s.F[0]  # avancée du sabot le long du chemin
-        s.k=C["pente"]
-        s.phase=C["phase"][nom]; s.decal=V[v].get("decal",{}).get(nom,0); s.part=V[v].get("foulee",{}).get(nom,1)  # foulée plus courte à la même vitesse au sol
+        s.rel=u.releve; s.k=C.get("pente",1)
+        s.phase=C["phase"][nom] if "phase" in C else 0; s.decal=V[v].get("decal",{}).get(nom,0); s.part=V[v].get("foulee",{}).get(nom,1)  # foulée plus courte à la même vitesse au sol
     def plan(s,p): X=(p[0]-s.J[4,0])/s.F[0]; return np.array([X,-((p[1]-s.J[4,1])-X*s.F[1])/s.Zs])
     def ecran(s,q,glisse=0): return s.J[4]+np.array([q[0]*s.F[0],q[0]*s.F[1]-q[1]*s.Zs])+glisse
+    def suit(s,t,corps):
+        """Démarche relevée : la patte se plie de profil, puis reprend la pente du chemin ; le pied suit la courbe, à plat."""
+        c=s.rel["pattes"][s.nom]; g=s.C["avant" if s.av else "arriere"]; x0=s.J[0][0]; pente=.5*np.sign(s.F[1])
+        profil=lambda P:np.stack([np.atleast_2d(P)[:,0],-np.atleast_2d(P)[:,1]+pente*(np.atleast_2d(P)[:,0]-x0)],1); ecran=lambda P:np.stack([P[:,0],-(P[:,1]-pente*(P[:,0]-x0))],1)
+        J=profil(s.J); x=lit(c["x"],t)*s.part*.8944; z=lit(c["z"],t)*g.get("leve",1); a=np.radians(lit(c["canon"],t)*g["canon"]+g.get("canon_base",0)); rot=lambda q,b:np.array([q[0]*np.cos(b)-q[1]*np.sin(b),q[0]*np.sin(b)+q[1]*np.cos(b)])
+        T=J[4]+[x+s.decal,z]; H=T+J[3]-J[4]; K=H+rot(J[2]-J[3],a); S0=profil(corps(s.J[0]))[0]+[g["epaule"]*x,0]
+        l1,l2=np.linalg.norm(J[1]-J[0]),np.linalg.norm(J[2]-J[1]); v=K-S0; D=np.hypot(*v); Dm=min(D,(l1+l2)*.995); k=np.clip((l1*l1+Dm*Dm-l2*l2)/(2*l1*Dm),-1,1); b0=np.arctan2(v[1],v[0]); e=g["pli"]
+        E=S0+l1*np.array([np.cos(b0+e*np.arccos(k)),np.sin(b0+e*np.arccos(k))]); s.tendu=D/(l1+l2)
+        return ecran(np.array([S0,E,K,H,T])),0.,z<=0
     def pose(s,t,corps):
+        if s.rel: return s.suit(t,corps)
         C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
         if f<d: u=f/d; x=A*(1-2*u); z=0.; w=0.; leve=doux(u,.78,1)
         else:
@@ -404,14 +416,16 @@ class Patte:
 def corps(u,v,t):
     """mouvement du tronc : renvoie une fonction point -> point"""
     c=u.allure["tronc"]; J=u.vues[v]["os"]; p_="L" if v in globals()["c"].BASE else "R"; a,b=np.array(J["arriere."+p_][0],float),np.array(J["avant."+p_][0],float); hanche,garrot=a,b; o=2*np.pi*2*t
-    ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"]); an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
+    if u.releve: ya,yb=(-c["rebond"]*lit(u.releve["corps"][n]["haut"],t) for n in ("hanche","epaule"))
+    else: ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"])
+    an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
     def place(p):
         p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+c["bas"]])
         if "onde" in c:  # le dos ondule : le corps passe d'un côté sur la patte qui porte, du bassin vers les épaules
             d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
             X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
         for q in u.vues[v].get("souple",[]):  # tête, épaules et hanches bougent sans couture : tout ce qui est au même endroit reçoit le même mouvement
-            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
+            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=lit(u.releve["corps"][g["courbe"]]["tour"],t) if "courbe" in g else np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
             d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(q.get("va",g.get("va",[0,0])),float)*k)
         return X
     return place
@@ -500,24 +514,29 @@ def monde(u,v):
     if v in _M: return _M[v]
     c,C=u.vues[v],u.allure; F={}
     for n in c["ordre"]:
-        a=np.load(u.couche(v,n)).astype(np.float32)/255; a[...,:3]*=a[...,3:]; F[n]=a
+        a=np.load(u.couche(v,n)).astype(np.float32)/255
+        if n in c.get("sans_trait",{}):  # haut de patte sans son trait, montré seulement devant le corps
+            z=poly(a.shape[:2],c["sans_trait"][n])>.5; m=((a[...,:3].sum(2)<1.2)|(a[...,3]<.98))&z; m=(cv2.dilate(m.astype(np.uint8),np.ones((5,5),np.uint8))>0)&z; k=proche(a,(a[...,3]>.98)&(cv2.dilate(m.astype(np.uint8),np.ones((15,15),np.uint8))==0)); w=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.2)[...,None]; q=a.copy(); q[...,:3]=a[...,:3]*(1-w)+cv2.GaussianBlur(k[...,:3],(0,0),2)*w; q[...,:3]*=q[...,3:]; F[n+"_nu"]=q
+        a[...,:3]*=a[...,3:]; F[n]=a
     sens=lambda n:np.array(c["camera"]["F"])/np.linalg.norm(c["camera"]["F"])*(1 if n.startswith("arriere") else -1)
     pe={n:Peau(F[n][...,3],c["attache"][n],np.array(c["os"][n],float),C["largeurs"],c.get("retient",{}).get(n),sens(n)) for n in c["os"]}
     _M[v]=(F,pe,{n:Patte(u,v,n) for n in c["os"]},{n:maille(F[n][...,3],40) for n in c["ordre"] if n not in c["os"]}); return _M[v]
 def une(a):
     ide,sortie,v,f=a; u=_U.setdefault(ide,None) or Unite(ide); _U[ide]=u; F,pe,pa,ma=monde(u,v); c,C=u.vues[v],u.allure; t=(f-1)/N; tr=corps(u,v,t); dec=np.array([CAN/2,SOL])-np.array(c["camera"]["centre"]); out=np.zeros((CAN,CAN,4),np.float32); inf={}
     def tourne(P,piv,an,dy=0): ca,sa=np.cos(an),np.sin(an); return tr(np.array(piv,float)[None])+(P-piv)@np.array([[ca,sa],[-sa,ca]])+np.array([0,dy])
-    pose={}
+    pose={}; dans=None  # intérieur du tronc, hors des cuisses
     for n in pe: Q,sab,app=pa[n].pose(t,tr); pose[n]=(Q,sab,app,pe[n].pose(Q,sab,tr))
     for n in c["ordre"]:
         if n in pe:
-            Q,sab,app,X=pose[n]; im=tisse(F[n],pe[n].P,pe[n].T,X,dec)
+            Q,sab,app,X=pose[n]; im=tisse(F[n],pe[n].P,pe[n].T,X,dec); nu=n+"_nu" in F
             if c.get("jours"):  # jour minuscule enfermé entre deux touffes repliées : de l'encre, pas du décor
                 k,l,st,_=cv2.connectedComponentsWithStats((im[...,3]<.6).astype(np.uint8),connectivity=4); m=ED7(np.isin(l,[i for i in range(1,k) if st[i,4]<c["jours"]])); m=m[...,None]*(1-im[...,3:]); im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
             if C.get("comble"):  # pli de l'articulation : la peau repliée laisse des dents de scie, l'encre les ferme
                 k=C["comble"]; al=im[...,3]; w=np.zeros((CAN,CAN),np.uint8)
                 for q in Q[1:4]: cv2.circle(w,tuple(int(x) for x in np.round(np.asarray(q)+dec)),75,1,-1)
                 m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)))-al)*w; m=m[...,None]; im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
+            if nu: m=(cv2.GaussianBlur(dans,(0,0),4)*(im[...,3]>0))[...,None].astype(np.float32); im=im*(1-m)+tisse(F[n+"_nu"],pe[n].P,pe[n].T,X,dec)*m
+            elif "sans_trait" in c and n.startswith("arriere"): dans=dans*(1-im[...,3]) if dans is not None else None
             vif=c.get("contour_vivant",{}).get(n,[])
             if vif:  # points vides laissés par la peau repliée
                 al=im[...,3]; m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))>.98)&(al<.98); im[m]=proche(im,al>.98)[m]
@@ -531,9 +550,10 @@ def une(a):
             P,T=ma[n]; o=2*np.pi*t
             if n=="tronc" or ("dessous_source" in c and not (n=="queue" and "queue" in c)): X=tr(P)  # avec un dessous, la tête bouge par « souple » ; la queue, seulement si elle a son pivot
             elif n=="tete": g=C["tete"]; X=tourne(P,c["tete"]["pivot"],np.radians(g["hoche"]*np.sin(2*o-2*np.pi*g["retard"])),g["bas"]*np.cos(2*o-2*np.pi*g["retard"]))
-            else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-1)); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
+            else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-g.get("retard",1))); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
             im=tisse(F[n],P,T,X,dec)
             if n=="tronc":
+                if "sans_trait" in c: dans=cv2.erode(im[...,3],cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))
                 for m,q in c.get("derriere_contour",{}).items():  # rien du tronc ne dépasse derrière la cuisse proche
                     g=np.zeros((CAN,CAN),np.uint8); L=np.vstack([pe[m].points(pose[m][3],q["contour"]),tr(np.array(q["dehors"],float))]); cv2.fillPoly(g,[np.round((L+dec)*16).astype(np.int32)],255,cv2.LINE_AA,4); im=im*(1-g[...,None]/255.).astype(np.float32)
         out=im+out*(1-im[...,3:])
@@ -615,6 +635,8 @@ def planche(a):
 
 def foulee(u, v):
     """Avancée horizontale à l'écran pendant un cycle, en pixels de peinture."""
+    if u.releve:
+        return u.releve["pas"] * .8944
     return 2 * u.allure["demi_pas"] * u.vues[v]["camera"]["F"][0] / u.allure["appui"]
 
 
