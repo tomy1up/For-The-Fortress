@@ -123,6 +123,9 @@ func verify_catalogue() -> void:
 	check(Catalogue.wave_reinforcements(1,0).is_empty() and Catalogue.wave_reinforcements(1,2).is_empty(),"Pas de renfort hors du tableau ni pour une faction inconnue")
 	# Réglages de la v0.252 (fiche `design/Missions_renforts_v0252.md`), plus cinq en v0.256 (Alliance 13, 40, 132 ; Horde 34, 43 ; fiche `design/Missions_renforts_v0256.md`), cinq en v0.344 (Horde 56, 95, 101, 128, 142 ; fiche `design/Arbres_Horde_campagne_v0343.md`) ; missions 2 et 3 laissées sans renfort.
 	check(Catalogue.WAVE_REINFORCEMENTS[0].keys() == [13,16,23,33,39,40,72,79,105,132,173,178,180] and Catalogue.WAVE_REINFORCEMENTS[1].keys() == [11,22,34,38,41,43,44,56,79,95,101,128,131,142,175],"Les vingt-huit réglages renforcés (v0.252, v0.256 et v0.344)")
+	# Quantités de la v0.344 : l'armée de référence gagne encore la mission 95 avec 30 sprinters par vague, donc les suites de chapitre ne verraient pas une erreur de saisie.
+	var v344: Dictionary = {56:11,95:17,101:11,128:5,142:14}
+	for number in v344: check(Catalogue.wave_reinforcements(number,1) == [[3,2,v344[number],0.6],[5,2,v344[number],0.6],[7,2,v344[number],0.6]],"Horde, mission %d : %d sprinters aux vagues 3, 5 et 7" % [number,v344[number]])
 	for faction in [0,1]:
 		for number in [2,3]: check(Catalogue.wave_reinforcements(number,faction).is_empty(),"Faction %d, mission %d : la prise en main reste sans renfort" % [faction,number])
 		for number in Catalogue.WAVE_REINFORCEMENTS[faction]:

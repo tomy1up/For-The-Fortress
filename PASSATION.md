@@ -2,7 +2,13 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 25 décembre 2026 — Claude Code (v0.343 publiée)
+## État au 26 décembre 2026 — Claude Code (v0.343 publiée, v0.344 préparée)
+
+**v0.344 préparée, ni fusionnée ni publiée** (demande du porteur : « Oui, prépare-la »), branche `feature/mesure-chapitre-7`, copie `C:\Projet\For the Fortress! - Capitaine orc`. Reste : l'accord du porteur, puis fusion dans `main`, tag et publication avec `dist/v0344-validation/`.
+- **Contenu** (Horde seulement) : arbre du chaman renforcé (`TREE_SCALE` à 2,0 / 1,2, anciennes valeurs dans `RULES_V169` pour les rapports jusqu'à la v0.343) ; PV relevés sur 19 missions en Normal et 5 en Héroïque ; sprinters (« Sanglier sauvage » à l'écran) aux missions 56, 95, 101, 128 et 142, avec PV héroïques baissés pour 56, 95 et 142. GDD 1.86 (MAJ-204). Fiche `design/Arbres_Horde_campagne_v0343.md`.
+- **Contrôles** : régression 217 suites sur 217, 2 201 912 contrôles ; défauts volontaires 12 sur 12 (`C:/Projet/.tools/copieprof/mutation344_chaman.py`) ; régression visuelle 255 captures, une seule changée (PV du boss, mission 165), référence renouvelée ; paquet 1 050 cas sur 1 050, 1 247 sources conformes, un cas relancé (démarrage raté par Windows, voir les pièges techniques) ; 22 tests Python. Détail : `design/essais/v0344_release_notes.md`.
+- **Non protégé par un test** : les coefficients de PV un par un. Les suites vérifient les bornes et la victoire de l'armée de référence, pas la valeur exacte.
+- **Ordre convenu entre sessions** : ce lot prend 0.344 ; la version des animations (`feature/unite-marechal`) intègre ensuite `origin/main` et passe en 0.345, GDD 1.87, MAJ-205 à 207. La prévenir dès que `main` est poussé. Si le porteur la publie d'abord, c'est ce lot qui se renumérote, seuil 344 de `Replay.talent_rules_for` compris.
 
 **v0.343 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/sauvegarde-fiable`). Le dossier principal doit intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
 
@@ -18,7 +24,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **Relevé pendant la publication** : `verify_windows_export.py` attendait un combat à ×1, et sa limite de 30 s par cas était trop courte sur un PC chargé (la protection du profil lance PowerShell une dizaine de fois) ; attente corrigée, limite à 120 s. La capture `fortress_breach` avance de 28 s réelles : à ×1,5, elle montre six arrivées et non plus la première ; à ramener à 28 / ×1,5 dans `main.gd` à la prochaine version.
 
-**Codex est sans quota** jusqu'au 26 décembre environ. Consigne du porteur : avancer sans lui, noter ce qui l'attend dans `ECHANGES_CLAUDE_VERS_CODEX.md`, et passer à une autre unité si l'une bloque sur une peinture. Il relira les retouches du Garde royal, du Garde noir et du Chef de guerre à son retour.
+**Codex a de nouveau du quota** (porteur, 26 décembre 2026). Il relira les retouches du Garde royal, du Garde noir et du Chef de guerre.
 
 **Attention, fusion de `art/codex`** : garder les `peinture_VUE.png` du Capitaine de `main` (retouchées par `references/retouches.py` ; originaux dans `references/`), et ne pas reprendre l'`entiere_se_buste.png` ni l'`entiere_sw_buste.png` de Codex. Même prudence pour le Brise-remparts : relancer `unite.py pieces` écraserait sa carte sud-ouest retouchée, relancer alors son `retouches.py`.
 
@@ -38,7 +44,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 **Questions ouvertes pour le porteur**, à confirmer en jeu
 - Éruptions : 4 s toutes les 12 s, 3 s d'avertissement.
 - Chapitre 7 remesuré le 25 décembre 2026 (v0.343, 30 tirages, `design/Remesure_chapitre7_v0343.md`) : dans la cible (56 % Alliance, 61 % Horde), le Pont d'Obsidienne (66) n'est plus un pic de difficulté. Proposé : clore la question. Facultatif, côté Horde seulement : la 64 est trop facile (80 %) et la 68 la plus dure (41 %).
-- **Arbre du chaman renforcé et Horde recalibrée (v0.344 en préparation, branche `feature/mesure-chapitre-7`, ni fusionnée ni publiée).** Accords du porteur les 25 et 26 décembre 2026 (« Oui, applique », « Oui, continue », « Oui, ajoute-les »). `TREE_SCALE` à 2,0 / 1,2, anciennes valeurs dans `RULES_V169` (rapports jusqu'à la v0.343), tests de parité à une et deux unités ; PV relevés sur 19 missions en Normal et 5 en Héroïque ; sprinters aux missions 56, 95, 101, 128 et 142, avec PV héroïques baissés pour 56, 95 et 142. Régression : `REGRESSION ok=True`, 217 suites, 2 201 877 contrôles. Régression visuelle non lancée. Reste avant publication : GDD et docx, notes de version, export. Fiche : `design/Arbres_Horde_campagne_v0343.md`. **Numéro partagé** : la version des animations (branche `feature/unite-marechal`) vise aussi 0.344, GDD 1.86 et MAJ-204 ; la première que le porteur accepte de publier le prend, l'autre fusionne `origin/main` et se renumérote. Si c'est l'autre, relever ici le seuil 344 de `Replay.talent_rules_for` et les tests qui le contrôlent.
+- Horde après la v0.344 : seize missions restent trop faciles en Normal (8, 9, 10, 16, 19, 30, 36, 37, 62, 72, 85, 91, 92, 151, 155, 192) et trois en Héroïque (37, 92, 155). La 30 et la 155 répondraient aux sprinters ; non demandé.
 - Arbres du mage et du chaman : ils supposent d'acheter cette unité (100 or) à l'ouverture.
 - Talents des deux factions aux chapitres 4 à 7 ; chapitres 1 à 3 non remesurés avec les talents abaissés de l'Alliance.
 
@@ -47,6 +53,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - Emplacements des cartes 52 à 80 choisis par simulation avec les talents réels : refaire la simulation si une carte change.
 - Tout nouveau type d'ennemi doit être couvert par les tableaux indexés de `valley_view.gd` (`_enemy_scale`, `enemy_color`).
 - Une nouvelle planche d'unité s'importe avec `mipmaps/generate=true` dans son `.import` ; Godot écrit `false` par défaut (détecté par `test_visuals_v331.gd`).
+- Depuis le 26 décembre 2026, environ un démarrage de Godot sur mille échoue aussitôt sur ce PC, code 0xC06D007F (3 228 369 023), sans message ni journal : quatre fois, sur deux branches, paquet et moteur seul, à charge forte ou modérée. Jamais relevé avant ; cause exacte non trouvée. S'il revient après un redémarrage du PC, l'étudier. Le vérificateur du paquet reprend ce cas précis et l'inscrit dans `restarted_cases` (`tests/game_launch.py`) ; `run_regression.py` ne le fait pas : y relancer la suite concernée.
 - Après une fusion d'images, réimporter avec Godot `--headless --path prototype --import`.
 
 ## État au 19 décembre 2026 — Codex

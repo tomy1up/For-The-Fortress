@@ -1,6 +1,6 @@
 # Les trois arbres de la Horde sur toute la campagne — v0.343
 
-**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Réglage accepté par le porteur le même jour (« Oui, applique »), écrit pour la v0.344 sur la branche `feature/mesure-chapitre-7`, ni fusionné ni publié.** PV ennemis recalibrés dans la foulée, puis cinq missions renforcées en sprinters (« Oui, ajoute-les », 26 décembre 2026). Parties simulées, pas un avis de jeu.
+**Statut.** Mesure demandée par le porteur le 25 décembre 2026 (« Oui, mesure-les »). **Réglage accepté par le porteur le même jour (« Oui, applique »), préparé pour la v0.344 (`design/essais/v0344_release_notes.md`, MAJ-204).** PV ennemis recalibrés dans la foulée, puis cinq missions renforcées en sprinters (« Oui, ajoute-les », 26 décembre 2026). Parties simulées, pas un avis de jeu.
 
 ## Réponse courte
 

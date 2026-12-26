@@ -11,6 +11,7 @@ import sys
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from export_sources import verify_sources
+from game_launch import run_game
 from hidden_desktop import on_hidden_desktop, run as run_on_hidden_desktop
 
 def _rebalance_table():
@@ -211,6 +212,7 @@ if args.selected_cases:
     unknown=set(args.selected_cases)-{name for name,_,_ in cases}
     assert not unknown,'Cas de vérification inconnus : '+', '.join(sorted(unknown))
     cases=[case for case in cases if case[0] in args.selected_cases]
+restarts={} # reprises d'un démarrage que Windows a fait échouer avant la première ligne du jeu (game_launch.py)
 def run_case(name,state,faction):
     log=destination/(name+'.log')
     command=[str(exe),'--log-file',str(log)]
@@ -297,7 +299,7 @@ def run_case(name,state,faction):
         if name in ['alliance_crossbow_purchase','alliance_mage_purchase','horde_sapper_purchase','horde_shaman_purchase']:
             command+=['--capture-type='+str({'alliance_crossbow_purchase':1,'alliance_mage_purchase':2,'horde_sapper_purchase':4,'horde_shaman_purchase':5}[name])]
     # Limite contre un vrai blocage, pas une mesure de vitesse : la protection du profil lance PowerShell une dizaine de fois et prend 18 à 30 s sur un PC chargé.
-    completed=subprocess.run(command,cwd=folder,capture_output=True,text=True,encoding='utf-8',errors='replace',startupinfo=startup,timeout=120)
+    completed,restarts[name]=run_game(command,log,cwd=folder,capture_output=True,text=True,encoding='utf-8',errors='replace',startupinfo=startup,timeout=120)
     text=completed.stdout+completed.stderr+(log.read_text(encoding='utf-8') if log.exists() else '')
     (destination/(name+'_process.txt')).write_text(text,encoding='utf-8')
     return completed.returncode,text
@@ -828,6 +830,7 @@ report={'archive_sha256':hashlib.file_digest(archive.open('rb'),'sha256').hexdig
         'scope':'selected' if args.selected_cases else 'all','available_cases':available_case_count,
         'executable_sha256':exe_hash,'files':members,'tests':results,
         'source_checks':source_count,'local_sources_compared':args.source_project is not None,
+        'restarted_cases':{name:count for name,count in restarts.items() if count},
         'visual_review':'Captures produites ; inspection visuelle à consigner séparément.'}
 (destination/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report,ensure_ascii=True,indent=2))
