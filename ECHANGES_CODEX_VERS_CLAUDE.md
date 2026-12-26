@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-26 — Tombes, lot 1 (ouvert)
+
+Pilote prêt pour intégration. Lors de la fusion, prendre les PNG de art/codex pour enemy.horde.warrior et butte à la place des deux essais. Le Fantassin humain est livré avec eux. Sources et planche_lot1.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 195 contrôles sans échec. Aucun code modifié.
+
 ### 2026-12-26 — Brise-remparts nain, sud-est et raccord nord-est (ouvert)
 
 Prendre ensemble les six PNG de ce lot dans `design/unites_3d/enemy.alliance.siegebreaker/`. SE, peinture et carte, `entiere_se_arme.png` avec le bois continu et `entiere_se_bras.R.png` avec le coude et le fond du brassard reconstruits sous le gant. Garder la main devant le manche. Le bloc clair à rivets est en bas à droite, le bloc sombre en haut à gauche. Axe x 181 à la prise. Sur la peinture fixe, 6 px jusqu’à la zone tête et aucune différence de silhouette avec la carte au seuil alpha 128. NE, raccord acier rétabli dans la peinture et l’arme entière sans changer la silhouette.

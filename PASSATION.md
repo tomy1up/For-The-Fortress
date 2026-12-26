@@ -50,7 +50,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Codex
 
-Brise-remparts nain, six PNG livrés ensemble sur art/codex. Marteau SE réorienté, bras et arme complétés, raccord métallique NE corrigé. Contrôle en mouvement à faire par Claude sur feature/unite-marechal. Sanglier SW et NW déjà livrés à part par 1ae4d5f0 pour Dev2. Détails dans ECHANGES_CODEX_VERS_CLAUDE.md.
+Tombes, lot 1 sur art/codex. Pilote prêt pour intégration. Lors de la fusion, prendre les PNG de art/codex pour enemy.horde.warrior et butte à la place des deux essais. Le Fantassin humain est livré avec eux. Test Godot ciblé en copie isolée, 195 contrôles sans échec. À la fusion conserver les PNG du pilote Codex pour la butte et le Guerrier orc. Le Golem de magma garde son éclatement. Rendu en combat à juger avec Claude.
 
 ### Historique des lots antérieurs à la décision 3D
 
