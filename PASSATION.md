@@ -2,15 +2,15 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 24 décembre 2026 — Claude Code (v0.342 publiée)
+## État au 25 décembre 2026 — Claude Code (v0.343 publiée)
 
-**v0.342 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/unite-eclaireur-gobelin`). Intégrée au dossier principal le 25 décembre. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
+**v0.343 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/sauvegarde-fiable`). Le dossier principal doit intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée ; elle contient l'avis de Codex sur le Fantassin (`812ad127`) et sa livraison du Capitaine (`ac232cc7`).
 
-**Contenu** : marche du Capitaine orc (`enemy.horde.garrison`) et course de l'Éclaireur gobelin (`enemy.horde.scout`), adoptées par le porteur le 24 décembre à la première présentation. Fiche `design/Decision_animation_3D_2026-12-21.md` ; GDD 1.84 (MAJ-201, MAJ-202, O-033). Ajouts à la chaîne : `vues.VUE.derriere`, `marche.course`, `lame_dans_la_main`, `commun.x_pieds`. `marche48.json` est la version corrigée de la branche du Maréchal : les témoins des huit unités précédentes ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
+**Contenu** : sauvegarde fiabilisée. Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit sur un profil d'essai). Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; GDD 1.85 (MAJ-203, section 54). Le script du docx réécrit désormais aussi la section 54 et accepte `GDD_DEPOT` pour viser une autre copie.
 
-**Contrôles** : régression 215 suites sur 215, 2 201 228 contrôles ; défauts volontaires 9 sur 9 ; régression visuelle 255 sur 255 sans écart depuis les sources et dans le jeu exporté, après renouvellement de 16 références ; paquet 1 050 cas sur 1 050. Détail : `design/essais/v0342_release_notes.md`.
+**Contrôles** : régression 215 suites sur 215, 2 201 240 contrôles ; défauts volontaires 7 sur 7 ; paquet 1 050 cas sur 1 050. Détail : `design/essais/v0343_release_notes.md`.
 
-**Dans `main` depuis le 25 décembre, pas encore publié** : sauvegarde fiabilisée (`feature/sauvegarde-fiable`). Une lecture trop lente au démarrage faisait reprendre l'ancien secours et perdre la progression récente (reproduit) ; corrigé et testé. Fiche `design/Sauvegarde_Windows_sans_reponse.md` ; à porter au GDD à la prochaine version (section 54).
+**Animation, depuis la v0.342** : `marche48.json` est la version corrigée de la branche du Maréchal ; les témoins des huit premières unités ne sont pas refaits, un nouveau rendu peut différer légèrement au bras droit.
 
 **En cours ailleurs** : branche `feature/unite-marechal`, Maréchal et Éclaireur elfe, en attente de l'avis du porteur. À la fusion, réunir `b_corps.py` et `controles.py` (axe d'arme lissé).
 
