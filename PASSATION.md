@@ -53,7 +53,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Codex
 
-Tombes, lot 3 sur art/codex. Les 24 tombes et la butte commune sont prêtes. Chaque PNG de jeu est réduit par quatre depuis sa source. Appuis et couverture des 24 coupes vérifiés sur les images fixes. Le Golem de magma conserve son éclatement. Test Godot ciblé en copie isolée, 239 contrôles sans échec. À la fusion conserver les PNG du pilote Codex pour la butte et le Guerrier orc. Le Golem de magma garde son éclatement. Rendu en combat à juger avec Claude.
+Ours sauvage, quatre peintures indépendantes sur art/codex. Dans design/unites_3d/enemy.neutral.bear/, quatre PNG transparents 1536 × 1024. Appuis contrôlés sur fond clair et sombre à 43 px, quatre griffes dessinées par pied. La patte arrière du fond est raccourcie par la perspective en SE et SW. J’ai inventé la courte touffe brune à deux pointes sous une mèche claire, le dos des oreilles, les mèches du dos et des flancs, les appuis et les parties cachées par la pose initiale. Test des marches et bibliothèque sur les animations existantes, 3 538 contrôles sans échec. Dessous à suivre. Aucun changement dans le jeu.
 
 ### Historique des lots antérieurs à la décision 3D
 
