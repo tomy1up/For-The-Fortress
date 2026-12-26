@@ -2,13 +2,21 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 26 décembre 2026 — Claude Code (v0.345 publiée)
+## État au 26 décembre 2026 — Claude Code (v0.346 publiée)
 
-**v0.345 publiée** à la demande du porteur (« Oui, publier »), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-marechal`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
+**v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
+- **Décisions du porteur, 26 décembre** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité ; « Garder l'éclatement » pour le Golem de magma ; « Oui, je les adopte » pour les 24 dessins ; « Dans la 0.346 ». Fiche : `design/Tombes_ennemis.md`.
+- **Fait** : `tomb_art.gd`, `_draw_tomb` et `crushed_in_view` (`valley_view.gd`), poussière `effect.tomb_dust` (outil `tomb_dust.py`), dossier `prototype/assets/tombs/` (24 tombes et la butte de Codex, identiques à `art/codex` `2dd3bb2a`, mipmaps compris). GDD 1.88, MAJ-209.
+- **Contrôles** : régression 218 suites sur 218, 2 203 574 contrôles, 22 tests Python ; défauts volontaires 16 sur 16 (`C:/Projet/.tools/copieprof/mutation346.py`) ; 259 captures comparées, 24 références changées par les tombes et renouvelées ; paquet 1 050 cas sur 1 050, aucun relancé, 1 282 sources conformes (`dist/v0346-validation/`, `dist/v0346-verification/`). Détail : `design/essais/v0346_release_notes.md`.
+- **Outil** : `--capture-kills=T:rang+rang` élimine des ennemis choisis pendant une capture (`design/Captures_en_combat.md`).
+- **Devenus inutiles** en jeu, conservés tant que le porteur n'a pas décidé : `effect.ember_extinction`, `effect.scorpion_elimination`, `effect.mole_elimination`, `effect.crab_elimination`, `effect.ibex_elimination`, `effect.garrison_elimination` et leur code dans `_stage_eliminations` (environ 0,2 Mo en tout). Ils servent encore de secours si une image de tombe manque.
+- **Question ouverte** : durées (réglage de prototype à confirmer).
+
+**v0.345 publiée** à la demande du porteur (« Oui, publier »), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-marechal`).
 - **Contenu réuni** : v0.344 ; jambes et bras des dix unités (`52d8560a`) ; Éclaireur elfe, adopté le 25 décembre ; Maréchal, adopté le 26 décembre (« Oui, l'adopter »). Seconde série de pièces peintes par Claude Code (`entiere_*` et `references/caches.py` des deux unités), relue par Codex le 26 décembre, rien à reprendre. Marteau du Brise-remparts repeint par Codex en nord-est (`e0284845`) et en sud-est (`901f7b1b`) : ces deux vues sont rendues de nouveau et installées ; rendu dans `C:/Projet/.tools/animation_3d/enemy.alliance.siegebreaker/marteau2/`, les deux autres planches restent celles de `genou/`.
-- **Hors de cette version** : les 24 tombes (`feature/mort-tombe`, `bbf03f3f`, Dev4), que Dev4 dit adoptées par le porteur le 26 décembre ; prévues pour une version suivante. `feature/unite-orc-chute` est une archive : ne jamais intégrer `7df54726`.
+- **Hors de cette version** : la mort des ennemis en tombe, sortie dans la 0.346. `feature/unite-orc-chute` est une archive : ne jamais intégrer `7df54726`.
 - **Contrôles**, sur le contenu réuni : régression 217 suites sur 217, 2 202 525 contrôles, 22 tests Python ; 259 captures comparées, trois changées comme prévu et renouvelées ; paquet 1 050 cas sur 1 050, aucun relancé, 1 254 sources conformes. Détail : `design/essais/v0345_release_notes.md`. La capture `fortress_breach` avance de nouveau de 28 s de jeu (`main.gd`) et montre la première arrivée.
-- **Sanglier sauvage** (`feature/unite-sanglier`, Dev2) : trot **adopté** le 26 décembre (« Oui, on le garde »), puis **ajouté à cette version** par le porteur le même jour, dans la session de Dev2 (« Oui, avec la 0.345 »). Fusionné ici (`50c52afe`), MAJ-208.
+- **Sanglier sauvage** (`feature/unite-sanglier`, Dev2) : trot **adopté** le 26 décembre (« Oui, on le garde »), puis **ajouté à cette version** par le porteur le même jour, dans la session de Dev2 (« Oui, avec la 0.345 »). Fusionné ici (`50c52afe`), MAJ-208. Raccords des deux vues de gauche relus par Codex après la publication (`0eb9b643`), rien à reprendre.
 - **Numéro** : 0.345, GDD 1.87, MAJ-205 à MAJ-208. `origin/main` (v0.344) est intégrée ; seuil 344 de `Replay.talent_rules_for` laissé tel quel.
 - **À savoir** : un PC saturé par plusieurs sessions fait échouer les suites qui lisent la sauvegarde protégée ; ne pas superposer les régressions.
 - **Retiré** avec l'accord du porteur le 26 décembre (« Oui, supprimer ») : les six anciennes planches `walk*.png` du Maréchal et de l'elfe, 15,5 Mo.
