@@ -10,7 +10,7 @@ squelette calculé. Rien n'est redessiné : pas de jambes en volume, pas de mod�
     python quadrupede.py jeu     ID SORTIE   planches/ et animation.json, puis `unite.py installer ID --sortie quadrupede/SORTIE`
 
 Réglages : design/unites_3d/ID/unite.json (« quadrupede »). Travail : C:/Projet/.tools/animation_3d/ID/quadrupede/."""
-import json
+import copy, json
 import os
 import sys
 from multiprocessing import Pool
@@ -29,10 +29,45 @@ CASE = 256  # côté d'une image dans les planches du jeu
 MOYEN = [.3, .59, .11]
 
 
+def agrandi(os, g):
+    """Patte grossie autour de son axe (`large`) et allongée depuis la hanche (`long`) ; rien ne change en haut, tout au-dessous du genou."""
+    J = np.array(os, float)
+    y0, yk = J[0, 1], J[1, 1]
+    w = lambda y: doux(y, y0, yk)
+    axe = lambda y: np.interp(y, J[:, 1], J[:, 0])
+    Y = np.arange(-200., 1800.)
+    Y2 = np.where(Y > y0, y0 + (Y - y0) * (1 + (g["long"] - 1) * w(Y)), Y)
+
+    def va(P):
+        P = np.asarray(P, float)
+        y = P[..., 1]
+        return np.stack([axe(y) + (P[..., 0] - axe(y)) * (1 + (g["large"] - 1) * w(y)), np.interp(y, Y, Y2)], -1)
+
+    def image(G):
+        h, l = G.shape[:2]
+        G = np.pad(G, ((0, 200), (0, 0), (0, 0))).astype(np.float32)
+        yy, xx = np.mgrid[:h + 200, :l].astype(np.float64)
+        y = np.interp(yy, Y2, Y)
+        x = axe(y) + (xx - axe(y)) / (1 + (g["large"] - 1) * w(y))
+        G[..., :3] *= G[..., 3:] / 255
+        G = cv2.remap(G, x.astype(np.float32), y.astype(np.float32), cv2.INTER_CUBIC)
+        G = np.clip(G, 0, 255)
+        G[..., :3] = np.divide(G[..., :3] * 255, G[..., 3:], out=np.full_like(G[..., :3], ENCRE[0]), where=G[..., 3:] > 1)
+        return G
+    return va, image
+
+
 class Unite:
     def __init__(self, ide):
         self.ide, self.cfg = ide, json.loads((c.UNITES / ide / "unite.json").read_text(encoding="utf-8"))["quadrupede"]
         self.vues, self.allure = self.cfg["vues"], self.cfg["allure"]
+        self.brut = copy.deepcopy(self.vues)  # coordonnées de la peinture, avant agrandissement d'une patte
+        for v in self.vues.values():
+            for n, g in v.get("grossit", {}).items():
+                va, _ = agrandi(v["os"][n], g)
+                for q in v.get("contour_vivant", {}).get(n, []):
+                    q["ligne"] = va(q["ligne"]).tolist()
+                v["os"][n] = va(v["os"][n]).tolist()
         self.travail = c.TRAVAIL / ide / "quadrupede"
         (self.travail / "couches").mkdir(parents=True, exist_ok=True)
 
@@ -75,7 +110,7 @@ def proche(img,connu):  # couleur du pixel connu le plus proche
 def decoupe_dessous(u, v):
     """Découpe d'une vue livrée avec son « dessous » (la même peinture sans les pattes proches) : la patte proche est ce qui change d'une peinture à
     l'autre, le corps est le dessous. Seul le haut des pattes éloignées, caché par le corps, est prolongé."""
-    c, P, D = u.vues[v], u.peinture(v).astype(float), u.peinture(v, "dessous_source").astype(float)
+    c, P, D = u.brut[v], u.peinture(v).astype(float), u.peinture(v, "dessous_source").astype(float)
     sh, noyau = P.shape[:2], lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
     part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "queue") if k + "_source" in c}  # pattes éloignées et queue livrées seules, entières
     for a in (P, D, *part.values()):
@@ -133,6 +168,8 @@ def decoupe_dessous(u, v):
         n, lab, st, _ = cv2.connectedComponentsWithStats(m)
         m = lab == 1 + st[1:, 4].argmax()
         A = np.maximum(np.clip(flou(cv2.dilate(m.astype(np.uint8), noyau(3)), 1) * 1.2, 0, 1), flou(poly(sh, d["haut"]), d.get("fondu", 9)))
+        if "net" in d:  # le fondu du haut s'arrête au contour de la patte : au-delà, il ferait un voile quand elle recule
+            A = A * flou(poly(sh, d["net"]), .7)
         F[nom] = np.dstack([P[..., :3], P[..., 3] * A])
     yy, xx = np.mgrid[:sh[0], :sh[1]].astype(np.float32)
     if "queue" in part:
@@ -186,6 +223,8 @@ def decoupe_dessous(u, v):
             m = ((trait(sh, q["ligne"][:q.get("ote")], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
             G[..., :3][m] = proche(G[..., :3], sain)[m]
     F["tronc"] = T
+    for nom, g in c.get("grossit", {}).items():
+        F[nom] = agrandi(c["os"][nom], g)[1](F[nom])
     for nom, G in F.items():
         np.save(u.couche(v, nom), np.clip(G, 0, 255).round().astype(np.uint8))
     return F
@@ -359,13 +398,16 @@ class Patte:
         return np.array(out),sab,(f<d)
 def corps(u,v,t):
     """mouvement du tronc : renvoie une fonction point -> point"""
-    c=u.allure["tronc"]; J=u.vues[v]["os"]; p="L" if v in globals()["c"].BASE else "R"; a,b=np.array(J["arriere."+p][0],float),np.array(J["avant."+p][0],float); o=2*np.pi*2*t
+    c=u.allure["tronc"]; J=u.vues[v]["os"]; p_="L" if v in globals()["c"].BASE else "R"; a,b=np.array(J["arriere."+p_][0],float),np.array(J["avant."+p_][0],float); hanche,garrot=a,b; o=2*np.pi*2*t
     ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"]); an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
     def place(p):
         p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+c["bas"]])
+        if "onde" in c:  # le dos ondule : le corps passe d'un côté sur la patte qui porte, du bassin vers les épaules
+            d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
+            X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
         for q in u.vues[v].get("souple",[]):  # tête, épaules et hanches bougent sans couture : tout ce qui est au même endroit reçoit le même mouvement
-            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=np.cos(2*np.pi*(g["cycles"]*t+g["phase"])); b=np.radians(g.get("tour",0)*k)
-            d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(g.get("va",[0,0]),float)*k)
+            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
+            d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(q.get("va",g.get("va",[0,0])),float)*k)
         return X
     return place
 def maille(al,pas=PAS):
@@ -659,8 +701,9 @@ if __name__ == "__main__":
         vues = reste[1].split(",") if len(reste) > 1 else list(u.vues)
         poses = [int(x) for x in reste[2].split(",")] if len(reste) > 2 else range(1, N + 1)
         tendu = {}
-        with Pool(min(14, len(vues) * len(poses))) as p:
-            for _, inf in p.map(une, [(u.ide, reste[0], v, f) for v in vues for f in poses], chunksize=1):
+        n = min(14, len(vues) * len(poses))
+        with Pool(n) as p:  # poses voisines ensemble : un processus ne prépare guère plus d'une vue
+            for _, inf in p.map(une, [(u.ide, reste[0], v, f) for v in vues for f in poses], chunksize=max(1, len(vues) * len(poses) // n)):
                 for n, (_, _, d) in inf.items():
                     tendu[n] = max(tendu.get(n, 0), round(d, 3))
         print("extension maximale des pattes (1 = tendue) :", tendu)
