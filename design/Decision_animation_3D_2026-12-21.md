@@ -114,6 +114,8 @@ Décision du porteur, 23 décembre 2026 : « Oui, on la garde », à la deuxièm
 - **Nouveau dans la chaîne** : bottes de plusieurs matières, armure rigide, jonctions de traits, morceaux cachés peints à part, recentrage du buste au-dessus des jambes, contrôle de cet axe.
 - **Réserve signalée au porteur** : la tête du marteau garde le même angle à l'écran en sud-est et en sud-ouest, comme dans les peintures.
 - **Planches retirées avec son accord** : `walk.png`, `walk_up.png` et `walk_down.png` (5,7 Mo), conservées dans Git. Publiée en v0.337 à sa demande (« Oui, publie »).
+- **Marteau du nord-est (26 décembre 2026)** : le porteur a demandé le 24 décembre que la face plate soit tournée vers le dos du nain. Repeint par Codex (`e0284845`, trois images). Claude Code a rendu et installé la seule vue nord-est ; le marteau passe devant le casque, la prise et le manche sont inchangés. 110 contrôles sur 110. Montré au porteur le jour même.
+- **Marteau du sud-est (26 décembre 2026)** : en voyant cette marche, le porteur a relevé que le marteau du sud-est « n'est pas positionné correctement par rapport aux autres positions ». La tête y est peinte comme au sud-ouest, d'un quart de tour à côté de l'axe avant-arrière du nain. Vue à repeindre par Codex, sur la demande du porteur de passer par lui (« il faut pas hésiter à demander ») ; maquette de l'angle dans `references/maquette_marteau_se.png`. **À livrer avant la publication.**
 
 ## Capitaine humain (23 décembre 2026)
 
@@ -176,7 +178,7 @@ Adopté à la première présentation (« Oui, on la garde »). Fait sans Codex,
 - **Squelette** : modèle de l'orc, sans Tripo.
 - **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 59,41, `foot` = (128,0 ; 196,2), `stride` = 17,639 px de jeu par cycle, `body` = 42, 48, 173, 159.
 - **Élimination** : la chute dessinée du sud-est montrait l'ancien dessin ; le fondu commun la remplace dans les quatre directions. `death_se.png` retirée avec l'accord du porteur (« Oui, supprimer »).
-- **Réserve** : les trois vues agrandies partent de petits dessins ; leur netteté est à relire par Codex.
+- **Réserve** : les trois vues agrandies partent de petits dessins ; leur netteté a été relue par Codex le 26 décembre 2026, rien à reprendre.
 
 ## Éclaireur gobelin (24 décembre 2026), adopté par le porteur
 
@@ -192,11 +194,11 @@ Première unité qui court. Adopté à la première présentation (« Oui, on la
 
 Jugé « bien mieux » par le porteur après la correction de l'épée, puis adopté le 26 décembre après la reprise ci-dessous (« Oui, l'adopter »). Fait sans Codex, à court de quota. Prévu dans la v0.344.
 
-- **Peintures** : étude de Codex `design/essais/chefs_v0326/`, séparée en quatre vues. Cape des deux vues de face complétée derrière les jambes par Claude Code, à relire par Codex. Script et peintures d'origine dans `design/unites_3d/enemy.alliance.marshal/references/`.
+- **Peintures** : étude de Codex `design/essais/chefs_v0326/`, séparée en quatre vues. Cape des deux vues de face complétée derrière les jambes par Claude Code, relue par Codex le 26 décembre 2026. Script et peintures d'origine dans `design/unites_3d/enemy.alliance.marshal/references/`.
 - **Squelette** : modèle de l'orc, sans Tripo.
 - **Réglages** : 48 poses, cases de 256 × 256 px, `display_height` = 56,66, `foot` = (128,0 ; 210,0), `stride` = 17,908 px de jeu par cycle, `body` = 70, 56, 122, 164. Quatre planches, 5,3 Mo.
 - **Retour du porteur** : saccade de l'épée en bout de balancement. La dernière pose de la marche commune était fausse au bras droit ; corrigée, puis Fantassin, Brise-remparts et Colosse rendus de nouveau avec la même correction (« sinon c'est bon », avec le marteau du nord-est à repeindre par Codex).
-- **Reprise du 26 décembre 2026**, avant publication, adoptée par le porteur le même jour : genou et bottes au réglage des dix autres unités ; parties cachées complétées dans les quatre vues (plumet, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos). Fait par Claude Code à partir des peintures de Codex, à relire par lui.
+- **Reprise du 26 décembre 2026**, avant publication, adoptée par le porteur le même jour : genou et bottes au réglage des dix autres unités ; parties cachées complétées dans les quatre vues (plumet, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos). Fait par Claude Code à partir des peintures de Codex, relu par lui le 26 décembre 2026, rien à reprendre.
 - **Réserve** : main droite en acier en sud-ouest, en cuir en nord-est, comme sur les peintures.
 - **Anciennes planches** : `walk.png`, `walk_up.png` et `walk_down.png` (8,9 Mo) retirées avec l'accord du porteur le 26 décembre (« Oui, supprimer »).
 
@@ -219,7 +221,7 @@ Adopté après huit présentations (« Oui, avec le Capitaine »), à sa demande
 
 - **Unités** : Fantassin, Guerrier orc, Colosse, Garde royal, Garde noir, Brise-remparts, Chef de guerre, Capitaine orc, Éclaireur gobelin et Capitaine humain. Seules les planches de marche et les réglages changent ; règles, vitesses et équilibrage sont intacts.
 - **Genoux et bottes** : genou levé qui n'est plus tranché, contour des bottes qui passe entier derrière le tissu, genou moins haut sur le Colosse et l'Éclaireur gobelin, anneau de cheville qui suit la botte.
-- **Bras** : membres peints en entier sous le torse (Colosse, Éclaireur gobelin, Brise-remparts), pour qu'aucun morceau n'apparaisse coupé quand le bras balance. Ces pièces complétées par Claude Code sont à relire par Codex.
+- **Bras** : membres peints en entier sous le torse (Colosse, Éclaireur gobelin, Brise-remparts), pour qu'aucun morceau n'apparaisse coupé quand le bras balance. Codex a relu ces pièces complétées par Claude Code le 26 décembre 2026 (`611429f0`) : rien à reprendre.
 - **Cuisses** : la cuisse descend de sous la jupe au lieu de sortir sur le côté. De dos : Colosse, Guerrier orc, Fantassin, Éclaireur gobelin, Capitaine humain. De face : Colosse, Guerrier orc, Fantassin, Éclaireur gobelin.
 - **Causes, remèdes et réglages** : [guide d'animation](Guide_animation_unites.md), étape 6 et registre.
 

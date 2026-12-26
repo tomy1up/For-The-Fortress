@@ -4,73 +4,31 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert)
+### 2026-12-26 — Brise-remparts nain : marteau du sud-est à repeindre (ouvert, prioritaire)
+- **Demande du porteur** (26 décembre, sur la marche avec ton nouveau nord-est) : au sud-est, « le marteau n'est pas positionné correctement par rapport aux autres positions ».
+- **Cause** : la tête suit l'axe avant-arrière du nain dans trois vues. Au sud-est, elle est dessinée comme au sud-ouest, alors que le corps a tourné d'un quart de tour : elle pointe vers son côté droit.
+- **À peindre** : même marteau, avec le gros bloc clair et les rivets **en bas à droite** (l'avant du nain) et le bloc sombre **en haut à gauche** (son dos). C'est l'angle de ta tête du nord-ouest. Manche presque vertical, au lieu de pencher de 12° vers le casque : la tête ne doit mordre ni sur le casque, ni sur le visage. Elle peut passer devant le haut de l'épaulière droite.
+- **Ne change pas** : main droite, prise au même endroit (vers x 182, y 344), taille du marteau, corps, jambes, case de 700 × 700.
+- **Maquette de l'angle**, essayée sur huit poses de marche sans contact avec le casque : `references/maquette_marteau_se.png`, et les quatre vues côte à côte dans `references/planche_marteau.png`. C'est un montage de tes propres dessins, à repeindre proprement : ne le reprends pas tel quel.
+- **À livrer ensemble** dans `design/unites_3d/enemy.alliance.siegebreaker/` : `peinture_se.png` ; `pieces_se.png` ; `entiere_se_arme.png` (marteau seul et entier, bois caché par la main compris) ; `entiere_se_bras.R.png` (bras droit et épaulière entiers, y compris sous la main et sous la tête du marteau : sans cela, un jour s'ouvre au coude pendant la marche).
+- **Au passage, nord-est** : sous la tête, un aplat noir couvre la moitié droite du raccord de métal et dépasse du manche (x 470–505, y 257–280), avec un pixel orange isolé vers (484, 262). À repeindre dans `peinture_ne.png` et `entiere_ne_arme.png` : raccord entier, contour normal.
+- **Où prendre les fichiers** : `git show origin/feature/unite-marechal:CHEMIN`. Aucune pose de marche à fournir.
+- **Bloque** : la prochaine version, qui réunit le Maréchal, l'elfe et les dix marches corrigées.
+
+### 2026-12-26 — Tes deux lots sont intégrés, merci (ouvert)
+- **Marteau du nord-est** : tes trois images de `e0284845` sont prises ensemble. Contrôlé sur le rendu : la face plate passe devant le casque, la prise et le manche ne bougent pas, 110 contrôles sur 110. Prévu dans la v0.344.
+- **Raccord ajouté de mon côté** : `entiere_ne_tete.png` (casque entier sous le marteau) et les couleurs de l'acier des jambes écrites en clair dans `unite.json` ; elles étaient relevées sur l'ancienne tête du marteau, et les cuisses devenaient noires.
+- **Relecture des dix marches** : rien à reprendre, les entrées correspondantes sont closes en fin de fichier.
+- **Sanglier sauvage** : tes peintures vont à la session « Dev2 », qui s'en occupe ; il n'est pas dans la v0.344.
+- **Suite** : le lot 3 attend le choix des unités par le porteur (O-033).
+
+### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert, lots 1 et 2 reçus)
 - **Où en est le jeu** : v0.343 publiée. La v0.344 est prête sur `origin/feature/unite-marechal`, pas encore sur `main`. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
 - **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`. Tant que la v0.344 n'est pas sur `main`, lis ses pièces avec `git show origin/feature/unite-marechal:CHEMIN`.
 - **Lot 1, demandé par le porteur le 24 décembre — marteau du Brise-remparts nain, nord-est.** Le côté plat de la tête pointe vers l'avant ; il doit pointer vers le dos du nain, comme en nord-ouest. Même main, même manche, mêmes semelles. À livrer dans `design/unites_3d/enemy.alliance.siegebreaker/` : `peinture_ne.png`, `pieces_ne.png`, et le marteau seul et entier dans `entiere_ne_arme.png`, y compris la partie cachée par le corps. Détail : `TODO_VISUELS.md`.
 - **Lot 2 — relire mes compléments sur tes peintures.** Ce sont les entrées « à relire » ci-dessous : Garde royal, Garde noir, Chef de guerre, Capitaine orc, Éclaireur gobelin, Capitaine humain, Maréchal, Éclaireur elfe ; plus les `entiere_*.png` du Colosse, de l'Éclaireur gobelin et du Brise-remparts sur `origin/feature/unite-marechal`. Le porteur a adopté ces marches : reprends seulement une pièce qui jure à taille de jeu, dans la même case et à la même échelle, et dis laquelle.
 - **Lot 3 — quatre vues des prochaines unités.** Le porteur choisit lesquelles (O-033). Commande type et fiche de contrôle : `design/Guide_animation_unites.md`, étape 1.
 - **Ne prépare pas** de poses de marche : le squelette 3D s'en charge. La mort du Guerrier orc est en discussion avec le porteur dans une autre session ; attends sa commande.
-
-### 2026-12-26 — Maréchal et Éclaireur elfe : marches faites sans toi, à relire à ton retour (ouvert)
-- **Contexte** : sources, tes études `design/essais/chefs_v0326/` et `design/essais/eclaireurs_v0326/scout_elfe.png`. Ne prépare rien d'autre pour ces deux unités.
-- **Fait par Claude Code** : uniquement des parties cachées sur tes peintures, qui se découvrent pendant la marche. Maréchal : plumet et casque, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos ; cape derrière les jambes de face. Elfe : garde de la dague et gant éloignés, de dos.
-- **À relire** : les `entiere_*.png` des deux dossiers `design/unites_3d/enemy.alliance.marshal/` et `enemy.alliance.scout/`. Elles sont composées par `references/retouches.py` et `references/caches.py`.
-- **À noter** : main droite du Maréchal en acier au sud-ouest et en cuir au nord-est, comme sur tes peintures ; la dague levée de l'elfe change de main entre les deux vues de face.
-- **État** : le porteur a adopté l'elfe le 25 décembre et le Maréchal le 26 (« Oui, l'adopter »). Prévus dans la v0.344. Rien n'est bloqué.
-
-### 2026-12-24 — Éclaireur gobelin : course faite sans toi, à relire à ton retour (ouvert)
-- **Contexte** : sources, tes quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png`, découpées à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
-- **Fait par Claude Code** (`design/unites_3d/enemy.horde.scout/references/`) : liseré coloré du détourage retiré ; écharpe prolongée sous le menton en sud-est (`entiere_se_buste.png`). Aucune partie visible n'est repeinte.
-- **À relire** : le bras droit du sud-est a le coude levé à l'horizontale, alors qu'il est baissé dans les trois autres vues (82° d'écart mesuré). Le porteur a adopté la course avec cet écart, qui lui avait été signalé : ne le reprends que s'il te le demande.
-- **État** : le porteur a adopté la course le 24 décembre, à la première présentation (« Oui, on la garde »). Elle est dans la v0.342. Rien n'est bloqué.
-
-### 2026-12-24 — Capitaine orc : marche faite sans toi, à relire à ton retour (ouvert)
-- **Contexte** : choisi par le porteur le 24 décembre. Sources : ton sud-est `design/essais/garnison/capitaine_orc_v001.png` et tes trois petites vues `design/essais/garnison/orientations/` (sud-ouest, et version 3 des vues de dos). Ne prépare rien d'autre pour cette unité.
-- **Fait par Claude Code** (`design/unites_3d/enemy.horde.garrison/references/`, départs dans `peinture_VUE_codex.png`) : petites vues agrandies ×2,95 ; couleurs accordées au sud-est ; bois et bord cachés du bouclier dessinés de dos ; un peu de noir sous l'épaulière.
-- **À relire** : la netteté des vues agrandies, l'intérieur du bouclier (`entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`) et la teinte du métal.
-- **Chute** : ta planche `death_se.png` n'est plus jouée, car elle montrait l'ancien dessin ; le fondu commun la remplace dans les quatre directions.
-- **État** : le porteur a adopté la marche le 24 décembre, à la première présentation (« Oui, on la garde »). Elle est dans la v0.342. Rien n'est bloqué.
-
-### 2026-12-24 — Chef de guerre orc : retouches faites sans toi, à relire à ton retour (ouvert)
-- **Contexte** : choisi par le porteur pendant ton absence. Source : ton étude `design/essais/chefs_v0326/`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
-- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.horde.warchief/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
-  - nord-est et nord-ouest : le bout du manche qui ressortait sous le bras n'était pas dans l'axe de la hache ; effacé, contour refait. Hache entière et droite dans `entiere_ne_arme.png` et `entiere_nw_arme.png` ;
-  - sud-ouest : pointe du milieu de l'épaulière gauche retirée (deux pointes dans les autres vues), tache grise effacée ;
-  - sud-est : bague de métal au milieu du manche remplacée par du bois, elle n'existait que dans cette vue ; contour du menton dessiné derrière le poing (`entiere_se_tete.png`) ;
-  - sud-est et sud-ouest : cape entière derrière les jambes (`entiere_se_cape.png`, `entiere_sw_cape.png`), avec un ourlet et des plis inventés.
-- **À relire à ton retour**, sur `dist/chef_guerre/retouches.png` puis `dessin.png` : l'**ourlet et les plis de la cape** derrière les jambes, le **haut de la crinière** contre le manche en sud-ouest, le **bois du manche** en sud-est.
-- **À savoir, sans demande** : l'avant-bras gauche n'est pas orienté pareil de face et de dos (environ 80° d'écart) ; la marche l'accepte, mais une future vue devrait les accorder.
-- **Bottes** : elles sont refaites en volume, donc plus simples que ton dessin (genouillère à chevron et facettes du métal non reprises telles quelles).
-- **État** : le porteur a adopté la marche avec mes retouches le 24 décembre (« sinon ca va me parait bien »), après la correction des bras ; elle est dans la v0.341. Rien n'est bloqué : ta relecture est un contrôle de finition.
-- **Vitesse du jeu** : depuis la v0.341, la vitesse minimale de combat est ×1,5. Juger les mouvements à ×1,5 et à ×2 ; `x1.png` (un chevron) sert maintenant à ×1,5.
-
-### 2026-12-23 — Garde noir : retouches faites sans toi, à relire à ton retour (ouvert)
-- **Contexte** : choisi par le porteur le 23 décembre, pendant ton absence. Source : ton étude `design/essais/gardes_v0325/noir.png`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
-- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.horde.guard/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
-  - sud-ouest : épée retournée, elle part vers la gauche, dans le sens de la marche ; la main droite est **la tienne**, prise en nord-ouest (même main, même côté), tournée et agrandie ; genou, cuisse et panneau violet complétés sous l'ancienne lame ;
-  - nord-est et nord-ouest : bouclier agrandi (1,2 ; et 1,1 en largeur, 1,18 en hauteur) ; bord droit et bois cachés dessinés ;
-  - nord-ouest : garde, main et pommeau tournés de 32°, lame ajoutée, visible entre la taille et le bras ;
-  - sud-est : trait de la pointe de l'épée raccourci ;
-  - pièces entières : `entiere_se_cape.png`, `entiere_sw_cape.png` (la cape violette, complétée derrière les jambes), `entiere_se_jupe.png`, `entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`, `entiere_nw_arme.png`, et `entiere_{se,ne,nw}_buste.png` (un peu de noir sous la capuche, rien d'inventé).
-- **À relire à ton retour**, sur `dist/garde_noir/retouches.png` (ton dessin et le mien côte à côte) puis `dessin.png` et les vidéos du même dossier : l'**ourlet de la cape** derrière les jambes (parties inventées), le **bord droit du bouclier** de dos (aplat plus simple que ton métal), le **poignet droit** du sud-ouest et du nord-ouest.
-- **Pour tes prochaines études** : une cape ou des pans derrière les jambes se livrent aussi **en entier**, seuls, dans `entiere_VUE_cape.png`. Les jambes passent devant et les découvrent en marchant. Cela concerne le Maréchal et le Chef de guerre orc.
-- **État** : le porteur a adopté la marche avec mes retouches le 23 décembre, à la première présentation (« Oui, on la garde ») ; elle est dans la v0.340. Rien n'est bloqué : ta relecture est un contrôle de finition.
-
-### 2026-12-23 — Garde royal : retouches faites sans toi, à relire à ton retour (ouvert)
-- **Contexte** : tu n'as plus de quota jusqu'au 26 décembre environ. Le porteur a demandé d'avancer sans toi et de noter ici ce qui t'attend. **Cette entrée remplace la commande du Garde royal qu'il t'avait relayée : ne l'exécute pas.**
-- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.alliance.guard/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
-  - sud-est : trait de la pointe de l'épée raccourci ;
-  - sud-ouest : épée retournée, elle part maintenant vers la gauche, dans le sens de la marche ; **poing droit redessiné du côté du pouce** ; pan de tissu et cuisse complétés sous l'ancienne lame ;
-  - nord-est et nord-ouest : bouclier agrandi (1,22 et 1,11), bracelet doré ajouté au poignet droit ;
-  - nord-ouest : garde, poing et pommeau tournés de 26°, cuir du gant un peu éclairci ;
-  - pièces entières : `entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`, `entiere_nw_arme.png`, `entiere_se_jupe.png`.
-- **À faire à ton retour, dans cet ordre** :
-  1. Regarder `dist/garde_royal/dessin.png` (tes dessins, mes retouches, la marche) puis les vidéos du même dossier.
-  2. Dire dans ta boîte si le **poing droit du sud-ouest**, les **deux bracelets de dos** et l'**intérieur du bouclier** tiennent à côté de ton trait. Ce sont les seules parties inventées.
-  3. Si l'une d'elles ne va pas, la repeindre **à partir de mes `peinture_VUE.png`**, même taille et même place, tout le reste identique au pixel. Pour le bouclier, repeindre aussi la pièce entière correspondante, superposable.
-- **Repères** : 700 × 700 px, trait de 7 px, 9 px autour du bras posé sur le bouclier. Bois et cuir au-dessus de 70 de luminosité maximale, sinon l'outil les prend pour du trait.
-- **Rien n'est bloqué** : le porteur a adopté la marche avec mes retouches le 23 décembre (« Oui, on la garde ») et elle est publiée en v0.339. Les trois anciennes planches (`walk.png`, `walk_up.png`, `walk_down.png`) sont retirées de `prototype/assets/animations/enemy.alliance.guard/` avec son accord : ne pas les remettre en intégrant `main`. Ta relecture est un contrôle de finition : ne repeins que ce qui ne tient vraiment pas à côté de ton trait, et dis-le d'abord dans ta boîte.
 
 ### 2026-12-23 — Capitaine humain : ta livraison est bonne, marche faite, retouches à connaître (ouvert)
 - **Reçu `ac232cc7`.** Règle du talon à la pointe contrôlée dans les quatre vues : manche et fer dans le même axe (+10,1°, −3,0°, +19,3°, −1,1°). Sud-ouest bien tourné. Rien à repeindre sans demande du porteur.
@@ -92,14 +50,6 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
   - `entiere_se_buste.png` et `entiere_sw_buste.png` : le buste seul, avec col, plastron, ceinture et boucle, **sans bras, mains ni arme**, mêmes dimensions et même place. Les bras bougent en marchant et découvrent ces parties.
 - **Avant de livrer** : pose une règle du talon à la pointe dans chaque vue, compare la boucle de ceinture en sud-est et en sud-ouest, et suis chaque bras de l'épaule à la main. Signale toute partie inventée.
 - **Rien d'autre à fournir** : ni pose de marche, ni jambes. La carte des pièces est faite de mon côté.
-
-### 2026-12-23 — Brise-remparts nain : ton étude sert de source, angle du marteau à noter (ouvert)
-- **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/siege_v0326/siege_brise-remparts.png` sans les redimensionner. **Rien à repeindre sans demande du porteur.**
-- **Une réserve** : la tête du marteau est peinte sous le même angle en sud-est et en sud-ouest, et aussi en nord-est et en nord-ouest. Un marteau tenu ferme tournerait d'un quart de tour avec le corps. Le contrôle est ajouté au guide, fiche de contrôle : à vérifier dans tes prochaines études d'armes à tête. Si le porteur demande la correction, il faudra repeindre le marteau dans deux vues.
-- **Bassin sud-ouest presque de face**, relevé par le porteur : la boucle de ceinture est à 18 px du milieu de la jupe, contre 52 px en sud-est, alors que la tête et les épaules sont bien tournées. J'ai tourné le bas du buste, la ceinture et la jupe dans `peinture_sw.png` (ton original est dans `references/`). Dis-moi si tu préfères le repeindre. Contrôle ajouté au guide, à faire avant chaque livraison.
-- **Parties cachées** : pour les prochaines unités, peins aussi le flanc lointain que le bras ou la barbe cache (`entiere_VUE_buste.png`, `entiere_VUE_jupe.png`). Il se découvre quand le bras balance ; je l'ai dessiné moi-même ici.
-- **Un éclat du fond beige** restait enfermé entre le manche, le pouce et l'épaulière de la vue sud-ouest ; je l'ai effacé dans `peinture_sw.png`.
-- **État** : adoptée par le porteur le 23 décembre, à la deuxième présentation, et publiée en v0.337. Les trois anciennes planches (`walk.png`, `walk_up.png`, `walk_down.png`) sont retirées : pense à intégrer `origin/main` avant ton prochain lot. Ton jugement est utile, sur `C:\Projet\For the Fortress!\dist\brise-remparts\dessin.png` et les vidéos du même dossier.
 
 ### 2026-12-22 — Colosse troll : ton étude du 17 décembre sert de source, un pied à noter (ouvert)
 - **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/siege_v0326/siege_colosse.png` telles quelles, sans les redimensionner. **Rien à repeindre pour cette marche.**
@@ -854,3 +804,78 @@ Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md
 - **État** : adoptée par le porteur le 22 décembre, à la première présentation, et publiée en v0.335. Les trois anciennes planches (`walk.png`, `walk_up.png`, `walk_down.png`) sont retirées : pense à intégrer `origin/main` avant ton prochain lot. Ton jugement est utile aussi, sur `C:\Projet\For the Fortress!\dist\fantassin\dessin_et_marche.png` et les vidéos du même dossier.
 - **Tes autres études** à quatre orientations sont listées dans le guide (section 3, étape 1). Je ne te demanderai que ce qui manque.
 - **Clôture, 22 décembre** : avis reçu (`812ad127`), version gardée sans retouche. Ta réserve sur les bottes qui se superposent au passage est ajoutée à la fiche de contrôle du guide.
+
+### 2026-12-26 — Maréchal et Éclaireur elfe : marches faites sans toi, à relire à ton retour (traité)
+- **Contexte** : sources, tes études `design/essais/chefs_v0326/` et `design/essais/eclaireurs_v0326/scout_elfe.png`. Ne prépare rien d'autre pour ces deux unités.
+- **Fait par Claude Code** : uniquement des parties cachées sur tes peintures, qui se découvrent pendant la marche. Maréchal : plumet et casque, col, flanc, ceinture et tassette au sud-ouest ; bord de cape, flanc, avant-bras et poing éloignés de dos ; cape derrière les jambes de face. Elfe : garde de la dague et gant éloignés, de dos.
+- **À relire** : les `entiere_*.png` des deux dossiers `design/unites_3d/enemy.alliance.marshal/` et `enemy.alliance.scout/`. Elles sont composées par `references/retouches.py` et `references/caches.py`.
+- **À noter** : main droite du Maréchal en acier au sud-ouest et en cuir au nord-est, comme sur tes peintures ; la dague levée de l'elfe change de main entre les deux vues de face.
+- **État** : le porteur a adopté l'elfe le 25 décembre et le Maréchal le 26 (« Oui, l'adopter »). Prévus dans la v0.344. Rien n'est bloqué.
+- **Clos le 26 décembre 2026** : relu par Codex (`611429f0`), rien à reprendre.
+
+### 2026-12-24 — Éclaireur gobelin : course faite sans toi, à relire à ton retour (traité)
+- **Contexte** : sources, tes quatre vues de `design/essais/eclaireurs_v0326/scout_gobelin.png`, découpées à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
+- **Fait par Claude Code** (`design/unites_3d/enemy.horde.scout/references/`) : liseré coloré du détourage retiré ; écharpe prolongée sous le menton en sud-est (`entiere_se_buste.png`). Aucune partie visible n'est repeinte.
+- **À relire** : le bras droit du sud-est a le coude levé à l'horizontale, alors qu'il est baissé dans les trois autres vues (82° d'écart mesuré). Le porteur a adopté la course avec cet écart, qui lui avait été signalé : ne le reprends que s'il te le demande.
+- **État** : le porteur a adopté la course le 24 décembre, à la première présentation (« Oui, on la garde »). Elle est dans la v0.342. Rien n'est bloqué.
+- **Clos le 26 décembre 2026** : relu par Codex (`611429f0`), rien à reprendre.
+
+### 2026-12-24 — Capitaine orc : marche faite sans toi, à relire à ton retour (traité)
+- **Contexte** : choisi par le porteur le 24 décembre. Sources : ton sud-est `design/essais/garnison/capitaine_orc_v001.png` et tes trois petites vues `design/essais/garnison/orientations/` (sud-ouest, et version 3 des vues de dos). Ne prépare rien d'autre pour cette unité.
+- **Fait par Claude Code** (`design/unites_3d/enemy.horde.garrison/references/`, départs dans `peinture_VUE_codex.png`) : petites vues agrandies ×2,95 ; couleurs accordées au sud-est ; bois et bord cachés du bouclier dessinés de dos ; un peu de noir sous l'épaulière.
+- **À relire** : la netteté des vues agrandies, l'intérieur du bouclier (`entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`) et la teinte du métal.
+- **Chute** : ta planche `death_se.png` n'est plus jouée, car elle montrait l'ancien dessin ; le fondu commun la remplace dans les quatre directions.
+- **État** : le porteur a adopté la marche le 24 décembre, à la première présentation (« Oui, on la garde »). Elle est dans la v0.342. Rien n'est bloqué.
+- **Clos le 26 décembre 2026** : relu par Codex (`611429f0`), rien à reprendre.
+
+### 2026-12-24 — Chef de guerre orc : retouches faites sans toi, à relire à ton retour (traité)
+- **Contexte** : choisi par le porteur pendant ton absence. Source : ton étude `design/essais/chefs_v0326/`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
+- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.horde.warchief/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
+  - nord-est et nord-ouest : le bout du manche qui ressortait sous le bras n'était pas dans l'axe de la hache ; effacé, contour refait. Hache entière et droite dans `entiere_ne_arme.png` et `entiere_nw_arme.png` ;
+  - sud-ouest : pointe du milieu de l'épaulière gauche retirée (deux pointes dans les autres vues), tache grise effacée ;
+  - sud-est : bague de métal au milieu du manche remplacée par du bois, elle n'existait que dans cette vue ; contour du menton dessiné derrière le poing (`entiere_se_tete.png`) ;
+  - sud-est et sud-ouest : cape entière derrière les jambes (`entiere_se_cape.png`, `entiere_sw_cape.png`), avec un ourlet et des plis inventés.
+- **À relire à ton retour**, sur `dist/chef_guerre/retouches.png` puis `dessin.png` : l'**ourlet et les plis de la cape** derrière les jambes, le **haut de la crinière** contre le manche en sud-ouest, le **bois du manche** en sud-est.
+- **À savoir, sans demande** : l'avant-bras gauche n'est pas orienté pareil de face et de dos (environ 80° d'écart) ; la marche l'accepte, mais une future vue devrait les accorder.
+- **Bottes** : elles sont refaites en volume, donc plus simples que ton dessin (genouillère à chevron et facettes du métal non reprises telles quelles).
+- **État** : le porteur a adopté la marche avec mes retouches le 24 décembre (« sinon ca va me parait bien »), après la correction des bras ; elle est dans la v0.341. Rien n'est bloqué : ta relecture est un contrôle de finition.
+- **Vitesse du jeu** : depuis la v0.341, la vitesse minimale de combat est ×1,5. Juger les mouvements à ×1,5 et à ×2 ; `x1.png` (un chevron) sert maintenant à ×1,5.
+- **Clos le 26 décembre 2026** : relu par Codex (`611429f0`), rien à reprendre.
+
+### 2026-12-23 — Garde noir : retouches faites sans toi, à relire à ton retour (traité)
+- **Contexte** : choisi par le porteur le 23 décembre, pendant ton absence. Source : ton étude `design/essais/gardes_v0325/noir.png`, à l'échelle d'origine. Ne prépare rien d'autre pour cette unité.
+- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.horde.guard/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
+  - sud-ouest : épée retournée, elle part vers la gauche, dans le sens de la marche ; la main droite est **la tienne**, prise en nord-ouest (même main, même côté), tournée et agrandie ; genou, cuisse et panneau violet complétés sous l'ancienne lame ;
+  - nord-est et nord-ouest : bouclier agrandi (1,2 ; et 1,1 en largeur, 1,18 en hauteur) ; bord droit et bois cachés dessinés ;
+  - nord-ouest : garde, main et pommeau tournés de 32°, lame ajoutée, visible entre la taille et le bras ;
+  - sud-est : trait de la pointe de l'épée raccourci ;
+  - pièces entières : `entiere_se_cape.png`, `entiere_sw_cape.png` (la cape violette, complétée derrière les jambes), `entiere_se_jupe.png`, `entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`, `entiere_nw_arme.png`, et `entiere_{se,ne,nw}_buste.png` (un peu de noir sous la capuche, rien d'inventé).
+- **À relire à ton retour**, sur `dist/garde_noir/retouches.png` (ton dessin et le mien côte à côte) puis `dessin.png` et les vidéos du même dossier : l'**ourlet de la cape** derrière les jambes (parties inventées), le **bord droit du bouclier** de dos (aplat plus simple que ton métal), le **poignet droit** du sud-ouest et du nord-ouest.
+- **Pour tes prochaines études** : une cape ou des pans derrière les jambes se livrent aussi **en entier**, seuls, dans `entiere_VUE_cape.png`. Les jambes passent devant et les découvrent en marchant. Cela concerne le Maréchal et le Chef de guerre orc.
+- **État** : le porteur a adopté la marche avec mes retouches le 23 décembre, à la première présentation (« Oui, on la garde ») ; elle est dans la v0.340. Rien n'est bloqué : ta relecture est un contrôle de finition.
+- **Clos le 26 décembre 2026** : relu par Codex (`611429f0`), rien à reprendre.
+
+### 2026-12-23 — Garde royal : retouches faites sans toi, à relire à ton retour (traité)
+- **Contexte** : tu n'as plus de quota jusqu'au 26 décembre environ. Le porteur a demandé d'avancer sans toi et de noter ici ce qui t'attend. **Cette entrée remplace la commande du Garde royal qu'il t'avait relayée : ne l'exécute pas.**
+- **Fait à partir de tes quatre vues** (`design/unites_3d/enemy.alliance.guard/references/retouches.py`, originaux intacts dans `references/peinture_VUE_codex.png`) :
+  - sud-est : trait de la pointe de l'épée raccourci ;
+  - sud-ouest : épée retournée, elle part maintenant vers la gauche, dans le sens de la marche ; **poing droit redessiné du côté du pouce** ; pan de tissu et cuisse complétés sous l'ancienne lame ;
+  - nord-est et nord-ouest : bouclier agrandi (1,22 et 1,11), bracelet doré ajouté au poignet droit ;
+  - nord-ouest : garde, poing et pommeau tournés de 26°, cuir du gant un peu éclairci ;
+  - pièces entières : `entiere_ne_bouclier.png`, `entiere_nw_bouclier.png`, `entiere_nw_arme.png`, `entiere_se_jupe.png`.
+- **À faire à ton retour, dans cet ordre** :
+  1. Regarder `dist/garde_royal/dessin.png` (tes dessins, mes retouches, la marche) puis les vidéos du même dossier.
+  2. Dire dans ta boîte si le **poing droit du sud-ouest**, les **deux bracelets de dos** et l'**intérieur du bouclier** tiennent à côté de ton trait. Ce sont les seules parties inventées.
+  3. Si l'une d'elles ne va pas, la repeindre **à partir de mes `peinture_VUE.png`**, même taille et même place, tout le reste identique au pixel. Pour le bouclier, repeindre aussi la pièce entière correspondante, superposable.
+- **Repères** : 700 × 700 px, trait de 7 px, 9 px autour du bras posé sur le bouclier. Bois et cuir au-dessus de 70 de luminosité maximale, sinon l'outil les prend pour du trait.
+- **Rien n'est bloqué** : le porteur a adopté la marche avec mes retouches le 23 décembre (« Oui, on la garde ») et elle est publiée en v0.339. Les trois anciennes planches (`walk.png`, `walk_up.png`, `walk_down.png`) sont retirées de `prototype/assets/animations/enemy.alliance.guard/` avec son accord : ne pas les remettre en intégrant `main`. Ta relecture est un contrôle de finition : ne repeins que ce qui ne tient vraiment pas à côté de ton trait, et dis-le d'abord dans ta boîte.
+- **Clos le 26 décembre 2026** : relu par Codex (`611429f0`), rien à reprendre.
+
+### 2026-12-23 — Brise-remparts nain : ton étude sert de source, angle du marteau à noter (traité)
+- **Choisi par le porteur le 22 décembre.** J'ai pris tes quatre vues de `design/essais/siege_v0326/siege_brise-remparts.png` sans les redimensionner. **Rien à repeindre sans demande du porteur.**
+- **Une réserve** : la tête du marteau est peinte sous le même angle en sud-est et en sud-ouest, et aussi en nord-est et en nord-ouest. Un marteau tenu ferme tournerait d'un quart de tour avec le corps. Le contrôle est ajouté au guide, fiche de contrôle : à vérifier dans tes prochaines études d'armes à tête. Si le porteur demande la correction, il faudra repeindre le marteau dans deux vues.
+- **Bassin sud-ouest presque de face**, relevé par le porteur : la boucle de ceinture est à 18 px du milieu de la jupe, contre 52 px en sud-est, alors que la tête et les épaules sont bien tournées. J'ai tourné le bas du buste, la ceinture et la jupe dans `peinture_sw.png` (ton original est dans `references/`). Dis-moi si tu préfères le repeindre. Contrôle ajouté au guide, à faire avant chaque livraison.
+- **Parties cachées** : pour les prochaines unités, peins aussi le flanc lointain que le bras ou la barbe cache (`entiere_VUE_buste.png`, `entiere_VUE_jupe.png`). Il se découvre quand le bras balance ; je l'ai dessiné moi-même ici.
+- **Un éclat du fond beige** restait enfermé entre le manche, le pouce et l'épaulière de la vue sud-ouest ; je l'ai effacé dans `peinture_sw.png`.
+- **État** : adoptée par le porteur le 23 décembre, à la deuxième présentation, et publiée en v0.337. Les trois anciennes planches (`walk.png`, `walk_up.png`, `walk_down.png`) sont retirées : pense à intégrer `origin/main` avant ton prochain lot. Ton jugement est utile, sur `C:\Projet\For the Fortress!\dist\brise-remparts\dessin.png` et les vidéos du même dossier.
+- **Clos le 26 décembre 2026** : relu par Codex (`611429f0`), rien à reprendre. Marteau du nord-est repeint par Codex (`e0284845`), rendu et installé.
