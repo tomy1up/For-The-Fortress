@@ -157,7 +157,10 @@ def decoupe(u,v):
     F["tronc"]=T
     for nom,q in c.get("sous_tete",{}).items():  # haut de patte caché par la tête : la teinte unie de l'épaule
         x,y=q["teinte_de"]; m=(cv2.GaussianBlur((ED(devant,q["bord"])&(poly(sh,q["forme"])>.5)).astype(np.float32),(0,0),2))[...,None]; F[nom][...,:3]=F[nom][...,:3]*(1-m)+np.median(rgb[y-4:y+5,x-4:x+5].reshape(-1,3),0)*m
-    for nom,pts in c.get("efface",{}).items(): F[nom][...,3]*=1-poly(sh,pts)
+    for nom,l in c.get("retouches",{}).items():  # teintes d'une pièce, sans toucher à sa forme
+        for q in l: x,y=q["teinte_de"]; m=poly(sh,lisse(q["forme"],8) if q.get("lisse",1) else q["forme"])[...,None]*(F[nom][...,:1]>60); F[nom][...,:3]=F[nom][...,:3]*(1-m)+np.median(rgb[y-4:y+5,x-4:x+5].reshape(-1,3),0)*m
+    for nom,pts in c.get("efface",{}).items():  # un contour, ou une liste de contours
+        for q in (pts if isinstance(pts[0][0],list) else [pts]): F[nom][...,3]*=1-poly(sh,q)
     for nom,q in ((n,q) for n,l in c.get("contour_vivant",{}).items() for q in l):  # l'encre qui se froisserait au pli est ôtée ici, puis redessinée après la déformation
         G=F[nom]; k=file(q["ligne"],3)[:-int(q["l"]/3+3)]; m=(trait(sh,k,2*q["l"]+6)>.5)&(G[...,3]>8); sain=(G[...,3]>250)&(G[...,:3]@np.array([.3,.59,.11])>48); sain=cv2.erode(sain.astype(np.uint8),np.ones((3,3),np.uint8))>0; m&=~sain
         G[...,:3][m]=proche(G[...,:3],sain)[m]
@@ -196,7 +199,7 @@ class Patte:
         s.r=np.array([s.plan(p) for p in s.J]); s.L=[np.linalg.norm(s.r[i+1]-s.r[i]) for i in range(4)]
         s.pente=(np.array([1,.5]) if s.F[1]>0 else np.array([1,-.5]))*s.F[0]  # avancée du sabot le long du chemin
         s.k=C["pente"]
-        s.phase=C["phase"][nom]
+        s.phase=C["phase"][nom]; s.decal=V[v].get("decal",{}).get(nom,0)
     def plan(s,p): X=(p[0]-s.J[4,0])/s.F[0]; return np.array([X,-((p[1]-s.J[4,1])-X*s.F[1])/s.Zs])
     def ecran(s,q,glisse=0): return s.J[4]+np.array([q[0]*s.F[0],q[0]*s.F[1]-q[1]*s.Zs])+glisse
     def pose(s,t,corps):
@@ -205,7 +208,7 @@ class Patte:
         else:
             w=(f-d)/(1-d); m=-2*A/d*(1-d)*C.get("elan",1); h=w; x=(2*h**3-3*h**2+1)*-A+(h**3-2*h**2+h)*m+(-2*h**3+3*h**2)*A+(h**3-h**2)*m
             z=g["leve"]*np.sin(np.pi*w**g["tot"])**1.25; leve=1-doux(w,.45,.95); u=1
-        x+=g["decal"]
+        x+=g["decal"]+s.decal
         st=x/A
         # canon : penché avec la patte à l'appui, replié pendant le retour
         a=np.radians(-g["canon"]*st*(1 if f<d else 1-.6*np.sin(np.pi*w))-(g["pli"]*bosse(w,g["pic"],g["pic"],1-g["pic"]) if f>=d else 0))
@@ -227,7 +230,7 @@ class Patte:
         return np.array(out),sab,(f<d)
 def corps(u,v,t):
     """mouvement du tronc : renvoie une fonction point -> point"""
-    c=u.allure["tronc"]; J=u.vues[v]["os"]; a,b=np.array(J["arriere.R"][0],float),np.array(J["avant.R"][0],float); o=2*np.pi*2*t
+    c=u.allure["tronc"]; J=u.vues[v]["os"]; p="L" if v in globals()["c"].BASE else "R"; a,b=np.array(J["arriere."+p][0],float),np.array(J["avant."+p][0],float); o=2*np.pi*2*t
     ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"]); an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
     return lambda p:(np.asarray(p,float)-m)@R.T+m+np.array([0,ym+c["bas"]])
 def maille(al,pas=PAS):
@@ -319,6 +322,8 @@ def une(a):
     for n in c["ordre"]:
         if n in pe:
             Q,sab,app,X=pose[n]; im=tisse(F[n],pe[n].P,pe[n].T,X,dec)
+            if c.get("jours"):  # jour minuscule enfermé entre deux touffes repliées : de l'encre, pas du décor
+                k,l,st,_=cv2.connectedComponentsWithStats((im[...,3]<.6).astype(np.uint8),connectivity=4); m=ED7(np.isin(l,[i for i in range(1,k) if st[i,4]<c["jours"]])); m=m[...,None]*(1-im[...,3:]); im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
             vif=c.get("contour_vivant",{}).get(n,[])
             if vif:  # points vides laissés par la peau repliée
                 al=im[...,3]; m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))>.98)&(al<.98); im[m]=proche(im,al>.98)[m]
@@ -416,22 +421,30 @@ def foulee(u, v):
     return 2 * u.allure["demi_pas"] * u.vues[v]["camera"]["F"][0] / u.allure["appui"]
 
 
+def disposition(u):
+    """Place des vues dans le film : les dos en haut, les faces en bas, chacune du côté où elle regarde."""
+    if len(u.vues) == 4:
+        return {"nw": (0, 0), "ne": (0, 1), "sw": (1, 0), "se": (1, 1)}
+    return {v: (0, j) for j, v in enumerate(u.vues)}
+
+
 def image_film(a):
     ide, sortie, f, cyc, T = a
     u = Unite(ide)
     K = T / CAN
     pts = np.random.default_rng(1).uniform(-400, 400, (60, 2))
-    F = np.zeros((T, T * len(u.vues), 3), np.uint8)
+    place = disposition(u)
+    F = np.zeros((T * (1 + max(i for i, _ in place.values())), T * (1 + max(j for _, j in place.values())), 3), np.uint8)
     F[:] = (140, 150, 120)
-    for j, v in enumerate(u.vues):
-        z = np.ascontiguousarray(F[:, T * j:T * j + T])
+    for v, (i, j) in place.items():
+        z = np.ascontiguousarray(F[T * i:T * i + T, T * j:T * j + T])
         s, sens = (1 if u.vues[v]["camera"]["F"][1] > 0 else -1), (-1 if v in c.BASE else 1)
         for px, py in pts:
             x = (px - cyc * foulee(u, v) * K + 400) % 800 - 400
             cv2.ellipse(z, (int(sens * x + T / 2), int(SOL * K + py * .5 + x * .5 * s)), (8, 4), 0, 0, 360, (112, 123, 95), -1, cv2.LINE_AA)
         im = Image.open(u.travail / sortie / v / f"image_{f:02d}.png").convert("RGBa").resize((T, T), Image.LANCZOS)
         A = np.array(im.transpose(Image.FLIP_LEFT_RIGHT) if sens < 0 else im).astype(np.float32)
-        F[:, T * j:T * j + T] = np.clip(z * (1 - A[..., 3:] / 255) + A[..., 2::-1], 0, 255)
+        F[T * i:T * i + T, T * j:T * j + T] = np.clip(z * (1 - A[..., 3:] / 255) + A[..., 2::-1], 0, 255)
     return F
 
 
@@ -444,7 +457,7 @@ def film(u, sortie, T=600):
         for _ in range(n):
             L.append((u.ide, sortie, int(round(t * N)) % N + 1, t, T))
             t += rythme / 60 * k
-    w = cv2.VideoWriter(str(u.travail / sortie / "trot.webm"), cv2.VideoWriter_fourcc(*"VP80"), 60, (T * len(u.vues), T))
+    w = cv2.VideoWriter(str(u.travail / sortie / "trot.webm"), cv2.VideoWriter_fourcc(*"VP80"), 60, image_film(L[0]).shape[1::-1])
     with Pool(10) as p:
         for F in p.imap(image_film, L, chunksize=6):
             w.write(F)

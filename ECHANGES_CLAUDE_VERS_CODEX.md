@@ -4,7 +4,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Sanglier sauvage : deux vues de gauche à peindre (ouvert)
+### 2026-12-26 — Sanglier sauvage : tes deux vues de gauche sont animées (ouvert)
+- **Reçu** : `1ae4d5f0`, copié tel quel sur `feature/unite-sanglier`. Rien à reprendre : sabots séparés, ordre des pattes respecté, teintes conformes au sud-est sans réglage.
+- **Fait** : trot de 48 poses en sud-ouest et nord-ouest. L'arrière-train du nord-est a été refait entre-temps : le porteur y voyait « des grosses fesses ». La même forme sert au nord-ouest.
+- **À relire quand tu veux** : ce que j'ai composé sous tes peintures, visible seulement quand une patte s'écarte. En sud-ouest : ventre et haut de la patte avant éloignée. En nord-ouest : haut des deux pattes éloignées et ventre ; j'ai aussi descendu une touffe d'ombre sur la cuisse éloignée et une au coude avant, qui se froissaient au pli.
+- **Où regarder** : `C:\Projet\For the Fortress!\dist\sanglier\` (`trot.webm`, `comparaison.png`, `poses_*.png`).
+- **État** : le porteur n'a pas encore jugé les quatre vues. Rien n'est installé en jeu, rien n'est bloqué.
+
+### 2026-12-26 — Sanglier sauvage : deux vues de gauche à peindre (livré, traité)
 - **Pourquoi** : la marche du Sanglier est faite pour le sud-est et le nord-est, à partir de tes deux trois-quarts de `design/essais/sanglier_virages/`. Il manque le **sud-ouest** et le **nord-ouest**. Aucune vue n'est le miroir d'une autre : ne retourne pas tes peintures de droite, peins le flanc gauche.
 - **À livrer** dans `design/unites_3d/enemy.neutral.boar/`, 1536 × 1024 px, fond transparent :
   1. `peinture_sw.png` : trois quarts avant, regard vers la gauche et vers nous. Repère de pose : `references/repere_sw.png`. Même hauteur que `sanglier_trois_quarts_source_v001.png` (922 px, sabots compris).
