@@ -1,0 +1,145 @@
+{
+ "nom": "Loup de meute",
+ "quadrupede": {
+  "hauteur_jeu": 25,
+  "hauteur_peinture": 878,
+  "echelle_jeu": 0.7,
+  "vitesse": 34.72,
+  "allure": {
+   "comble": 13,
+   "demi_pas": 213,
+   "appui": 0.4,
+   "pente": 1.0,
+   "phase": {
+    "avant.R": 0,
+    "arriere.L": 0.03,
+    "avant.L": 0.5,
+    "arriere.R": 0.53
+   },
+   "avant": {
+    "leve": 46,
+    "tot": 0.8,
+    "decal": 0,
+    "canon": 14,
+    "pli": 34,
+    "pic": 0.38,
+    "pointe": 20,
+    "pli_sabot": 22,
+    "epaule": 0.2,
+    "nez": 50
+   },
+   "arriere": {
+    "leve": 40,
+    "tot": 0.75,
+    "decal": 30,
+    "canon": 14,
+    "pli": 20,
+    "pic": 0.32,
+    "pointe": 22,
+    "pli_sabot": 16,
+    "epaule": 0.12,
+    "nez": 50
+   },
+   "tronc": {
+    "rebond": 6,
+    "phase_avant": 0.46,
+    "phase_arriere": 0.5,
+    "bas": 14
+   },
+   "queue": {
+    "balance": 6,
+    "saut": 4
+   },
+   "souple": {
+    "tete": {
+     "cycles": 2,
+     "phase": 0.1,
+     "tour": 1.2,
+     "va": [
+      0,
+      5
+     ]
+    }
+   },
+   "largeurs": [
+    60,
+    56,
+    120
+   ]
+  },
+  "vues": {
+   "se": {
+    "source": "design/unites_3d/enemy.neutral.wolf/peinture_se.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.wolf/dessous_se.png",
+    "loin_source": "design/unites_3d/enemy.neutral.wolf/loin_se.png",
+    "queue_source": "design/unites_3d/enemy.neutral.wolf/queue_se.png",
+    "camera": {
+     "F": [
+      0.607,
+      0.196
+     ],
+     "Z": 0.969,
+     "centre": [
+      824,
+      816
+     ]
+    },
+    "ordre": [
+     "queue",
+     "arriere.L",
+     "avant.L",
+     "tronc",
+     "arriere.R",
+     "avant.R",
+     "tete"
+    ],
+    "os": {
+     "avant.R": [
+      [
+       880,
+       470
+      ],
+      [
+       860,
+       650
+      ],
+      [
+       893,
+       835
+      ],
+      [
+       893,
+       880
+      ],
+      [
+       935,
+       930
+      ]
+     ],
+     "arriere.R": [
+      [
+       540,
+       320
+      ],
+      [
+       525,
+       530
+      ],
+      [
+       385,
+       575
+      ],
+      [
+       362,
+       700
+      ],
+      [
+       400,
+       760
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

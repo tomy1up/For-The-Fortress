@@ -77,7 +77,8 @@ def decoupe_dessous(u, v):
     l'autre, le corps est le dessous. Seul le haut des pattes éloignées, caché par le corps, est prolongé."""
     c, P, D = u.vues[v], u.peinture(v).astype(float), u.peinture(v, "dessous_source").astype(float)
     sh, noyau = P.shape[:2], lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    for a in (P, D):
+    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "queue") if k + "_source" in c}  # pattes éloignées et queue livrées seules, entières
+    for a in (P, D, *part.values()):
         a[a[..., 3] < 6, :3] = ENCRE  # le noir du contour se prolonge dans le vide : pas de liseré clair
     flou = lambda m, s: cv2.GaussianBlur(m.astype(np.float32), (0, 0), s)
     change = np.abs(P[..., :3] * P[..., 3:] - D[..., :3] * D[..., 3:]).max(2) / 255 > 10
@@ -134,8 +135,15 @@ def decoupe_dessous(u, v):
         A = np.maximum(np.clip(flou(cv2.dilate(m.astype(np.uint8), noyau(3)), 1) * 1.2, 0, 1), flou(poly(sh, d["haut"]), d.get("fondu", 9)))
         F[nom] = np.dstack([P[..., :3], P[..., 3] * A])
     yy, xx = np.mgrid[:sh[0], :sh[1]].astype(np.float32)
+    if "queue" in part:
+        F["queue"] = part["queue"]
     for nom, d in c["loin"].items():
-        m, q, k = poly(sh, d["zone"]), np.array(d["coupe"], float), d.get("axe", 0)
+        m = poly(sh, d["zone"])
+        if "loin" in part:  # rien à prolonger : la patte entière est peinte jusque sous le corps
+            F[nom] = np.dstack([part["loin"][..., :3], part["loin"][..., 3] * poly(sh, d["entiere"])])
+            T[..., 3] *= 1 - m
+            continue
+        q, k = np.array(d["coupe"], float), d.get("axe", 0)
         bord = np.interp(np.arange(sh[1]), q[:, 0], q[:, 1]).astype(np.float32) + d.get("marge", 14)
         x = xx.copy()
         for _ in range(5):  # au-dessus de la coupe, la patte continue dans son axe
@@ -474,7 +482,7 @@ def une(a):
             inf[n]=(Q.tolist(),bool(app),float(pa[n].tendu))
         else:
             P,T=ma[n]; o=2*np.pi*t
-            if n=="tronc" or "dessous_source" in c: X=tr(P)
+            if n=="tronc" or ("dessous_source" in c and not (n=="queue" and "queue" in c)): X=tr(P)  # avec un dessous, la tête bouge par « souple » ; la queue, seulement si elle a son pivot
             elif n=="tete": g=C["tete"]; X=tourne(P,c["tete"]["pivot"],np.radians(g["hoche"]*np.sin(2*o-2*np.pi*g["retard"])),g["bas"]*np.cos(2*o-2*np.pi*g["retard"]))
             else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-1)); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
             im=tisse(F[n],P,T,X,dec)
