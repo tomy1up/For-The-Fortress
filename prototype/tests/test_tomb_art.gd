@@ -94,6 +94,7 @@ func run_checks() -> void:
 		staged[0].age = -0.05
 		view._stage.clear()
 		view._stage_eliminations(staged)
+		check(view.crushed_in_view({"type":Model.Attackers.MOLE,"distance":below if underground else 0.01,"route_id":route},0.05) != underground,"Taupe %s, touchée : %s" % ["sous terre" if underground else "au sol","elle ne ressort pas" if underground else "elle s'écrase"])
 		check(view._stage.is_empty() == underground,"Taupe %s, projectile en vol : %s" % ["sous terre" if underground else "au sol","rien à dessiner" if underground else "encore dessinée"])
 	view.free()
 	Tomb._textures = kept

@@ -86,6 +86,6 @@ Le code n'attend rien d'autre : une image posée dans `prototype/assets/tombs/` 
 | Lot | État |
 | --- | --- |
 | Essai du Guerrier orc | Vu par le porteur le 26 décembre, remplacé par le dessin de Codex |
-| Lots 1 à 3 | Livrés par Codex le 26 décembre (`b797b007`, `5e81ba9b`, `c62de6fb`) et mis dans le jeu le même jour sur `feature/mort-tombe`. **Adoptés par le porteur le 26 décembre 2026** (« Oui, je les adopte ») |
+| Lots 1 à 3 | Livrés par Codex le 26 décembre (`b797b007`, `5e81ba9b`, `c62de6fb`) et mis dans le jeu le même jour sur `feature/mort-tombe`. **Adoptés par le porteur le 26 décembre 2026** (« Oui, je les adopte »), prévus pour la v0.346 (« Dans la 0.346 ») |
 
 Regardé en combat le 26 décembre : les 24 tombes, chacune dans son biome, à ×1,5 et au ralenti ; files serrées, boss avec ses gardes, Taupe tuée sous terre, Aigle en vol. Le Revenant ne laisse sa tombe qu'à sa mort définitive, après s'être relevé.

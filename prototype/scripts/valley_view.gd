@@ -2635,6 +2635,10 @@ func _stage_eliminations(falls: Array[Dictionary]) -> void:
 func has_tomb(type: int) -> bool:
 	return type != Model.Attackers.GOLEM and TombArt.ready(enemy_art_id({"type":type},model.faction))
 
+## Vrai tant que l'ennemi se voit s'écraser. Tué sous terre, il ne se montre pas : sa tombe sort directement du sol.
+func crushed_in_view(enemy: Dictionary, age: float) -> bool:
+	return age < TombArt.CRUSHED and not model.enemy_underground(enemy)
+
 ## Élimination en pierre tombale (voir `tomb_art.gd`), du fond vers l'avant : pierre, butte de terre, ennemi qui s'écrase dans sa pose du moment, poussière.
 func _draw_tomb(id: String, enemy: Dictionary, event: Dictionary, age: float) -> void:
 	var foot: Vector2 = project(event.point)
@@ -2648,7 +2652,7 @@ func _draw_tomb(id: String, enemy: Dictionary, event: Dictionary, age: float) ->
 		var mound: Dictionary = TombArt.mound(age)
 		draw_set_transform(foot,0.0,Vector2.ONE*float(mound.size)*TombArt.PIXEL*size)
 		draw_texture_rect(TombArt.texture(TombArt.MOUND),Rect2(-TombArt.FOOT,Vector2.ONE*TombArt.SIDE),false,Color(1,1,1,float(mound.alpha)))
-	if age < TombArt.CRUSHED and not model.enemy_underground(enemy): # tué sous terre : la tombe sort directement du sol
+	if crushed_in_view(enemy,age):
 		var crushed: Vector2 = TombArt.crush(age)
 		_ghost_alpha = 0.99 # sans les effets d'un ennemi vivant
 		_ghost_stretch = crushed.x
