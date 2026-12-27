@@ -2,30 +2,37 @@
 
 **Demande du porteur, 27 décembre 2026.** S'inspirer de la façon dont *Dofus* dessine ses cartes et ses donjons, « avec un 3D qui tire vers le bas », pour tous les biomes. Pilote choisi le même jour : « Oui, le Gué d'abord ». Il souhaite aussi des silhouettes de plateau différentes selon les missions (relayé par Codex le même jour). On reprend le principe, pas les motifs, les personnages ni le logo de *Dofus* : nos sculptures sont originales.
 
-**État** : pilote du Gué peint par Codex (`dd652e07`) et branché sur `feature/decors-biomes`. Pas encore adopté par le porteur, pas encore publié. Aucun autre biome n'est commencé.
+**Décision du porteur, 27 décembre 2026.** Le décor du Gué est bon : « hormis cela, c'est bon pour moi ». La réserve est la règle suivante, relayée par Codex : une concordance systématique entre les dalles et les chemins des attaquants, pour tous les biomes.
+
+**État** : les dix cartes du Gué ont leur silhouette, assemblée par le jeu avec les dessins de Codex (`423aa3b1`, `e25ee15e`). Les chemins suivent les dalles dans les dix biomes. Sur `feature/decors-biomes`, pas encore publié. Aucun autre biome n'a de plateau en relief. La cascade et la cour dallée sont des propositions de Codex, branchées ; le porteur ne les a pas encore vues en jeu.
+
+## Dalles et chemins : la règle
+
+- Une dalle est centrée sur chaque pas entier du chemin. Ses joints tombent aux demi-entiers. Les attaquants marchent au milieu des dalles.
+- La règle vaut telle quelle partout : les 181 cartes ont des sommets de chemin entiers, et tous leurs segments suivent une rangée de dalles.
+- La chaussée est dessinée dalle par dalle (`road_tiles.gd`). Deux couloirs voisins gardent un trait sombre entre eux ; 70 cartes sont dans ce cas.
+- Les biomes sans plateau en relief suivent la même règle : leur quadrillage a été décalé d'une demi-case. Aux bords du plateau, une demi-dalle est normale.
+- Teintes de la chaussée : habillage de prototype à confirmer. Celles du Gué servent partout, sauf aux marais, qui gardent leur pierre grise.
+- Le déplacement des attaquants, les portées, les clics et l'équilibrage n'ont pas changé. Les emplacements non plus : beaucoup sont à cheval sur deux dalles, comme avant sur le quadrillage.
 
 ## Ce que le jeu affiche
 
-Trois couches remplacent le fond noir, la tranche de 16 px et le sol uni. La rivière, le pont, les routes, les emplacements, les arbres, la cour et les unités restent dessinés par le jeu, par-dessus.
+Le jeu assemble le plateau à partir de quelques dessins par biome et d'une liste de cases par carte (`terrain_board.gd`). Une image par carte aurait pesé environ 150 Mo pour toute la campagne ; les dessins du Gué pèsent 2,6 Mo pour ses vingt missions.
 
-| Couche | Gué | Contenu |
+| Dessin | Gué, dans `prototype/assets/decor/gue/` | Rôle |
 | --- | --- | --- |
-| `backdrop` | `gue/fond_gue.png`, 1280 × 800, opaque | Ciel et brume, plein écran |
-| `base` | `gue/socle_gue.png`, 2560 × 1600, transparent | Parois et colonnes qui descendent dans la brume, chouette sculptée |
-| `ground` | `gue/sol_gue.png`, 2560 × 1600, transparent | Dalles d'herbe et de pierre, contour irrégulier |
+| Fond | `fond_gue.png`, 1280 × 800 | Ciel et brume, plein écran |
+| Dessus | `dalles_gue.png`, 900 × 900, se répète | Matière des dalles |
+| Paroi | `paroi_gue.png`, 660 × 660, se répète | Côtés qui descendent dans la brume |
+| Sculpture | `chouette_gue.png`, 212 × 216 | Posée sur la paroi de gauche |
+| Cour | `cour_gue.png`, 246 × 108 | Sous la forteresse et sous la dernière dalle du chemin |
+| Cascade | `cascade_gue.png`, 72 × 280 | Carte d'ouverture seulement |
+| Cases | `cases_gue.json` | Silhouette de chaque carte |
 
-- Les trois images couvrent l'écran de jeu entier : elles se superposent sans réglage. Une couche absente laisse le dessin calculé d'avant.
-- Les 200 missions ont le même plateau de 18 × 10 cases au même endroit, et la forteresse au même point. Un décor commun suffit donc par biome (deux pour les Citadelles, selon le camp adverse).
-- Règles du jeu, tracés, clics et équilibrage : inchangés.
-- Une seule carte reste en mémoire à la fois.
-
-## Silhouette propre à une carte
-
-Dans `decor.json`, `terrains.<biome>.maps.<id de carte>` donne à une carte son socle **et** son sol. S'il manque l'un des deux, la carte garde le décor commun. Le fond reste celui du biome.
-
-Le test `test_decor_art.gd` vérifie, carte par carte, que tout ce que le jeu pose repose sur le sol peint : largeur de la chaussée, quatre coins de chaque emplacement, arbres, décors, cour, rivière. Essai avec les deux études de Codex (`valley_ford` et `ford_heights`, non versionnées) : aucun défaut à leur place, 209 défauts quand elles sont interverties.
-
-**Poids.** Une paire de couches pèse environ 0,8 Mo et le jeu compte environ 180 cartes. Livrer chaque silhouette en image ajouterait environ 150 Mo. Codex assemble déjà les siennes par programme, à partir de quatre dessins (dessus, paroi, sculpture, fond) et d'une liste de cases. Piste retenue par Claude Code pour la suite, à réaliser : le jeu fait cet assemblage lui-même, avec les dessins du biome et la liste de cases de chaque carte. Les images par carte restent possibles.
+- Le plateau est peint une fois au double de sa taille, quand la carte change. Ensuite le jeu n'affiche que cette image.
+- Une carte absente de la liste prend la silhouette `common`. S'il manque un dessin nécessaire, le biome garde son ancien affichage.
+- La rivière, le pont, les chemins, les emplacements, les arbres et les unités restent dessinés par le jeu, par-dessus.
+- Sources et méthode de Codex : `design/essais/decors_biomes/gue/`.
 
 ## Lisibilité
 
@@ -34,12 +41,15 @@ Le test `test_decor_art.gd` vérifie, carte par carte, que tout ce que le jeu po
 
 ## Contrôles
 
-- Les dix cartes du Gué regardées en combat, six défenseurs, dans l'une ou l'autre faction, Crue comprise ; préparation, achat, victoire et forteresse touchée regardés sur la carte d'ouverture.
-- Résultats des tests : voir la section Claude Code de `PASSATION.md`.
+- `test_decor_art.gd` vérifie sur les 181 cartes que chaque pas du chemin est au milieu d'une dalle, sans dalle en trop. Sur les cartes à plateau peint, il vérifie que les dalles du chemin, les emplacements, les arbres, les décors, la cour et la rivière reposent sur un sol à hauteur de route. Cinq défauts introduits exprès, cinq détectés.
+- Les dix cartes du Gué regardées en jeu, dans l'une ou l'autre faction, Crue comprise. Seize missions des neuf autres biomes regardées, dont des cartes à deux et trois entrées et des couloirs voisins.
+- Vagues 10 avec boss regardées dans les deux factions. Changement de carte dans la même partie : au retour sur une carte, l’image est identique, drapeau animé excepté.
+- Régression complète : voir la section Claude Code de `PASSATION.md`.
 
 ## Reste à faire
 
-- Avis du porteur sur le pilote du Gué, puis sur les silhouettes par carte.
-- Miniatures du Gué dans le menu de campagne : elles montrent encore l'ancien plateau.
-- Idées à soumettre à Codex : la rivière qui tombe en cascade au bord du plateau ; une cour de forteresse assortie aux dalles.
-- Références des captures : les poses d'unités se font sur la carte du Gué, elles changent toutes. À renouveler à la préparation de la version, une fois la silhouette de cette carte arrêtée.
+- Avis du porteur sur la cascade et la cour.
+- Plateaux en relief des autres biomes : dessins et listes de cases de Codex.
+- Miniatures du menu de campagne : elles montrent encore l'ancien plateau.
+- `sol_gue.png` (512 Ko) et `socle_gue.png` (301 Ko), les images du pilote, ne servent plus au jeu. À retirer, une fois le porteur informé.
+- Références des captures : tous les plateaux ont changé. À renouveler à la préparation de la version.

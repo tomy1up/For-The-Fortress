@@ -42,9 +42,22 @@ Code : `scripts/decor_art.gd` (chargeur), `valley_view.gd` (`_draw_decor_props`,
 
 ## Terrains peints (27 décembre 2026)
 
-`decor.json` : `"terrains": {"<biome>": {"backdrop": "<png>", "base": "<png>", "ground": "<png>", "maps": {"<id de carte>": {"base": "<png>", "ground": "<png>"}}}}`. Chemins relatifs à `assets/decor/`. Images de la taille de l'écran de jeu (1280 × 800) ou du double, dessinées sur le rectangle entier. `maps` est facultatif et ne compte que si `base` et `ground` sont là tous les deux.
+`decor.json`, entrée `terrains.<biome>`. Chemins relatifs à `assets/decor/`. Exemple complet : `terrains.ford`.
 
+| Champ | Contenu |
+| --- | --- |
+| `backdrop` | Fond opaque, 1280 × 800 |
+| `top` | Matière des dalles, carrée, qui se répète. Une répétition couvre 900 / 85 ≈ 10,6 cases |
+| `wall` | Matière des parois, 660 × 660, qui se répète, en pixels du dessin double |
+| `cells` | Fichier JSON des silhouettes, au format de `design/essais/decors_biomes/gue/cases.json` |
+| `colors` | `top_gain`, `top_offset`, `top_stone` (dalles grises), `wall_gain`, `wall_offset`. Couleur affichée = dessin × gain + décalage ; décalages de 0 à 255 |
+| `sculpture` (facultatif) | `file`, `at` (coin haut gauche, dessin double), `cells` (cases de façade qui la portent), `shadow` (centre et demi-axes de l'ombre). Absente d'une carte où l'une de ces cases est vide |
+| `yard` (facultatif) | `file` et `rect` : décalage depuis la fin du chemin, puis taille à l'écran |
+
+- **Cases** : `origin`, puis `maps.<id de carte>` ou `maps.common` : une ligne par `v`, une colonne par `u`. −1 = vide, 0 = sol à hauteur de route, valeur positive = dessus du bloc abaissé, en pixels du dessin double. La case (i, j) couvre [i, i+1[ × [j, j+1[.
+- **Dalles** : centres aux coordonnées entières, joints aux demi-entiers, dans tous les biomes. Une case porte donc quatre quarts de dalles.
 - Biomes : `ford` (missions 1 à 20), `slate` (21 à 40), puis `marsh`, `volcanic`, `citadel`, `desert`, `mine`, `sky`, `coast`, `necro`. `citadel` se divise en `alliance` et `horde` : c'est le camp de la citadelle affichée, donc l'adversaire.
-- Code : `DecorArt.terrain()` et `terrain_biome()`, `_draw_terrain_layer()` dans `valley_view.gd`.
+- Images qui se répètent ou qui sont réduites à l'écran : mipmaps activés dans leur `.import`.
+- Code : `DecorArt.terrain()`, `terrain_board.gd`, `road_tiles.gd`.
 - Contrôle : `python prototype/tests/run_regression.py --test test_decor_art.gd`.
 - Décision, contenu et limites : [Decors_biomes.md](Decors_biomes.md).
