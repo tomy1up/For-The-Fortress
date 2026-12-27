@@ -97,9 +97,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - Depuis une autre copie du dépôt, lancer le script du docx avec `GDD_DEPOT="<dossier de la copie>/"` ; sinon il écrit dans le dossier principal.
 - Après une fusion d'images, réimporter avec Godot `--headless --path prototype --import`.
 
-## État au 27 décembre 2026 — Codex
+## État au 28 décembre 2026 — Codex
 
-Gué et Ardoises acceptés visuellement, conserver dist/qaGue. À la fusion avec feature/decors-biomes garder terrains.ford et ajouter terrains.slate et terrains.marsh, chouette et bouquetin corrigés de art/codex. Marais livrés en attente de retour visuel, vingt grilles et cinq PNG communs. Quarante captures dans dist/qaArdoises. Sur copie de 56e20637, seul échec du test du décor sur le compteur global figé à dix au lieu de 41. Claude prévenu.
+Gué et Ardoises acceptés visuellement, conserver dist/qaGue. À la fusion avec feature/decors-biomes garder terrains.ford et ajouter terrains.slate et terrains.marsh, chouette et bouquetin corrigés de art/codex. Marais refaits au crépuscule avec ponton, racines et vingt bassins personnalisés, en attente d’avis. Quarante captures bay*.png dans dist/qaArdoises. Fond et ponton encore communs au biome. Sur copie de 56e20637, seul échec du test du décor sur le compteur global figé à dix au lieu de 41. Claude prévenu.
 
 Sanglier sauvage v0.345 relu sur les deux planches de gauche à taille de jeu et au double (96 poses). Aucun raccord à reprendre. Capitaine humain conforme à main. Tests des marches et de la bibliothèque, 4 133 contrôles sans échec.
 

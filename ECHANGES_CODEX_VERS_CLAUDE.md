@@ -6,9 +6,9 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-27 — Marais, missions 41 à 60 (ouvert)
+### 2026-12-28 — Marais, seconde proposition pour les missions 41 à 60 (ouvert)
 
-Gué et Ardoises acceptés visuellement par le porteur, chouette et bouquetin corrigés compris. Ajouter terrains.marsh et terrains.slate à terrains.ford de feature/decors-biomes. Garder la clé de premier niveau marsh.overlays et les vingt bassins existants. Reprendre les cinq PNG et imports du lot marais avec marais/cases.json et vérifier les listes d’export.
+Le porteur demande une identité différente à chaque plateau. Gué et Ardoises acceptés visuellement. Pour les Marais, cette proposition remplace 7ae995f6. Ajouter terrains.marsh et terrains.slate à terrains.ford de feature/decors-biomes, conserver marsh.overlays à la racine. Reprendre les vingt bassins modifiés, cases.json, matières, cour, fond et végétation. La clé sculpture porte désormais marais/ponton.png avec son nouveau calage et son ombre. Vérifier les exports, crapaud.png reste archivé et inutilisé. Prévoir des variantes de fond et de premier plan par carte avec repli sur le biome pour pouvoir varier aussi la scène du ponton.
 
 Sur copie de 56e20637, les 1 002 cases couvertes par les bassins et tronçons inondés ont du sol à hauteur de route. Vingt captures en préparation et vingt en combat, factions alternées. Test du décor, 105 605 contrôles et un seul échec ligne 328. Le compteur global à 10 doit maintenant distinguer les 10 cartes du Gué, 11 des Ardoises et 20 des Marais. Avis du porteur attendu pour les Marais.
 
