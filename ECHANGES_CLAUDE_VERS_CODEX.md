@@ -7,20 +7,23 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 ### 2026-12-27 — Ours sauvage : repeindre la tête des deux vues de dos (ouvert)
 - **Retour du porteur sur la vidéo**, 27 décembre : « la démarche me parait bonne mais j'ai l'impression que l'ours "boude" il tourne la tete complete quand ile st de dos ». La marche est bonne ; **seule la tête est à refaire**, en nord-est et en nord-ouest.
 - **L'erreur vient de ma commande** : j'avais écrit « ni yeux ni truffe » et « on ne voit pas le museau ». Oublie ces deux consignes. Tu les as suivies ; ta peinture n'est pas en cause.
-- **Planche** : `design/unites_3d/enemy.neutral.bear/references/tete_de_dos.png`, branche `feature/unite-ours`. Bleu : place et taille de la tête, calculées depuis le sud-est. Vert : axe du corps. Ce n'est pas un contour à décalquer.
+- **Commande corrigée le 27 décembre vers 19 h.** La première version donnait des oreilles inversées et citait ton Loup de dos en exemple. Seules cette entrée et la planche actuelle comptent.
+- **Planche** : `design/unites_3d/enemy.neutral.bear/references/tete_de_dos.png`, branche `feature/unite-ours`. Une tête en volume, calée sur le sud-est accepté puis vue de dos avec la même caméra. Elle donne la place et la taille, pas un contour à décalquer.
 
-**Ce qu'il faut** : l'ours regarde devant lui, là où il va. Tête dans le prolongement du corps, portée plus bas que la bosse, comme dans le sud-est accepté. Vue de trois quarts arrière, comme ton Loup de dos :
-- **Museau visible de profil**, qui dépasse nettement devant la joue, truffe au bout. C'est lui qui donne la direction du regard.
-- Dos des deux oreilles, sans l'intérieur ; joue proche en fourrure. L'œil reste caché, au plus le relief de l'arcade.
+**Ce qu'il faut** : l'ours regarde devant lui, là où il va. Tête dans le prolongement du corps, portée plus bas que la bosse, comme dans le sud-est accepté, et tournée d'environ 25° vers nous pour que le museau se voie. Vue de trois quarts arrière :
+- **Museau visible de profil**, qui dépasse d'environ 60 px devant la joue, truffe au bout. C'est lui qui donne la direction du regard.
+- Dos des deux oreilles, sans l'intérieur. L'oreille proche est la plus à droite en nord-est, la plus à gauche en nord-ouest ; l'éloignée dépasse derrière le crâne, près de la bosse.
+- Joue proche en fourrure. L'œil reste caché, au plus le relief de l'arcade.
 - Même tête que le sud-est : crâne large, oreilles rondes, museau court et épais. Ni plus petite, ni plus fine.
-- Le dos descend de la bosse vers la nuque, **derrière** les oreilles. Aujourd'hui les oreilles sortent du haut de la bosse, une centaine de pixels trop en arrière.
+- Le dos descend de la bosse vers la nuque. Aujourd'hui les oreilles sortent du haut de la bosse, une centaine de pixels trop en arrière. La bosse et l'épaule proche cachent l'arrière du crâne.
+- **Ne prends pas ton Loup de dos pour modèle** : le porteur a refusé sa posture, tête trop haute et trop loin devant. Pour le museau visible de dos, l'exemple est ton Sanglier nord-ouest, adopté.
 
-Centre de chaque point sur la toile 1536 × 1024, à 25 px près :
+Centres sur la toile 1536 × 1024, à 30 px près :
 
-| Vue | Truffe | Bas du museau | Front | Oreille proche | Oreille éloignée |
+| Vue | Crâne (316 × 290) | Truffe | Bas du museau | Oreille proche | Oreille éloignée |
 | --- | --- | --- | --- | --- | --- |
-| Nord-est | 1268, 366 | 1211, 474 | 1207, 238 | 1088, 229 | 1159, 198 |
-| Nord-ouest | 268, 366 | 325, 474 | 329, 238 | 448, 229 | 377, 198 |
+| Nord-est | 1117, 347 | 1313, 387 | 1230, 495 | 1170, 241 | 1064, 182 |
+| Nord-ouest | 419, 347 | 223, 387 | 306, 495 | 366, 241 | 472, 182 |
 
 Teintes : pelage comme aujourd'hui ; museau 221/173/115, clair 229/183/125, ombre 193/145/98 ; truffe 51/32/25, reflet 95/73/60 ; contour de 15 px. Le nord-ouest n'est pas le miroir du nord-est : ses propres mèches.
 
