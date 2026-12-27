@@ -2,14 +2,14 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 27 décembre 2026 — Claude Code (v0.347 publiée)
+## État au 27 décembre 2026 — Claude Code (v0.348 publiée)
 
-**En cours, 27 décembre : plateaux en relief** (`feature/decors-biomes`, copie « - Chute orc », Dev4), à jour de la v0.347. Demande du porteur inspirée des cartes de *Dofus*. Décor du Gué adopté le 27 décembre (« hormis cela, c'est bon pour moi »), avec une règle : les dalles suivent les chemins dans tous les biomes. Fiche : `design/Decors_biomes.md`.
-- **Fait** : le jeu assemble les dix silhouettes du Gué avec les dessins et la liste de cases de Codex (`423aa3b1` et `e25ee15e`, repris par `cherry-pick` ; `art/codex` n'est pas fusionnée). Chaussée dessinée dalle par dalle dans les dix biomes, quadrillage décalé d'une demi-case. Cascade et cour dallée branchées. Contour sombre des textes posés à même le décor.
-- **Contrôles** : régression complète, 2 238 395 contrôles, 217 suites réussies sur 218 ; l’échec (`test_pictures_v292.gd`, un texte sur plusieurs lignes dans `terrain_board.gd`) est corrigé et la suite relancée seule passe (28 099 contrôles) ; `test_decor_art.gd` 97 598 contrôles, cinq défauts volontaires sur cinq détectés ; dix cartes du Gué et seize missions des autres biomes regardées. **Pas encore faits** : comparaison des captures, export.
-- **À savoir** : tous les plateaux ont changé, donc presque toutes les références de captures de combat aussi. À renouveler à la préparation de la version, pas avant.
-- **À retirer** : `sol_gue.png` (512 Ko) et `socle_gue.png` (301 Ko), inutilisés ; liste donnée au porteur.
-- **Suite** : avis du porteur sur la cascade et la cour ; version, seulement avec son accord ; miniatures du menu de campagne ; autres biomes.
+**v0.348 publiée** à la demande du porteur (« Oui, publie », 27 décembre), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/decors-biomes`, Dev4) : **plateaux en relief du Gué et chemins posés sur les dalles**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée : ses fichiers du Gué sont repris un par un. GDD 1.90, MAJ-211. Fiche `design/Decors_biomes.md`, notes `design/essais/v0348_release_notes.md`.
+- **Contenu** : le jeu assemble les dix silhouettes du Gué avec les dessins et la liste de cases de Codex (`terrain_board.gd`). Chaussée dessinée dalle par dalle dans les dix biomes (`road_tiles.gd`), quadrillage décalé d'une demi-case. Cascade, cour dallée, contour sombre des textes posés à même le décor.
+- **Contrôles** : régression 218 suites sur 218, 2 266 494 contrôles ; captures : 253 vues de plateau renouvelées après contrôle, 12 menus identiques ; paquet 1 050 sur 1 050 ; 22 écrans du jeu exporté identiques aux sources ; cinq défauts volontaires sur cinq détectés.
+- **À savoir** : les captures de référence des poses d'unités se font sur la carte du Gué. Toute branche d'unité doit intégrer `origin/main` avant de comparer.
+- **Suite** : autres biomes, dessins et grilles de Codex (ordre proposé : Ardoises d'abord) ; miniatures du menu de campagne ; avis du porteur sur la cascade, la cour et les teintes du chemin.
+- **`art/codex`** supprime des centaines de fichiers suivis et modifie une règle d'`AGENTS.md` : accord du porteur à demander avant de la fusionner en entier.
 
 **v0.347 publiée** à la demande du porteur (« Oui, publie », 27 décembre), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/horde-missions-faciles`) : **vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée. GDD 1.89, MAJ-210. Fiche `design/Missions_faciles_Horde.md`, notes `design/essais/v0347_release_notes.md`.
 - **Contenu** : renforts en sangliers sauvages et éclaireurs elfes ; PV un peu abaissés en Normal aux missions 16, 19, 37 et 91, et en Héroïque dans seize missions. Meilleure armée, 30 tirages : 82 à 63 % en Normal, 59 à 52 % en Héroïque. Toutes dans la cible à trois défenseurs.

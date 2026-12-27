@@ -16,7 +16,11 @@ Demande du porteur, 27 décembre 2026, inspirée des cartes de *Dofus*. Le déco
 
 ## Contrôles
 
-@@CONTROLES@@
+- **Régression complète** : 218 suites sur 218, 2 266 494 contrôles Godot, 22 tests Python.
+- **Dalles et chemins** : vérifiés sur les 181 cartes de la campagne. Cinq défauts introduits exprès, cinq détectés.
+- **Régression visuelle** : 265 écrans comparés. Les 12 menus sont identiques. Les 253 vues de plateau changent, comme prévu ; sur les 138 qui montrent un plateau plat, seul le chemin a changé, à un ou deux pixels près sur trois d'entre elles. Références renouvelées après contrôle.
+- **Paquet** : 1 050 cas réussis sur 1 050, aucun relancé ; 1 291 sources conformes au projet. Sur 22 écrans comparés, le jeu exporté est identique aux sources.
+- **Regardé en jeu** : les dix cartes du Gué, la Crue, la vague 10 avec boss dans les deux factions, le changement de carte, et seize missions des neuf autres biomes.
 
 ## Limites
 
