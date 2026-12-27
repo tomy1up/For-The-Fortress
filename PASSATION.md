@@ -4,9 +4,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Claude Code (v0.346 publiée)
 
-**En attente, hors version : seize missions trop faciles de la Horde corrigées** (demande du porteur, 26 décembre), branche `feature/horde-missions-faciles`, copie `C:\Projet\For the Fortress! - Capitaine orc`, v0.346 réunie. Fiche `design/Missions_faciles_Horde.md`.
-- **Contenu** : renforts en sangliers sauvages et éclaireurs elfes, PV légèrement baissés aux missions 16, 19, 37 et 91, PV héroïques recalés sur dix missions. De 84 à 63 % en Normal et de 62 à 53 % en Héroïque, en moyenne ; de 88 à 76 % à six défenseurs (Normal, 12 tirages).
-- **Contrôles** : régression 218 suites sur 218, 2 206 237 contrôles, v0.346 réunie ; défauts volontaires 8 sur 8 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; 576 marges rejouées à l'identique sur le jeu ; captures de la mission 62 renouvelées. Régression visuelle entière, export et paquet non faits.
+**En attente, hors version : vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre), branche `feature/horde-missions-faciles`, copie `C:\Projet\For the Fortress! - Capitaine orc`, v0.346 réunie. Fiche `design/Missions_faciles_Horde.md`.
+- **Contenu** : renforts en sangliers sauvages et éclaireurs elfes, PV légèrement baissés en Normal aux missions 16, 19, 37 et 91, PV héroïques recalés. En moyenne, seize premières : 84 à 63 % en Normal, 62 à 53 % en Héroïque ; douze suivantes : 80 à 63 % et 56 à 51 %. Toutes dans la cible à trois défenseurs.
+- **Contrôles** : régression 217 suites sur 218 du premier coup, la 218e (`test_menus_v299.gd`, liste des missions à dix types d'ennemis) corrigée et repassée seule, 2 208 099 contrôles au total ; défauts volontaires 13 sur 13 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; marges rejouées à l'identique sur le jeu ; captures des missions 31 et 62 comparées, deux de la 62 renouvelées. Régression visuelle entière, export et paquet non faits.
 - **Reste** : version, GDD, notes et paquet, à la demande du porteur. Numéros convenus avec Dev4 : 0.347, GDD 1.89, décisions à partir de MAJ-210.
 
 **v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
@@ -82,7 +82,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 **Questions ouvertes pour le porteur**, à confirmer en jeu
 - Éruptions : 4 s toutes les 12 s, 3 s d'avertissement.
 - Chapitre 7 remesuré le 25 décembre 2026 (v0.343, 30 tirages, `design/Remesure_chapitre7_v0343.md`) : dans la cible (56 % Alliance, 61 % Horde), le Pont d'Obsidienne (66) n'est plus un pic de difficulté. Proposé : clore la question. Facultatif, côté Horde seulement : la 64 est trop facile (80 %) et la 68 la plus dure (41 %).
-- Horde, mesure complète du 26 décembre 2026 (30 tirages, `design/Missions_faciles_Horde.md`) : après la correction des seize missions, 36 autres dépassent encore 70 % en Normal, dont 15 nettement (1, 2, 3, 5, 6, 20, 31, 64, 79, 117, 136, 158, 172, 176, 194 ; 2 et 3 faciles exprès). Les corriger ou non : au porteur.
+- Horde, Normal, trois défenseurs : après les vingt-huit corrections, seules les missions 1 à 3 (prise en main) dépassent nettement 70 % ; 21 autres le dépassent de peu, dans la marge d'erreur. À six défenseurs, quinze des vingt-huit missions restent au-dessus de 70 % : la cible vaut-elle aussi à six ? Au porteur.
+- Horde, missions tardives (117, 151, 158, 172, 176, 192, 194) : seule la Démolition dépasse 40 %, le chaman finit entre 4 et 16 %. Écart entre arbres antérieur aux renforts, non traité.
 - Arbres du mage et du chaman : ils supposent d'acheter cette unité (100 or) à l'ouverture.
 - Talents des deux factions aux chapitres 4 à 7 ; chapitres 1 à 3 non remesurés avec les talents abaissés de l'Alliance.
 

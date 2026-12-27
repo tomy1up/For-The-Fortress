@@ -122,7 +122,7 @@ func verify_catalogue() -> void:
 			check(counted == expected,"Faction %d, mission %d : la reconnaissance compte les renforts" % [faction,number])
 	check(Catalogue.wave_reinforcements(1,0).is_empty() and Catalogue.wave_reinforcements(1,2).is_empty(),"Pas de renfort hors du tableau ni pour une faction inconnue")
 	# Réglages de la v0.252 (fiche `design/Missions_renforts_v0252.md`), plus cinq en v0.256 (Alliance 13, 40, 132 ; Horde 34, 43 ; fiche `design/Missions_renforts_v0256.md`), cinq en v0.344 (Horde 56, 95, 101, 128, 142 ; fiche `design/Arbres_Horde_campagne_v0343.md`), puis seize missions de la Horde encore trop faciles (fiche `design/Missions_faciles_Horde.md`) ; missions 2 et 3 laissées sans renfort.
-	check(Catalogue.WAVE_REINFORCEMENTS[0].keys() == [13,16,23,33,39,40,72,79,105,132,173,178,180] and Catalogue.WAVE_REINFORCEMENTS[1].keys() == [8,9,10,11,16,19,22,30,34,36,37,38,41,43,44,56,62,72,79,85,91,92,95,101,128,131,142,151,155,175,192],"Les quarante-quatre réglages renforcés")
+	check(Catalogue.WAVE_REINFORCEMENTS[0].keys() == [13,16,23,33,39,40,72,79,105,132,173,178,180] and Catalogue.WAVE_REINFORCEMENTS[1].keys() == [5,6,8,9,10,11,16,19,20,22,30,31,34,36,37,38,41,43,44,56,62,64,72,79,85,91,92,95,101,117,128,131,136,142,151,155,158,172,175,176,192,194],"Les cinquante-cinq réglages renforcés")
 	# Quantités de la v0.344 : l'armée de référence gagne encore la mission 95 avec 30 sprinters par vague, donc les suites de chapitre ne verraient pas une erreur de saisie.
 	var v344: Dictionary = {56:11,95:17,101:11,128:5,142:14}
 	for number in v344: check(Catalogue.wave_reinforcements(number,1) == [[3,2,v344[number],0.6],[5,2,v344[number],0.6],[7,2,v344[number],0.6]],"Horde, mission %d : %d sprinters aux vagues 3, 5 et 7" % [number,v344[number]])
@@ -137,11 +137,13 @@ func verify_catalogue() -> void:
 				seen.append(int(extra[0]))
 	print("WAVE_REINFORCEMENTS_TABLE=",total)
 
-## Seize missions de la Horde ramenées dans la cible (fiche `design/Missions_faciles_Horde.md`) : renforts [vagues, type, nombre], puis coefficients de PV Normal et Héroïque.
+## Vingt-huit missions de la Horde ramenées dans la cible (fiche `design/Missions_faciles_Horde.md`) : renforts [vagues, type, nombre], puis coefficients de PV Normal et Héroïque.
 ## La victoire de l'armée de référence ne suffit pas à protéger ces valeurs : elle gagne aussi avec beaucoup d'autres.
 func verify_easy_horde_missions() -> void:
 	var early: Array = [3,5,7];var late: Array = [4,6,8]
 	var expected: Dictionary = {8:[[[late,4,2]],124,186],9:[[[late,4,2]],119,187],10:[[[late,4,2]],122,186],16:[[[early,2,14],[late,4,3]],106,178],19:[[[early,2,10],[late,4,4]],104,182],30:[[[late,4,2]],100,157],36:[[[late,4,1]],119,150],37:[[[late,4,2]],118,148],62:[[[early,2,8]],118,121],72:[[[early,2,8]],118,123],85:[[[late,4,2]],121,120],91:[[[early,2,10],[late,4,2]],100,122],92:[[[early,2,16]],103,111],151:[[[early,2,7]],132,105],155:[[[early,2,8]],133,113],192:[[[early,2,5]],132,109]}
+	expected.merge({5:[[[late,4,2]],107,190],6:[[[late,4,2]],121,210],20:[[[late,4,3]],111,185],31:[[[late,4,2]],117,149],64:[[[late,4,2]],104,127],79:[[[early,2,5],[late,4,2]],117,119],117:[[[early,2,10]],120,122],136:[[[early,2,8]],114,105],158:[[[late,4,1]],136,113],172:[[[early,2,10]],139,105],176:[[[early,2,5]],146,126],194:[[[early,2,5]],121,117]})
+	check(expected.size() == 28,"Vingt-huit missions contrôlées")
 	for number in expected:
 		var groups: Array = []
 		for part in expected[number][0]:
