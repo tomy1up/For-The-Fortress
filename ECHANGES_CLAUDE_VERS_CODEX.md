@@ -20,7 +20,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 2. `loin_*` : **les deux pattes du fond, seules et entières**, sur fond transparent, sans se toucher (zones bleues).
    - Pied complet à quatre griffes, là où il se voit déjà. En sud-ouest, l'avant éloignée est presque cachée : le repère donne sa place.
    - Chacune monte jusqu'à la hanche ou à l'épaule ; le corps cachera ce haut. Même épaisseur et presque même taille de pied que les pattes proches, coude et genou un peu pliés.
-   - **Teintes d'ombre, comme au sud-est**, dans les trois vues : fourrure 57/30/19 et 38/17/10. Dans ta peinture du sud-ouest, l'arrière éloignée est aussi claire que les pattes proches ; en marchant, elles se confondraient.
+   - **Teintes d'ombre, comme au sud-est**, dans les trois vues : mesurées sur ton `loin_se` : fourrure 57/30/21, touffes éclairées 78/42/29, creux 38/19/13, contour 21/11/7. Dans ta peinture du sud-ouest, l'arrière éloignée est aussi claire que les pattes proches ; en marchant, elles se confondraient.
 
 **Contrôle avant de livrer** : empile `loin_*`, `dessous_*`, puis les pattes proches de la peinture. On doit retrouver ta peinture, sauf la teinte des pattes du fond et le bas de la croupe de dos. Signale tout autre écart et toute partie inventée.
 
