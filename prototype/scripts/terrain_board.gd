@@ -6,6 +6,7 @@ const DecorArt = preload("res://scripts/decor_art.gd")
 const SCREEN := Rect2(0,0,1280,800)
 const DETAIL := 2.0
 const BAKED := Rect2(310,100,940,582) # partie de l'écran que le plateau peut couvrir
+const MIST := Vector2(926,1330) # au double de la taille du jeu, comme les volumes
 const DEPTH := 325.0 # hauteur des parois, en pixels du jeu ; la brume les efface avant
 
 const SHADER := """shader_type canvas_item;
@@ -15,6 +16,7 @@ uniform sampler2D wall_art : repeat_enable, filter_linear_mipmap;
 uniform vec3 top_gain; uniform vec3 top_offset; uniform vec3 top_stone;
 uniform vec3 wall_gain; uniform vec3 wall_offset;
 uniform vec4 niche; // milieu et demi-axes de l'ombre derrière la sculpture
+uniform vec2 mist; // hauteurs où la brume commence et finit
 uniform vec2 niche_span; // paroi de la sculpture, de gauche à droite
 varying vec4 kind; varying vec2 place;
 void vertex() { kind = COLOR; place = VERTEX; }
@@ -34,12 +36,17 @@ void fragment() {
 			vec2 off = (place-niche.xy)/niche.zw;
 			light *= (1.0-0.42*smoothstep(0.0,1.0,(1.0-dot(off,off))*2.0))*(depth > 32.0 && depth < 40.0 ? 0.49 : depth >= 40.0 && depth <= 44.0 ? 1.38 : 1.0);
 		}
-		float veil = (1.0-smoothstep(926.0,1330.0,place.y))*(1.0-smoothstep(270.0,625.0,depth));
+		float veil = (1.0-smoothstep(mist.x,mist.y,place.y))*(1.0-smoothstep(270.0,625.0,depth));
 		COLOR = vec4((texture(wall_art,UV/660.0).rgb*light*wall_gain+wall_offset)*veil,veil);
 	}
 }"""
 
+var detail: float = DETAIL # pixels peints par pixel du jeu : moins dans une miniature, qui réduit le plateau
+var mist_end: float = MIST.y # une miniature finit plus haut, au bas de son cadre
+var with_backdrop: bool = true
 var shown: Dictionary = {} # terrain affiché (`DecorArt.terrain`), vide sans plateau peint
+var _painted: Array = [] # carte, finesse et brume du plateau peint
+var _shader: Shader
 var _studio: SubViewport
 var _easel: Node2D
 var _sheet: Node2D
@@ -53,7 +60,9 @@ func _init() -> void:
 ## Prépare le plateau de la carte ; faux quand son biome n'a pas de terrain peint. Ne refait rien tant que la carte ne change pas.
 func display(map_id: String, decoration: String, played_faction: int) -> bool:
 	var terrain: Dictionary = DecorArt.terrain(map_id,decoration,played_faction)
-	if str(terrain.get("key","")) != str(shown.get("key","")):
+	var wanted: Array = [str(terrain.get("key","")),detail,mist_end]
+	if wanted != _painted:
+		_painted = wanted
 		shown = terrain
 		visible = not terrain.is_empty()
 		if visible: _paint(terrain)
@@ -61,18 +70,22 @@ func display(map_id: String, decoration: String, played_faction: int) -> bool:
 	return not terrain.is_empty()
 
 func _draw() -> void:
-	if not shown.is_empty(): draw_texture_rect(shown.backdrop,SCREEN,false)
+	if with_backdrop and not shown.is_empty(): draw_texture_rect(shown.backdrop,SCREEN,false)
 
 func _paint(terrain: Dictionary) -> void:
 	if _studio == null: _open_studio()
+	_studio.size = Vector2i((BAKED.size*detail).ceil())
+	_easel.position = -BAKED.position*detail
+	_easel.scale = Vector2.ONE*detail/DETAIL # les volumes sont au double de la taille du jeu
+	_sheet.queue_redraw()
 	var material := ShaderMaterial.new()
-	material.shader = Shader.new()
-	material.shader.code = SHADER
+	material.shader = _shader
 	material.set_shader_parameter("top_art",terrain.top)
 	material.set_shader_parameter("wall_art",terrain.wall)
 	for name in ["top_gain","top_offset","top_stone","wall_gain","wall_offset"]: material.set_shader_parameter(name,terrain[name])
 	var meshes: Dictionary = meshes_for(terrain.cells,terrain.get("niche_cells",[]))
 	material.set_shader_parameter("niche",terrain.get("niche",Vector4(0,0,1,1)))
+	material.set_shader_parameter("mist",Vector2(MIST.x,mist_end))
 	material.set_shader_parameter("niche_span",meshes.niche_span)
 	for layer in _layers: layer.queue_free()
 	_layers.clear()
@@ -86,12 +99,12 @@ func _paint(terrain: Dictionary) -> void:
 	_studio.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _open_studio() -> void:
+	_shader = Shader.new()
+	_shader.code = SHADER
 	_studio = SubViewport.new()
-	_studio.size = Vector2i(BAKED.size*DETAIL)
 	_studio.transparent_bg = true
 	_studio.disable_3d = true
 	_easel = Node2D.new()
-	_easel.position = -BAKED.position*DETAIL
 	_studio.add_child(_easel)
 	add_child(_studio)
 	_sheet = Node2D.new()
