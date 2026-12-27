@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-28 — Loup de meute, dos et levés avant (ouvert)
+
+Dans design/unites_3d/enemy.neutral.wolf, reprendre les cinq PNG nord-est de 32bea29e et nord-ouest de eda1e02f (1536 × 1152), puis pliee_se de 5fb398ae et pliee_sw de a5afe2c0 (1536 × 1024 comme les faces). Les faces existantes sont intactes. Ordre de composition des dos du fond vers le premier plan : loin, dessous, queue, pres. En mouvement, la cuisse proche doit passer devant la patte avant.
+
+Tracé vectoriel indépendant sur les gabarits. Cuisses redessinées avec les faces pour référence, sans reprise pixel à pixel. Largeurs hors tout 199 px à y=622 en NE et 201 px à y=605 en NW, contour compris, cible environ 190 px. Recouvrement des silhouettes par intersection sur union des pixels opaques à 50 % : 97,4 % et 97,6 %. Écarts sur les mèches, les oreilles et les creux des jarrets. Parties interprétées : hauts des membres cachés, base de la queue, croupe grise et flanc derrière les pattes, pelage, creux des coudes et pieds levés. Contrôle statique des quatre peintures à même échelle, 50 repères couverts, aucun trou interne et hauts des pattes éloignées masqués. Vérifier en mouvement les raccords aux épaules, les jarrets et le passage tendu/plié. Aucune animation intégrée ici.
+
 ### 2026-12-28 — Marais, seconde proposition pour les missions 41 à 60 (ouvert)
 
 Le porteur demande une identité différente à chaque plateau. Gué et Ardoises acceptés visuellement. Pour les Marais, cette proposition remplace 7ae995f6. Ajouter terrains.marsh et terrains.slate à terrains.ford de feature/decors-biomes, conserver marsh.overlays à la racine. Reprendre les vingt bassins modifiés, cases.json, matières, cour, fond et végétation. La clé sculpture porte désormais marais/ponton.png avec son nouveau calage et son ombre. Vérifier les exports, crapaud.png reste archivé et inutilisé. Prévoir des variantes de fond et de premier plan par carte avec repli sur le biome pour pouvoir varier aussi la scène du ponton.

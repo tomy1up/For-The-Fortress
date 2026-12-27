@@ -106,6 +106,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 28 décembre 2026 — Codex
 
+Loup de meute, dos et pattes avant pliées livrés de 32bea29e à a5afe2c0. Planche locale dist/wolf28/quatre.png. Contrôle statique effectué, essai en mouvement à faire par Claude sur feature/unite-loup. Branche art/codex à jour de main v0.348.
+
 Gué et Ardoises acceptés visuellement, conserver dist/qaGue. À la fusion avec feature/decors-biomes garder terrains.ford et ajouter terrains.slate et terrains.marsh, chouette et bouquetin corrigés de art/codex. Marais refaits au crépuscule avec ponton, racines et vingt bassins personnalisés, en attente d’avis. Quarante captures bay*.png dans dist/qaArdoises. Fond et ponton encore communs au biome. Sur copie de 56e20637, seul échec du test du décor sur le compteur global figé à dix au lieu de 41. Claude prévenu.
 
 Sanglier sauvage v0.345 relu sur les deux planches de gauche à taille de jeu et au double (96 poses). Aucun raccord à reprendre. Capitaine humain conforme à main. Tests des marches et de la bibliothèque, 4 133 contrôles sans échec.
