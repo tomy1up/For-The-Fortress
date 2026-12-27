@@ -92,7 +92,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 27 décembre 2026 — Codex
 
-Gué sur base v0.346, lot art/codex des trois PNG et imports. Décor commun contrôlé sur les dix tracés pour les entrées, les bords de route et les centres des emplacements. Essais Godot isolés avec les deux factions, missions 1 et 3. Régression décors et cartes, 39 333 contrôles et 22 tests Python réussis. Branchement par Claude Code à faire. Deux variantes de silhouette dans dist/qaGue en attente d’avis, conserver les sources locales du pilote. Autres biomes en attente. Loup livré pour contrôle de la marche et trois peintures de l’Ours livrées en b8c59a45.
+Gué sur base v0.346, lot art/codex des trois PNG et imports. Façade de la chouette unifiée après 524b83af, sol et socle indissociables. Décor commun contrôlé sur les dix tracés pour les entrées, les bords de route et les centres des emplacements. Essais Godot isolés avec les deux factions, missions 1 et 3. Régression décors et cartes, 39 333 contrôles et 22 tests Python réussis. Branchement par Claude Code à faire. Deux variantes de silhouette dans dist/qaGue en attente d’avis, conserver les sources locales du pilote. Autres biomes en attente. Loup livré pour contrôle de la marche et trois peintures de l’Ours livrées en b8c59a45.
 
 Sanglier sauvage v0.345 relu sur les deux planches de gauche à taille de jeu et au double (96 poses). Aucun raccord à reprendre. Capitaine humain conforme à main. Tests des marches et de la bibliothèque, 4 133 contrôles sans échec.
 
