@@ -154,6 +154,83 @@
      54
     ]
    }
+  },
+  "ford": {
+   "backdrop": "gue/fond_gue.png",
+   "top": "gue/dalles_gue.png",
+   "wall": "gue/paroi_gue.png",
+   "cells": "gue/cases_gue.json",
+   "colors": {
+    "top_gain": [
+     0.48,
+     0.5,
+     0.57
+    ],
+    "top_offset": [
+     22,
+     41,
+     43
+    ],
+    "top_stone": [
+     9,
+     -5,
+     13
+    ],
+    "wall_gain": [
+     0.78,
+     0.89,
+     0.94
+    ],
+    "wall_offset": [
+     0,
+     7,
+     15
+    ]
+   },
+   "sculpture": {
+    "file": "gue/chouette_gue.png",
+    "at": [
+     748,
+     828
+    ],
+    "cells": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "shadow": [
+     858,
+     983,
+     132,
+     170
+    ]
+   },
+   "yard": {
+    "file": "gue/cour_gue.png",
+    "rect": [
+     -12,
+     -5,
+     123,
+     54
+    ]
+   }
   }
  },
  "citadel": {
