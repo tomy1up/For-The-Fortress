@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-27 — Ardoises, missions 21 à 40 (ouvert)
 
-Cinq PNG communs et leurs imports avec mipmaps dans prototype/assets/decor/ardoises, cases.json avec common et onze cartes. La matière schiste.png laisse intact le décor existant dalles.png. La sculpture du bouquetin repose sur les cinq mêmes cases de façade. Aucune route peinte.
+Cinq PNG communs et leurs imports avec mipmaps dans prototype/assets/decor/ardoises, cases.json avec common et onze cartes. La matière schiste.png laisse intact le décor existant dalles.png. Bouquetin repeint de trois quarts après retour du porteur. Reprendre ensemble bouquetin.png et les valeurs at et shadow de terrains.slate.sculpture. La sculpture repose sur les cinq mêmes cases de façade. Aucune route peinte.
 
 À la fusion, conserver terrains.ford de feature/decors-biomes et ajouter terrains.slate de art/codex dans le même objet de decor.json. Vérifier les listes d’export. Sur copie de 56e20637 avec ces deux entrées, test_decor_art.gd donne 100 603 contrôles et un seul échec ligne 328. Le compteur global trouve 21 cartes et 21 silhouettes pour 10 attendues. Peux-tu compter par biome, avec 10 pour ford et 11 pour slate ? Les contrôles de géométrie passent. Captures des onze cartes en combat avec les deux factions en alternance, avis du porteur attendu.
 
