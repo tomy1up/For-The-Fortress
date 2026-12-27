@@ -53,19 +53,18 @@ static func texture(file: String) -> Texture2D:
 	if not _textures.has(path): _textures[path] = _read(path)
 	return _textures[path]
 
-## Terrain peint d'un biome (décision du porteur du 27 décembre 2026, voir design/Decors_biomes.md), décrit dans `terrains` de decor.json : `backdrop` est le fond
-## de l'écran, `base` le volume qui descend sous le plateau, `ground` le sol. Les trois images couvrent l'écran de jeu entier (TERRAIN_AREA) : elles se superposent
-## sans réglage. Chaque image présente remplace le dessin calculé correspondant ; un biome sans terrain garde son affichage actuel.
-## `maps` donne à une carte sa propre silhouette : un socle ET un sol, faits l'un pour l'autre. S'il manque l'un des deux, la carte garde le décor commun.
-## Un seul terrain reste en mémoire : ces images sont grandes et une partie n'en montre qu'un.
-const TERRAIN_AREA := Rect2(0,0,1280,800)
-static var _terrain: Dictionary = {} # couche -> Texture2D
+## Terrain peint d'un biome (décision du porteur du 27 décembre 2026, voir design/Decors_biomes.md), décrit dans `terrains` de decor.json : un fond, la peinture
+## des dalles, celle des parois, leurs teintes, une sculpture facultative et la liste des cases de chaque carte. `terrain_board.gd` en assemble le plateau : chaque
+## mission a sa silhouette sans image propre. Une carte absente de la liste prend la silhouette `common` ; un biome incomplet garde son affichage calculé.
+## Un seul terrain reste en mémoire : une partie n'en montre qu'un.
+static var _terrain: Dictionary = {}
 static var _terrain_key: String = ""
 
 ## Biome du terrain : les cartes du Gué et des Ardoises se reconnaissent à leur identifiant, leur champ `decoration` ne les désigne pas toutes.
 static func terrain_biome(map_id: String, decoration: String) -> String:
 	return "ford" if ford_map(map_id) else "slate" if SLATE_MAPS.has(map_id) else decoration
 
+## {"key", "backdrop", "top", "wall", "cells" (case -> décalage vers le bas du dessus, en pixels du dessin double), teintes, "sculpture"…, "yard"…} ou {}.
 static func terrain(map_id: String, decoration: String, played_faction: int) -> Dictionary:
 	var biome: String = terrain_biome(map_id,decoration)
 	var entry: Dictionary = data().get("terrains",{}).get(biome,{})
@@ -74,16 +73,44 @@ static func terrain(map_id: String, decoration: String, played_faction: int) -> 
 	var key: String = "%s/%s/%d" % [biome,map_id,played_faction if biome == "citadel" else 0]
 	if key == _terrain_key: return _terrain
 	_terrain_key = key
-	_terrain = _layers(entry,["backdrop","base","ground"])
-	var own: Dictionary = _layers(entry.get("maps",{}).get(map_id,{}),["base","ground"])
-	if own.size() == 2: _terrain.merge(own,true)
+	_terrain = _terrain_from(entry,map_id)
+	if not _terrain.is_empty(): _terrain.key = key
 	return _terrain
 
-static func _layers(entry: Dictionary, names: Array) -> Dictionary:
+static func _terrain_from(entry: Dictionary, map_id: String) -> Dictionary:
+	var result: Dictionary = {"cells":terrain_cells(str(entry.get("cells","")),map_id)}
+	if result.cells.is_empty(): return {}
+	for layer in ["backdrop","top","wall"]:
+		result[layer] = _read(ROOT+str(entry[layer])) if entry.has(layer) else null
+		if result[layer] == null: return {}
+	for tint in entry.colors: # gains tels quels, décalages en niveaux de 0 à 255
+		var value: Array = entry.colors[tint]
+		result[tint] = Vector3(value[0],value[1],value[2])/(1.0 if str(tint).ends_with("gain") else 255.0)
+	if entry.has("sculpture"):
+		var piece: Dictionary = entry.sculpture
+		var image: Texture2D = _read(ROOT+str(piece.file))
+		if image != null and piece.cells.all(func(cell: Array) -> bool: return result.cells.has(Vector2i(int(cell[0]),int(cell[1])))):
+			result.sculpture = image
+			result.sculpture_at = Vector2(piece.at[0],piece.at[1])
+			result.niche_cells = piece.cells.map(func(cell: Array) -> Vector2i: return Vector2i(int(cell[0]),int(cell[1])))
+			result.niche = Vector4(piece.shadow[0],piece.shadow[1],piece.shadow[2],piece.shadow[3])
+	if entry.has("yard"):
+		var paving: Texture2D = _read(ROOT+str(entry.yard.file))
+		var area: Array = entry.yard.rect
+		if paving != null: result.merge({"yard":paving,"yard_rect":Rect2(area[0],area[1],area[2],area[3])})
+	return result
+
+## Cases du plateau d'une carte. Le fichier garde le format de Codex : `origin`, puis une ligne par v et une colonne par u ; -1 laisse du vide, 0 porte le terrain
+## à hauteur de route, une valeur positive abaisse le dessus du bloc.
+static func terrain_cells(file: String, map_id: String) -> Dictionary:
 	var result: Dictionary = {}
-	for layer in names:
-		var image: Texture2D = _read(ROOT+str(entry[layer])) if entry.has(layer) else null
-		if image != null: result[layer] = image
+	if file == "" or not FileAccess.file_exists(ROOT+file): return result
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ROOT+file))
+	if not parsed is Dictionary: return result
+	var rows: Array = parsed.maps.get(map_id,parsed.maps.get("common",[]))
+	for v in range(rows.size()):
+		for u in range(rows[v].size()):
+			if float(rows[v][u]) >= 0.0: result[Vector2i(u+int(parsed.origin[0]),v+int(parsed.origin[1]))] = float(rows[v][u])
 	return result
 
 ## Calque posé sur le sol, avant la chaussée : {"texture", "position"} ou {}.
@@ -131,7 +158,8 @@ static func slate_prop(map_id: String, kind: String, order: int) -> Dictionary:
 ## réduites à 0,91, 0,955 ou 1 selon leur ordre modulo 3 et tournées en miroir si l'ordre modulo 5 est inférieur à 2. Sur la carte d'ouverture
 ## (`valley_ford`, missions 1 et 11), la rivière dessinée passe sous la chaussée et le pont au-dessus, avant les unités.
 const FORD_ASSETS := {"pin_du_gue":["gue/pin_du_gue.png",Rect2(-16,-46,32,60)], "pin_du_bois":["gue/pin_du_bois.png",Rect2(-16,-46,32,60)], "rocher_moussu":["gue/rocher_moussu.png",Rect2(-13,-14,26,23)], "buisson_fleuri":["gue/buisson_fleuri.png",Rect2(-13,-14,26,23)], "fougeres":["gue/fougeres.png",Rect2(-13,-14,26,23)]}
-const FORD_OVERLAYS := {"riviere_du_gue":["gue/riviere_du_gue.png",Rect2(540,245,318,166)], "pont_du_gue":["gue/pont_du_gue.png",Rect2(605,327,80,56)]}
+const FORD_OVERLAYS := {"riviere_du_gue":["gue/riviere_du_gue.png",Rect2(540,245,318,166)], "pont_du_gue":["gue/pont_du_gue.png",Rect2(605,327,80,56)],
+	"cascade_gue":["gue/cascade_gue.png",Rect2(547,389,36,140)]}
 
 static func ford_map(map_id: String) -> bool:
 	return map_id == "valley_ford" or map_id.begins_with("ford_")
