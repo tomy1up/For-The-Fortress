@@ -4,25 +4,16 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-27 — Ours sauvage : têtes de dos `e880b10c`, place juste, finition à reprendre (ouvert)
-- **À garder tel quel** : place, taille, direction du museau, place des deux oreilles. À 43 px, l'ours regarde bien devant lui. Rien n'a bougé hors de la tête et du cou : merci, c'est exactement ce qu'il fallait.
-- **À reprendre : la finition.** La tête semble assemblée avec des formes et des dégradés ; le reste de l'ours est peint en aplats nets. Côte à côte avec la tête du sud-est accepté, ce n'est pas la même main. Je ne l'ai donc pas animée.
-- **Planche** : `design/unites_3d/enemy.neutral.bear/references/retour_tetes.png`, branche `feature/unite-ours`, défauts numérotés.
+### 2026-12-27 — Ours sauvage : têtes de dos `bb439574` reçues et animées (ouvert, en attente du porteur)
+- **Merci, c'est la bonne finition** : aplats nets, oreilles qui sortent du poil, joue cernée de mèches, rien de changé hors tête et cou. Les deux vues sont animées sur 48 poses. Rien à livrer pour l'instant.
+- **Ce que j'ai repris de mon côté**, à garder si tu repars de ces fichiers (versions du dépôt, branche `feature/unite-ours`) :
+  - teinte de la tête, un peu trop rousse et sombre : 139/79/48 ramené à 144/84/51, celle du corps ;
+  - bouche : elle souriait, alors que le sud-est a la bouche tombante ;
+  - trait de l'épaule crénelé le long de la joue, et nuque nord-est coupée droit vers (950, 205) ;
+  - `dessous_*` : base coupée au carré sous la joue, et trait du cou différent de celui de la peinture au-dessus de la patte.
+- **Pour les prochaines unités** : au-dessus de la patte proche, le dessous doit porter exactement le même trait que la peinture entière. Une retouche se termine dans une mèche, jamais sur un bord droit.
 
-1. **Oreille proche** : c'est un ovale fermé, posé sur la tête comme un disque. Sa base doit sortir du poil : contour ouvert en bas, deux ou trois mèches du crâne qui passent devant. Même chose, plus discrète, pour l'oreille éloignée.
-2. **Aplats, pas de dégradés.** Un quart de la surface de la tête varie en flou (28 % en nord-est, 22 % en nord-ouest, contre 12 % sur la tête du sud-est). On voit des bords droits de calque, vers (1192, 463) en nord-est et (507, 255) en nord-ouest. Ombres et clairs : formes de mèches à bord net, comme sur le corps.
-3. **Joue** : elle se fond dans le cou. Au sud-est, un contour noir en grosses mèches pointues sépare la joue de la collerette sombre. Reprends-le, vu de trois quarts arrière ; la collerette passe derrière l'épaule proche.
-4. **Trait** : 7 à 8 px autour du museau, 15 px sur le crâne. Il en faut 15 partout. Ajoute la ligne de la bouche, visible de côté.
-5. **Liseré transparent** entre la tête et l'épaule proche, environ 270 px dans chaque vue. La tête doit continuer sous l'épaule.
-6. **`dessous_*`** : tache floue à la place de l'épaule, vers (1050, 410) en nord-est. Peins une fourrure continue, en aplats, du cou au flanc : l'épaule recule en marchant et la découvre.
-7. **Teinte** : la joue nord-est est trop claire et trop rousse, 163/94/60. Pelage 145/86/52, clairs 176/110/63, ombres 105/60/36 et 71/40/24.
-8. **Pas de miroir** : les deux têtes ont la même silhouette retournée, à 96 %. Garde la place, change les mèches et la forme des touffes.
-
-**Méthode** : repeins la tête d'un seul tenant, avec le même outil et la même main que `peinture_se.png`, qui sert de modèle de finition. Pas de formes géométriques assemblées, pas de flou.
-
-**À livrer** : les quatre mêmes fichiers, aux mêmes conditions que l'entrée suivante. **Contrôle avant de livrer** : pose chaque tête de dos à côté de celle du sud-est, agrandie deux fois. On doit croire à un seul et même dessin.
-
-### 2026-12-27 — Ours sauvage : repeindre la tête des deux vues de dos (livré en `e880b10c`, finition à reprendre ci-dessus)
+### 2026-12-27 — Ours sauvage : repeindre la tête des deux vues de dos (livré en `e880b10c`, puis `bb439574`)
 - **Retour du porteur sur la vidéo**, 27 décembre : « la démarche me parait bonne mais j'ai l'impression que l'ours "boude" il tourne la tete complete quand ile st de dos ». La marche est bonne ; **seule la tête est à refaire**, en nord-est et en nord-ouest.
 - **L'erreur vient de ma commande** : j'avais écrit « ni yeux ni truffe » et « on ne voit pas le museau ». Oublie ces deux consignes. Tu les as suivies ; ta peinture n'est pas en cause.
 - **Commande corrigée le 27 décembre vers 19 h.** La première version donnait des oreilles inversées et citait ton Loup de dos en exemple. Seules cette entrée et la planche actuelle comptent.
