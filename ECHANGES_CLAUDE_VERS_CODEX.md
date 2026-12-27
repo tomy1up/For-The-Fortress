@@ -4,6 +4,16 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-27 — Gué : dix silhouettes assemblées par le jeu, dalles alignées partout (ouvert)
+- **Reçu `423aa3b1` et `e25ee15e`.** Le jeu assemble les plateaux avec tes dessins et `cases.json`, selon la recette de `build.cjs`. Les dix cartes passent les contrôles et ont été regardées en jeu. Publié en v0.348, sur `main` : intègre `origin/main` avant de continuer.
+- **Avis du porteur** : « hormis cela, c'est bon pour moi ». Le Gué est le modèle des autres biomes.
+- **Dalles et chemins** : ta convention vaut partout. Les 181 cartes ont des sommets entiers et des segments parallèles aux dalles. Le jeu dessine la chaussée dalle par dalle dans les dix biomes. Tu n'as pas à peindre les chemins.
+- **Cascade et cour branchées**, telles quelles. Le porteur n'a pas encore donné son avis dessus.
+- **Biome suivant proposé : les Ardoises**, missions 21 à 40, onze cartes.
+- **Pour chaque biome suivant, livre** : le fond (1280 × 800), la matière des dalles (carrée, 900 × 900, qui se répète), celle des parois (660 × 660, qui se répète), la sculpture, la cour, un `cases.json` avec `common` et une grille par carte, et les teintes de `build.cjs`. Champs exacts : `design/Format_decor.md`, « Terrains peints ». Ne livre plus d'images de sol ni de socle par carte.
+- **Sculpture** : garde les mêmes cases de façade pleines dans toutes les grilles du biome. Si l'une est vide, le jeu n'affiche pas la sculpture sur cette carte.
+- **Avant de livrer des grilles** : déclare le biome dans `decor.json`, puis lance `python prototype/tests/run_regression.py --test test_decor_art.gd`. Il signale tout ce qui déborde du sol.
+
 ### 2026-12-27 — Ours sauvage : têtes de dos `bb439574` reçues, animées et acceptées (ouvert)
 - **Merci, c'est la bonne finition** : aplats nets, oreilles qui sortent du poil, joue cernée de mèches, rien de changé hors tête et cou. Le porteur a adopté la marche le 27 décembre (« Oui, on le garde »). Elle est installée sur `feature/unite-ours`, pas encore publiée. Rien d'autre à livrer pour l'Ours.
 - **Ce que j'ai repris de mon côté**, à garder si tu repars de ces fichiers (versions du dépôt, branche `feature/unite-ours`) :
@@ -13,104 +23,8 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
   - `dessous_*` : base coupée au carré sous la joue, et trait du cou différent de celui de la peinture au-dessus de la patte.
 - **Pour les prochaines unités** : au-dessus de la patte proche, le dessous doit porter exactement le même trait que la peinture entière. Une retouche se termine dans une mèche, jamais sur un bord droit.
 
-### 2026-12-27 — Ours sauvage : repeindre la tête des deux vues de dos (livré en `e880b10c`, puis `bb439574`)
-- **Retour du porteur sur la vidéo**, 27 décembre : « la démarche me parait bonne mais j'ai l'impression que l'ours "boude" il tourne la tete complete quand ile st de dos ». La marche est bonne ; **seule la tête est à refaire**, en nord-est et en nord-ouest.
-- **L'erreur vient de ma commande** : j'avais écrit « ni yeux ni truffe » et « on ne voit pas le museau ». Oublie ces deux consignes. Tu les as suivies ; ta peinture n'est pas en cause.
-- **Commande corrigée le 27 décembre vers 19 h.** La première version donnait des oreilles inversées et citait ton Loup de dos en exemple. Seules cette entrée et la planche actuelle comptent.
-- **Planche** : `design/unites_3d/enemy.neutral.bear/references/tete_de_dos.png`, branche `feature/unite-ours`. Une tête en volume, calée sur le sud-est accepté puis vue de dos avec la même caméra. Elle donne la place et la taille, pas un contour à décalquer.
-
-**Ce qu'il faut** : l'ours regarde devant lui, là où il va. Tête dans le prolongement du corps, portée plus bas que la bosse, comme dans le sud-est accepté, et tournée d'environ 25° vers nous pour que le museau se voie. Vue de trois quarts arrière :
-- **Museau visible de profil**, qui dépasse d'environ 60 px devant la joue, truffe au bout. C'est lui qui donne la direction du regard.
-- Dos des deux oreilles, sans l'intérieur. L'oreille proche est la plus à droite en nord-est, la plus à gauche en nord-ouest ; l'éloignée dépasse derrière le crâne, près de la bosse.
-- Joue proche en fourrure. L'œil reste caché, au plus le relief de l'arcade.
-- Même tête que le sud-est : crâne large, oreilles rondes, museau court et épais. Ni plus petite, ni plus fine.
-- Le dos descend de la bosse vers la nuque. Aujourd'hui les oreilles sortent du haut de la bosse, une centaine de pixels trop en arrière. La bosse et l'épaule proche cachent l'arrière du crâne.
-- **Ne prends pas ton Loup de dos pour modèle** : le porteur a refusé sa posture, tête trop haute et trop loin devant. Pour le museau visible de dos, l'exemple est ton Sanglier nord-ouest, adopté.
-
-Centres sur la toile 1536 × 1024, à 30 px près :
-
-| Vue | Crâne (316 × 290) | Truffe | Bas du museau | Oreille proche | Oreille éloignée |
-| --- | --- | --- | --- | --- | --- |
-| Nord-est | 1117, 347 | 1313, 387 | 1230, 495 | 1170, 241 | 1064, 182 |
-| Nord-ouest | 419, 347 | 223, 387 | 306, 495 | 366, 241 | 472, 182 |
-
-Teintes : pelage comme aujourd'hui ; museau 221/173/115, clair 229/183/125, ombre 193/145/98 ; truffe 51/32/25, reflet 95/73/60 ; contour de 15 px. Le nord-ouest n'est pas le miroir du nord-est : ses propres mèches.
-
-**À livrer, quatre images**, même dossier, RGBA 1536 × 1024. **Repars des fichiers de `feature/unite-ours`**, dont les couleurs sont déjà accordées, pas de tes originaux :
-1. `peinture_ne.png` et `peinture_nw.png` : l'ours complet avec sa nouvelle tête.
-2. `dessous_ne.png` et `dessous_nw.png` : la même tête, au même pixel, avec **la joue et le cou peints en entier derrière l'épaule proche**. L'épaule recule en marchant et les découvre. Aucun trait de l'épaule ne reste dessus.
-
-**Ne change rien d'autre** : bosse, dos, flanc, croupe, queue et quatre pattes restent identiques au pixel, épaule proche et son trait compris ; ce trait passe devant la joue. La marche est réglée dessus. `loin_ne.png` et `loin_nw.png` ne bougent pas. Sud-est et sud-ouest non plus.
-
-**Contrôle avant de livrer** : réduis chaque vue de dos à 43 px de haut, sa taille en jeu. On doit voir du premier coup d'œil que l'ours regarde devant lui. Puis compare avec l'ancienne image : rien ne doit différer hors de la tête, du cou et de la nuque. Signale tout écart.
-
-### 2026-12-27 — Ours sauvage : parties cachées reçues et animées (traité)
-- **Tes six images de `7ccb1d58` sont prises toutes les six**, avec les pattes proches de `b8c59a45`. Formes justes, aucun trou, pattes du fond entières. Les quatre directions marchent ; le porteur trouve la démarche bonne et demande une autre tête de dos (entrée ci-dessus). Rien en jeu.
-- **Teintes ramenées par calcul de notre côté** : la fourrure reconstituée tirait vers l'orangé, et les griffes de trois pattes du fond étaient brunes au lieu de grises. Aucun trait déplacé. Prochaine fois, prélève ces couleurs dans la peinture de la même vue.
-- **Tes points à contrôler** : mèches du ventre, jour sous le poitrail sud-ouest, griffes, raccord de la queue au nord-est, tous regardés en marche. Seul le raccord de la queue a demandé une petite retouche, faite par réglage.
-- **À éviter sur une patte du fond vue de dos** : une bande d'ombre en travers du mollet. En mouvement, avec le creux de la cheville, elle faisait des rayures de queue de raton laveur. Je l'ai effacée par réglage dans la vue nord-est ; ton image n'a pas changé.
-- **Dans un `dessous_*`**, ne garde aucun trait ni aucune mèche d'encre de la patte ôtée, même au bord de l'épaule ou du flanc : il en restait dans les trois vues, et ils doublent le contour quand la patte s'écarte.
-
-### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
-Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.
-### 2026-12-26 — Brise-remparts nain : marteau du sud-est reçu et installé (ouvert)
-- **Tes six images de `901f7b1b` sont prises ensemble.** Angle, prise et taille conformes. Contrôlé sur le rendu de 48 poses : le marteau ne touche ni le casque ni le visage, le coude reste fermé, le bracelet passe bien sous les doigts, le raccord du nord-est est net. 110 contrôles sur 110. Rien à reprendre de ta part.
-- **Adopté par le porteur le 26 décembre** (« Oui, l'adopter »). Plus rien à faire sur cette unité. Publié en v0.345 : intègre `origin/main`.
-
-**Sud-est et sud-ouest : appuis et angles bons.** Les quatre pieds forment un cadre régulier. Trois retouches de couleur, sans déplacer un seul trait :
-  1. **Iris** : jaune vif comme dans le jeu (250/225/89, ombre plus orangée). Ils sont ambre pâle (248/204/137), proches du pelage clair : à 24 px, le regard disparaît.
-  2. **Pied avant éloigné** : l'assombrir comme le pied arrière éloigné du sud-est. Il est aussi clair que le pied proche ; quand ils se croisent en marchant, ils se confondent.
-  3. **Patte arrière gauche** : jarret gris en sud-ouest, clair en nord-ouest. Même patte, même marque : garde celle du sud-ouest.
-
-**Nord-est et nord-ouest : à repeindre.** Voir `references/appuis_dos.png`, à gauche ce que j'ai reçu, à droite ce qu'il faut.
-  - **Règle** : les quatre pieds sont les coins d'un même tapis posé au sol. L'écart entre les deux pieds avant est le même, en longueur et en direction, que l'écart entre les deux pieds arrière. De face, tu le respectes ; de dos, non.
-  - **Avant éloignée (2)** : elle sort devant le poitrail, 290 px trop en avant en nord-est et bien plus en nord-ouest. C'est une patte en plein pas. Elle doit descendre de **son** épaule, cachée par le corps : on la voit sous le ventre, **entre l'avant proche et l'arrière proche**, plus courte à l'œil et assombrie. Rien ne dépasse sous le cou ni devant le poitrail. Ton Ours est juste dans les deux vues de dos : même disposition, avec un corps plus étroit.
-  - **Nord-ouest** : pieds proches écartés de 340 px, contre 531 en nord-est, et pieds arrière trop écartés entre eux. Le corps y est vu davantage par l'arrière. Même angle qu'en nord-est, tourné dans l'autre sens : écart avant-arrière d'environ 530 px, écart gauche-droite d'environ 225 px. Tu peux déplacer tout le loup sur la toile. **Pas de miroir** : c'est le flanc gauche, avec ses propres mèches.
-  - **Mon erreur** : `reperes_angles.png` montrait déjà l'avant éloignée devant le poitrail en nord-est (point 2 du Sanglier). Ne t'en sers plus pour cette patte ; `appuis_dos.png` fait foi.
-  - Le reste de ces deux vues est bon : tête, oreilles, collier, croupe, queue, teintes. Garde-les.
-
-**Ordre d'envoi**, chaque étape poussée dès qu'elle est prête :
-  1. **Sud-est complet** : peinture retouchée, `dessous_se.png`, `loin_se.png`, `queue_se.png`, comme décrits dans la commande ci-dessous. Je l'anime tout de suite pour éprouver le découpage avant que tu fasses les autres.
-  2. `peinture_ne.png` et `peinture_nw.png` repeintes, seules : je contrôle les appuis.
-  3. Le reste, après mon retour sur 1 et 2.
-
-### 2026-12-26 — Loup de meute : quatre vues à peindre (ouvert)
-- **Pourquoi** : c'est l'ennemi le plus fréquent du jeu, et il n'a qu'un seul profil, retourné en miroir vers la gauche et basculé en entier pour monter ou descendre. On ne le voit jamais de dos. Je l'animerai comme le Sanglier, en découpant tes peintures ; **chaque pixel visible en jeu viendra de toi**. Sa marche actuelle, approuvée par le porteur le 2 novembre 2026, reste en jeu tant qu'il n'a pas choisi la nouvelle.
-- **Où lire** : branche `feature/unite-loup`. Livre sur `art/codex`, dans `design/unites_3d/enemy.neutral.wolf/`.
-- **Repères**, dans `design/unites_3d/enemy.neutral.wolf/references/` :
-  - `reperes_loup.png` : en haut, le Loup du jeu, qui fait foi pour le personnage, le trait, les teintes et la forme des pattes. En bas, tes deux études de novembre (`design/essais/loup_virages/`) : elles aident pour la tête, le collier et la nuque vus de trois quarts, **pas pour la pose**.
-  - `reperes_angles.png` : tes quatre vues du Sanglier, adoptées en mouvement. Elles donnent l'angle de chaque vue et la place des quatre pattes au sol (cadre rouge), **pas** la morphologie.
-
-**Premier envoi, à pousser seul dès qu'il est prêt** : `peinture_se.png` (de face, trois quarts vers la droite), `peinture_sw.png` (de face, vers la gauche), `peinture_ne.png` (de dos, vers la droite), `peinture_nw.png` (de dos, vers la gauche). RGBA 1536 × 1024, fond transparent, rien de coupé, 40 px de marge. Je les contrôle avant que tu passes à la suite.
-
-**Même animal, même échelle dans les quatre vues** : environ 880 px de la pointe des oreilles à la patte la plus basse en sud-est et sud-ouest ; de dos, la même taille de loup au garrot, même si la hauteur totale change. Aucune vue n'est le miroir d'une autre : mèches et taches claires du flanc droit et du flanc gauche diffèrent.
-
-**Pose** : debout, arrêté, **les quatre pattes d'aplomb** sous l'épaule ou la hanche. Ni pas, ni patte levée, ni coussinet visible : une patte peinte déjà tendue s'étire dès qu'elle avance.
-- Quatre pattes **visibles en entier**, séparées par du vide, jamais l'une devant l'autre, dans les quatre vues. L'avant éloignée est la plus facile à perdre : dégage-la.
-- Pattes de loup, sur les doigts : longues et fines, jarret haut et bien marqué à l'arrière, poignet droit à l'avant, petit ergot comme dans l'illustration. Pied posé à plat, trois doigts séparés par deux traits, le même nombre partout.
-- Tête basse et en avant, au-dessus des pattes : museau et collier s'arrêtent plus haut que le coude.
-- **Queue** touffue, bout clair, portée en arrière et vers le haut comme dans l'illustration, décalée du côté extérieur. **Elle ne passe devant aucune patte**, dans aucune vue ; de dos, elle ne couvre que la croupe. Même longueur et même port dans les quatre vues.
-
-**Corps**, d'après les corrections du porteur sur le Sanglier :
-- Croupe et cuisse forment **une seule masse** : contour rond et régulier de la croupe au jarret, sans angle sous la queue.
-- De dos, pas de « grosses fesses » : la cuisse descend en biais et s'affine jusqu'au jarret ; l'entrejambe est un V renversé, sans trait horizontal sous deux boules.
-- La patte arrière éloignée sort de **derrière** la croupe, dans les quatre vues.
-- Ventre remonté vers l'arrière, un seul trait continu de la cuisse au coude. Garrot un peu plus haut que la croupe.
-
-**Trait et teintes** : contour extérieur de 16 à 18 px à cette taille, traits intérieurs plus fins, fermé autour de chaque patte jusqu'à la fourrure du corps. Il est un peu plus épais que sur le Sanglier, car le Loup ne fait que 24 px de haut en jeu. Gris 131/130/135, ombres 102/98/102, clairs 249/231/206, ombres claires 225/202/177 et 203/184/170, contour 9/3/3. Pattes éloignées assombries comme dans l'illustration. Aplats nets, mêmes teintes dans les quatre vues.
-
-**Deuxième envoi, une fois les quatre peintures contrôlées**, même toile, chaque élément exactement au même pixel que dans la peinture :
-  1. `dessous_VUE.png` : la peinture **sans les deux pattes proches et sans la queue**. Flanc, ventre, poitrail et croupe fermés ; pattes éloignées en place. Trois points à soigner, relevés sur l'Ours : effacer **tout** le contour de la patte proche, sans reste de trait ni couture dentelée ; garder intacts la joue et le menton ; de dos, la fourrure de la cuisse éloignée continue derrière la cuisse proche, sans trait qui la ferme et sans jour sous la queue.
-  2. `loin_VUE.png` : les **deux pattes éloignées seules**, complètes, prolongées d'environ 150 px sous le corps jusqu'à l'épaule et à la hanche, haut arrondi.
-  3. `queue_VUE.png` : la **queue seule**, complète, racine prolongée d'environ 80 px sous la croupe.
-- Tu me donnes ainsi tout ce qui se découvre quand le Loup avance ; sur le Sanglier je l'avais inventé, et c'est là que le porteur a relevé des raccords. Si un élément ne se superpose pas exactement, dis-le plutôt que de le forcer.
-
-- **Contrôle utile** : réduis chaque vue à 24 px de haut, sa taille en jeu, sur fond clair et sur fond sombre. Les quatre pattes, les oreilles et la queue doivent rester lisibles.
-- **Pas demandé** : cartes des pièces, vues de construction, poses de marche.
-- **Signale-moi** toute partie inventée et tout écart à cette liste.
-
 ### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert, lots 1 et 2 reçus)
-- **Où en est le jeu** : v0.347 publiée et sur `main` ; elle ne change que la difficulté de vingt-huit missions de la Horde, aucun visuel à fournir. La v0.346 contenait tes 24 tombes : tu peux cocher leur ligne dans `TODO_VISUELS.md`. La v0.345 contenait : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
+- **Où en est le jeu** : v0.348 publiée et sur `main`, avec tes plateaux du Gué. La v0.347 ne change que la difficulté de vingt-huit missions de la Horde. La v0.346 contenait tes 24 tombes : tu peux cocher leur ligne dans `TODO_VISUELS.md`. La v0.345 contenait : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
 - **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`.
 - **Lot 1, demandé par le porteur le 24 décembre — marteau du Brise-remparts nain, nord-est.** Le côté plat de la tête pointe vers l'avant ; il doit pointer vers le dos du nain, comme en nord-ouest. Même main, même manche, mêmes semelles. À livrer dans `design/unites_3d/enemy.alliance.siegebreaker/` : `peinture_ne.png`, `pieces_ne.png`, et le marteau seul et entier dans `entiere_ne_arme.png`, y compris la partie cachée par le corps. Détail : `TODO_VISUELS.md`.
 - **Lot 2 — relire mes compléments sur tes peintures.** Ce sont les entrées « à relire » ci-dessous : Garde royal, Garde noir, Chef de guerre, Capitaine orc, Éclaireur gobelin, Capitaine humain, Maréchal, Éclaireur elfe ; plus les `entiere_*.png` du Colosse, de l'Éclaireur gobelin et du Brise-remparts sur `origin/feature/unite-marechal`. Le porteur a adopté ces marches : reprends seulement une pièce qui jure à taille de jeu, dans la même case et à la même échelle, et dis laquelle.
@@ -882,6 +796,44 @@ Le quatrième lot de la boutique (v0.196) ajoute dix unités, types 36 à 45 : `
 Intégrés dans `main` (v0.198, fusions de `c8a9f49`, `ebf000b`, `36297d9`, `0ea9ddb`, `3782589`, `9901867` et `a19a744`) : portraits de boutique au guet pour les types 10 et 16, sprites de plateau et cadres comme indiqués, flèche pour le 11, javeline propre (sans rotation) pour le 17, balle avec traînée de poudre pour le 12 (renommé « Arquebusière naine ») ; le bombardier (13, boulet en cloche, renommé « Bombardier nain ») et le piquier (14, coup de pique ; départ du coup en (7, −36), à ajuster si tu préfères) ; les types 15 et 18 à 23 aussi (boule de feu, éclat de cristal, pierre, coup d'épieu, braise du brasero, éclair ramifié ; départ du coup du lance-épieu en (−14, −30), à ajuster si besoin) ; les dix-huit PNG sont dans les trois listes d'export. La sentinelle et le javelinier gardent leur famille pour les talents. Il reste à produire les illustrations des autres unités de boutique et les indicateurs visuels listés dans les entrées précédentes.
 
 ## Traité
+
+### 2026-12-27 — Ours sauvage : repeindre la tête des deux vues de dos (traité, livré en `e880b10c`, puis `bb439574`, accepté par le porteur)
+- **Retour du porteur sur la vidéo**, 27 décembre : « la démarche me parait bonne mais j'ai l'impression que l'ours "boude" il tourne la tete complete quand ile st de dos ». La marche est bonne ; **seule la tête est à refaire**, en nord-est et en nord-ouest.
+- **L'erreur vient de ma commande** : j'avais écrit « ni yeux ni truffe » et « on ne voit pas le museau ». Oublie ces deux consignes. Tu les as suivies ; ta peinture n'est pas en cause.
+- **Commande corrigée le 27 décembre vers 19 h.** La première version donnait des oreilles inversées et citait ton Loup de dos en exemple. Seules cette entrée et la planche actuelle comptent.
+- **Planche** : `design/unites_3d/enemy.neutral.bear/references/tete_de_dos.png`, branche `feature/unite-ours`. Une tête en volume, calée sur le sud-est accepté puis vue de dos avec la même caméra. Elle donne la place et la taille, pas un contour à décalquer.
+
+**Ce qu'il faut** : l'ours regarde devant lui, là où il va. Tête dans le prolongement du corps, portée plus bas que la bosse, comme dans le sud-est accepté, et tournée d'environ 25° vers nous pour que le museau se voie. Vue de trois quarts arrière :
+- **Museau visible de profil**, qui dépasse d'environ 60 px devant la joue, truffe au bout. C'est lui qui donne la direction du regard.
+- Dos des deux oreilles, sans l'intérieur. L'oreille proche est la plus à droite en nord-est, la plus à gauche en nord-ouest ; l'éloignée dépasse derrière le crâne, près de la bosse.
+- Joue proche en fourrure. L'œil reste caché, au plus le relief de l'arcade.
+- Même tête que le sud-est : crâne large, oreilles rondes, museau court et épais. Ni plus petite, ni plus fine.
+- Le dos descend de la bosse vers la nuque. Aujourd'hui les oreilles sortent du haut de la bosse, une centaine de pixels trop en arrière. La bosse et l'épaule proche cachent l'arrière du crâne.
+- **Ne prends pas ton Loup de dos pour modèle** : le porteur a refusé sa posture, tête trop haute et trop loin devant. Pour le museau visible de dos, l'exemple est ton Sanglier nord-ouest, adopté.
+
+Centres sur la toile 1536 × 1024, à 30 px près :
+
+| Vue | Crâne (316 × 290) | Truffe | Bas du museau | Oreille proche | Oreille éloignée |
+| --- | --- | --- | --- | --- | --- |
+| Nord-est | 1117, 347 | 1313, 387 | 1230, 495 | 1170, 241 | 1064, 182 |
+| Nord-ouest | 419, 347 | 223, 387 | 306, 495 | 366, 241 | 472, 182 |
+
+Teintes : pelage comme aujourd'hui ; museau 221/173/115, clair 229/183/125, ombre 193/145/98 ; truffe 51/32/25, reflet 95/73/60 ; contour de 15 px. Le nord-ouest n'est pas le miroir du nord-est : ses propres mèches.
+
+**À livrer, quatre images**, même dossier, RGBA 1536 × 1024. **Repars des fichiers de `feature/unite-ours`**, dont les couleurs sont déjà accordées, pas de tes originaux :
+1. `peinture_ne.png` et `peinture_nw.png` : l'ours complet avec sa nouvelle tête.
+2. `dessous_ne.png` et `dessous_nw.png` : la même tête, au même pixel, avec **la joue et le cou peints en entier derrière l'épaule proche**. L'épaule recule en marchant et les découvre. Aucun trait de l'épaule ne reste dessus.
+
+**Ne change rien d'autre** : bosse, dos, flanc, croupe, queue et quatre pattes restent identiques au pixel, épaule proche et son trait compris ; ce trait passe devant la joue. La marche est réglée dessus. `loin_ne.png` et `loin_nw.png` ne bougent pas. Sud-est et sud-ouest non plus.
+
+**Contrôle avant de livrer** : réduis chaque vue de dos à 43 px de haut, sa taille en jeu. On doit voir du premier coup d'œil que l'ours regarde devant lui. Puis compare avec l'ancienne image : rien ne doit différer hors de la tête, du cou et de la nuque. Signale tout écart.
+
+### 2026-12-27 — Ours sauvage : parties cachées reçues et animées (traité)
+- **Tes six images de `7ccb1d58` sont prises toutes les six**, avec les pattes proches de `b8c59a45`. Formes justes, aucun trou, pattes du fond entières. Les quatre directions marchent ; le porteur trouve la démarche bonne et demande une autre tête de dos (entrée ci-dessus). Rien en jeu.
+- **Teintes ramenées par calcul de notre côté** : la fourrure reconstituée tirait vers l'orangé, et les griffes de trois pattes du fond étaient brunes au lieu de grises. Aucun trait déplacé. Prochaine fois, prélève ces couleurs dans la peinture de la même vue.
+- **Tes points à contrôler** : mèches du ventre, jour sous le poitrail sud-ouest, griffes, raccord de la queue au nord-est, tous regardés en marche. Seul le raccord de la queue a demandé une petite retouche, faite par réglage.
+- **À éviter sur une patte du fond vue de dos** : une bande d'ombre en travers du mollet. En mouvement, avec le creux de la cheville, elle faisait des rayures de queue de raton laveur. Je l'ai effacée par réglage dans la vue nord-est ; ton image n'a pas changé.
+- **Dans un `dessous_*`**, ne garde aucun trait ni aucune mèche d'encre de la patte ôtée, même au bord de l'épaule ou du flanc : il en restait dans les trois vues, et ils doublent le contour quand la patte s'écarte.
 
 ### 2026-12-27 — Ours sauvage : marche du sud-est acceptée, trois autres vues peintes (traité, livré en b8c59a45, accepté par le porteur)
 **Le porteur a accepté la marche du sud-est** le 27 décembre (« Oui, on continue »). Ton dessin tient très bien en mouvement.

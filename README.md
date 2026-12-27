@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.348**. Les vingt missions du Gué se jouent sur des plateaux en relief : falaises moussues, brume, cascade, et dix silhouettes différentes, dessinées par Codex. Dans tous les biomes, le chemin des attaquants est posé dalle par dalle. Règles inchangées. [Notes](design/essais/v0348_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.348).
+
 **Prototype v0.347**. Horde : vingt-huit missions trop faciles reçoivent des sangliers sauvages ou des éclaireurs elfes en plus, en Normal comme en Héroïque ; elles rentrent toutes dans la difficulté visée. L'Alliance ne change pas. [Notes](design/essais/v0347_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.347).
 
 **Prototype v0.346**. Chaque ennemi vaincu se change en pierre tombale : 24 tombes dessinées par Codex, une par unité, qui surgissent d'un nuage de poussière puis s'enfoncent en 0,8 s. Le Golem de magma garde son éclatement. Règles inchangées. [Notes](design/essais/v0346_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.346).
