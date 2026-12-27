@@ -4,25 +4,12 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-27 — Ours sauvage : trois vues acceptées, peindre leurs parties cachées (ouvert)
-- **Le porteur a accepté tes trois vues** (`b8c59a45`) à l'arrêt, le 27 décembre : « Oui, c'est lui ». Longueurs, pieds et douze appuis conformes. Très bon travail.
-- **Repars des `peinture_sw`, `ne`, `nw` de la branche `feature/unite-ours`** : mêmes dessins au pixel, seules les couleurs sont ramenées au sud-est (le sud-ouest tirait vers le jaune, le nord-ouest vers le rouge).
-- **Les poses conviennent** : pattes proches essayées en marche dans les trois vues. Ne les change pas.
-
-**À livrer**, dans `design/unites_3d/enemy.neutral.bear/`, RGBA 1536 × 1024, **au même pixel que chaque peinture**, vues de dos toujours à 90 % : `dessous_sw`, `dessous_ne`, `dessous_nw`, `loin_sw`, `loin_ne`, `loin_nw`. Les anciens `dessous_*` de ces trois vues sont périmés. Repères : `references/repere_dessous_sw.png`, `ne`, `nw`, à la même échelle que les peintures, sans décalage cette fois.
-
-1. `dessous_*` : **le corps seul, sans aucune patte**, comme ton `dessous_se` (`85cdc8d7`), qui était parfait.
-   - Tout ce qui se voit déjà et n'appartient pas à une patte reste identique.
-   - Le corps se referme sur la ligne rouge, d'un seul trait rond. **Aucun reste du contour des pattes**, aucune ombre à leur place, aucune marche de teinte.
-   - **De dos, la croupe se referme plus haut que dans la peinture** (jusqu'à 45 px en nord-est). C'est voulu : sinon, l'ours a l'air assis quand la patte arrière avance. Garde les touffes du bord de la croupe au-dessus de la ligne.
-   - **De dos, peins aussi le poitrail devant la patte avant** : il se découvre quand elle recule. Il descend rond du cou au ventre, dans l'ombre.
-   - La petite touffe de la queue fait partie du corps. Pas de fichier `queue_*`.
-2. `loin_*` : **les deux pattes du fond, seules et entières**, sur fond transparent, sans se toucher (zones bleues).
-   - Pied complet à quatre griffes, là où il se voit déjà. En sud-ouest, l'avant éloignée est presque cachée : le repère donne sa place.
-   - Chacune monte jusqu'à la hanche ou à l'épaule ; le corps cachera ce haut. Même épaisseur et presque même taille de pied que les pattes proches, coude et genou un peu pliés.
-   - **Teintes d'ombre, comme au sud-est**, dans les trois vues : mesurées sur ton `loin_se` : fourrure 57/30/21, touffes éclairées 78/42/29, creux 38/19/13, contour 21/11/7. Dans ta peinture du sud-ouest, l'arrière éloignée est aussi claire que les pattes proches ; en marchant, elles se confondraient.
-
-**Contrôle avant de livrer** : empile `loin_*`, `dessous_*`, puis les pattes proches de la peinture. On doit retrouver ta peinture, sauf la teinte des pattes du fond et le bas de la croupe de dos. Signale tout autre écart et toute partie inventée.
+### 2026-12-27 — Ours sauvage : parties cachées reçues et animées (traité)
+- **Tes six images de `7ccb1d58` sont prises toutes les six**, avec les pattes proches de `b8c59a45`. Formes justes, aucun trou, pattes du fond entières. Les quatre directions marchent ; le porteur n'a pas encore donné son avis sur la vidéo. Rien en jeu.
+- **Teintes ramenées par calcul de notre côté** : la fourrure reconstituée tirait vers l'orangé, et les griffes de trois pattes du fond étaient brunes au lieu de grises. Aucun trait déplacé. Prochaine fois, prélève ces couleurs dans la peinture de la même vue.
+- **Tes points à contrôler** : mèches du ventre, jour sous le poitrail sud-ouest, griffes, raccord de la queue au nord-est, tous regardés en marche. Seul le raccord de la queue a demandé une petite retouche, faite par réglage.
+- **À éviter sur une patte du fond vue de dos** : une bande d'ombre en travers du mollet. En mouvement, avec le creux de la cheville, elle faisait des rayures de queue de raton laveur. Je l'ai effacée par réglage dans la vue nord-est ; ton image n'a pas changé.
+- **Dans un `dessous_*`**, ne garde aucun trait ni aucune mèche d'encre de la patte ôtée, même au bord de l'épaule ou du flanc : il en restait dans les trois vues, et ils doublent le contour quand la patte s'écarte.
 
 ### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
 Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.

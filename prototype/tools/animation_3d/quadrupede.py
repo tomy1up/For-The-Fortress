@@ -76,7 +76,10 @@ class Unite:
 
     def peinture(self, v, cle="source"):
         """Peinture de la vue, regard à droite : une vue de gauche est travaillée retournée, puis remise à l'endroit dans les planches."""
-        a = np.array(Image.open(c.DEPOT / self.vues[v][cle]).convert("RGBA"))
+        im = Image.open(c.DEPOT / self.vues[v][cle]).convert("RGBA")
+        if "echelle" in self.vues[v]:  # vue peinte plus petite pour tenir dans la toile : remise au calibre des autres
+            im = im.convert("RGBa").resize([round(k / self.vues[v]["echelle"]) for k in im.size], Image.LANCZOS).convert("RGBA")
+        a = np.array(im)
         return a[:, ::-1].copy() if v in c.BASE else a
 
     def couche(self, v, nom):
@@ -160,6 +163,15 @@ def decoupe_dessous(u, v):
     for q in c.get("garde", []):  # partie du corps que le dessous a perdue
         A = flou(poly(sh, q), 1)[..., None]
         T = T * (1 - A) + P * A
+    for q in c.get("gomme", []):  # contour de la patte proche que le dessous a gardé : il ferait un second trait quand elle s'écarte
+        if isinstance(q, dict):  # fourrure de la cuisse restée au bord : elle prend la teinte du flanc voisin (`pris`)
+            A = flou(poly(sh, q["zone"]), q.get("fondu", 5))[..., None] * (T[..., 3:] > 250)
+            T[..., :3] = T[..., :3] * (1 - A) + cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), (poly(sh, q["pris"]) > .5) & ~encre(T)), (0, 0), 6) * A
+            continue
+        z = poly(sh, q) > .5
+        noir = cv2.dilate(encre(T).astype(np.uint8), noyau(7)) > 0
+        A = flou(cv2.dilate((noir & z).astype(np.uint8), noyau(3)), 1)[..., None]
+        T[..., :3] = T[..., :3] * (1 - A) + cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), ~noir & (T[..., 3] > 250)), (0, 0), 2) * A
     for nom, d in c["proches"].items():
         z = poly(sh, d["zone"]) > .5
         m = change & z
@@ -234,8 +246,16 @@ def decoupe_dessous(u, v):
             if "dehors" in q:
                 G[..., 3] *= 1 - poly(sh, q["dehors"])
             sain = cv2.erode(((G[..., 3] > 250) & ~encre(G)).astype(np.uint8), noyau(3)) > 0
-            m = ((trait(sh, q["ligne"][:q.get("ote")], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
+            if "seuil" in q:  # `net` emporte aussi les bruns sombres qui bordaient le trait
+                sain &= ~((cv2.dilate((G[..., :3] @ MOYEN < q["seuil"]).astype(np.uint8), noyau(5)) > 0) & (poly(sh, q["net"]) > .5))
+            m = ((trait(sh, q["ligne"][slice(*q["ote"]) if isinstance(q.get("ote"), list) else slice(q.get("ote"))], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
             G[..., :3][m] = proche(G[..., :3], sain)[m]
+    for nom, l in c.get("retouches", {}).items():  # ombre peinte ramenée à la teinte d'un point voisin ; le trait est gardé
+        G = F[nom]
+        for q in l:
+            x, y = q["teinte_de"]
+            A = (flou(poly(sh, lisse(q["forme"], 8)), 1) * np.clip((G[..., :3] @ MOYEN - 17) / 5, 0, 1))[..., None]
+            G[..., :3] = G[..., :3] * (1 - A) + np.median(G[y - 4:y + 5, x - 4:x + 5, :3].reshape(-1, 3), 0) * A
     F["tronc"] = T
     for nom, g in c.get("grossit", {}).items():
         F[nom] = agrandi(c["os"][nom], g)[1](F[nom])
@@ -415,7 +435,7 @@ def corps(u,v,t):
     c=u.allure["tronc"]; J=u.vues[v]["os"]; p_="L" if v in globals()["c"].BASE else "R"; a,b=np.array(J["arriere."+p_][0],float),np.array(J["avant."+p_][0],float); hanche,garrot=a,b; o=2*np.pi*2*t
     ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"]); an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
     def place(p):
-        p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+c["bas"]])
+        p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+u.vues[v].get("hauteur_corps",c["bas"])])
         if "onde" in c:  # le dos ondule : le corps passe d'un côté sur la patte qui porte, du bassin vers les épaules
             d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
             X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
