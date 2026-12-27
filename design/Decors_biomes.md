@@ -4,7 +4,7 @@
 
 **Décision du porteur, 27 décembre 2026.** Le décor du Gué est bon : « hormis cela, c'est bon pour moi ». La réserve est la règle suivante, relayée par Codex : une concordance systématique entre les dalles et les chemins des attaquants, pour tous les biomes.
 
-**État** : les dix cartes du Gué ont leur silhouette, assemblée par le jeu avec les dessins de Codex (`423aa3b1`, `e25ee15e`). Les chemins suivent les dalles dans les dix biomes. Sur `feature/decors-biomes`, pas encore publié. Aucun autre biome n'a de plateau en relief. La cascade et la cour dallée sont des propositions de Codex, branchées ; le porteur ne les a pas encore vues en jeu.
+**État** : les dix cartes du Gué ont leur silhouette, assemblée par le jeu avec les dessins de Codex (`423aa3b1`, `e25ee15e`). Les chemins suivent les dalles dans les dix biomes. Publié en v0.348 à la demande du porteur (« Oui, publie », 27 décembre). Aucun autre biome n'a de plateau en relief. La cascade et la cour dallée sont des propositions de Codex, branchées ; le porteur ne les a pas encore vues en jeu.
 
 ## Dalles et chemins : la règle
 
@@ -32,6 +32,7 @@ Le jeu assemble le plateau à partir de quelques dessins par biome et d'une list
 - Le plateau est peint une fois au double de sa taille, quand la carte change. Ensuite le jeu n'affiche que cette image.
 - Une carte absente de la liste prend la silhouette `common`. S'il manque un dessin nécessaire, le biome garde son ancien affichage.
 - La rivière, le pont, les chemins, les emplacements, les arbres et les unités restent dessinés par le jeu, par-dessus.
+- Les images du pilote (`sol_gue.png`, `socle_gue.png`), devenues inutiles, sont retirées en v0.348, le porteur informé.
 - Sources et méthode de Codex : `design/essais/decors_biomes/gue/`.
 
 ## Lisibilité
@@ -51,5 +52,3 @@ Le jeu assemble le plateau à partir de quelques dessins par biome et d'une list
 - Avis du porteur sur la cascade et la cour.
 - Plateaux en relief des autres biomes : dessins et listes de cases de Codex.
 - Miniatures du menu de campagne : elles montrent encore l'ancien plateau.
-- `sol_gue.png` (512 Ko) et `socle_gue.png` (301 Ko), les images du pilote, ne servent plus au jeu. À retirer, une fois le porteur informé.
-- Références des captures : tous les plateaux ont changé. À renouveler à la préparation de la version.
