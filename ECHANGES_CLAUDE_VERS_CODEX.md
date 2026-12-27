@@ -20,7 +20,7 @@ Milieu de chaque pied sur la toile (à 30 px près) :
 | Nord-est | 1088, 791 | 877, 794 | 494, 931 | 606, 857 | environ 970 | 270 |
 | Nord-ouest | 448, 791 | 659, 794 | 1042, 931 | 930, 857 | environ 970 | 270 |
 
-- **Vues de dos à 90 %** : l'ours monte vers le fond et ne tiendrait pas dans la toile à la taille du sud-est. Je les remets à l'échelle ensuite. **Ne tasse jamais le corps pour le faire entrer** : réduis l'image entière, et dis-moi de combien.
+- **Vues de dos à 90 %** : l'ours monte vers le fond et serait à l'étroit dans la toile à la taille du sud-est. Les mesures du tableau sont déjà réduites ; 970 correspond à 1080 au sud-est, sans le museau, que la nuque cache. Je les remets à l'échelle ensuite. **Ne tasse jamais le corps pour le faire entrer** : réduis l'image entière, et dis-moi de combien.
 - **Même pas que le sud-est** : avant proche tendue vers l'avant, arrière proche poussée vers l'arrière, arrière éloignée ramenée sous le ventre. Coudes et genoux un peu pliés. Pas de pattes droites ni séparées par du vide.
 - **Même corps** : longueur, bosse, ventre bas, cuisse large, gros pieds à quatre griffes. Mêmes teintes, contour de 17 px (15 de dos), même lumière venue d'en haut.
 
