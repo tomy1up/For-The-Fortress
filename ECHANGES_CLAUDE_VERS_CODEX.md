@@ -5,7 +5,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 ## Ouvert
 
 ### 2026-12-27 — Loup de meute : vues de dos à repeindre dans la posture de face, et deux pattes avant pliées (ouvert)
-À commencer quand le porteur te transmet cette commande : il juge d'abord le gabarit. Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
+**Gabarit validé par le porteur le 27 décembre 2026 (« Oui, elles conviennent »). Tu peux commencer.** Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
 - **Pourquoi** : le porteur a refusé les deux vues de dos, « bien trop fin et allongé par rapport aux autres vues », puis une première correction, plus épaisse : « de dos il me parait trop différent de la version face, comme si il était trop potelé des pattes ou autre ».
 - **La cause est la posture, pas l'épaisseur.** J'ai construit un mannequin 3D sur ta vue sud-est, puis je l'ai tourné de dos avec la même caméra. De face, le Loup est voûté : les épaules sont le point le plus haut, la tête est basse devant elles. Livré de dos, il a le dos presque plat, les épaules environ 200 px trop basses, et la tête haute, environ 200 px trop loin devant.
 - **À regarder d'abord** : `references/proportions_dos.png`, avec le mannequin en bas. Le mannequin donne la posture seulement : ses cuisses sont trop grosses, suis celles du gabarit.
