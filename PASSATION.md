@@ -4,12 +4,14 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Claude Code (v0.346 publiée)
 
-**En cours, 27 décembre 2026 : Loup de meute** (`enemy.neutral.wolf`), branche `feature/unite-loup`, copie `C:\Projet\For the Fortress! - Marechal`. Le porteur a demandé « une autre unité » sans la nommer ; le choix du Loup est celui de Claude Code. **Rien n'est fusionné ni publié : l'adoption reste à demander.**
+**En cours, 27 décembre 2026 : Loup de meute** (`enemy.neutral.wolf`), branche `feature/unite-loup`, copie `C:\Projet\For the Fortress! - Marechal`. Le porteur a demandé « une autre unité » sans la nommer ; le choix du Loup est celui de Claude Code. **Rien n'est fusionné ni publié. Le porteur a refusé les proportions des vues de dos.**
 - **Démarche validée par le porteur**, 27 décembre 2026 (« Oui, elle me convient »), sur la vue sud-est : la marche du jeu, relevée dans `loup_marche_v002.bin` et rejouée sur la nouvelle peinture (`marche_approuvee.json`). Même pas (23 px), mêmes appuis, même cadence. Le trot d'avant avait été refusé.
-- **Reçu de Codex** (`39dbf226`, huit commits repris un par un, sans fusionner `art/codex`) : seize calques, quatre par vue. Rien à repeindre.
+- **Reçu de Codex** (`39dbf226`, huit commits repris un par un, sans fusionner `art/codex`) : seize calques, quatre par vue.
 - **Fait** : quatre vues animées (rendu `k1`, dossier de travail du Loup), 192 poses relues, étirement des pattes 1,19 au plus (avant éloignées et nord-est, en fin d'appui). Planches installées dans `prototype/assets/animations/enemy.neutral.wolf/` (6,9 Mo). `mesh_walker()` (`valley_view.gd`) : l'ancienne marche en maillage ne sert plus dès que les planches existent.
 - **Contrôles** : suites ciblées et combats filmés à ×1,5 (missions 62 et 23, vagues 2 et 4), les quatre directions et les virages vus en jeu. Sanglier et Ours inchangés avec l'outil modifié (71 fichiers, écart nul). **Pas fait** : régression complète, régression visuelle, export.
-- **À montrer au porteur** : `dist/Loup_quatre_directions.webm` et `dist/Loup_combat.webm`, dossier principal.
+- **Retour du porteur, 27 décembre 2026**, sur les deux vues de dos : « bien trop fin et allongé par rapport aux autres vues ». Le défaut vient des peintures. Un gabarit plus ramassé est animé, avec la même démarche (`dist/Loup_dos_proportions.webm`, dossier principal). **Ses proportions attendent l'avis du porteur.**
+- **Ensuite** : lui faire transmettre la commande du 27 décembre (`ECHANGES_CLAUDE_VERS_CODEX.md`) : cinq calques par vue de dos, et deux pattes avant pliées (`pliee_se.png`, `pliee_sw.png`). À la réception, partir des contours déjà déplacés : `C:/Projet/.tools/animation_3d/enemy.neutral.wolf/gabarit_dos/unite.json` (vues `ne` et `nw` ; y remettre les chemins des calques). Ajouter à `quadrupede.py` le passage patte tendue, patte pliée pendant le levé. Puis nouvelles planches de jeu, combats filmés et adoption.
+- **Déjà en place sur la branche** : les planches de jeu sont encore celles des vues de dos refusées.
 - **Après adoption** : retirer l'ancienne marche avec son accord (`loup_corps_v002.png`, `loup_marche_v001.png`, `loup_marche_v002.bin`, 4,7 Mo, le code de maillage de `enemy_walk_art.gd` et les outils `*_wolf_*.gd`) ; régressions complètes ; version 0.347.
 - **À régler avant de publier** : cette branche contient `feature/unite-ours`. L'Ours n'est **pas** adopté ; ses planches de jeu n'ont pas changé ici, seuls ses fichiers de travail sont présents.
 

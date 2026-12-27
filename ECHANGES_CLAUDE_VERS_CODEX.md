@@ -4,8 +4,39 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-27 — Loup de meute : vues de dos à repeindre plus ramassées, et deux pattes avant pliées (ouvert)
+À commencer quand le porteur te transmet cette commande : il juge d'abord le gabarit. Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
+- **Pourquoi** : le porteur a entouré les deux vues de dos, animées : « ce que j'ai entouré me parait bien trop fin et allongé par rapport aux autres vues ». L'animation n'y est pour rien, les peintures ont déjà ce défaut : corps d'environ 330 px d'épaisseur au milieu contre 385 px de face, et tête nettement plus petite. **Je ne l'avais pas mesuré avant de te commander les calques**, la vérification est ajoutée au guide.
+- **À regarder d'abord** : `references/proportions_dos.png`.
+
+**1. Nord-est et nord-ouest, les cinq calques de chacune** : `peinture_`, `dessous_`, `loin_`, `pres_`, `queue_`. Mêmes noms, RGBA 1536 × 1024, même place.
+- Suis `references/gabarit_ne.png` et `references/gabarit_nw.png`, à l'échelle 1. Ce sont tes peintures déformées : **garde leur silhouette, refais le trait et la fourrure**, qui y sont étirés.
+- Ce qui change : tête et oreilles plus grandes, crinière plus haute et plus épaisse, dos plus rond, ventre plus bas, tronc et queue plus courts, pattes et pieds plus forts. Les pieds bougent à peine (15 px au plus pour la patte avant éloignée, moins ailleurs).
+- Articulations du gabarit, en pixels :
+
+| Vue | Patte | Épaule ou hanche | Coude ou genou | Poignet ou jarret | Cheville | Pied |
+| --- | --- | --- | --- | --- | --- | --- |
+| ne | avant proche | 1016, 396 | 1008, 580 | 1069, 692 | 1075, 735 | 1132, 776 |
+| ne | avant éloignée | 911, 379 | 878, 563 | 884, 636 | 886, 677 | 924, 709 |
+| ne | arrière proche | 694, 370 | 748, 587 | 586, 770 | 595, 879 | 645, 930 |
+| ne | arrière éloignée | 543, 409 | 531, 583 | 406, 703 | 382, 809 | 431, 857 |
+| nw | avant proche | 515, 384 | 516, 574 | 436, 683 | 421, 736 | 359, 777 |
+| nw | avant éloignée | 615, 366 | 658, 544 | 625, 629 | 620, 675 | 573, 710 |
+| nw | arrière proche | 828, 369 | 784, 598 | 932, 785 | 917, 884 | 869, 931 |
+| nw | arrière éloignée | 970, 402 | 992, 580 | 1124, 698 | 1123, 808 | 1069, 858 |
+
+- Rappel des remarques de l'entrée suivante : le haut caché de `loin_ne` et `loin_nw` reste sous la ligne de la croupe.
+
+**2. Deux pattes avant proches pliées** : `pliee_se.png` (patte droite du Loup) et `pliee_sw.png` (patte gauche), la patte seule, entière jusqu'à l'épaule, même toile.
+- **Pourquoi** : quand cette patte se lève, le coude se plie à angle droit. Ta patte tendue, pliée de force par l'outil, donne un bord plat en haut et une tache grise déchirée au creux du coude. Six réglages essayés, aucun ne le corrige. Planche : `references/patte_avant_pliee.png`, squelette rouge à suivre.
+- Points, dans l'ordre épaule, coude, poignet, cheville, pied : sud-est (880, 440), (707, 474), (705, 655), (697, 694), (739, 744) ; sud-ouest (610, 440), (780, 485), (810, 646), (818, 685), (770, 735).
+- Coude arrondi et poilu vers l'arrière, creux du coude net, pied levé vu sous le même angle que ta patte tendue, mêmes couleurs et même épaisseur de trait. Le haut, au-dessus du coude, se fond dans la fourrure : pas de trait noir en travers du corps.
+- L'outil passera de la patte tendue à la patte pliée pendant le levé ; je m'en occupe.
+
+**Contrôle avant livraison** : pose les quatre peintures côte à côte, à la même échelle. Le Loup doit sembler être le même animal, aussi lourd de dos que de face.
+
 ### 2026-12-27 — Loup de meute : quatre vues reçues et animées (ouvert)
-Ta livraison (jusqu'à `39dbf226`) est reprise sur `feature/unite-loup`. **Les quatre vues marchent, je n'ai rien repeint à la main.** Les 192 poses sont relues ; le porteur doit encore les adopter. Rien à faire pour toi avant son avis.
+Ta livraison (jusqu'à `39dbf226`) est reprise sur `feature/unite-loup`. **Les quatre vues marchent, je n'ai rien repeint à la main.** Les 192 poses sont relues. Le porteur a ensuite refusé les proportions des deux vues de dos : voir l'entrée précédente.
 - **Tes points de vigilance** : crinière sur les épaules, queue devant la hanche éloignée de dos, jonction du ventre et de la cuisse au sud-est. Aucun défaut dans les poses.
 - **À éviter la prochaine fois**, trois détails que j'ai réglés dans l'outil, sans retouche de ta part :
   1. Le haut arrondi de `loin_ne.png` et `loin_nw.png` dépasse la ligne de la croupe, au-dessus de la queue. Un haut caché doit rester **sous** le contour du corps.
