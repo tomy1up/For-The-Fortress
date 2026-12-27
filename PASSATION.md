@@ -2,15 +2,15 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 27 décembre 2026 — Claude Code (v0.346 publiée, v0.347 préparée)
+## État au 27 décembre 2026 — Claude Code (v0.347 publiée)
 
-**v0.347 préparée, non publiée** (« Oui, prépare-la »), branche `feature/horde-missions-faciles`, copie `C:\Projet\For the Fortress! - Capitaine orc` : **vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre). GDD 1.89, MAJ-210. Fiche `design/Missions_faciles_Horde.md`, notes `design/essais/v0347_release_notes.md`.
+**v0.347 publiée** à la demande du porteur (« Oui, publie », 27 décembre), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/horde-missions-faciles`) : **vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée. GDD 1.89, MAJ-210. Fiche `design/Missions_faciles_Horde.md`, notes `design/essais/v0347_release_notes.md`.
 - **Contenu** : renforts en sangliers sauvages et éclaireurs elfes ; PV un peu abaissés en Normal aux missions 16, 19, 37 et 91, et en Héroïque dans seize missions. Meilleure armée, 30 tirages : 82 à 63 % en Normal, 59 à 52 % en Héroïque. Toutes dans la cible à trois défenseurs.
 - **Contrôles** : régression 218 suites sur 218, 2 208 099 contrôles ; défauts volontaires 13 sur 13 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; captures 259 comparées, aucun écart (deux de la mission 62 renouvelées avant) ; paquet 1 050 cas sur 1 050, 1 282 sources, ZIP `cb76f378…` (`dist/v0347-validation/`, `dist/v0347-verification/`).
-- **Reste, avec l'accord du porteur** : avancer `main`, tag `v0.347`, release avec le ZIP vérifié, nettoyage de `dist/`.
+- **Au choix du porteur** (O-028) : la cible vaut-elle aussi à six défenseurs, et faut-il renforcer le chaman et la Fureur dans les missions tardives ?
 - **Docx** : lancer `docx20.py` avec `GDD_DEPOT="<copie de travail>/"`, sinon il lit le dossier principal.
 
-**v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
+**v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**.
 - **Décisions du porteur, 26 décembre** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité ; « Garder l'éclatement » pour le Golem de magma ; « Oui, je les adopte » pour les 24 dessins ; « Dans la 0.346 ». Fiche : `design/Tombes_ennemis.md`.
 - **Fait** : `tomb_art.gd`, `_draw_tomb` et `crushed_in_view` (`valley_view.gd`), poussière `effect.tomb_dust` (outil `tomb_dust.py`), dossier `prototype/assets/tombs/` (24 tombes et la butte de Codex, identiques à `art/codex` `2dd3bb2a`, mipmaps compris). GDD 1.88, MAJ-209.
 - **Contrôles** : régression 218 suites sur 218, 2 203 574 contrôles, 22 tests Python ; défauts volontaires 16 sur 16 (`C:/Projet/.tools/copieprof/mutation346.py`) ; 259 captures comparées, 24 références changées par les tombes et renouvelées ; paquet 1 050 cas sur 1 050, aucun relancé, 1 282 sources conformes (`dist/v0346-validation/`, `dist/v0346-verification/`). Détail : `design/essais/v0346_release_notes.md`.
