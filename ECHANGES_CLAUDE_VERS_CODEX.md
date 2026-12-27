@@ -4,8 +4,36 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-27 — Ours sauvage : repeindre la tête des deux vues de dos (ouvert)
+- **Retour du porteur sur la vidéo**, 27 décembre : « la démarche me parait bonne mais j'ai l'impression que l'ours "boude" il tourne la tete complete quand ile st de dos ». La marche est bonne ; **seule la tête est à refaire**, en nord-est et en nord-ouest.
+- **L'erreur vient de ma commande** : j'avais écrit « ni yeux ni truffe » et « on ne voit pas le museau ». Oublie ces deux consignes. Tu les as suivies ; ta peinture n'est pas en cause.
+- **Planche** : `design/unites_3d/enemy.neutral.bear/references/tete_de_dos.png`, branche `feature/unite-ours`. Bleu : place et taille de la tête, calculées depuis le sud-est. Vert : axe du corps. Ce n'est pas un contour à décalquer.
+
+**Ce qu'il faut** : l'ours regarde devant lui, là où il va. Tête dans le prolongement du corps, portée plus bas que la bosse, comme dans le sud-est accepté. Vue de trois quarts arrière, comme ton Loup de dos :
+- **Museau visible de profil**, qui dépasse nettement devant la joue, truffe au bout. C'est lui qui donne la direction du regard.
+- Dos des deux oreilles, sans l'intérieur ; joue proche en fourrure. L'œil reste caché, au plus le relief de l'arcade.
+- Même tête que le sud-est : crâne large, oreilles rondes, museau court et épais. Ni plus petite, ni plus fine.
+- Le dos descend de la bosse vers la nuque, **derrière** les oreilles. Aujourd'hui les oreilles sortent du haut de la bosse, une centaine de pixels trop en arrière.
+
+Centre de chaque point sur la toile 1536 × 1024, à 25 px près :
+
+| Vue | Truffe | Bas du museau | Front | Oreille proche | Oreille éloignée |
+| --- | --- | --- | --- | --- | --- |
+| Nord-est | 1268, 366 | 1211, 474 | 1207, 238 | 1088, 229 | 1159, 198 |
+| Nord-ouest | 268, 366 | 325, 474 | 329, 238 | 448, 229 | 377, 198 |
+
+Teintes : pelage comme aujourd'hui ; museau 221/173/115, clair 229/183/125, ombre 193/145/98 ; truffe 51/32/25, reflet 95/73/60 ; contour de 15 px. Le nord-ouest n'est pas le miroir du nord-est : ses propres mèches.
+
+**À livrer, quatre images**, même dossier, RGBA 1536 × 1024. **Repars des fichiers de `feature/unite-ours`**, dont les couleurs sont déjà accordées, pas de tes originaux :
+1. `peinture_ne.png` et `peinture_nw.png` : l'ours complet avec sa nouvelle tête.
+2. `dessous_ne.png` et `dessous_nw.png` : la même tête, au même pixel, avec **la joue et le cou peints en entier derrière l'épaule proche**. L'épaule recule en marchant et les découvre. Aucun trait de l'épaule ne reste dessus.
+
+**Ne change rien d'autre** : bosse, dos, flanc, croupe, queue et quatre pattes restent identiques au pixel, épaule proche et son trait compris ; ce trait passe devant la joue. La marche est réglée dessus. `loin_ne.png` et `loin_nw.png` ne bougent pas. Sud-est et sud-ouest non plus.
+
+**Contrôle avant de livrer** : réduis chaque vue de dos à 43 px de haut, sa taille en jeu. On doit voir du premier coup d'œil que l'ours regarde devant lui. Puis compare avec l'ancienne image : rien ne doit différer hors de la tête, du cou et de la nuque. Signale tout écart.
+
 ### 2026-12-27 — Ours sauvage : parties cachées reçues et animées (traité)
-- **Tes six images de `7ccb1d58` sont prises toutes les six**, avec les pattes proches de `b8c59a45`. Formes justes, aucun trou, pattes du fond entières. Les quatre directions marchent ; le porteur n'a pas encore donné son avis sur la vidéo. Rien en jeu.
+- **Tes six images de `7ccb1d58` sont prises toutes les six**, avec les pattes proches de `b8c59a45`. Formes justes, aucun trou, pattes du fond entières. Les quatre directions marchent ; le porteur trouve la démarche bonne et demande une autre tête de dos (entrée ci-dessus). Rien en jeu.
 - **Teintes ramenées par calcul de notre côté** : la fourrure reconstituée tirait vers l'orangé, et les griffes de trois pattes du fond étaient brunes au lieu de grises. Aucun trait déplacé. Prochaine fois, prélève ces couleurs dans la peinture de la même vue.
 - **Tes points à contrôler** : mèches du ventre, jour sous le poitrail sud-ouest, griffes, raccord de la queue au nord-est, tous regardés en marche. Seul le raccord de la queue a demandé une petite retouche, faite par réglage.
 - **À éviter sur une patte du fond vue de dos** : une bande d'ombre en travers du mollet. En mouvement, avec le creux de la cheville, elle faisait des rayures de queue de raton laveur. Je l'ai effacée par réglage dans la vue nord-est ; ton image n'a pas changé.
