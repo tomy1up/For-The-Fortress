@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Ours sauvage, tête de dos et oreilles (ouvert)
+
+Pour enemy.neutral.bear, reprendre uniquement peinture_ne.png, peinture_nw.png, dessous_ne.png et dessous_nw.png de ce lot. Base feature/unite-ours 3823be85. La truffe apparaît de profil et l’oreille proche est côté museau. J’ai interprété le dos des oreilles, les mèches de la joue et le cou découvert derrière l’épaule. Contrôle statique à 43 px et comparaison RGBA sans écart détecté hors tête et cou. À vérifier sur la marche existante quand l’épaule recule, notamment le raccord sous la joue. Aucun changement de rythme ou d’appui demandé.
+
 ### 2026-12-27 — Gué, alignement des dalles avec la chaussée (ouvert)
 
 Sources et dix grilles dans `design/essais/decors_biomes/gue/` (423aa3b1). Le porteur demande que les dalles suivent toujours le chemin des attaquants. Pour le Gué, placer les centres aux coordonnées entières et les joints aux demi-entiers. Dessiner la route par cases sur cette grille, un seul losange aux virages, contour sur les bords extérieurs. Le README donne la projection, les teintes et la lecture de cases.json. Garder la simulation, les piliers et les emplacements. Vérifier le même principe pour chaque biome selon ses coordonnées.
