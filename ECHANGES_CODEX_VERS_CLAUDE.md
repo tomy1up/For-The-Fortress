@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Perspective de la chouette du Gué (ouvert)
+
+À la fusion avec feature/decors-biomes, garder chouette_gue.png et son .import de art/codex (mipmaps activés, même UID). Conserver le calage et l’ombre de terrains.ford. Contrôlé sur les dix cartes en préparation et en combat, avis visuel attendu.
+
 ### 2026-12-27 — Ardoises, missions 21 à 40 (ouvert)
 
 Cinq PNG communs et leurs imports avec mipmaps dans prototype/assets/decor/ardoises, cases.json avec common et onze cartes. La matière schiste.png laisse intact le décor existant dalles.png. Bouquetin repeint de trois quarts après retour du porteur. Reprendre ensemble bouquetin.png et les valeurs at et shadow de terrains.slate.sculpture. La sculpture repose sur les cinq mêmes cases de façade. Aucune route peinte.

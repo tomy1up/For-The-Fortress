@@ -99,7 +99,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 27 décembre 2026 — Codex
 
-Gué assemblé sur feature/decors-biomes, conserver dist/qaGue. Ardoises livrées sur art/codex pour les missions 21 à 40, onze silhouettes et cinq PNG communs. Bouquetin repris de trois quarts avec ancrage et ombre recalés. Onze vues contrôlées dans dist/qaArdoises. Essai sur copie de 56e20637 avec terrains.ford et terrains.slate réunis, seul échec du test de décor sur le compteur global figé à dix. Claude doit préserver les deux entrées à la fusion et adapter le compteur. Avis visuel attendu avant le biome suivant.
+Gué assemblé sur feature/decors-biomes, conserver dist/qaGue. Chouette repeinte en perspective sur art/codex, reprendre le PNG et son import ensemble à la fusion. Ardoises livrées sur art/codex pour les missions 21 à 40, onze silhouettes et cinq PNG communs. Bouquetin repris de trois quarts avec ancrage et ombre recalés. Onze vues contrôlées dans dist/qaArdoises. Essai sur copie de 56e20637 avec terrains.ford et terrains.slate réunis, seul échec du test de décor sur le compteur global figé à dix. Claude doit préserver les deux entrées à la fusion et adapter le compteur. Avis visuel attendu avant le biome suivant.
 
 Sanglier sauvage v0.345 relu sur les deux planches de gauche à taille de jeu et au double (96 poses). Aucun raccord à reprendre. Capitaine humain conforme à main. Tests des marches et de la bibliothèque, 4 133 contrôles sans échec.
 
