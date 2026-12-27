@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.347**. Horde : vingt-huit missions trop faciles reçoivent des sangliers sauvages ou des éclaireurs elfes en plus, en Normal comme en Héroïque ; elles rentrent toutes dans la difficulté visée. L'Alliance ne change pas. [Notes](design/essais/v0347_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.347).
+
 **Prototype v0.346**. Chaque ennemi vaincu se change en pierre tombale : 24 tombes dessinées par Codex, une par unité, qui surgissent d'un nuage de poussière puis s'enfoncent en 0,8 s. Le Golem de magma garde son éclatement. Règles inchangées. [Notes](design/essais/v0346_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.346).
 
 **Prototype v0.345**. Marches du Maréchal de l'Alliance et de l'Éclaireur elfe refaites avec les dessins de Codex : quatre vues peintes par unité, 48 poses. Genoux, bottes, cuisses et bras corrigés sur les dix unités déjà refaites, marteau du Brise-remparts nain orienté comme son corps dans les quatre directions. Le Sanglier sauvage trotte dans quatre vues et regarde où il va. Règles inchangées. [Notes](design/essais/v0345_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.345).

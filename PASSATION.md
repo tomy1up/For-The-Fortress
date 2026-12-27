@@ -2,18 +2,17 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 26 décembre 2026 — Claude Code (v0.346 publiée)
+## État au 27 décembre 2026 — Claude Code (v0.347 publiée)
 
-**En cours, 26 décembre 2026 : Loup de meute** (`enemy.neutral.wolf`), branche `feature/unite-loup`, copie `C:\Projet\For the Fortress! - Marechal`. Le porteur a demandé « une autre unité » sans la nommer ; le choix du Loup est celui de Claude Code, à confirmer par lui.
-- **Pourquoi lui** : attaquant le plus nombreux des vagues ; un seul profil, basculé et retourné en miroir selon la pente, jamais vu de dos. Dev2 confirme qu'il est libre.
-- **État en jeu** : marche calculée par le jeu (`enemy_walk_art.gd`), approuvée par le porteur le 2 novembre 2026. Elle reste en place jusqu'à ce qu'il choisisse la nouvelle.
-- **Fait** : commande à Codex et deux planches de repères. Aucun envoi à Tripo.
-- **Rythme approuvé, à reprendre** (relevé dans `loup_marche_v002.bin` et `design/essais/loup_peau_continue/walk_skin.gd`) : foulée de 23,0 px à l'écran, soit 1,51 cycle par seconde à ×1 et 2,26 à ×1,5. Marche à quatre temps ; début d'appui, en part du cycle : arrière proche 0,81, avant proche 0,97, arrière éloignée 0,31, avant éloignée 0,53 ; part du cycle au sol : 0,61 à l'arrière, 0,58 et 0,53 à l'avant.
-- **Reçu** : quatre peintures (`22a6c6f1`), proportions revues par Codex avec le porteur. Sud-est et sud-ouest bons, à trois teintes près ; nord-est et nord-ouest à repeindre, avant éloignée devant le poitrail (`references/appuis_dos.png`). Retour écrit à Codex.
-- **Reste** : le sud-est complet de Codex (dessous, pattes éloignées, queue), puis les deux vues de dos, puis le reste. Outil de Dev2 fusionné (`10272ad8`), avec deux options ajoutées ici : `loin_source` et `queue_source` ; Sanglier et Ours inchangés (55 couches et 32 poses comparées, écart nul). `feature/unite-ours` est donc contenue dans cette branche : l'Ours n'est **pas** adopté, ne pas publier le Loup sans régler ce point.
-- **Allure** : l'ordre des pattes approuvé en novembre étirerait les pattes proches de 24 à 27 % dans la vue de trois quarts. Départ au trot (6 à 8 %), 2,5 cycles par seconde à ×1,5 : **changement visible, à faire juger par le porteur**.
+**v0.347 publiée** à la demande du porteur (« Oui, publie », 27 décembre), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/horde-missions-faciles`) : **vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée. GDD 1.89, MAJ-210. Fiche `design/Missions_faciles_Horde.md`, notes `design/essais/v0347_release_notes.md`.
+- **Contenu** : renforts en sangliers sauvages et éclaireurs elfes ; PV un peu abaissés en Normal aux missions 16, 19, 37 et 91, et en Héroïque dans seize missions. Meilleure armée, 30 tirages : 82 à 63 % en Normal, 59 à 52 % en Héroïque. Toutes dans la cible à trois défenseurs.
+- **Contrôles** : régression 218 suites sur 218, 2 208 099 contrôles ; défauts volontaires 13 sur 13 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; captures 259 comparées, aucun écart (deux de la mission 62 renouvelées avant) ; paquet 1 050 cas sur 1 050, 1 282 sources, ZIP `cb76f378…` (`dist/v0347-validation/`, `dist/v0347-verification/`).
+- **Au choix du porteur** (O-028) : la cible vaut-elle aussi à six défenseurs, et faut-il renforcer le chaman et la Fureur dans les missions tardives ?
+- **Docx** : lancer `docx20.py` avec `GDD_DEPOT="<copie de travail>/"`, sinon il lit le dossier principal.
 
-**v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
+**En cours : Loup de meute** (`enemy.neutral.wolf`), autre session : son état à jour est dans `PASSATION.md` de la branche `feature/unite-loup`, qui contient aussi celle-ci. Il n'est ni adopté ni publié.
+
+**v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**.
 - **Décisions du porteur, 26 décembre** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité ; « Garder l'éclatement » pour le Golem de magma ; « Oui, je les adopte » pour les 24 dessins ; « Dans la 0.346 ». Fiche : `design/Tombes_ennemis.md`.
 - **Fait** : `tomb_art.gd`, `_draw_tomb` et `crushed_in_view` (`valley_view.gd`), poussière `effect.tomb_dust` (outil `tomb_dust.py`), dossier `prototype/assets/tombs/` (24 tombes et la butte de Codex, identiques à `art/codex` `2dd3bb2a`, mipmaps compris). GDD 1.88, MAJ-209.
 - **Contrôles** : régression 218 suites sur 218, 2 203 574 contrôles, 22 tests Python ; défauts volontaires 16 sur 16 (`C:/Projet/.tools/copieprof/mutation346.py`) ; 259 captures comparées, 24 références changées par les tombes et renouvelées ; paquet 1 050 cas sur 1 050, aucun relancé, 1 282 sources conformes (`dist/v0346-validation/`, `dist/v0346-verification/`). Détail : `design/essais/v0346_release_notes.md`.
@@ -97,7 +96,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 **Questions ouvertes pour le porteur**, à confirmer en jeu
 - Éruptions : 4 s toutes les 12 s, 3 s d'avertissement.
 - Chapitre 7 remesuré le 25 décembre 2026 (v0.343, 30 tirages, `design/Remesure_chapitre7_v0343.md`) : dans la cible (56 % Alliance, 61 % Horde), le Pont d'Obsidienne (66) n'est plus un pic de difficulté. Proposé : clore la question. Facultatif, côté Horde seulement : la 64 est trop facile (80 %) et la 68 la plus dure (41 %).
-- Horde après la v0.344 : seize missions restent trop faciles en Normal (8, 9, 10, 16, 19, 30, 36, 37, 62, 72, 85, 91, 92, 151, 155, 192) et trois en Héroïque (37, 92, 155). La 30 et la 155 répondraient aux sprinters ; non demandé.
+- Horde, Normal, trois défenseurs : après les vingt-huit corrections, seules les missions 1 à 3 (prise en main) dépassent nettement 70 % ; 21 autres le dépassent de peu, dans la marge d'erreur. À six défenseurs, quinze des vingt-huit missions restent au-dessus de 70 % : la cible vaut-elle aussi à six ? Au porteur.
+- Horde, missions tardives (117, 151, 158, 172, 176, 192, 194) : seule la Démolition dépasse 40 %, le chaman finit entre 4 et 16 %. Écart entre arbres antérieur aux renforts, non traité.
 - Arbres du mage et du chaman : ils supposent d'acheter cette unité (100 or) à l'ouverture.
 - Talents des deux factions aux chapitres 4 à 7 ; chapitres 1 à 3 non remesurés avec les talents abaissés de l'Alliance.
 
