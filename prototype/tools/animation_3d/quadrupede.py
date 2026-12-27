@@ -63,6 +63,9 @@ class Unite:
         self.vues, self.allure = self.cfg["vues"], self.cfg["allure"]
         self.brut = copy.deepcopy(self.vues)  # coordonnées de la peinture, avant agrandissement d'une patte
         for v in self.vues.values():
+            for n, d in v.get("loin", {}).items():  # patte éloignée peinte trop bas : `glisse` [x, y] la déplace en entier
+                if "glisse" in d:
+                    v["os"][n], v["attache"][n] = ((np.array(q, float) + d["glisse"]).tolist() for q in (v["os"][n], v["attache"][n]))
             for n, g in v.get("grossit", {}).items():
                 va, _ = agrandi(v["os"][n], g)
                 for q in v.get("contour_vivant", {}).get(n, []):
@@ -167,7 +170,16 @@ def decoupe_dessous(u, v):
         m |= np.isin(lab, [i for i in range(1, n) if st[i, 4] < 4000]).astype(np.uint8)
         n, lab, st, _ = cv2.connectedComponentsWithStats(m)
         m = lab == 1 + st[1:, 4].argmax()
-        A = np.maximum(np.clip(flou(cv2.dilate(m.astype(np.uint8), noyau(3)), 1) * 1.2, 0, 1), flou(poly(sh, d["haut"]), d.get("fondu", 9)))
+        if "bavure" in d:  # la zone passe un peu au-delà du trait : ce qui reste entre le trait et son bord est de la fourrure du corps
+            clair = m & (P[..., :3] @ MOYEN > d["bavure"]) & (P[..., 3] > 200)
+            n, lab, st, _ = cv2.connectedComponentsWithStats(clair.astype(np.uint8), connectivity=4)
+            bord = np.isin(lab, np.unique(lab[clair & (cv2.erode((z & (P[..., 3] > 200)).astype(np.uint8), noyau(5)) == 0)]))
+            dehors = bord & np.isin(lab, [i for i in range(1, n) if st[i, 4] < 2500])
+            net = cv2.morphologyEx((m & ~(cv2.dilate(dehors.astype(np.uint8), noyau(3)) > 0)).astype(np.uint8), cv2.MORPH_OPEN, noyau(5)) > 0
+            A = np.clip(flou(net, .7) * 1.1, 0, 1) * ~dehors
+        else:
+            A = np.clip(flou(cv2.dilate(m.astype(np.uint8), noyau(3)), 1) * 1.2, 0, 1)
+        A = np.maximum(A, flou(poly(sh, d["haut"]), d.get("fondu", 9)))
         if "net" in d:  # le fondu du haut s'arrête au contour de la patte : au-delà, il ferait un voile quand elle recule
             A = A * flou(poly(sh, d["net"]), .7)
         F[nom] = np.dstack([P[..., :3], P[..., 3] * A])
@@ -178,6 +190,8 @@ def decoupe_dessous(u, v):
         m = poly(sh, d["zone"])
         if "loin" in part:  # rien à prolonger : la patte entière est peinte jusque sous le corps
             F[nom] = np.dstack([part["loin"][..., :3], part["loin"][..., 3] * poly(sh, d["entiere"])])
+            if "glisse" in d:
+                F[nom] = np.roll(F[nom], [int(k) for k in d["glisse"]], (1, 0))
             T[..., 3] *= 1 - m
             continue
         q, k = np.array(d["coupe"], float), d.get("axe", 0)

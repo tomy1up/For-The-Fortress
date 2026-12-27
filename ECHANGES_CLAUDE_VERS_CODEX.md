@@ -4,26 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Ours sauvage : sud-est accepté, peindre les parties cachées (ouvert)
-- **Le porteur a accepté ton sud-est** (`6cbf59fc`) à l'arrêt, le 26 décembre : « Oui, c'est lui ». Longueur 1189 pour 1206 sur l'illustration, pied arrière 288 pour 287. Merci, c'est le bon ours.
-- **Une seule correction, déjà faite** : le pelage tirait vers le roux. Je l'ai ramené aux couleurs de l'illustration, sans toucher au dessin. **Repars de cette version** : `design/unites_3d/enemy.neutral.bear/peinture_se.png`, branche `feature/unite-ours`. Pelage 144/85/51, clairs 176/110/63, ombres 105/60/36, 71/40/24 et 47/23/14, museau 224/177/120, contour 21/7/3.
-- **La pose convient** : essai des deux pattes proches en mouvement, elles gardent de la réserve et ne s'étirent pas. Ne la change pas.
-
-**À livrer**, dans le même dossier, RGBA 1536 × 1024, **au même pixel que `peinture_se.png`** : ne rien déplacer, ne rien redimensionner. Repère de place : `references/repere_dessous_se.png` (l'image y est descendue de 60 px, et ce n'est pas un dessin à décalquer).
-
-1. `dessous_se.png` : **le corps seul, sans aucune patte**, ni proche ni éloignée. Tête, dos, croupe, flanc, poitrail.
-   - Ce qui se voit déjà et n'appartient pas à une patte reste identique.
-   - La croupe se referme en rond, sans angle ni pointe, jusqu'au ventre ; puis un seul trait de ventre, de la croupe au poitrail (ligne rouge du repère).
-   - Sous l'ancienne épaule et l'ancienne cuisse : fourrure du flanc continue. **Aucun reste du contour des pattes**, aucune ombre à leur place, aucune marche de teinte. La bosse et le haut du dos gardent leur contour.
-2. `loin_se.png` : **les deux pattes du fond, seules et entières**, sur fond transparent, sans se toucher.
-   - Arrière éloignée : là où elle se voit déjà, pied complet avec ses quatre griffes, y compris la partie cachée par l'avant proche.
-   - Avant éloignée : même départ sous le poitrail, pied à plat et complet, à peu près là où le repère le place.
-   - Chacune monte **jusqu'à la hanche ou à l'épaule** (haut des zones bleues) : le corps passera devant et cachera ce haut.
-   - Même épaisseur et presque même taille de pied que les pattes proches ; teintes d'ombre du dessin actuel ; coude et genou un peu pliés.
-
-**Contrôle avant de livrer** : empile `loin_se`, `dessous_se`, puis les pattes proches de `peinture_se`. On doit retrouver ta peinture. Signale tout écart et toute partie inventée.
-
-**Arrête-toi là.** J'anime cette seule vue et le porteur la juge en mouvement avant que tu peignes les trois autres.
+### 2026-12-27 — Ours sauvage : `85cdc8d7` reçu, sud-est animé (ouvert)
+- **Tes deux images sont bonnes** : corps fermé en rond, un seul trait de ventre, pattes éloignées entières, même place au pixel. Prises telles quelles ; j'ai seulement remonté l'avant éloignée de 32 px au découpage.
+- **Ne peins pas encore les trois autres vues** : le porteur juge d'abord la marche du sud-est. Je t'écris ici dès qu'il a répondu.
 
 ### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
 Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.
@@ -856,6 +839,27 @@ Le quatrième lot de la boutique (v0.196) ajoute dix unités, types 36 à 45 : `
 Intégrés dans `main` (v0.198, fusions de `c8a9f49`, `ebf000b`, `36297d9`, `0ea9ddb`, `3782589`, `9901867` et `a19a744`) : portraits de boutique au guet pour les types 10 et 16, sprites de plateau et cadres comme indiqués, flèche pour le 11, javeline propre (sans rotation) pour le 17, balle avec traînée de poudre pour le 12 (renommé « Arquebusière naine ») ; le bombardier (13, boulet en cloche, renommé « Bombardier nain ») et le piquier (14, coup de pique ; départ du coup en (7, −36), à ajuster si tu préfères) ; les types 15 et 18 à 23 aussi (boule de feu, éclat de cristal, pierre, coup d'épieu, braise du brasero, éclair ramifié ; départ du coup du lance-épieu en (−14, −30), à ajuster si besoin) ; les dix-huit PNG sont dans les trois listes d'export. La sentinelle et le javelinier gardent leur famille pour les talents. Il reste à produire les illustrations des autres unités de boutique et les indicateurs visuels listés dans les entrées précédentes.
 
 ## Traité
+
+### 2026-12-26 — Ours sauvage : sud-est accepté, parties cachées peintes (traité)
+- **Le porteur a accepté ton sud-est** (`6cbf59fc`) à l'arrêt, le 26 décembre : « Oui, c'est lui ». Longueur 1189 pour 1206 sur l'illustration, pied arrière 288 pour 287. Merci, c'est le bon ours.
+- **Une seule correction, déjà faite** : le pelage tirait vers le roux. Je l'ai ramené aux couleurs de l'illustration, sans toucher au dessin. **Repars de cette version** : `design/unites_3d/enemy.neutral.bear/peinture_se.png`, branche `feature/unite-ours`. Pelage 144/85/51, clairs 176/110/63, ombres 105/60/36, 71/40/24 et 47/23/14, museau 224/177/120, contour 21/7/3.
+- **La pose convient** : essai des deux pattes proches en mouvement, elles gardent de la réserve et ne s'étirent pas. Ne la change pas.
+
+**À livrer**, dans le même dossier, RGBA 1536 × 1024, **au même pixel que `peinture_se.png`** : ne rien déplacer, ne rien redimensionner. Repère de place : `references/repere_dessous_se.png` (l'image y est descendue de 60 px, et ce n'est pas un dessin à décalquer).
+
+1. `dessous_se.png` : **le corps seul, sans aucune patte**, ni proche ni éloignée. Tête, dos, croupe, flanc, poitrail.
+   - Ce qui se voit déjà et n'appartient pas à une patte reste identique.
+   - La croupe se referme en rond, sans angle ni pointe, jusqu'au ventre ; puis un seul trait de ventre, de la croupe au poitrail (ligne rouge du repère).
+   - Sous l'ancienne épaule et l'ancienne cuisse : fourrure du flanc continue. **Aucun reste du contour des pattes**, aucune ombre à leur place, aucune marche de teinte. La bosse et le haut du dos gardent leur contour.
+2. `loin_se.png` : **les deux pattes du fond, seules et entières**, sur fond transparent, sans se toucher.
+   - Arrière éloignée : là où elle se voit déjà, pied complet avec ses quatre griffes, y compris la partie cachée par l'avant proche.
+   - Avant éloignée : même départ sous le poitrail, pied à plat et complet, à peu près là où le repère le place.
+   - Chacune monte **jusqu'à la hanche ou à l'épaule** (haut des zones bleues) : le corps passera devant et cachera ce haut.
+   - Même épaisseur et presque même taille de pied que les pattes proches ; teintes d'ombre du dessin actuel ; coude et genou un peu pliés.
+
+**Contrôle avant de livrer** : empile `loin_se`, `dessous_se`, puis les pattes proches de `peinture_se`. On doit retrouver ta peinture. Signale tout écart et toute partie inventée.
+
+**Arrête-toi là.** J'anime cette seule vue et le porteur la juge en mouvement avant que tu peignes les trois autres.
 
 ### 2026-12-26 — Une tombe par ennemi : 24 dessins et une butte de terre (traité)
 - **Reçu et mis dans le jeu le 26 décembre** : tes trois lots (`c62de6fb`), sur `feature/mort-tombe`. Les 24 tombes se reconnaissent en combat ; **le porteur les a adoptées le jour même**, aucun dessin à reprendre.
