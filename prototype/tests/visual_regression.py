@@ -51,7 +51,7 @@ ARMY_VARIANTS = ["mountain31play", "garrison94play", "necro195play"]
 # Affixes de mission (variante main.gd, instants de combat en secondes simulées).
 AFFIX_VARIANTS = {"ash71play": "3,11,13.5,15,17", "dune115play": "6,12,20", "mine135play": "6,14,24", "coast175play": "6,12,20"}
 # Une mission par chapitre (variante `<nom>play` de main.gd : deux défenseurs posés), vagues 1, 5 et 10.
-MISSION_VARIANTS = ["mountain31play", "marsh51play", "volcano61play", "ash71play", "citadel87play", "garrison94play", "dune105play", "mine125play", "sky145play", "coast165play", "necro195play"]
+MISSION_VARIANTS = ["ford11play", "mountain31play", "marsh51play", "volcano61play", "ash71play", "citadel87play", "garrison94play", "dune105play", "mine125play", "sky145play", "coast165play", "necro195play"]
 MISSION_TIMELINE = "1:3,5:6,10:4"
 
 

@@ -11,6 +11,8 @@ const AllianceArt = preload("res://scripts/alliance_art.gd")
 const EnemyArt = preload("res://scripts/enemy_art.gd")
 const EnemyWalkArt = preload("res://scripts/enemy_walk_art.gd")
 const SheetAnimations = preload("res://scripts/animation_library.gd")
+const RoadTiles = preload("res://scripts/road_tiles.gd")
+const TerrainBoard = preload("res://scripts/terrain_board.gd")
 const DecorArt = preload("res://scripts/decor_art.gd")
 const TombArt = preload("res://scripts/tomb_art.gd")
 var walking_meshes:=EnemyWalkArt.new()
@@ -83,8 +85,11 @@ func signal_wave_started() -> void:
 
 var font: Font = ThemeDB.fallback_font
 
+var _terrain_board := TerrainBoard.new()
+
 func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	add_child(_terrain_board)
 
 func _process(delta: float) -> void:
 	_track_defenders()
@@ -2226,6 +2231,20 @@ static func stage_before(a: Dictionary, b: Dictionary) -> bool:
 	if a.depth != b.depth: return a.depth < b.depth
 	return a.rank < b.rank if a.rank != b.rank else a.order < b.order
 
+## Chemin des attaquants, dalle par dalle (`road_tiles.gd`). Les formes ne sont refaites que si la carte change.
+var _road: Dictionary = {}
+
+func _draw_road(definition: Dictionary, limits: Rect2) -> void:
+	var routes: Array = routes_for(definition)
+	var key: int = hash([routes.map(func(route: Dictionary) -> Array: return route.path_points),str(definition.decoration),limits])
+	if _road.get("key") != key:
+		_road = RoadTiles.build(routes,project,RoadTiles.style(str(definition.decoration)).tones,limits)
+		_road.key = key
+	var style: Dictionary = RoadTiles.style(str(definition.decoration))
+	draw_mesh(_road.mesh,null)
+	draw_multiline(_road.joints,style.joint,RoadTiles.JOINT_WIDTH,true)
+	draw_multiline(_road.edges,style.edge,RoadTiles.EDGE_WIDTH,true)
+
 func _draw() -> void:
 	_stage.clear()
 	_flat_marks.clear()
@@ -2238,30 +2257,35 @@ func _draw() -> void:
 	var board: Vector2i = definition.size
 	var ghost: Dictionary = purchase_ghost()
 	var corners: Array[Vector2] = [Vector2.ZERO, Vector2(board.x, 0), Vector2(board.x, board.y), Vector2(0, board.y)]
-	var base := PackedVector2Array()
-	for corner in corners:
-		base.append(project(corner) + Vector2(0, 16))
-	draw_colored_polygon(base, Color("172c2b"))
 	var palette: Dictionary = DecorArt.palette(str(definition.decoration),model.faction if model != null else 0)
-	# Deux faces donnent de l'épaisseur au plateau, sans déplacer sa surface logique.
-	for edge in [[corners[1],corners[2],Color("315247") if marsh else Color("4a403d") if volcanic else Color("4a4a52") if citadel else Color("34444c") if mountain else Color("263e34")],[corners[2],corners[3],Color("233e37") if marsh else Color("352e2d") if volcanic else Color("35353c") if citadel else Color("27363f") if mountain else Color("1c322c")]]:
-		var first: Vector2 = project(edge[0])
-		var last: Vector2 = project(edge[1])
-		var face_color: Color = edge[2] if palette.is_empty() else palette.face_right if edge[0] == corners[1] else palette.face_left
-		draw_colored_polygon(PackedVector2Array([first,last,last+Vector2(0,16),first+Vector2(0,16)]),face_color)
-	polygon(corners, palette.ground if not palette.is_empty() else MarshArt.GROUND if marsh else Color("3d3837") if volcanic else Color("55555d") if citadel else Color("4a5b65") if mountain else Color("3a513e"))
+	var relief: bool = _terrain_board.display(str(definition.get("id","")),str(definition.decoration),model.faction if model != null else 0) # Plateau peint du biome, derrière tout le reste.
+	if not relief:
+		var base := PackedVector2Array()
+		for corner in corners:
+			base.append(project(corner) + Vector2(0, 16))
+		draw_colored_polygon(base, Color("172c2b"))
+		# Deux faces donnent de l'épaisseur au plateau, sans déplacer sa surface logique.
+		for edge in [[corners[1],corners[2],Color("315247") if marsh else Color("4a403d") if volcanic else Color("4a4a52") if citadel else Color("34444c") if mountain else Color("263e34")],[corners[2],corners[3],Color("233e37") if marsh else Color("352e2d") if volcanic else Color("35353c") if citadel else Color("27363f") if mountain else Color("1c322c")]]:
+			var first: Vector2 = project(edge[0])
+			var last: Vector2 = project(edge[1])
+			var face_color: Color = edge[2] if palette.is_empty() else palette.face_right if edge[0] == corners[1] else palette.face_left
+			draw_colored_polygon(PackedVector2Array([first,last,last+Vector2(0,16),first+Vector2(0,16)]),face_color)
+	if not relief: polygon(corners, palette.ground if not palette.is_empty() else MarshArt.GROUND if marsh else Color("3d3837") if volcanic else Color("55555d") if citadel else Color("4a5b65") if mountain else Color("3a513e"))
 	if marsh:
 		var ponds: Dictionary = MarshArt.pool_layer(str(definition.get("id","")))
 		if ponds.is_empty(): MarshArt.draw_ground(self,project,false,definition.get("water_areas",MarshArt.POOLS))
 		else: draw_texture_rect(ponds.texture,ponds.area,false) # Bassins dessinés par Codex (missions 41 à 50), avant la chaussée.
-	for x in range(board.x+1):
-		draw_line(project(Vector2(x, 0)), project(Vector2(x, board.y)), Color(0.75, 0.86, 0.7, 0.055), 1)
-	for y in range(board.y+1):
-		draw_line(project(Vector2(0, y)), project(Vector2(board.x, y)), Color(0.75, 0.86, 0.7, 0.055), 1)
+	if not relief: # Joints des dalles aux demi-entiers, comme ceux du chemin ; un plateau peint porte déjà les siens.
+		for x in range(board.x):
+			draw_line(project(Vector2(x+0.5, 0)), project(Vector2(x+0.5, board.y)), Color(0.75, 0.86, 0.7, 0.055), 1)
+		for y in range(board.y):
+			draw_line(project(Vector2(0, y+0.5)), project(Vector2(board.x, y+0.5)), Color(0.75, 0.86, 0.7, 0.055), 1)
 	if definition.decoration == "valley":
 		var river: Dictionary = DecorArt.ford_overlay(str(definition.get("id","")),"riviere_du_gue")
 		if river.is_empty(): _draw_valley_water()
 		else: draw_texture_rect(river.texture,river.rect,false) # Rivière dessinée par Codex, sous la chaussée.
+		var fall: Dictionary = DecorArt.ford_overlay(str(definition.get("id","")),"cascade_gue")
+		if relief and not fall.is_empty(): draw_texture_rect(fall.texture,fall.rect,false) # La rivière tombe du bord du plateau.
 	var ash: Dictionary = DecorArt.overlay(str(definition.decoration))
 	if not ash.is_empty(): draw_texture(ash.texture,ash.position) # Cendres : après la couleur du sol, avant la chaussée.
 	var screen_routes: Array[PackedVector2Array] = []
@@ -2269,11 +2293,8 @@ func _draw() -> void:
 		var route := PackedVector2Array()
 		for point in entry.path_points: route.append(project(point))
 		screen_routes.append(route)
-	for route in screen_routes: draw_polyline(route,Color("2d3a42") if mountain else Color("26372e"),28,true)
-	for route in screen_routes:
-		draw_polyline(route,MarshArt.ROAD if marsh else Color("b3a17b"),20,true)
-		for point in route: draw_circle(point,10,MarshArt.ROAD if marsh else Color("b3a17b"))
-	for route in screen_routes: draw_polyline(route,Color("c7b58d"),2,true)
+	_draw_fortress_yard(project(_map_path()[-1]))
+	_draw_road(definition,Rect2() if relief else Rect2(Vector2.ZERO,Vector2(board)))
 	# Tronçons inondés : repère fonctionnel provisoire, habillage à produire (TODO_VISUELS.md).
 	var water: Dictionary = DecorArt.water_overlay_for(definition)
 	if not water.is_empty():
@@ -2282,9 +2303,6 @@ func _draw() -> void:
 		for line in flooded_polylines(definition):
 			draw_polyline(line,Color(0.22,0.5,0.58,0.62),20,true)
 			draw_polyline(line,Color(0.55,0.82,0.88,0.55),2,true)
-	if marsh:
-		var paths: Array = routes_for(definition).map(func(route):return route.path_points)
-		MarshArt.draw_joints(self,project,paths)
 	var highlighted_segments := {}
 	for index in highlighted_entries:
 		if index < 0 or index >= screen_routes.size():
@@ -2328,7 +2346,6 @@ func _draw() -> void:
 		draw_polyline(PackedVector2Array([diamond[0], diamond[1], diamond[2], diamond[3], diamond[0]]), Color("ddbd78") if selected == index else Color("779b89"), 2, true)
 		if index in open_slots: _draw_open_synergy_slot(center,diamond,link_spots.get(index,center))
 		if selected == index: _draw_slot_selection(center)
-	_draw_fortress_yard(project(_map_path()[-1]))
 	var inspected_entry: int = inspected_entry_index()
 	for index in range(screen_routes.size()):
 		var entrance: Vector2 = screen_routes[index][0]
@@ -3251,6 +3268,10 @@ func _draw_board_captions() -> void:
 
 ## Cour de la forteresse : à plat, sous les volumes.
 func _draw_fortress_yard(anchor: Vector2) -> void:
+	var terrain: Dictionary = _terrain_board.shown
+	if terrain.has("yard"):
+		draw_texture_rect(terrain.yard,Rect2(anchor+terrain.yard_rect.position,terrain.yard_rect.size),false) # Cour dallée dessinée par Codex.
+		return
 	var center: Vector2 = fortress_center(anchor)
 	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
 

@@ -56,17 +56,6 @@ static func draw_ground(canvas: CanvasItem, projection: Callable, miniature: boo
 			var finish: Vector2 = projection.call(pool.position+Vector2(pool.size.x*0.75,pool.size.y*(0.25+index*0.23)))
 			canvas.draw_line(start,finish,Color("3d6a61"),0.6 if miniature else 1.2,true)
 
-static func draw_joints(canvas: CanvasItem, projection: Callable, paths: Array) -> void:
-	for path in paths:
-		for index in range(1,path.size()):
-			var first: Vector2 = projection.call(path[index-1])
-			var last: Vector2 = projection.call(path[index])
-			var side := (last-first).normalized().orthogonal()*8.5
-			var count: int = floori(path[index-1].distance_to(path[index]))
-			for step in range(1,count):
-				var center: Vector2 = first.lerp(last,float(step)/count)
-				canvas.draw_line(center-side,center+side,Color("8a9680"),1.0,true)
-
 static func bounds(center: Vector2, kind: String) -> Rect2:
 	if kind=="willow": return Rect2(center+Vector2(-16,-46),Vector2(32,60))
 	if kind=="ruin": return Rect2(center+Vector2(-13,-30),Vector2(26,38))

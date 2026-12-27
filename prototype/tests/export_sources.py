@@ -71,7 +71,7 @@ SOURCE_PATHS += ('scripts/inspection_marks.gd',)
 # Capacités des biomes, chronologie et survol croisé dans la prévision de vague (v0.311, maquettes de Codex acceptées par le porteur le 5 décembre 2026).
 SOURCE_PATHS += ('scripts/forecast_marks.gd',)
 # Affixe et rappel en deux cadres et totaux de la mission sous le plateau (v0.312, maquettes de Codex acceptées par le porteur le 4 décembre 2026).
-SOURCE_PATHS += ('scripts/mission_marks.gd',)
+SOURCE_PATHS += ('scripts/mission_marks.gd','scripts/road_tiles.gd','scripts/terrain_board.gd')
 # Fiche détaillée d'une offre de bonus : pictogrammes, lignes par défenseur, prix, PV et or de combat (v0.313, maquettes de Codex acceptées par le porteur le 5 décembre 2026).
 SOURCE_PATHS += ('scripts/offer_sheet.gd',)
 # Encarts de forteresse et d'économie du détail des offres : Intérêts, Réparations, Pacte de sang, Herse, Muraille vivante, Dernier souffle (v0.314, maquettes de Codex acceptées par le porteur le 5 décembre 2026).
