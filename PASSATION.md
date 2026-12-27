@@ -6,7 +6,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **En cours, 27 décembre : plateaux en relief** (`feature/decors-biomes`, copie « - Chute orc », Dev4). Demande du porteur inspirée des cartes de *Dofus* ; « Oui, le Gué d'abord ». Fiche : `design/Decors_biomes.md`.
 - **Fait** : trois couches peintes par biome (`terrains` de `decor.json`), silhouette facultative par carte, images du Gué de Codex reprises de `dd652e07` (deux commits repris par `cherry-pick` ; `art/codex` n'est pas fusionnée). Contour sombre des textes posés à même le décor.
-- **Contrôles** : `test_decor_art.gd` 44 993 contrôles ; missions 31 et 145 identiques au pixel près à la v0.346 ; dix cartes du Gué regardées. Régression complète et comparaison des captures lancées après ce commit, résultat à ajouter ici.
+- **Contrôles** : `test_decor_art.gd` 44 993 contrôles ; missions 31 et 145 identiques au pixel près à la v0.346 ; dix cartes du Gué regardées. **Pas encore faits** : régression complète et comparaison des captures (mises en attente, arrêtées avant la fin le 27 décembre). La v0.347 (`6dddd5c5`) reste à intégrer avant de les lancer.
 - **À savoir** : les poses d'unités se photographient sur la carte du Gué, donc leurs références de captures changent toutes. À renouveler à la préparation de la version, pas avant.
 - **Suite** : avis du porteur ; assemblage des silhouettes par le jeu, pour ne pas stocker environ 150 Mo d'images ; miniatures du menu de campagne ; autres biomes.
 
