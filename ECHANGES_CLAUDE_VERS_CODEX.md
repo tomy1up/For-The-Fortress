@@ -8,29 +8,32 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 À commencer quand le porteur te transmet cette commande : il juge d'abord le gabarit. Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
 - **Pourquoi** : le porteur a refusé les deux vues de dos, « bien trop fin et allongé par rapport aux autres vues », puis une première correction, plus épaisse : « de dos il me parait trop différent de la version face, comme si il était trop potelé des pattes ou autre ».
 - **La cause est la posture, pas l'épaisseur.** J'ai construit un mannequin 3D sur ta vue sud-est, puis je l'ai tourné de dos avec la même caméra. De face, le Loup est voûté : les épaules sont le point le plus haut, la tête est basse devant elles. Livré de dos, il a le dos presque plat, les épaules environ 200 px trop basses, et la tête haute, environ 200 px trop loin devant.
-- **À regarder d'abord** : `references/proportions_dos.png`, avec le mannequin en bas.
+- **À regarder d'abord** : `references/proportions_dos.png`, avec le mannequin en bas. Le mannequin donne la posture seulement : ses cuisses sont trop grosses, suis celles du gabarit.
 
 **1. Nord-est et nord-ouest, les cinq calques de chacune** : `peinture_`, `dessous_`, `loin_`, `pres_`, `queue_`. Mêmes noms.
-- **Toile de 1536 × 1152**, 128 px de plus en hauteur : les épaules montent plus haut que l'ancienne toile. **Même échelle qu'avant, ne réduis pas le Loup.** Les pieds gardent leur place à l'écran, 64 px plus bas dans la toile.
-- Suis `references/gabarit_ne.png` et `references/gabarit_nw.png`, à l'échelle 1. Ce sont tes peintures déformées : **garde leur silhouette, refais le trait et la fourrure**, qui y sont étirés.
+- **Toile de 1536 × 1152**, 128 px de plus en hauteur : les épaules montent plus haut que l'ancienne toile. **Même échelle qu'avant, ne réduis pas le Loup.** Les pieds gardent leur place à l'écran, 64 px plus bas dans la toile, sauf l'arrière proche, qui suit le gabarit.
+- Suis `references/gabarit_ne.png` et `references/gabarit_nw.png`, à l'échelle 1. Ce sont tes peintures déformées, avec la patte arrière proche de tes vues de face : **garde leur silhouette, refais le trait et la fourrure**, qui y sont étirés.
 - **Épaules et crinière** : grosse masse voûtée, point le plus haut du Loup, avec les mêmes touffes hérissées que de face.
 - **Tête** : basse, serrée contre les épaules, en partie cachée par la crinière. L'oreille éloignée dépasse à peine, le museau aussi. Même grosseur de tête que de face.
 - **Dos** : il descend nettement des épaules vers la croupe. Croupe et queue plus basses que les épaules.
 - **Pattes** : longues et fines comme de face, pas potelées. Même largeur de patte et de pied que dans tes vues de face.
+- **Cuisse arrière proche** : le porteur a jugé celles de tes vues de dos « en rien comparables avec les cuisses arrières de la vue de face ». Elles étaient environ 1,8 fois trop larges. Nord-est : reprends la patte arrière droite de `pres_se.png`, avec ses touffes crème et son bas de patte crème. Nord-ouest : la gauche de `pres_sw.png`. Environ 190 px de large au milieu de la cuisse. Le haut se fond dans la croupe, sans trait.
+- **Dessous du corps** (`dessous_`), visible dès que la cuisse avance : la croupe reste grise jusqu'en bas, **sans bande crème**, et son contour remonte en pente douce vers le ventre, comme dans le gabarit. Le crème commence sous le flanc, en touffes. **Aucun ancien contour de cuisse** peint sur le corps : au nord-est, il formait un raccord visible.
+- **Patte arrière éloignée** : même gris foncé dans les deux vues, pas de taupe au nord-ouest.
 - Articulations du gabarit, en pixels de la nouvelle toile :
 
 | Vue | Patte | Épaule ou hanche | Coude ou genou | Poignet ou jarret | Cheville | Pied |
 | --- | --- | --- | --- | --- | --- | --- |
 | ne | avant proche | 921, 437 | 985, 612 | 1088, 760 | 1090, 803 | 1140, 838 |
 | ne | avant éloignée | 930, 454 | 880, 594 | 890, 674 | 892, 724 | 930, 764 |
-| ne | arrière proche | 654, 513 | 735, 690 | 596, 833 | 586, 940 | 639, 995 |
+| ne | arrière proche | 654, 513 | 639, 730 | 499, 801 | 476, 893 | 514, 953 |
 | ne | arrière éloignée | 530, 494 | 545, 644 | 410, 764 | 372, 874 | 420, 924 |
 | nw | avant proche | 589, 447 | 516, 620 | 414, 762 | 405, 805 | 353, 841 |
 | nw | avant éloignée | 590, 454 | 640, 594 | 605, 674 | 606, 724 | 565, 764 |
-| nw | arrière proche | 846, 515 | 752, 672 | 936, 846 | 930, 943 | 872, 991 |
+| nw | arrière proche | 846, 515 | 821, 694 | 1001, 793 | 1036, 895 | 996, 947 |
 | nw | arrière éloignée | 990, 494 | 975, 644 | 1120, 764 | 1130, 874 | 1080, 924 |
 
-- **La cuisse proche passera devant la patte avant** quand elle avance : elle est plus près de nous. Peins son bord avant avec son contour complet, du dos jusqu'au genou.
+- **La cuisse proche passera devant la patte avant** quand elle avance : elle est plus près de nous. Peins son bord avant avec son contour complet, de la hanche au genou.
 - **Chevilles et jarrets proches** : un creux doux, sans encoche profonde juste au-dessus du pied. Dans le gabarit, cette encoche s'ouvre en trou quand la patte se plie.
 - Rappel des remarques de l'entrée suivante : le haut caché de `loin_ne` et `loin_nw` reste sous la ligne de la croupe.
 
