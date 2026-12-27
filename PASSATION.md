@@ -2,12 +2,13 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 26 décembre 2026 — Claude Code (v0.346 publiée)
+## État au 27 décembre 2026 — Claude Code (v0.346 publiée, v0.347 préparée)
 
-**En attente, hors version : vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre), branche `feature/horde-missions-faciles`, copie `C:\Projet\For the Fortress! - Capitaine orc`, v0.346 réunie. Fiche `design/Missions_faciles_Horde.md`.
-- **Contenu** : renforts en sangliers sauvages et éclaireurs elfes, PV légèrement baissés en Normal aux missions 16, 19, 37 et 91, PV héroïques recalés. En moyenne, seize premières : 84 à 63 % en Normal, 62 à 53 % en Héroïque ; douze suivantes : 80 à 63 % et 56 à 51 %. Toutes dans la cible à trois défenseurs.
-- **Contrôles** : régression 217 suites sur 218 du premier coup, la 218e (`test_menus_v299.gd`, liste des missions à dix types d'ennemis) corrigée et repassée seule, 2 208 099 contrôles au total ; défauts volontaires 13 sur 13 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; marges rejouées à l'identique sur le jeu ; captures des missions 31 et 62 comparées, deux de la 62 renouvelées. Régression visuelle entière, export et paquet non faits.
-- **Reste** : version, GDD, notes et paquet, à la demande du porteur. Numéros convenus avec Dev4 : 0.347, GDD 1.89, décisions à partir de MAJ-210.
+**v0.347 préparée, non publiée** (« Oui, prépare-la »), branche `feature/horde-missions-faciles`, copie `C:\Projet\For the Fortress! - Capitaine orc` : **vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre). GDD 1.89, MAJ-210. Fiche `design/Missions_faciles_Horde.md`, notes `design/essais/v0347_release_notes.md`.
+- **Contenu** : renforts en sangliers sauvages et éclaireurs elfes ; PV un peu abaissés en Normal aux missions 16, 19, 37 et 91, et en Héroïque dans seize missions. Meilleure armée, 30 tirages : 82 à 63 % en Normal, 59 à 52 % en Héroïque. Toutes dans la cible à trois défenseurs.
+- **Contrôles** : régression 218 suites sur 218, 2 208 099 contrôles ; défauts volontaires 13 sur 13 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; captures 259 comparées, aucun écart (deux de la mission 62 renouvelées avant) ; paquet 1 050 cas sur 1 050, 1 282 sources, ZIP `cb76f378…` (`dist/v0347-validation/`, `dist/v0347-verification/`).
+- **Reste, avec l'accord du porteur** : avancer `main`, tag `v0.347`, release avec le ZIP vérifié, nettoyage de `dist/`.
+- **Docx** : lancer `docx20.py` avec `GDD_DEPOT="<copie de travail>/"`, sinon il lit le dossier principal.
 
 **v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
 - **Décisions du porteur, 26 décembre** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité ; « Garder l'éclatement » pour le Golem de magma ; « Oui, je les adopte » pour les 24 dessins ; « Dans la 0.346 ». Fiche : `design/Tombes_ennemis.md`.

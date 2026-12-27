@@ -1,6 +1,6 @@
 # Vingt-huit missions trop faciles de la Horde
 
-**Statut.** Deux demandes du porteur : 26 décembre 2026, « corrige les missions trop faciles de la Horde » (les seize missions annoncées dans les notes de la v0.344), puis 27 décembre, « Oui, corrige-les » (douze autres, trouvées en mesurant toute la campagne). Types d'ennemis, quantités et PV : **réglages de prototype à confirmer en partie réelle**. Parties simulées, pas un avis de jeu.
+**Statut.** Deux demandes du porteur : 26 décembre 2026, « corrige les missions trop faciles de la Horde » (les seize missions annoncées dans les notes de la v0.344), puis 27 décembre, « Oui, corrige-les » (douze autres, trouvées en mesurant toute la campagne). Livrée dans la v0.347 (MAJ-210). Types d'ennemis, quantités et PV : **réglages de prototype à confirmer en partie réelle**. Parties simulées, pas un avis de jeu.
 
 ## Résultat
 
@@ -92,9 +92,9 @@ En Héroïque, aucune mission connue ne dépasse 70 %. Six étaient douteuses (5
 - Réglages essayés sur la partie témoin de chaque mission (celle des suites de campagne) avant toute mesure : la copie redonne les PV restants des suites sur les neuf missions où elles les affichent (30, 62, 72, 85, 91, 92, 151, 155, 192), et les limites connues des missions 36, 37 et 62.
 - 576 marges rejouées sur le catalogue du jeu : toutes identiques aux essais. Mission 19 rejouée après son changement : 270 marges à trois défenseurs et 108 à six, toutes identiques. Douze missions suivantes : 432 marges en Normal, 432 en Héroïque et 12 parties témoins, toutes identiques.
 - `test_wave_reinforcements.gd` contrôle les renforts et les coefficients des vingt-huit missions. Défauts volontaires : 13 sur 13 détectés (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`).
-- Régression complète, v0.346 réunie : 217 suites sur 218 du premier coup, 22 tests Python. La 218e, `test_menus_v299.gd`, tenait la liste des missions héroïques à plus de neuf types d'ennemis ; la 136 y entre avec ses sangliers (dix types, liste défilante regardée en haut et en bas). Attente corrigée, suite repassée seule. Total : 2 208 099 contrôles. L'armée de référence gagne toutes les missions que les suites lui font jouer.
-- Régression visuelle ciblée sur les deux missions modifiées qui ont des captures. Mission 62 : deux images changées sur quatre, les 8 sangliers ajoutés en vague 3 ; références renouvelées après regard. Mission 31 : cinq images identiques, ses renforts arrivent aux vagues 4, 6 et 8, qui n'ont pas de capture. La régression visuelle entière reste à faire à la préparation de la version.
-- Plateau regardé aux missions 8, 16 et 19, vagues renforcées : lisible (la 19 avec son réglage définitif). Même contrôle aux missions 5, 20, 64, 79, 117, 136, 158, 172 et 194 ; mission 136 comparée à l'Alliance au même instant : huit ennemis d'écart, les sangliers ajoutés. Missions 31 et 176 non regardées en combat.
+- Régression complète, v0.346 réunie : 217 suites sur 218 du premier coup, 22 tests Python. La 218e, `test_menus_v299.gd`, tenait la liste des missions héroïques à plus de neuf types d'ennemis ; la 136 y entre avec ses sangliers (dix types, liste défilante regardée en haut et en bas). Attente corrigée. Régression refaite en entier pour la v0.347 : 218 suites sur 218, 2 208 099 contrôles. L'armée de référence gagne toutes les missions que les suites lui font jouer.
+- Régression visuelle ciblée sur les deux missions modifiées qui ont des captures. Mission 62 : deux images changées sur quatre, les 8 sangliers ajoutés en vague 3 ; références renouvelées après regard. Mission 31 : cinq images identiques, ses renforts arrivent aux vagues 4, 6 et 8, qui n'ont pas de capture. Régression visuelle entière pour la v0.347 : 259 captures, aucun écart.
+- Plateau regardé aux missions 8, 16 et 19, vagues renforcées : lisible (la 19 avec son réglage définitif). Même contrôle aux missions 5, 20, 64, 79, 117, 136, 158, 172 et 194 ; mission 136 comparée à l'Alliance au même instant : huit ennemis d'écart, les sangliers ajoutés. Missions 31 et 176 regardées dans le jeu exporté v0.347 : deux éclaireurs en fin de vague 6, sangliers en fin de vague 5, lisibles.
 
 ## Limites
 
