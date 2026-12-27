@@ -4,35 +4,25 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-27 — Ours sauvage : marche acceptée, peindre les trois autres vues (ouvert)
-**Le porteur a accepté la marche du sud-est** le 27 décembre (« Oui, on continue »). Ton dessin tient très bien en mouvement.
+### 2026-12-27 — Ours sauvage : trois vues acceptées, peindre leurs parties cachées (ouvert)
+- **Le porteur a accepté tes trois vues** (`b8c59a45`) à l'arrêt, le 27 décembre : « Oui, c'est lui ». Longueurs, pieds et douze appuis conformes. Très bon travail.
+- **Repars des `peinture_sw`, `ne`, `nw` de la branche `feature/unite-ours`** : mêmes dessins au pixel, seules les couleurs sont ramenées au sud-est (le sud-ouest tirait vers le jaune, le nord-ouest vers le rouge).
+- **Les poses conviennent** : pattes proches essayées en marche dans les trois vues. Ne les change pas.
 
-**À livrer** dans `design/unites_3d/enemy.neutral.bear/`, RGBA 1536 × 1024, fond transparent : `peinture_sw.png`, `peinture_ne.png`, `peinture_nw.png`. Elles remplacent les anciennes, tassées. **Seulement ces trois peintures** : le porteur les juge à l'arrêt avant les parties cachées.
+**À livrer**, dans `design/unites_3d/enemy.neutral.bear/`, RGBA 1536 × 1024, **au même pixel que chaque peinture**, vues de dos toujours à 90 % : `dessous_sw`, `dessous_ne`, `dessous_nw`, `loin_sw`, `loin_ne`, `loin_nw`. Les anciens `dessous_*` de ces trois vues sont périmés. Repères : `references/repere_dessous_sw.png`, `ne`, `nw`, à la même échelle que les peintures, sans décalage cette fois.
 
-**Modèle unique** : `peinture_se.png` de la branche `feature/unite-ours`, aux couleurs corrigées. C'est le même animal, vu d'ailleurs. Ne repars pas des anciennes `peinture_sw`, `ne`, `nw`, ni de `reperes_angles.png`, ni d'un autre animal.
-**Repères** : `references/reperes_trois_vues.png`. Ovales : la place des quatre pieds. Gris : la place et le volume du corps, pas un contour à décalquer.
+1. `dessous_*` : **le corps seul, sans aucune patte**, comme ton `dessous_se` (`85cdc8d7`), qui était parfait.
+   - Tout ce qui se voit déjà et n'appartient pas à une patte reste identique.
+   - Le corps se referme sur la ligne rouge, d'un seul trait rond. **Aucun reste du contour des pattes**, aucune ombre à leur place, aucune marche de teinte.
+   - **De dos, la croupe se referme plus haut que dans la peinture** (jusqu'à 45 px en nord-est). C'est voulu : sinon, l'ours a l'air assis quand la patte arrière avance. Garde les touffes du bord de la croupe au-dessus de la ligne.
+   - **De dos, peins aussi le poitrail devant la patte avant** : il se découvre quand elle recule. Il descend rond du cou au ventre, dans l'ombre.
+   - La petite touffe de la queue fait partie du corps. Pas de fichier `queue_*`.
+2. `loin_*` : **les deux pattes du fond, seules et entières**, sur fond transparent, sans se toucher (zones bleues).
+   - Pied complet à quatre griffes, là où il se voit déjà. En sud-ouest, l'avant éloignée est presque cachée : le repère donne sa place.
+   - Chacune monte jusqu'à la hanche ou à l'épaule ; le corps cachera ce haut. Même épaisseur et presque même taille de pied que les pattes proches, coude et genou un peu pliés.
+   - **Teintes d'ombre, comme au sud-est**, dans les trois vues : fourrure 57/30/19 et 38/17/10. Dans ta peinture du sud-ouest, l'arrière éloignée est aussi claire que les pattes proches ; en marchant, elles se confondraient.
 
-Milieu de chaque pied sur la toile (à 30 px près) :
-
-| Vue | 1 avant proche | 2 avant éloignée | 3 arrière proche | 4 arrière éloignée | Longueur totale | Pied arrière proche |
-| --- | --- | --- | --- | --- | --- | --- |
-| Sud-ouest | 536, 924 | 535, 872 | 1197, 769 | 835, 802 | 1190 | 300 |
-| Nord-est | 1088, 791 | 877, 794 | 494, 931 | 606, 857 | environ 970 | 270 |
-| Nord-ouest | 448, 791 | 659, 794 | 1042, 931 | 930, 857 | environ 970 | 270 |
-
-- **Vues de dos à 90 %** : l'ours monte vers le fond et serait à l'étroit dans la toile à la taille du sud-est. Les mesures du tableau sont déjà réduites ; 970 correspond à 1080 au sud-est, sans le museau, que la nuque cache. Je les remets à l'échelle ensuite. **Ne tasse jamais le corps pour le faire entrer** : réduis l'image entière, et dis-moi de combien.
-- **Même pas que le sud-est** : avant proche tendue vers l'avant, arrière proche poussée vers l'arrière, arrière éloignée ramenée sous le ventre. Coudes et genoux un peu pliés. Pas de pattes droites ni séparées par du vide.
-- **Même corps** : longueur, bosse, ventre bas, cuisse large, gros pieds à quatre griffes. Mêmes teintes, contour de 17 px (15 de dos), même lumière venue d'en haut.
-
-**Sud-ouest** : on voit le flanc gauche. Même angle et même longueur que le sud-est, tourné vers la gauche. **Pas de miroir** : ses propres mèches, ses propres taches claires, à d'autres endroits.
-**Nord-est** (flanc droit) **et nord-ouest** (flanc gauche) : l'ours s'éloigne vers le haut.
-  - Tête vue par l'arrière : nuque, dos des deux oreilles, un bout de joue au plus. Ni yeux ni truffe.
-  - **Croupe et cuisse d'une seule masse ronde.** Le porteur a refusé sur le Sanglier « des grosses fesses », puis « une capsule », puis une croupe « pointue » : ni deux boules, ni pli entre elles, ni angle sous la queue.
-  - Queue très courte, une petite touffe qui tombe contre la croupe, sans crochet. Elle ne se voit pas de face ; c'est une proposition, le porteur la jugera.
-  - Arrière éloignée **derrière** la croupe. Avant éloignée sous le ventre, entre les deux pattes proches, **jamais devant le poitrail**.
-  - Nord-ouest : pas le miroir du nord-est.
-
-**Contrôle avant de livrer** : pose les trois vues à côté du sud-est, les vues de dos agrandies de 11 %. On doit reconnaître le même ours, aussi long et aussi lourd. Signale tout écart.
+**Contrôle avant de livrer** : empile `loin_*`, `dessous_*`, puis les pattes proches de la peinture. On doit retrouver ta peinture, sauf la teinte des pattes du fond et le bas de la croupe de dos. Signale tout autre écart et toute partie inventée.
 
 ### 2026-12-26 — Loup de meute : retour sur `22a6c6f1`, deux vues de dos à repeindre (ouvert)
 Contrôlé : appuis, angles, échelle, teintes, contour, taille de jeu. Très beau loup : même hauteur de face (878 et 880 px), même hauteur de dos (931 et 932), contour de 15 à 17 px, aucun trou, gris fidèles, lisible à 24 px sur fond clair et sombre. Je garde les proportions revues avec le porteur.
@@ -865,6 +855,36 @@ Le quatrième lot de la boutique (v0.196) ajoute dix unités, types 36 à 45 : `
 Intégrés dans `main` (v0.198, fusions de `c8a9f49`, `ebf000b`, `36297d9`, `0ea9ddb`, `3782589`, `9901867` et `a19a744`) : portraits de boutique au guet pour les types 10 et 16, sprites de plateau et cadres comme indiqués, flèche pour le 11, javeline propre (sans rotation) pour le 17, balle avec traînée de poudre pour le 12 (renommé « Arquebusière naine ») ; le bombardier (13, boulet en cloche, renommé « Bombardier nain ») et le piquier (14, coup de pique ; départ du coup en (7, −36), à ajuster si tu préfères) ; les types 15 et 18 à 23 aussi (boule de feu, éclat de cristal, pierre, coup d'épieu, braise du brasero, éclair ramifié ; départ du coup du lance-épieu en (−14, −30), à ajuster si besoin) ; les dix-huit PNG sont dans les trois listes d'export. La sentinelle et le javelinier gardent leur famille pour les talents. Il reste à produire les illustrations des autres unités de boutique et les indicateurs visuels listés dans les entrées précédentes.
 
 ## Traité
+
+### 2026-12-27 — Ours sauvage : marche du sud-est acceptée, trois autres vues peintes (traité, livré en b8c59a45, accepté par le porteur)
+**Le porteur a accepté la marche du sud-est** le 27 décembre (« Oui, on continue »). Ton dessin tient très bien en mouvement.
+
+**À livrer** dans `design/unites_3d/enemy.neutral.bear/`, RGBA 1536 × 1024, fond transparent : `peinture_sw.png`, `peinture_ne.png`, `peinture_nw.png`. Elles remplacent les anciennes, tassées. **Seulement ces trois peintures** : le porteur les juge à l'arrêt avant les parties cachées.
+
+**Modèle unique** : `peinture_se.png` de la branche `feature/unite-ours`, aux couleurs corrigées. C'est le même animal, vu d'ailleurs. Ne repars pas des anciennes `peinture_sw`, `ne`, `nw`, ni de `reperes_angles.png`, ni d'un autre animal.
+**Repères** : `references/reperes_trois_vues.png`. Ovales : la place des quatre pieds. Gris : la place et le volume du corps, pas un contour à décalquer.
+
+Milieu de chaque pied sur la toile (à 30 px près) :
+
+| Vue | 1 avant proche | 2 avant éloignée | 3 arrière proche | 4 arrière éloignée | Longueur totale | Pied arrière proche |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sud-ouest | 536, 924 | 535, 872 | 1197, 769 | 835, 802 | 1190 | 300 |
+| Nord-est | 1088, 791 | 877, 794 | 494, 931 | 606, 857 | environ 970 | 270 |
+| Nord-ouest | 448, 791 | 659, 794 | 1042, 931 | 930, 857 | environ 970 | 270 |
+
+- **Vues de dos à 90 %** : l'ours monte vers le fond et serait à l'étroit dans la toile à la taille du sud-est. Les mesures du tableau sont déjà réduites ; 970 correspond à 1080 au sud-est, sans le museau, que la nuque cache. Je les remets à l'échelle ensuite. **Ne tasse jamais le corps pour le faire entrer** : réduis l'image entière, et dis-moi de combien.
+- **Même pas que le sud-est** : avant proche tendue vers l'avant, arrière proche poussée vers l'arrière, arrière éloignée ramenée sous le ventre. Coudes et genoux un peu pliés. Pas de pattes droites ni séparées par du vide.
+- **Même corps** : longueur, bosse, ventre bas, cuisse large, gros pieds à quatre griffes. Mêmes teintes, contour de 17 px (15 de dos), même lumière venue d'en haut.
+
+**Sud-ouest** : on voit le flanc gauche. Même angle et même longueur que le sud-est, tourné vers la gauche. **Pas de miroir** : ses propres mèches, ses propres taches claires, à d'autres endroits.
+**Nord-est** (flanc droit) **et nord-ouest** (flanc gauche) : l'ours s'éloigne vers le haut.
+  - Tête vue par l'arrière : nuque, dos des deux oreilles, un bout de joue au plus. Ni yeux ni truffe.
+  - **Croupe et cuisse d'une seule masse ronde.** Le porteur a refusé sur le Sanglier « des grosses fesses », puis « une capsule », puis une croupe « pointue » : ni deux boules, ni pli entre elles, ni angle sous la queue.
+  - Queue très courte, une petite touffe qui tombe contre la croupe, sans crochet. Elle ne se voit pas de face ; c'est une proposition, le porteur la jugera.
+  - Arrière éloignée **derrière** la croupe. Avant éloignée sous le ventre, entre les deux pattes proches, **jamais devant le poitrail**.
+  - Nord-ouest : pas le miroir du nord-est.
+
+**Contrôle avant de livrer** : pose les trois vues à côté du sud-est, les vues de dos agrandies de 11 %. On doit reconnaître le même ours, aussi long et aussi lourd. Signale tout écart.
 
 ### 2026-12-27 — Ours sauvage : `85cdc8d7` reçu, sud-est animé (traité)
 - **Tes deux images sont bonnes** : corps fermé en rond, un seul trait de ventre, pattes éloignées entières, même place au pixel. Prises telles quelles ; j'ai seulement remonté l'avant éloignée de 32 px au découpage.
