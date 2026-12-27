@@ -379,8 +379,8 @@ class Patte:
     def ecran(s,q,glisse=0): return s.J[4]+np.array([q[0]*s.F[0],q[0]*s.F[1]-q[1]*s.Zs])+glisse
     def suit(s,t,corps):
         """Démarche relevée : la patte se plie de profil, puis reprend la pente du chemin ; le pied suit la courbe, à plat."""
-        c=s.rel["pattes"][s.nom]; g=s.C["avant" if s.av else "arriere"]; x0=s.J[0][0]; pente=.5*np.sign(s.F[1])
-        profil=lambda P:np.stack([np.atleast_2d(P)[:,0],-np.atleast_2d(P)[:,1]+pente*(np.atleast_2d(P)[:,0]-x0)],1); ecran=lambda P:np.stack([P[:,0],-(P[:,1]-pente*(P[:,0]-x0))],1)
+        c=s.rel["pattes"][s.nom]; g=s.C["avant" if s.av else "arriere"]; x0=s.J[0][0]; pente=.5*np.sign(s.F[1]); m=np.sign(s.F[0])  # x : vers l'avant, dans les quatre vues
+        profil=lambda P:np.stack([m*(np.atleast_2d(P)[:,0]-x0),-np.atleast_2d(P)[:,1]+pente*m*(np.atleast_2d(P)[:,0]-x0)],1); ecran=lambda P:np.stack([x0+m*P[:,0],-(P[:,1]-pente*P[:,0])],1)
         J=profil(s.J); x=lit(c["x"],t)*s.part*.8944; z=lit(c["z"],t)*g.get("leve",1); a=np.radians(lit(c["canon"],t)*g["canon"]+g.get("canon_base",0)); rot=lambda q,b:np.array([q[0]*np.cos(b)-q[1]*np.sin(b),q[0]*np.sin(b)+q[1]*np.cos(b)])
         T=J[4]+[x+s.decal,z]; H=T+J[3]-J[4]; K=H+rot(J[2]-J[3],a); S0=profil(corps(s.J[0]))[0]+[g["epaule"]*x,0]
         l1,l2=np.linalg.norm(J[1]-J[0]),np.linalg.norm(J[2]-J[1]); v=K-S0; D=np.hypot(*v); Dm=min(D,(l1+l2)*.995); k=np.clip((l1*l1+Dm*Dm-l2*l2)/(2*l1*Dm),-1,1); b0=np.arctan2(v[1],v[0]); e=g["pli"]
@@ -425,7 +425,7 @@ def corps(u,v,t):
             d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
             X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
         for q in u.vues[v].get("souple",[]):  # tête, épaules et hanches bougent sans couture : tout ce qui est au même endroit reçoit le même mouvement
-            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=lit(u.releve["corps"][g["courbe"]]["tour"],t) if "courbe" in g else np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
+            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=lit(u.releve["corps"][g["courbe"]]["tour"],t)*np.sign(u.vues[v]["camera"]["F"][0]) if "courbe" in g else np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
             d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(q.get("va",g.get("va",[0,0])),float)*k)
         return X
     return place
@@ -550,7 +550,7 @@ def une(a):
             P,T=ma[n]; o=2*np.pi*t
             if n=="tronc" or ("dessous_source" in c and not (n=="queue" and "queue" in c)): X=tr(P)  # avec un dessous, la tête bouge par « souple » ; la queue, seulement si elle a son pivot
             elif n=="tete": g=C["tete"]; X=tourne(P,c["tete"]["pivot"],np.radians(g["hoche"]*np.sin(2*o-2*np.pi*g["retard"])),g["bas"]*np.cos(2*o-2*np.pi*g["retard"]))
-            else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-g.get("retard",1))); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
+            else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-g.get("retard",1)))*(np.sign(c["camera"]["F"][0]) if u.releve else 1); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
             im=tisse(F[n],P,T,X,dec)
             if n=="tronc":
                 if "sans_trait" in c: dans=cv2.erode(im[...,3],cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))

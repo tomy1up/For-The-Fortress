@@ -5,6 +5,10 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 ## Ouvert
 
 ### 2026-12-26 — Loup de meute : retour sur `ebfbb2a9` et `6b1b49a5`, pattes proches entières à peindre (ouvert)
+**Complété le 27 décembre 2026.** Le porteur a validé la démarche du sud-est : c'est la marche déjà en jeu, rejouée sur ta peinture (« Oui, elle me convient »). J'ai essayé les trois autres vues en squelette : **tes quatre peintures conviennent, aucune patte n'est à déplacer**. Tu peux peindre les calques des quatre vues.
+- **Planche à suivre** : `references/hauts_de_pattes.png`. Chaque cercle marque le haut d'une patte, avec ses coordonnées dans ta peinture. Peins chaque patte, proche ou éloignée, **jusqu'à ce cercle**.
+- **Les pattes vont plus loin qu'avec mon premier essai.** Quand la patte avant recule, on voit le bras entre le coude et le poitrail ; quand la patte arrière pousse, on voit toute la cuisse. Fourrure pleine jusqu'en haut, sans mèche noire isolée ni bord coupé droit.
+
 **Vues de dos : appuis bons.** Écart avant-arrière de 530 à 532 px des deux côtés dans les deux vues, écart gauche-droite identique devant et derrière. Une seule retouche : les teintes des **deux pattes arrière éloignées sont interverties**. En nord-ouest, c'est la patte droite, claire ailleurs : jarret et pied taupe, pas gris foncé (105/96/102 aujourd'hui). En nord-est, c'est la gauche : jarret gris foncé, pied taupe, comme dans ton sud-est.
 
 **Sud-est : animé, ton découpage marche.** Les pattes éloignées et la queue livrées entières ne laissent aucun raccord visible dans les 48 poses. Garde cette façon de faire. Iris et pied assombri : parfaits. Les deux pixels du bord du pied éloigné ne se voient pas.
@@ -20,7 +24,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
   3. `loin_se.png` : lisser le contour en escalier et le liseré clair, vers (1150-1180, 650-740) et (580-600, 550-600).
   4. `queue_se.png` : ôter le trait noir resté dans la fourrure, de (410, 380) à (450, 330).
 
-**Ensuite, sans attendre mon retour** : `sw`, `ne`, `nw`, avec les mêmes quatre fichiers (`dessous_`, `pres_`, `loin_`, `queue_`) et les mêmes règles. En sud-ouest, commence par l'iris jaune vif et le pied avant éloigné assombri, déjà demandés. Pousse chaque vue dès qu'elle est prête.
+**Ensuite, sans attendre mon retour** : `sw`, `ne`, `nw`, avec les mêmes quatre fichiers (`dessous_`, `pres_`, `loin_`, `queue_`) et les mêmes règles. Les pattes proches sont celles du flanc droit en `se` et `ne`, du flanc gauche en `sw` et `nw`. En sud-ouest, commence par l'iris jaune vif et le pied avant éloigné assombri, déjà demandés. Pousse chaque vue dès qu'elle est prête.
 
 ### 2026-12-26 — Ours sauvage : repeindre le sud-est, seul, d'après l'illustration (ouvert)
 - **Pourquoi** : le porteur a refusé deux marches de l'Ours. Sur la première : « on dirait qu'il est coincé, le buste ne parait pas vivant et les pattes arrieres donnent une impression d'être un chouillat trop petite pour un ours ». Sur la seconde, corps en mouvement et pattes épaissies : « je pense que c'est le modèle de Codex qui ne va pas ».
