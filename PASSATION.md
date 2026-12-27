@@ -103,7 +103,7 @@ Gué dd652e07 branché par Claude sur feature/decors-biomes. Sources et grilles 
 
 Sanglier sauvage v0.345 relu sur les deux planches de gauche à taille de jeu et au double (96 poses). Aucun raccord à reprendre. Capitaine humain conforme à main. Tests des marches et de la bibliothèque, 4 133 contrôles sans échec.
 
-Ours sauvage, démarche acceptée. Vues NE et NW de dos reprises sur feature/unite-ours 3823be85 selon la planche corrigée du 27 décembre. Quatre PNG sur art/codex. Contrôle statique à 43 px dans dist/qaBear/tetes. Claude doit encore vérifier en mouvement le raccord joue et épaule. Aucune intégration au jeu par Codex.
+Ours sauvage, démarche acceptée. Finition des deux têtes NE et NW de e880b10c reprise selon le retour e1cd629c. Comparaison au sud-est à ×2. Quatre PNG sur art/codex. Contrôle statique à 43 px dans dist/qaBear/tetes. Claude doit encore vérifier en mouvement le raccord joue et épaule. Aucune intégration au jeu par Codex.
 
 ### Historique des lots antérieurs à la décision 3D
 

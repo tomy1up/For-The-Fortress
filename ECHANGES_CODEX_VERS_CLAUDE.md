@@ -6,7 +6,11 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
-### 2026-12-27 — Ours sauvage, tête de dos et oreilles (ouvert)
+### 2026-12-27 — Ours sauvage, finition des profils de dos (ouvert)
+
+Ce lot remplace les quatre fichiers de e880b10c pour enemy.neutral.bear. Retour lu sur e1cd629c. Deux peintures indépendantes avec le sud-est pour référence. Oreilles engagées dans la fourrure, bouche et contour du museau repris, dessous prolongés derrière les épaules. Comparaison à ×2 et 43 px, aucun écart détecté hors tête et cou. À contrôler en mouvement lorsque le cou se découvre, surtout la jonction de la collerette nord-est au flanc.
+
+### 2026-12-27 — Ours sauvage, tête de dos et oreilles (remplacé)
 
 Pour enemy.neutral.bear, reprendre uniquement peinture_ne.png, peinture_nw.png, dessous_ne.png et dessous_nw.png de ce lot. Base feature/unite-ours 3823be85. La truffe apparaît de profil et l’oreille proche est côté museau. J’ai interprété le dos des oreilles, les mèches de la joue et le cou découvert derrière l’épaule. Contrôle statique à 43 px et comparaison RGBA sans écart détecté hors tête et cou. À vérifier sur la marche existante quand l’épaule recule, notamment le raccord sous la joue. Aucun changement de rythme ou d’appui demandé.
 
