@@ -1,0 +1,28 @@
+
+Normal, 15 missions : 53, 63, 73, 83, 93, 103, 113, 123, 133, 143, 153, 163, 173, 183, 193
+  1-200 v0.347                               chaman/Fureur/Démolition 25/34/57 | meilleure 63 | moins de deux arbres à 40 % : 6 | au-dessus de 70 % : 1 sur 15
+  1-200 Fureur seule                         chaman/Fureur/Démolition 25/58/57 | meilleure 69 | moins de deux arbres à 40 % : 1 | au-dessus de 70 % : 7 sur 15
+  1-200 Fureur + chaman doux (1,2 ; 2,4)     chaman/Fureur/Démolition 45/58/57 | meilleure 73 | moins de deux arbres à 40 % : 1 | au-dessus de 70 % : 10 sur 15
+  1-200 Fureur + chaman complet (1,6 ; 2,4)  chaman/Fureur/Démolition 55/58/57 | meilleure 75 | moins de deux arbres à 40 % : 1 | au-dessus de 70 % : 11 sur 15
+  1-70 v0.347                               chaman/Fureur/Démolition 40/52/37 | meilleure 60 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 0 sur 2
+  1-70 Fureur seule                         chaman/Fureur/Démolition 40/52/37 | meilleure 60 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 0 sur 2
+  1-70 Fureur + chaman doux (1,2 ; 2,4)     chaman/Fureur/Démolition 40/52/37 | meilleure 60 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 0 sur 2
+  1-70 Fureur + chaman complet (1,6 ; 2,4)  chaman/Fureur/Démolition 47/52/37 | meilleure 61 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 0 sur 2
+  71-200 v0.347                               chaman/Fureur/Démolition 23/31/60 | meilleure 64 | moins de deux arbres à 40 % : 6 | au-dessus de 70 % : 1 sur 13
+  71-200 Fureur seule                         chaman/Fureur/Démolition 23/59/60 | meilleure 71 | moins de deux arbres à 40 % : 1 | au-dessus de 70 % : 7 sur 13
+  71-200 Fureur + chaman doux (1,2 ; 2,4)     chaman/Fureur/Démolition 46/59/60 | meilleure 74 | moins de deux arbres à 40 % : 1 | au-dessus de 70 % : 10 sur 13
+  71-200 Fureur + chaman complet (1,6 ; 2,4)  chaman/Fureur/Démolition 56/59/60 | meilleure 77 | moins de deux arbres à 40 % : 1 | au-dessus de 70 % : 11 sur 13
+
+Héroïque, 10 missions : 5, 16, 31, 37, 72, 91, 117, 155, 176, 194
+  1-200 v0.347                               chaman/Fureur/Démolition 22/34/50 | meilleure 57 | moins de deux arbres à 40 % : 7 | au-dessus de 70 % : 0 sur 10
+  1-200 Fureur seule                         chaman/Fureur/Démolition 22/53/50 | meilleure 62 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 1 sur 10
+  1-200 Fureur + chaman doux (1,2 ; 2,4)     chaman/Fureur/Démolition 45/53/50 | meilleure 69 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 4 sur 10
+  1-200 Fureur + chaman complet (1,6 ; 2,4)  chaman/Fureur/Démolition 57/53/50 | meilleure 74 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 4 sur 10
+  1-70 v0.347                               chaman/Fureur/Démolition 33/34/43 | meilleure 56 | moins de deux arbres à 40 % : 3 | au-dessus de 70 % : 0 sur 4
+  1-70 Fureur seule                         chaman/Fureur/Démolition 33/54/43 | meilleure 62 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 1 sur 4
+  1-70 Fureur + chaman doux (1,2 ; 2,4)     chaman/Fureur/Démolition 59/54/43 | meilleure 75 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 3 sur 4
+  1-70 Fureur + chaman complet (1,6 ; 2,4)  chaman/Fureur/Démolition 79/54/43 | meilleure 86 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 4 sur 4
+  71-200 v0.347                               chaman/Fureur/Démolition 16/34/54 | meilleure 57 | moins de deux arbres à 40 % : 4 | au-dessus de 70 % : 0 sur 6
+  71-200 Fureur seule                         chaman/Fureur/Démolition 16/53/54 | meilleure 62 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 0 sur 6
+  71-200 Fureur + chaman doux (1,2 ; 2,4)     chaman/Fureur/Démolition 36/53/54 | meilleure 65 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 1 sur 6
+  71-200 Fureur + chaman complet (1,6 ; 2,4)  chaman/Fureur/Démolition 42/53/54 | meilleure 67 | moins de deux arbres à 40 % : 0 | au-dessus de 70 % : 0 sur 6

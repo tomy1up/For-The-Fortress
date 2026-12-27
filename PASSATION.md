@@ -4,6 +4,11 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 27 décembre 2026 — Claude Code (v0.347 publiée)
 
+**En attente du porteur : arbres de la Horde en fin de campagne** (étude demandée le 27 décembre, « Oui, étudie-le »), branche `feature/arbres-horde-fin`, copie « Capitaine orc ». Aucun fichier du jeu modifié. Fiche : `design/Arbres_Horde_fin_campagne_v0347.md`.
+- **Constat** : missions 71 à 200, Démolition seule au-dessus de 40 % dans 68 missions sur 130 ; ses talents multiplient sa force par 2,4, contre 1,9 pour les autres.
+- **Proposition** : `TREE_SCALE` à trois facteurs, talents du sommet (locaux 15 à 18) × 1,5 pour la Fureur et × 2 pour le chaman (1,2 → 2,4).
+- **Si le porteur accepte** : nouveau jeu de règles `RULES_*` et seuil dans `Replay.talent_rules_for`, recalibrage des PV de la Horde (Normal et Héroïque), test de parité étendu à des missions tardives.
+
 **v0.347 publiée** à la demande du porteur (« Oui, publie », 27 décembre), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/horde-missions-faciles`) : **vingt-huit missions trop faciles de la Horde corrigées** (demandes du porteur, 26 et 27 décembre). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée. GDD 1.89, MAJ-210. Fiche `design/Missions_faciles_Horde.md`, notes `design/essais/v0347_release_notes.md`.
 - **Contenu** : renforts en sangliers sauvages et éclaireurs elfes ; PV un peu abaissés en Normal aux missions 16, 19, 37 et 91, et en Héroïque dans seize missions. Meilleure armée, 30 tirages : 82 à 63 % en Normal, 59 à 52 % en Héroïque. Toutes dans la cible à trois défenseurs.
 - **Contrôles** : régression 218 suites sur 218, 2 208 099 contrôles ; défauts volontaires 13 sur 13 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; captures 259 comparées, aucun écart (deux de la mission 62 renouvelées avant) ; paquet 1 050 cas sur 1 050, 1 282 sources, ZIP `cb76f378…` (`dist/v0347-validation/`, `dist/v0347-verification/`).
