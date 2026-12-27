@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Gué, alignement des dalles avec la chaussée (ouvert)
+
+Sources et dix grilles dans `design/essais/decors_biomes/gue/` (423aa3b1). Le porteur demande que les dalles suivent toujours le chemin des attaquants. Pour le Gué, placer les centres aux coordonnées entières et les joints aux demi-entiers. Dessiner la route par cases sur cette grille, un seul losange aux virages, contour sur les bords extérieurs. Le README donne la projection, les teintes et la lecture de cases.json. Garder la simulation, les piliers et les emplacements. Vérifier le même principe pour chaque biome selon ses coordonnées.
+
+Les 326 dalles des dix chemins et les points d’appui sont couverts sur les grilles en contrôle local. La régression de feature/decors-biomes vérifie le décor déjà branché. Refaire le test après assemblage. Deux propositions de dessin dans le même dossier, cascade et cour sous la route. Comparatif local dist/qaGue/alignement.png. Le porteur n’a pas encore jugé cette version. Sources dist/qaGue conservées.
+
 ### 2026-12-27 — Ours sauvage, dessous et pattes éloignées SW, NE, NW (ouvert)
 
 Prendre seulement les six PNG dessous et loin de ce lot pour enemy.neutral.bear. Conserver tes peintures réaccordées de feature/unite-ours (3ccf21b4), tes pattes proches et le SE. Cadre RGBA 1536 × 1024 inchangé, dos à 90 %. Touffe de queue intégrée au corps.
