@@ -37,7 +37,7 @@ Les talents de fin de la Démolition ont un facteur de 1,4 ; ceux de la Fureur, 
 
 ## Trois réglages comparés
 
-Missions 73 à 193, une sur dix (13 missions, 30 tirages, Normal). Fureur et chaman doux ont été choisis sur d'autres missions que celles-ci.
+Missions 73 à 193, une sur dix (13 missions, 30 tirages, Normal). Les doses viennent d'essais sur d'autres missions ; le choix entre les trois réglages, lui, s'appuie sur ce tableau et le suivant.
 
 | Réglage | Chaman | Fureur | Démolition | Meilleure armée | Missions avec moins de deux arbres à 40 % | Au-dessus de 70 % |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Pour comparaison, les talents équivalents de la Démolition donnent +4,2 %, +5,
 ## Contrôles
 
 - Copie d'essai identique au jeu : 144 parties sur 144, aucun écart avec la v0.347.
-- Doses choisies sur 13 missions et six tirages, puis vérifiées sur d'autres missions avec 30 tirages : Fureur 29 → 59 % (20 missions), +29 points [+26 ; +32] ; chaman doux 21 → 45 % (26 missions), +24 points [+22 ; +26].
+- Doses choisies à part (Fureur : 13 missions, six tirages ; chaman : force sur 23 missions, quatre ou cinq tirages), puis mesurées sur 30 tirages : Fureur 29 → 59 % (20 missions), +29 points [+26 ; +32] ; chaman doux 21 → 45 % (26 missions), +24 points [+22 ; +26].
 - Six défenseurs, sept missions, huit tirages, **version complète** : chaman 22 → 48 %, Fureur 37 → 63 %, Démolition 61 %, meilleure armée 67 → 79 %.
 
 ## Limites
