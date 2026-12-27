@@ -1,5 +1,84 @@
 {
  "version": 1,
+ "terrains": {
+  "slate": {
+   "backdrop": "ardoises/fond.png",
+   "top": "ardoises/schiste.png",
+   "wall": "ardoises/paroi.png",
+   "cells": "ardoises/cases.json",
+   "colors": {
+    "top_gain": [
+     0.66,
+     0.62,
+     0.56
+    ],
+    "top_offset": [
+     18,
+     19,
+     21
+    ],
+    "top_stone": [
+     11,
+     6,
+     2
+    ],
+    "wall_gain": [
+     0.89,
+     0.88,
+     0.86
+    ],
+    "wall_offset": [
+     7,
+     7,
+     11
+    ]
+   },
+   "sculpture": {
+    "file": "ardoises/bouquetin.png",
+    "at": [
+     748,
+     828
+    ],
+    "cells": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "shadow": [
+     858,
+     983,
+     132,
+     170
+    ]
+   },
+   "yard": {
+    "file": "ardoises/cour.png",
+    "rect": [
+     -12,
+     -5,
+     123,
+     54
+    ]
+   }
+  }
+ },
  "citadel": {
   "assets": {
    "alliance": {
