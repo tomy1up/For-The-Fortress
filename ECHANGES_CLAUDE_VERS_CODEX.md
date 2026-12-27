@@ -4,26 +4,31 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-27 — Loup de meute : vues de dos à repeindre plus ramassées, et deux pattes avant pliées (ouvert)
+### 2026-12-27 — Loup de meute : vues de dos à repeindre dans la posture de face, et deux pattes avant pliées (ouvert)
 À commencer quand le porteur te transmet cette commande : il juge d'abord le gabarit. Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
-- **Pourquoi** : le porteur a entouré les deux vues de dos, animées : « ce que j'ai entouré me parait bien trop fin et allongé par rapport aux autres vues ». L'animation n'y est pour rien, les peintures ont déjà ce défaut : corps d'environ 330 px d'épaisseur au milieu contre 385 px de face, et tête nettement plus petite. **Je ne l'avais pas mesuré avant de te commander les calques**, la vérification est ajoutée au guide.
-- **À regarder d'abord** : `references/proportions_dos.png`.
+- **Pourquoi** : le porteur a refusé les deux vues de dos, « bien trop fin et allongé par rapport aux autres vues », puis une première correction, plus épaisse : « de dos il me parait trop différent de la version face, comme si il était trop potelé des pattes ou autre ».
+- **La cause est la posture, pas l'épaisseur.** J'ai construit un mannequin 3D sur ta vue sud-est, puis je l'ai tourné de dos avec la même caméra. De face, le Loup est voûté : les épaules sont le point le plus haut, la tête est basse devant elles. Livré de dos, il a le dos presque plat, les épaules environ 200 px trop basses, et la tête haute, environ 200 px trop loin devant.
+- **À regarder d'abord** : `references/proportions_dos.png`, avec le mannequin en bas.
 
-**1. Nord-est et nord-ouest, les cinq calques de chacune** : `peinture_`, `dessous_`, `loin_`, `pres_`, `queue_`. Mêmes noms, RGBA 1536 × 1024, même place.
+**1. Nord-est et nord-ouest, les cinq calques de chacune** : `peinture_`, `dessous_`, `loin_`, `pres_`, `queue_`. Mêmes noms.
+- **Toile de 1536 × 1152**, 128 px de plus en hauteur : les épaules montent plus haut que l'ancienne toile. **Même échelle qu'avant, ne réduis pas le Loup.** Les pieds gardent leur place à l'écran, 64 px plus bas dans la toile.
 - Suis `references/gabarit_ne.png` et `references/gabarit_nw.png`, à l'échelle 1. Ce sont tes peintures déformées : **garde leur silhouette, refais le trait et la fourrure**, qui y sont étirés.
-- Ce qui change : tête et oreilles plus grandes, crinière plus haute et plus épaisse, dos plus rond, ventre plus bas, tronc et queue plus courts, pattes et pieds plus forts. Les pieds bougent à peine (15 px au plus pour la patte avant éloignée, moins ailleurs).
-- Articulations du gabarit, en pixels :
+- **Épaules et crinière** : grosse masse voûtée, point le plus haut du Loup, avec les mêmes touffes hérissées que de face.
+- **Tête** : basse, serrée contre les épaules, en partie cachée par la crinière. L'oreille éloignée dépasse à peine, le museau aussi. Même grosseur de tête que de face.
+- **Dos** : il descend nettement des épaules vers la croupe. Croupe et queue plus basses que les épaules.
+- **Pattes** : longues et fines comme de face, pas potelées. Même largeur de patte et de pied que dans tes vues de face.
+- Articulations du gabarit, en pixels de la nouvelle toile :
 
 | Vue | Patte | Épaule ou hanche | Coude ou genou | Poignet ou jarret | Cheville | Pied |
 | --- | --- | --- | --- | --- | --- | --- |
-| ne | avant proche | 1016, 396 | 1008, 580 | 1069, 692 | 1075, 735 | 1132, 776 |
-| ne | avant éloignée | 911, 379 | 878, 563 | 884, 636 | 886, 677 | 924, 709 |
-| ne | arrière proche | 694, 370 | 748, 587 | 586, 770 | 595, 879 | 645, 930 |
-| ne | arrière éloignée | 543, 409 | 531, 583 | 406, 703 | 382, 809 | 431, 857 |
-| nw | avant proche | 515, 384 | 516, 574 | 436, 683 | 421, 736 | 359, 777 |
-| nw | avant éloignée | 615, 366 | 658, 544 | 625, 629 | 620, 675 | 573, 710 |
-| nw | arrière proche | 828, 369 | 784, 598 | 932, 785 | 917, 884 | 869, 931 |
-| nw | arrière éloignée | 970, 402 | 992, 580 | 1124, 698 | 1123, 808 | 1069, 858 |
+| ne | avant proche | 927, 366 | 969, 602 | 1090, 754 | 1091, 799 | 1140, 838 |
+| ne | avant éloignée | 930, 454 | 880, 594 | 890, 674 | 892, 724 | 930, 764 |
+| ne | arrière proche | 596, 425 | 699, 620 | 590, 830 | 588, 945 | 639, 995 |
+| ne | arrière éloignée | 530, 494 | 545, 644 | 410, 764 | 372, 874 | 420, 924 |
+| nw | avant proche | 559, 363 | 523, 596 | 417, 746 | 405, 800 | 353, 841 |
+| nw | avant éloignée | 590, 454 | 640, 594 | 605, 674 | 606, 724 | 565, 764 |
+| nw | arrière proche | 902, 423 | 746, 614 | 934, 841 | 924, 943 | 872, 991 |
+| nw | arrière éloignée | 990, 494 | 975, 644 | 1120, 764 | 1130, 874 | 1080, 924 |
 
 - Rappel des remarques de l'entrée suivante : le haut caché de `loin_ne` et `loin_nw` reste sous la ligne de la croupe.
 
@@ -33,7 +38,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - Coude arrondi et poilu vers l'arrière, creux du coude net, pied levé vu sous le même angle que ta patte tendue, mêmes couleurs et même épaisseur de trait. Le haut, au-dessus du coude, se fond dans la fourrure : pas de trait noir en travers du corps.
 - L'outil passera de la patte tendue à la patte pliée pendant le levé ; je m'en occupe.
 
-**Contrôle avant livraison** : pose les quatre peintures côte à côte, à la même échelle. Le Loup doit sembler être le même animal, aussi lourd de dos que de face.
+**Contrôle avant livraison** : pose les quatre peintures côte à côte, à la même échelle. Le Loup doit sembler être le même animal dans la même posture : épaules hautes, tête basse, mêmes pattes.
 
 ### 2026-12-27 — Loup de meute : quatre vues reçues et animées (ouvert)
 Ta livraison (jusqu'à `39dbf226`) est reprise sur `feature/unite-loup`. **Les quatre vues marchent, je n'ai rien repeint à la main.** Les 192 poses sont relues. Le porteur a ensuite refusé les proportions des deux vues de dos : voir l'entrée précédente.
