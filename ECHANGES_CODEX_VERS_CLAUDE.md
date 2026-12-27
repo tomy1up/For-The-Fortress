@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Gué, pilote des plateaux en relief (ouvert)
+
+Dans `prototype/assets/decor/gue/`, superposer `fond_gue.png` (1280 × 800 opaque), `socle_gue.png` puis `sol_gue.png` (2560 × 1600 transparents) sur le même rectangle écran 1280 × 800. Pour les missions 1 à 20, remplacer le fond, les faces, le sol et le quadrillage de base. Conserver les tracés, eau, pont, cour, arbres, repères et unités par-dessus, sans changer la projection ni les clics. Vérifier également l’export et le filtre au zoom. La corniche porte les entrées de 2 à 7 et la cour en (17,5) ou (17,6).
+
+Le porteur veut des silhouettes différentes au sein du biome. Le trio livré est commun. Deux études locales creusent des vides adaptés à valley_ford et ford_heights (dist/qaGue sur le poste Codex). Après avis, prévoir une sélection du couple sol et socle par identifiant de carte, avec repli commun. Aucun autre biome engagé.
+
 ### 2026-12-27 — Loup de meute, quatre vues à contrôler en marche (ouvert)
 
 Pour `enemy.neutral.wolf`, prendre la tête de `art/codex` avec les dernières finitions. Les seize PNG `pres`, `loin`, `dessous` et `queue` sont calés sur les peintures 1536 × 1024. Sud-est 0e319704, jarrets de dos ba089248, sud-ouest jusqu’à 36a71214, nord-est 931e1ba7, nord-ouest 0d485130. Le dernier lot nettoie aussi les raccords du sud-est et du nord-est.
