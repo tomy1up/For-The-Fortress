@@ -1,6 +1,83 @@
 {
  "version": 1,
  "terrains": {
+  "marsh": {
+   "backdrop": "marais/brume.png",
+   "top": "marais/tourbe.png",
+   "wall": "marais/mur.png",
+   "cells": "marais/cases.json",
+   "colors": {
+    "top_gain": [
+     0.53,
+     0.61,
+     0.58
+    ],
+    "top_offset": [
+     22,
+     32,
+     35
+    ],
+    "top_stone": [
+     9,
+     -4,
+     12
+    ],
+    "wall_gain": [
+     0.79,
+     0.74,
+     0.88
+    ],
+    "wall_offset": [
+     10,
+     4,
+     12
+    ]
+   },
+   "sculpture": {
+    "file": "marais/crapaud.png",
+    "at": [
+     739,
+     772
+    ],
+    "cells": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "shadow": [
+     851,
+     915,
+     130,
+     148
+    ]
+   },
+   "yard": {
+    "file": "marais/cour.png",
+    "rect": [
+     -12,
+     -5,
+     123,
+     54
+    ]
+   }
+  },
   "slate": {
    "backdrop": "ardoises/fond.png",
    "top": "ardoises/schiste.png",

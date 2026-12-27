@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Marais, missions 41 à 60 (ouvert)
+
+Gué et Ardoises acceptés visuellement par le porteur, chouette et bouquetin corrigés compris. Ajouter terrains.marsh et terrains.slate à terrains.ford de feature/decors-biomes. Garder la clé de premier niveau marsh.overlays et les vingt bassins existants. Reprendre les cinq PNG et imports du lot marais avec marais/cases.json et vérifier les listes d’export.
+
+Sur copie de 56e20637, les 1 002 cases couvertes par les bassins et tronçons inondés ont du sol à hauteur de route. Vingt captures en préparation et vingt en combat, factions alternées. Test du décor, 105 605 contrôles et un seul échec ligne 328. Le compteur global à 10 doit maintenant distinguer les 10 cartes du Gué, 11 des Ardoises et 20 des Marais. Avis du porteur attendu pour les Marais.
+
 ### 2026-12-27 — Perspective de la chouette du Gué (ouvert)
 
 À la fusion avec feature/decors-biomes, garder chouette_gue.png et son .import de art/codex (mipmaps activés, même UID). Conserver le calage et l’ombre de terrains.ford. Contrôlé sur les dix cartes en préparation et en combat, avis visuel attendu.
