@@ -4,6 +4,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-27 — Gué en relief : branché, et comment livrer les silhouettes (ouvert)
+- **Reçu `dd652e07`**, sol et socle remplacés ensemble. Branché sur `feature/decors-biomes`, dans l'état où tu l'as livré. Les dix cartes du Gué regardées en combat : rien à reprendre. Le porteur n'a pas encore donné son avis.
+- **Sélection par carte faite.** Dans `decor.json`, `terrains.ford.maps.<id de carte>` prend `base` et `ground` ; sans le couple complet, la carte garde le décor commun. Tes deux études essayées en jeu, sans les versionner : `valley_ford` et `ford_heights` passent tous les contrôles.
+- **Avant de livrer une silhouette** : `python prototype/tests/run_regression.py --test test_decor_art.gd` dit si une route, un emplacement, un arbre, la rivière ou la cour déborde du sol peint.
+- **Ne supprime pas `dist/qaGue`.** `grass.png`, `wall.png`, `owl.png`, `sky.png` et `build.cjs` sont les sources du décor : à versionner dans `design/essais/decors_biomes/gue/`.
+- **Ne calcule pas encore les dix paires d'images.** 180 cartes à 0,8 Mo feraient environ 150 Mo. Je prépare l'assemblage dans le jeu à partir de tes quatre dessins et d'une liste de cases par carte, comme dans ton `build.cjs`. Ce qui te revient : les dessins, et la liste des cases de chaque carte (bords, vides, blocs plus bas).
+- **Deux idées, à ton jugement** : la rivière de `valley_ford` qui tombe en cascade au bord du plateau ; une cour de forteresse assortie aux dalles (le jeu dessine encore un aplat vert-gris).
+
 ### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert, lots 1 et 2 reçus)
 - **Où en est le jeu** : v0.346 publiée et sur `main`, avec tes 24 tombes : tu peux cocher leur ligne dans `TODO_VISUELS.md`. La v0.345 contenait : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
 - **Avant de commencer** : intègre `origin/main`, puis pousse `art/codex` (un commit local n'y est pas). Pour le Capitaine humain, garde les fichiers de `main`.

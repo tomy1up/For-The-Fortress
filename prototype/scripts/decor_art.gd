@@ -39,15 +39,51 @@ static func palette(decoration: String, played_faction: int) -> Dictionary:
 	if entry.is_empty() or not entry.has("ground") or not entry.has("faces"): return {}
 	return {"ground":_color(entry.ground),"face_right":_color(entry.faces[0]),"face_left":_color(entry.faces[1])}
 
-static func texture(file: String) -> Texture2D:
-	var path: String = ROOT + file
-	if _textures.has(path): return _textures[path]
+## Image d'un décor lue sans être gardée en mémoire.
+static func _read(path: String) -> Texture2D:
 	var result: Texture2D = null
 	if ResourceLoader.exists(path): result = load(path) as Texture2D
 	if result == null and FileAccess.file_exists(path):
 		var image := Image.load_from_file(path)
 		if image != null and not image.is_empty(): result = ImageTexture.create_from_image(image)
-	_textures[path] = result
+	return result
+
+static func texture(file: String) -> Texture2D:
+	var path: String = ROOT + file
+	if not _textures.has(path): _textures[path] = _read(path)
+	return _textures[path]
+
+## Terrain peint d'un biome (décision du porteur du 27 décembre 2026, voir design/Decors_biomes.md), décrit dans `terrains` de decor.json : `backdrop` est le fond
+## de l'écran, `base` le volume qui descend sous le plateau, `ground` le sol. Les trois images couvrent l'écran de jeu entier (TERRAIN_AREA) : elles se superposent
+## sans réglage. Chaque image présente remplace le dessin calculé correspondant ; un biome sans terrain garde son affichage actuel.
+## `maps` donne à une carte sa propre silhouette : un socle ET un sol, faits l'un pour l'autre. S'il manque l'un des deux, la carte garde le décor commun.
+## Un seul terrain reste en mémoire : ces images sont grandes et une partie n'en montre qu'un.
+const TERRAIN_AREA := Rect2(0,0,1280,800)
+static var _terrain: Dictionary = {} # couche -> Texture2D
+static var _terrain_key: String = ""
+
+## Biome du terrain : les cartes du Gué et des Ardoises se reconnaissent à leur identifiant, leur champ `decoration` ne les désigne pas toutes.
+static func terrain_biome(map_id: String, decoration: String) -> String:
+	return "ford" if ford_map(map_id) else "slate" if SLATE_MAPS.has(map_id) else decoration
+
+static func terrain(map_id: String, decoration: String, played_faction: int) -> Dictionary:
+	var biome: String = terrain_biome(map_id,decoration)
+	var entry: Dictionary = data().get("terrains",{}).get(biome,{})
+	if biome == "citadel": entry = entry.get(citadel_faction(played_faction),{})
+	if entry.is_empty(): return {}
+	var key: String = "%s/%s/%d" % [biome,map_id,played_faction if biome == "citadel" else 0]
+	if key == _terrain_key: return _terrain
+	_terrain_key = key
+	_terrain = _layers(entry,["backdrop","base","ground"])
+	var own: Dictionary = _layers(entry.get("maps",{}).get(map_id,{}),["base","ground"])
+	if own.size() == 2: _terrain.merge(own,true)
+	return _terrain
+
+static func _layers(entry: Dictionary, names: Array) -> Dictionary:
+	var result: Dictionary = {}
+	for layer in names:
+		var image: Texture2D = _read(ROOT+str(entry[layer])) if entry.has(layer) else null
+		if image != null: result[layer] = image
 	return result
 
 ## Calque posé sur le sol, avant la chaussée : {"texture", "position"} ou {}.
@@ -179,4 +215,6 @@ static func clear_cache() -> void:
 	_water_checks.clear()
 	_data.clear()
 	_loaded = false
+	_terrain = {}
+	_terrain_key = ""
 	_textures.clear()

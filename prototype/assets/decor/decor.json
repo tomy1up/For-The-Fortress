@@ -1,5 +1,12 @@
 {
  "version": 1,
+ "terrains": {
+  "ford": {
+   "backdrop": "gue/fond_gue.png",
+   "base": "gue/socle_gue.png",
+   "ground": "gue/sol_gue.png"
+  }
+ },
  "citadel": {
   "assets": {
    "alliance": {

@@ -39,3 +39,12 @@ Code : `scripts/decor_art.gd` (chargeur), `valley_view.gd` (`_draw_decor_props`,
 ## Calques d'eau des marais (v0.178)
 
 `decor.json` : `"marsh": {"overlays": {"<id de carte>": {"file": "eaux/<png>", "position": [x, y], "size": [w, h], "routes": [...], "flooded": [...]}}}`. Le PNG est dessiné à `position` (coordonnées d'écran du plateau, origine isométrique du jeu) après la chaussée et avant les emplacements et les unités ; il remplace le repère bleu provisoire des tronçons inondés. Sans PNG (ou carte non décrite), le repère bleu est conservé. Les champs `routes` et `flooded` recopient la géométrie sur laquelle le calque a été dessiné : `tests/test_decor_art.gd` les compare à la carte réelle et échoue si la géométrie évolue sans nouveau calque. Les règles de régénération restent portées par les données `flooded` du modèle.
+
+## Terrains peints (27 décembre 2026)
+
+`decor.json` : `"terrains": {"<biome>": {"backdrop": "<png>", "base": "<png>", "ground": "<png>", "maps": {"<id de carte>": {"base": "<png>", "ground": "<png>"}}}}`. Chemins relatifs à `assets/decor/`. Images de la taille de l'écran de jeu (1280 × 800) ou du double, dessinées sur le rectangle entier. `maps` est facultatif et ne compte que si `base` et `ground` sont là tous les deux.
+
+- Biomes : `ford` (missions 1 à 20), `slate` (21 à 40), puis `marsh`, `volcanic`, `citadel`, `desert`, `mine`, `sky`, `coast`, `necro`. `citadel` se divise en `alliance` et `horde` : c'est le camp de la citadelle affichée, donc l'adversaire.
+- Code : `DecorArt.terrain()` et `terrain_biome()`, `_draw_terrain_layer()` dans `valley_view.gd`.
+- Contrôle : `python prototype/tests/run_regression.py --test test_decor_art.gd`.
+- Décision, contenu et limites : [Decors_biomes.md](Decors_biomes.md).

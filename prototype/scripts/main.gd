@@ -1369,10 +1369,10 @@ func _build_interface() -> void:
 	tooltip_theme.set_color("font_color", "TooltipLabel", Color("e0e7db"))
 	screen.theme = tooltip_theme
 	ui.add_child(screen)
-	_label(screen, "FOR THE FORTRESS!", Vector2(32, 24), Vector2(300, 44), 29, Color("e0dbbf"))
-	map_caption = _label(screen, model.map_definition.title.to_upper(), Vector2(34, 71), Vector2(300, 24), 14, Color("9fb5a5"))
+	MissionMarks.outlined(_label(screen, "FOR THE FORTRESS!", Vector2(32, 24), Vector2(300, 44), 29, Color("e0dbbf")))
+	map_caption = MissionMarks.outlined(_label(screen, model.map_definition.title.to_upper(), Vector2(34, 71), Vector2(300, 24), 14, Color("9fb5a5")))
 	for index in range(2): affix_icons.append(_picture(screen,Rect2(34+24*index,95,20,20)))
-	affix_label = _label(screen,"",Vector2(34,96),Vector2(440,20),13,Color("e5c777"))
+	affix_label = MissionMarks.outlined(_label(screen,"",Vector2(34,96),Vector2(440,20),13,Color("e5c777")))
 	affix_label.tooltip_text = "Tous les défenseurs attaquent 10 % moins souvent. Les dégâts périodiques déjà appliqués gardent leur rythme."
 	wave_notice = _panel(screen,Rect2(350,24,520,42))
 	wave_notice_title = _label(wave_notice,"",Vector2(60,9),Vector2(446,24),18,Color("e5ca88"))
@@ -1386,8 +1386,8 @@ func _build_interface() -> void:
 	wave_notice_icon = _picture(wave_notice_frame,Rect2(6,6,24,24))
 	countdown_badge = MissionMarks.countdown_badge(wave_notice)
 	wave_notice.visible = false
-	faction_label = _label(screen, "CHOIX DE FACTION", Vector2(898, 33), Vector2(350, 25), 13, Color("cdb47e"))
-	loadout_label = _label(screen,"",Vector2(948,64),Vector2(300,26),12,Color("b6c3b7"))
+	faction_label = MissionMarks.outlined(_label(screen, "CHOIX DE FACTION", Vector2(898, 33), Vector2(350, 25), 13, Color("cdb47e")))
+	loadout_label = MissionMarks.outlined(_label(screen,"",Vector2(948,64),Vector2(300,26),12,Color("b6c3b7")))
 	loadout_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	var side := _panel(screen, Rect2(24, 122, 278, 632))
 	# Forteresse, or, ennemis restants et boutons (v0.291) : la vague et le temps se lisent dans l'en-tête et sur le bouton, les groupes dans la prévision.
@@ -1480,9 +1480,9 @@ func _build_interface() -> void:
 	upgrade_button.mouse_exited.connect(_upgrade_hover.bind(false))
 	upgrade_button.focus_entered.connect(_upgrade_focus.bind(true))
 	upgrade_button.focus_exited.connect(_upgrade_focus.bind(false))
-	hint_label = _label(screen, "", Vector2(347, 574), Vector2(890, 24), 13, Color("91a799"))
+	hint_label = MissionMarks.outlined(_label(screen, "", Vector2(347, 574), Vector2(890, 24), 13, Color("91a799")))
 	hint_label.mouse_filter = Control.MOUSE_FILTER_STOP # Autoriser les infobulles des synergies.
-	version_label = _label(screen, "v%s" % ProjectSettings.get_setting("application/config/version"), Vector2(34, 776), Vector2(620, 20), 11, Color("718b7d"))
+	version_label = MissionMarks.outlined(_label(screen, "v%s" % ProjectSettings.get_setting("application/config/version"), Vector2(34, 776), Vector2(620, 20), 11, Color("718b7d")))
 
 	_build_wave_forecast(screen)
 	_build_boss_status(screen)
@@ -2495,7 +2495,7 @@ func _fill_summary_bonuses(codes: Array) -> void:
 		label.text = Model.Campaign.BONUSES[codes[index]].name if index < codes.size() else "Aucun bonus" if index == 0 else ""
 
 func _build_enemy_inspector(screen: Control) -> void:
-	enemy_prompt = _label(screen,"Survolez un ennemi pour l’inspecter.",Vector2(946,96),Vector2(310,22),12,Color("aabbb0"))
+	enemy_prompt = MissionMarks.outlined(_label(screen,"Survolez un ennemi pour l’inspecter.",Vector2(946,96),Vector2(310,22),12,Color("aabbb0")))
 	enemy_prompt.visible = false
 	enemy_inspector = _panel(screen,Rect2(946,96,310,190))
 	enemy_name = _label(enemy_inspector,"",Vector2(14,10),Vector2(282,24),17,Color("e0dbbf"))

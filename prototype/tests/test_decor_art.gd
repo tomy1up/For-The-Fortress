@@ -21,6 +21,9 @@ func run_checks() -> void:
 	verify_all_active()
 	verify_slate_props()
 	verify_ford_props()
+	verify_terrain_choice()
+	verify_terrains()
+	await verify_backdrop_texts()
 	await verify_rendering()
 	print("DECOR_ART_TESTS checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)
@@ -95,7 +98,7 @@ func verify_margins() -> void:
 
 func verify_rendering() -> void:
 	for faction in [0,1]:
-		for id in ["citadel_glacis","citadel_gates","volcano_threshold","ash_crater"]:
+		for id in ["valley_ford","ford_glade","citadel_glacis","citadel_gates","volcano_threshold","ash_crater"]:
 			var model := Model.new(true,Model.Maps.for_id(id))
 			model.select_faction(faction)
 			model.rng.seed = 7
@@ -252,3 +255,82 @@ func verify_ford_props() -> void:
 	for corner in [Vector2(5.86,0),Vector2(7.14,0),Vector2(7.14,10),Vector2(5.86,10)]: check(river.has_point(View.project(corner)),"La rivière dessinée couvre le lit de la rivière d'origine")
 	var bridge: Rect2 = Decor.ford_overlay("valley_ford","pont_du_gue").rect
 	for corner in [Vector2(5.8,6.55),Vector2(7.2,6.55),Vector2(7.2,7.45),Vector2(5.8,7.45)]: check(bridge.has_point(View.project(corner)),"Le pont dessiné couvre le tablier d'origine")
+
+## Choix du terrain peint : biome, carte et camp. Des images déjà présentes tiennent lieu de couches.
+func verify_terrain_choice() -> void:
+	const A := "gue/pin_du_gue.png"
+	const B := "gue/pin_du_bois.png"
+	const C := "gue/rocher_moussu.png"
+	const D := "gue/buisson_fleuri.png"
+	const E := "gue/fougeres.png"
+	var path := func(terrain: Dictionary, layer: String) -> String: return str(terrain[layer].resource_path).trim_prefix(Decor.ROOT) if terrain.has(layer) else ""
+	Decor.clear_cache()
+	Decor.data()["terrains"] = {
+		"ford":{"backdrop":A,"base":B,"ground":C,"maps":{"valley_ford":{"base":D,"ground":E},"ford_glade":{"ground":E},"ford_woods":{"base":D,"ground":"gue/absente.png"}}},
+		"slate":{"ground":C},
+		"citadel":{"horde":{"backdrop":A},"alliance":{"backdrop":B}}}
+	var own: Dictionary = Decor.terrain("valley_ford","valley",0)
+	check(path.call(own,"backdrop") == A and path.call(own,"base") == D and path.call(own,"ground") == E,"Carte à silhouette propre : son socle et son sol, le fond du biome")
+	for id in ["ford_glade","ford_woods","ford_ramparts"]:
+		var shared: Dictionary = Decor.terrain(id,"none",0)
+		check(path.call(shared,"backdrop") == A and path.call(shared,"base") == B and path.call(shared,"ground") == C,"Couple absent ou incomplet : socle et sol communs (%s)" % id)
+	check(Decor.terrain("slate_pass","mountain",0).keys() == ["ground"],"Une couche absente laisse le dessin calculé")
+	check(path.call(Decor.terrain("citadel_gates","citadel",0),"backdrop") == A and path.call(Decor.terrain("citadel_gates","citadel",1),"backdrop") == B,"Citadelle : terrain du camp adverse")
+	check(Decor.terrain("volcano_threshold","volcanic",0).is_empty() and Decor.terrain("workshop_confluence","none",0).is_empty(),"Biome sans terrain peint : affichage actuel")
+	Decor.clear_cache()
+
+func alpha_at(image: Image, point: Vector2) -> float:
+	var ratio: float = image.get_width()/Decor.TERRAIN_AREA.size.x
+	var pixel := Vector2i((point*ratio).floor())
+	return image.get_pixelv(pixel).a if Rect2i(Vector2i.ZERO,image.get_size()).has_point(pixel) else 0.0
+
+## Terrains livrés : images à la bonne taille, et un sol peint sous tout ce que la carte pose dessus. À relancer pour chaque silhouette propre à une carte.
+func verify_terrains() -> void:
+	var declared: Dictionary = Decor.data().get("terrains",{})
+	check(declared.has("ford"),"Le Gué a son terrain peint")
+	var seen: Dictionary = {}
+	for number in range(1,201):
+		var definition: Dictionary = Model.Maps.for_id(str(Catalogue.definition(number).map_id))
+		var id: String = str(definition.id)
+		var biome: String = Decor.terrain_biome(id,str(definition.decoration))
+		check((biome == "ford") == (number <= 20) and (biome == "slate") == (number > 20 and number <= 40),"Mission %d : biome du terrain reconnu" % number)
+		if not declared.has(biome) or seen.has(id): continue
+		seen[id] = true
+		for faction in [0,1] if biome == "citadel" else [0]:
+			var terrain: Dictionary = Decor.terrain(id,str(definition.decoration),faction)
+			check(terrain.size() == 3,"Fond, socle et sol présents (%s)" % id)
+			if terrain.size() != 3: continue
+			for layer in terrain: check(terrain[layer].get_size() in [Vector2(1280,800),Vector2(2560,1600)],"Couche %s de %s à la taille de l'écran de jeu ou au double" % [layer,id])
+			var ground: Image = terrain.ground.get_image()
+			var carried := func(point: Vector2, message: String) -> void: check(alpha_at(ground,point) >= 0.9,"%s : %s sur le sol peint, %s" % [id,message,point])
+			for route in (definition.routes if definition.has("routes") else [{"path_points":definition.path_points}]):
+				var points: Array = route.path_points
+				for index in range(points.size()-1):
+					var start: Vector2 = View.project(points[index])
+					var finish: Vector2 = View.project(points[index+1])
+					var side: Vector2 = (finish-start).normalized().orthogonal()*10.0
+					var steps: int = maxi(1,int(start.distance_to(finish)/6.0))
+					for step in range(steps+1):
+						var point: Vector2 = start.lerp(finish,float(step)/steps)
+						for offset in [Vector2.ZERO,side,-side]: carried.call(point+offset,"chaussée")
+			for slot in definition.slots:
+				for offset in [Vector2.ZERO,Vector2(-26,0),Vector2(26,0),Vector2(0,-13),Vector2(0,13)]: carried.call(View.project(slot)+offset*0.98,"emplacement")
+			for tree in definition.trees: carried.call(View.project(tree),"arbre")
+			for item in View.scenery_for(definition): carried.call(View.project(item.point),"décor naturel")
+			for prop in Decor.props(id,str(definition.decoration),faction): carried.call(View.project(prop.point),"pièce de décor")
+			var anchor: Vector2 = View.project(definition.path_points[-1])
+			var center: Vector2 = View.fortress_center(anchor)
+			for corner in [anchor,center+Vector2(43,3),center+Vector2(0,23),center]: carried.call(corner,"cour de la forteresse")
+			if id == "valley_ford":
+				for along in range(41):
+					for across in [5.9,6.5,7.1]: carried.call(View.project(Vector2(across,0.1+9.8*along/40.0)),"rivière")
+	check(seen.size() >= 10,"Dix cartes du Gué contrôlées (%d)" % seen.size())
+
+## Les textes posés à même le décor gardent un contour sombre : ils restent lisibles sur un fond clair.
+func verify_backdrop_texts() -> void:
+	var scene: Node = load("res://scripts/main.gd").new()
+	root.add_child(scene)
+	await process_frame
+	for text in [scene.map_caption,scene.affix_label,scene.faction_label,scene.loadout_label,scene.hint_label,scene.version_label,scene.enemy_prompt]:
+		check(text.get_theme_constant("outline_size") >= 4 and text.get_theme_color("font_outline_color").get_luminance() < 0.1,"Contour sombre sur « %s »" % text.text)
+	scene.free()

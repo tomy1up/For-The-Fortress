@@ -4,6 +4,12 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 26 décembre 2026 — Claude Code (v0.346 publiée)
 
+**En cours, 27 décembre : plateaux en relief** (`feature/decors-biomes`, copie « - Chute orc », Dev4). Demande du porteur inspirée des cartes de *Dofus* ; « Oui, le Gué d'abord ». Fiche : `design/Decors_biomes.md`.
+- **Fait** : trois couches peintes par biome (`terrains` de `decor.json`), silhouette facultative par carte, images du Gué de Codex reprises de `dd652e07` (deux commits repris par `cherry-pick` ; `art/codex` n'est pas fusionnée). Contour sombre des textes posés à même le décor.
+- **Contrôles** : `test_decor_art.gd` 44 993 contrôles ; missions 31 et 145 identiques au pixel près à la v0.346 ; dix cartes du Gué regardées. Régression complète et comparaison des captures lancées après ce commit, résultat à ajouter ici.
+- **À savoir** : les poses d'unités se photographient sur la carte du Gué, donc leurs références de captures changent toutes. À renouveler à la préparation de la version, pas avant.
+- **Suite** : avis du porteur ; assemblage des silhouettes par le jeu, pour ne pas stocker environ 150 Mo d'images ; miniatures du menu de campagne ; autres biomes.
+
 **v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée.
 - **Décisions du porteur, 26 décembre** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité ; « Garder l'éclatement » pour le Golem de magma ; « Oui, je les adopte » pour les 24 dessins ; « Dans la 0.346 ». Fiche : `design/Tombes_ennemis.md`.
 - **Fait** : `tomb_art.gd`, `_draw_tomb` et `crushed_in_view` (`valley_view.gd`), poussière `effect.tomb_dust` (outil `tomb_dust.py`), dossier `prototype/assets/tombs/` (24 tombes et la butte de Codex, identiques à `art/codex` `2dd3bb2a`, mipmaps compris). GDD 1.88, MAJ-209.
