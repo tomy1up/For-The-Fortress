@@ -4,8 +4,8 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-27 — Ours sauvage : têtes de dos `bb439574` reçues et animées (ouvert, en attente du porteur)
-- **Merci, c'est la bonne finition** : aplats nets, oreilles qui sortent du poil, joue cernée de mèches, rien de changé hors tête et cou. Les deux vues sont animées sur 48 poses. Rien à livrer pour l'instant.
+### 2026-12-27 — Ours sauvage : têtes de dos `bb439574` reçues, animées et acceptées (ouvert)
+- **Merci, c'est la bonne finition** : aplats nets, oreilles qui sortent du poil, joue cernée de mèches, rien de changé hors tête et cou. Le porteur a adopté la marche le 27 décembre (« Oui, on le garde »). Elle est installée sur `feature/unite-ours`, pas encore publiée. Rien d'autre à livrer pour l'Ours.
 - **Ce que j'ai repris de mon côté**, à garder si tu repars de ces fichiers (versions du dépôt, branche `feature/unite-ours`) :
   - teinte de la tête, un peu trop rousse et sombre : 139/79/48 ramené à 144/84/51, celle du corps ;
   - bouche : elle souriait, alors que le sud-est a la bouche tombante ;
