@@ -21,3 +21,10 @@ Pour le Gué, parcourir chaque segment par pas d’une case, extrémités inclus
 ## Reproduction locale
 
 Utiliser Node et sharp 0.35.6 (module accessible via NODE_PATH). Depuis un dossier de sortie vide sous dist, lancer `node chemin/vers/build.cjs valley_ford` pour une seule carte. Le générateur écrit le fond et deux PNG nommés selon la carte. Pour la référence déjà branchée, lancer `node chemin/vers/build.cjs common --historique`. Les couleurs du mur, le décalage vertical et la sculpture restent attachés à la géométrie. Les PNG de terrain ne contiennent ni chemin, ni cascade, ni cour.
+
+## Deux dessins facultatifs à tester
+
+- `cascade.svg` uniquement sur valley_ford. Rasteriser à 72 × 280 et afficher dans Rect2(547, 389, 36, 140), juste après la rivière et avant les routes. La chute s’efface dans la brume.
+- `cour.svg` sur les dix tracés. Rasteriser à 246 × 108 et dessiner depuis le dernier point projeté de la route + (−12, −5), taille 123 × 54. Remplacer l’aplat et dessiner sous la dernière dalle routière. Les joints de la cour subdivisent les dalles en quatre.
+
+Activer les mipmaps pour les textures de jeu. Aucun branchement livré dans ce dossier.
