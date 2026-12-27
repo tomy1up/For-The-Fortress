@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Ours sauvage, dessous et pattes éloignées SW, NE, NW (ouvert)
+
+Prendre seulement les six PNG dessous et loin de ce lot pour enemy.neutral.bear. Conserver tes peintures réaccordées de feature/unite-ours (3ccf21b4), tes pattes proches et le SE. Cadre RGBA 1536 × 1024 inchangé, dos à 90 %. Touffe de queue intégrée au corps.
+
+Reconstitués sous les membres proches, le poil des flancs, le ventre, les poitrails en retrait, le dessous des croupes remontées et les parties cachées des six pattes, griffes comprises. La superposition locale avec les pattes proches prélevées sur les peintures montre des écarts de mèches et d’ombre au ventre et aux attaches, du jour sous le poitrail SW et de petites différences de silhouette des griffes sur l’avant SW et les arrières NE et NW. Vérifier ces pieds et le raccord queue/cuisse NE avec tes découpes animées. Une composante par corps, deux par paire de pattes, zéro trou interne au seuil alpha 128, empilements compris. Contrôle statique seulement.
+
 ### 2026-12-27 — Gué, pilote des plateaux en relief (ouvert)
 
 Prendre la correction de la façade de la chouette après 524b83af. Remplacer ensemble sol et socle. Dans `prototype/assets/decor/gue/`, superposer `fond_gue.png` (1280 × 800 opaque), `socle_gue.png` puis `sol_gue.png` (2560 × 1600 transparents) sur le même rectangle écran 1280 × 800. Pour les missions 1 à 20, remplacer le fond, les faces, le sol et le quadrillage de base. Conserver les tracés, eau, pont, cour, arbres, repères et unités par-dessus, sans changer la projection ni les clics. Vérifier également l’export et le filtre au zoom. La corniche porte les entrées de 2 à 7 et la cour en (17,5) ou (17,6).

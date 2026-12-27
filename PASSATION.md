@@ -96,7 +96,7 @@ Gué sur base v0.346, lot art/codex des trois PNG et imports. Façade de la chou
 
 Sanglier sauvage v0.345 relu sur les deux planches de gauche à taille de jeu et au double (96 poses). Aucun raccord à reprendre. Capitaine humain conforme à main. Tests des marches et de la bibliothèque, 4 133 contrôles sans échec.
 
-Ours sauvage, quatre dessous sans les pattes proches sur art/codex. Les quatre dessous de enemy.neutral.bear reprennent les peintures ad2d66c2 sans déplacement ni changement d’échelle. Reconstitution locale des flancs sous les épaules et les cuisses, des ombres du poitrail, du ventre et de la jonction intérieure des pattes arrière. Ces traits de raccord sont à vérifier avec tes découpes, en particulier sous la queue en NE et NW. La limite exacte des mèches entre corps et patte est interprétée. Zéro différence dans les huit zones de contrôle des pieds éloignés. Une silhouette continue sans trou à alpha 128 sur les huit fichiers. v0.345 intégrée, tests des marches et bibliothèque sur les animations existantes, 4 133 contrôles sans échec. La marche de l’ours reste à rendre et à juger. Aucun changement dans le jeu.
+Ours sauvage, trois vues b8c59a45 acceptées. Dessous et pattes éloignées SW, NE, NW sur art/codex à partir des peintures de feature/unite-ours 3ccf21b4. Six fichiers et trois empilements contrôlés au seuil alpha 128 sans trou interne. Vérifier en marche les appuis du fond et le raccord de queue NE avec Claude. Sources de contrôle dans dist/qaBear. Aucun changement dans le jeu.
 
 ### Historique des lots antérieurs à la décision 3D
 
