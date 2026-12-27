@@ -153,13 +153,17 @@ def decoupe_dessous(u, v):
         T[y0:y1, x0:x1, :3] = np.clip(T[y0:y1, x0:x1, :3] * m, 0, 255)
     for q in [c["tete"]["contour"]] if "tete" in c else []:  # de face, la joue passe devant la patte proche
         A = flou(poly(sh, q), .8)[..., None]
-        T, F["tete"] = T * (1 - A) + P * A, np.dstack([P[..., :3], P[..., 3] * A[..., 0]])
+        src = D if "pres" in part else P  # sans aucune patte, le dessous donne la crinière seule
+        T, F["tete"] = T * (1 - A) + src * A, np.dstack([src[..., :3], src[..., 3] * A[..., 0]])
     for q in c.get("ombre", []):  # creux entre deux touffes : de l'encre, pas un bout de fourrure isolé
         A = flou(poly(sh, q), .8)[..., None]
         T[..., :3] = T[..., :3] * (1 - A) + ENCRE * A
     for q in c.get("garde", []):  # partie du corps que le dessous a perdue
         A = flou(poly(sh, q), 1)[..., None]
         T = T * (1 - A) + P * A
+    for q in c.get("teinte", []):  # bande claire laissée au bord du dessous : elle prend la couleur de la fourrure voisine, « de »
+        z = (poly(sh, q["zone"]) > .5) & (T[..., 3] > 250) & (q.get("encre", False) | ~(cv2.dilate(encre(T).astype(np.uint8), noyau(3)) > 0))
+        T[z, :3] = cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), (poly(sh, q["de"]) > .5) & ~z), (0, 0), 3)[z]
     for nom, d in c["proches"].items():
         z = poly(sh, d["zone"]) > .5
         if "pres" in part:  # la patte proche entière, avec son haut peint sous le corps ; « haut » l'estompe dans la fourrure
@@ -180,6 +184,8 @@ def decoupe_dessous(u, v):
     yy, xx = np.mgrid[:sh[0], :sh[1]].astype(np.float32)
     if "queue" in part:
         F["queue"] = part["queue"]
+        if "garde" in c.get("queue", {}):  # de dos, la queue passe devant la croupe : sa racine s'y fond
+            F["queue"] = np.dstack([F["queue"][..., :3], F["queue"][..., 3] * flou(poly(sh, c["queue"]["garde"]), c["queue"].get("fondu", 12))])
     for nom, d in c["loin"].items():
         m = poly(sh, d["zone"])
         if "loin" in part:  # rien à prolonger : la patte entière est peinte jusque sous le corps
@@ -220,6 +226,8 @@ def decoupe_dessous(u, v):
         T[..., 3] *= 1 - m
     for q in c.get("retire", []):
         T[..., 3] *= 1 - poly(sh, q)
+    if "racine" in c.get("queue", {}):  # la croupe cachée ne dépasse pas de la peinture au-dessus de la queue
+        T[..., 3] *= 1 - poly(sh, c["queue"]["racine"]) * (1 - P[..., 3] / 255)
     for nom, l in c.get("contour_vivant", {}).items():  # le trait que la peau étirerait est ôté ici, puis redessiné après la déformation
         G = F[nom]
         for q in l:
@@ -373,19 +381,20 @@ class Patte:
         V,s.C=u.vues,u.allure; C=s.C; c=V[v]["camera"]; s.nom=nom; s.F=np.array(c["F"]); s.Zs=c["Z"]; s.J=np.array(V[v]["os"][nom],float); s.av=nom.startswith("avant")
         s.r=np.array([s.plan(p) for p in s.J]); s.L=[np.linalg.norm(s.r[i+1]-s.r[i]) for i in range(4)]
         s.pente=(np.array([1,.5]) if s.F[1]>0 else np.array([1,-.5]))*s.F[0]  # avancée du sabot le long du chemin
-        s.rel=u.releve; s.k=C.get("pente",1)
+        s.rel=u.releve; s.geste=V[v].get("geste",{}).get(nom,{}); s.k=C.get("pente",1)
         s.phase=C["phase"][nom] if "phase" in C else 0; s.decal=V[v].get("decal",{}).get(nom,0); s.part=V[v].get("foulee",{}).get(nom,1)  # foulée plus courte à la même vitesse au sol
     def plan(s,p): X=(p[0]-s.J[4,0])/s.F[0]; return np.array([X,-((p[1]-s.J[4,1])-X*s.F[1])/s.Zs])
     def ecran(s,q,glisse=0): return s.J[4]+np.array([q[0]*s.F[0],q[0]*s.F[1]-q[1]*s.Zs])+glisse
     def suit(s,t,corps):
         """Démarche relevée : la patte se plie de profil, puis reprend la pente du chemin ; le pied suit la courbe, à plat."""
-        c=s.rel["pattes"][s.nom]; g=s.C["avant" if s.av else "arriere"]; x0=s.J[0][0]; pente=.5*np.sign(s.F[1]); m=np.sign(s.F[0])  # x : vers l'avant, dans les quatre vues
+        c=s.rel["pattes"][s.nom]; g={**s.C["avant" if s.av else "arriere"],**s.geste}; x0=s.J[0][0]; pente=.5*np.sign(s.F[1]); m=np.sign(s.F[0])  # x : vers l'avant, dans les quatre vues
         profil=lambda P:np.stack([m*(np.atleast_2d(P)[:,0]-x0),-np.atleast_2d(P)[:,1]+pente*m*(np.atleast_2d(P)[:,0]-x0)],1); ecran=lambda P:np.stack([x0+m*P[:,0],-(P[:,1]-pente*P[:,0])],1)
         J=profil(s.J); x=lit(c["x"],t)*s.part*.8944; z=lit(c["z"],t)*g.get("leve",1); a=np.radians(lit(c["canon"],t)*g["canon"]+g.get("canon_base",0)); rot=lambda q,b:np.array([q[0]*np.cos(b)-q[1]*np.sin(b),q[0]*np.sin(b)+q[1]*np.cos(b)])
         T=J[4]+[x+s.decal,z]; H=T+J[3]-J[4]; K=H+rot(J[2]-J[3],a); S0=profil(corps(s.J[0]))[0]+[g["epaule"]*x,0]
         l1,l2=np.linalg.norm(J[1]-J[0]),np.linalg.norm(J[2]-J[1]); v=K-S0; D=np.hypot(*v); Dm=min(D,(l1+l2)*.995); k=np.clip((l1*l1+Dm*Dm-l2*l2)/(2*l1*Dm),-1,1); b0=np.arctan2(v[1],v[0]); e=g["pli"]
         E=S0+l1*np.array([np.cos(b0+e*np.arccos(k)),np.sin(b0+e*np.arccos(k))]); s.tendu=D/(l1+l2)
-        return ecran(np.array([S0,E,K,H,T])),0.,z<=0
+        Q=ecran(np.array([S0,E,K,H,T])); Q[1,1]+=(1-g.get("genou",1))*-pente*max(E[0]-S0[0],0)  # de dos, le genou qui avance s'éloigne de nous : il monte moins que le pied
+        return Q,0.,z<=0
     def pose(s,t,corps):
         if s.rel: return s.suit(t,corps)
         C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
@@ -420,7 +429,7 @@ def corps(u,v,t):
     else: ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"])
     an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
     def place(p):
-        p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+c["bas"]])
+        p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+u.vues[v].get("corps_bas",c["bas"])])
         if "onde" in c:  # le dos ondule : le corps passe d'un côté sur la patte qui porte, du bassin vers les épaules
             d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
             X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
@@ -529,12 +538,12 @@ def une(a):
     for n in c["ordre"]:
         if n in pe:
             Q,sab,app,X=pose[n]; im=tisse(F[n],pe[n].P,pe[n].T,X,dec); nu=n+"_nu" in F
-            if c.get("jours"):  # jour minuscule enfermé entre deux touffes repliées : de l'encre, pas du décor
-                k,l,st,_=cv2.connectedComponentsWithStats((im[...,3]<.6).astype(np.uint8),connectivity=4); m=ED7(np.isin(l,[i for i in range(1,k) if st[i,4]<c["jours"]])); m=m[...,None]*(1-im[...,3:]); im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
             if C.get("comble"):  # pli de l'articulation : la peau repliée laisse des dents de scie, l'encre les ferme
                 k=C["comble"]; al=im[...,3]; w=np.zeros((CAN,CAN),np.uint8)
                 for q in Q[1:4]: cv2.circle(w,tuple(int(x) for x in np.round(np.asarray(q)+dec)),75,1,-1)
                 m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)))-al)*w; m=m[...,None]; im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
+            if c.get("jours"):  # jour minuscule enfermé entre deux touffes repliées : de l'encre, pas du décor ; après le comblement, qui peut en refermer un
+                k,l,st,_=cv2.connectedComponentsWithStats((im[...,3]<.6).astype(np.uint8),connectivity=4); m=ED7(np.isin(l,[i for i in range(1,k) if st[i,4]<c["jours"]])); m=m[...,None]*(1-im[...,3:]); im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
             if nu: m=(cv2.GaussianBlur(dans,(0,0),4)*(im[...,3]>0))[...,None].astype(np.float32); im=im*(1-m)+tisse(F[n+"_nu"],pe[n].P,pe[n].T,X,dec)*m
             elif "sans_trait" in c and n.startswith("arriere"): dans=dans*(1-im[...,3]) if dans is not None else None
             vif=c.get("contour_vivant",{}).get(n,[])

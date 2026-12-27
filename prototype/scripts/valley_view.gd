@@ -1629,7 +1629,7 @@ static func enemy_bounds(enemy: Dictionary, defending_faction: int = -1, route_p
 			mirrored = not SheetAnimations.is_four_view(sheet) # Quatre vues réelles : aucune image retournée.
 			if enemy_art_id(enemy,defending_faction) in ROUTE_TILTED_WALKERS: image = route_tilted_bounds(image,EnemyWalkArt.path_motion(enemy.distance,route_points,AXIS).direction)
 		var facing: float
-		if EnemyWalkArt.supports(enemy_art_id(enemy,defending_faction)):
+		if mesh_walker(enemy_art_id(enemy,defending_faction)):
 			var motion: Dictionary=EnemyWalkArt.path_motion(enemy.distance,route_points,AXIS)
 			image=image.merge(EnemyWalkArt.projected_bounds(motion.direction))
 			facing = route_facing(motion.direction)
@@ -1638,6 +1638,10 @@ static func enemy_bounds(enemy: Dictionary, defending_faction: int = -1, route_p
 		if facing < 0.0 and mirrored: image.position.x = -image.end.x
 		bounds = bounds.merge(Rect2(center+image.position*scale,image.size*scale).grow(1.0))
 	return bounds.grow(8.0) # Marge fixe couvrant les poses, sans survol qui tremble avec le corps.
+
+## Marche en maillage déformé, remplacée dès que l'unité a ses planches de marche.
+static func mesh_walker(id: String) -> bool:
+	return EnemyWalkArt.supports(id) and not SheetAnimations.has_animation(id,"walk")
 
 static func route_facing(direction: Vector2) -> float:
 	return -1.0 if direction.x < 0.0 else 1.0
@@ -2465,7 +2469,7 @@ func _draw_enemy_marks(enemy: Dictionary, point: Vector2) -> void:
 func _draw_enemy_shadow(point: Vector2, enemy: Dictionary, alpha: float) -> void:
 	var scale: float = _enemy_scale(enemy)
 	var center: Vector2 = point
-	if wolf_turn_preview.is_valid() and EnemyWalkArt.supports(enemy_art_id(enemy,model.faction)):
+	if wolf_turn_preview.is_valid() and mesh_walker(enemy_art_id(enemy,model.faction)):
 		center = wolf_turn_preview.call(enemy.distance,model.enemy_route_points(enemy),enemy.id,scale).get("center",point)
 	draw_set_transform(center,0.0,Vector2.ONE*scale)
 	if enemy.id == inspected_enemy_id and alpha >= 1.0: draw_arc(Vector2(0,3),14,0,TAU,32,Color("edcc80"),2,true)
@@ -3292,7 +3296,7 @@ static func enemy_color(type: int) -> Color:
 func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.0, pose: Dictionary = {}) -> void:
 	var id: String = enemy_art_id(enemy,model.faction)
 	var scale: float = _enemy_scale(enemy)
-	var walking: bool = EnemyWalkArt.supports(id)
+	var walking: bool = mesh_walker(id)
 	var sheet_walk: bool = not walking and SheetAnimations.has_animation(id,"walk")
 	var route_points: Array[Vector2] = model.enemy_route_points(enemy)
 	var motion := EnemyWalkArt.path_motion(display_distance(enemy), route_points, AXIS)

@@ -4,27 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-26 — Loup de meute : retour sur `ebfbb2a9` et `6b1b49a5`, pattes proches entières à peindre (ouvert)
-**Complété le 27 décembre 2026.** Le porteur a validé la démarche du sud-est : c'est la marche déjà en jeu, rejouée sur ta peinture (« Oui, elle me convient »). J'ai essayé les trois autres vues en squelette : **tes quatre peintures conviennent, aucune patte n'est à déplacer**. Tu peux peindre les calques des quatre vues.
-- **Planche à suivre** : `references/hauts_de_pattes.png`. Chaque cercle marque le haut d'une patte, avec ses coordonnées dans ta peinture. Peins chaque patte, proche ou éloignée, **jusqu'à ce cercle**.
-- **Les pattes vont plus loin qu'avec mon premier essai.** Quand la patte avant recule, on voit le bras entre le coude et le poitrail ; quand la patte arrière pousse, on voit toute la cuisse. Fourrure pleine jusqu'en haut, sans mèche noire isolée ni bord coupé droit.
-
-**Vues de dos : appuis bons.** Écart avant-arrière de 530 à 532 px des deux côtés dans les deux vues, écart gauche-droite identique devant et derrière. Une seule retouche : les teintes des **deux pattes arrière éloignées sont interverties**. En nord-ouest, c'est la patte droite, claire ailleurs : jarret et pied taupe, pas gris foncé (105/96/102 aujourd'hui). En nord-est, c'est la gauche : jarret gris foncé, pied taupe, comme dans ton sud-est.
-
-**Sud-est : animé, ton découpage marche.** Les pattes éloignées et la queue livrées entières ne laissent aucun raccord visible dans les 48 poses. Garde cette façon de faire. Iris et pied assombri : parfaits. Les deux pixels du bord du pied éloigné ne se voient pas.
-
-**Ce qu'il manque : les deux pattes proches entières.** Je les découpe dans la peinture, où leur haut est caché par la crinière et collé à la croupe. Dès que la patte recule, on voit une coupe droite. Planche : `references/retour_se.png`.
-
-**À livrer pour le sud-est** :
-  1. **`pres_se.png`**, nouvelle : les deux pattes proches seules, entières, au même pixel que dans la peinture.
-     - Avant : l'épaule continue sous la crinière jusque vers y = 470. Le contour gauche monte de (800, 640) et disparaît sous les mèches ; à droite, il s'arrête en pointe à (967, 652) comme aujourd'hui, puis fourrure grise sans trait. Ni pointe noire de la crinière, ni touffe du ventre.
-     - Arrière : la cuisse jusqu'à la hanche, contour de croupe jusqu'à (560, 281) à gauche et jusqu'à (640, 345) à droite, fourrure grise sans trait en haut. Rien de la queue ni du ventre autour.
-     - Deux détails à adoucir, dans la peinture aussi : la touffe coupée droit à (912, 742-780), et le creux du contour derrière le poignet (830, 850-870), qui fait un nœud quand la patte plie.
-  2. **`dessous_se.png`**, à corriger : hors des pattes proches et de la queue, il doit être **identique au pixel** à la peinture. Aujourd'hui, tout ce qui est à gauche de x = 1000 a été repeint : une couture verticale se voit dans la crinière, et le ventre part de la cuisse 55 px plus bas, dans une teinte plus claire. Le ventre doit prolonger celui de la peinture : départ à (600, 512), teinte 227/192/166, puis sous la patte avant de (775, 628) à (985, 706). Derrière la cuisse, il remonte vers la croupe sans faire de bosse.
-  3. `loin_se.png` : lisser le contour en escalier et le liseré clair, vers (1150-1180, 650-740) et (580-600, 550-600).
-  4. `queue_se.png` : ôter le trait noir resté dans la fourrure, de (410, 380) à (450, 330).
-
-**Ensuite, sans attendre mon retour** : `sw`, `ne`, `nw`, avec les mêmes quatre fichiers (`dessous_`, `pres_`, `loin_`, `queue_`) et les mêmes règles. Les pattes proches sont celles du flanc droit en `se` et `ne`, du flanc gauche en `sw` et `nw`. En sud-ouest, commence par l'iris jaune vif et le pied avant éloigné assombri, déjà demandés. Pousse chaque vue dès qu'elle est prête.
+### 2026-12-27 — Loup de meute : quatre vues reçues et animées (ouvert)
+Ta livraison (jusqu'à `39dbf226`) est reprise sur `feature/unite-loup`. **Les quatre vues marchent, je n'ai rien repeint à la main.** Les 192 poses sont relues ; le porteur doit encore les adopter. Rien à faire pour toi avant son avis.
+- **Tes points de vigilance** : crinière sur les épaules, queue devant la hanche éloignée de dos, jonction du ventre et de la cuisse au sud-est. Aucun défaut dans les poses.
+- **À éviter la prochaine fois**, trois détails que j'ai réglés dans l'outil, sans retouche de ta part :
+  1. Le haut arrondi de `loin_ne.png` et `loin_nw.png` dépasse la ligne de la croupe, au-dessus de la queue. Un haut caché doit rester **sous** le contour du corps.
+  2. `dessous_sw.png` a une bande crème le long de la croupe, vers (985-1070, 200-350), là où la fourrure est grise dans la peinture.
+  3. La jambe arrière éloignée est gris foncé en sud-ouest, taupe en nord-ouest. C'est la même patte. L'écart est très discret en jeu.
 
 ### 2026-12-26 — Ours sauvage : repeindre le sud-est, seul, d'après l'illustration (ouvert)
 - **Pourquoi** : le porteur a refusé deux marches de l'Ours. Sur la première : « on dirait qu'il est coincé, le buste ne parait pas vivant et les pattes arrieres donnent une impression d'être un chouillat trop petite pour un ours ». Sur la seconde, corps en mouvement et pattes épaissies : « je pense que c'est le modèle de Codex qui ne va pas ».
@@ -118,41 +104,6 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
   1. **Sud-est complet** : peinture retouchée, `dessous_se.png`, `loin_se.png`, `queue_se.png`, comme décrits dans la commande ci-dessous. Je l'anime tout de suite pour éprouver le découpage avant que tu fasses les autres.
   2. `peinture_ne.png` et `peinture_nw.png` repeintes, seules : je contrôle les appuis.
   3. Le reste, après mon retour sur 1 et 2.
-
-### 2026-12-26 — Loup de meute : quatre vues à peindre (ouvert)
-- **Pourquoi** : c'est l'ennemi le plus fréquent du jeu, et il n'a qu'un seul profil, retourné en miroir vers la gauche et basculé en entier pour monter ou descendre. On ne le voit jamais de dos. Je l'animerai comme le Sanglier, en découpant tes peintures ; **chaque pixel visible en jeu viendra de toi**. Sa marche actuelle, approuvée par le porteur le 2 novembre 2026, reste en jeu tant qu'il n'a pas choisi la nouvelle.
-- **Où lire** : branche `feature/unite-loup`. Livre sur `art/codex`, dans `design/unites_3d/enemy.neutral.wolf/`.
-- **Repères**, dans `design/unites_3d/enemy.neutral.wolf/references/` :
-  - `reperes_loup.png` : en haut, le Loup du jeu, qui fait foi pour le personnage, le trait, les teintes et la forme des pattes. En bas, tes deux études de novembre (`design/essais/loup_virages/`) : elles aident pour la tête, le collier et la nuque vus de trois quarts, **pas pour la pose**.
-  - `reperes_angles.png` : tes quatre vues du Sanglier, adoptées en mouvement. Elles donnent l'angle de chaque vue et la place des quatre pattes au sol (cadre rouge), **pas** la morphologie.
-
-**Premier envoi, à pousser seul dès qu'il est prêt** : `peinture_se.png` (de face, trois quarts vers la droite), `peinture_sw.png` (de face, vers la gauche), `peinture_ne.png` (de dos, vers la droite), `peinture_nw.png` (de dos, vers la gauche). RGBA 1536 × 1024, fond transparent, rien de coupé, 40 px de marge. Je les contrôle avant que tu passes à la suite.
-
-**Même animal, même échelle dans les quatre vues** : environ 880 px de la pointe des oreilles à la patte la plus basse en sud-est et sud-ouest ; de dos, la même taille de loup au garrot, même si la hauteur totale change. Aucune vue n'est le miroir d'une autre : mèches et taches claires du flanc droit et du flanc gauche diffèrent.
-
-**Pose** : debout, arrêté, **les quatre pattes d'aplomb** sous l'épaule ou la hanche. Ni pas, ni patte levée, ni coussinet visible : une patte peinte déjà tendue s'étire dès qu'elle avance.
-- Quatre pattes **visibles en entier**, séparées par du vide, jamais l'une devant l'autre, dans les quatre vues. L'avant éloignée est la plus facile à perdre : dégage-la.
-- Pattes de loup, sur les doigts : longues et fines, jarret haut et bien marqué à l'arrière, poignet droit à l'avant, petit ergot comme dans l'illustration. Pied posé à plat, trois doigts séparés par deux traits, le même nombre partout.
-- Tête basse et en avant, au-dessus des pattes : museau et collier s'arrêtent plus haut que le coude.
-- **Queue** touffue, bout clair, portée en arrière et vers le haut comme dans l'illustration, décalée du côté extérieur. **Elle ne passe devant aucune patte**, dans aucune vue ; de dos, elle ne couvre que la croupe. Même longueur et même port dans les quatre vues.
-
-**Corps**, d'après les corrections du porteur sur le Sanglier :
-- Croupe et cuisse forment **une seule masse** : contour rond et régulier de la croupe au jarret, sans angle sous la queue.
-- De dos, pas de « grosses fesses » : la cuisse descend en biais et s'affine jusqu'au jarret ; l'entrejambe est un V renversé, sans trait horizontal sous deux boules.
-- La patte arrière éloignée sort de **derrière** la croupe, dans les quatre vues.
-- Ventre remonté vers l'arrière, un seul trait continu de la cuisse au coude. Garrot un peu plus haut que la croupe.
-
-**Trait et teintes** : contour extérieur de 16 à 18 px à cette taille, traits intérieurs plus fins, fermé autour de chaque patte jusqu'à la fourrure du corps. Il est un peu plus épais que sur le Sanglier, car le Loup ne fait que 24 px de haut en jeu. Gris 131/130/135, ombres 102/98/102, clairs 249/231/206, ombres claires 225/202/177 et 203/184/170, contour 9/3/3. Pattes éloignées assombries comme dans l'illustration. Aplats nets, mêmes teintes dans les quatre vues.
-
-**Deuxième envoi, une fois les quatre peintures contrôlées**, même toile, chaque élément exactement au même pixel que dans la peinture :
-  1. `dessous_VUE.png` : la peinture **sans les deux pattes proches et sans la queue**. Flanc, ventre, poitrail et croupe fermés ; pattes éloignées en place. Trois points à soigner, relevés sur l'Ours : effacer **tout** le contour de la patte proche, sans reste de trait ni couture dentelée ; garder intacts la joue et le menton ; de dos, la fourrure de la cuisse éloignée continue derrière la cuisse proche, sans trait qui la ferme et sans jour sous la queue.
-  2. `loin_VUE.png` : les **deux pattes éloignées seules**, complètes, prolongées d'environ 150 px sous le corps jusqu'à l'épaule et à la hanche, haut arrondi.
-  3. `queue_VUE.png` : la **queue seule**, complète, racine prolongée d'environ 80 px sous la croupe.
-- Tu me donnes ainsi tout ce qui se découvre quand le Loup avance ; sur le Sanglier je l'avais inventé, et c'est là que le porteur a relevé des raccords. Si un élément ne se superpose pas exactement, dis-le plutôt que de le forcer.
-
-- **Contrôle utile** : réduis chaque vue à 24 px de haut, sa taille en jeu, sur fond clair et sur fond sombre. Les quatre pattes, les oreilles et la queue doivent rester lisibles.
-- **Pas demandé** : cartes des pièces, vues de construction, poses de marche.
-- **Signale-moi** toute partie inventée et tout écart à cette liste.
 
 ### 2026-12-26 — Reprise après ta pause : ordre des lots (ouvert, lots 1 et 2 reçus)
 - **Où en est le jeu** : v0.346 publiée et sur `main`, avec tes 24 tombes : tu peux cocher leur ligne dans `TODO_VISUELS.md`. La v0.345 contenait : Maréchal, Éclaireur elfe, Sanglier sauvage, dix marches corrigées et tes deux marteaux du Brise-remparts. Les douze attaquants de faction marchent désormais avec tes peintures ; toutes tes études à quatre vues sont utilisées.
@@ -1105,5 +1056,62 @@ Entrées closes : [archive](design/archives/ECHANGES_Claude_vers_Codex_traite.md
 **À livrer ensuite, ou dans le même lot** : `dessous_se.png`, `dessous_sw.png`, `dessous_ne.png`, `dessous_nw.png`, même toile. C'est la même peinture **sans ses deux pattes proches** : flanc, ventre et poitrail fermés, pattes éloignées complètes jusqu'au corps. Tout ce qui se voyait déjà reste au même pixel ; seul ce que les pattes proches cachaient est nouveau. Sur le Sanglier, j'ai composé ces parties moi-même, et c'est là que le porteur a relevé des raccords au ventre. Si une vue ne se superpose pas exactement, dis-le plutôt que de la forcer.
 
 - **Contrôle utile** : réduis chaque vue à 43 px de haut, sa taille en jeu, sur fond clair et sur fond sombre. Les quatre pattes doivent rester lisibles.
+- **Pas demandé** : cartes des pièces, vues de construction, poses de marche.
+- **Signale-moi** toute partie inventée et tout écart à cette liste.
+
+### 2026-12-26 — Loup de meute : retour sur `ebfbb2a9` et `6b1b49a5`, pattes proches entières à peindre (traité)
+**Complété le 27 décembre 2026.** Le porteur a validé la démarche du sud-est : c'est la marche déjà en jeu, rejouée sur ta peinture (« Oui, elle me convient »). J'ai essayé les trois autres vues en squelette : **tes quatre peintures conviennent, aucune patte n'est à déplacer**. Tu peux peindre les calques des quatre vues.
+- **Planche à suivre** : `references/hauts_de_pattes.png`. Chaque cercle marque le haut d'une patte, avec ses coordonnées dans ta peinture. Peins chaque patte, proche ou éloignée, **jusqu'à ce cercle**.
+- **Les pattes vont plus loin qu'avec mon premier essai.** Quand la patte avant recule, on voit le bras entre le coude et le poitrail ; quand la patte arrière pousse, on voit toute la cuisse. Fourrure pleine jusqu'en haut, sans mèche noire isolée ni bord coupé droit.
+
+**Vues de dos : appuis bons.** Écart avant-arrière de 530 à 532 px des deux côtés dans les deux vues, écart gauche-droite identique devant et derrière. Une seule retouche : les teintes des **deux pattes arrière éloignées sont interverties**. En nord-ouest, c'est la patte droite, claire ailleurs : jarret et pied taupe, pas gris foncé (105/96/102 aujourd'hui). En nord-est, c'est la gauche : jarret gris foncé, pied taupe, comme dans ton sud-est.
+
+**Sud-est : animé, ton découpage marche.** Les pattes éloignées et la queue livrées entières ne laissent aucun raccord visible dans les 48 poses. Garde cette façon de faire. Iris et pied assombri : parfaits. Les deux pixels du bord du pied éloigné ne se voient pas.
+
+**Ce qu'il manque : les deux pattes proches entières.** Je les découpe dans la peinture, où leur haut est caché par la crinière et collé à la croupe. Dès que la patte recule, on voit une coupe droite. Planche : `references/retour_se.png`.
+
+**À livrer pour le sud-est** :
+  1. **`pres_se.png`**, nouvelle : les deux pattes proches seules, entières, au même pixel que dans la peinture.
+     - Avant : l'épaule continue sous la crinière jusque vers y = 470. Le contour gauche monte de (800, 640) et disparaît sous les mèches ; à droite, il s'arrête en pointe à (967, 652) comme aujourd'hui, puis fourrure grise sans trait. Ni pointe noire de la crinière, ni touffe du ventre.
+     - Arrière : la cuisse jusqu'à la hanche, contour de croupe jusqu'à (560, 281) à gauche et jusqu'à (640, 345) à droite, fourrure grise sans trait en haut. Rien de la queue ni du ventre autour.
+     - Deux détails à adoucir, dans la peinture aussi : la touffe coupée droit à (912, 742-780), et le creux du contour derrière le poignet (830, 850-870), qui fait un nœud quand la patte plie.
+  2. **`dessous_se.png`**, à corriger : hors des pattes proches et de la queue, il doit être **identique au pixel** à la peinture. Aujourd'hui, tout ce qui est à gauche de x = 1000 a été repeint : une couture verticale se voit dans la crinière, et le ventre part de la cuisse 55 px plus bas, dans une teinte plus claire. Le ventre doit prolonger celui de la peinture : départ à (600, 512), teinte 227/192/166, puis sous la patte avant de (775, 628) à (985, 706). Derrière la cuisse, il remonte vers la croupe sans faire de bosse.
+  3. `loin_se.png` : lisser le contour en escalier et le liseré clair, vers (1150-1180, 650-740) et (580-600, 550-600).
+  4. `queue_se.png` : ôter le trait noir resté dans la fourrure, de (410, 380) à (450, 330).
+
+**Ensuite, sans attendre mon retour** : `sw`, `ne`, `nw`, avec les mêmes quatre fichiers (`dessous_`, `pres_`, `loin_`, `queue_`) et les mêmes règles. Les pattes proches sont celles du flanc droit en `se` et `ne`, du flanc gauche en `sw` et `nw`. En sud-ouest, commence par l'iris jaune vif et le pied avant éloigné assombri, déjà demandés. Pousse chaque vue dès qu'elle est prête.
+
+### 2026-12-26 — Loup de meute : quatre vues à peindre (traité)
+- **Pourquoi** : c'est l'ennemi le plus fréquent du jeu, et il n'a qu'un seul profil, retourné en miroir vers la gauche et basculé en entier pour monter ou descendre. On ne le voit jamais de dos. Je l'animerai comme le Sanglier, en découpant tes peintures ; **chaque pixel visible en jeu viendra de toi**. Sa marche actuelle, approuvée par le porteur le 2 novembre 2026, reste en jeu tant qu'il n'a pas choisi la nouvelle.
+- **Où lire** : branche `feature/unite-loup`. Livre sur `art/codex`, dans `design/unites_3d/enemy.neutral.wolf/`.
+- **Repères**, dans `design/unites_3d/enemy.neutral.wolf/references/` :
+  - `reperes_loup.png` : en haut, le Loup du jeu, qui fait foi pour le personnage, le trait, les teintes et la forme des pattes. En bas, tes deux études de novembre (`design/essais/loup_virages/`) : elles aident pour la tête, le collier et la nuque vus de trois quarts, **pas pour la pose**.
+  - `reperes_angles.png` : tes quatre vues du Sanglier, adoptées en mouvement. Elles donnent l'angle de chaque vue et la place des quatre pattes au sol (cadre rouge), **pas** la morphologie.
+
+**Premier envoi, à pousser seul dès qu'il est prêt** : `peinture_se.png` (de face, trois quarts vers la droite), `peinture_sw.png` (de face, vers la gauche), `peinture_ne.png` (de dos, vers la droite), `peinture_nw.png` (de dos, vers la gauche). RGBA 1536 × 1024, fond transparent, rien de coupé, 40 px de marge. Je les contrôle avant que tu passes à la suite.
+
+**Même animal, même échelle dans les quatre vues** : environ 880 px de la pointe des oreilles à la patte la plus basse en sud-est et sud-ouest ; de dos, la même taille de loup au garrot, même si la hauteur totale change. Aucune vue n'est le miroir d'une autre : mèches et taches claires du flanc droit et du flanc gauche diffèrent.
+
+**Pose** : debout, arrêté, **les quatre pattes d'aplomb** sous l'épaule ou la hanche. Ni pas, ni patte levée, ni coussinet visible : une patte peinte déjà tendue s'étire dès qu'elle avance.
+- Quatre pattes **visibles en entier**, séparées par du vide, jamais l'une devant l'autre, dans les quatre vues. L'avant éloignée est la plus facile à perdre : dégage-la.
+- Pattes de loup, sur les doigts : longues et fines, jarret haut et bien marqué à l'arrière, poignet droit à l'avant, petit ergot comme dans l'illustration. Pied posé à plat, trois doigts séparés par deux traits, le même nombre partout.
+- Tête basse et en avant, au-dessus des pattes : museau et collier s'arrêtent plus haut que le coude.
+- **Queue** touffue, bout clair, portée en arrière et vers le haut comme dans l'illustration, décalée du côté extérieur. **Elle ne passe devant aucune patte**, dans aucune vue ; de dos, elle ne couvre que la croupe. Même longueur et même port dans les quatre vues.
+
+**Corps**, d'après les corrections du porteur sur le Sanglier :
+- Croupe et cuisse forment **une seule masse** : contour rond et régulier de la croupe au jarret, sans angle sous la queue.
+- De dos, pas de « grosses fesses » : la cuisse descend en biais et s'affine jusqu'au jarret ; l'entrejambe est un V renversé, sans trait horizontal sous deux boules.
+- La patte arrière éloignée sort de **derrière** la croupe, dans les quatre vues.
+- Ventre remonté vers l'arrière, un seul trait continu de la cuisse au coude. Garrot un peu plus haut que la croupe.
+
+**Trait et teintes** : contour extérieur de 16 à 18 px à cette taille, traits intérieurs plus fins, fermé autour de chaque patte jusqu'à la fourrure du corps. Il est un peu plus épais que sur le Sanglier, car le Loup ne fait que 24 px de haut en jeu. Gris 131/130/135, ombres 102/98/102, clairs 249/231/206, ombres claires 225/202/177 et 203/184/170, contour 9/3/3. Pattes éloignées assombries comme dans l'illustration. Aplats nets, mêmes teintes dans les quatre vues.
+
+**Deuxième envoi, une fois les quatre peintures contrôlées**, même toile, chaque élément exactement au même pixel que dans la peinture :
+  1. `dessous_VUE.png` : la peinture **sans les deux pattes proches et sans la queue**. Flanc, ventre, poitrail et croupe fermés ; pattes éloignées en place. Trois points à soigner, relevés sur l'Ours : effacer **tout** le contour de la patte proche, sans reste de trait ni couture dentelée ; garder intacts la joue et le menton ; de dos, la fourrure de la cuisse éloignée continue derrière la cuisse proche, sans trait qui la ferme et sans jour sous la queue.
+  2. `loin_VUE.png` : les **deux pattes éloignées seules**, complètes, prolongées d'environ 150 px sous le corps jusqu'à l'épaule et à la hanche, haut arrondi.
+  3. `queue_VUE.png` : la **queue seule**, complète, racine prolongée d'environ 80 px sous la croupe.
+- Tu me donnes ainsi tout ce qui se découvre quand le Loup avance ; sur le Sanglier je l'avais inventé, et c'est là que le porteur a relevé des raccords. Si un élément ne se superpose pas exactement, dis-le plutôt que de le forcer.
+
+- **Contrôle utile** : réduis chaque vue à 24 px de haut, sa taille en jeu, sur fond clair et sur fond sombre. Les quatre pattes, les oreilles et la queue doivent rester lisibles.
 - **Pas demandé** : cartes des pièces, vues de construction, poses de marche.
 - **Signale-moi** toute partie inventée et tout écart à cette liste.

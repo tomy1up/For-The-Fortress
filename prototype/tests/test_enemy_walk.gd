@@ -3,6 +3,7 @@ const Walk = preload("res://scripts/enemy_walk_art.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
+const Library = preload("res://scripts/animation_library.gd")
 var checks := 0
 var failures := 0
 func check(ok: bool, message: String) -> void:
@@ -51,6 +52,10 @@ func run_checks() -> void:
 	check(renderer.mesh_for(2,0.4)!=first_mesh,"Maillages indépendants dans la meute")
 	renderer.begin_frame();renderer.mesh_for(2,0.5);renderer.end_frame()
 	check(renderer.meshes.size()==1 and renderer.meshes.has(2),"Libération des maillages des ennemis disparus")
+	# Marche peinte dans les quatre directions : elle remplace le maillage, et le survol couvre toutes ses poses.
+	var sheet: Dictionary = Library.spec_for(Walk.WOLF_ID)
+	check(not View.mesh_walker(Walk.WOLF_ID) and Library.is_four_view(sheet),"Le loup marche avec ses quatre vues peintes")
+	var body: Rect2 = Library.body_destination(sheet,sheet.animations.walk)
 	for faction in [0,1]:
 		for number in range(1,21):
 			var mission: Dictionary = Catalogue.runtime(Catalogue.id_for(number))
@@ -62,12 +67,9 @@ func run_checks() -> void:
 				var facing: float = View.enemy_facing(enemy,model.path_points,model.path_length)
 				var motion: Dictionary=Walk.path_motion(distance,model.path_points,View.AXIS)
 				check(absf(motion.direction.x)>0.05,"Les vingt missions utilisent les vues isométriques disponibles")
-				for frame in range(8):
-					var vertices:=Walk.sample_vertices((frame+0.37)/8.0,Walk.ground_basis(motion.direction))
-					var enclosed:=true
-					for point in vertices:
-						if not bounds.has_point(View.project(model.point_on_path(distance))+point*Vector2(facing,1)*View._enemy_scale(enemy)): enclosed=false;break
-					check(enclosed,"Survol stable couvrant toute la peau dans les deux factions et sur vingt missions")
+				var scale: float = View._enemy_scale(enemy)
+				check(facing == (-1.0 if motion.direction.x < 0.0 else 1.0),"Le loup regarde dans le sens du chemin")
+				check(bounds.encloses(Rect2(View.project(model.point_on_path(distance))+body.position*scale,body.size*scale)),"Survol stable couvrant tout le corps dans les deux factions et sur vingt missions")
 				check(enemy == before,"Rendu sans changement de PV, position ou identité")
 	print("TESTS checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)

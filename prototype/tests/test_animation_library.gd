@@ -50,6 +50,7 @@ func verify_body_hover() -> void:
 	verify_body_of_unit("enemy.alliance.marshal",1,"Maréchal")
 	verify_body_of_unit("enemy.alliance.scout",1,"Éclaireur elfe")
 	verify_body_of_unit("enemy.neutral.boar",0,"Sanglier")
+	verify_body_of_unit("enemy.neutral.wolf",0,"Loup")
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
 func verify_body_of_unit(id: String, faction: int, label: String) -> void:
@@ -75,6 +76,9 @@ func verify_body_of_unit(id: String, faction: int, label: String) -> void:
 	check(view.enemy_at(View.project(model.point_on_path(8.0))+Vector2(0,-42)) == 0,"%s : le survol de la carapace désigne la tortue, pas l'unité voisine" % label)
 	check(view.enemy_at(View.project(model.point_on_path(8.7))+Vector2(-6,-34)) == 1,"%s : le survol de la tête désigne l'unité" % label)
 	var four: Dictionary = model.enemies[1]
+	for type in range(19): # l'ennemi qui porte ce dessin, à sa vraie taille
+		var own: Dictionary = Model.make_enemy(0,type,0,0,110)
+		if View.enemy_art_id(own,faction) == id: four = own;break
 	for distance in [1.0,5.0]:
 		four.distance = distance
 		var center: Vector2 = View.project(Model.position_at(distance))
