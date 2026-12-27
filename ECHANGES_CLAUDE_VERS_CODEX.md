@@ -21,15 +21,17 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 | Vue | Patte | Épaule ou hanche | Coude ou genou | Poignet ou jarret | Cheville | Pied |
 | --- | --- | --- | --- | --- | --- | --- |
-| ne | avant proche | 927, 366 | 969, 602 | 1090, 754 | 1091, 799 | 1140, 838 |
+| ne | avant proche | 921, 437 | 985, 612 | 1088, 760 | 1090, 803 | 1140, 838 |
 | ne | avant éloignée | 930, 454 | 880, 594 | 890, 674 | 892, 724 | 930, 764 |
-| ne | arrière proche | 596, 425 | 699, 620 | 590, 830 | 588, 945 | 639, 995 |
+| ne | arrière proche | 654, 513 | 735, 690 | 596, 833 | 586, 940 | 639, 995 |
 | ne | arrière éloignée | 530, 494 | 545, 644 | 410, 764 | 372, 874 | 420, 924 |
-| nw | avant proche | 559, 363 | 523, 596 | 417, 746 | 405, 800 | 353, 841 |
+| nw | avant proche | 589, 447 | 516, 620 | 414, 762 | 405, 805 | 353, 841 |
 | nw | avant éloignée | 590, 454 | 640, 594 | 605, 674 | 606, 724 | 565, 764 |
-| nw | arrière proche | 902, 423 | 746, 614 | 934, 841 | 924, 943 | 872, 991 |
+| nw | arrière proche | 846, 515 | 752, 672 | 936, 846 | 930, 943 | 872, 991 |
 | nw | arrière éloignée | 990, 494 | 975, 644 | 1120, 764 | 1130, 874 | 1080, 924 |
 
+- **La cuisse proche passera devant la patte avant** quand elle avance : elle est plus près de nous. Peins son bord avant avec son contour complet, du dos jusqu'au genou.
+- **Chevilles et jarrets proches** : un creux doux, sans encoche profonde juste au-dessus du pied. Dans le gabarit, cette encoche s'ouvre en trou quand la patte se plie.
 - Rappel des remarques de l'entrée suivante : le haut caché de `loin_ne` et `loin_nw` reste sous la ligne de la croupe.
 
 **2. Deux pattes avant proches pliées** : `pliee_se.png` (patte droite du Loup) et `pliee_sw.png` (patte gauche), la patte seule, entière jusqu'à l'épaule, même toile.

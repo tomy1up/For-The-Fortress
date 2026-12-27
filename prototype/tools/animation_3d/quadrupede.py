@@ -382,9 +382,20 @@ class Patte:
         s.r=np.array([s.plan(p) for p in s.J]); s.L=[np.linalg.norm(s.r[i+1]-s.r[i]) for i in range(4)]
         s.pente=(np.array([1,.5]) if s.F[1]>0 else np.array([1,-.5]))*s.F[0]  # avancée du sabot le long du chemin
         s.rel=u.releve; s.geste=V[v].get("geste",{}).get(nom,{}); s.k=C.get("pente",1)
+        d=V[v].get("demarche_de"); s.source=None
+        if d: s.source=(Patte(u,d["vue"],nom),d["vue"],np.array(d["origine"],float),np.array(d["ici"],float),np.array(d.get("cotes_source",d["cotes"])[d.get("squelette",{}).get(nom,nom)],float),np.array(d["cotes"][nom],float)); s.u=u
+        k=d and d.get("squelette",{}).get(nom)
+        if k: o=Patte(u,d["vue"],k); s.source[0].J,s.source[0].decal=o.J,o.decal  # patte éloignée, cachée de face : squelette de la patte proche, courbes de la sienne
+        if d: s.repos=s.tourne(s.source[0].J); s.pentes=d.get("pentes",{}).get(nom.split(".")[0],[.5]*5)
         s.phase=C["phase"][nom] if "phase" in C else 0; s.decal=V[v].get("decal",{}).get(nom,0); s.part=V[v].get("foulee",{}).get(nom,1)  # foulée plus courte à la même vitesse au sol
     def plan(s,p): X=(p[0]-s.J[4,0])/s.F[0]; return np.array([X,-((p[1]-s.J[4,1])-X*s.F[1])/s.Zs])
     def ecran(s,q,glisse=0): return s.J[4]+np.array([q[0]*s.F[0],q[0]*s.F[1]-q[1]*s.Zs])+glisse
+    def tourne(s,P):
+        """Articulations d'une vue de face posées en 3D (avancée, côté, hauteur), puis vues de dos par la même caméra. `cotes` : écart de chaque articulation à l'axe du corps, positif vers nous."""
+        src,_,o,ici,e,e2=s.source; fx,fy=np.abs(src.F); f=P[:,0]-o[0]+.795*e; h=o[1]+f*fy/fx+.15*e-P[:,1]; return np.stack([ici[0]+f+.795*e2,ici[1]-f*fy/fx+.15*e2-h],1)
+    def reporte(s,t):
+        """Même démarche que la vue de face, articulation par articulation : seule la pente change de sens. `pentes`, de la hanche au pied : celle du chemin (0,5) au pied, celle de la peinture plus haut."""
+        src,vue=s.source[:2]; Q,_,app=src.pose(t,_corps(s.u,vue,t)); s.tendu=src.tendu; d=Q-src.J; pe=.5*np.sign(src.F[1])*np.sign(src.F[0]); d[:,1]-=pe*(1+np.array(s.pentes)/.5)*d[:,0]; return s.repos+d,0.,app
     def suit(s,t,corps):
         """Démarche relevée : la patte se plie de profil, puis reprend la pente du chemin ; le pied suit la courbe, à plat."""
         c=s.rel["pattes"][s.nom]; g={**s.C["avant" if s.av else "arriere"],**s.geste}; x0=s.J[0][0]; pente=.5*np.sign(s.F[1]); m=np.sign(s.F[0])  # x : vers l'avant, dans les quatre vues
@@ -396,6 +407,7 @@ class Patte:
         Q=ecran(np.array([S0,E,K,H,T])); Q[1,1]+=(1-g.get("genou",1))*-pente*max(E[0]-S0[0],0)  # de dos, le genou qui avance s'éloigne de nous : il monte moins que le pied
         return Q,0.,z<=0
     def pose(s,t,corps):
+        if s.source: return s.reporte(t)
         if s.rel: return s.suit(t,corps)
         C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
         if f<d: u=f/d; x=A*(1-2*u); z=0.; w=0.; leve=doux(u,.78,1)
@@ -438,6 +450,7 @@ def corps(u,v,t):
             d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(q.get("va",g.get("va",[0,0])),float)*k)
         return X
     return place
+_corps=corps  # dans Patte, « corps » est le mouvement déjà calculé
 def maille(al,pas=PAS):
     m=cv2.dilate((al>0).astype(np.uint8),np.ones((5,5)))>0; h,w=al.shape; gh,gw=h//pas+2,w//pas+2
     cel=np.zeros((gh,gw),bool); y,x=np.nonzero(m); cel[y//pas,x//pas]=True
