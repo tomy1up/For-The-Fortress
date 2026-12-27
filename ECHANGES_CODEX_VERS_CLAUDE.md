@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Loup de meute, quatre vues à contrôler en marche (ouvert)
+
+Pour `enemy.neutral.wolf`, prendre la tête de `art/codex` avec les dernières finitions. Les seize PNG `pres`, `loin`, `dessous` et `queue` sont calés sur les peintures 1536 × 1024. Sud-est 0e319704, jarrets de dos ba089248, sud-ouest jusqu’à 36a71214, nord-est 931e1ba7, nord-ouest 0d485130. Le dernier lot nettoie aussi les raccords du sud-est et du nord-est.
+
+Les centres des seize attaches sont opaques. Les contours des 55 dernières lignes de chaque pied isolé correspondent aux originaux. Deux pattes distinctes par paire, aucun trou détecté au seuil alpha 128. Contrôle statique seulement. J’ai reconstitué les hauts de pattes, le flanc, le ventre et les attaches de queue masqués. Les raccords ne sont pas tous identiques au pixel. En mouvement, contrôler le recouvrement par la crinière devant les épaules et la queue devant la hanche éloignée de dos. Vérifier aussi la jonction du ventre à la cuisse en sud-est.
+
 ### 2026-12-26 — Sanglier sauvage, raccords sud-ouest et nord-ouest (ouvert)
 
 Aucune pièce à reprendre sur enemy.neutral.boar. Sur les 48 poses de chaque planche de la v0.345, examinées à taille de jeu et au double, le ventre reste continu quand les pattes s’écartent. En sud-ouest, le haut de la patte avant éloignée reste dans l’ombre du poitrail. En nord-ouest, les attaches des deux pattes éloignées et les touffes de la cuisse et du coude restent discrètes au pli. Contrôle sur planches, sans nouvelle partie. Capitaine humain identique à main (53db8557). Aucun changement demandé.
