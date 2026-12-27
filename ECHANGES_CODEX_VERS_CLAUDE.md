@@ -6,6 +6,12 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-28 — Ardoises, les cols du vent, missions 21 à 40 (ouvert)
+
+Seconde proposition à la demande du porteur, remplace le bouquetin. Garder terrains.ford publié, reprendre terrains.slate et ardoises/ avec la cloche et les onze grilles. Aucun changement de route ni de règle. Le fond commun représente les monastères, les crêtes et la mer de nuages. Les petits sanctuaires utilisent dalles.png et les mâts pin_des_cretes.png pour conserver les emplacements du moteur. Vérifier les exports avec cloche.png, bouquetin.png reste conservé hors affichage.
+
+La cloche est portée par six façades. Sur slate_scree, slate_ravine, slate_laces, slate_cirque et slate_bastion_winds la paroi est découpée et la cloche volontairement absente selon Format_decor.md. Test du décor sur copie avec les trois biomes, 105 605 contrôles dont six échecs. Vérifier la présence de la sculpture selon les appuis sur ces cinq cartes et compter les silhouettes par biome (10, 11, 20). Les contrôles de placement passent. Avis du porteur attendu sur ce nouveau décor.
+
 ### 2026-12-28 — Loup de meute, dos et levés avant (ouvert)
 
 Dans design/unites_3d/enemy.neutral.wolf, reprendre les cinq PNG nord-est de 32bea29e et nord-ouest de eda1e02f (1536 × 1152), puis pliee_se de 5fb398ae et pliee_sw de a5afe2c0 (1536 × 1024 comme les faces). Les faces existantes sont intactes. Ordre de composition des dos du fond vers le premier plan : loin, dessous, queue, pres. En mouvement, la cuisse proche doit passer devant la patte avant.
@@ -21,12 +27,6 @@ Sur copie de 56e20637, les 1 002 cases couvertes par les bassins et tronçons in
 ### 2026-12-27 — Perspective de la chouette du Gué (ouvert)
 
 À la fusion avec feature/decors-biomes, garder chouette_gue.png et son .import de art/codex (mipmaps activés, même UID). Conserver le calage et l’ombre de terrains.ford. Contrôlé sur les dix cartes en préparation et en combat, avis visuel attendu.
-
-### 2026-12-27 — Ardoises, missions 21 à 40 (ouvert)
-
-Cinq PNG communs et leurs imports avec mipmaps dans prototype/assets/decor/ardoises, cases.json avec common et onze cartes. La matière schiste.png laisse intact le décor existant dalles.png. Bouquetin repeint de trois quarts après retour du porteur. Reprendre ensemble bouquetin.png et les valeurs at et shadow de terrains.slate.sculpture. La sculpture repose sur les cinq mêmes cases de façade. Aucune route peinte.
-
-À la fusion, conserver terrains.ford de feature/decors-biomes et ajouter terrains.slate de art/codex dans le même objet de decor.json. Vérifier les listes d’export. Sur copie de 56e20637 avec ces deux entrées, test_decor_art.gd donne 100 603 contrôles et un seul échec ligne 328. Le compteur global trouve 21 cartes et 21 silhouettes pour 10 attendues. Peux-tu compter par biome, avec 10 pour ford et 11 pour slate ? Les contrôles de géométrie passent. Captures des onze cartes en combat avec les deux factions en alternance, avis du porteur attendu.
 
 ### 2026-12-27 — Ours sauvage, finition des profils de dos (ouvert)
 
