@@ -17,9 +17,11 @@ Le Gué sert de référence pour tous les biomes. Avant de dessiner, projeter le
 
 Prolonger visuellement le pavage dans le passage. Fondre les joints, les contours et la lumière dans la pénombre selon la distance parcourue le long de la route. Éviter la cassure en losange, la tache noire rectangulaire et le trajet décoratif qui débute loin du point d’apparition. Les pieds restent au contact du sol du seuil au premier virage. Un tronc, une paroi ou un pilier ne doit jamais couper le marcheur.
 
+Vérifier aussi ce qui se passerait en remontant la route derrière le point d’apparition. Tracer son axe et ses deux bords sur au moins deux dalles dans le prolongement exact du premier segment. Toute cette largeur doit pouvoir traverser le seuil. Contrôler le pied des arbres, les rochers et les montants, même dans l’ombre. Déplacer les obstacles qui coupent ce passage. Le fondu du pavage ne peut pas résoudre une collision. Ces traits sont des repères de contrôle, le trajet jouable reste inchangé.
+
 Comparer les voies côte à côte. La première rangée de pavés lisible doit se situer au même niveau par rapport au pied des montants ou des arbres. Mesurer séparément la profondeur de chaque seuil. Un fondu identique sur les deux voies peut laisser une bande de sol nu sur la seconde. Prolonger alors le dessin sous le passage, sans déplacer la case de départ.
 
-Dans les essais des Ardoises à 1280 × 800, le fondu de la seconde voie remonte de 18 px sur les Crêtes et de 16 px sur les Portes selon l’axe horizontal, avec la moitié du décalage en hauteur. Même principe sur les secondes voies des cartes 23, 28, 30 et 40 et la troisième de la 29. Ces valeurs servent au contrôle des études.
+Dans les essais des Ardoises à 1280 × 800, après déplacement des sapins, le fondu de la seconde voie remonte de 32 px sur les Crêtes et de 16 px sur les Portes selon l’axe horizontal, avec la moitié du décalage en hauteur. Même principe sur les secondes voies des cartes 23, 28, 30 et 40 et la troisième de la 29. Ces valeurs servent au contrôle des études.
 
 Contrôler chaque entrée de chaque tracé, même si plusieurs voies partagent une même falaise. Examiner le décor seul, les premières images du mouvement puis la sortie complète à taille native. Vérifier aussi les plans avec les défenseurs et la forteresse en place. Conserver les tracés, les distances de combat et la chronologie du jeu. Avant intégration, montrer les cartes complètes et les passages animés.
 
