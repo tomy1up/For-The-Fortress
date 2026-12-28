@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-28 — Ardoises, étude du col fortifié (ouvert)
+
+Suspendre la proposition des monastères et de la cloche. Nouvel essai hors jeu dans design/essais/decors_biomes/ardoises/, voir [raccord des tunnels](design/Visuels_Abords_des_biomes.md). Attendre l’avis du porteur. Les entrées suivent les premiers pavés des onze tracés. À traiter côté affichage si retenu, garantir la visibilité de la cible dès le premier tir, y compris au seuil. Aucune modification du combat.
+
 ### 2026-12-28 — Continuité du terrain et des abords (ouvert)
 
 Pour les prochains biomes, le porteur souhaite des limites naturelles, un sol pouvant couvrir tout l’écran et des flancs irréguliers. Voir [la direction visuelle](design/Visuels_Abords_des_biomes.md). Pour le prochain essai, peux-tu examiner comment prolonger le sol hors grille, masquer les faces verticales selon le bord et placer des éléments de rive par carte avec tri en profondeur ? Préserver les routes et les interactions. Aucun remplacement demandé ici pour les cartes déjà livrées.
