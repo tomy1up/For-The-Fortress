@@ -29,6 +29,17 @@ Le porteur a refusé la paroi rectiligne et son assemblage de rochers répétés
 
 Maquette uniquement. Les pavés servent de repère visuel et devront rester tracés par le moteur. Ne pas brancher cette image. Pour éviter une apparition sur le premier pavé, étudier avec Claude une approche visuelle depuis le coude et le fond de la cavité sans avancer la prise pour cible. Captures locales de la copie Godot dans dist/qaArdoises, gorge_21001.png et gorge_21101.png.
 
+### Essai de sortie des deux passages
+
+Simulation locale dist/qaArdoises/passages.gif, Guerrier orc, 48 poses de walk_se. Le [premier plan](essais/decors_biomes/ardoises/premier_plan_m21.png) est un repère de profondeur de 440 × 280 à placer en (310, 50) sur la maquette. Seuls les marcheurs en approche passent derrière cette roche. Garder les autres unités, les effets de combat et les indications à leur profondeur habituelle. Relever le contour sur le décor définitif avant intégration.
+
+Coordonnées indicatives des pieds dans le cadre 1280 × 800, avant le premier pavé.
+
+- 1, derrière l’éperon puis dans le virage — (532,124), (574,147), (585,154), (610,165), (630,185).
+- 2, sous la voûte puis à la lumière — (331,248), (364,266), (397,274), (430,283), (442,287).
+
+Dans cet essai les silhouettes restent opaques et s’éclaircissent à la sortie. Pour le jeu, prévoir l’approche d’après le calendrier de vague, sans cible ni barre avant le départ réel. Recaler la fin sur la position exacte et conserver la phase de marche au raccord. Vérifier les grandes unités et le lancement immédiat de la première vague. Aucune anticipation de combat testée ici.
+
 ## Contrôler à taille de jeu
 
 Comparer plusieurs missions en préparation et en combat, panneau supérieur droit ouvert puis fermé. Vérifier les ombres de contact, l’échelle et la [profondeur](Visuels_Profondeur_Plateau.md) avec une unité de 34 px devant et derrière les éléments hauts. Garder dégagés les entrées, la route, les emplacements et les alertes. Les abords ne doivent suggérer ni seconde route ni emplacement cliquable. Les règles de combat restent identiques.

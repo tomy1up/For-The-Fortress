@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-28 — Ardoises, étude du col fortifié (ouvert)
 
-Suspendre les essais de falaise rectiligne et de sorties rapportées, refusés. Voir [étude M21](design/Visuels_Abords_des_biomes.md) pour le défilé et la cavité sous la neige. Avis attendu. Aucune intégration demandée.
+Suspendre les essais de falaise rectiligne et de sorties rapportées, refusés. Voir [étude M21](design/Visuels_Abords_des_biomes.md) pour le défilé et la cavité sous la neige. Essai des deux approches derrière premier_plan_m21.png, tracés dans la fiche. À étudier côté moteur, raccord à la vague sans modifier le ciblage. Avis attendu sur la sortie des orcs. Aucune intégration demandée.
 
 ### 2026-12-28 — Continuité du terrain et des abords (ouvert)
 
