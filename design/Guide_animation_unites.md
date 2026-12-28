@@ -326,7 +326,22 @@ Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran :
 
 ### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
 
-**Avant de proposer une unité au porteur, vérifier son état** dans `prototype/assets/animations/ID/animation.json` : `"directions": "four"` veut dire quatre vues réelles. L'Ours lui a été présenté à tort comme une image fixe, alors qu'il a une marche depuis la v0.247. Au 26 décembre 2026, sur cette branche, restent dessinés avec un miroir : Tortue, Gueule-de-Vase, Aigle, Revenant, Bouquetin, Golem de magma, Braise, Scorpion, Taupe. Le Loup a sa marche propre, calculée par le jeu.
+**Avant de proposer une unité au porteur, vérifier son état** dans `prototype/assets/animations/ID/animation.json` : `"directions": "four"` veut dire quatre vues réelles. L'Ours lui a été présenté à tort comme une image fixe, alors qu'il a une marche depuis la v0.247.
+
+**Ce qui reste dessiné avec un miroir, au 28 décembre 2026.** Un miroir n'a pas partout le même coût : regarder les planches `walk` et `walk_up` avant de commander.
+
+| Créature | Dessins en jeu | Défaut visible | Suite |
+| --- | --- | --- | --- |
+| Tortue gardienne | un | visage montré de dos | En cours, `feature/unite-tortue` |
+| Bouquetin des crêtes | un | visage montré de dos | Sud-est commandé |
+| Gueule-de-Vase | un, en grand format | visage montré de dos, feuille qui change d'épaule | Nord-est commandé ; l'illustration sert de sud-est |
+| Revenant | un, 311 px de haut | visage montré de dos, bras tendu qui change de côté | Sud-est au propre et nord-est commandés |
+| Aigle des cimes | un, 274 px de large | visage montré de dos | Sud-est au propre et nord-est commandés ; vol jamais essayé |
+| Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Deux retouches commandées |
+| Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Pas de commande proposée |
+| Scorpion, Taupe | face et dos | aucun repéré : animaux symétriques | Pas de commande proposée |
+
+**Côtés du corps dans l'image** : de face, la droite du personnage est à gauche de l'image ; de dos, elle est à droite. Numéroter les éléments sur le dessin validé et donner leur côté dans la vue à peindre, **sans dessiner un dos soi-même** : pour la Tortue, un croquis faux a été suivi à la lettre. Script : `C:/Projet/.tools/animation_3d/commandes_creatures/reperes.py`.
 
 **Avant toute commande, regarder les études « quatre orientations fixes » de Codex** (`design/Visuels_*_angles_v0325.md` et `_v0326.md`). Celle du Fantassin humain a suffi, sans nouvelle peinture ni carte des pièces. Il en existe pour :
 

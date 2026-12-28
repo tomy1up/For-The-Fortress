@@ -4,6 +4,55 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-28 — Créatures suivantes : quatre commandes prêtes, dans l'ordre (ouvert)
+**Demandées par le porteur le 28 décembre 2026, pendant ta pause.** L'ordre est proposé par Claude Code, à confirmer par le porteur. À prendre **après la Tortue gardienne et le sud-est du Bouquetin** (entrée suivante), branche `feature/unite-bouquetin`.
+
+**Pourquoi** : Gueule-de-Vase, le Revenant et l'Aigle n'ont qu'un dessin. Ils montrent leur face même quand ils s'éloignent. Le Golem a une vraie vue de dos, mais sa lave change de bras.
+
+**Enchaîne sans attendre entre les créatures**, elles ne dépendent pas les unes des autres. Pour chacune, **arrête-toi aux images demandées** : le porteur les juge à l'arrêt, à côté de l'illustration. Les autres vues viendront après son accord.
+
+**Règles communes**
+- Dépose dans `design/unites_3d/ID/`, en RGBA, fond transparent, sans ombre au sol, au moins 60 px de marge.
+- **Repère de l'image** dans `references/` : le dessin validé, numéroté, et la toile à remplir avec les mêmes hauteurs. Aucun dos n'y est dessiné. Les numéros donnent un côté et une hauteur, pas un point exact.
+- **Côtés** : de face, la droite du corps est à gauche de l'image ; de dos, elle est à droite. Aucune vue n'est le miroir d'une autre.
+- Même animal, même attitude, mêmes proportions : seul l'angle change. Hauteurs à moins de 5 % du repère, largeurs des membres à moins de 10 %.
+- Teintes et trait du tableau. Compare avant de livrer, côte à côte. Donne tes mesures et signale toute partie inventée.
+- Ni marche, ni carte des pièces, ni vues de construction pour l'instant.
+
+| Ordre | Créature, ID | À livrer | Toile, trait | Repère |
+| --- | --- | --- | --- | --- |
+| 1 | Gueule-de-Vase, `enemy.neutral.drowned` | `peinture_ne.png` | 1200 × 1280, 15 px | `reperes_ne.png` |
+| 2 | Revenant, `enemy.neutral.revenant` | `peinture_se.png`, `peinture_ne.png` | 1150 × 1170, 8 px | `reperes_se_ne.png` |
+| 3 | Aigle des cimes, `enemy.neutral.eagle` | `peinture_se.png`, `peinture_ne.png` | 1300 × 900, 12 px | `reperes_se_ne.png` |
+| 4 | Golem de magma, `enemy.neutral.magma_golem` | `peinture_ne.png`, `peinture_sw.png` | celles des deux dessins d'origine | `reperes_fissures.png` |
+
+**1. Gueule-de-Vase.** L'illustration `prototype/assets/enemies/rosters/gueule_de_vase_v001.png` sert de sud-est telle quelle. Peins seulement le nord-est, à la même échelle (1 073 px de haut).
+- **Crête** : trois grandes lames au milieu du crâne et de la nuque, pointes vers l'arrière, donc vers nous. Elles cachent une partie de la tête.
+- **Feuille** : sur l'épaule **droite**, à droite de l'image. Bras droit au premier plan, bras gauche derrière, mains palmées ouvertes.
+- **Dos** : pas de ventre clair. Fourrure gris-vert à taches olive, comme les bras. Au plus le bord de la joue droite, sans la bouche.
+- **Pieds** : palmés, à plat, talons vers nous. Le gauche une soixantaine de pixels plus haut que le droit.
+- **Teintes** : pelage 67/81/72 et 85/100/89, taches 122/125/88, clairs 132/147/120 et 196/210/175, crête 47/67/62 et 91/128/119, feuille 144/148/72, trait 21/12/7.
+
+**2. Revenant.** L'illustration `revenant_v001.png` ne fait que 311 px de haut. **Sud-est** : le même dessin, trois fois plus grand (environ 855 × 933), redessiné net, sans rien changer. **Nord-est** : le même, de dos.
+- **Cape et capuchon** : la cape couvre le dos et passe au premier plan, avec ses déchirures et ses trous. La pointe du capuchon pend vers nous.
+- **Bras droit** : replié, la main pend, à droite de l'image. **Bras gauche** : tendu dans le sens de la marche depuis l'épaule gauche ; ce que le corps cache ne se peint pas.
+- **Jambes** : deux os par tibia, genoux ronds, une bande de tissu à chaque cheville. Garde les jours entre les os.
+- **Teintes** : tissu 106/77/94 et 67/51/62, os 209/196/180, 150/134/115 et 114/102/91, yeux 163/241/150, trait 22/19/21.
+
+**3. Aigle des cimes.** L'illustration `aigle_des_cimes_v001.png` ne fait que 274 px de large. **Sud-est** : le même dessin, quatre fois plus grand (environ 1096 × 500), redessiné net. **Nord-est** : le même, de dos.
+- **Ailes** : au même moment du battement que sur l'illustration. La droite est au premier plan, à droite de l'image ; la gauche dépasse derrière le corps. Même nombre de grandes plumes.
+- **Queue** : en éventail, la partie la plus proche de nous. Tête orange vue de derrière, bec dans le sens du vol, serres repliées, presque cachées.
+- **Teintes** : plumes 136/68/31, 114/59/31, 88/45/23 et 53/23/10, tête et serres 230/152/42 et 177/100/32, trait 44/19/8.
+- **À savoir** : aucune unité volante n'a encore été animée avec la méthode actuelle. Je ferai l'essai sur ces deux vues avant de te demander la suite.
+
+**4. Golem de magma. Une retouche, pas un nouveau dessin.** De face, la longue fissure de lave est sur le bras droit ; de dos, elle est sur le gauche. Avec le miroir du jeu, elle est du mauvais côté dans deux directions sur quatre.
+- **`peinture_ne.png`** : pars de `design/essais/golem_virages_v0264/source_dos.png`, même taille de toile. Échange les fissures : la longue, d'un seul tenant du cou au poing, sur le bras droit (à droite de l'image) ; les deux courtes, épaule et avant-bras, sur le gauche.
+- **`peinture_sw.png`** : pars du miroir de `golem_de_magma_v001.png`, même taille de toile, et échange les fissures de la même façon : la longue sur le bras droit, à gauche de l'image.
+- Pierres, trait, pose et lumière ne changent pas. Lave 252/135/21, bord 164/84/36.
+- Le sud-est est l'illustration ; le nord-ouest sera le miroir de l'ancien dos, où la lave est déjà du bon côté. C'est une exception que je propose au porteur, pour ménager ton quota.
+
+**Pas de commande pour la Braise, le Scorpion et la Taupe** (proposition de Claude Code, à confirmer par le porteur). Ils ont déjà une face et un dos validés. Le Scorpion et la Taupe sont symétriques, donc leur miroir est juste ; la Braise fait environ 22 px de haut en jeu.
+
 ### 2026-12-28 — Bouquetin des crêtes : peindre le sud-est, seul (ouvert)
 **La commande tient, à ton retour.** Pendant ton absence, j'ai essayé de tirer les vues d'un modèle 3D fait à partir de l'illustration. Le porteur ne les a pas retenues (« Non, attendre Codex », 28 décembre) : il veut ta peinture. Les planches `references/essai_*.png` peuvent t'aider à comprendre un volume, **pas à copier un dessin**. L'illustration du jeu reste le seul modèle.
 
