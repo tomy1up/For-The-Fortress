@@ -4,6 +4,34 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-28 — Bouquetin des crêtes : peindre le sud-est, seul (ouvert)
+**Choisi par le porteur le 28 décembre 2026 (« Oui, le Bouquetin »).** `enemy.neutral.ibex`, branche `feature/unite-bouquetin`. À prendre **après la Tortue gardienne**, sans l'interrompre.
+- **Pourquoi** : le jeu n'a qu'un dessin de cet animal. Il le retourne en miroir vers la gauche, l'incline sur la pente et le montre de face même quand il monte.
+- **Une seule vue pour l'instant** : le porteur la juge à l'arrêt, à côté de l'illustration. Les trois autres vues et les parties cachées viendront après son accord, comme pour l'Ours.
+
+**À livrer** : `design/unites_3d/enemy.neutral.ibex/peinture_se.png`, RGBA, 1536 × 1024, fond transparent, sans ombre au sol.
+- **Repère** : `references/gabarit_se.png`. À gauche, l'illustration à la bonne échelle ; à droite, la même inclinée de 13,3°, avec la place des sabots.
+- **Repars de l'illustration du jeu**, `prototype/assets/enemies/rosters/bouquetin_des_cretes_v001.png`. C'est le même animal : ne change que l'angle du corps et la place des pattes. Redessine le trait et les aplats nets, sans agrandir l'image.
+- **Échelle** : illustration agrandie 1,45 fois. À plat, l'animal ferait 752 px de long pour 802 de haut ; incliné, 848 sur 812. Laisse au moins 60 px de marge. **Les quatre vues auront cette même échelle**, elle tient aussi de dos.
+- **Pattes** : quatre pattes entières, sabots à plat sur la même pente, genoux et jarrets **un peu pliés**, pour garder de la longueur au pas. Une patte proche peut passer devant une patte éloignée. Centre des sabots dans la toile :
+
+| Patte | Sabot | Au plus fin | Remarque |
+| --- | --- | --- | --- |
+| 1, avant proche | 700, 892 | 55 px | 210 px du bas des mèches du coude à la semelle |
+| 2, avant éloignée | 882, 863 | 55 px | teintes d'ombre, comme sur l'illustration |
+| 3, arrière proche | 392, 819 | 64 px | cuisse et croupe d'une seule masse, qui s'affine jusqu'au jarret |
+| 4, arrière éloignée | 574, 790 | 64 px | derrière la croupe |
+
+- **Garde la longueur des pattes de l'illustration** : le corps peut monter ou descendre d'une quinzaine de pixels si un ovale oblige à les étirer.
+- **Sabot** : 84 px de long, fendu, sombre, de la même taille aux quatre pattes, à peine plus petit au fond.
+- **Tête et cornes** : même taille et même regard. Corne proche de 422 px de la pointe au front, annelée ; le jour entre les deux cornes reste ouvert, et la pointe ne touche pas le dos. Barbiche entière, détachée du poitrail.
+- **Trait** : extérieur d'environ 10 px, continu, 28/15/9 en rouge, vert, bleu. Il ne se referme pas dans les mèches.
+- **Teintes de la robe** : clairs 237/196/148 et 223/175/118, brun 163/117/87, ombres 129/88/62, 96/66/52 et 69/47/36, pattes du fond 46/28/19. Pour l'Ours, le pelage avait viré au roux : compare avant de livrer.
+
+**Contrôle avant de livrer** : pose ta peinture à côté de l'illustration, à la même hauteur. Longueur du corps, sabot, patte au plus fin et tête doivent rester à moins de 10 %. Donne tes mesures et signale toute partie inventée.
+
+**Arrête-toi à cette vue.** Ne prépare ni marche ni pose de charge : je les tire de la peinture.
+
 ### 2026-12-28 — Chouette du Gué : ta correction reprise, à remettre sur ta branche (ouvert)
 - **Mon erreur** : la v0.348 est sortie avec l'ancienne chouette. Ta correction `85a36915` était arrivée avant la publication, et je ne l'avais pas relue. Le porteur l'a vu en jeu.
 - **Reprise** : `chouette_gue.png` et son `.import` de `85a36915`, même calage et même ombre, publiée en v0.350, sur `main` : intègre `origin/main`, la bonne chouette viendra avec.
