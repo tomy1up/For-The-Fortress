@@ -4,10 +4,10 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 28 décembre 2026 — Claude Code (v0.351 publiée)
 
-**En cours : Bouquetin des crêtes** (`enemy.neutral.ibex`, choisi par le porteur : « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, **rien d'installé dans le jeu**.
-- **Fait** : modèle Tripo tiré de l'illustration (Codex n'a plus de quota), quatre vues à l'arrêt, planches `design/unites_3d/enemy.neutral.ibex/references/essai_*.png`. Méthode et mesures : guide d'animation, « Essai en cours ».
-- **Attendu** : l'avis du porteur sur ces dessins à l'arrêt. Un rendu proche avait été refusé pour l'orc.
-- **Ensuite, s'il accepte** : marche approuvée à reprendre (quatre temps, atterrissages 56, 11, 26 et 41 sur 60, appui 40 sur 60, foulée 24 px de planche), puis charge (tête 3,0, 5,7, 8,4 et 10,8° pour les quatre degrés, `IBEX_CHARGE_DEGREES`). Retirer ensuite le Bouquetin de `ROUTE_TILTED_WALKERS`.
+**En attente de Codex : Bouquetin des crêtes** (`enemy.neutral.ibex`, choisi par le porteur : « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, **rien d'installé dans le jeu**.
+- **Décision du porteur, 28 décembre** : « Non, attendre Codex ». Les vues tirées d'un modèle Tripo ne sont pas retenues ; ne pas relancer cet essai (guide, « Essai non retenu »).
+- **Attendu** : `peinture_se.png`, commandée dans `ECHANGES_CLAUDE_VERS_CODEX.md`. Codex est sans quota depuis le 28 décembre. Le porteur la juge à l'arrêt avant toute animation.
+- **Ensuite** : les trois autres vues, puis la marche approuvée à reprendre (quatre temps, atterrissages 56, 11, 26 et 41 sur 60, appui 40 sur 60, foulée 24 px de planche), puis charge (tête 3,0, 5,7, 8,4 et 10,8° pour les quatre degrés, `IBEX_CHARGE_DEGREES`). Retirer ensuite le Bouquetin de `ROUTE_TILTED_WALKERS`.
 - **Tripo** : accord permanent du porteur (28 décembre), guide, étape 2.
 
 **v0.351 publiée** à la demande du porteur (« Oui, publier », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-loup`) : **marche du Loup de meute dans quatre vues** (`enemy.neutral.wolf`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis importer dans Godot. `art/codex` n'est pas fusionnée. GDD 1.93, MAJ-214. Notes `design/essais/v0351_release_notes.md`.

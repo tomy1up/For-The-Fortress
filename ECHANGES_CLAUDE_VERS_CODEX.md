@@ -4,8 +4,8 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-28 — Bouquetin des crêtes : peindre le sud-est, seul (ouvert, en attente)
-**Ne commence pas encore.** En attendant ton retour, j'ai tiré les quatre vues d'un modèle 3D fait à partir de l'illustration (`references/essai_*.png`). Le porteur doit dire si elles conviennent. Si oui, je retire cette commande et je te demanderai seulement ton avis sur la ressemblance ; sinon, elle reste valable telle quelle.
+### 2026-12-28 — Bouquetin des crêtes : peindre le sud-est, seul (ouvert)
+**La commande tient, à ton retour.** Pendant ton absence, j'ai essayé de tirer les vues d'un modèle 3D fait à partir de l'illustration. Le porteur ne les a pas retenues (« Non, attendre Codex », 28 décembre) : il veut ta peinture. Les planches `references/essai_*.png` peuvent t'aider à comprendre un volume, **pas à copier un dessin**. L'illustration du jeu reste le seul modèle.
 
 **Choisi par le porteur le 28 décembre 2026 (« Oui, le Bouquetin »).** `enemy.neutral.ibex`, branche `feature/unite-bouquetin`. À prendre **après la Tortue gardienne**, sans l'interrompre.
 - **Pourquoi** : le jeu n'a qu'un dessin de cet animal. Il le retourne en miroir vers la gauche, l'incline sur la pente et le montre de face même quand il monte.
