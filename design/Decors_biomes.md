@@ -32,13 +32,13 @@ Le jeu assemble le plateau à partir de quelques dessins par biome et d'une list
 - Le plateau est peint une fois au double de sa taille, quand la carte change. Ensuite le jeu n'affiche que cette image.
 - Une carte absente de la liste prend la silhouette `common`. S'il manque un dessin nécessaire, le biome garde son ancien affichage.
 - La rivière, le pont, les chemins, les emplacements, les arbres et les unités restent dessinés par le jeu, par-dessus.
-- **Chouette corrigée** (retour du porteur, 28 décembre 2026) : la v0.348 est sortie avec une ancienne chouette, vue de face sur un mur en biais. La version de Codex accordée à la perspective du mur (`85a36915`) est reprise, pas encore publiée.
+- **Chouette corrigée** (retour du porteur, 28 décembre 2026) : la v0.348 est sortie avec une ancienne chouette, vue de face sur un mur en biais. La version de Codex accordée à la perspective du mur (`85a36915`) est reprise en v0.350.
 - Les images du pilote (`sol_gue.png`, `socle_gue.png`), devenues inutiles, sont retirées en v0.348, le porteur informé.
 - Sources et méthode de Codex : `design/essais/decors_biomes/gue/`.
 
 ## Miniatures
 
-Demande du porteur, 28 décembre 2026 (« Oui, vas-y »). Développées après la v0.348, pas encore publiées.
+Demande du porteur, 28 décembre 2026 (« Oui, vas-y »). Développées après la v0.348, publiées en v0.350 (« Oui, publie », 28 décembre).
 
 - Les miniatures du menu de campagne et du détail des offres montrent le même plateau en relief qu'en combat, réduit. Elles n'ont pas d'image propre : un nouveau biome en relief aura ses miniatures sans travail en plus.
 - Le tracé, les emplacements, les arbres et la forteresse gardent leur dessin de miniature. Le fond sombre du cadre reste, sans le ciel du biome.
