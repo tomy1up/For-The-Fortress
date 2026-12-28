@@ -1,6 +1,6 @@
 # Les trois arbres de la Horde en fin de campagne — étude v0.347, réglage v0.353
 
-**Statut.** Étude demandée par le porteur le 27 décembre 2026 (« Oui, étudie-le »). Il a choisi le même jour « Fureur et chaman ». **Réglage appliqué sur la branche `feature/arbres-horde-fin`, prévu en v0.353, non publié.** Valeurs des talents, PV et renforts : réglages de prototype à confirmer en partie réelle. Parties simulées, pas un avis de jeu.
+**Statut.** Étude demandée par le porteur le 27 décembre 2026 (« Oui, étudie-le »). Il a choisi le même jour « Fureur et chaman ». **Réglage de la v0.353 (MAJ-216).** Valeurs des talents, PV et renforts : réglages de prototype à confirmer en partie réelle. Parties simulées, pas un avis de jeu.
 
 ## Résultat en v0.353
 
