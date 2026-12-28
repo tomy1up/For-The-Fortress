@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-28 — Gué, dix études de lisières (ouvert)
 
-[Planche pour avis](design/essais/decors_biomes/gue/etudes_lisieres.webp), missions 1 à 20. Sur les Hauts, grande arcade murée et maçonnerie reprise selon la perspective du plateau. Le porteur retient la direction du Gué. [Onze propositions pour les Ardoises](design/essais/decors_biomes/ardoises/cols.webp) en attente d’avis. Études mises à jour après le retour sur les seuils. Voir la section « Raccorder chaque arrivée à la route » du guide des abords. La chaussée doit disparaître progressivement dans le passage sur son axe réel, y compris ses joints et ses contours. Aucun branchement demandé. Conserver le Gué de la v0.348 et la chaussée dynamique.
+[Planche pour avis](design/essais/decors_biomes/gue/etudes_lisieres.webp), missions 1 à 20. Sur les Hauts, grande arcade murée et maçonnerie reprise selon la perspective du plateau. Le porteur retient la direction du Gué. [Onze propositions pour les Ardoises](design/essais/decors_biomes/ardoises/cols.webp) en attente d’avis. Études mises à jour après le retour sur les seuils. Voir la section « Raccorder chaque arrivée à la route » du guide des abords. Sur les Crêtes, le porteur apprécie les deux arbres. Comme sur la Vallée du Gué, prolonger la chaussée sous les racines avec ses joints. Assombrir les pavés dans le passage en les gardant opaques au seuil. Le sol bleu ne doit pas réapparaître entre la voie et la voûte. Aucun branchement demandé. Conserver le Gué de la v0.348 et la chaussée dynamique.
 
 ### 2026-12-28 — Ardoises, étude du col fortifié (ouvert)
 
