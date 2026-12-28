@@ -45,4 +45,12 @@ Dans la simulation locale dist/qaArdoises/deux_entrees.gif, les orcs démarrent 
 
 ## Contrôler à taille de jeu
 
+### Préserver les volumes pendant le calage
+
+Sur chaque carte, comparer la source et le résultat à taille native, puis agrandir les entrées et les changements de plan. Suivre chaque support de sa base au sommet. Les poteaux et les axes des tours restent verticaux. Les créneaux, traverses et rangées de pierres suivent le plan de leur mur. Contrôler aussi les appuis des ponts, le sens de l’eau et le contact des racines avec le sol.
+
+Pour raccorder une ouverture au premier pavé, déplacer le dessin entier et utiliser une seule échelle pour les deux axes. Si le cadrage coupe un élément important, recomposer les abords. Une déformation locale avait incliné les tours des Remparts et les pieux des Abords. Vérifier les autres cartes issues du même calcul avant de présenter la série.
+
+### Lecture en combat
+
 Comparer plusieurs missions en préparation et en combat, panneau supérieur droit ouvert puis fermé. Vérifier les ombres de contact, l’échelle et la [profondeur](Visuels_Profondeur_Plateau.md) avec une unité de 34 px devant et derrière les éléments hauts. Garder dégagés les entrées, la route, les emplacements et les alertes. Les abords ne doivent suggérer ni seconde route ni emplacement cliquable. Les règles de combat restent identiques.
