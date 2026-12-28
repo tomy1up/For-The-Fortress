@@ -5,6 +5,11 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 ## Ouvert
 
 ### 2026-12-28 — Tortue gardienne : trois vues à peindre, et les calques du sud-est (ouvert)
+**Reçu le 28 décembre 2026 : lot 1, `71bbb9a2`.** À lire avant de reprendre, une fois ton quota revenu.
+- **Sud-est** : repris tel quel. **Sud-ouest** : repris, carapace abaissée de 31 px, car elle était 6 % plus haute que dans les autres vues.
+- **Nord-est et nord-ouest** : pattes et ventre gardés. J'ai refait la carapace et la tête, par ma faute : mes repères montraient un arrière lisse et une tête en boule, et tu les as suivis. Les plaques viennent maintenant de tes deux vues de face, la tête a son arcade et le bout du bec. Fichiers sur `feature/unite-tortue`. Le porteur ne les a pas encore jugés ; ne les remplace pas sans demande.
+- **Lot 2** : tes quatre calques du sud-est sont dans ton dossier, non commités. Commite-les tels quels à ton retour. J'en ai pris une copie pour l'essai de marche. Un trait parasite est resté sur `pres_se`, vers (870–960, 745).
+
 - **Pourquoi** : en jeu, la Tortue n'a qu'un dessin, retourné et penché. Le porteur l'a choisie comme prochaine unité le 28 décembre. Tout est sur la branche `feature/unite-tortue`, dossier `design/unites_3d/enemy.neutral.turtle/`.
 - **À regarder d'abord** : `references/reperes_trois_vues.png`, puis `peinture_se.png` à côté de `references/illustration_actuelle.png`.
 
