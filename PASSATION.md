@@ -2,7 +2,13 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 28 décembre 2026 — Claude Code (v0.349 publiée)
+## État au 28 décembre 2026 — Claude Code (v0.350 publiée)
+
+**v0.350 publiée** à la demande du porteur (« Oui, publie », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/miniatures-relief`, Dev4) : **chouette du Gué corrigée et miniatures en relief**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.92, MAJ-213. Fiche `design/Decors_biomes.md`, notes `design/essais/v0350_release_notes.md`.
+- **Contenu** : la chouette de Codex accordée à la perspective du mur (`85a36915`), oubliée en v0.348 et signalée par le porteur. Les miniatures du menu de campagne et du détail des offres reprennent le plateau en relief (`campaign_miniature.gd`, `terrain_board.gd`) ; un nouveau biome en relief aura les siennes sans travail en plus.
+- **Contrôles** : régression 218 suites sur 218, 2 270 412 contrôles ; captures : 269 comparées, 111 vues du Gué renouvelées (seuls la chouette et le numéro de version changent), plus six menus renouvelés pour les miniatures ; cinq défauts volontaires sur cinq ; paquet 1 050 cas sur 1 050, aucun relancé, 1 293 sources, ZIP `d5dff670…` (`dist/v0350-validation/`, `dist/v0350-verification/`) ; 16 écrans du jeu exporté identiques aux sources.
+- **Publication** : `publier-version` demande maintenant de relire les livraisons de Codex avant l'export et avant le tag.
+- **Suite** : Ardoises et Marais de Codex. Pour les Ardoises, il étudie encore le col et la grotte de départ (« Ne rien intégrer pour le moment »). Avis du porteur sur la cascade, la cour et les teintes du chemin.
 
 **v0.349 publiée** à la demande du porteur (« Oui, publie », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Sanglier` (`feature/unite-ours`) : **marche de l'Ours sauvage dans quatre vues** (`enemy.neutral.bear`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. `art/codex` n'est pas fusionnée. GDD 1.91, MAJ-212. Notes `design/essais/v0349_release_notes.md`.
 - **Contenu** : une peinture de Codex par direction, sans miroir ni inclinaison (Ours retiré de `ROUTE_TILTED_WALKERS`). 48 poses, cases 256, hauteur affichée 55,61, foulée 21,539. Marche adoptée le 27 décembre (« Oui, on le garde »). Anciennes planches `walk.png` et `walk_up.png` retirées avec son accord (« Oui, retire-les »).
@@ -11,14 +17,13 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Pour reprendre l'Ours** : peintures dans `design/unites_3d/enemy.neutral.bear/`, rendu `C:/Projet/.tools/animation_3d/enemy.neutral.bear/quadrupede/k9/`, finition des têtes `recu_bb439574/finit.py` au même endroit. Deux marches refusées, causes et remèdes : `design/Guide_animation_unites.md`.
 - **À savoir** : de dos, l'Ours paraît un peu plus grand que de face, comme dans la vidéo adoptée. Vidéo en combat : `dist/ours/ours_en_combat.webm` (dossier principal).
 - **Boîte de Codex** : les entrées du Loup héritées de la branche commune ont été écartées, car périmées. Celles de `feature/unite-loup` font foi : les garder à sa fusion.
-- **Chouette du Gué** : l'ancienne est encore en ligne depuis la v0.348 ; la correction est sur `feature/miniatures-relief` (Dev4), pour une version suivante.
-- **Numéros annoncés entre sessions** : 0.350, GDD 1.92 et MAJ-213 à Dev3 (difficulté de la Horde).
+- **Numéros annoncés entre sessions** : 0.351 au Loup de meute (Dev), puis l'équilibrage de Dev3.
 
 **v0.348 publiée** à la demande du porteur (« Oui, publie », 27 décembre), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/decors-biomes`, Dev4) : **plateaux en relief du Gué et chemins posés sur les dalles**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. `art/codex` n'est pas fusionnée : ses fichiers du Gué sont repris un par un. GDD 1.90, MAJ-211. Fiche `design/Decors_biomes.md`, notes `design/essais/v0348_release_notes.md`.
 - **Contenu** : le jeu assemble les dix silhouettes du Gué avec les dessins et la liste de cases de Codex (`terrain_board.gd`). Chaussée dessinée dalle par dalle dans les dix biomes (`road_tiles.gd`), quadrillage décalé d'une demi-case. Cascade, cour dallée, contour sombre des textes posés à même le décor.
 - **Contrôles** : régression 218 suites sur 218, 2 266 494 contrôles ; captures : 253 vues de plateau renouvelées après contrôle, 12 menus identiques ; paquet 1 050 sur 1 050 ; 22 écrans du jeu exporté identiques aux sources ; cinq défauts volontaires sur cinq détectés.
 - **À savoir** : les captures de référence des poses d'unités se font sur la carte du Gué. Toute branche d'unité doit intégrer `origin/main` avant de comparer.
-- **Suite** : autres biomes, dessins et grilles de Codex (ordre proposé : Ardoises d'abord) ; miniatures du menu de campagne ; avis du porteur sur la cascade, la cour et les teintes du chemin.
+- **Suite** : autres biomes, dessins et grilles de Codex (ordre proposé : Ardoises d'abord) ; avis du porteur sur la cascade, la cour et les teintes du chemin.
 - **`art/codex`** supprime des centaines de fichiers suivis et modifie une règle d'`AGENTS.md` : accord du porteur à demander avant de la fusionner en entier.
 
 **À moitié fait : talents du sommet de la Horde et recalibrage** (décision du porteur, 27 décembre 2026 : « Fureur et chaman »), branche `feature/arbres-horde-fin`, copie « Capitaine orc », prévu en v0.352. Arrêt du PC le 28 décembre vers 3 h 15. Fiche, pas encore mise à jour : `design/Arbres_Horde_fin_campagne_v0347.md`.
