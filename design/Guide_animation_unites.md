@@ -337,7 +337,7 @@ Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran :
 | Gueule-de-Vase | un, en grand format | visage montré de dos, feuille qui change d'épaule | Nord-est commandé ; l'illustration sert de sud-est |
 | Revenant | un, 311 px de haut | visage montré de dos, bras tendu qui change de côté | Sud-est au propre et nord-est commandés |
 | Aigle des cimes | un, 274 px de large | visage montré de dos | Sud-est au propre et nord-est commandés ; vol jamais essayé |
-| Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Deux retouches commandées |
+| Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Nord-est et sud-ouest à retoucher, nord-ouest commandé |
 | Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Sud-ouest et nord-ouest commandés |
 | Scorpion | face et dos | lumière retournée ; une plaque tachée de dos, unie de face | Sud-ouest et nord-ouest commandés, dos à retoucher |
 | Taupe | face et dos | lumière retournée ; patte avant gauche à trois griffes de face, quatre de dos | Sud-ouest et nord-ouest commandés, dos à retoucher |

@@ -24,7 +24,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 | 1 | Gueule-de-Vase, `enemy.neutral.drowned` | `peinture_ne.png` | 1200 × 1280, 15 px | `reperes_ne.png` |
 | 2 | Revenant, `enemy.neutral.revenant` | `peinture_se.png`, `peinture_ne.png` | 1150 × 1170, 8 px | `reperes_se_ne.png` |
 | 3 | Aigle des cimes, `enemy.neutral.eagle` | `peinture_se.png`, `peinture_ne.png` | 1300 × 900, 12 px | `reperes_se_ne.png` |
-| 4 | Golem de magma, `enemy.neutral.magma_golem` | `peinture_ne.png`, `peinture_sw.png` | celles des deux dessins d'origine | `reperes_fissures.png` |
+| 4 | Golem de magma, `enemy.neutral.magma_golem` | `peinture_ne.png` (retouche), `peinture_sw.png` (retouche), `peinture_nw.png` | NE et NW 1520 × 1140, 22 px ; SW 800 × 590, 12 px | `reperes_quatre_vues.png` |
 | 5 | Braise, `enemy.neutral.ember` | `peinture_sw.png`, `peinture_nw.png` | 1400 × 1440, 27 px | `reperes_quatre_vues.png` |
 | 6 | Scorpion des dunes, `enemy.neutral.scorpion` | `peinture_ne.png` (retouche), `peinture_sw.png`, `peinture_nw.png` | 1500 × 1200, 11 px | `reperes_quatre_vues.png` |
 | 7 | Taupe des galeries, `enemy.neutral.mole` | `peinture_ne.png` (retouche), `peinture_sw.png`, `peinture_nw.png` | 1500 × 1080, 12 px | `reperes_quatre_vues.png` |
@@ -48,11 +48,14 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **Teintes** : plumes 136/68/31, 114/59/31, 88/45/23 et 53/23/10, tête et serres 230/152/42 et 177/100/32, trait 44/19/8.
 - **À savoir** : aucune unité volante n'a encore été animée avec la méthode actuelle. Je ferai l'essai sur ces deux vues avant de te demander la suite.
 
-**4. Golem de magma. Une retouche, pas un nouveau dessin.** De face, la longue fissure de lave est sur le bras droit ; de dos, elle est sur le gauche. Avec le miroir du jeu, elle est du mauvais côté dans deux directions sur quatre.
-- **`peinture_ne.png`** : pars de `design/essais/golem_virages_v0264/source_dos.png`, même taille de toile. Échange les fissures : la longue, d'un seul tenant du cou au poing, sur le bras droit (à droite de l'image) ; les deux courtes, épaule et avant-bras, sur le gauche.
-- **`peinture_sw.png`** : pars du miroir de `golem_de_magma_v001.png`, même taille de toile, et échange les fissures de la même façon : la longue sur le bras droit, à gauche de l'image.
-- Pierres, trait, pose et lumière ne changent pas. Lave 252/135/21, bord 164/84/36.
-- Le sud-est est l'illustration. Pour le nord-ouest, le miroir de l'ancien dos a déjà la lave du bon côté : **ne le peins pas tant que le porteur ne l'a pas demandé**.
+**4. Golem de magma. Deux retouches et une vue à peindre.** De face, la longue fissure de lave est sur le bras droit ; de dos, elle est sur le gauche. Avec le miroir du jeu, elle est du mauvais côté dans deux directions sur quatre.
+- **`peinture_ne.png`** : pars de `design/essais/golem_virages_v0264/source_dos.png`, même échelle, toile agrandie pour la marge. Échange les fissures : la longue, d'un seul tenant du cou au poing, sur le bras droit (à droite de l'image) ; les deux courtes, épaule et avant-bras, sur le gauche.
+- **`peinture_sw.png`** : pars du miroir de `golem_de_magma_v001.png`, même échelle, toile agrandie pour la marge, et échange les fissures de la même façon : la longue sur le bras droit, à gauche de l'image.
+- Sur ces deux retouches, pierres, trait, pose et lumière ne changent pas. Lave 252/135/21, bord 164/84/36.
+- **`peinture_nw.png`**, à la demande du porteur (« Oui, la peindre », 28 décembre) : même échelle que le nord-est. Le contour gris du repère donne la place des membres et la lave, déjà du bon côté : fissures courtes sur le bras gauche, au premier plan ; longue fissure sur le bras droit, derrière.
+- Sur cette vue, peins les facettes du bras gauche, du dos et des jambes au lieu de retourner celles du nord-est. La lumière vient d'en haut, un peu à droite, comme sur le nord-est. Trois doigts visibles à la main gauche, trois orteils au pied proche.
+- Teintes de la pierre : 54/45/52, 68/59/66, 81/73/86 et 99/103/125, trait 23/17/19.
+- Le sud-est est l'illustration, rien à repeindre.
 
 **5 à 7. Règle commune aux trois dernières.** La face et le dos validés restent la référence. À l'ouest, c'est le côté **gauche** du corps qui est près de nous. La lumière garde la même direction dans les quatre vues ; le miroir du jeu la retourne. Une flèche la montre sur chaque repère.
 
