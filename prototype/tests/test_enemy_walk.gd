@@ -25,6 +25,7 @@ func run_checks() -> void:
 	for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
 		check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0],"Loup : vue %s dans sa direction" % item[0])
 		var walk: Dictionary = sheet.animations[item[0]]
+		check(walk.file == item[0]+".png","Loup : la direction %s charge sa propre planche" % item[0])
 		check(int(walk.frames) == 48 and Library.texture_for(WOLF_ID,walk) != null,"Loup : 48 poses chargées, vue %s" % item[0])
 	for direction in [Vector2(2,1),Vector2(-2,1),Vector2(2,-1),Vector2(-2,-1)]:
 		var way: Vector2 = direction.normalized()
@@ -32,6 +33,8 @@ func run_checks() -> void:
 		var recoil := View.enemy_body_transform(wolf, View.route_facing(way), {"offset": Vector2(-3.5, 0.0)}, 0.0, false, way)
 		check(recoil.origin.is_equal_approx(way*(-3.5*View._enemy_scale(wolf))), "Le recul du loup suit le trajet dans les quatre directions")
 	var body: Rect2 = Library.body_destination(sheet,sheet.animations.walk)
+	var zone := Rect2() # Autour de l'appui, la zone de survol est la même dans toutes les directions : aucune vue n'est un miroir.
+	var seen: Dictionary = {}
 	for faction in [0,1]:
 		for number in range(1,21):
 			var mission: Dictionary = Catalogue.runtime(Catalogue.id_for(number))
@@ -46,6 +49,11 @@ func run_checks() -> void:
 				var scale: float = View._enemy_scale(enemy)
 				check(facing == (-1.0 if motion.direction.x < 0.0 else 1.0),"Le loup regarde dans le sens du chemin")
 				check(bounds.encloses(Rect2(View.project(model.point_on_path(distance))+body.position*scale,body.size*scale)),"Survol stable couvrant tout le corps dans les deux factions et sur vingt missions")
+				var around := Rect2(bounds.position-View.project(model.point_on_path(distance)),bounds.size)
+				if seen.is_empty(): zone = around
+				seen[facing] = true
+				check(around.position.distance_to(zone.position) < 0.01 and around.size.distance_to(zone.size) < 0.01,"Zone de survol du loup jamais retournée en miroir")
 				check(enemy == before,"Rendu sans changement de PV, position ou identité")
+	check(seen.has(1.0) and seen.has(-1.0),"Le loup est contrôlé vers la gauche et vers la droite")
 	print("TESTS checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)
