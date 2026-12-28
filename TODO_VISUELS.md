@@ -670,7 +670,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Boutique étendue, premier lot (v0.192)** — Illustrations et attaques propres aux types 10 à 21 présentes en v0.325. [Marges](design/Visuels_Cadrage_boutique_v0325.md)
 
-- [x] **Marche de l’Ours sauvage** — Deux planches de 60 images et inclinaison de 13,3° validées le 23 novembre 2026 (5a9e4c1e). Intégrée en v0.247. Remplacée par une marche à quatre vues peintes, adoptée par le porteur le 27 décembre 2026, pas encore publiée. [Fiche et vidéos](design/Visuels_Marche_Ours.md#correction-des-fragments-de-pattes).
+- [x] **Marche de l’Ours sauvage** — Deux planches de 60 images et inclinaison de 13,3° validées le 23 novembre 2026 (5a9e4c1e). Intégrée en v0.247. Remplacée par une marche à quatre vues peintes, adoptée par le porteur le 27 décembre 2026, publiée en v0.349. [Fiche et vidéos](design/Visuels_Marche_Ours.md#correction-des-fragments-de-pattes).
 
 - [x] **Marche de la Tortue gardienne des berges** — Le porteur valide 60 images par foulée et une inclinaison de 13,3° le 23 novembre 2026 (d5ed8d75 et a6951c04). Intégrée en v0.247. [Comparatifs](design/Visuels_Marche_Tortue_Gardienne.md#inclinaison-suivant-le-chemin).
 
