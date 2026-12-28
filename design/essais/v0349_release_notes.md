@@ -15,7 +15,7 @@ Animation de Claude Code sur les peintures de Codex. Marche adoptée par le port
 - **Régression complète** : 218 suites sur 218, 2 266 707 contrôles Godot, 22 tests Python.
 - **Marche** : regardée pose par pose, puis en combat dans les deux factions : quatre directions, virages, recouvrements et élimination, à ×1,5 ; deux virages image par image à ×2.
 - **Régression visuelle** : 265 écrans comparés aux références. 28 changent, dans sept missions (34, 62, 74, 114, 134, 174 et 195) ; tous ont été regardés en gros plan, seuls les ours y sont différents. Quatre nouvelles captures suivent l'Ours dans ses quatre directions.
-- **Paquet** : @PAQUET@
+- **Paquet** : 1 050 cas réussis sur 1 050, aucun relancé ; 1 293 sources conformes au projet. Face à la v0.348, 4 captures sur 1 049 changent : deux montrent l'Ours, deux diffèrent de 4 et 38 pixels. Une première vérification avait été interrompue par l'arrêt d'un lancement (code 0xC06D007F, incident connu du PC d'essai depuis le 26 décembre) ; elle a été refaite en entier.
 
 ## Limites
 
