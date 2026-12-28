@@ -69,7 +69,7 @@ Valable pour Codex quand il peint, pour Claude Code quand il découpe, compose o
 
 ## 2. Qui fait quoi
 
-**Le porteur** choisit l'unité, juge le rendu et décide de l'adopter. Il autorise l'envoi des dessins à Tripo.
+**Le porteur** choisit l'unité, juge le rendu et décide de l'adopter. Il a donné un **accord permanent pour Tripo** (28 décembre 2026, voir l'étape 2).
 
 **Codex** fournit les peintures, les vues de construction et, si possible, la carte des pièces. Il juge la ressemblance.
 
@@ -108,7 +108,6 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 **Avant de commencer**
 - [ ] La morphologie est couverte (étape 0) ; sinon, dire au porteur ce qui sera essayé pour la première fois.
 - [ ] Les **quatre** vues sont commandées à Codex, avec les cartes des pièces et les trois vues de construction. Aucune vue n'est laissée « à composer ».
-- [ ] L'accord d'envoi à Tripo couvre toutes les images de l'unité.
 
 **À la livraison de Codex, avant tout réglage**
 - [ ] Même hauteur de personnage et semelles sur la même ligne dans les quatre vues (orc : 493 px, à 1 px près).
@@ -154,6 +153,19 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] La planche place le rendu à côté de la peinture, à la même hauteur, avec un gros plan de l'endroit délicat.
 - [ ] Le corps entier a été revu, pas seulement l'endroit signalé la fois précédente.
 - [ ] Le message dit ce qui n'est pas vérifié, et n'appelle rien « juste » sur la seule foi des chiffres.
+
+### Essai en cours : tirer les quatre vues du modèle Tripo
+
+**Méthode à l'essai sur le Bouquetin, non validée par le porteur** (28 décembre 2026). Codex n'a plus de quota ; au lieu de peindre quatre vues, on les tire d'un seul modèle fait à partir de l'illustration. Un rendu du même genre avait été **refusé pour l'orc** (section 7). Ce qui change : la texture porte maintenant les aplats de l'illustration, le trait est retracé à l'épaisseur du dessin, et les teintes sont mesurées sur lui. Planches : `design/unites_3d/enemy.neutral.ibex/references/essai_*.png`.
+
+1. **Modèle** : une image, H3.5, 300 000 polygones, deux textures (avec et sans « Supprimer l'éclairage »).
+2. **Trait peint retiré** : sombre sur la texture peinte et clair sur l'autre, c'est un trait. Il n'est juste que sous l'angle de l'illustration : tourné, il raye l'échine et les cornes. Les plis dessinés sur les flancs et le visage restent.
+3. **Tête redressée** : le modèle regarde de côté, comme l'illustration. Rotation progressive du cou, 26°.
+4. **Trait retracé** à chaque vue, au contour et aux ruptures de profondeur, **surtout vers l'intérieur** : Tripo modèle l'animal trait compris, un trait ajouté dehors épaissit les pattes et les sabots.
+5. **Teintes** ramenées à la moyenne et à l'écart de l'illustration, cornes et robe séparément.
+6. **Caméra** : hauteur 19,7°, tour 35°, soit la pente de 13,3° des autres unités sans raccourcir le corps.
+
+Mesures dans la pose de l'illustration, à la même hauteur (802 px) : largeur 766 contre 752, sabots 88 à 92 px contre 81 à 84, bas des pattes 1 à 16 % plus large selon l'endroit. Restent à finir : dos de l'oreille gauche trop sombre au nord-ouest, quelques bords de mèches irréguliers. **La marche n'a pas encore été essayée** sur ce modèle. Scripts : `C:/Projet/.tools/animation_3d/enemy.neutral.ibex/` (`prepare.py`, `nettoie.py`, `finition.py`, `moteur.py`, `montre.py`).
 
 ### Quand Codex n'est pas disponible
 
@@ -361,9 +373,9 @@ Couleurs de la carte des pièces. « Droite » (`.R`) et « gauche » (`.L`) son
 
 Le modèle 3D n'est jamais montré : il donne la place des articulations et le relief du tronc. **Pour un humanoïde trapu, copier `modele.glb` de l'orc** et resserrer les épaules dans `modele.articulations` : c'est ce qui a été fait pour le Fantassin. Rien n'est alors envoyé à Tripo. Un nouveau modèle se justifie dans deux cas : la pose fixe ne tombe pas dans les bons membres (étape 6), ou les jambes en volume ne ressemblent pas à la peinture (étape 4 bis).
 
-### Étape 2 : demander l'accord d'envoi, une seule fois
+### Étape 2 : Tripo, sans demander
 
-L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les trois vues de l'unité **en une question** : pour l'orc, la troisième image a été bloquée en cours de route, faute d'accord explicite.
+**Décision du porteur, 28 décembre 2026** : « tu l'utilise QUAND TU VEUX et quand c'est nécessaire, je n'ai pas à t'autoriser ». Créer un modèle dès qu'un angle ou un volume manque, surtout quand Codex n'est pas disponible. L'accord couvre l'envoi des dessins du jeu et les crédits de l'abonnement, pas un achat ni un changement d'abonnement.
 
 ### Étape 3 : créer le modèle dans Tripo
 
@@ -372,6 +384,7 @@ L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les t
 - Copier d'abord les images dans le dossier temporaire de la session : l'extension refuse d'envoyer depuis `Téléchargements`.
 - Mode **« Images multi-vues vers 3D »** : face dans « Avant », profil dans « Droite », dos dans « Retour », « Gauche » vide.
 - **Un animal : une seule image suffit**, le trois-quarts avant qui montre les quatre pattes (mode image simple). En multi-vues, une vue « gauche » qui n'est pas un vrai profil a donné un sanglier à **deux têtes**. Sans la vue de gauche, ce côté de la tête peut sortir taché : le modèle sert de repère de pose, pas de couleur.
+- **« Supprimer l'éclairage » change tout.** Activé, la texture sort douce et sans trait : c'est le bon réglage pour un simple repère. **Désactivé**, elle reprend les aplats, les mèches et le trait noir de l'illustration (Bouquetin, 28 décembre 2026). Une nouvelle texture sur le même modèle coûte 30 crédits (menu « Texture »). Garder les deux : leur comparaison dit où est le trait peint.
 - **Privé**. Modèle H3.5, maillage Ultra, 300 000 polygones, texture 8K, sans PBR, « Supprimer l'éclairage ».
 - 75 crédits affichés, environ 4 minutes. Export GLB, environ 14 Mo.
 
@@ -843,6 +856,7 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | « Glissement » de 3,6 px qui n'existe pas | Botte cachée par l'autre jambe pendant la mesure | Mesure sur le modèle ; image ignorée si la botte se cache | Réglé |
 | Un réglage ne change rien | Image d'un rendu précédent | Le dossier de sortie est vidé avant chaque rendu | Réglé |
 | Blender échoue en silence | Il rend un code de réussite même si le script plante | `unite.py` lit la sortie et s'arrête | Réglé |
+| Images Blender introuvables, ou dossier créé à la racine du disque | Un chemin de sortie relatif part de la racine de `C:`, pas du dossier courant | Donner toujours un chemin absolu à Blender | Réglé |
 | `--only` de la régression visuelle répond `ok=True` sans rien contrôler | Nom de capture inconnu, donc aucune capture | L'outil s'arrête maintenant avec une erreur ; lire quand même `captures=N` | Réglé |
 | Contrôles beaucoup plus longs que d'habitude | Un autre jeu tourne sur le même PC ; certaines suites écrivent sans cesse sur le disque | Attendre, ne pas multiplier les processus, ne pas arrêter les programmes du porteur | À surveiller |
 | Le survol d'une unité voisine ouvre la fiche de l'unité animée | La zone de survol suivait la case entière (63 px), marges transparentes comprises, et non le corps (39 px) | Champ `body` d'`animation.json`, écrit par `planches.py` ; `test_animation_library` vérifie que la zone couvre le corps sans déborder. Trouvé par la vérification du paquet, pas par l'œil | Réglé, contrôlé |
@@ -859,7 +873,7 @@ Ne pas y revenir sans élément nouveau.
 - **Orc libre de droits** (Quaternius). Parfaitement fluide, mais « je ne veux pas de cet orc je veux le mien ». Sa marche est réutilisée.
 - **Modèle créé en local** (TRELLIS.2). Une seule vue en entrée, profil trop mince ; environ 20 Go et plus d'une heure et demie d'installation. Hunyuan3D est exclu par sa licence dans l'Union européenne.
 - **Meshy et l'offre gratuite de Tripo**. L'offre gratuite rend les modèles publics et n'accepte pas plusieurs vues.
-- **Rendu du modèle en aplats et traits** (v0.333). Fluide, mais trop petit, flou au ×2, arme cachée, trop vif.
+- **Rendu du modèle en aplats et traits** (v0.333). Fluide, mais trop petit, flou au ×2, arme cachée, trop vif. Repris le 28 décembre 2026 pour le Bouquetin avec un élément nouveau, la texture peinte de Tripo : voir « Essai en cours », section 3.
 - **Teintes et traits ajustés sur ce rendu**. « Manque clairement de trait marqué », puis « mon orc est dégueulasse ».
 - **Rendu doux du modèle brut**. « Compare TOUJOURS avec le modèle initial avant de me proposer quelque chose. »
 - **Peinture projetée sur le modèle**. Première version acceptée dans l'esprit (« ENFIN ! »), mais finitions sales.
@@ -922,6 +936,7 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | Ours sauvage `enemy.neutral.bear` | Commencé le 26 décembre 2026 ; deux marches **refusées par le porteur** : corps figé et pattes arrière trop petites, puis dessin lui-même (corps tassé). Nouveau sud-est de Codex **accepté à l'arrêt** par le porteur le 26 décembre 2026 ; marche de cette seule vue **acceptée en vidéo** par le porteur le 27 décembre ; trois autres vues acceptées à l'arrêt le même jour, puis animées ; têtes de dos repeintes (il « boudait »), **marche adoptée** le 27 décembre 2026 (« Oui, on le garde »), publiée en v0.349 | Marche à quatre temps, pieds à plat. Premier essai des vues `dessous_*` de Codex | Aucun pour l'instant | Une livraison de Codex, sans modèle Tripo. Huit essais avant de montrer, presque tous sur les raccords découverts par les pattes et la jonction sous la queue |
 | Loup de meute `enemy.neutral.wolf` | Commencé le 26 décembre 2026 ; quatre vues animées et essayées en combat le 27 décembre 2026 sur `feature/unite-loup`. **Vues de dos refusées par le porteur** le même jour (« bien trop fin et allongé par rapport aux autres vues ») : première correction, plus épaisse, refusée aussi (« trop potelé des pattes ou autre ») ; gabarit dans la posture de face, tiré d'un mannequin 3D ; sa démarche refusée à son tour (« pas naturelle »), refaite d'après celle de face (`demarche_de`), cuisses et dessous du corps corrigés, **modèle validé par le porteur le 27 décembre 2026 (« Oui, elles conviennent »)**. Repeint par Codex et animé le 28 décembre 2026, avec la patte avant pliée de face ; **marche adoptée par le porteur le 28 décembre 2026 (« Oui, l'adopter »)**, publiée en v0.351. **Trot refusé par le porteur** (« moins naturel que la précédente démarche »), remplacé par la marche du jeu ; deuxième version **validée le 27 décembre 2026** (« Oui, elle me convient »), pour la vue sud-est | `marche_approuvee.json` : pas et appuis de la marche approuvée le 2 novembre 2026, cadence inchangée | Le trot, choisi pour moins étirer les pattes. Remède : relever la démarche approuvée et plier la patte de profil | Une livraison de Codex en calques entiers (`loin_*`, `queue_*`), sans modèle Tripo. Il manquait `pres_*`, le haut des pattes proches ; Codex l'a livré pour les quatre vues. **Leçon** : comparer la posture des vues entre elles avant de commander les calques |
 | Sanglier sauvage `enemy.neutral.boar` | Commencé et **adopté** le 26 décembre 2026 (« Oui, on le garde »), installé sur sa branche le même jour, publié en v0.345 | Premier quadrupède, trot. Quatre vues animées : sud-est et nord-est depuis `design/essais/sanglier_virages/`, sud-ouest et nord-ouest depuis les peintures de Codex (`1ae4d5f0`) | Sept retours du porteur : quatre sur le premier essai (refusé), puis « grosses fesses », « capsule » et « pointu » | Un modèle Tripo retenu sur deux essais, utilisé comme repère de pose. Avant éloignée du nord-est composée, sabot arrière éloigné complété. Les trois reprises de l'arrière-train viennent d'une cause corrigée dans une seule vue et d'un essai jugé contre l'essai précédent |
+| Bouquetin des crêtes `enemy.neutral.ibex` | Commencé le 28 décembre 2026 (« Oui, le Bouquetin ») sur `feature/unite-bouquetin` ; quatre vues à l'arrêt, **à juger par le porteur** | Vues tirées d'un modèle Tripo, sans peinture de Codex (essai, section 3) | Aucun retour encore | Texture avec ou sans « Supprimer l'éclairage » ; trait à tracer vers l'intérieur ; petits trous du modèle entourés d'un point noir |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 
