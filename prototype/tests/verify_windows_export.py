@@ -822,7 +822,7 @@ for name,state,faction in cases:
         assert 'CAPTURE_RESULT=0' in text,(name,text)
         if state=='wolf_walk':
             snapshot=json.loads(next(line.split('=',1)[1] for line in text.splitlines() if line.startswith('WOLF_SNAPSHOT=')))
-            assert snapshot=={'isolated':True,'count':4,'faction':0 if faction=='alliance' else 1,'motion_schema':3}
+            assert snapshot=={'isolated':True,'count':4,'faction':0 if faction=='alliance' else 1,'four_views':True}
         header=image.read_bytes()[:24]
         assert header[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',header[16:24])==(1280,800)
     results.append({'case':name,'exit_code':returncode,'capture':state is not None})

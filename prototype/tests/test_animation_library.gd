@@ -50,6 +50,8 @@ func verify_body_hover() -> void:
 	verify_body_of_unit("enemy.alliance.marshal",1,"Maréchal")
 	verify_body_of_unit("enemy.alliance.scout",1,"Éclaireur elfe")
 	verify_body_of_unit("enemy.neutral.boar",0,"Sanglier")
+	verify_body_of_unit("enemy.neutral.wolf",0,"Loup")
+	verify_body_of_unit("enemy.neutral.bear",0,"Ours")
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
 func verify_body_of_unit(id: String, faction: int, label: String) -> void:
@@ -74,7 +76,11 @@ func verify_body_of_unit(id: String, faction: int, label: String) -> void:
 	var view := View.new();view.model = model
 	check(view.enemy_at(View.project(model.point_on_path(8.0))+Vector2(0,-42)) == 0,"%s : le survol de la carapace désigne la tortue, pas l'unité voisine" % label)
 	check(view.enemy_at(View.project(model.point_on_path(8.7))+Vector2(-6,-34)) == 1,"%s : le survol de la tête désigne l'unité" % label)
-	var four: Dictionary = model.enemies[1]
+	var own: int = -1 # Type de l'unité contrôlée : sa taille et sa zone de survol, pas celles d'une voisine.
+	for type in range(19):
+		if View.enemy_art_id({"type":type},faction) == id: own = type
+	check(own >= 0,"%s : type trouvé dans le catalogue" % label)
+	var four: Dictionary = Model.make_enemy(9,maxi(own,0),0,0,110)
 	for distance in [1.0,5.0]:
 		four.distance = distance
 		var center: Vector2 = View.project(Model.position_at(distance))
@@ -83,12 +89,15 @@ func verify_body_of_unit(id: String, faction: int, label: String) -> void:
 		check(View.enemy_bounds(four,faction).encloses(Rect2(center+drawn.position*scale,drawn.size*scale)),"Quatre vues : zone de survol jamais retournée en miroir")
 	view.free()
 
-## Marches de la Tortue et de l'Ours (v0.247), puis du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.
+## Marches de la Tortue (v0.247), puis du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.
 func verify_route_tilted_walkers() -> void:
 	var turtle: Dictionary = Library.spec_for("enemy.neutral.turtle")
 	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
 	check(not turtle.is_empty() and int(turtle.animations.walk.frames) == 60 and float(turtle.animations.walk.stride) == 13.0 and float(turtle.display_height) == 39.0,"Tortue : 60 images, foulée 13, hauteur 39")
-	check(not bear.is_empty() and int(bear.animations.walk.frames) == 60 and int(bear.animations.walk_up.frames) == 60 and float(bear.animations.walk.stride) == 19.0 and float(bear.display_height) == 49.0,"Ours : deux planches de 60 images, foulée 19, hauteur 49")
+	# Ours : quatre vues peintes (démarche adoptée par le porteur le 27 décembre 2026). La pente est dans le dessin : ni inclinaison, ni miroir.
+	check(not bear.is_empty() and Library.is_four_view(bear) and not bear.animations.has("walk_up") and not "enemy.neutral.bear" in View.ROUTE_TILTED_WALKERS,"Ours : quatre vues réelles, sans inclinaison du moteur")
+	for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
+		check(Library.enemy_state(bear,{"direction":item[1].normalized()}) == item[0] and int(bear.animations[item[0]].frames) == 48 and Library.texture_for("enemy.neutral.bear",bear.animations[item[0]]) != null,"Ours : 48 poses chargées, vue %s" % item[0])
 	var ibex: Dictionary = Library.spec_for("enemy.neutral.ibex") # Bouquetin des crêtes (lot Codex 6b9c4c9b, validé le 28 novembre 2026, branché en v0.265)
 	check(not ibex.is_empty() and int(ibex.animations.walk.frames) == 60 and int(ibex.animations.walk_up.frames) == 60 and float(ibex.animations.walk.stride) == 16.0 and float(ibex.display_height) == 51.0 and Vector2(float(ibex.foot[0]),float(ibex.foot[1])) == Vector2(50,106),"Bouquetin : deux planches de 60 images, foulée 16, hauteur 51, ancre (50 ; 106)")
 	check(Library.enemy_state(ibex,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(ibex,{"direction":Vector2(2,1).normalized()}) == "walk","Bouquetin : vue montante sur un trajet qui monte")
@@ -110,10 +119,9 @@ func verify_route_tilted_walkers() -> void:
 	var victim: Dictionary = Model.make_enemy(7,Model.Attackers.IBEX,0.0,0,100);victim.distance = 3.0;victim.charged = true;victim.boost_start = 0.0;victim.boost_until = 2.0;victim.boost_rate = Model.Attackers.CHARGE_RATE
 	ibex_model.enemies.append(victim);ibex_model._apply_damage({7:10000.0})
 	check(ibex_model.elimination_events.size() == 1 and ibex_model.elimination_events[0].get("charged",false) and float(ibex_model.elimination_events[0].boost_until) == 2.0,"Élimination en charge : début et fin du bonus gardés pour figer la posture")
-	for id in ["enemy.neutral.turtle","enemy.neutral.bear","enemy.neutral.ibex"]:
+	for id in ["enemy.neutral.turtle","enemy.neutral.ibex"]:
 		check(Library.texture_for(id,Library.spec_for(id).animations.walk) != null,"Planche de marche chargée : %s" % id)
 		check(id in View.ROUTE_TILTED_WALKERS,"Inclinaison active : %s" % id)
-	check(Library.enemy_state(bear,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(bear,{"direction":Vector2(2,1).normalized()}) == "walk","Ours : vue montante sur un trajet qui monte")
 	check(Library.enemy_state(turtle,{"direction":Vector2(2,-1).normalized()}) == "walk","Tortue : une seule vue de marche")
 	for id in ["enemy.neutral.scorpion","enemy.neutral.crab","enemy.neutral.mole"]:
 		check(Library.has_animation(id,"walk") and not id in View.ROUTE_TILTED_WALKERS,"Marche de Codex (v0.272), pente dessinée sans inclinaison : %s" % id)

@@ -6,6 +6,8 @@ const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 const Maps = preload("res://scripts/map_definition.gd")
 const View = preload("res://scripts/valley_view.gd")
 const SIZE := Vector2(358,144)
+## Tailles des miniatures : menu de campagne, puis détail des offres (`offer_maps.gd`, `offer_deployment.gd`).
+const RELIEF_SIZES: Array[Vector2] = [SIZE,Vector2(365,186),Vector2(440,230),Vector2(539,230),Vector2(575,240)]
 ## Pièces attendues par décor : minimum et maximum.
 const EXPECTED: Dictionary = {"ford":[4,4],"mountain":[1,3],"marsh":[2,3],"volcanic":[3,3],"citadel":[3,3],"desert":[3,3],"mine":[3,3],"sky":[0,0],"coast":[0,0],"necro":[3,3]}
 var checks: int = 0
@@ -28,6 +30,7 @@ func _process(_delta: float) -> bool:
 	check(flooded_total == 22,"Vingt-deux tronçons inondés sur les missions 51 à 60 : %d" % flooded_total)
 	check(entries_total == 277,"Deux cent soixante-dix-sept entrées numérotées : %d" % entries_total)
 	verify_citadels()
+	verify_relief()
 	verify_screen()
 	print("TESTS checks=%d failures=%d" % [checks,failures])
 	quit(0 if failures == 0 else 1)
@@ -89,6 +92,53 @@ func verify_citadels() -> void:
 		check(textures[0] != textures[1],"Mission %d : décor du camp adverse selon la faction jouée" % number)
 
 ## L'écran de campagne emploie cette miniature, suit la faction et ne capte pas la souris ; une carte inconnue reste vide.
+## Case sous un point projeté, l'inverse de `Miniature.project`.
+static func cell_under(point: Vector2) -> Vector2i:
+	return Vector2i((Vector2(point.y+point.x*0.5,point.y-point.x*0.5)*0.5).floor())
+
+## Plateaux en relief (Gué, missions 1 à 20) : la miniature montre les cases du combat, sous le même tracé, sans rien couper ni rien poser dans le vide.
+func verify_relief() -> void:
+	var board: Script = Miniature.TerrainBoard
+	for number in range(1,21):
+		var id: String = str(Catalogue.definition(number).map_id)
+		for extent in RELIEF_SIZES:
+			var tag: String = "Mission %d, %d × %d" % [number,extent.x,extent.y]
+			var preview: Control = Miniature.new()
+			preview.size = extent;preview.show_map(id)
+			var layout: Dictionary = preview.geometry()
+			var shown: bool = preview._show_relief(layout)
+			check(shown and preview._relief.visible and preview._panel.visible and preview._panel.size == extent,"%s : plateau en relief dans son cadre" % tag)
+			check(preview.get_children().is_empty(),"%s : plateau interne, les repères posés restent les seuls enfants" % tag)
+			if not shown: preview.free();continue
+			var cells: Dictionary = preview._relief.shown.cells
+			var place: Transform2D = preview._relief.transform
+			var inside: bool = true
+			for cell: Vector2i in cells:
+				for corner in [Vector2i(0,0),Vector2i(1,0),Vector2i(1,1),Vector2i(0,1)]:
+					inside = inside and Rect2(Vector2(2,4.99),extent-Vector2(4,6)).has_point(place*(board._corner(cell.x+corner.x,cell.y+corner.y,cells[cell])/board.DETAIL))
+			check(inside,"%s : dessus de tous les blocs dans le cadre" % tag)
+			# Une dalle est centrée sur chaque sommet du chemin et sur chaque emplacement : le plateau réduit suit la projection du tracé.
+			var definition: Dictionary = Maps.for_id(id)
+			var logical: Array = definition.path_points+definition.slots
+			var drawn: Array = Array(layout.paths[0])+Array(layout.slots)
+			for index in range(logical.size()):
+				var tile: Vector2 = place*(board._corner(logical[index].x,logical[index].y)/board.DETAIL)
+				check(tile.distance_to(drawn[index]) < 0.02,"%s : dalle sous le point %d" % [tag,index])
+				check(cells.get(cell_under((drawn[index]-layout.board[0])/(Miniature.BOARD_AXIS.y*place.get_scale().x)+Vector2(0,0.1)),-1.0) == 0.0,"%s : point %d au sol" % [tag,index])
+			for piece in preview.pieces(layout):
+				check(cells.get(cell_under((piece.foot-layout.board[0])/(Miniature.BOARD_AXIS.y*place.get_scale().x)),-1.0) == 0.0,"%s : %s au sol" % [tag,piece.object])
+			var end: float = (place*Vector2(0,preview._relief.mist_end/board.DETAIL)).y
+			check(end <= extent.y+0.01,"%s : brume finie au bas du cadre (%.1f)" % [tag,end])
+			preview.free()
+	var moving: Control = Miniature.new()
+	moving.size = SIZE
+	for step in [[1,true],[21,false],[2,true],[2,true]]:
+		moving.show_map(str(Catalogue.definition(step[0]).map_id))
+		check(moving._show_relief(moving.geometry()) == step[1] and moving._relief.visible == step[1] and moving._panel.visible == step[1],"Mission %d choisie : relief %s" % step)
+	moving.show_map("")
+	check(not moving._show_relief(moving.geometry()) and not moving._relief.visible,"Carte à venir : pas de plateau")
+	moving.free()
+
 func verify_screen() -> void:
 	for faction in range(2):
 		var preview: Control = preview_for("id_inconnu",faction)

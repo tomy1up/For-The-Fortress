@@ -8,6 +8,7 @@ const MarshArt = preload("res://scripts/marsh_art.gd")
 const FortressArt = preload("res://scripts/fortress_art.gd")
 const Routes = preload("res://scripts/route_geometry.gd")
 const Plateau = preload("res://scripts/valley_view.gd")
+const TerrainBoard = preload("res://scripts/terrain_board.gd")
 ## Repère du plateau de combat : sommet du terrain et demi-largeur d'une case, pour reprojeter ses calques.
 const BOARD_ORIGIN := Vector2(658,174)
 const BOARD_AXIS := Vector2(27.0,13.5)
@@ -16,6 +17,8 @@ const INK := Color("132621")
 const LAYERED: Array[String] = ["coast","mine","desert","volcanic"]
 ## Pièces de décor au plus : trois par carte, quatre au Gué.
 const PIECES: int = 3
+## Marge entre le haut du cadre et le bloc le plus haut d'un plateau en relief.
+const RELIEF_TOP := 5.0
 const FORD_PIECES: int = 4
 ## Décalages essayés pour poser une pièce, du plus fidèle au moins fidèle.
 const NUDGES: Array[Vector2] = [Vector2.ZERO,Vector2(0,4),Vector2(-5,0),Vector2(5,0),Vector2(0,-4),Vector2(-5,4),Vector2(5,4),Vector2(0,7)]
@@ -32,6 +35,8 @@ const PRIORITIES: Dictionary = {
 static var _reduced: Dictionary = {}
 
 var definition: Dictionary = {}
+var _relief: TerrainBoard # plateau peint, sous le dessin ; créé pour la première carte qui en a un
+var _panel: Panel # fond du cadre, sous le plateau peint
 var faction: int = 0 # Faction jouée : la citadelle affichée est celle du camp adverse, la forteresse est la sienne.
 
 func _init() -> void:
@@ -55,6 +60,7 @@ func geometry() -> Dictionary:
 	var available: Vector2 = size-Vector2(24,38)
 	var factor: float = minf(available.x/extent.x,available.y/extent.y)
 	var origin: Vector2 = Vector2(12,6)+(available-extent*factor)/2-minimum*factor
+	for cell: Vector2i in _terrain_cells(): origin.y = maxf(origin.y,RELIEF_TOP-project(cell).y*factor) # des blocs dépassent le rectangle des cases
 	var board := PackedVector2Array();var paths: Array[PackedVector2Array] = [];var slots := PackedVector2Array()
 	for point in logical_board: board.append(origin+project(point)*factor)
 	for route in definition.get("routes",[definition]):
@@ -64,14 +70,19 @@ func geometry() -> Dictionary:
 	for point in definition.slots: slots.append(origin+project(point)*factor)
 	return {"id":definition.id,"board":board,"paths":paths,"slots":slots}
 
+## Cases du plateau en relief de la carte (case -> décalage vers le bas), vides sans plateau peint.
+func _terrain_cells() -> Dictionary:
+	return DecorArt.terrain(definition.id,str(definition.decoration),faction).get("cells",{})
+
 ## Taille d'un pixel du plateau de combat dans la miniature.
 func _board_scale(layout: Dictionary) -> float:
 	return (layout.board[1].x-layout.board[0].x)/(definition.size.x*BOARD_AXIS.x)
 
 func _draw() -> void:
 	var font: Font = ThemeDB.fallback_font
-	draw_style_box(_background(),Rect2(Vector2.ZERO,size))
 	var layout: Dictionary = geometry()
+	var relief: bool = _show_relief(layout)
+	if not relief: draw_style_box(_background(),Rect2(Vector2.ZERO,size))
 	if layout.is_empty():
 		var message: String = "Carte à venir"
 		draw_string(font,Vector2((size.x-font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)/2,size.y/2+5),message,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("91a799"))
@@ -82,12 +93,14 @@ func _draw() -> void:
 	var scale: float = _board_scale(layout)
 	var palette: Dictionary = DecorArt.palette(decor,faction)
 	if decor == "sky": _draw_sky_island(layout.board)
-	draw_colored_polygon(layout.board,palette.ground if not palette.is_empty() else MarshArt.GROUND if marsh else Color("3d3837") if decor == "volcanic" else Color("55555d") if decor == "citadel" else Color("405256") if decor == "mountain" else Color("294536"))
+	if not relief: draw_colored_polygon(layout.board,palette.ground if not palette.is_empty() else MarshArt.GROUND if marsh else Color("3d3837") if decor == "volcanic" else Color("55555d") if decor == "citadel" else Color("405256") if decor == "mountain" else Color("294536"))
 	if marsh: _draw_pools(layout,scale)
 	if decor in LAYERED: _draw_layer(layout.board[0],scale,decor)
 	_draw_ford_overlay("riviere_du_gue",layout.board[0],scale)
-	var outline: PackedVector2Array = layout.board.duplicate();outline.append(outline[0])
-	draw_polyline(outline,Color("48634e"),1,true)
+	if relief: _draw_ford_overlay("cascade_gue",layout.board[0],scale)
+	else:
+		var outline: PackedVector2Array = layout.board.duplicate();outline.append(outline[0])
+		draw_polyline(outline,Color("48634e"),1,true)
 	for path in layout.paths: draw_polyline(path,Color("645b3b"),9,true)
 	for path in layout.paths: draw_polyline(path,MarshArt.ROAD if marsh else Color("d6c18a"),5,true)
 	_draw_ford_overlay("pont_du_gue",layout.board[0],scale)
@@ -104,6 +117,31 @@ func _draw() -> void:
 		for index in range(layout.paths.size()): _draw_entry(layout.paths[index],index,font)
 	_draw_fortress(layout.paths[0][-1])
 	_draw_legend(not flooded.is_empty(),font)
+
+## Plateau en relief du biome (`terrain_board.gd`), le même qu'en combat, réduit et posé sous le dessin de la miniature ; faux quand le biome n'en a pas.
+func _show_relief(layout: Dictionary) -> bool:
+	if _relief == null:
+		if layout.is_empty() or DecorArt.terrain(definition.id,str(definition.decoration),faction).is_empty(): return false
+		_panel = Panel.new()
+		_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_panel.show_behind_parent = true
+		_panel.add_theme_stylebox_override("panel",_background())
+		_relief = TerrainBoard.new()
+		_relief.with_backdrop = false
+		add_child(_panel,false,Node.INTERNAL_MODE_FRONT)
+		add_child(_relief,false,Node.INTERNAL_MODE_FRONT)
+	var relief: bool = false
+	if not layout.is_empty():
+		var scale: float = _board_scale(layout)
+		_relief.detail = scale*TerrainBoard.DETAIL
+		_relief.scale = Vector2.ONE*scale
+		_relief.position = layout.board[0]-BOARD_ORIGIN*scale
+		_relief.mist_end = minf(TerrainBoard.MIST.y,(size.y-_relief.position.y)/scale*TerrainBoard.DETAIL) # la brume finit au bas du cadre
+		relief = _relief.display(definition.id,str(definition.decoration),faction)
+	_relief.visible = relief
+	_panel.visible = relief
+	_panel.size = size
+	return relief
 
 ## Tracé posé sur la chaussée, sous les pièces de décor, les emplacements, les entrées et la forteresse : rien ici ; zone d'effet d'un bonus
 ## dans le détail des offres (`offer_maps.gd`, v0.315).
@@ -236,7 +274,7 @@ func _ordered_candidates() -> Array[Dictionary]:
 	found.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.rank < b.rank)
 	return found
 
-## Pièces retenues : {box, texture, object, mirror}. Aucune ne touche la chaussée, une entrée, un emplacement, la forteresse ni une autre pièce.
+## Pièces retenues : {box, foot, texture, object, mirror}. Aucune ne touche la chaussée, une entrée, un emplacement, la forteresse ni une autre pièce.
 func pieces(layout: Dictionary) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var ford: bool = DecorArt.ford_map(definition.id)
@@ -249,7 +287,7 @@ func pieces(layout: Dictionary) -> Array[Dictionary]:
 		for nudge in NUDGES:
 			var box := Rect2((foot+nudge+candidate.destination.position*piece_scale).round(),(candidate.destination.size*piece_scale).round())
 			if not Geometry2D.is_point_in_polygon(foot+nudge,layout.board) or not _free(box,layout,result): continue
-			result.append({"box":box,"object":candidate.object,"texture":candidate.texture,"mirror":candidate.get("mirror",false)})
+			result.append({"box":box,"foot":foot+nudge,"object":candidate.object,"texture":candidate.texture,"mirror":candidate.get("mirror",false)})
 			break
 		if result.size() == (FORD_PIECES if ford else PIECES): break
 	return result

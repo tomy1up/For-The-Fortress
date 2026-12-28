@@ -15,8 +15,6 @@ const RoadTiles = preload("res://scripts/road_tiles.gd")
 const TerrainBoard = preload("res://scripts/terrain_board.gd")
 const DecorArt = preload("res://scripts/decor_art.gd")
 const TombArt = preload("res://scripts/tomb_art.gd")
-var walking_meshes:=EnemyWalkArt.new()
-var wolf_turn_preview := Callable()
 const ShopArt = preload("res://scripts/shop_art.gd")
 const FortressArt = preload("res://scripts/fortress_art.gd")
 const WaveCues = preload("res://scripts/wave_cues.gd")
@@ -1633,14 +1631,7 @@ static func enemy_bounds(enemy: Dictionary, defending_faction: int = -1, route_p
 			image = SheetAnimations.body_destination(sheet,sheet.animations.walk)
 			mirrored = not SheetAnimations.is_four_view(sheet) # Quatre vues réelles : aucune image retournée.
 			if enemy_art_id(enemy,defending_faction) in ROUTE_TILTED_WALKERS: image = route_tilted_bounds(image,EnemyWalkArt.path_motion(enemy.distance,route_points,AXIS).direction)
-		var facing: float
-		if EnemyWalkArt.supports(enemy_art_id(enemy,defending_faction)):
-			var motion: Dictionary=EnemyWalkArt.path_motion(enemy.distance,route_points,AXIS)
-			image=image.merge(EnemyWalkArt.projected_bounds(motion.direction))
-			facing = route_facing(motion.direction)
-		else:
-			facing = enemy_facing(enemy,route_points,route_length)
-		if facing < 0.0 and mirrored: image.position.x = -image.end.x
+		if mirrored and enemy_facing(enemy,route_points,route_length) < 0.0: image.position.x = -image.end.x
 		bounds = bounds.merge(Rect2(center+image.position*scale,image.size*scale).grow(1.0))
 	return bounds.grow(8.0) # Marge fixe couvrant les poses, sans survol qui tremble avec le corps.
 
@@ -2244,7 +2235,6 @@ func _draw_road(definition: Dictionary, limits: Rect2) -> void:
 func _draw() -> void:
 	_stage.clear()
 	_flat_marks.clear()
-	walking_meshes.begin_frame()
 	var definition: Dictionary = model.map_definition if model != null else Model.Maps.valley()
 	var mountain: bool = definition.decoration == "mountain"
 	var marsh: bool = definition.decoration == "marsh"
@@ -2393,7 +2383,6 @@ func _draw() -> void:
 	_draw_affix_banner()
 	_draw_entry_labels(inspected_entry)
 	if not breach_feedback.is_empty(): _draw_breach_feedback()
-	walking_meshes.end_frame()
 
 ## Volumes fixes de la carte : arbres, décors, pièces et forteresse, chacun à son appui.
 func _stage_board(definition: Dictionary) -> void:
@@ -2481,10 +2470,7 @@ func _draw_enemy_marks(enemy: Dictionary, point: Vector2) -> void:
 ## Ombre d'un ennemi, et anneau doré si c'est l'ennemi inspecté (jamais sur une silhouette qui s'efface).
 func _draw_enemy_shadow(point: Vector2, enemy: Dictionary, alpha: float) -> void:
 	var scale: float = _enemy_scale(enemy)
-	var center: Vector2 = point
-	if wolf_turn_preview.is_valid() and EnemyWalkArt.supports(enemy_art_id(enemy,model.faction)):
-		center = wolf_turn_preview.call(enemy.distance,model.enemy_route_points(enemy),enemy.id,scale).get("center",point)
-	draw_set_transform(center,0.0,Vector2.ONE*scale)
+	draw_set_transform(point,0.0,Vector2.ONE*scale)
 	if enemy.id == inspected_enemy_id and alpha >= 1.0: draw_arc(Vector2(0,3),14,0,TAU,32,Color("edcc80"),2,true)
 	draw_circle(Vector2(0,3),10,Color(0,0,0,0.25*alpha),true,-1,true)
 	draw_set_transform(Vector2.ZERO)
@@ -3313,8 +3299,7 @@ static func enemy_color(type: int) -> Color:
 func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.0, pose: Dictionary = {}) -> void:
 	var id: String = enemy_art_id(enemy,model.faction)
 	var scale: float = _enemy_scale(enemy)
-	var walking: bool = EnemyWalkArt.supports(id)
-	var sheet_walk: bool = not walking and SheetAnimations.has_animation(id,"walk")
+	var sheet_walk: bool = SheetAnimations.has_animation(id,"walk")
 	var route_points: Array[Vector2] = model.enemy_route_points(enemy)
 	var motion := EnemyWalkArt.path_motion(display_distance(enemy), route_points, AXIS)
 	var jump: Dictionary = updraft_event(enemy)
@@ -3322,10 +3307,6 @@ func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.
 		var planted := EnemyWalkArt.path_motion(float(jump.from_distance),route_points,AXIS)
 		motion.travel = lerpf(float(planted.travel),float(motion.travel),smoothstep(UPDRAFT_WALK_RETURN,UPDRAFT_HOP,model.elapsed-float(jump.time)))
 	var facing := route_facing(motion.direction)
-	var preview: Dictionary = {}
-	if walking and wolf_turn_preview.is_valid():
-		preview = wolf_turn_preview.call(enemy.distance, route_points, enemy.id, scale)
-	center = preview.get("center", center)
 	draw_set_transform(center,0.0,Vector2.ONE*scale)
 	for curse in model.curses:
 		if curse.enemy_id != enemy.id or not curse_ring_visible(curse): continue
@@ -3337,20 +3318,12 @@ func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.
 		draw_colored_polygon(PackedVector2Array([mark+Vector2(0,-5),mark+Vector2(4,0),mark+Vector2(0,5),mark+Vector2(-4,0)]),Color("d6a1ef"))
 		break
 	if _ghost_alpha >= 1.0: _draw_regeneration_swirl(enemy)
-	var body: Transform2D = enemy_body_transform(enemy,facing,pose,model.elapsed,model.active and not walking and not sheet_walk, motion.get("direction", Vector2.ZERO))
+	var body: Transform2D = enemy_body_transform(enemy,facing,pose,model.elapsed,model.active and not sheet_walk, motion.get("direction", Vector2.ZERO))
 	if _ghost_squash != 1.0 or _ghost_stretch != 1.0: body = body.scaled_local(Vector2(_ghost_stretch,_ghost_squash))
 	body.origin += center-Vector2(0,updraft_lift(enemy)) # l'ombre reste sur la route
 	if sheet_walk and id in ROUTE_TILTED_WALKERS: body = route_tilted(body,motion.direction)
 	draw_set_transform_matrix(body)
-	if preview.has("texture"):
-		draw_set_transform(body.origin, 0.0, Vector2(preview.get("facing", 1.0), 1.0)*scale)
-		draw_mesh(preview.mesh, preview.texture, Transform2D.IDENTITY, _enemy_tint(hit_strength))
-	elif walking:
-		var phase: float=EnemyWalkArt.phase_for(preview.get("travel", motion.travel),enemy.id,scale)
-		var orientation: Vector2 = preview.get("direction", motion.direction)
-		var ground := Vector2(absf(orientation.x), orientation.y)
-		draw_mesh(walking_meshes.mesh_for(enemy.id,phase,ground),EnemyWalkArt.TEXTURE,Transform2D.IDENTITY,_enemy_tint(hit_strength))
-	elif sheet_walk:
+	if sheet_walk:
 		_draw_sheet_walker(id,enemy,motion,scale,facing,body,hit_strength)
 	else:
 		draw_texture_rect_region(EnemyArt.TEXTURES[id],EnemyArt.destination(id),EnemyArt.FRAMES[id].source,_enemy_tint(hit_strength)*EnemyArt.placeholder_tint(id))
@@ -3448,9 +3421,9 @@ func display_distance(enemy: Dictionary) -> float:
 	if rise.is_empty() or age < 0.0: return float(enemy.distance)
 	return lerpf(float(enemy.risen_distance),float(enemy.distance),rise_weight(age,REVENANT_RISE_HOLD,float(rise.duration)))
 
-## Marche inclinée sur la pente du chemin (Tortue gardienne et Ours, validée par le porteur le 23 novembre 2026, lots Codex a6951c04 et 5a9e4c1e) :
+## Marche inclinée sur la pente du chemin (Tortue gardienne, validée par le porteur le 23 novembre 2026, lot Codex a6951c04 ; l'Ours a depuis quatre vues peintes, sans inclinaison) :
 ## la moitié de l'angle projeté, soit 13,3° sur les diagonales isométriques, signée selon le sens du trajet. Seule la silhouette tourne, autour de son ancre.
-const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.turtle","enemy.neutral.bear","enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
+const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.turtle","enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
 
 static func route_tilt(direction: Vector2) -> float:
 	if absf(direction.x) < 0.05: return 0.0
