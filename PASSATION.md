@@ -106,7 +106,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 28 décembre 2026 — Codex
 
-Ardoises, onze études en attente d’avis dans dist/qaArdoises/ardoises.html. Captures sur copie Godot, calage dans final2.cjs. Aucun branchement.
+Ardoises, onze études en attente d’avis dans dist/qaArdoises/ardoises.html. Captures sur copie Godot, calage dans seuil3.cjs. Dans la copie locale, marche.gd simule un loup par voie. Les onze boucles sortie*.gif montrent les 22 entrées. Contrôler aussi les grands gabarits avant intégration. Aucun branchement.
 
 Gué, direction artistique retenue. Galerie locale dist/qaGue/galerie.html et planche design/essais/decors_biomes/gue/etudes_lisieres.webp. Grande arcade des Hauts murée et remise en perspective. Cadrage uniforme des cartes 2 et 4 à 10 dans dist/qaGue/rigide.cjs. Sur les missions 5 et 6, vérifier le sol du premier emplacement proche des racines et du rocher avant intégration. Jeu inchangé.
 

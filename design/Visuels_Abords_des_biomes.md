@@ -11,6 +11,14 @@ Dessiner d’abord un lieu dans lequel passe la route. Prolonger ses matières, 
 - Réserver les ruptures franches aux lieux qui les justifient. Une vue lointaine se découvre par une trouée entre deux reliefs reliés au terrain. Le ciel seul ne suffit pas à installer le biome.
 - Chaque mission peut avoir sa propre silhouette. Partager des pièces de décor réutilisables et varier leurs groupements, les ouvertures et les hauteurs selon la carte.
 
+## Raccorder chaque arrivée à la route
+
+Le Gué sert de référence pour tous les biomes. Avant de dessiner, projeter le point réel d’apparition, les deux bords du premier pavé et le premier segment de chaque voie. Placer le seuil au niveau du sol, centré sur cet axe. Prévoir la largeur et la hauteur du plus grand ennemi, avec les armes et la barre de vie. Le passage reste praticable dans la perspective du plateau.
+
+Prolonger visuellement le pavage dans le passage. Fondre les joints, les contours et la lumière dans la pénombre selon la distance parcourue le long de la route. Éviter la cassure en losange, la tache noire rectangulaire et le trajet décoratif qui débute loin du point d’apparition. Les pieds restent au contact du sol du seuil au premier virage. Un tronc, une paroi ou un pilier ne doit jamais couper le marcheur.
+
+Contrôler chaque entrée de chaque tracé, même si plusieurs voies partagent une même falaise. Examiner le décor seul, les premières images du mouvement puis la sortie complète à taille native. Vérifier aussi les plans avec les défenseurs et la forteresse en place. Conserver les tracés, les distances de combat et la chronologie du jeu. Avant intégration, montrer les cartes complètes et les passages animés.
+
 ## Pistes de composition
 
 | Lieu | Raccord visible entre route et paysage |
