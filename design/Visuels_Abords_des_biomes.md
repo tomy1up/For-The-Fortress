@@ -21,7 +21,7 @@ Vérifier aussi ce qui se passerait en remontant la route derrière le point d�
 
 Comparer les voies côte à côte. La première rangée de pavés lisible doit se situer au même niveau par rapport au pied des montants ou des arbres. Mesurer séparément la profondeur de chaque seuil. Un fondu identique sur les deux voies peut laisser une bande de sol nu sur la seconde. Prolonger alors le dessin sous le passage, sans déplacer la case de départ.
 
-Dans les essais des Ardoises à 1280 × 800, après déplacement des sapins, le fondu de la seconde voie remonte de 32 px sur les Crêtes et de 16 px sur les Portes selon l’axe horizontal, avec la moitié du décalage en hauteur. Même principe sur les secondes voies des cartes 23, 28, 30 et 40 et la troisième de la 29. Ces valeurs servent au contrôle des études.
+Dans les essais des Ardoises à 1280 × 800, le fondu de la seconde voie remonte de 45 px sur les Crêtes et de 16 px sur les Portes selon l’axe horizontal, avec la moitié du décalage en hauteur. Même principe sur les secondes voies des cartes 23, 28, 30 et 40 et la troisième de la 29. Ces valeurs servent au contrôle des études.
 
 Contrôler chaque entrée de chaque tracé, même si plusieurs voies partagent une même falaise. Examiner le décor seul, les premières images du mouvement puis la sortie complète à taille native. Vérifier aussi les plans avec les défenseurs et la forteresse en place. Conserver les tracés, les distances de combat et la chronologie du jeu. Avant intégration, montrer les cartes complètes et les passages animés.
 
@@ -49,7 +49,7 @@ Galerie locale dans dist/qaGue/galerie.html. Essais de combat sur copie de la v0
 
 Le porteur retient le Gué comme référence de diversité. Garder les couleurs, les matières et les contours du biome. Varier les accès et réserver les obliques aux plans qui les justifient. Une lisière, un poste de guet ou une porte peuvent abriter une arrivée.
 
-[Onze études des Ardoises](essais/decors_biomes/ardoises/cols.webp), missions 21 à 40. Les missions 31 à 39 reprennent les neuf premières cartes. Les deux bastions ont leurs propres décors. Sur les Crêtes et les Lacets, abandonner la forêt jaune et les chalets. Conserver le schiste bleu, les sapins et les constructions robustes du Col. Galerie locale dist/qaArdoises/ardoises.html. Vérifier le cadrage du poste de guet et les raccords du relief autour des entrées triples avant intégration.
+[Onze études des Ardoises](essais/decors_biomes/ardoises/cols.webp), missions 21 à 40. Les missions 31 à 39 reprennent les neuf premières cartes. Les deux bastions ont leurs propres décors. Sur les Crêtes et les Lacets, abandonner la forêt jaune et les chalets. Conserver le schiste bleu, les sapins et les constructions robustes du Col. Sur les Crêtes, le porteur a refusé les deux vides entre les sapins. Deux grands arbres enracinés dans les fissures du schiste forment désormais des voûtes au-dessus des routes dans la maquette. Garder une limite visible au-dessus et de chaque côté des passages. Vérifier la distance entre le seuil et le premier pas visible. Galerie locale dist/qaArdoises/ardoises.html. Vérifier le cadrage du poste de guet et les raccords du relief autour des entrées triples avant intégration.
 
 ## Ardoises — étude du col fortifié
 
