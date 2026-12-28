@@ -106,6 +106,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 28 décembre 2026 — Codex
 
+Avant tout prochain décor, lire [les abords des biomes](design/Visuels_Abords_des_biomes.md). Direction du porteur du 28 décembre, à expérimenter en jeu. Besoins techniques consignés dans la boîte de Claude.
+
 Loup de meute, dos et pattes avant pliées livrés de 32bea29e à a5afe2c0. Planche locale dist/wolf28/quatre.png. Contrôle statique effectué, essai en mouvement à faire par Claude sur feature/unite-loup. Branche art/codex à jour de main v0.348.
 
 Gué publié en v0.348, conserver dist/qaGue. Ardoises refaites à la demande du porteur autour des cols du vent, onze reliefs, cloche sur six cartes. Marais au crépuscule avec ponton, racines et vingt bassins personnalisés. Avis attendu sur les deux refontes. Captures locales wind*.png et bay*.png dans dist/qaArdoises. Sur copie du moteur 56e20637, contrôles géométriques réussis, six échecs du test du décor à traiter avec Claude (cinq cloches facultatives et compteur global à dix).

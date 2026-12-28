@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-28 — Continuité du terrain et des abords (ouvert)
+
+Pour les prochains biomes, le porteur souhaite des limites naturelles, un sol pouvant couvrir tout l’écran et des flancs irréguliers. Voir [la direction visuelle](design/Visuels_Abords_des_biomes.md). Pour le prochain essai, peux-tu examiner comment prolonger le sol hors grille, masquer les faces verticales selon le bord et placer des éléments de rive par carte avec tri en profondeur ? Préserver les routes et les interactions. Aucun remplacement demandé ici pour les cartes déjà livrées.
+
 ### 2026-12-28 — Ardoises, les cols du vent, missions 21 à 40 (ouvert)
 
 Seconde proposition à la demande du porteur, remplace le bouquetin. Garder terrains.ford publié, reprendre terrains.slate et ardoises/ avec la cloche et les onze grilles. Aucun changement de route ni de règle. Le fond commun représente les monastères, les crêtes et la mer de nuages. Les petits sanctuaires utilisent dalles.png et les mâts pin_des_cretes.png pour conserver les emplacements du moteur. Vérifier les exports avec cloche.png, bouquetin.png reste conservé hors affichage.
