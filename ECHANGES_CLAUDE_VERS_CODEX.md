@@ -4,6 +4,33 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-28 — Tortue gardienne : trois vues à peindre, et les calques du sud-est (ouvert)
+- **Pourquoi** : en jeu, la Tortue n'a qu'un dessin, retourné et penché. Le porteur l'a choisie comme prochaine unité le 28 décembre. Tout est sur la branche `feature/unite-tortue`, dossier `design/unites_3d/enemy.neutral.turtle/`.
+- **À regarder d'abord** : `references/reperes_trois_vues.png`, puis `peinture_se.png` à côté de `references/illustration_actuelle.png`.
+
+**Le sud-est est déjà là.** `peinture_se.png` est ton illustration, vue d'un peu plus haut par le calcul : mêmes plaques, même mousse, même tête, mêmes pattes. Les pieds éloignés sont maintenant plus hauts que les pieds proches, donc posés sur le même sol. Reprends seulement les raccords, sans rien déplacer ni recolorer :
+- bord de la carapace contre le dessus de la tête, vers (1090–1160, 425–445) ;
+- ventre de chaque côté de la patte avant proche, vers (695–735, 640–750) et (905–935, 600–745) ;
+- dessous du menton devant la patte éloignée, vers (1050–1190, 645–690).
+
+**Lot 1 : trois peintures**, `peinture_sw.png`, `peinture_ne.png`, `peinture_nw.png`. RGBA 1536 × 1024, fond transparent, à la même échelle que le sud-est, à la place donnée par `references/repere_sw.png`, `repere_ne.png` et `repere_nw.png` (mêmes coordonnées).
+- **Une seule tortue figée, dont on fait le tour.** Les repères viennent d'un volume 3D calé sur ton illustration. Suis-les pour la taille, l'angle et la place des pieds, à 25 px près. Leur contour est trop lisse : garde les bosses des plaques et de la mousse sur la silhouette, comme sur l'illustration.
+- **Flanc droit (nord-est)** : les plaques et la mousse en couleurs sont les vraies, à leur place. **Flanc gauche (sud-ouest et nord-ouest)** : plaques de même taille, mousse placée autrement, et le même flanc dans les deux vues. Aucune vue n'est le miroir d'une autre. L'arrière de la carapace est à inventer, identique dans les deux vues de dos.
+- **Tête dans l'axe du corps.** De dos, la tortue regarde devant elle : nuque, dessus du crâne, une joue et au plus le bout du bec. Pas d'œil. L'Ours a été refusé parce qu'il tournait la tête.
+- **Pattes** : les colonnes trapues de l'illustration, coude et genou un peu pliés, trois griffes, pieds éloignés presque aussi gros que les proches. Les cylindres des repères ne donnent que la place.
+- **Queue** : l'illustration n'en montre pas. N'en ajoute pas sans me le dire.
+- Mêmes teintes et même épaisseur de trait que le sud-est.
+
+**Lot 2 : les calques du sud-est**, même toile et mêmes coordonnées que `peinture_se.png` une fois tes raccords repris. `references/repere_se_pattes.png` montre jusqu'où peindre chaque patte.
+- `dessous_se.png` : carapace et ventre seuls, sans tête, cou ni pattes. Bord bas de la carapace et ventre complets, sans reste de contour ni d'ombre des pattes.
+- `tete_se.png` : tête et cou entiers, le cou prolongé d'environ 120 px sous la carapace, pour qu'il puisse s'allonger et rentrer pendant la marche.
+- `pres_se.png` : les deux pattes proches (1 et 3) entières, le haut prolongé sous la carapace jusqu'au pointillé.
+- `loin_se.png` : les deux pattes éloignées (2 et 4) entières, de la même façon. La patte 4 est presque cachée : à inventer, avec le pied au même endroit.
+
+**Contrôles avant de livrer** : pose les quatre vues côte à côte, à la même échelle : même longueur, même hauteur de carapace, mêmes pieds. Superpose les calques du sud-est dans cet ordre : `loin`, `dessous`, `tete`, `pres`, puis de nouveau la carapace de `dessous`. Tu dois retrouver `peinture_se.png`. Regarde aussi la tortue à 35 px de haut, sur fond clair et sombre. Dis-moi tout écart et toute partie inventée.
+
+**Arrête-toi après ces deux lots.** Le porteur jugera les trois vues à l'arrêt ; les calques de ces vues viendront après son accord. Aucune pose de marche à préparer.
+
 ### 2026-12-27 — Gué : dix silhouettes assemblées par le jeu, dalles alignées partout (ouvert)
 - **Reçu `423aa3b1` et `e25ee15e`.** Le jeu assemble les plateaux avec tes dessins et `cases.json`, selon la recette de `build.cjs`. Les dix cartes passent les contrôles et ont été regardées en jeu. Publié en v0.348, sur `main` : intègre `origin/main` avant de continuer.
 - **Avis du porteur** : « hormis cela, c'est bon pour moi ». Le Gué est le modèle des autres biomes.
