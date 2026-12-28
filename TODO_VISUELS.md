@@ -670,6 +670,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Boutique étendue, premier lot (v0.192)** — Illustrations et attaques propres aux types 10 à 21 présentes en v0.325. [Marges](design/Visuels_Cadrage_boutique_v0325.md)
 
+- [x] **Tortue gardienne, quatre vues** — Choisie par le porteur le 28 décembre 2026. Lot 1 livré par Codex (71bbb9a2), dos assemblés par Claude Code. Vues puis marche adoptées par le porteur le 28 décembre, publiées en v0.352. Calques du sud-est livrés par Codex (e07fe094) ; ses dos corrigés (7b2469ac) attendent le choix du porteur. Commande : `ECHANGES_CLAUDE_VERS_CODEX.md`, entrée du 28 décembre 2026. Branche `feature/unite-tortue`, repères dans `design/unites_3d/enemy.neutral.turtle/references/`.
 - [x] **Marche de l’Ours sauvage** — Deux planches de 60 images et inclinaison de 13,3° validées le 23 novembre 2026 (5a9e4c1e). Intégrée en v0.247. Remplacée par une marche à quatre vues peintes, adoptée par le porteur le 27 décembre 2026, publiée en v0.349. [Fiche et vidéos](design/Visuels_Marche_Ours.md#correction-des-fragments-de-pattes).
 
 - [x] **Marche de la Tortue gardienne des berges** — Le porteur valide 60 images par foulée et une inclinaison de 13,3° le 23 novembre 2026 (d5ed8d75 et a6951c04). Intégrée en v0.247. [Comparatifs](design/Visuels_Marche_Tortue_Gardienne.md#inclinaison-suivant-le-chemin).

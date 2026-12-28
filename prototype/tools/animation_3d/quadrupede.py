@@ -121,7 +121,7 @@ def decoupe_dessous(u, v):
     l'autre, le corps est le dessous. Seul le haut des pattes éloignées, caché par le corps, est prolongé."""
     c, P, D = u.brut[v], u.peinture(v).astype(float), u.peinture(v, "dessous_source").astype(float)
     sh, noyau = P.shape[:2], lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "pres", "queue") if k + "_source" in c}  # pattes et queue livrées seules, entières
+    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "pres", "queue", "cou") if k + "_source" in c}  # pattes, queue, cou et tête livrés seuls, entiers
     for a in (P, D, *part.values()):
         a[a[..., 3] < 6, :3] = ENCRE  # le noir du contour se prolonge dans le vide : pas de liseré clair
     flou = lambda m, s: cv2.GaussianBlur(m.astype(np.float32), (0, 0), s)
@@ -161,6 +161,10 @@ def decoupe_dessous(u, v):
         A = flou(poly(sh, q), .8)[..., None]
         src = D if "pres" in part else P  # sans aucune patte, le dessous donne la crinière seule
         T, F["tete"] = T * (1 - A) + src * A, np.dstack([src[..., :3], src[..., 3] * A[..., 0]])
+    if "cou" in part:  # tortue : le cou et la tête coulissent sous la carapace, d'un seul tenant
+        F["cou"] = part["cou"]
+    if "carapace" in c:  # tortue : la carapace, rigide, repasse devant le haut des pattes et du cou
+        F["carapace"] = np.dstack([D[..., :3], D[..., 3] * flou(poly(sh, c["carapace"]), .6)])
     for q in c.get("ombre", []):  # creux entre deux touffes : de l'encre, pas un bout de fourrure isolé
         A = flou(poly(sh, q), .8)[..., None]
         T[..., :3] = T[..., :3] * (1 - A) + ENCRE * A
@@ -447,7 +451,7 @@ class Patte:
     def pose(s,t,corps):
         if s.source: return s.reporte(t)
         if s.rel: return s.suit(t,corps)
-        C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
+        C=s.C; g={**C["avant" if s.av else "arriere"],**s.geste}; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
         if f<d: u=f/d; x=A*(1-2*u); z=0.; w=0.; leve=doux(u,.78,1)
         else:
             w=(f-d)/(1-d); m=-2*A/d*(1-d)*C.get("elan",1); h=w; x=(2*h**3-3*h**2+1)*-A+(h**3-2*h**2+h)*m+(-2*h**3+3*h**2)*A+(h**3-h**2)*m
@@ -464,13 +468,13 @@ class Patte:
         if f>=d: H=T+rot(r[3]-r[4],sab); T2=T; k=1-doux(w,0,.25); H=H+(P-(T+rot(nez,sab)))*k; T2=T2+(P-(T+rot(nez,sab)))*k
         K=H+rot(r[2]-r[3],a)
         S0=s.plan(corps(s.J[0])); S0=S0+np.array([g["epaule"]*x,0])
-        l1,l2=s.L[0],s.L[1]; v=K-S0; D=np.hypot(*v); Dm=min(D,(l1+l2)*.995); 
+        l1,l2=s.L[0],s.L[1]; v=K-S0; D=np.hypot(*v); q=1-g.get("raccourci",0)*max(0,1-D/(.98*(l1+l2))); l1,l2=l1*q,l2*q; Dm=min(D,(l1+l2)*.995)  # raccourci : part du pli rendue par la perspective, os plus courts, au lieu du coude
         c=np.clip((l1*l1+Dm*Dm-l2*l2)/(2*l1*Dm),-1,1); b0=np.arctan2(v[1],v[0]); e=np.sign(np.cross(r[1]-r[0],r[2]-r[0]))  # même sens de pli qu'au repos
         E=S0+l1*np.array([np.cos(b0-e*np.arccos(c)),np.sin(b0-e*np.arccos(c))])
         s.tendu=D/(l1+l2)
         Q=[S0,E,K,H,T2]; out=[]
         for i,q in enumerate(Q):
-            p=s.ecran(q); prof=[0,.35,.8,1,1][i]; p=p+(s.pente-s.F*1)*q[0]*s.k*prof-(s.pente-s.F)*s.r[i][0]*s.k*prof; out.append(p)
+            p=s.ecran(q); prof=g.get("prof",[0,.35,.8,1,1])[i]; p=p+(s.pente-s.F*1)*q[0]*s.k*prof-(s.pente-s.F)*s.r[i][0]*s.k*prof; out.append(p)
         return np.array(out),sab,(f<d)
 def corps(u,v,t):
     """mouvement du tronc : renvoie une fonction point -> point"""
@@ -628,7 +632,8 @@ def une(a):
             inf[n]=(Q.tolist(),bool(app),float(pa[n].tendu))
         else:
             P,T=ma[n]; o=2*np.pi*t
-            if n=="tronc" or ("dessous_source" in c and not (n=="queue" and "queue" in c)): X=tr(P)  # avec un dessous, la tête bouge par « souple » ; la queue, seulement si elle a son pivot
+            if n=="cou": g=C["cou"]; k=np.cos(2*np.pi*(g["cycles"]*t-g["phase"])); X=tourne(P,np.array(c["cou"]["pivot"],float),np.radians(g["hoche"]*k),g["leve"]*k)+np.array(c["camera"]["F"])*g["avance"]*np.sin(2*np.pi*(g["cycles"]*t-g["phase"]))
+            elif n=="tronc" or ("dessous_source" in c and not (n=="queue" and "queue" in c)): X=tr(P)  # avec un dessous, la tête bouge par « souple » ; la queue, seulement si elle a son pivot
             elif n=="tete": g=C["tete"]; X=tourne(P,c["tete"]["pivot"],np.radians(g["hoche"]*np.sin(2*o-2*np.pi*g["retard"])),g["bas"]*np.cos(2*o-2*np.pi*g["retard"]))
             else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-g.get("retard",1)))*(np.sign(c["camera"]["F"][0]) if u.releve else 1); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
             im=tisse(F[n],P,T,X,dec)
