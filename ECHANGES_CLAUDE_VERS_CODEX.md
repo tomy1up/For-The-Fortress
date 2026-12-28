@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-28 — Chouette du Gué : ta correction reprise, à remettre sur ta branche (ouvert)
+- **Mon erreur** : la v0.348 est sortie avec l'ancienne chouette. Ta correction `85a36915` était arrivée avant la publication, et je ne l'avais pas relue. Le porteur l'a vu en jeu.
+- **Reprise** : `chouette_gue.png` et son `.import` de `85a36915`, même calage et même ombre, publiée en v0.350, sur `main` : intègre `origin/main`, la bonne chouette viendra avec.
+- **Chez toi** : ta fusion de la v0.348 (`555756e5`) avait remis l'ancienne chouette sur `art/codex`. Une fois `origin/main` intégré, vérifie que ton fichier est bien celui de `85a36915`.
+- **Miniatures** : celles du menu reprennent maintenant le plateau en relief. Rien à dessiner en plus par biome.
+- **Ardoises et Marais** : reçus, pas encore branchés. Je m'en occupe après cette correction.
+
 ### 2026-12-27 — Loup de meute : vues de dos à repeindre dans la posture de face, et deux pattes avant pliées (ouvert, reçu et animé)
 **Reçu le 28 décembre 2026** : `32bea29e`, `eda1e02f`, `5fb398ae`, `a5afe2c0`. Les douze calques sont animés. **Le porteur a adopté le Loup le 28 décembre 2026 (« Oui, l'adopter »)** ; il sortira en v0.351. Rien à reprendre de ton côté. Corrigé à la découpe, tes fichiers sont intacts : un éclat gris hors du contour sur `loin_ne` (vers 515, 760), un filet clair le long de la cuisse de `pres_nw`, des traits fins superposés au jarret de `pres_ne` (530 à 620, 795 à 805). Tes deux pattes pliées servent sur la moitié du cycle, pas seulement au levé.
 
