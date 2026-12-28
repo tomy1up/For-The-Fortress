@@ -30,10 +30,10 @@ Décision du porteur du 27 décembre 2026 (« Fureur et chaman »). Les valeurs,
 
 - **Difficulté mesurée sur 30 tirages par mission** : missions 64 à 200 en Normal, les 200 missions en Héroïque.
 - **Exactitude** : les missions changées en Normal et les 200 missions en Héroïque, rejouées avec les valeurs du jeu, sont identiques aux essais.
-- **Défauts volontaires** : @@MUT@@
-- **Régression complète** : @@REG@@
-- **Régression visuelle** : @@VIS@@
-- **Paquet** : @@PAQ@@
+- **Défauts volontaires** : 18 sur 18 détectés, témoins sans défaut conformes.
+- **Régression complète** : 218 suites sur 218, 2 275 978 contrôles Godot, 22 tests Python.
+- **Régression visuelle** : 277 écrans comparés, aucun écart ; les cinq que ce réglage change avaient été regardés puis renouvelés (PV du boss aux missions 87, 165 et 195, nombre d'ennemis à la 105).
+- **Paquet** : 1 050 cas réussis sur 1 050, aucun relancé ; 1 298 sources conformes au projet. Face à la v0.352, 120 captures sur 1 049 changent ailleurs que dans le numéro de version : 115 affichent les nouveaux PV ennemis de la Horde, trois ses nouveaux talents, deux quelques pixels d'animation.
 - **Regardé en jeu** : arbres de talents de la Horde, vagues renforcées des missions 92, 105 et 171, fiche de la mission 111 et liste des ennemis de la mission 134 en Héroïque.
 
 ## Limites

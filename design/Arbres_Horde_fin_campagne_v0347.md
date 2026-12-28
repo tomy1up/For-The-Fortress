@@ -94,7 +94,7 @@ Sur les cartes du test de parité, la moyenne des trois arbres de la Horde dépa
 ## Contrôles
 
 - Le jeu rejoue à l'identique les parties mesurées : 96 missions en Normal, 200 en Héroïque.
-- Régression 218 suites sur 218, 2 275 774 contrôles, 22 tests Python ; défauts volontaires 18 sur 18, quatre témoins verts (`C:/Projet/.tools/copieprof/mutation353_horde.py`).
+- Régression de la v0.353 : 218 suites sur 218, 2 275 978 contrôles, 22 tests Python ; défauts volontaires 18 sur 18, quatre témoins verts (`C:/Projet/.tools/copieprof/mutation353_horde.py`).
 - Captures : 273 comparées, cinq changées comme prévu (PV du boss aux missions 87, 165 et 195, nombre d'ennemis à la 105), références renouvelées
 
 ## Limites
