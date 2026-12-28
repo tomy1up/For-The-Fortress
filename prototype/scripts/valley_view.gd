@@ -3421,9 +3421,9 @@ func display_distance(enemy: Dictionary) -> float:
 	if rise.is_empty() or age < 0.0: return float(enemy.distance)
 	return lerpf(float(enemy.risen_distance),float(enemy.distance),rise_weight(age,REVENANT_RISE_HOLD,float(rise.duration)))
 
-## Marche inclinée sur la pente du chemin (Tortue gardienne, validée par le porteur le 23 novembre 2026, lot Codex a6951c04 ; l'Ours a depuis quatre vues peintes, sans inclinaison) :
+## Marche inclinée sur la pente du chemin (validée par le porteur le 23 novembre 2026 pour la Tortue gardienne et l'Ours, qui ont depuis quatre vues peintes, sans inclinaison) :
 ## la moitié de l'angle projeté, soit 13,3° sur les diagonales isométriques, signée selon le sens du trajet. Seule la silhouette tourne, autour de son ancre.
-const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.turtle","enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
+const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
 
 static func route_tilt(direction: Vector2) -> float:
 	if absf(direction.x) < 0.05: return 0.0
