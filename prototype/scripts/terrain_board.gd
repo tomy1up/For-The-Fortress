@@ -93,7 +93,7 @@ func _paint(terrain: Dictionary) -> void:
 	if terrain.has("sculpture"):
 		var premultiplied := ShaderMaterial.new()
 		premultiplied.shader = Shader.new()
-		premultiplied.shader.code = "shader_type canvas_item;\nrender_mode unshaded, blend_premul_alpha;\nvoid fragment() { vec4 paint = texture(TEXTURE,UV); COLOR = vec4(paint.rgb*paint.a,paint.a); }"
+		premultiplied.shader.code = "shader_type canvas_item;\nrender_mode unshaded, blend_premul_alpha;\nvoid fragment() { vec4 paint = texture(TEXTURE,UV,-0.8); COLOR = vec4(paint.rgb*paint.a,paint.a); }"
 		_add_layer(premultiplied,func(layer: Node2D) -> void: layer.draw_texture(terrain.sculpture,terrain.sculpture_at))
 	_add_layer(material,func(layer: Node2D) -> void: layer.draw_mesh(meshes.ground,null))
 	_studio.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -105,6 +105,7 @@ func _open_studio() -> void:
 	_studio.transparent_bg = true
 	_studio.disable_3d = true
 	_easel = Node2D.new()
+	_easel.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS # la sculpture reste nette dans une miniature
 	_studio.add_child(_easel)
 	add_child(_studio)
 	_sheet = Node2D.new()
