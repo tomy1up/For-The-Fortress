@@ -27,9 +27,9 @@ Comparer chaque essai aux unités et aux deux forteresses à taille native. Repr
 
 [Sol continu et pièces](essais/decors_biomes/ardoises/) pour une maquette à 1280 × 800. Le pont de bois franchit le torrent en marge du jeu. L’aqueduc rompu et les tunnels maçonnés partagent la pierre des remparts. Le moteur conserve la responsabilité des routes. Aucune route jouable dans le sol commun.
 
-- Centrer chaque seuil sur le départ projeté de sa route. Pour cet essai, afficher grotte.png à 143 × 95 avec le coin supérieur gauche à (−93, −85) du départ. Prolonger la crête derrière la voûte avec dalles.png. La première dalle s’assombrit vers l’intérieur de la galerie.
-- Dans la copie de contrôle, le personnage reprend sa couleur sur 0,69 case. Apparition de l’ombre de contact à 0,2 et de la barre à 0,48. Ces valeurs sont expérimentales. Un défenseur peut viser avant que la silhouette soit lisible. Pour l’intégration, préférer une silhouette déjà visible dans la pénombre dès le premier instant ciblable et vérifier le viseur, sans retarder les tirs.
-- Captures locales dans dist/qaArdoises, bd11.png pour les onze tracés, bd21001.png et bd26101.png pour les factions, sortie.gif pour le seuil sans défenseur. Sur trois entrées, varier les roches des arches. Vérifier le raccord des pavés avec la cour avant intégration.
+- Le porteur accepte le principe du col et demande des ouvertures prises dans la montagne. Dessiner falaise.png à (0, −12) sur sol.png. Les cinq départs possibles suivent la même pente. Ajouter faille0.png, puis faille1.png et faille2.png selon le nombre de routes, à (−70, −80) du premier centre projeté de chaque voie, en taille native. Ne plus utiliser grotte.png. Assombrir la première dalle au raccord. Garder les accessoires au sol hors de la paroi.
+- Dans la copie de contrôle, le personnage commence à 46 % de luminosité et retrouve sa couleur sur 0,69 case. Barre visible dès le premier instant ciblable. Valeurs expérimentales, sans changement de combat.
+- Captures locales dans dist/qaArdoises, fl11.png pour les onze tracés, fl21001.png et fl26101.png pour les factions, seuil_col.gif pour la sortie sans défenseur. Vérifier le raccord des pavés avec la cour avant intégration.
 
 ## Contrôler à taille de jeu
 
