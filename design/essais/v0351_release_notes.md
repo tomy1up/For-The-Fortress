@@ -13,9 +13,9 @@ Animation de Claude Code sur les peintures de Codex. Accords du porteur : démar
 
 ## Contrôles
 
-- **Régression complète** : @REGRESSION@
+- **Régression complète** : 218 suites sur 218, 2 269 968 contrôles Godot, 22 tests Python.
 - **Marche** : 192 poses regardées, puis en combat dans les deux factions : quatre directions, virages et recouvrements, à ×1,5.
-- **Régression visuelle** : @VISUEL@
+- **Régression visuelle** : 273 écrans comparés aux références. 114 changent : les 96 vues des défenseurs, dont le loup est la cible, 6 effets et 12 vues d'attaquants ; tous ont été regardés en gros plan, seuls les loups y sont différents. Quatre nouvelles captures suivent le Loup dans ses quatre directions.
 - **Défauts volontaires** : sept sur sept détectés.
 - **Paquet** : @PAQUET@
 
