@@ -71,7 +71,7 @@ $sourcePaths += @('scripts\inspection_marks.gd')
 # Capacites des biomes, chronologie et survol croise dans la prevision de vague (v0.311, maquettes de Codex acceptees par le porteur le 5 decembre 2026).
 $sourcePaths += @('scripts\forecast_marks.gd')
 # Affixe et rappel en deux cadres et totaux de la mission sous le plateau (v0.312, maquettes de Codex acceptees par le porteur le 4 decembre 2026).
-$sourcePaths += @('scripts\mission_marks.gd')
+$sourcePaths += @('scripts\mission_marks.gd','scripts\road_tiles.gd','scripts\terrain_board.gd')
 # Fiche detaillee d'une offre de bonus : pictogrammes, lignes par defenseur, prix, PV et or de combat (v0.313, maquettes de Codex acceptees par le porteur le 5 decembre 2026).
 $sourcePaths += @('scripts\offer_sheet.gd')
 # Encarts de forteresse et d'economie du detail des offres : Interets, Reparations, Pacte de sang, Herse, Muraille vivante, Dernier souffle (v0.314, maquettes de Codex acceptees par le porteur le 5 decembre 2026).

@@ -2,6 +2,8 @@ extends SceneTree
 const Decor = preload("res://scripts/decor_art.gd")
 const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
+const RoadTiles = preload("res://scripts/road_tiles.gd")
+const Board = preload("res://scripts/terrain_board.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 var checks := 0
 var failures := 0
@@ -21,6 +23,10 @@ func run_checks() -> void:
 	verify_all_active()
 	verify_slate_props()
 	verify_ford_props()
+	verify_terrain_choice()
+	verify_terrains()
+	verify_road_tiles()
+	await verify_backdrop_texts()
 	await verify_rendering()
 	print("DECOR_ART_TESTS checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)
@@ -95,7 +101,7 @@ func verify_margins() -> void:
 
 func verify_rendering() -> void:
 	for faction in [0,1]:
-		for id in ["citadel_glacis","citadel_gates","volcano_threshold","ash_crater"]:
+		for id in ["valley_ford","ford_glade","citadel_glacis","citadel_gates","volcano_threshold","ash_crater"]:
 			var model := Model.new(true,Model.Maps.for_id(id))
 			model.select_faction(faction)
 			model.rng.seed = 7
@@ -252,3 +258,121 @@ func verify_ford_props() -> void:
 	for corner in [Vector2(5.86,0),Vector2(7.14,0),Vector2(7.14,10),Vector2(5.86,10)]: check(river.has_point(View.project(corner)),"La rivière dessinée couvre le lit de la rivière d'origine")
 	var bridge: Rect2 = Decor.ford_overlay("valley_ford","pont_du_gue").rect
 	for corner in [Vector2(5.8,6.55),Vector2(7.2,6.55),Vector2(7.2,7.45),Vector2(5.8,7.45)]: check(bridge.has_point(View.project(corner)),"Le pont dessiné couvre le tablier d'origine")
+
+## Choix du terrain peint : biome, carte et camp. Des images déjà présentes tiennent lieu de couches.
+func verify_terrain_choice() -> void:
+	const A := "gue/pin_du_gue.png"
+	const B := "gue/pin_du_bois.png"
+	var path := func(terrain: Dictionary, layer: String) -> String: return str(terrain[layer].resource_path).trim_prefix(Decor.ROOT) if terrain.has(layer) else ""
+	var colors := {"top_gain":[0.5,0.5,0.5],"top_offset":[51,0,0],"top_stone":[0,0,0],"wall_gain":[1,1,1],"wall_offset":[0,0,0]}
+	var whole := {"backdrop":A,"top":A,"wall":A,"cells":"gue/cases_gue.json","colors":colors}
+	Decor.clear_cache()
+	Decor.data()["terrains"] = {"ford":whole.merged({"wall":"gue/absente.png"},true),"slate":whole.merged({"cells":"gue/absente.json"},true),"marsh":whole,
+		"citadel":{"horde":whole,"alliance":whole.merged({"backdrop":B},true)}}
+	check(Decor.terrain("valley_ford","valley",0).is_empty() and Decor.terrain("slate_pass","mountain",0).is_empty(),"Peinture ou liste de cases absente : dessin calculé")
+	var shared: Dictionary = Decor.terrain("marsh_causeway","marsh",0)
+	check(not shared.is_empty() and shared.cells == Decor.terrain_cells("gue/cases_gue.json","common"),"Carte sans silhouette propre : silhouette commune")
+	check(not shared.is_empty() and shared.top_gain == Vector3(0.5,0.5,0.5) and is_equal_approx(shared.top_offset.x,0.2),"Teintes : gains tels quels, décalages sur 255")
+	check(path.call(Decor.terrain("citadel_gates","citadel",0),"backdrop") == A and path.call(Decor.terrain("citadel_gates","citadel",1),"backdrop") == B,"Citadelle : terrain du camp adverse")
+	check(Decor.terrain("volcano_threshold","volcanic",0).is_empty() and Decor.terrain("workshop_confluence","none",0).is_empty(),"Biome sans terrain peint : affichage actuel")
+	Decor.clear_cache()
+
+## Case du plateau peint sous un point de l'écran, à hauteur de route. Un point posé sur une arête appartient aux deux cases voisines.
+func on_ground(cells: Dictionary, screen: Vector2) -> bool:
+	var flat: Vector2 = (screen-View.ORIGIN)/View.AXIS
+	var place := Vector2(flat.x+flat.y,flat.y-flat.x)*0.5
+	for shift in [Vector2.ZERO,Vector2(-0.001,-0.001),Vector2(0.001,0.001),Vector2(-0.001,0.001),Vector2(0.001,-0.001)]:
+		if cells.get(Vector2i((place+shift).floor()),-1.0) == 0.0: return true
+	return false
+
+## Terrains livrés : un sol à hauteur de route sous tout ce que la carte pose dessus. À relancer pour chaque silhouette.
+func verify_terrains() -> void:
+	var declared: Dictionary = Decor.data().get("terrains",{})
+	check(declared.has("ford"),"Le Gué a son terrain peint")
+	var seen: Dictionary = {}
+	var shapes: Dictionary = {}
+	for number in range(1,201):
+		var definition: Dictionary = Model.Maps.for_id(str(Catalogue.definition(number).map_id))
+		var id: String = str(definition.id)
+		var biome: String = Decor.terrain_biome(id,str(definition.decoration))
+		check((biome == "ford") == (number <= 20) and (biome == "slate") == (number > 20 and number <= 40),"Mission %d : biome du terrain reconnu" % number)
+		if not declared.has(biome) or seen.has(id): continue
+		seen[id] = true
+		for faction in [0,1] if biome == "citadel" else [0]:
+			var terrain: Dictionary = Decor.terrain(id,str(definition.decoration),faction)
+			check(not terrain.is_empty() and terrain.has("sculpture") and terrain.has("yard"),"Terrain complet (%s)" % id)
+			if terrain.is_empty(): continue
+			var cells: Dictionary = terrain.cells
+			shapes[hash(cells)] = true
+			var carried := func(point: Vector2, message: String) -> void: check(on_ground(cells,point),"%s : %s sur le sol peint, %s" % [id,message,point])
+			for cell: Vector2i in RoadTiles.layout(View.routes_for(definition)).cells:
+				for corner in [Vector2(-26.9,0),Vector2(26.9,0),Vector2(0,-13.4),Vector2(0,13.4),Vector2.ZERO]: carried.call(View.project(Vector2(cell))+corner,"dalle du chemin")
+			for slot in definition.slots:
+				for offset in [Vector2.ZERO,Vector2(-26,0),Vector2(26,0),Vector2(0,-13),Vector2(0,13)]: carried.call(View.project(slot)+offset*0.98,"emplacement")
+			for tree in definition.trees: carried.call(View.project(tree),"arbre")
+			for item in View.scenery_for(definition): carried.call(View.project(item.point),"décor naturel")
+			for prop in Decor.props(id,str(definition.decoration),faction): carried.call(View.project(prop.point),"pièce de décor")
+			var anchor: Vector2 = View.project(definition.path_points[-1])
+			var center: Vector2 = View.fortress_center(anchor)
+			for corner in [anchor,center+Vector2(43,3),center+Vector2(0,23),center]: carried.call(corner,"cour de la forteresse")
+			if id == "valley_ford":
+				for along in range(41):
+					for across in [5.9,6.5,7.1]: carried.call(View.project(Vector2(across,0.1+9.8*along/40.0)),"rivière")
+			# Volumes : deux triangles par quart de case, et aucune paroi hors de la partie de l'écran que le jeu garde en image.
+			var meshes: Dictionary = Board.meshes_for(cells,terrain.get("niche_cells",[]))
+			var level: int = cells.values().count(0.0)
+			check(meshes.ground.surface_get_array_len(0) == level*4*6,"Sol complet (%s)" % id)
+			var box: AABB = meshes.base.get_aabb().merge(meshes.ground.get_aabb())
+			var limits := Rect2(Board.BAKED.position*Board.DETAIL,Board.BAKED.size*Board.DETAIL)
+			check(box.position.x >= limits.position.x and box.end.x <= limits.end.x and box.position.y >= limits.position.y,"Plateau contenu dans son image (%s)" % id)
+	check(seen.size() == 10 and shapes.size() == 10,"Dix cartes du Gué, dix silhouettes (%d, %d)" % [seen.size(),shapes.size()])
+
+## Concordance des dalles et des chemins dans tous les biomes (demande du porteur, 27 décembre 2026).
+func verify_road_tiles() -> void:
+	var seen: Dictionary = {}
+	for number in range(1,201):
+		var definition: Dictionary = Model.Maps.for_id(str(Catalogue.definition(number).map_id))
+		if seen.has(definition.id): continue
+		seen[definition.id] = true
+		var routes: Array = View.routes_for(definition)
+		var plan: Dictionary = RoadTiles.layout(routes)
+		var walked: Dictionary = {}
+		for route in routes:
+			for index in range(route.path_points.size()):
+				var point: Vector2 = route.path_points[index]
+				check(point == point.round(),"%s : sommet du chemin au centre d'une dalle, %s" % [definition.id,point])
+				if index == 0: continue
+				var before: Vector2 = route.path_points[index-1]
+				check(before.x == point.x or before.y == point.y,"%s : segment suivant une rangée de dalles" % definition.id)
+				var steps: int = int(before.distance_to(point)*4.0)
+				for step in range(steps+1): # un ennemi en marche reste toujours sur une dalle, au milieu de sa rangée
+					var place: Vector2 = before.lerp(point,float(step)/steps)
+					walked[Vector2i(place.round())] = true
+					check(plan.cells.has(Vector2i(place.round())),"%s : dalle sous la marche, %s" % [definition.id,place])
+		check(walked.size() == plan.cells.size(),"%s : aucune dalle hors du chemin" % definition.id)
+		var board := Rect2(Vector2.ZERO,Vector2(definition.size))
+		var road: Dictionary = RoadTiles.build(routes,View.project,RoadTiles.style(str(definition.decoration)).tones,board)
+		check(road.mesh.surface_get_array_len(0) == plan.cells.size()*6 and road.joints.size() == plan.links.size() and not road.edges.is_empty(),"%s : une dalle par pas, un joint par passage" % definition.id)
+	check(seen.size() == 181,"Toutes les cartes de la campagne (%d)" % seen.size())
+	# Petit chemin en équerre longé par un second couloir : le bord sépare les couloirs voisins, le joint relie les pas d'un même chemin.
+	var corner: Array = [{"path_points":[Vector2(0,0),Vector2(2,0),Vector2(2,1)]},{"path_points":[Vector2(0,1),Vector2(1,1)]}]
+	var shape: Dictionary = RoadTiles.build(corner,func(point: Vector2) -> Vector2: return point,RoadTiles.EARTH.tones)
+	check(shape.mesh.surface_get_array_len(0) == 6*6 and shape.joints.size() == 4*2,"Coude dédoublonné")
+	var has_edge := func(a: Vector2, b: Vector2) -> bool:
+		for index in range(0,shape.edges.size(),2):
+			if [shape.edges[index],shape.edges[index+1]] in [[a,b],[b,a]]: return true
+		return false
+	check(has_edge.call(Vector2(-0.5,0.5),Vector2(0.5,0.5)) and has_edge.call(Vector2(1.5,0.5),Vector2(1.5,1.5)),"Deux couloirs voisins gardent un bord entre eux")
+	check(not has_edge.call(Vector2(0.5,-0.5),Vector2(0.5,0.5)),"Pas de bord entre deux dalles du même chemin")
+	var clipped: Dictionary = RoadTiles.build(corner,func(point: Vector2) -> Vector2: return point,RoadTiles.EARTH.tones,Rect2(0,0,18,10))
+	var area: AABB = clipped.mesh.get_aabb()
+	check(area.position == Vector3.ZERO and clipped.edges.size() < shape.edges.size(),"Plateau plat : les dalles s'arrêtent au bord, sans trait à cet endroit")
+
+## Les textes posés à même le décor gardent un contour sombre : ils restent lisibles sur un fond clair.
+func verify_backdrop_texts() -> void:
+	var scene: Node = load("res://scripts/main.gd").new()
+	root.add_child(scene)
+	await process_frame
+	for text in [scene.map_caption,scene.affix_label,scene.faction_label,scene.loadout_label,scene.hint_label,scene.version_label,scene.enemy_prompt]:
+		check(text.get_theme_constant("outline_size") >= 4 and text.get_theme_color("font_outline_color").get_luminance() < 0.1,"Contour sombre sur « %s »" % text.text)
+	scene.free()

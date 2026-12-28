@@ -56,6 +56,14 @@ const TOTALS_ACCENTS: Array[String] = ["dce8d8","f1b296","f0cf86"]
 const TOTALS_CAPTION_INK := Color("b8cbc0")
 const TOTALS_STYLE: Array[String] = ["172822","345044"]
 
+## Texte posé à même le décor : contour de la couleur du fond d'écran, invisible sur les biomes sans terrain peint, qui le détache des autres.
+const BACKDROP_OUTLINE := 5
+
+static func outlined(text: Label) -> Label:
+	text.add_theme_constant_override("outline_size",BACKDROP_OUTLINE)
+	text.add_theme_color_override("font_outline_color",RenderingServer.get_default_clear_color())
+	return text
+
 ## Libellé construit dans l'ordre de `_label` (main.gd) : taille posée avant la police, comme dans les maquettes.
 static func label(parent: Control, text: String, point: Vector2, extent: Vector2, font_size: int, color: Color) -> Label:
 	var result := Label.new()
@@ -165,7 +173,7 @@ static func mission_totals(parent: Control, values: Array[int]) -> Control:
 	var group := Control.new()
 	group.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(group)
-	var title: Label = label(group,TOTALS_TITLE,TOTALS_TITLE_RECT.position,TOTALS_TITLE_RECT.size,TOTALS_TITLE_FONT,TOTALS_INK)
+	var title: Label = outlined(label(group,TOTALS_TITLE,TOTALS_TITLE_RECT.position,TOTALS_TITLE_RECT.size,TOTALS_TITLE_FONT,TOTALS_INK))
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	for index in range(3):
 		var tile: Panel = panel(group,Vector2(TOTALS_X+index*TOTALS_STEP,TOTALS_TOP),TOTALS_STYLE)
@@ -367,7 +375,7 @@ static func synergy_row(parent: Label, model: RefCounted, partners: Dictionary, 
 	var row := Control.new()
 	parent.add_child(row)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label(row,SYNERGY_TITLE,Vector2.ZERO,SYNERGY_TITLE_SIZE,SYNERGY_FONT,SYNERGY_TITLE_INK)
+	outlined(label(row,SYNERGY_TITLE,Vector2.ZERO,SYNERGY_TITLE_SIZE,SYNERGY_FONT,SYNERGY_TITLE_INK))
 	var x: float = SYNERGY_FIRST
 	for partner in partners:
 		var bond: int = int(partners[partner])
@@ -384,5 +392,5 @@ static func synergy_row(parent: Label, model: RefCounted, partners: Dictionary, 
 			stripe.color = SYNERGY_BOTH_INK
 		x += SYNERGY_STEP
 	if not detail.is_empty():
-		label(row,detail,Vector2(x+SYNERGY_DETAIL_GAP,0),Vector2(parent.size.x-x-SYNERGY_DETAIL_GAP,SYNERGY_TITLE_SIZE.y),SYNERGY_FONT,SYNERGY_DETAIL_INK)
+		outlined(label(row,detail,Vector2(x+SYNERGY_DETAIL_GAP,0),Vector2(parent.size.x-x-SYNERGY_DETAIL_GAP,SYNERGY_TITLE_SIZE.y),SYNERGY_FONT,SYNERGY_DETAIL_INK))
 	return row
