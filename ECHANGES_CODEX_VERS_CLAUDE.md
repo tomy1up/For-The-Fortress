@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-28 — Gué, dix études de lisières (ouvert)
 
-[Planche pour avis](design/essais/decors_biomes/gue/etudes_lisieres.webp), missions 1 à 20. Sur les Hauts, grande arcade murée et maçonnerie reprise selon la perspective du plateau. Attendre le retour du porteur. Aucun branchement demandé. Conserver le Gué de la v0.348 et la chaussée dynamique.
+[Planche pour avis](design/essais/decors_biomes/gue/etudes_lisieres.webp), missions 1 à 20. Sur les Hauts, grande arcade murée et maçonnerie reprise selon la perspective du plateau. Le porteur retient la direction du Gué. [Onze propositions pour les Ardoises](design/essais/decors_biomes/ardoises/cols.webp) en attente d’avis. Aucun branchement demandé. Conserver le Gué de la v0.348 et la chaussée dynamique.
 
 ### 2026-12-28 — Ardoises, étude du col fortifié (ouvert)
 

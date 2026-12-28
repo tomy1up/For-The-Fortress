@@ -106,7 +106,9 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 28 décembre 2026 — Codex
 
-Gué, dix études en attente d’avis. Galerie locale dist/qaGue/galerie.html et planche design/essais/decors_biomes/gue/etudes_lisieres.webp. Grande arcade des Hauts murée et remise en perspective. Cadrage uniforme des cartes 2 et 4 à 10 dans dist/qaGue/rigide.cjs. Sur les missions 5 et 6, vérifier le sol du premier emplacement proche des racines et du rocher avant intégration. Jeu inchangé.
+Ardoises, onze études en attente d’avis dans dist/qaArdoises/ardoises.html. Captures sur copie Godot, calage dans final2.cjs. Aucun branchement.
+
+Gué, direction artistique retenue. Galerie locale dist/qaGue/galerie.html et planche design/essais/decors_biomes/gue/etudes_lisieres.webp. Grande arcade des Hauts murée et remise en perspective. Cadrage uniforme des cartes 2 et 4 à 10 dans dist/qaGue/rigide.cjs. Sur les missions 5 et 6, vérifier le sol du premier emplacement proche des racines et du rocher avant intégration. Jeu inchangé.
 
 Avant tout prochain décor, lire [les abords des biomes](design/Visuels_Abords_des_biomes.md). Direction du porteur du 28 décembre, à expérimenter en jeu. Besoins techniques consignés dans la boîte de Claude.
 

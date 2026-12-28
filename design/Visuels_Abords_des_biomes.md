@@ -31,6 +31,12 @@ Sur les Hauts, le mur de soutènement ferme la grande arcade. Aligner les assise
 
 Galerie locale dans dist/qaGue/galerie.html. Essais de combat sur copie de la v0.347, missions 1 à 10 en alternant les factions. Les chemins visibles servent au calage. Conserver la chaussée dynamique en jeu et vérifier le raccord des premières dalles et la sortie des unités en mouvement avant adoption.
 
+## Ardoises — les onze cartes
+
+Le porteur retient le Gué comme référence de diversité. Garder les couleurs, les matières et les contours du biome. Varier les accès et réserver les obliques aux plans qui les justifient. Une lisière, un poste de guet ou une porte peuvent abriter une arrivée.
+
+[Onze études des Ardoises](essais/decors_biomes/ardoises/cols.webp), missions 21 à 40. Les missions 31 à 39 reprennent les neuf premières cartes. Les deux bastions ont leurs propres décors. Sur les Crêtes et les Lacets, abandonner la forêt jaune et les chalets. Conserver le schiste bleu, les sapins et les constructions robustes du Col. Galerie locale dist/qaArdoises/ardoises.html. Vérifier le cadrage du poste de guet et les raccords du relief autour des entrées triples avant intégration.
+
 ## Ardoises — étude du col fortifié
 
 Le porteur a refusé la paroi rectiligne et son assemblage de rochers répétés. [Étude de la mission 21](essais/decors_biomes/ardoises/col_m21.webp) en attente d’avis. Un sentier en lacet sort du défilé en hauteur, une cavité sous un surplomb enneigé abrite le passage bas. Composer la géographie et ses accès ensemble, en vérifiant la silhouette du relief avec les panneaux ouverts.
