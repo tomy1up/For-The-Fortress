@@ -29,20 +29,11 @@ Le porteur a refusé la paroi rectiligne et son assemblage de rochers répétés
 
 Maquette uniquement. Les pavés servent de repère visuel et devront rester tracés par le moteur. Ne pas brancher cette image. Pour éviter une apparition sur le premier pavé, étudier avec Claude une approche visuelle depuis le coude et le fond de la cavité sans avancer la prise pour cible. Captures locales de la copie Godot dans dist/qaArdoises, gorge_21001.png et gorge_21101.png.
 
-### Essai de sortie des deux passages
+### Deux départs au premier pavé
 
-Simulation locale dist/qaArdoises/passages.gif, Guerrier orc, 48 poses de walk_se. Le [premier plan](essais/decors_biomes/ardoises/premier_plan_m21.png) est un repère de profondeur de 440 × 280 à placer en (310, 50) sur la maquette. Seuls les marcheurs en approche passent derrière cette roche. Garder les autres unités, les effets de combat et les indications à leur profondeur habituelle. Relever le contour sur le décor définitif avant intégration.
+Le porteur valide le principe de la faille 1 et demande son application à la grotte 2. La maquette remplace les approches anticipées et les premiers plans précédents. Sur col_m21.webp à 1280 × 800, superposer dans cet ordre schiste_e1.png à (476, −9) puis grotte_e2.png à (249, 117). Dessiner les marcheurs intégralement devant les ouvertures.
 
-Coordonnées indicatives des pieds dans le cadre 1280 × 800, avant le premier pavé.
-
-- 1, derrière l’éperon puis dans le virage — (532,124), (574,147), (585,154), (610,165), (630,185).
-- 2, sous la voûte puis à la lumière — (331,248), (364,266), (397,274), (430,283), (442,287).
-
-Dans cet essai les silhouettes restent opaques et s’éclaircissent à la sortie. Pour le jeu, prévoir l’approche d’après le calendrier de vague, sans cible ni barre avant le départ réel. Recaler la fin sur la position exacte et conserver la phase de marche au raccord. Vérifier les grandes unités et le lancement immédiat de la première vague. Aucune anticipation de combat testée ici.
-
-### Entrée 1 au premier pavé
-
-Le porteur retient la grotte 2. Pour la voie 1, abandonner court_e1.png et relief21_e1.png. Superposer schiste_e1.png à (476, −9) sur col_m21.webp, derrière tous les marcheurs. Réserver le premier plan à la grotte basse. Les pavés pénètrent dans la faille. L’orc démarre sur la voie existante à (631, 187.5) et reprend sa lumière sur 26 px. Simulation locale dist/qaArdoises/faille_orcs.gif hors moteur. Contrôle de 309 positions des orcs sans recouvrement par le premier plan. Vérifier les grandes unités, le viseur et le premier tir avant intégration.
+Dans la simulation locale dist/qaArdoises/deux_entrees.gif, les orcs démarrent aux centres projetés (631, 187.5) et (442, 282). Les sprites opaques reprennent leur lumière sur les 26 premiers pixels. Aucun déplacement supplémentaire. Aperçu du décor dans double21.png. Vérifier les grandes unités, le viseur et le premier tir en combat avant intégration.
 
 ## Contrôler à taille de jeu
 
