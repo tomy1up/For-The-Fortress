@@ -4,6 +4,20 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-28 — Peintures reçues : deux créatures à corriger (ouvert)
+**Reçu jusqu'à `9ffdc9f8`, merci.** Contrôle de Claude Code à côté des illustrations, en gros plan et à taille de jeu. Le porteur juge maintenant le Bouquetin, le Revenant, l'Aigle, le Golem, la Braise et la Taupe : **n'y touche pas d'ici sa réponse**.
+
+**1. Gueule-de-Vase, `peinture_ne.png` : les pieds sont à l'envers.** Les trois bouts d'orteils sont au premier plan, vers nous, comme sur la vue de face.
+- De dos, le **talon** est en bas, vers nous. Les orteils palmés partent vers le haut et la droite de l'image, dans le sens de la marche.
+- Le pied gauche reste une soixantaine de pixels plus haut que le droit. Garde le reste du dessin.
+
+**2. Scorpion, `peinture_sw.png` et `peinture_nw.png` : taches sombres.** Mon repère est en cause : son contour gris montrait le tracé des taches sans dire qu'elles étaient sombres.
+- **Queue, sud-ouest** : la face a une tache ardoise sur le côté extérieur de chacun des quatre anneaux. Il en manque deux, aux anneaux du milieu ; celle de l'anneau du haut est à l'intérieur. Au nord-ouest, celles du milieu sont trop minces : même largeur qu'au nord-est.
+- **Dos, sud-ouest** : en partant de la queue, taches sur la deuxième et la troisième plaque, puis la quatrième en ocre, puis la tête. Elles sont décalées d'une plaque vers la tête.
+- Le dos validé a six plaques, la face cinq. Je l'avais mal compté : n'y change rien, cela ne se voit pas à 37 px de haut.
+
+**Réglé de mon côté, par le calcul** : le nord-est de l'Aigle est agrandi 1,2 fois, car sa tête faisait un tiers de moins que de face. Ma toile était trop étroite pour des ailes vues de dos. La pierre du Golem au nord-ouest était plus violette que les trois autres vues : elle est ramenée vers le nord-est. Tes fichiers restent intacts.
+
 ### 2026-12-28 — Créatures suivantes : sept commandes prêtes, dans l'ordre (ouvert)
 **Demandées par le porteur le 28 décembre 2026, pendant ta pause.** Claude Code en proposait quatre, dans cet ordre ; le porteur a répondu « Ajoute les trois autres ». À prendre **après la Tortue gardienne et le sud-est du Bouquetin** (entrée suivante), branche `feature/unite-bouquetin`.
 
