@@ -40,6 +40,10 @@ Coordonnées indicatives des pieds dans le cadre 1280 × 800, avant le premier p
 
 Dans cet essai les silhouettes restent opaques et s’éclaircissent à la sortie. Pour le jeu, prévoir l’approche d’après le calendrier de vague, sans cible ni barre avant le départ réel. Recaler la fin sur la position exacte et conserver la phase de marche au raccord. Vérifier les grandes unités et le lancement immédiat de la première vague. Aucune anticipation de combat testée ici.
 
+### Entrée 1 au premier pavé
+
+Le porteur retient la grotte 2. Pour l’entrée 1 uniquement, remplacer le long trajet d’approche présenté plus haut par un éperon au départ de la voie. Simulation locale dist/qaArdoises/seuil1.gif. Étude court_e1.png à (479,21) sur le col M21 et relief21_e1.png à (479,50) devant les marcheurs de la première voie. La marche démarre à (631,187.5) sur le trajet existant. Aucun parcours supplémentaire pour cette entrée. Vérifier en combat le tout premier tir, la barre et les grands gabarits car le départ peut être masqué par la roche. Essai hors moteur sans changement du ciblage.
+
 ## Contrôler à taille de jeu
 
 Comparer plusieurs missions en préparation et en combat, panneau supérieur droit ouvert puis fermé. Vérifier les ombres de contact, l’échelle et la [profondeur](Visuels_Profondeur_Plateau.md) avec une unité de 34 px devant et derrière les éléments hauts. Garder dégagés les entrées, la route, les emplacements et les alertes. Les abords ne doivent suggérer ni seconde route ni emplacement cliquable. Les règles de combat restent identiques.
