@@ -99,7 +99,7 @@ func verify_route_tilted_walkers() -> void:
 		var sheet: Dictionary = unit[1]
 		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up") and not unit[0] in View.ROUTE_TILTED_WALKERS,"%s : quatre vues réelles, sans inclinaison du moteur" % unit[2])
 		for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
-			check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0] and int(sheet.animations[item[0]].frames) == 48 and Library.texture_for(unit[0],sheet.animations[item[0]]) != null,"%s : 48 poses chargées, vue %s" % [unit[2],item[0]])
+			check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0] and sheet.animations[item[0]].file == item[0]+".png" and int(sheet.animations[item[0]].frames) == 48 and Library.texture_for(unit[0],sheet.animations[item[0]]) != null,"%s : 48 poses chargées, vue %s" % [unit[2],item[0]])
 	# Éclat de protection de la Tortue : ses deux bouts et son sommet restent sur la carapace, dans chaque pose des quatre vues.
 	var foot := Vector2(turtle.foot[0],turtle.foot[1])
 	var unit_scale: float = float(turtle.display_height)/float(turtle.animations.walk.frame_size[1])
