@@ -3,7 +3,7 @@ extends SceneTree
 ## Puissance d'un arbre : PV ennemis les plus élevés battus sur trois cartes, moyenne de deux armées, comme dans `design/Equilibrage_arbres_talents_v0168.md` : une seule unité
 ## améliorée par l'arbre, puis deux. Jusqu'à la v0.343, le test ne jouait que la première et ne voyait pas la faiblesse du chaman, dont le second exemplaire coûte 100 PO
 ## (`design/Arbres_Horde_campagne_v0343.md`).
-## Depuis la v0.352, la Horde joue aussi cinq missions tardives (une sur trente à partir de la 80 : carte, vagues, affixe et renforts de la mission) : trois cartes du début
+## Depuis la v0.353, la Horde joue aussi cinq missions tardives (une sur trente à partir de la 80 : carte, vagues, affixe et renforts de la mission) : trois cartes du début
 ## ne voyaient pas la domination de Démolition en fin de campagne (`design/Arbres_Horde_fin_campagne_v0347.md`). L'Alliance n'y est pas mesurée.
 const Model = preload("res://scripts/valley_model.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")

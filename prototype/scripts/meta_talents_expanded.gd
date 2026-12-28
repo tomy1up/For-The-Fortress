@@ -10,14 +10,14 @@ const THRESHOLDS: Array[int] = [0,5,10,15,20,25,30]
 const EXCLUSIONS: Array = [[3,4],[15,16,17],[18,19,20]]
 ## Rééquilibrage des arbres, réglages de prototype : facteurs appliqués aux dégâts, rebonds, malédictions et portée,
 ## indexés [faction][arbre] = [début, fin, sommet] ; « début » concerne les talents EARLY_LOCALS (lignes 0 à 2), « sommet » les
-## talents SUMMIT_LOCALS (lignes 5 et 6 de l'arbre joué, `meta_talents_linked.gd`), « fin » tous les autres. Jusqu'à la v0.351, deux facteurs seulement : le sommet suit la fin.
+## talents SUMMIT_LOCALS (lignes 5 et 6 de l'arbre joué, `meta_talents_linked.gd`), « fin » tous les autres. Jusqu'à la v0.352, deux facteurs seulement : le sommet suit la fin.
 ## Les PV de forteresse ne sont pas modifiés. Cinq jeux de règles pour rejouer chaque rapport avec les valeurs de sa
 ## version (voir Model.talent_rules et Replay.talent_rules_for) :
 ##  - RULES_HISTORICAL : valeurs d'origine, rapports antérieurs à la v0.168 ;
 ##  - RULES_V168 : arbres de l'Alliance et de la Horde équilibrés entre eux, rapports de la v0.168 ;
 ##  - RULES_V169 : talents de l'Alliance alignés sur ceux de la Horde, rapports de la v0.169 à la v0.343 ;
-##  - RULES_V344 : arbre du chaman renforcé, rapports de la v0.344 à la v0.351 (décision du porteur, 25 décembre 2026 ; `design/Arbres_Horde_campagne_v0343.md`) ;
-##  - RULES_CURRENT : valeurs en vigueur depuis la v0.352, sommet de Fureur de guerre × 1,5 et de Voie des maléfices × 2 (décision du porteur, 27 décembre 2026 : « Fureur et chaman » ; `design/Arbres_Horde_fin_campagne_v0347.md`).
+##  - RULES_V344 : arbre du chaman renforcé, rapports de la v0.344 à la v0.352 (décision du porteur, 25 décembre 2026 ; `design/Arbres_Horde_campagne_v0343.md`) ;
+##  - RULES_CURRENT : valeurs en vigueur depuis la v0.353, sommet de Fureur de guerre × 1,5 et de Voie des maléfices × 2 (décision du porteur, 27 décembre 2026 : « Fureur et chaman » ; `design/Arbres_Horde_fin_campagne_v0347.md`).
 const RULES_HISTORICAL: int = 0
 const RULES_V168: int = 1
 const RULES_V169: int = 2

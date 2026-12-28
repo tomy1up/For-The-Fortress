@@ -8,9 +8,9 @@ const Replay = preload("res://tests/report_replay.gd")
 const Profile = preload("res://scripts/meta_profile.gd")
 const Scout = preload("res://scripts/mission_scout.gd")
 const SAMPLE: Array = [[3,2,5,0.6],[5,4,2,1.5],[3,0,4,0.4]]
-## Horde après le renfort des talents du sommet, v0.352 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») :
+## Horde après le renfort des talents du sommet, v0.353 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») :
 ## mission -> [coefficient de PV Normal, coefficient héroïque, sangliers par vague (3, 5 et 7), éclaireurs elfes par vague (4, 6 et 8)]. Réglages de prototype, fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
-const HORDE_V352: Dictionary = {
+const HORDE_V353: Dictionary = {
 	4:[119,196,0,0],9:[119,192,0,2],12:[123,176,0,0],14:[111,194,0,0],17:[125,175,0,0],20:[111,187,0,3],21:[111,168,0,0],23:[100,170,0,0],24:[118,166,0,0],25:[104,173,0,0],26:[110,164,0,0],27:[118,160,0,0],
 	29:[103,170,0,0],31:[117,153,0,2],34:[122,155,2,0],35:[115,147,0,0],37:[118,153,0,2],39:[115,145,0,0],40:[104,155,0,0],42:[120,135,0,0],43:[101,154,0,1],45:[112,152,0,0],48:[112,147,0,0],49:[121,143,0,0],
 	51:[100,143,0,0],52:[111,134,0,0],53:[100,152,0,0],54:[106,138,0,0],57:[109,151,0,0],59:[103,157,0,0],61:[111,142,0,0],69:[102,139,0,1],70:[111,125,5,0],73:[114,120,0,0],74:[117,112,0,0],75:[110,115,0,0],
@@ -141,7 +141,7 @@ func verify_catalogue() -> void:
 	var v344: Dictionary = {56:11}
 	for number in v344: check(Catalogue.wave_reinforcements(number,1) == [[3,2,v344[number],0.6],[5,2,v344[number],0.6],[7,2,v344[number],0.6]],"Horde, mission %d : %d sprinters aux vagues 3, 5 et 7" % [number,v344[number]])
 	verify_easy_horde_missions()
-	verify_v352()
+	verify_v353()
 	for faction in [0,1]:
 		for number in [2,3]: check(Catalogue.wave_reinforcements(number,faction).is_empty(),"Faction %d, mission %d : la prise en main reste sans renfort" % [faction,number])
 		for number in Catalogue.WAVE_REINFORCEMENTS[faction]:
@@ -167,15 +167,15 @@ func verify_easy_horde_missions() -> void:
 		check(Catalogue.wave_reinforcements(number,0) != groups,"Mission %d : ces renforts ne concernent que la Horde" % number)
 		check(int(Catalogue.rebalance_percent(number,1)) == expected[number][1] and Catalogue.heroic_hp_coefficient(number,1) == expected[number][2],"Horde, mission %d : coefficients de PV Normal et Héroïque" % number)
 
-func verify_v352() -> void:
-	for number in HORDE_V352:
-		var row: Array = HORDE_V352[number];var groups: Array = []
+func verify_v353() -> void:
+	for number in HORDE_V353:
+		var row: Array = HORDE_V353[number];var groups: Array = []
 		if row[2] > 0:
 			for wave in [3,5,7]: groups.append([wave,2,row[2],0.6])
 		if row[3] > 0:
 			for wave in [4,6,8]: groups.append([wave,4,row[3],1.5])
-		check(Catalogue.wave_reinforcements(number,1) == groups,"Horde, mission %d : renforts de la v0.352" % number)
-		check(int(Catalogue.rebalance_percent(number,1)) == row[0] and Catalogue.heroic_hp_coefficient(number,1) == row[1],"Horde, mission %d : coefficients de PV de la v0.352" % number)
+		check(Catalogue.wave_reinforcements(number,1) == groups,"Horde, mission %d : renforts de la v0.353" % number)
+		check(int(Catalogue.rebalance_percent(number,1)) == row[0] and Catalogue.heroic_hp_coefficient(number,1) == row[1],"Horde, mission %d : coefficients de PV de la v0.353" % number)
 
 func verify_campaign_launch() -> void:
 	for faction in [0,1]:

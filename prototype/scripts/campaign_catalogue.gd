@@ -32,7 +32,7 @@ const HEROIC_HP_COEFFICIENTS := [
 ## v0.273 (décision du porteur, 29 novembre 2026 : « Horde Héroïque seule ») : 35 missions de la Horde baissées sur 30 tirages au lieu de trois, aucune hausse, Alliance inchangée. Fiche `design/Recalage_Horde_Heroique_v0273.md`.
 ## v0.344 : après le renfort de l'arbre du chaman, Horde 27, 34, 37, 92 et 191 relevées ; 56, 95 et 142 baissées, car elles reçoivent aussi les sprinters du Normal ;
 ## coefficients des missions dont le Normal monte recalculés pour garder les mêmes PV héroïques (sauf 109 et 161, au plancher).
-## v0.352 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») : 83 coefficients de la Horde changés, sur 30 tirages. Les uns gardent les mêmes PV héroïques quand le Normal monte ;
+## v0.353 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») : 83 coefficients de la Horde changés, sur 30 tirages. Les uns gardent les mêmes PV héroïques quand le Normal monte ;
 ## les autres ramènent vers 70 % les missions que les talents renforcés rendaient trop faciles, tant qu'un deuxième arbre reste jouable (21 restent au-dessus). Fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
 const HEROIC_MIN_COEFFICIENT := 105
 
@@ -215,7 +215,7 @@ const HORDE_FINALE_FACTOR := 0.85
 ## (Horde 22, 23, 25, 84 et 91 repassent à 100 ou plus). Mesures : `design/essais/equilibre_bonus/v255/`, fiche `design/Reference_avisee_v0255.md`.
 ## Arbre du chaman renforcé v0.344 (décision du porteur, 25 décembre 2026) : 19 coefficients de la Horde relevés de 1 à 7 points pour revenir vers 70 %, au plus petit palier
 ## qui laisse un deuxième arbre à 35 % ou plus et la victoire à l'armée de référence (36 et 37 gardent leur valeur, 62 s'arrête à 118). Mesures : `design/essais/equilibre_bonus/v344/`, fiche `design/Arbres_Horde_campagne_v0343.md`.
-## Fin de campagne v0.352 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») : les talents du sommet renforcés rendaient trop faciles les deux tiers des missions 64 à 200 de la Horde.
+## Fin de campagne v0.353 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») : les talents du sommet renforcés rendaient trop faciles les deux tiers des missions 64 à 200 de la Horde.
 ## Coefficients relevés sur 30 tirages pour ramener la meilleure armée vers 70 %, quand au moins deux arbres suivent ; sinon, renforts de vague ci-dessous. Fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
 const BELOW_CURVE_MISSIONS := {0:[23,41,46,60,63,65,66,68,69,75,84,90,93,96,97,113,118,127,143,147,148,170,180,191],1:[60,66,68]}
 const REBALANCE_PERCENT := [
@@ -233,8 +233,8 @@ const REBALANCE_PERCENT := [
 ## Horde 8, 9, 10, 16, 19, 30, 36, 37, 62, 72, 85, 91, 92, 151, 155 et 192 (demande du porteur, 26 décembre 2026 : « corrige les missions trop faciles de la Horde ») :
 ## sprinters, maraudeurs ou les deux ; les missions 16, 19, 37 et 91 baissent un peu de PV pour que l'armée de référence gagne encore. Fiche `design/Missions_faciles_Horde.md`.
 ## Horde 5, 6, 20, 31, 64, 79, 117, 136, 158, 172, 176 et 194 : même méthode, même fiche (porteur, 27 décembre 2026 : « Oui, corrige-les »). Les missions 1 à 3 restent faciles pour la prise en main.
-## v0.352 (décision du porteur, 27 décembre 2026) : 48 missions de la Horde, de la 69 à la 199, reçoivent ou augmentent des renforts après le renfort des talents de la Fureur et du chaman.
-## Réglages de prototype à confirmer ; quantités par vague dans `design/essais/equilibre_bonus/v352/reglages.py`, fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
+## v0.353 (décision du porteur, 27 décembre 2026) : 48 missions de la Horde, de la 69 à la 199, reçoivent ou augmentent des renforts après le renfort des talents de la Fureur et du chaman.
+## Réglages de prototype à confirmer ; quantités par vague dans `design/essais/equilibre_bonus/v353/reglages.py`, fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
 ## Fiches : `design/Missions_renforts_v0252.md`, `design/Missions_renforts_v0256.md`.
 const WAVE_REINFORCEMENTS := [
 	{13:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],16:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],23:[[3,2,8,0.6],[5,2,8,0.6],[7,2,8,0.6]],33:[[3,2,1,0.6],[5,2,1,0.6],[7,2,1,0.6]],39:[[3,2,4,0.6],[5,2,4,0.6],[7,2,4,0.6]],40:[[7,6,1,3.0],[9,6,1,3.0]],72:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],79:[[3,2,7,0.6],[5,2,7,0.6],[7,2,7,0.6]],105:[[3,2,3,0.6],[5,2,3,0.6],[7,2,3,0.6]],132:[[3,2,6,0.6],[5,2,6,0.6],[7,2,6,0.6]],173:[[3,2,5,0.6],[5,2,5,0.6],[7,2,5,0.6]],178:[[3,2,3,0.6],[5,2,3,0.6],[7,2,3,0.6]],180:[[3,2,8,0.6],[5,2,8,0.6],[7,2,8,0.6]]},

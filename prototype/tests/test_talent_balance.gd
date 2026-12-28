@@ -53,7 +53,7 @@ func verify_scale() -> void:
 				check(latest[component] > current[component]+0.1 if stronger else is_equal_approx(latest[component],current[component]),"v0.344 : seul le chaman gagne en dégâts directs, en malédictions et en portée (unité %d, %s)" % [type,component])
 		check(Linked.extra_hp(faction,ranks) == Linked.extra_hp(faction,ranks),"PV de forteresse stables")
 
-## v0.352 : seuls les quatre talents des lignes 5 et 6 changent, × 1,5 pour Fureur de guerre et × 2 pour Voie des maléfices (décision du porteur, 27 décembre 2026).
+## v0.353 : seuls les quatre talents des lignes 5 et 6 changent, × 1,5 pour Fureur de guerre et × 2 pour Voie des maléfices (décision du porteur, 27 décembre 2026).
 func verify_summit() -> void:
 	check(range(Expanded.NODES_PER_TREE).filter(func(local):return Linked.ROWS[local] >= 5) == Expanded.SUMMIT_LOCALS,"Le sommet est formé des talents des lignes 5 et 6")
 	var gains: Dictionary = {[1,0]:1.5,[1,1]:2.0}
@@ -61,14 +61,14 @@ func verify_summit() -> void:
 		for tree in range(3):
 			for local in range(Expanded.NODES_PER_TREE):
 				var ratio: float = Expanded.tree_scale(faction,tree,local)/Expanded.tree_scale(faction,tree,local,Expanded.RULES_V344)
-				check(is_equal_approx(ratio,gains.get([faction,tree],1.0) if local in Expanded.SUMMIT_LOCALS else 1.0),"Faction %d, arbre %d, talent %d : multiplié par %.2f depuis la v0.351" % [faction,tree,local,ratio])
+				check(is_equal_approx(ratio,gains.get([faction,tree],1.0) if local in Expanded.SUMMIT_LOCALS else 1.0),"Faction %d, arbre %d, talent %d : multiplié par %.2f depuis la v0.352" % [faction,tree,local,ratio])
 
 func verify_legacy_rules() -> void:
 	for version in ["0.167","0.166","0.100","0.99.1","0.99","0.1"]: check(Replay.talent_rules_for(version) == Expanded.RULES_HISTORICAL,"La version %s garde les valeurs historiques des arbres" % version)
 	check(Replay.talent_rules_for("0.168") == Expanded.RULES_V168,"La version 0.168 garde ses valeurs équilibrées")
 	for version in ["0.169","0.200","0.343"]: check(Replay.talent_rules_for(version) == Expanded.RULES_V169,"La version %s garde ses valeurs, arbre du chaman compris" % version)
-	for version in ["0.344","0.347","0.351"]: check(Replay.talent_rules_for(version) == Expanded.RULES_V344,"La version %s garde ses valeurs, sommets compris" % version)
-	for version in ["0.352","0.400","1.0","1.0.0","","abc","0","0.x"]: check(Replay.talent_rules_for(version) == Expanded.RULES_CURRENT,"La version « %s » utilise les valeurs en vigueur" % version)
+	for version in ["0.344","0.347","0.351","0.352"]: check(Replay.talent_rules_for(version) == Expanded.RULES_V344,"La version %s garde ses valeurs, sommets compris" % version)
+	for version in ["0.353","0.400","1.0","1.0.0","","abc","0","0.x"]: check(Replay.talent_rules_for(version) == Expanded.RULES_CURRENT,"La version « %s » utilise les valeurs en vigueur" % version)
 	var ranks: Array = Parity.allocate(0,2,51)
 	var stats: Dictionary = {}
 	for rules in [Expanded.RULES_HISTORICAL,Expanded.RULES_V168,Expanded.RULES_V169,Expanded.RULES_V344,Expanded.RULES_CURRENT]:
@@ -81,9 +81,9 @@ func verify_legacy_rules() -> void:
 	check(stats[Expanded.RULES_CURRENT].damage < stats[Expanded.RULES_V168].damage and stats[Expanded.RULES_CURRENT].range < stats[Expanded.RULES_V168].range,"La v0.169 aligne les talents de l'Alliance sur ceux de la Horde (valeurs plus basses qu'en v0.168)")
 	check(stats[Expanded.RULES_CURRENT].max_hp == stats[Expanded.RULES_HISTORICAL].max_hp,"Les jeux de règles donnent la même forteresse de départ")
 
-## Un rapport joué avec les anciennes valeurs se rejoue à l'identique avec le numéro de sa version ; avec les valeurs en vigueur, il serait refusé. Deux cas : chaman d'avant la v0.344, sommets d'avant la v0.352.
+## Un rapport joué avec les anciennes valeurs se rejoue à l'identique avec le numéro de sa version ; avec les valeurs en vigueur, il serait refusé. Deux cas : chaman d'avant la v0.344, sommets d'avant la v0.353.
 func verify_old_report() -> void:
-	for case in [[Expanded.RULES_V169,1,5,"0.343"],[Expanded.RULES_V344,1,5,"0.351"],[Expanded.RULES_V344,0,3,"0.351"]]:
+	for case in [[Expanded.RULES_V169,1,5,"0.343"],[Expanded.RULES_V344,1,5,"0.352"],[Expanded.RULES_V344,0,3,"0.352"]]:
 		var m := Model.new(true)
 		m.talent_rules = case[0];m.meta_ranks = Parity.allocate(1,case[1],51);m.select_faction(1);m.rng.seed = 7;m.enemy_hp_percent = 150
 		m.buy(3,case[2]);m.buy(4,3 if case[2] == 5 else 5)
@@ -98,6 +98,6 @@ func verify_old_report() -> void:
 		data.game_version = case[3]
 		var old: Dictionary = Replay.verify(data)
 		check(old.ok,"Un rapport de la v%s joué avec l'arbre %d se rejoue à l'identique : %s" % [case[3],case[1],str(old)])
-		data.game_version = "0.352"
+		data.game_version = "0.353"
 		var changed: Dictionary = Replay.verify(data)
 		check(not changed.ok and not str(changed.get("error","")).contains("partie terminée"),"Témoin : les valeurs en vigueur ne donnent pas la même partie (v%s, arbre %d) : %s" % [case[3],case[1],str(changed)])

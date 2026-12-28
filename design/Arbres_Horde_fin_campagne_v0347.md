@@ -1,8 +1,8 @@
-# Les trois arbres de la Horde en fin de campagne — étude v0.347, réglage v0.352
+# Les trois arbres de la Horde en fin de campagne — étude v0.347, réglage v0.353
 
-**Statut.** Étude demandée par le porteur le 27 décembre 2026 (« Oui, étudie-le »). Il a choisi le même jour « Fureur et chaman ». **Réglage appliqué sur la branche `feature/arbres-horde-fin`, prévu en v0.352, non publié.** Valeurs des talents, PV et renforts : réglages de prototype à confirmer en partie réelle. Parties simulées, pas un avis de jeu.
+**Statut.** Étude demandée par le porteur le 27 décembre 2026 (« Oui, étudie-le »). Il a choisi le même jour « Fureur et chaman ». **Réglage appliqué sur la branche `feature/arbres-horde-fin`, prévu en v0.353, non publié.** Valeurs des talents, PV et renforts : réglages de prototype à confirmer en partie réelle. Parties simulées, pas un avis de jeu.
 
-## Résultat en v0.352
+## Résultat en v0.353
 
 Les quatre talents du sommet (lignes 5 et 6) sont renforcés : Fureur × 1,5, chaman × 2. Démolition et Alliance ne changent pas. Les missions de la Horde sont ensuite recalibrées.
 
@@ -38,7 +38,7 @@ Sur les 43 missions dont les PV ennemis changent, la meilleure armée passe de 7
 
 La v0.349 n'a été mesurée en Héroïque que sur 50 missions et 10 tirages. Ces tirages sont plus cléments que les 30 : les pourcentages ci-dessous ne se comparent qu'entre eux.
 
-| | v0.349 | v0.352 |
+| | v0.349 | v0.353 |
 | --- | --- | --- |
 | Meilleure armée | 60 % | 67 % |
 | Chaman / Fureur / Démolition | 24 / 38 / 55 % | 41 / 53 / 51 % |
@@ -49,8 +49,8 @@ La v0.349 n'a été mesurée en Héroïque que sur 50 missions et 10 tirages. Ce
 
 ## Ce qui change
 
-- **Talents** : `TREE_SCALE` prend un troisième facteur, celui du sommet. Les rapports de la v0.344 à la v0.351 se rejouent avec `RULES_V344`. Valeurs affichées plus bas.
-- **Normal** : 96 missions, de la 69 à la 199. PV relevés dans 57 et baissés dans une (la 149), sangliers ou éclaireurs elfes ajoutés dans 48 ; dix missions ont les deux. L'armée de référence gagne partout ; sa plus petite marge est de 3 PV, à la mission 91. Détail : `design/essais/equilibre_bonus/v352/table_normal.md`.
+- **Talents** : `TREE_SCALE` prend un troisième facteur, celui du sommet. Les rapports de la v0.344 à la v0.352 se rejouent avec `RULES_V344`. Valeurs affichées plus bas.
+- **Normal** : 96 missions, de la 69 à la 199. PV relevés dans 57 et baissés dans une (la 149), sangliers ou éclaireurs elfes ajoutés dans 48 ; dix missions ont les deux. L'armée de référence gagne partout ; sa plus petite marge est de 3 PV, à la mission 91. Détail : `design/essais/equilibre_bonus/v353/table_normal.md`.
 - **Héroïque** : 83 coefficients. Quarante baissent seulement pour garder les mêmes PV ennemis quand ceux du Normal montent. Quarante missions sont durcies, trois adoucies (84, 97 et 112). Détail : `table_heroique.md`, même dossier.
 - **Vagues denses de sangliers** : 25 ajoutés à la mission 92 (33 à la vague 3), 17 aux missions 95, 101 et 142, 16 à la 149. À juger en jouant.
 - **Test de parité** : la Horde joue aussi les missions 80, 110, 140, 170 et 200. Écart entre les arbres : 1,115 pour une limite inchangée de 1,15.
@@ -67,14 +67,14 @@ Deux missions restent sous 40 % : la 183 (34 %) et la 94 (39,9 %). Leur coeffici
 
 Six défenseurs, 14 missions, 10 tirages, Normal :
 
-| | v0.349 | v0.352 |
+| | v0.349 | v0.353 |
 | --- | --- | --- |
 | Meilleure armée | 69 % | 71 % |
 | Chaman / Fureur / Démolition | 20 / 39 / 65 % | 32 / 60 / 58 % |
 
 Armées avec une unité de boutique, 9 missions, 12 tirages, Normal :
 
-| Armée | v0.349 | v0.352 |
+| Armée | v0.349 | v0.353 |
 | --- | --- | --- |
 | Fureur, unités de base | 28 % | 56 % |
 | avec Hache en chaîne | 70 % | 85 % |
@@ -94,7 +94,7 @@ Sur les cartes du test de parité, la moyenne des trois arbres de la Horde dépa
 ## Contrôles
 
 - Le jeu rejoue à l'identique les parties mesurées : 96 missions en Normal, 200 en Héroïque.
-- Régression 218 suites sur 218, 2 275 774 contrôles, 22 tests Python ; défauts volontaires 18 sur 18, quatre témoins verts (`C:/Projet/.tools/copieprof/mutation352_horde.py`).
+- Régression 218 suites sur 218, 2 275 774 contrôles, 22 tests Python ; défauts volontaires 18 sur 18, quatre témoins verts (`C:/Projet/.tools/copieprof/mutation353_horde.py`).
 - Captures : 273 comparées, cinq changées comme prévu (PV du boss aux missions 87, 165 et 195, nombre d'ennemis à la 105), références renouvelées
 
 ## Limites
@@ -104,7 +104,7 @@ Sur les cartes du test de parité, la moyenne des trois arbres de la Horde dépa
 - Trois arbres de l'Alliance non mesurés en fin de campagne.
 - La cible de 40 à 70 % n'est pas décidée pour six défenseurs.
 
-Données et scripts : `design/essais/equilibre_bonus/v352/`. `reglages.py` contient les valeurs retenues, `applique.py` les écrit dans le catalogue, `bilan_normal.py` et `bilan_hero.py` refont les tableaux, `controle_autres.py` ceux des six défenseurs et de la boutique. Seules les mesures des réglages retenus sont gardées pour l'Héroïque.
+Données et scripts : `design/essais/equilibre_bonus/v353/`. `reglages.py` contient les valeurs retenues, `applique.py` les écrit dans le catalogue, `bilan_normal.py` et `bilan_hero.py` refont les tableaux, `controle_autres.py` ceux des six défenseurs et de la boutique. Seules les mesures des réglages retenus sont gardées pour l'Héroïque.
 
 ---
 

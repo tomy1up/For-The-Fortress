@@ -1,4 +1,4 @@
-"""Écrit dans `campaign_catalogue.gd` les réglages retenus pour la Horde après le renfort des talents (v0.352) : coefficients de PV et renforts de vague en Normal, coefficients en Héroïque. Relancer ne change rien."""
+"""Écrit dans `campaign_catalogue.gd` les réglages retenus pour la Horde après le renfort des talents (v0.353) : coefficients de PV et renforts de vague en Normal, coefficients en Héroïque. Relancer ne change rien."""
 import pathlib, re, sys
 from reglages import NORMAL, HERO
 P = pathlib.Path(__file__).resolve().parents[4] / "prototype/scripts/campaign_catalogue.gd"
