@@ -4,6 +4,7 @@ const Model = preload("res://scripts/valley_model.gd")
 const View = preload("res://scripts/valley_view.gd")
 const Catalogue = preload("res://scripts/campaign_catalogue.gd")
 const Library = preload("res://scripts/animation_library.gd")
+const WOLF_ID := "enemy.neutral.wolf"
 var checks := 0
 var failures := 0
 func check(ok: bool, message: String) -> void:
@@ -11,50 +12,25 @@ func check(ok: bool, message: String) -> void:
 	if not ok: failures += 1;push_error(message)
 func _initialize() -> void: call_deferred("run_checks")
 func run_checks() -> void:
-	var image: Image = Walk.TEXTURE.get_image()
-	check(image.detect_alpha() != Image.ALPHA_NONE,"Peau avec transparence réelle")
-	check(Walk.DATA.frames.size()==129 and Walk.DATA.tangents.size()==129,"Courbes continues validées pour le prototype")
-	check(not Walk.supports("enemy.neutral.boar") and not Walk.supports("enemy.horde.warrior"),"Aucune animation attribuée aux autres identités")
-	check(Walk.sample_vertices(0)==Walk.sample_vertices(1),"Fermeture exacte de la boucle")
-	check(Walk.phase_for(-2,-5)==0,"Distance et identifiant négatifs bornés")
-	check(Walk.phase_for(0,0)!=Walk.phase_for(0,1),"Meute désynchronisée")
-	check(is_equal_approx(Walk.phase_for(7,2,0.7),Walk.phase_for(7+Walk.DATA.stride_pixels*0.7,2,0.7)),"Cadence liée à la distance et à la taille affichée")
-	for direction in [Vector2(0.8944272,0.4472136),Vector2(-0.8944272,0.4472136),Vector2(0.8944272,-0.4472136),Vector2(-0.8944272,-0.4472136)]:
-		var ground:=Walk.ground_basis(direction)
-		var facing: float=-1.0 if direction.x<0 else 1.0
+	# Distance parcourue à l'écran et sens du regard, tronçon par tronçon.
+	var corner: Array[Vector2] = [Vector2(0,0),Vector2(4,0),Vector2(4,3),Vector2(1,3)]
+	var step: float = View.AXIS.length()
+	for item in [[0.0,0.0,Vector2(1,1)],[2.0,2.0,Vector2(1,1)],[4.0,4.0,Vector2(-1,1)],[5.5,5.5,Vector2(-1,1)],[8.0,8.0,Vector2(-1,-1)],[10.0,10.0,Vector2(-1,-1)],[-3.0,0.0,Vector2(1,1)],[99.0,10.0,Vector2(-1,-1)]]:
+		var at: Dictionary = Walk.path_motion(item[0],corner,View.AXIS)
+		check(is_equal_approx(at.travel,item[1]*step),"Distance à l'écran continue, bornée au départ et à l'arrivée : %s" % item[0])
+		check(at.direction.is_equal_approx((item[2]*View.AXIS).normalized()),"Direction du tronçon en cours : %s" % item[0])
+	# Marche peinte dans les quatre directions, adoptée par le porteur le 28 décembre 2026.
+	var sheet: Dictionary = Library.spec_for(WOLF_ID)
+	check(Library.is_four_view(sheet) and not WOLF_ID in View.ROUTE_TILTED_WALKERS,"Le loup marche avec ses quatre vues peintes, sans inclinaison du moteur")
+	for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
+		check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0],"Loup : vue %s dans sa direction" % item[0])
+		var walk: Dictionary = sheet.animations[item[0]]
+		check(int(walk.frames) == 48 and Library.texture_for(WOLF_ID,walk) != null,"Loup : 48 poses chargées, vue %s" % item[0])
+	for direction in [Vector2(2,1),Vector2(-2,1),Vector2(2,-1),Vector2(-2,-1)]:
+		var way: Vector2 = direction.normalized()
 		var wolf := Model.make_enemy(0, 0, 0.0, 0)
-		var recoil := View.enemy_body_transform(wolf, facing, {"offset": Vector2(-3.5, 0.0)}, 0.0, false, direction)
-		check(recoil.origin.is_equal_approx(direction*(-3.5*View._enemy_scale(wolf))), "Le recul du loup suit le trajet dans les quatre directions")
-		for phase in [0.0,0.17,0.43,0.79]:
-			var flat:=Walk.sample_vertices(phase)
-			var oriented:=Walk.sample_vertices(phase,direction)
-			var length_error:=0.0;var dot_error:=0.0
-			for triangle in range(0,Walk.DATA.indices.size(),3):
-				var a: int=Walk.DATA.indices[triangle];var b: int=Walk.DATA.indices[triangle+1];var c: int=Walk.DATA.indices[triangle+2]
-				var ab: Vector2=flat[b]-flat[a];var ac: Vector2=flat[c]-flat[a]
-				var rotated_ab: Vector2=oriented[b]-oriented[a];var rotated_ac: Vector2=oriented[c]-oriented[a]
-				length_error=maxf(length_error,absf(ab.length()-rotated_ab.length()))
-				dot_error=maxf(dot_error,absf(ab.dot(ac)-rotated_ab.dot(rotated_ac)))
-			check(length_error<0.00002,"Orientation sans étirement des arêtes de la silhouette")
-			check(dot_error<0.0002,"Orientation sans cisaillement ni changement d’angle")
-		for group in range(4):
-			var index: int=Walk.DATA.feet.find(group)
-			check(index>=0,"Coussinet représentatif de chaque patte")
-			var start: float=[62.0,52.0,34.0,20.0][group]/64.0
-			var duty: float=[37.0,39.0,34.0,39.0][group]/64.0
-			var first: float=start+duty*0.3;var last: float=start+duty*0.7
-			var a: Vector2=Walk.sample_vertices(first,ground)[index]*Vector2(facing*0.7,0.7)+direction*Walk.DATA.stride_pixels*0.7*first
-			var b: Vector2=Walk.sample_vertices(last,ground)[index]*Vector2(facing*0.7,0.7)+direction*Walk.DATA.stride_pixels*0.7*last
-			check(a.distance_to(b)<0.003,"Appui fixe dans le plan isométrique, dans les deux sens")
-	var renderer:=Walk.new()
-	var first_mesh: ArrayMesh=renderer.mesh_for(1,0.2)
-	check(renderer.mesh_for(1,0.2)==first_mesh,"La pause réutilise la pose sans l’animer")
-	check(renderer.mesh_for(2,0.4)!=first_mesh,"Maillages indépendants dans la meute")
-	renderer.begin_frame();renderer.mesh_for(2,0.5);renderer.end_frame()
-	check(renderer.meshes.size()==1 and renderer.meshes.has(2),"Libération des maillages des ennemis disparus")
-	# Marche peinte dans les quatre directions : elle remplace le maillage, et le survol couvre toutes ses poses.
-	var sheet: Dictionary = Library.spec_for(Walk.WOLF_ID)
-	check(not View.mesh_walker(Walk.WOLF_ID) and Library.is_four_view(sheet),"Le loup marche avec ses quatre vues peintes")
+		var recoil := View.enemy_body_transform(wolf, View.route_facing(way), {"offset": Vector2(-3.5, 0.0)}, 0.0, false, way)
+		check(recoil.origin.is_equal_approx(way*(-3.5*View._enemy_scale(wolf))), "Le recul du loup suit le trajet dans les quatre directions")
 	var body: Rect2 = Library.body_destination(sheet,sheet.animations.walk)
 	for faction in [0,1]:
 		for number in range(1,21):
