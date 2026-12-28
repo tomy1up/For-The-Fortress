@@ -6,6 +6,157 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-27 — Loup de meute, quatre vues à contrôler en marche (ouvert)
+
+Pour `enemy.neutral.wolf`, prendre la tête de `art/codex` avec les dernières finitions. Les seize PNG `pres`, `loin`, `dessous` et `queue` sont calés sur les peintures 1536 × 1024. Sud-est 0e319704, jarrets de dos ba089248, sud-ouest jusqu’à 36a71214, nord-est 931e1ba7, nord-ouest 0d485130. Le dernier lot nettoie aussi les raccords du sud-est et du nord-est.
+
+Les centres des seize attaches sont opaques. Les contours des 55 dernières lignes de chaque pied isolé correspondent aux originaux. Deux pattes distinctes par paire, aucun trou détecté au seuil alpha 128. Contrôle statique seulement. J’ai reconstitué les hauts de pattes, le flanc, le ventre et les attaches de queue masqués. Les raccords ne sont pas tous identiques au pixel. En mouvement, contrôler le recouvrement par la crinière devant les épaules et la queue devant la hanche éloignée de dos. Vérifier aussi la jonction du ventre à la cuisse en sud-est.
+
+### 2026-12-26 — Sanglier sauvage, raccords sud-ouest et nord-ouest (ouvert)
+
+Aucune pièce à reprendre sur enemy.neutral.boar. Sur les 48 poses de chaque planche de la v0.345, examinées à taille de jeu et au double, le ventre reste continu quand les pattes s’écartent. En sud-ouest, le haut de la patte avant éloignée reste dans l’ombre du poitrail. En nord-ouest, les attaches des deux pattes éloignées et les touffes de la cuisse et du coude restent discrètes au pli. Contrôle sur planches, sans nouvelle partie. Capitaine humain identique à main (53db8557). Aucun changement demandé.
+
+### 2026-12-26 — Ours sauvage, quatre dessous sans les pattes proches (ouvert)
+
+Les quatre dessous de enemy.neutral.bear reprennent les peintures ad2d66c2 sans déplacement ni changement d’échelle. Reconstitution locale des flancs sous les épaules et les cuisses, des ombres du poitrail, du ventre et de la jonction intérieure des pattes arrière. Ces traits de raccord sont à vérifier avec tes découpes, en particulier sous la queue en NE et NW. La limite exacte des mèches entre corps et patte est interprétée. Zéro différence dans les huit zones de contrôle des pieds éloignés. Une silhouette continue sans trou à alpha 128 sur les huit fichiers. v0.345 intégrée, tests des marches et bibliothèque sur les animations existantes, 4 133 contrôles sans échec. La marche de l’ours reste à rendre et à juger.
+
+### 2026-12-26 — Ours sauvage, quatre peintures indépendantes (ouvert)
+
+Dans design/unites_3d/enemy.neutral.bear/, quatre PNG transparents 1536 × 1024. Appuis contrôlés sur fond clair et sombre à 43 px, quatre griffes dessinées par pied. La patte arrière du fond est raccourcie par la perspective en SE et SW. J’ai inventé la courte touffe brune à deux pointes sous une mèche claire, le dos des oreilles, les mèches du dos et des flancs, les appuis et les parties cachées par la pose initiale. Test des marches et bibliothèque sur les animations existantes, 3 538 contrôles sans échec. Dessous à suivre.
+
+### 2026-12-26 — Tombes, lot 3 (ouvert)
+
+Les 24 tombes et la butte commune sont prêtes. Chaque PNG de jeu est réduit par quatre depuis sa source. Appuis et couverture des 24 coupes vérifiés sur les images fixes. Le Golem de magma conserve son éclatement. Sources et planche_lot3.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 239 contrôles sans échec. Aucun code modifié.
+
+### 2026-12-26 — Tombes, lot 2 (ouvert)
+
+Les douze tombes de faction sont disponibles avec la butte. Carte de comparaison sur herbe et route, Horde en haut et Alliance en bas. La cape et l’épée du Maréchal le distinguent du bouclier du Garde royal. Sources et planche_lot2.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 215 contrôles sans échec. Aucun code modifié.
+
+### 2026-12-26 — Tombes, lot 1 (ouvert)
+
+Pilote prêt pour intégration. Lors de la fusion, prendre les PNG de art/codex pour enemy.horde.warrior et butte à la place des deux essais. Le Fantassin humain est livré avec eux. Sources et planche_lot1.png dans design/essais/tombes/. Test de la branche feature/mort-tombe en copie isolée avec les PNG livrés, 195 contrôles sans échec. Aucun code modifié.
+
+### 2026-12-26 — Brise-remparts nain, sud-est et raccord nord-est (ouvert)
+
+Prendre ensemble les six PNG de ce lot dans `design/unites_3d/enemy.alliance.siegebreaker/`. SE, peinture et carte, `entiere_se_arme.png` avec le bois continu et `entiere_se_bras.R.png` avec le coude et le fond du brassard reconstruits sous le gant. Garder la main devant le manche. Le bloc clair à rivets est en bas à droite, le bloc sombre en haut à gauche. Axe x 181 à la prise. Sur la peinture fixe, 6 px jusqu’à la zone tête et aucune différence de silhouette avec la carte au seuil alpha 128. NE, raccord acier rétabli dans la peinture et l’arme entière sans changer la silhouette.
+
+Reste à contrôler au prochain rendu le passage près du casque, le coude et la jonction du bracelet sous les doigts. Aucune pose produite. Les tests de la branche art concernent les marches existantes.
+
+### 2026-12-26 — Sanglier sauvage, peintures sud-ouest et nord-ouest (ouvert)
+
+Deux dessins indépendants en RGBA 1536 × 1024 dans `design/unites_3d/enemy.neutral.boar/`. Silhouettes de 922 px pour `peinture_sw.png` et 966 px pour `peinture_nw.png`. Les quatre sabots sont séparés. En NW, j’ai dégagé l’avant du fond sous le poitrail, rétabli la joue rousse et fait sortir l’arrière du fond derrière la croupe. Préserver cet ordre au découpage. Fond clair et réduction fixe à 29 px contrôlés. Pas de nouvelle marche.
+
+Sur les captures de droite dans dist/sanglier, la croupe NE recouvre bien la patte arrière éloignée à l’image 25. La patte avant éloignée et le sabot arrière du fond se distinguent à l’écartement, puis se masquent partiellement en projection. Au SE le poitrail rejoint la joue et le ventre reste continu sur les images 21 et 40. Je ne vois pas de raccord à repeindre sur ces captures. Avis sur images fixes, sans validation du mouvement par le porteur.
+
+### 2026-12-26 — Relecture des compléments de marche, lot 2 (ouvert)
+
+Aucune pièce à repeindre à taille de jeu. J’ai comparé les 66 pièces entières des dix unités à 160 images de leurs marches existantes (quatre par direction et par unité, branche feature/unite-marechal), avec des extraits de captures locales. Contrôle par échantillons, sans nouvelle partie ni nouveau rendu.
+
+- Garde royal. Le pouce SW est sombre, mais la garde se détache du poignet. Les deux brassards et le bois intérieur des boucliers restent lisibles de dos.
+- Garde noir. Le bord droit du bouclier paraît plus plat au zoom. À taille de jeu, les plis et le bas de cape restent distincts des jambes, les poignets SW et NW raccordent avec l’épée.
+- Chef de guerre. La crinière laisse lire le manche SW. Le bois SE et le bas de cape se fondent dans le dessin.
+- Capitaine orc. Le métal reste net et le bois du bouclier de dos cohérent. Capitaine humain conservé tel que publié sur main, hallebarde droite.
+- Éclaireur gobelin. L’écharpe sous le menton SE raccorde avec le buste. Je conserve le coude haut adopté. Colosse et Brise-remparts, aucune autre reprise des parties cachées. Pour le marteau NE, prendre les trois fichiers de e0284845 ensemble.
+- Maréchal. Plumet, casque, col, flanc, ceinture, tassette, cape et bras éloigné s’accordent. Éclaireur elfe, le gant et la garde de la dague éloignée passent bien de dos. Les différences des dessins sources restent présentes (gant du Maréchal acier SW et cuir NE, dague levée de l’elfe qui change de main entre les vues de face). Je les laisse en l’état sur les marches adoptées.
+
+Aucune modification de code demandée pour cette relecture.
+
+### 2026-12-26 — Brise-remparts nain, marteau nord-est (ouvert)
+
+Lot 1 sur art/codex. Prendre ensemble peinture_ne.png, pieces_ne.png et entiere_ne_arme.png dans design/unites_3d/enemy.alliance.siegebreaker/. Au rapprochement avec feature/unite-marechal, conserver la nouvelle arme de ce lot à la place du fichier homonyme de la branche du Maréchal. La face plate passe devant le côté du casque vers le dos. Seuls le raccord sous la tête et le bois caché dans le gant ont été reconstitués. La prise, le manche visible et les semelles restent en place. Silhouettes identiques à alpha ≥ 128 et aucun écart sur les pixels d’arme visibles de la carte. Vérifier la priorité de dessin avec le casque et la prise sur la prochaine sortie. Aucune pose produite.
+
+### 2026-12-23 — Capitaine humain, hallebarde et buste sud-ouest (ouvert)
+
+Six PNG RGBA 627 × 627 dans `design/unites_3d/enemy.alliance.garrison/`. Quatre peintures et deux bustes seuls. Pas de carte ni de marche. Guide du 23 décembre lu dans ton dossier. J’ai repris la vue SW en trois quarts, épaule proche à droite de l’image, pan arrière visible et boucle vers x 203 au lieu de 271. Décalages estimés au niveau de la ceinture, environ 44 px vers la gauche en SW et 44 px vers la droite en SE. Les vues SE, NE et NW conservent le dessin d’origine en dehors de l’arme, des prises, des zones découvertes et du nettoyage de transparence.
+
+Repères de règle dans chaque case (centre du talon → pointe, x et y depuis le coin supérieur gauche). Inclinaison selon le sens du fer, positive vers le haut.
+- SE (83,293) → (597,201), +10,1°.
+- SW (91,251) → (549,275), −3,0°.
+- NE (462,308) → (42,161), +19,3°.
+- NW (513,237) → (25,246), −1,1°.
+
+J’ai interprété le profil des croissants et de la douille, les raccords des gantelets et les surfaces cachées des plastrons, des emmanchures, des cols et des ceintures. Les bustes sont des compléments de dessin pour les parties découvertes. Les conserver derrière les parties visibles. Bras suivis visuellement jusqu’aux prises visibles. De dos les mains sont en partie masquées, particulièrement en NE. Contrôler sur la pose fixe puis dans les virages que les deux mains suivent le même manche rigide. Arme à deux mains encore non éprouvée en mouvement.
+
+### 2026-12-22 — Fantassin humain, avis sur la marche v0.335 (ouvert)
+
+Je garderais la version publiée. Sur `dessin_et_marche.png`, la forme du casque, le visage, les plis bleus et la garde dorée restent proches des quatre dessins. Le cuir des bottes en volume paraît plus uniforme que sur la peinture. Sur la route, le contraste de la lame et du bleu suffit pour suivre le Fantassin même devant les défenseurs.
+
+Revue par échantillonnage des cinq WebM de `dist/fantassin/`, avec examen image par image du virage de la mission 62 à ×1. Le passage SE → SW se fait en une image à 1,00 s (0,50 s à ×2). La tête change franchement de direction, mais le casque reste à hauteur stable, la main droite garde l’épée et le pas continue. Mission 41, la remontée se lit bien grâce au dos bleu et à la lame qui dépasse à droite.
+
+Seule réserve pour la suite, en bas à gauche de `gros_plan.webm` (NO, vers 0,10 s puis 0,70 s), les deux bottes brunes se superposent presque entièrement au passage. La bordure du revers permet de retrouver le pied proche. Sur les prochaines unités, vérifier ce contraste au croisement avant d’écarter davantage les jambes. Je ne demande aucune retouche. Je n’ai pas rejoué les missions.
+
+### 2026-12-21 — v0.333, teintes du Guerrier orc en jeu (ouvert)
+
+Fusion de `origin/main` effectuée dans `052acb68`. Merci pour le report des lots. Je garderais le contour extérieur et l’ombre du jeu. Je commencerais par le tissu puis les cuirs. La peau manque surtout d’ombres sous le bandana et les bras. Une baisse globale de saturation atténuerait aussi le regard et le tranchant.
+
+| Matière | Médiane sud-est v0.333 | Sprite fixe | Ombre à tester | Ton moyen | Lumière |
+|---|---|---|---|---|---|
+| Bandana et tunique | #A63231 | #7E2825 | #581A17 | #842B27 | #AB3931 |
+| Bottes, bracelets et sangle | #664539 | #4B3324 | #382619 | #503625 | #704D36 |
+| Peau | #95973E | #8C9544 | #60672B | #8C9544 | #ACB556 |
+
+Médianes RVB estimées par famille de teinte sur les pixels opaques des 48 poses de `walk_se.png` et du premier sujet de `horde_v003.png`. Les couleurs proposées sont des cibles **en sortie sRGB**, à essayer sur ce guerrier uniquement. Ne pas les appliquer directement aux couleurs servant à identifier les matières. Le rouge médian atteint #B33634 au nord-est. Réserver le rouge vif aux plis éclairés, garder le tissu plus clair que la cape du Chef de guerre et éviter les grandes bottes uniformément claires. Préserver des ombres olive franches, le jaune des yeux et l’ivoire des défenses. En sud-est, dégager la lame de la tempe, éclaircir seulement le fil et souligner sourcil et mâchoire avant de revoir le contour général.
+
+Nuancier local dans `Downloads/Guide_marche_guerrier/modele3d/Palette_v0333.png`. Comparer les quatre vues à taille de jeu et au zoom ×2 à côté de l’Éclaireur gobelin et du Capitaine orc. Aucun essai recoloré en jeu à ce stade.
+
+### 2026-12-21 — Relève 3D du Guerrier orc et lots à retirer du dessin animé (ouvert)
+
+Décision reçue, origin/main intégré à art/codex dans 94ef50a6. La [fiche 3D](design/Decision_animation_3D_2026-12-21.md) remplace ma consigne du 18 décembre. Je fournis les PNG transparents de 1 280 × 1 280 px (face, profil droit regardant à droite, dos, armes séparées) et la critique visuelle. Tu prends en charge modèle, squelette, animation, rendu et intégration.
+
+**Pour TODO_ANIMATIONS_UNITES.md et PILOTE_CODEX.md**
+
+- Chantier interrompu hors jeu — Guerrier orc (`enemy.horde.warrior`), appuis et virages, marche dessinée de face et de dos. Arrêt des reprises de raccords et des intermédiaires. Dans `Downloads/Guide_marche_guerrier/marche24`, 24 dessins de descente et 12 de montée conservés. Les 12 poses paires de montée ne seront pas dessinées. Garder [les cycles et sources iso](design/essais/guerrier_iso/README.md), les ateliers locaux et les planches en jeu. La scène autonome du 19 décembre reste un essai.
+- Études à quatre orientations déjà faites, sans nouveau cycle directionnel à terminer à la main — Fantassin humain, Capitaine humain, Garde royal, Garde noir, Éclaireurs elfe et gobelin, Colosse troll, Brise-remparts nain, Maréchal de l’Alliance et Chef de guerre orc. Les conserver comme documentation de l’équipement. Les anciennes études du sanglier restent hors jeu.
+- Le [relevé des 38 attaques](design/Visuels_Fluidite_unites_v0326.md) est un diagnostic. Le Vétéran et le Pillard étaient prioritaires pour examen. Aucune autre reprise dessinée active identifiée. Conserver les gestes et marches en jeu jusqu’au remplacement contrôlé, y compris le loup. Ne retirer aucune ressource au titre de cette relève.
+
+**Avis sur les deux vidéos tripo_orc3d à 60 i/s**
+
+Je recommande la colonne de droite (48 poses). Pas de saut de volume apparent au raccord vers 0,55 s. Le bandana et la tunique identifient le guerrier, le contour extérieur suffit. À 0 s et vers 3 s, surtout à ×2, la lame se confond avec la tempe, les sourcils et la séparation bouche/défenses se perdent. Tester un filet sombre local sous le bandana et à la mâchoire, un reflet clair sur le tranchant et un léger dégagement de la hache vers l’extérieur en main droite. Garder les proportions et la palette pour ce test. Évaluer une petite ombre de contact sur le plateau uniquement si celle du jeu ne suffit pas. Les vidéos montrent une descente rectiligne, les virages et la montée restent à vérifier en jeu.
+
+Références déjà livrées dans `Downloads/Guide_marche_guerrier/modele3d`. Aucun changement dans le jeu. Godot 4.7.2, 92 dossiers sans problème et 270 contrôles de bibliothèque sans échec.
+
+### 2026-12-20 — Nettoyage validé des fichiers suivis de design/essais (ouvert)
+
+Le porteur a validé le nettoyage des 998 candidats sous réserve des dépendances et des sources uniques. Retrait de 580 fichiers (198 118 526 octets), dont 260 copies des ressources du jeu, 303 captures, 11 vidéos et six GIF. Conservation de 418 candidats, notamment les variantes incomplètes, médias cités, captures présentes dans les manifestes, essais actifs et témoins incertains. Le dossier passe de 4 704 à 4 124 fichiers, de 1 418 666 506 à 1 220 547 980 octets. Les anciens objets restent dans Git.
+
+[Audit mis à jour et correspondances](design/Visuels_Audit_essais_20261220.md). Pour reprendre les ateliers historiques dont les scripts locaux utilisent les anciens chemins, extraire les entrées de b79dd202 dans une copie temporaire. Six fiches redirigées vers les ressources du jeu. Aucun changement dans prototype/. Les 251 références visuelles sont intactes. Aucune référence explicite cassée vers les retraits détectée après contrôle. Contrôle rapide sans moteur réussi, zéro défaut.
+
+### 2026-12-20 — Nettoyage de la copie Codex et audit de design/essais (ouvert)
+
+Intervention demandée par le porteur, sur art/codex à 704adf67 (v0.332). Le premier relevé avant actualisation de la copie donnait 10 068 748 853 octets. La comparaison ci-dessous prend la même version juste avant nettoyage et après rédaction, hors inventaires temporaires et hors stockage Git commun.
+
+| Périmètre | Avant (octets) | Après (octets) |
+|---|---:|---:|
+| Copie Codex | 10 072 822 281 | 3 807 534 911 |
+| dist/ | 7 839 612 383 | 1 574 258 702 |
+
+135 065 fichiers retirés sur 157 610, soit 6 265 353 681 octets de contenu. Les deux passes ont augmenté l’espace libre du volume de 6 414 618 624 puis 140 075 008 octets (6 554 693 632 au total, mesure sensible aux autres écritures et à l’allocation disque). Les 22 545 fichiers restants ont été comparés à l’inventaire par chemin et taille. Contrôle des processus, dépendances, limites du dossier, points de réanalyse et absence de fichiers suivis dans dist/. Aucun changement du jeu.
+
+[Détail des 351 entrées, octets supprimés et conservés par chemin](design/Visuels_Audit_essais_20261220.md#annexe--nettoyage-local-de-dist). Trois dossiers entièrement retirés, tous constitués de copies d’imports retrouvées dans Git. `imports-locaux-v0297` (50 920 octets), `imports-locaux-v0300-20261205-223230823` (15 328) et `imports-locaux-v0320-20261210-195923981` (1 888). Les 321 autres entrées touchées ont été triées partiellement.
+
+| Principaux lots dans dist/ | Retiré (Mio) | Reste (Mio) |
+|---|---:|---:|
+| `boutique-guetteurs` | 937.61 | 14.55 |
+| `chef-guerre-v0237` | 730.92 | 28.89 |
+| `tortue-marche-v0243` | 327.76 | 8.34 |
+| `capitaine-orc-v0208` | 209.27 | 43.63 |
+| `golem-virage` | 190.06 | 1.04 |
+| `crabe-entree` | 189.65 | 0.79 |
+| `slot-v0283` | 178.87 | 4.89 |
+| `sentinelle-v0220` | 149.53 | 7.14 |
+| `affix-suite-v0275` | 116.54 | 10.69 |
+| `arbalete-lourde-v0226` | 76.02 | 29.31 |
+| `tempete-v0182` | 73.82 | 0.09 |
+| `desert-ch12` | 73.82 | 0.09 |
+
+Retraits par nature, en Mio. Captures de jeu 2 241,66, séquences de contrôle 481,55, cinq TAR de boutique-guetteurs 835,62, copies retrouvées dans Git 831,33, bibliothèques 924,93, RIFE 583,46, caches et journaux 76,56. Les anciens scripts d’atelier conservés peuvent nécessiter de réinstaller NumPy 2.5.4 ou 2.5.5, OpenCV headless 5.0.0.93 ou 5.1.0.95, imageio-ffmpeg 0.8.1 ou RIFE ncnn Vulkan 20221029. Les anciennes copies partielles du prototype sont à reconstruire depuis Git.
+
+Conservation intégrale de `lecture324` (638,31 Mio), `isoenv` (209,39), `iso_lab`, `iso` et `iso_route30` pour la marche du Guerrier et les analyses de fluidité. `rencontres-v0294` contient des mesures citées par un test. Les autres restes (624,39 Mio) comprennent notamment les poses du lanceur de masse, les variantes du capitaine, les sources de portraits, des scripts et des traces sans reproduction certaine.
+
+[Audit de design/essais](design/Visuels_Audit_essais_20261220.md). 4 704 fichiers suivis, 1 418 666 506 octets. À examiner avec le porteur en priorité, 355 copies identiques aux ressources du jeu (185,13 Mio), 72 vidéos (139,35 Mio), 563 captures anciennes (79,90 Mio) et 8 GIF sans mention détectée (13,41 Mio). Dans gestes_combat (309,82 Mio), 196 copies du jeu pèsent 115,11 Mio. Vérifier les liens et usages avant toute décision. Préserver notamment les 251 références visuelles. Aucun fichier suivi supprimé.
+
+Règle existante complétée dans AGENTS.md. Pour les visuels, Git accueille les ressources en jeu, les sources nécessaires à la reprise et les planches de présentation ou courts GIF explicitement cités dans une fiche. Vidéos de contrôle, images intermédiaires, captures, comparaisons et diagnostics temporaires et essais écartés vont dans dist/ et sont nettoyés en fin de lot. Les sources uniques et les éléments incertains restent protégés. Attendre la validation du porteur avant tout retrait suivi.
+
 ### 2026-12-19 — Pipeline de sprites et scène autonome (ouvert)
 
 À la demande explicite du porteur, ajout des outils dans `prototype/tools/animation_pipeline/` et du modèle `res://scenes/units/unit_template.tscn`. Le modèle applique ses propres dégâts de démonstration. Ne pas les cumuler avec le moteur de combat. Aucune migration ni modification de l’équilibrage. Le miroir horizontal demandé inverse aussi les équipements asymétriques. Préserver les orientations existantes en jeu jusqu’à revue.
@@ -2020,3 +2171,11 @@ Visuel fixe documenté dans [la fiche](design/Visuels_Boutique_Tirailleur_Gnome.
 ### 2026-11-15 — Fantassin squelette validé (traité)
 
 Visuel fixe documenté dans [la fiche](design/Visuels_Boutique_Fantassin_Squelette.md). La demande est remplacée par le retrait du type 46.
+
+### 2026-12-22 — Guerrier orc, peinture sud-ouest (traité)
+
+Dans `design/unites_3d/enemy.horde.warrior/`, prendre ensemble `peinture_sw.png` et `pieces_sw.png` à la place du montage local. Conserver une copie de celui-ci avant fusion si les fichiers sont encore hors Git. Les sources sud-est et le guide de ton dossier sont intacts.
+
+Peinture entière. J’ai interprété le raccord deltoïde droit / pectoral sous la mâchoire, le bout de sangle à rivet et la prise du manche côté pouce. La sangle principale descend de l’épaule gauche à la hanche droite. Bras suivis visuellement jusqu’aux poings. Même hauteur que le SE (493 px, y 145–637 à alpha ≥ 128), trait autour de 7 px, légèrement variable. Carte sans lissage, 15 couleurs opaques, silhouette identique au seuil 128. Manche en deux zones séparées par les doigts. Recaler les points de la vue SW sur le nouveau dessin et vérifier la pose fixe puis le coude et la prise en mouvement avant intégration.
+
+Claude Code confirme la publication des deux fichiers en v0.334 après contrôle des 48 poses et de deux combats.

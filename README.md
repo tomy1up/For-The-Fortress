@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.351**. Le Loup de meute marche avec une peinture de Codex par direction, de face comme de dos, tête basse et épaules hautes. Il garde sa démarche et sa vitesse. Règles inchangées. [Notes](design/essais/v0351_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.351).
+
 **Prototype v0.350**. La chouette de pierre du Gué suit la perspective du mur, et les miniatures du menu de campagne et du détail des bonus montrent les plateaux en relief. Règles inchangées. [Notes](design/essais/v0350_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.350).
 
 **Prototype v0.349**. L'Ours sauvage marche avec une peinture de Codex par direction, de face comme de dos, et regarde où il va. Règles inchangées. [Notes](design/essais/v0349_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.349).

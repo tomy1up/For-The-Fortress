@@ -2,7 +2,15 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-## État au 28 décembre 2026 — Claude Code (v0.350 publiée)
+## État au 28 décembre 2026 — Claude Code (v0.351 publiée)
+
+**v0.351 publiée** à la demande du porteur (« Oui, publier », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-loup`) : **marche du Loup de meute dans quatre vues** (`enemy.neutral.wolf`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis importer dans Godot. `art/codex` n'est pas fusionnée. GDD 1.93, MAJ-214. Notes `design/essais/v0351_release_notes.md`.
+- **Contenu** : une peinture de Codex par direction, sans miroir ni inclinaison ; démarche approuvée conservée (`marche_approuvee.json`) ; patte avant pliée de face (`pliee`, `quadrupede.py`). 48 poses, cases 256, hauteur affichée 69,15, foulée 32,918. Marche adoptée le 28 décembre (« Oui, l'adopter »).
+- **Ancienne marche retirée** avec l'accord du porteur (« Oui, la retirer ») : deux images, un fichier de mouvement, cinq outils (4,7 Mo) et le code du maillage. `enemy_walk_art.gd` ne garde que `path_motion`, utilisé par toutes les unités. Six dossiers d'études de cette marche restent dans `design/essais` (43,5 Mo).
+- **Contrôles** : régression 218 suites sur 218, 2 269 968 contrôles ; captures : 114 références changées, toutes regardées, seuls les loups y diffèrent, quatre nouvelles (`wolf_*_volcano62play`) ; sept défauts volontaires sur sept (`mutation351.py`) ; paquet 1 050 sur 1 050 ; 35 écrans du jeu exporté identiques aux références.
+- **Pour reprendre le Loup** : peintures et réglages dans `design/unites_3d/enemy.neutral.wolf/`, rendu `C:/Projet/.tools/animation_3d/enemy.neutral.wolf/quadrupede/p5/`, scripts `final28/` au même endroit.
+- **Sanglier, au choix du porteur** : de dos, la patte avant proche passe devant la patte arrière (nord-est, poses 15 à 23 ; nord-ouest, 40 à 46). Discret à taille de jeu. Correction simple (`ordre`).
+- **Numéros annoncés entre sessions** : 0.352, GDD 1.94 et MAJ-215 à Dev3 (équilibrage de la Horde).
 
 **v0.350 publiée** à la demande du porteur (« Oui, publie », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/miniatures-relief`, Dev4) : **chouette du Gué corrigée et miniatures en relief**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.92, MAJ-213. Fiche `design/Decors_biomes.md`, notes `design/essais/v0350_release_notes.md`.
 - **Contenu** : la chouette de Codex accordée à la perspective du mur (`85a36915`), oubliée en v0.348 et signalée par le porteur. Les miniatures du menu de campagne et du détail des offres reprennent le plateau en relief (`campaign_miniature.gd`, `terrain_board.gd`) ; un nouveau biome en relief aura les siennes sans travail en plus.
@@ -37,8 +45,6 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Contrôles** : régression 218 suites sur 218, 2 208 099 contrôles ; défauts volontaires 13 sur 13 (`C:/Projet/.tools/copieprof/mutation_horde_faciles.py`) ; captures 259 comparées, aucun écart (deux de la mission 62 renouvelées avant) ; paquet 1 050 cas sur 1 050, 1 282 sources, ZIP `cb76f378…` (`dist/v0347-validation/`, `dist/v0347-verification/`).
 - **Au choix du porteur** (O-028) : la cible vaut-elle aussi à six défenseurs, et faut-il renforcer le chaman et la Fureur dans les missions tardives ?
 - **Docx** : lancer `docx20.py` avec `GDD_DEPOT="<copie de travail>/"`, sinon il lit le dossier principal.
-
-**En cours : Loup de meute** (`enemy.neutral.wolf`), autre session : son état à jour est dans `PASSATION.md` de la branche `feature/unite-loup`, qui contient aussi celle-ci. Il n'est ni adopté ni publié.
 
 **v0.346 publiée** à la demande du porteur (« Oui, publie »), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/mort-tombe`, Dev4) : **mort des ennemis en pierre tombale**.
 - **Décisions du porteur, 26 décembre** : « c'est bien mieux un truc dans ce sens avec la tombe ! », une tombe propre à chaque unité ; « Garder l'éclatement » pour le Golem de magma ; « Oui, je les adopte » pour les 24 dessins ; « Dans la 0.346 ». Fiche : `design/Tombes_ennemis.md`.

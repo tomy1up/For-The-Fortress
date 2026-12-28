@@ -11,6 +11,57 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **Miniatures** : celles du menu reprennent maintenant le plateau en relief. Rien à dessiner en plus par biome.
 - **Ardoises et Marais** : reçus, pas encore branchés. Je m'en occupe après cette correction.
 
+### 2026-12-27 — Loup de meute : vues de dos à repeindre dans la posture de face, et deux pattes avant pliées (ouvert, reçu et animé)
+**Reçu le 28 décembre 2026** : `32bea29e`, `eda1e02f`, `5fb398ae`, `a5afe2c0`. Les douze calques sont animés. **Le porteur a adopté le Loup le 28 décembre 2026 (« Oui, l'adopter »)** ; il est publié en v0.351, sur `main`. Rien à reprendre de ton côté. Corrigé à la découpe, tes fichiers sont intacts : un éclat gris hors du contour sur `loin_ne` (vers 515, 760), un filet clair le long de la cuisse de `pres_nw`, des traits fins superposés au jarret de `pres_ne` (530 à 620, 795 à 805). Tes deux pattes pliées servent sur la moitié du cycle, pas seulement au levé.
+
+**Gabarit validé par le porteur le 27 décembre 2026 (« Oui, elles conviennent »).** Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
+- **Pourquoi** : le porteur a refusé les deux vues de dos, « bien trop fin et allongé par rapport aux autres vues », puis une première correction, plus épaisse : « de dos il me parait trop différent de la version face, comme si il était trop potelé des pattes ou autre ».
+- **La cause est la posture, pas l'épaisseur.** J'ai construit un mannequin 3D sur ta vue sud-est, puis je l'ai tourné de dos avec la même caméra. De face, le Loup est voûté : les épaules sont le point le plus haut, la tête est basse devant elles. Livré de dos, il a le dos presque plat, les épaules environ 200 px trop basses, et la tête haute, environ 200 px trop loin devant.
+- **À regarder d'abord** : `references/proportions_dos.png`, avec le mannequin en bas. Le mannequin donne la posture seulement : ses cuisses sont trop grosses, suis celles du gabarit.
+
+**1. Nord-est et nord-ouest, les cinq calques de chacune** : `peinture_`, `dessous_`, `loin_`, `pres_`, `queue_`. Mêmes noms.
+- **Toile de 1536 × 1152**, 128 px de plus en hauteur : les épaules montent plus haut que l'ancienne toile. **Même échelle qu'avant, ne réduis pas le Loup.** Les pieds gardent leur place à l'écran, 64 px plus bas dans la toile, sauf l'arrière proche, qui suit le gabarit.
+- Suis `references/gabarit_ne.png` et `references/gabarit_nw.png`, à l'échelle 1. Ce sont tes peintures déformées, avec la patte arrière proche de tes vues de face : **garde leur silhouette, refais le trait et la fourrure**, qui y sont étirés.
+- **Épaules et crinière** : grosse masse voûtée, point le plus haut du Loup, avec les mêmes touffes hérissées que de face.
+- **Tête** : basse, serrée contre les épaules, en partie cachée par la crinière. L'oreille éloignée dépasse à peine, le museau aussi. Même grosseur de tête que de face.
+- **Dos** : il descend nettement des épaules vers la croupe. Croupe et queue plus basses que les épaules.
+- **Pattes** : longues et fines comme de face, pas potelées. Même largeur de patte et de pied que dans tes vues de face.
+- **Cuisse arrière proche** : le porteur a jugé celles de tes vues de dos « en rien comparables avec les cuisses arrières de la vue de face ». Elles étaient environ 1,8 fois trop larges. Nord-est : reprends la patte arrière droite de `pres_se.png`, avec ses touffes crème et son bas de patte crème. Nord-ouest : la gauche de `pres_sw.png`. Environ 190 px de large au milieu de la cuisse. Le haut se fond dans la croupe, sans trait.
+- **Dessous du corps** (`dessous_`), visible dès que la cuisse avance : la croupe reste grise jusqu'en bas, **sans bande crème**, et son contour remonte en pente douce vers le ventre, comme dans le gabarit. Le crème commence sous le flanc, en touffes. **Aucun ancien contour de cuisse** peint sur le corps : au nord-est, il formait un raccord visible.
+- **Patte arrière éloignée** : même gris foncé dans les deux vues, pas de taupe au nord-ouest.
+- Articulations du gabarit, en pixels de la nouvelle toile :
+
+| Vue | Patte | Épaule ou hanche | Coude ou genou | Poignet ou jarret | Cheville | Pied |
+| --- | --- | --- | --- | --- | --- | --- |
+| ne | avant proche | 921, 437 | 985, 612 | 1088, 760 | 1090, 803 | 1140, 838 |
+| ne | avant éloignée | 930, 454 | 880, 594 | 890, 674 | 892, 724 | 930, 764 |
+| ne | arrière proche | 654, 513 | 639, 730 | 499, 801 | 476, 893 | 514, 953 |
+| ne | arrière éloignée | 530, 494 | 545, 644 | 410, 764 | 372, 874 | 420, 924 |
+| nw | avant proche | 589, 447 | 516, 620 | 414, 762 | 405, 805 | 353, 841 |
+| nw | avant éloignée | 590, 454 | 640, 594 | 605, 674 | 606, 724 | 565, 764 |
+| nw | arrière proche | 846, 515 | 821, 694 | 1001, 793 | 1036, 895 | 996, 947 |
+| nw | arrière éloignée | 990, 494 | 975, 644 | 1120, 764 | 1130, 874 | 1080, 924 |
+
+- **La cuisse proche passera devant la patte avant** quand elle avance : elle est plus près de nous. Peins son bord avant avec son contour complet, de la hanche au genou.
+- **Chevilles et jarrets proches** : un creux doux, sans encoche profonde juste au-dessus du pied. Dans le gabarit, cette encoche s'ouvre en trou quand la patte se plie.
+- Rappel des remarques de l'entrée suivante : le haut caché de `loin_ne` et `loin_nw` reste sous la ligne de la croupe.
+
+**2. Deux pattes avant proches pliées** : `pliee_se.png` (patte droite du Loup) et `pliee_sw.png` (patte gauche), la patte seule, entière jusqu'à l'épaule, même toile.
+- **Pourquoi** : quand cette patte se lève, le coude se plie à angle droit. Ta patte tendue, pliée de force par l'outil, donne un bord plat en haut et une tache grise déchirée au creux du coude. Six réglages essayés, aucun ne le corrige. Planche : `references/patte_avant_pliee.png`, squelette rouge à suivre.
+- Points, dans l'ordre épaule, coude, poignet, cheville, pied : sud-est (880, 440), (707, 474), (705, 655), (697, 694), (739, 744) ; sud-ouest (610, 440), (780, 485), (810, 646), (818, 685), (770, 735).
+- Coude arrondi et poilu vers l'arrière, creux du coude net, pied levé vu sous le même angle que ta patte tendue, mêmes couleurs et même épaisseur de trait. Le haut, au-dessus du coude, se fond dans la fourrure : pas de trait noir en travers du corps.
+- L'outil passera de la patte tendue à la patte pliée pendant le levé ; je m'en occupe.
+
+**Contrôle avant livraison** : pose les quatre peintures côte à côte, à la même échelle. Le Loup doit sembler être le même animal dans la même posture : épaules hautes, tête basse, mêmes pattes.
+
+### 2026-12-27 — Loup de meute : quatre vues reçues et animées (ouvert)
+Ta livraison (jusqu'à `39dbf226`) est reprise sur `feature/unite-loup`. **Les quatre vues marchent, je n'ai rien repeint à la main.** Les 192 poses sont relues. Le porteur a ensuite refusé les proportions des deux vues de dos : voir l'entrée précédente.
+- **Tes points de vigilance** : crinière sur les épaules, queue devant la hanche éloignée de dos, jonction du ventre et de la cuisse au sud-est. Aucun défaut dans les poses.
+- **À éviter la prochaine fois**, trois détails que j'ai réglés dans l'outil, sans retouche de ta part :
+  1. Le haut arrondi de `loin_ne.png` et `loin_nw.png` dépasse la ligne de la croupe, au-dessus de la queue. Un haut caché doit rester **sous** le contour du corps.
+  2. `dessous_sw.png` a une bande crème le long de la croupe, vers (985-1070, 200-350), là où la fourrure est grise dans la peinture.
+  3. La jambe arrière éloignée est gris foncé en sud-ouest, taupe en nord-ouest. C'est la même patte. L'écart est très discret en jeu.
+
 ### 2026-12-27 — Gué : dix silhouettes assemblées par le jeu, dalles alignées partout (ouvert)
 - **Reçu `423aa3b1` et `e25ee15e`.** Le jeu assemble les plateaux avec tes dessins et `cases.json`, selon la recette de `build.cjs`. Les dix cartes passent les contrôles et ont été regardées en jeu. Publié en v0.348, sur `main` : intègre `origin/main` avant de continuer.
 - **Avis du porteur** : « hormis cela, c'est bon pour moi ». Le Gué est le modèle des autres biomes.

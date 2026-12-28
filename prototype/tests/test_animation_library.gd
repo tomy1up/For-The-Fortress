@@ -50,6 +50,7 @@ func verify_body_hover() -> void:
 	verify_body_of_unit("enemy.alliance.marshal",1,"Maréchal")
 	verify_body_of_unit("enemy.alliance.scout",1,"Éclaireur elfe")
 	verify_body_of_unit("enemy.neutral.boar",0,"Sanglier")
+	verify_body_of_unit("enemy.neutral.wolf",0,"Loup")
 	verify_body_of_unit("enemy.neutral.bear",0,"Ours")
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwuo7xsywnpvm"
-path="res://.godot/imported/loup_marche_v001.png-37b7ef25776a11a361f6452179495cb4.ctex"
+uid="uid://dnjn2bmn1pb4w"
+path="res://.godot/imported/walk_se.png-e697722f966eb48d22e64dfedad4403b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/animations/loup_marche_v001.png"
-dest_files=["res://.godot/imported/loup_marche_v001.png-37b7ef25776a11a361f6452179495cb4.ctex"]
+source_file="res://assets/animations/enemy.neutral.wolf/walk_se.png"
+dest_files=["res://.godot/imported/walk_se.png-e697722f966eb48d22e64dfedad4403b.ctex"]
 
 [params]
 

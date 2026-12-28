@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blkafyl1tm37m"
-path="res://.godot/imported/loup_corps_v002.png-b6def78f4dd3f80fe0bb6d1a2bfaa969.ctex"
+uid="uid://ccgdjckr2nrn2"
+path="res://.godot/imported/walk_nw.png-ab97c9eefae4810e3690bd21aafdda3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/animations/loup_corps_v002.png"
-dest_files=["res://.godot/imported/loup_corps_v002.png-b6def78f4dd3f80fe0bb6d1a2bfaa969.ctex"]
+source_file="res://assets/animations/enemy.neutral.wolf/walk_nw.png"
+dest_files=["res://.godot/imported/walk_nw.png-ab97c9eefae4810e3690bd21aafdda3a.ctex"]
 
 [params]
 
