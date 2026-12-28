@@ -1,5 +1,7 @@
 # Ours sauvage · Marche
 
+**Remplacée.** Le porteur a adopté le 27 décembre 2026 une marche à quatre vues peintes ([guide](Guide_animation_unites.md), registre des unités). Les planches décrites ici, `walk.png` et `walk_up.png`, ont été retirées du jeu avec son accord le 28 décembre 2026 ; Git les conserve.
+
 Proposition du 23 novembre 2026. L’ours reprend la silhouette du sprite fixe, avec des épaules hautes, un poitrail large et des pattes épaisses. Il avance en alternant ses appuis. L’avant du corps accompagne la patte qui se pose. La planche combine douze poses complètes et quatre intermédiaires par transition, pour 60 images par foulée.
 
 Les douze poses ont été générées avec le sprite fixe comme référence. La consigne demandait une marche de l’ours brun adulte en trois quarts droit, avec quatre appuis décalés, une silhouette entière et le même gabarit dans les douze dessins. Les positions au sol ont été alignées lors de l’assemblage et la fermeture de la boucle reçoit le même traitement que les onze autres transitions.
