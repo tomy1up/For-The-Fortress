@@ -25,11 +25,9 @@ Comparer chaque essai aux unités et aux deux forteresses à taille native. Repr
 
 ## Ardoises — étude du col fortifié
 
-[Sol continu et pièces](essais/decors_biomes/ardoises/) pour une maquette à 1280 × 800. Le pont de bois franchit le torrent en marge du jeu. L’aqueduc rompu et les tunnels maçonnés partagent la pierre des remparts. Le moteur conserve la responsabilité des routes. Aucune route jouable dans le sol commun.
+Le porteur a refusé la paroi rectiligne et son assemblage de rochers répétés. [Étude de la mission 21](essais/decors_biomes/ardoises/col_m21.webp) en attente d’avis. Un sentier en lacet sort du défilé en hauteur, une cavité sous un surplomb enneigé abrite le passage bas. Composer la géographie et ses accès ensemble, en vérifiant la silhouette du relief avec les panneaux ouverts.
 
-- Le porteur accepte le principe du col et demande des ouvertures prises dans la montagne. Dessiner falaise.png à (0, −12) sur sol.png. Les cinq départs possibles suivent la même pente. Ajouter faille0.png, puis faille1.png et faille2.png selon le nombre de routes, à (−70, −80) du premier centre projeté de chaque voie, en taille native. Ne plus utiliser grotte.png. Assombrir la première dalle au raccord. Garder les accessoires au sol hors de la paroi.
-- Dans la copie de contrôle, le personnage commence à 46 % de luminosité et retrouve sa couleur sur 0,69 case. Barre visible dès le premier instant ciblable. Valeurs expérimentales, sans changement de combat.
-- Captures locales dans dist/qaArdoises, fl11.png pour les onze tracés, fl21001.png et fl26101.png pour les factions, seuil_col.gif pour la sortie sans défenseur. Vérifier le raccord des pavés avec la cour avant intégration.
+Maquette uniquement. Les pavés servent de repère visuel et devront rester tracés par le moteur. Ne pas brancher cette image. Pour éviter une apparition sur le premier pavé, étudier avec Claude une approche visuelle depuis le coude et le fond de la cavité sans avancer la prise pour cible. Captures locales de la copie Godot dans dist/qaArdoises, gorge_21001.png et gorge_21101.png.
 
 ## Contrôler à taille de jeu
 

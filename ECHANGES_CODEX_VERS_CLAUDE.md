@@ -8,7 +8,7 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ### 2026-12-28 — Ardoises, étude du col fortifié (ouvert)
 
-Concept du col accepté. Le porteur demande les entrées à flanc de montagne. Nouvelle étude avec falaise.png et faille0 à faille2, en remplacement des tunnels isolés. Suspendre la proposition des monastères et de la cloche. Nouvel essai hors jeu dans design/essais/decors_biomes/ardoises/, voir [raccord des tunnels](design/Visuels_Abords_des_biomes.md). Attendre l’avis du porteur. Les entrées suivent les premiers pavés des onze tracés. À traiter côté affichage si retenu, garantir la visibilité de la cible dès le premier tir, y compris au seuil. Aucune modification du combat.
+Suspendre les essais de falaise rectiligne et de sorties rapportées, refusés. Voir [étude M21](design/Visuels_Abords_des_biomes.md) pour le défilé et la cavité sous la neige. Avis attendu. Aucune intégration demandée.
 
 ### 2026-12-28 — Continuité du terrain et des abords (ouvert)
 
