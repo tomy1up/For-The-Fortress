@@ -14,7 +14,11 @@ Chouette corrigée par Codex, retour du porteur du 28 décembre 2026. Miniatures
 
 ## Contrôles
 
-@@CONTROLES@@
+- **Régression complète** : 218 suites sur 218, 2 270 412 contrôles Godot, 22 tests Python.
+- **Miniatures** : aux cinq tailles employées, le chemin et les emplacements tombent au milieu des dalles, les décors sont au sol et tout tient dans le cadre. Cinq défauts introduits exprès, cinq détectés. Les miniatures des 171 cartes sans relief sont identiques au pixel près.
+- **Régression visuelle** : 269 écrans comparés. 158 sans écart. Sur les 111 vues du Gué, seuls la chouette et le numéro de version changent. Six écrans de menu avaient été renouvelés avant, pour les miniatures.
+- **Paquet** : 1 050 cas réussis sur 1 050, aucun relancé ; 1 293 sources conformes au projet. Sur 16 écrans comparés, le jeu exporté est identique aux sources.
+- **Regardé en jeu** : la chouette en combat dans les deux factions et dans les miniatures, le menu de campagne et deux fiches de bonus.
 
 ## Limites
 

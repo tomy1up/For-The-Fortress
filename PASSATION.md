@@ -6,7 +6,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 **v0.350 publiée** à la demande du porteur (« Oui, publie », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Chute orc` (`feature/miniatures-relief`, Dev4) : **chouette du Gué corrigée et miniatures en relief**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.92, MAJ-213. Fiche `design/Decors_biomes.md`, notes `design/essais/v0350_release_notes.md`.
 - **Contenu** : la chouette de Codex accordée à la perspective du mur (`85a36915`), oubliée en v0.348 et signalée par le porteur. Les miniatures du menu de campagne et du détail des offres reprennent le plateau en relief (`campaign_miniature.gd`, `terrain_board.gd`) ; un nouveau biome en relief aura les siennes sans travail en plus.
-- **Contrôles** : @@CONTROLES@@
+- **Contrôles** : régression 218 suites sur 218, 2 270 412 contrôles ; captures : 269 comparées, 111 vues du Gué renouvelées (seuls la chouette et le numéro de version changent), plus six menus renouvelés pour les miniatures ; cinq défauts volontaires sur cinq ; paquet 1 050 cas sur 1 050, aucun relancé, 1 293 sources, ZIP `d5dff670…` (`dist/v0350-validation/`, `dist/v0350-verification/`) ; 16 écrans du jeu exporté identiques aux sources.
 - **Publication** : `publier-version` demande maintenant de relire les livraisons de Codex avant l'export et avant le tag.
 - **Suite** : Ardoises et Marais de Codex. Pour les Ardoises, il étudie encore le col et la grotte de départ (« Ne rien intégrer pour le moment »). Avis du porteur sur la cascade, la cour et les teintes du chemin.
 
