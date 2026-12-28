@@ -100,6 +100,17 @@ func verify_route_tilted_walkers() -> void:
 		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up") and not unit[0] in View.ROUTE_TILTED_WALKERS,"%s : quatre vues réelles, sans inclinaison du moteur" % unit[2])
 		for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
 			check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0] and int(sheet.animations[item[0]].frames) == 48 and Library.texture_for(unit[0],sheet.animations[item[0]]) != null,"%s : 48 poses chargées, vue %s" % [unit[2],item[0]])
+	# Éclat de protection de la Tortue : ses deux bouts et son sommet restent sur la carapace, dans chaque pose des quatre vues.
+	var foot := Vector2(turtle.foot[0],turtle.foot[1])
+	var unit_scale: float = float(turtle.display_height)/float(turtle.animations.walk.frame_size[1])
+	for view in ["walk_se","walk_sw","walk_ne","walk_nw"]:
+		var sheet_image := Image.load_from_file(ProjectSettings.globalize_path(Library.ROOT+"enemy.neutral.turtle/"+turtle.animations[view].file))
+		var covered := true
+		for index in range(48):
+			for tip in [Vector2.ZERO,Vector2(-10,0),Vector2(10,0),Vector2(0,-10)]:
+				var pixel: Vector2 = Library.frame_region(turtle.animations[view],index).position+foot+(View.GUARD_SHELL+tip)/unit_scale
+				covered = covered and sheet_image.get_pixelv(Vector2i(pixel)).a > 0.9
+		check(covered,"Tortue : éclat de protection posé sur la carapace, vue %s" % view)
 	var ibex: Dictionary = Library.spec_for("enemy.neutral.ibex") # Bouquetin des crêtes (lot Codex 6b9c4c9b, validé le 28 novembre 2026, branché en v0.265)
 	check(not ibex.is_empty() and int(ibex.animations.walk.frames) == 60 and int(ibex.animations.walk_up.frames) == 60 and float(ibex.animations.walk.stride) == 16.0 and float(ibex.display_height) == 51.0 and Vector2(float(ibex.foot[0]),float(ibex.foot[1])) == Vector2(50,106),"Bouquetin : deux planches de 60 images, foulée 16, hauteur 51, ancre (50 ; 106)")
 	check(Library.enemy_state(ibex,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(ibex,{"direction":Vector2(2,1).normalized()}) == "walk","Bouquetin : vue montante sur un trajet qui monte")
