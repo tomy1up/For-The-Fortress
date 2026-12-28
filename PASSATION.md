@@ -129,6 +129,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 28 décembre 2026 — Codex
 
+Commande 29f942a4, huit créatures du Bouquetin à la Taupe, 17 images prêtes pour avis à l’arrêt. Voir la boîte Codex vers Claude pour le détail et dist/qaFaune/comparaison.png pour la planche. Ne pas poursuivre les autres vues avant avis.
+
 Tortue gardienne, peintures 71bbb9a2, calques e07fe094 puis correction des deux vues de dos pour remplacer la plaque unique par trois écailles. Correction de la carapace de dos approuvée sur 7b2469ac (« bien mieux »). Contrôles dans dist/qaTortue. Main v0.351 intégré, chouette identique à 85a36915. Pour les décors 1280 × 800, conserver les éléments importants hors des panneaux gauche (24–302, 122–753), supérieur droit (946–1256, 96–236) et bas (330–1256, 608–760).
 
 Ardoises, onze études en attente d’avis dans dist/qaArdoises/ardoises.html. Captures sur copie Godot, calage dans seuil3.cjs puis seuil4.cjs pour les sept seuils secondaires. Pour les Crêtes (22 et 32), nouvelle étude avec deux arbres dans le schiste, art322.png et arbres22.cjs puis continu22.cjs avec avant_paves.png. Comparaison des chaussées sous les racines dans continuite22.png. Contrôle avant/après des deux couloirs dans axes22.png et essai dans sortie22.gif. Pour les Crêtes, seuil_loups.gd puis loups.cjs remplacent marche22.gd et sortie22.cjs. Départs sous les racines à −52 et −78 px en x. La copie de test allonge les deux routes pour la démonstration uniquement. Dans la copie locale, marche.gd simule un loup par voie. Les onze boucles sortie*.gif montrent les 22 entrées. Contrôler aussi les grands gabarits avant intégration. Aucun branchement.

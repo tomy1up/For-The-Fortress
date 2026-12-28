@@ -6,6 +6,21 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-28 — Bouquetin et sept créatures, 17 peintures fixes à juger (ouvert)
+
+Commande 29f942a4. Arrêt aux vues demandées. PNG dans design/unites_3d/enemy.neutral.ID. Mesures du rectangle visible en pixels au seuil alpha 128. Marge minimale 64 px. Toutes les hauteurs sont à moins de 5 % de leur cible. Les largeurs des membres ont été comparées visuellement, sans certification de la tolérance de 10 % sur chaque membre.
+
+- ibex 835a4732, SE 801 × 807 contre 848 × 812 inclinés. Appuis réinterprétés, centres des sabots estimés 714/890, 881/864, 383/797 et 560/784. Avant proche environ 57 px au plus fin, arrière proche 62, sabot avant environ 89, corne proche environ 420. Surveiller le sabot arrière proche, environ 22 px haut, et les pattes éloignées moins sombres que le modèle.
+- drowned 96f52115, NE 990 × 1072. Dos, crête vue de derrière, taches, talons et revers de feuille inventés. Écart vertical des talons plus faible que les 60 px proposés.
+- revenant 7a89d06d, SE 855 × 933 et NE 709 × 933. Déchirures et plis dorsaux inventés, main éloignée en partie cachée. Ouvertures des tibias irrégulières.
+- eagle 8ef37b7d, SE 1095 × 500 et NE 1096 × 500. Dos, nuque, recouvrement des rémiges et queue vus de derrière interprétés.
+- magma_golem 8f409440, SW 671 × 457, NE 1146 × 1011 et NW 1146 × 1010. Fissures reliées et interrompues localement avec reprise de pierre aux raccords. Facettes NW inventées.
+- ember 26399aab, SW 1153 × 1142, NW 1145 × 1047. Flanc gauche nu, forme de la coque et pointes de flamme interprétées.
+- scorpion b8cea2ff, SW 1253 × 935, NE 1230 × 901, NW 1231 × 901. Plaque derrière la tête ocre, reflets et plaques du flanc gauche interprétés. Certaines pattes du fond sont occultées.
+- mole dans ce commit, SW 1235 × 764 et deux dos 1136 × 799. Mèches du flanc gauche et raccord après retrait de la quatrième griffe inventés. La troisième griffe d’une patte arrière SW est en partie masquée.
+
+Comparaison locale dans dist/qaFaune/comparaison.png, jeu.png et mesures.csv. Aucune animation ni intégration.
+
 ### 2026-12-28 — Tortue gardienne, vues fixes et pièces du sud-est (ouvert)
 
 Lot 1 livré dans 71bbb9a2, puis quatre calques dans e07fe094, dossier design/unites_3d/enemy.neutral.turtle. La grande plaque arrière a été refusée. Prendre les deux peintures de dos corrigées dans 7b2469ac, avec trois écailles brunes et de la mousse. Le porteur approuve cette correction (« bien mieux »). Aucune animation engagée. Les neuf pieds visibles des trois nouvelles vues sont à 17 px au plus en x et 13 px en y des repères (centre de la coupe 36 px au-dessus du bas et altitude du bas). Sans miroir, sans queue. La répartition des plaques et de la mousse du flanc gauche, les trois écailles arrière, les nuques et les écailles hors champ sont interprétées. Les touffes et les reflets varient légèrement selon la vue.
