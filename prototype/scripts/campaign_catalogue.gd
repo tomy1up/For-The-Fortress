@@ -33,7 +33,7 @@ const HEROIC_HP_COEFFICIENTS := [
 ## v0.344 : après le renfort de l'arbre du chaman, Horde 27, 34, 37, 92 et 191 relevées ; 56, 95 et 142 baissées, car elles reçoivent aussi les sprinters du Normal ;
 ## coefficients des missions dont le Normal monte recalculés pour garder les mêmes PV héroïques (sauf 109 et 161, au plancher).
 ## v0.352 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») : 83 coefficients de la Horde changés, sur 30 tirages. Les uns gardent les mêmes PV héroïques quand le Normal monte ;
-## les autres ramènent vers 70 % les missions que les talents renforcés rendaient trop faciles, au plus petit palier qui laisse un deuxième arbre jouable. Fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
+## les autres ramènent vers 70 % les missions que les talents renforcés rendaient trop faciles, tant qu'un deuxième arbre reste jouable (21 restent au-dessus). Fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
 const HEROIC_MIN_COEFFICIENT := 105
 
 static func heroic_hp_coefficient(number: int, faction: int) -> int:
@@ -233,7 +233,7 @@ const REBALANCE_PERCENT := [
 ## Horde 8, 9, 10, 16, 19, 30, 36, 37, 62, 72, 85, 91, 92, 151, 155 et 192 (demande du porteur, 26 décembre 2026 : « corrige les missions trop faciles de la Horde ») :
 ## sprinters, maraudeurs ou les deux ; les missions 16, 19, 37 et 91 baissent un peu de PV pour que l'armée de référence gagne encore. Fiche `design/Missions_faciles_Horde.md`.
 ## Horde 5, 6, 20, 31, 64, 79, 117, 136, 158, 172, 176 et 194 : même méthode, même fiche (porteur, 27 décembre 2026 : « Oui, corrige-les »). Les missions 1 à 3 restent faciles pour la prise en main.
-## v0.352 (décision du porteur, 27 décembre 2026) : 47 missions de la Horde, de la 69 à la 199, reçoivent ou augmentent des renforts après le renfort des talents de la Fureur et du chaman.
+## v0.352 (décision du porteur, 27 décembre 2026) : 48 missions de la Horde, de la 69 à la 199, reçoivent ou augmentent des renforts après le renfort des talents de la Fureur et du chaman.
 ## Réglages de prototype à confirmer ; quantités par vague dans `design/essais/equilibre_bonus/v352/reglages.py`, fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
 ## Fiches : `design/Missions_renforts_v0252.md`, `design/Missions_renforts_v0256.md`.
 const WAVE_REINFORCEMENTS := [
