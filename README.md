@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.349**. L'Ours sauvage marche avec une peinture de Codex par direction, de face comme de dos, et regarde où il va. Règles inchangées. [Notes](design/essais/v0349_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.349).
+
 **Prototype v0.348**. Les vingt missions du Gué se jouent sur des plateaux en relief : falaises moussues, brume, cascade, et dix silhouettes différentes, dessinées par Codex. Dans tous les biomes, le chemin des attaquants est posé dalle par dalle. Règles inchangées. [Notes](design/essais/v0348_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.348).
 
 **Prototype v0.347**. Horde : vingt-huit missions trop faciles reçoivent des sangliers sauvages ou des éclaireurs elfes en plus, en Normal comme en Héroïque ; elles rentrent toutes dans la difficulté visée. L'Alliance ne change pas. [Notes](design/essais/v0347_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.347).

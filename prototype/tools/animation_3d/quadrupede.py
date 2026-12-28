@@ -65,6 +65,9 @@ class Unite:
         self.vues, self.allure = self.cfg["vues"], self.cfg["allure"]
         self.brut = copy.deepcopy(self.vues)  # coordonnées de la peinture, avant agrandissement d'une patte
         for v in self.vues.values():
+            for n, d in v.get("loin", {}).items():  # patte éloignée peinte trop bas : `glisse` [x, y] la déplace en entier
+                if "glisse" in d:
+                    v["os"][n], v["attache"][n] = ((np.array(q, float) + d["glisse"]).tolist() for q in (v["os"][n], v["attache"][n]))
             for n, g in v.get("grossit", {}).items():
                 va, _ = agrandi(v["os"][n], g)
                 for q in v.get("contour_vivant", {}).get(n, []):
@@ -76,7 +79,10 @@ class Unite:
 
     def peinture(self, v, cle="source"):
         """Peinture de la vue, regard à droite : une vue de gauche est travaillée retournée, puis remise à l'endroit dans les planches."""
-        a = np.array(Image.open(c.DEPOT / self.vues[v][cle]).convert("RGBA"))
+        im = Image.open(c.DEPOT / self.vues[v][cle]).convert("RGBA")
+        if "echelle" in self.vues[v]:  # vue peinte plus petite pour tenir dans la toile : remise au calibre des autres
+            im = im.convert("RGBa").resize([round(k / self.vues[v]["echelle"]) for k in im.size], Image.LANCZOS).convert("RGBA")
+        a = np.array(im)
         return a[:, ::-1].copy() if v in c.BASE else a
 
     def couche(self, v, nom):
@@ -164,6 +170,15 @@ def decoupe_dessous(u, v):
     for q in c.get("teinte", []):  # bande claire laissée au bord du dessous : elle prend la couleur de la fourrure voisine, « de »
         z = (poly(sh, q["zone"]) > .5) & (T[..., 3] > 250) & (q.get("encre", False) | ~(cv2.dilate(encre(T).astype(np.uint8), noyau(3)) > 0))
         T[z, :3] = cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), (poly(sh, q["de"]) > .5) & ~z), (0, 0), 3)[z]
+    for q in c.get("gomme", []):  # contour de la patte proche que le dessous a gardé : il ferait un second trait quand elle s'écarte
+        if isinstance(q, dict):  # fourrure de la cuisse restée au bord : elle prend la teinte du flanc voisin (`pris`)
+            A = flou(poly(sh, q["zone"]), q.get("fondu", 5))[..., None] * (T[..., 3:] > 250)
+            T[..., :3] = T[..., :3] * (1 - A) + cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), (poly(sh, q["pris"]) > .5) & ~encre(T)), (0, 0), 6) * A
+            continue
+        z = poly(sh, q) > .5
+        noir = cv2.dilate(encre(T).astype(np.uint8), noyau(7)) > 0
+        A = flou(cv2.dilate((noir & z).astype(np.uint8), noyau(3)), 1)[..., None]
+        T[..., :3] = T[..., :3] * (1 - A) + cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), ~noir & (T[..., 3] > 250)), (0, 0), 2) * A
     for nom, d in c["proches"].items():
         z = poly(sh, d["zone"]) > .5
         if "pres" in part:  # la patte proche entière, avec son haut peint sous le corps ; « haut » l'estompe dans la fourrure
@@ -177,7 +192,16 @@ def decoupe_dessous(u, v):
         m |= np.isin(lab, [i for i in range(1, n) if st[i, 4] < 4000]).astype(np.uint8)
         n, lab, st, _ = cv2.connectedComponentsWithStats(m)
         m = lab == 1 + st[1:, 4].argmax()
-        A = np.maximum(np.clip(flou(cv2.dilate(m.astype(np.uint8), noyau(3)), 1) * 1.2, 0, 1), flou(poly(sh, d["haut"]), d.get("fondu", 9)))
+        if "bavure" in d:  # la zone passe un peu au-delà du trait : ce qui reste entre le trait et son bord est de la fourrure du corps
+            clair = m & (P[..., :3] @ MOYEN > d["bavure"]) & (P[..., 3] > 200)
+            n, lab, st, _ = cv2.connectedComponentsWithStats(clair.astype(np.uint8), connectivity=4)
+            bord = np.isin(lab, np.unique(lab[clair & (cv2.erode((z & (P[..., 3] > 200)).astype(np.uint8), noyau(5)) == 0)]))
+            dehors = bord & np.isin(lab, [i for i in range(1, n) if st[i, 4] < 2500])
+            net = cv2.morphologyEx((m & ~(cv2.dilate(dehors.astype(np.uint8), noyau(3)) > 0)).astype(np.uint8), cv2.MORPH_OPEN, noyau(5)) > 0
+            A = np.clip(flou(net, .7) * 1.1, 0, 1) * ~dehors
+        else:
+            A = np.clip(flou(cv2.dilate(m.astype(np.uint8), noyau(3)), 1) * 1.2, 0, 1)
+        A = np.maximum(A, flou(poly(sh, d["haut"]), d.get("fondu", 9)))
         if "net" in d:  # le fondu du haut s'arrête au contour de la patte : au-delà, il ferait un voile quand elle recule
             A = A * flou(poly(sh, d["net"]), .7)
         F[nom] = np.dstack([P[..., :3], P[..., 3] * A])
@@ -190,6 +214,8 @@ def decoupe_dessous(u, v):
         m = poly(sh, d["zone"])
         if "loin" in part:  # rien à prolonger : la patte entière est peinte jusque sous le corps
             F[nom] = np.dstack([part["loin"][..., :3], part["loin"][..., 3] * poly(sh, d["entiere"])])
+            if "glisse" in d:
+                F[nom] = np.roll(F[nom], [int(k) for k in d["glisse"]], (1, 0))
             T[..., 3] *= 1 - m
             continue
         q, k = np.array(d["coupe"], float), d.get("axe", 0)
@@ -234,8 +260,16 @@ def decoupe_dessous(u, v):
             if "dehors" in q:
                 G[..., 3] *= 1 - poly(sh, q["dehors"])
             sain = cv2.erode(((G[..., 3] > 250) & ~encre(G)).astype(np.uint8), noyau(q.get("marge", 3))) > 0
-            m = ((trait(sh, q["ligne"][q.get("depuis", 0):q.get("ote")], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
+            if "seuil" in q:  # `net` emporte aussi les bruns sombres qui bordaient le trait
+                sain &= ~((cv2.dilate((G[..., :3] @ MOYEN < q["seuil"]).astype(np.uint8), noyau(5)) > 0) & (poly(sh, q["net"]) > .5))
+            m = ((trait(sh, q["ligne"][slice(*q["ote"]) if isinstance(q.get("ote"), list) else slice(q.get("depuis", 0), q.get("ote"))], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
             G[..., :3][m] = proche(G[..., :3], sain)[m]
+    for nom, l in c.get("retouches", {}).items():  # ombre peinte ramenée à la teinte d'un point voisin ; le trait est gardé
+        G = F[nom]
+        for q in l:
+            x, y = q["teinte_de"]
+            A = (flou(poly(sh, lisse(q["forme"], 8)), 1) * np.clip((G[..., :3] @ MOYEN - 17) / 5, 0, 1))[..., None]
+            G[..., :3] = G[..., :3] * (1 - A) + np.median(G[y - 4:y + 5, x - 4:x + 5, :3].reshape(-1, 3), 0) * A
     F["tronc"] = T
     for nom, g in c.get("grossit", {}).items():
         F[nom] = agrandi(c["os"][nom], g)[1](F[nom])
@@ -445,7 +479,7 @@ def corps(u,v,t):
     else: ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"])
     an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
     def place(p):
-        p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+u.vues[v].get("corps_bas",c["bas"])])
+        p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+u.vues[v].get("hauteur_corps",c["bas"])])
         if "onde" in c:  # le dos ondule : le corps passe d'un côté sur la patte qui porte, du bassin vers les épaules
             d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
             X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
