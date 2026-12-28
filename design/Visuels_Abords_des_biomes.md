@@ -42,7 +42,7 @@ Dans cet essai les silhouettes restent opaques et s’éclaircissent à la sorti
 
 ### Entrée 1 au premier pavé
 
-Le porteur retient la grotte 2. Pour l’entrée 1 uniquement, remplacer le long trajet d’approche présenté plus haut par un éperon au départ de la voie. Simulation locale dist/qaArdoises/seuil1.gif. Étude court_e1.png à (479,21) sur le col M21 et relief21_e1.png à (479,50) devant les marcheurs de la première voie. La marche démarre à (631,187.5) sur le trajet existant. Aucun parcours supplémentaire pour cette entrée. Vérifier en combat le tout premier tir, la barre et les grands gabarits car le départ peut être masqué par la roche. Essai hors moteur sans changement du ciblage.
+Le porteur retient la grotte 2. Pour la voie 1, abandonner court_e1.png et relief21_e1.png. Superposer schiste_e1.png à (476, −9) sur col_m21.webp, derrière tous les marcheurs. Réserver le premier plan à la grotte basse. Les pavés pénètrent dans la faille. L’orc démarre sur la voie existante à (631, 187.5) et reprend sa lumière sur 26 px. Simulation locale dist/qaArdoises/faille_orcs.gif hors moteur. Contrôle de 309 positions des orcs sans recouvrement par le premier plan. Vérifier les grandes unités, le viseur et le premier tir avant intégration.
 
 ## Contrôler à taille de jeu
 
