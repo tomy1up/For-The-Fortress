@@ -916,7 +916,7 @@ func _ready() -> void:
 				model.elapsed += 0.045
 				print("WOLF_IMPACT_SNAPSHOT=",JSON.stringify({"events":model.damage_events.size(),"faction":model.faction}))
 			_update_interface()
-			print("WOLF_SNAPSHOT=",JSON.stringify({"isolated":meta_profile == null or meta_profile.path.is_empty(),"count":model.enemies.size(),"faction":model.faction,"motion_schema":MapView.EnemyWalkArt.DATA.schema}))
+			print("WOLF_SNAPSHOT=",JSON.stringify({"isolated":meta_profile == null or meta_profile.path.is_empty(),"count":model.enemies.size(),"faction":model.faction,"four_views":MapView.SheetAnimations.is_four_view(MapView.SheetAnimations.spec_for("enemy.neutral.wolf"))}))
 		map_view.queue_redraw()
 		if capture_state == "bank_guardian":
 			print("GUARDIAN_INSPECTION_SNAPSHOT=",JSON.stringify({"inspected":map_view.inspected_enemy_id,"status":enemy_status.text,"links":map_view.inspected_protection_links().size(),"visible":enemy_inspector.visible}))

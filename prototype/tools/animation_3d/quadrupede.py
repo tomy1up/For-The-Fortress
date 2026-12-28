@@ -59,7 +59,9 @@ def agrandi(os, g):
 
 class Unite:
     def __init__(self, ide):
+        global CAN, SOL
         self.ide, self.cfg = ide, json.loads((c.UNITES / ide / "unite.json").read_text(encoding="utf-8"))["quadrupede"]
+        CAN, SOL = self.cfg.get("toile", (1400, 1080))  # une seule unité par lancement ; un animal long, comme le Loup, demande plus large
         self.vues, self.allure = self.cfg["vues"], self.cfg["allure"]
         self.brut = copy.deepcopy(self.vues)  # coordonnées de la peinture, avant agrandissement d'une patte
         for v in self.vues.values():
@@ -71,6 +73,7 @@ class Unite:
                 for q in v.get("contour_vivant", {}).get(n, []):
                     q["ligne"] = va(q["ligne"]).tolist()
                 v["os"][n] = va(v["os"][n]).tolist()
+        self.releve = json.loads((c.UNITES / ide / self.allure["releve"]).read_text(encoding="utf-8")) if "releve" in self.allure else None
         self.travail = c.TRAVAIL / ide / "quadrupede"
         (self.travail / "couches").mkdir(parents=True, exist_ok=True)
 
@@ -118,7 +121,7 @@ def decoupe_dessous(u, v):
     l'autre, le corps est le dessous. Seul le haut des pattes éloignées, caché par le corps, est prolongé."""
     c, P, D = u.brut[v], u.peinture(v).astype(float), u.peinture(v, "dessous_source").astype(float)
     sh, noyau = P.shape[:2], lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "queue") if k + "_source" in c}  # pattes éloignées et queue livrées seules, entières
+    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "pres", "queue") if k + "_source" in c}  # pattes et queue livrées seules, entières
     for a in (P, D, *part.values()):
         a[a[..., 3] < 6, :3] = ENCRE  # le noir du contour se prolonge dans le vide : pas de liseré clair
     flou = lambda m, s: cv2.GaussianBlur(m.astype(np.float32), (0, 0), s)
@@ -156,13 +159,17 @@ def decoupe_dessous(u, v):
         T[y0:y1, x0:x1, :3] = np.clip(T[y0:y1, x0:x1, :3] * m, 0, 255)
     for q in [c["tete"]["contour"]] if "tete" in c else []:  # de face, la joue passe devant la patte proche
         A = flou(poly(sh, q), .8)[..., None]
-        T, F["tete"] = T * (1 - A) + P * A, np.dstack([P[..., :3], P[..., 3] * A[..., 0]])
+        src = D if "pres" in part else P  # sans aucune patte, le dessous donne la crinière seule
+        T, F["tete"] = T * (1 - A) + src * A, np.dstack([src[..., :3], src[..., 3] * A[..., 0]])
     for q in c.get("ombre", []):  # creux entre deux touffes : de l'encre, pas un bout de fourrure isolé
         A = flou(poly(sh, q), .8)[..., None]
         T[..., :3] = T[..., :3] * (1 - A) + ENCRE * A
     for q in c.get("garde", []):  # partie du corps que le dessous a perdue
         A = flou(poly(sh, q), 1)[..., None]
         T = T * (1 - A) + P * A
+    for q in c.get("teinte", []):  # bande claire laissée au bord du dessous : elle prend la couleur de la fourrure voisine, « de »
+        z = (poly(sh, q["zone"]) > .5) & (T[..., 3] > 250) & (q.get("encre", False) | ~(cv2.dilate(encre(T).astype(np.uint8), noyau(3)) > 0))
+        T[z, :3] = cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), (poly(sh, q["de"]) > .5) & ~z), (0, 0), 3)[z]
     for q in c.get("gomme", []):  # contour de la patte proche que le dessous a gardé : il ferait un second trait quand elle s'écarte
         if isinstance(q, dict):  # fourrure de la cuisse restée au bord : elle prend la teinte du flanc voisin (`pris`)
             A = flou(poly(sh, q["zone"]), q.get("fondu", 5))[..., None] * (T[..., 3:] > 250)
@@ -174,6 +181,9 @@ def decoupe_dessous(u, v):
         T[..., :3] = T[..., :3] * (1 - A) + cv2.GaussianBlur(proche(T[..., :3].astype(np.float32), ~noir & (T[..., 3] > 250)), (0, 0), 2) * A
     for nom, d in c["proches"].items():
         z = poly(sh, d["zone"]) > .5
+        if "pres" in part:  # la patte proche entière, avec son haut peint sous le corps ; « haut » l'estompe dans la fourrure
+            F[nom] = np.dstack([part["pres"][..., :3], part["pres"][..., 3] * np.maximum(flou(z, .8), flou(poly(sh, d["haut"]), d.get("fondu", 9)))])
+            continue
         m = change & z
         for q in d.get("bord", []):  # contour de la patte laissé dans le dessous
             m |= poly(sh, q) > .5
@@ -198,6 +208,8 @@ def decoupe_dessous(u, v):
     yy, xx = np.mgrid[:sh[0], :sh[1]].astype(np.float32)
     if "queue" in part:
         F["queue"] = part["queue"]
+        if "garde" in c.get("queue", {}):  # de dos, la queue passe devant la croupe : sa racine s'y fond
+            F["queue"] = np.dstack([F["queue"][..., :3], F["queue"][..., 3] * flou(poly(sh, c["queue"]["garde"]), c["queue"].get("fondu", 12))])
     for nom, d in c["loin"].items():
         m = poly(sh, d["zone"])
         if "loin" in part:  # rien à prolonger : la patte entière est peinte jusque sous le corps
@@ -240,15 +252,17 @@ def decoupe_dessous(u, v):
         T[..., 3] *= 1 - m
     for q in c.get("retire", []):
         T[..., 3] *= 1 - poly(sh, q)
+    if "racine" in c.get("queue", {}):  # la croupe cachée ne dépasse pas de la peinture au-dessus de la queue
+        T[..., 3] *= 1 - poly(sh, c["queue"]["racine"]) * (1 - P[..., 3] / 255)
     for nom, l in c.get("contour_vivant", {}).items():  # le trait que la peau étirerait est ôté ici, puis redessiné après la déformation
         G = F[nom]
         for q in l:
             if "dehors" in q:
                 G[..., 3] *= 1 - poly(sh, q["dehors"])
-            sain = cv2.erode(((G[..., 3] > 250) & ~encre(G)).astype(np.uint8), noyau(3)) > 0
+            sain = cv2.erode(((G[..., 3] > 250) & ~encre(G)).astype(np.uint8), noyau(q.get("marge", 3))) > 0
             if "seuil" in q:  # `net` emporte aussi les bruns sombres qui bordaient le trait
                 sain &= ~((cv2.dilate((G[..., :3] @ MOYEN < q["seuil"]).astype(np.uint8), noyau(5)) > 0) & (poly(sh, q["net"]) > .5))
-            m = ((trait(sh, q["ligne"][slice(*q["ote"]) if isinstance(q.get("ote"), list) else slice(q.get("ote"))], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
+            m = ((trait(sh, q["ligne"][slice(*q["ote"]) if isinstance(q.get("ote"), list) else slice(q.get("depuis", 0), q.get("ote"))], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
             G[..., :3][m] = proche(G[..., :3], sain)[m]
     for nom, l in c.get("retouches", {}).items():  # ombre peinte ramenée à la teinte d'un point voisin ; le trait est gardé
         G = F[nom]
@@ -259,6 +273,10 @@ def decoupe_dessous(u, v):
     F["tronc"] = T
     for nom, g in c.get("grossit", {}).items():
         F[nom] = agrandi(c["os"][nom], g)[1](F[nom])
+    for nom in c.get("pliee", {}):  # seconde peinture de la patte, coude plié : `une` la prend quand la patte se lève
+        G = u.peinture(v, "pliee_source").astype(float)
+        G[G[..., 3] < 6, :3] = ENCRE
+        np.save(u.couche(v, nom + "_pliee"), G.round().astype(np.uint8))
     for nom, G in F.items():
         np.save(u.couche(v, nom), np.clip(G, 0, 255).round().astype(np.uint8))
     return F
@@ -387,6 +405,7 @@ def file(pts,pas):
     """Points régulièrement espacés le long d'une ligne."""
     p=np.array(pts,float); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]; t=np.linspace(0,d[-1],max(2,int(d[-1]/pas)+1)); return np.stack([np.interp(t,d,p[:,i]) for i in (0,1)],1)
 def doux(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
+def lit(courbe,t): return float(np.interp(t%1*len(courbe),np.arange(len(courbe)+1),list(courbe)+[courbe[0]]))  # courbe relevée, en boucle
 def bosse(s,c,l,r): return np.where(s<c,doux(s,c-l,c),1-doux(s,c,c+r))
 def clothoide(A,th0,B,th1,a):
     """Points et tangentes d'une courbe de courbure régulière, de A (angle th0) à B (angle th1), aux abscisses a de 0 à 1."""
@@ -400,11 +419,34 @@ class Patte:
         V,s.C=u.vues,u.allure; C=s.C; c=V[v]["camera"]; s.nom=nom; s.F=np.array(c["F"]); s.Zs=c["Z"]; s.J=np.array(V[v]["os"][nom],float); s.av=nom.startswith("avant")
         s.r=np.array([s.plan(p) for p in s.J]); s.L=[np.linalg.norm(s.r[i+1]-s.r[i]) for i in range(4)]
         s.pente=(np.array([1,.5]) if s.F[1]>0 else np.array([1,-.5]))*s.F[0]  # avancée du sabot le long du chemin
-        s.k=C["pente"]
-        s.phase=C["phase"][nom]; s.decal=V[v].get("decal",{}).get(nom,0); s.part=V[v].get("foulee",{}).get(nom,1)  # foulée plus courte à la même vitesse au sol
+        s.rel=u.releve; s.geste=V[v].get("geste",{}).get(nom,{}); s.k=C.get("pente",1)
+        d=V[v].get("demarche_de"); s.source=None
+        if d: s.source=(Patte(u,d["vue"],nom),d["vue"],np.array(d["origine"],float),np.array(d["ici"],float),np.array(d.get("cotes_source",d["cotes"])[d.get("squelette",{}).get(nom,nom)],float),np.array(d["cotes"][nom],float)); s.u=u
+        k=d and d.get("squelette",{}).get(nom)
+        if k: o=Patte(u,d["vue"],k); s.source[0].J,s.source[0].decal=o.J,o.decal  # patte éloignée, cachée de face : squelette de la patte proche, courbes de la sienne
+        if d: s.repos=s.tourne(s.source[0].J); s.pentes=d.get("pentes",{}).get(nom.split(".")[0],[.5]*5)
+        s.phase=C["phase"][nom] if "phase" in C else 0; s.decal=V[v].get("decal",{}).get(nom,0); s.part=V[v].get("foulee",{}).get(nom,1)  # foulée plus courte à la même vitesse au sol
     def plan(s,p): X=(p[0]-s.J[4,0])/s.F[0]; return np.array([X,-((p[1]-s.J[4,1])-X*s.F[1])/s.Zs])
     def ecran(s,q,glisse=0): return s.J[4]+np.array([q[0]*s.F[0],q[0]*s.F[1]-q[1]*s.Zs])+glisse
+    def tourne(s,P):
+        """Articulations d'une vue de face posées en 3D (avancée, côté, hauteur), puis vues de dos par la même caméra. `cotes` : écart de chaque articulation à l'axe du corps, positif vers nous."""
+        src,_,o,ici,e,e2=s.source; fx,fy=np.abs(src.F); f=P[:,0]-o[0]+.795*e; h=o[1]+f*fy/fx+.15*e-P[:,1]; return np.stack([ici[0]+f+.795*e2,ici[1]-f*fy/fx+.15*e2-h],1)
+    def reporte(s,t):
+        """Même démarche que la vue de face, articulation par articulation : seule la pente change de sens. `pentes`, de la hanche au pied : celle du chemin (0,5) au pied, celle de la peinture plus haut."""
+        src,vue=s.source[:2]; Q,_,app=src.pose(t,_corps(s.u,vue,t)); s.tendu=src.tendu; d=Q-src.J; pe=.5*np.sign(src.F[1])*np.sign(src.F[0]); d[:,1]-=pe*(1+np.array(s.pentes)/.5)*d[:,0]; return s.repos+d,0.,app
+    def suit(s,t,corps):
+        """Démarche relevée : la patte se plie de profil, puis reprend la pente du chemin ; le pied suit la courbe, à plat."""
+        c=s.rel["pattes"][s.nom]; g={**s.C["avant" if s.av else "arriere"],**s.geste}; x0=s.J[0][0]; pente=.5*np.sign(s.F[1]); m=np.sign(s.F[0])  # x : vers l'avant, dans les quatre vues
+        profil=lambda P:np.stack([m*(np.atleast_2d(P)[:,0]-x0),-np.atleast_2d(P)[:,1]+pente*m*(np.atleast_2d(P)[:,0]-x0)],1); ecran=lambda P:np.stack([x0+m*P[:,0],-(P[:,1]-pente*P[:,0])],1)
+        J=profil(s.J); x=lit(c["x"],t)*s.part*.8944; z=lit(c["z"],t)*g.get("leve",1); a=np.radians(lit(c["canon"],t)*g["canon"]+g.get("canon_base",0)); rot=lambda q,b:np.array([q[0]*np.cos(b)-q[1]*np.sin(b),q[0]*np.sin(b)+q[1]*np.cos(b)])
+        T=J[4]+[x+s.decal,z]; H=T+J[3]-J[4]; K=H+rot(J[2]-J[3],a); S0=profil(corps(s.J[0]))[0]+[g["epaule"]*x,0]
+        l1,l2=np.linalg.norm(J[1]-J[0]),np.linalg.norm(J[2]-J[1]); v=K-S0; D=np.hypot(*v); Dm=min(D,(l1+l2)*.995); k=np.clip((l1*l1+Dm*Dm-l2*l2)/(2*l1*Dm),-1,1); b0=np.arctan2(v[1],v[0]); e=g["pli"]
+        E=S0+l1*np.array([np.cos(b0+e*np.arccos(k)),np.sin(b0+e*np.arccos(k))]); s.tendu=D/(l1+l2)
+        Q=ecran(np.array([S0,E,K,H,T])); Q[1,1]+=(1-g.get("genou",1))*-pente*max(E[0]-S0[0],0)  # de dos, le genou qui avance s'éloigne de nous : il monte moins que le pied
+        return Q,0.,z<=0
     def pose(s,t,corps):
+        if s.source: return s.reporte(t)
+        if s.rel: return s.suit(t,corps)
         C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
         if f<d: u=f/d; x=A*(1-2*u); z=0.; w=0.; leve=doux(u,.78,1)
         else:
@@ -433,17 +475,20 @@ class Patte:
 def corps(u,v,t):
     """mouvement du tronc : renvoie une fonction point -> point"""
     c=u.allure["tronc"]; J=u.vues[v]["os"]; p_="L" if v in globals()["c"].BASE else "R"; a,b=np.array(J["arriere."+p_][0],float),np.array(J["avant."+p_][0],float); hanche,garrot=a,b; o=2*np.pi*2*t
-    ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"]); an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
+    if u.releve: ya,yb=(-c["rebond"]*lit(u.releve["corps"][n]["haut"],t) for n in ("hanche","epaule"))
+    else: ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"])
+    an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
     def place(p):
         p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+u.vues[v].get("hauteur_corps",c["bas"])])
         if "onde" in c:  # le dos ondule : le corps passe d'un côté sur la patte qui porte, du bassin vers les épaules
             d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
             X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
         for q in u.vues[v].get("souple",[]):  # tête, épaules et hanches bougent sans couture : tout ce qui est au même endroit reçoit le même mouvement
-            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
+            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=lit(u.releve["corps"][g["courbe"]]["tour"],t)*np.sign(u.vues[v]["camera"]["F"][0]) if "courbe" in g else np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
             d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(q.get("va",g.get("va",[0,0])),float)*k)
         return X
     return place
+_corps=corps  # dans Patte, « corps » est le mouvement déjà calculé
 def maille(al,pas=PAS):
     m=cv2.dilate((al>0).astype(np.uint8),np.ones((5,5)))>0; h,w=al.shape; gh,gw=h//pas+2,w//pas+2
     cel=np.zeros((gh,gw),bool); y,x=np.nonzero(m); cel[y//pas,x//pas]=True
@@ -456,14 +501,14 @@ def seg(P,a,b):
     d=b-a; t=((P-a)@d)/(d@d); q=a+np.clip(t,0,1)[:,None]*d; return t,np.linalg.norm(P-q,axis=1)
 class Peau:
     """Déformation la plus rigide possible (Sorkine, Alexa 2007)"""
-    def __init__(s,al,attache,J,larg,retient=None,sens=None):
+    def __init__(s,al,attache,J,larg,retient=None,sens=None,bras=None):
         s.sens=sens
         s.P,s.T=maille(al); n=len(s.P); P=s.P
         e=np.vstack([s.T[:,[0,1]],s.T[:,[1,2]],s.T[:,[2,0]]]); e=np.unique(np.sort(e,1),axis=0); s.E=np.vstack([e,e[:,::-1]])
         g=np.zeros((2000,2000),np.uint8); cv2.fillPoly(g,[np.array(attache,np.int32)],1); s.fixe=g[P[:,1].astype(int).clip(0,1999),P[:,0].astype(int).clip(0,1999)]>0
         s.h=[]; pris=s.fixe.copy()
         t3,d3=seg(P,J[3],J[4]); sab=(((P-J[3])@(J[4]-J[3]))/np.dot(J[4]-J[3],J[4]-J[3])>.3)&~pris&(d3<larg[2]); s.h.append((3,np.flatnonzero(sab))); pris|=sab
-        for i,(lo,hi,l) in ((2,(.45,.75,larg[1])),(1,(.35,.62,larg[0]))):
+        for i,(lo,hi,l) in ((2,(.45,.75,larg[1])),(1,(.35,.62,larg[0])))+(((0,bras),) if bras else ()):  # `bras` : la patte pliée est peinte avec son bras, qui suit lui aussi le squelette
             t,d=seg(P,J[i],J[i+1]); k=(t>lo)&(t<hi)&(d<l)&~pris; s.h.append((i,np.flatnonzero(k))); pris|=k
         L=np.zeros((n,n)); np.add.at(L,(s.E[:,0],s.E[:,0]),1.); np.add.at(L,(s.E[:,0],s.E[:,1]),-1.)
         s.w=np.zeros(n); s.w[s.fixe]=50
@@ -529,24 +574,48 @@ def monde(u,v):
     if v in _M: return _M[v]
     c,C=u.vues[v],u.allure; F={}
     for n in c["ordre"]:
-        a=np.load(u.couche(v,n)).astype(np.float32)/255; a[...,:3]*=a[...,3:]; F[n]=a
+        a=np.load(u.couche(v,n)).astype(np.float32)/255
+        if n in c.get("sans_trait",{}):  # haut de patte sans son trait, montré seulement devant le corps
+            z=poly(a.shape[:2],c["sans_trait"][n])>.5; m=((a[...,:3].sum(2)<1.2)|(a[...,3]<.98))&z; m=(cv2.dilate(m.astype(np.uint8),np.ones((5,5),np.uint8))>0)&z; k=proche(a,(a[...,3]>.98)&(cv2.dilate(m.astype(np.uint8),np.ones((15,15),np.uint8))==0)); w=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.2)[...,None]; q=a.copy(); q[...,:3]=a[...,:3]*(1-w)+cv2.GaussianBlur(k[...,:3],(0,0),2)*w; q[...,:3]*=q[...,3:]; F[n+"_nu"]=q
+        a[...,:3]*=a[...,3:]; F[n]=a
     sens=lambda n:np.array(c["camera"]["F"])/np.linalg.norm(c["camera"]["F"])*(1 if n.startswith("arriere") else -1)
     pe={n:Peau(F[n][...,3],c["attache"][n],np.array(c["os"][n],float),C["largeurs"],c.get("retient",{}).get(n),sens(n)) for n in c["os"]}
+    for n,d in c.get("pliee",{}).items():
+        a=np.load(u.couche(v,n+"_pliee")).astype(np.float32)/255; a[...,:3]*=a[...,3:]; F[n+"_pliee"]=(a,Peau(a[...,3],[[0,0],[1,0],[1,1]],np.array(d["os"],float),C["largeurs"],bras=d["bras"]))
     _M[v]=(F,pe,{n:Patte(u,v,n) for n in c["os"]},{n:maille(F[n][...,3],40) for n in c["ordre"] if n not in c["os"]}); return _M[v]
+def part_pliee(d,f):
+    """Part de la patte peinte coude plié à la pose f : `poses` donne la première et la dernière, `fondu` la durée de chaque bascule, en poses."""
+    a,b=d["poses"]; x,l,e=(f-a)%N,(b-a)%N,d["fondu"]; return float(doux(x,0,e)*(1-doux(x,l-e,l))) if x<l else 0.
+def vers_pliee(p,X,p2,X2,reperes,w):
+    """Passage de forme entre les deux peintures de la patte : leurs contours sont tirés vers la même position, aux `reperes` (mêmes points sur l'une et sur l'autre). Un simple fondu laisserait un double trait."""
+    A,B=p.points(X,reperes[0]),p2.points(X2,reperes[1]); M=A*(1-w)+B*w
+    def tire(X,L): k=1/(((X[:,None]-L[None])**2).sum(2)+9)**1.5; return X+(k@(M-L))/k.sum(1)[:,None]
+    return tire(X,A),tire(X2,B)
+def fond_pelage(a,b,w,corps):
+    """Un seul contour à la fois, celui de la peinture dominante : seul le pelage passe d'une couleur à l'autre. Hors de ce contour, l'autre peinture ne paraît que devant le corps."""
+    if w>=1: return b
+    if w>=.5: a,b,w=b,a,1-w
+    encre=lambda i:cv2.dilate(((i[...,:3].sum(2)<.45*i[...,3])|(i[...,3]<.98)).astype(np.uint8),np.ones((5,5),np.uint8)).astype(np.float32)
+    m=(w*cv2.GaussianBlur((1-encre(a))*(1-encre(b)),(0,0),1.2))[...,None]
+    return (a*(1-m)+b*m+b*(1-a[...,3:])*min(1,2*w)*corps).astype(np.float32)
 def une(a):
     ide,sortie,v,f=a; u=_U.setdefault(ide,None) or Unite(ide); _U[ide]=u; F,pe,pa,ma=monde(u,v); c,C=u.vues[v],u.allure; t=(f-1)/N; tr=corps(u,v,t); dec=np.array([CAN/2,SOL])-np.array(c["camera"]["centre"]); out=np.zeros((CAN,CAN,4),np.float32); inf={}
     def tourne(P,piv,an,dy=0): ca,sa=np.cos(an),np.sin(an); return tr(np.array(piv,float)[None])+(P-piv)@np.array([[ca,sa],[-sa,ca]])+np.array([0,dy])
-    pose={}
+    pose={}; dans=None  # intérieur du tronc, hors des cuisses
     for n in pe: Q,sab,app=pa[n].pose(t,tr); pose[n]=(Q,sab,app,pe[n].pose(Q,sab,tr))
     for n in c["ordre"]:
         if n in pe:
-            Q,sab,app,X=pose[n]; im=tisse(F[n],pe[n].P,pe[n].T,X,dec)
-            if c.get("jours"):  # jour minuscule enfermé entre deux touffes repliées : de l'encre, pas du décor
-                k,l,st,_=cv2.connectedComponentsWithStats((im[...,3]<.6).astype(np.uint8),connectivity=4); m=ED7(np.isin(l,[i for i in range(1,k) if st[i,4]<c["jours"]])); m=m[...,None]*(1-im[...,3:]); im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
+            Q,sab,app,X=pose[n]; plie=part_pliee(c["pliee"][n],f) if n in c.get("pliee",{}) else 0.
+            if plie: seconde,peau=F[n+"_pliee"]; X,Y=vers_pliee(pe[n],X,peau,peau.pose(Q,sab,tr),c["pliee"][n]["reperes"],plie)
+            im=tisse(F[n],pe[n].P,pe[n].T,X,dec); nu=n+"_nu" in F
             if C.get("comble"):  # pli de l'articulation : la peau repliée laisse des dents de scie, l'encre les ferme
                 k=C["comble"]; al=im[...,3]; w=np.zeros((CAN,CAN),np.uint8)
                 for q in Q[1:4]: cv2.circle(w,tuple(int(x) for x in np.round(np.asarray(q)+dec)),75,1,-1)
                 m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)))-al)*w; m=m[...,None]; im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
+            if c.get("jours"):  # jour minuscule enfermé entre deux touffes repliées : de l'encre, pas du décor ; après le comblement, qui peut en refermer un
+                k,l,st,_=cv2.connectedComponentsWithStats((im[...,3]<.6).astype(np.uint8),connectivity=4); m=ED7(np.isin(l,[i for i in range(1,k) if st[i,4]<c["jours"]])); m=m[...,None]*(1-im[...,3:]); im=im+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m]).astype(np.float32)
+            if nu: m=(cv2.GaussianBlur(dans,(0,0),4)*(im[...,3]>0))[...,None].astype(np.float32); im=im*(1-m)+tisse(F[n+"_nu"],pe[n].P,pe[n].T,X,dec)*m
+            elif "sans_trait" in c and n.startswith("arriere"): dans=dans*(1-im[...,3]) if dans is not None else None
             vif=c.get("contour_vivant",{}).get(n,[])
             if vif:  # points vides laissés par la peau repliée
                 al=im[...,3]; m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))>.98)&(al<.98); im[m]=proche(im,al>.98)[m]
@@ -554,15 +623,17 @@ def une(a):
                 L=pe[n].points(X,file(q["ligne"],3)); z=np.exp(-.5*(np.arange(-12,13)/(q["lisse"]/3))**2); z/=z.sum(); L=np.stack([np.convolve(np.pad(L[:,i],12,mode="reflect",reflect_type="odd"),z,"valid") for i in (0,1)],1)
                 if "efface" in q:  # la peau tirée hors du contour redessiné disparaît : (longueur du trait concernée, largeur, côté)
                     k=max(2,int(len(L)*q["efface"][0])); g=np.gradient(L[:k],axis=0); g/=np.linalg.norm(g,axis=1)[:,None]; g=np.stack([-g[:,1],g[:,0]],1)*q["efface"][2]; w=np.zeros((CAN,CAN),np.uint8); cv2.fillPoly(w,[np.round((np.vstack([L[:k],(L[:k]+g*q["efface"][1])[::-1]])+dec)*16).astype(np.int32)],255,cv2.LINE_AA,4); im=im*(1-w[...,None]/255.).astype(np.float32)
-                m=(effile((CAN,CAN),L[::-1]+dec,q["l"],q["pointe"]) if "pointe" in q else trait((CAN,CAN),L+dec,q["l"]))[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m])
+                m=(effile((CAN,CAN),L[::-1]+dec,q["l"],q["pointe"]) if "pointe" in q else trait((CAN,CAN),L+dec,q["l"]))[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*q.get("encre",ENCRE)[i]/255 for i in range(3)]+[m])
+            if plie: im=fond_pelage(im,tisse(seconde,peau.P,peau.T,Y,dec),plie,out[...,3:])
             inf[n]=(Q.tolist(),bool(app),float(pa[n].tendu))
         else:
             P,T=ma[n]; o=2*np.pi*t
             if n=="tronc" or ("dessous_source" in c and not (n=="queue" and "queue" in c)): X=tr(P)  # avec un dessous, la tête bouge par « souple » ; la queue, seulement si elle a son pivot
             elif n=="tete": g=C["tete"]; X=tourne(P,c["tete"]["pivot"],np.radians(g["hoche"]*np.sin(2*o-2*np.pi*g["retard"])),g["bas"]*np.cos(2*o-2*np.pi*g["retard"]))
-            else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-1)); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
+            else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-g.get("retard",1)))*(np.sign(c["camera"]["F"][0]) if u.releve else 1); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
             im=tisse(F[n],P,T,X,dec)
             if n=="tronc":
+                if "sans_trait" in c: dans=cv2.erode(im[...,3],cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))
                 for m,q in c.get("derriere_contour",{}).items():  # rien du tronc ne dépasse derrière la cuisse proche
                     g=np.zeros((CAN,CAN),np.uint8); L=np.vstack([pe[m].points(pose[m][3],q["contour"]),tr(np.array(q["dehors"],float))]); cv2.fillPoly(g,[np.round((L+dec)*16).astype(np.int32)],255,cv2.LINE_AA,4); im=im*(1-g[...,None]/255.).astype(np.float32)
         out=im+out*(1-im[...,3:])
@@ -644,6 +715,8 @@ def planche(a):
 
 def foulee(u, v):
     """Avancée horizontale à l'écran pendant un cycle, en pixels de peinture."""
+    if u.releve:
+        return u.releve["pas"] * .8944
     return 2 * u.allure["demi_pas"] * u.vues[v]["camera"]["F"][0] / u.allure["appui"]
 
 
