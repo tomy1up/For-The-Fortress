@@ -4,10 +4,10 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-28 — Créatures suivantes : quatre commandes prêtes, dans l'ordre (ouvert)
-**Demandées par le porteur le 28 décembre 2026, pendant ta pause.** L'ordre est proposé par Claude Code, à confirmer par le porteur. À prendre **après la Tortue gardienne et le sud-est du Bouquetin** (entrée suivante), branche `feature/unite-bouquetin`.
+### 2026-12-28 — Créatures suivantes : sept commandes prêtes, dans l'ordre (ouvert)
+**Demandées par le porteur le 28 décembre 2026, pendant ta pause.** Claude Code en proposait quatre, dans cet ordre ; le porteur a répondu « Ajoute les trois autres ». À prendre **après la Tortue gardienne et le sud-est du Bouquetin** (entrée suivante), branche `feature/unite-bouquetin`.
 
-**Pourquoi** : Gueule-de-Vase, le Revenant et l'Aigle n'ont qu'un dessin. Ils montrent leur face même quand ils s'éloignent. Le Golem a une vraie vue de dos, mais sa lave change de bras.
+**Pourquoi** : Gueule-de-Vase, le Revenant et l'Aigle n'ont qu'un dessin. Ils montrent leur face même quand ils s'éloignent. Le Golem, la Braise, le Scorpion et la Taupe ont une vraie face et un vrai dos, mais le jeu les retourne en miroir vers la gauche.
 
 **Enchaîne sans attendre entre les créatures**, elles ne dépendent pas les unes des autres. Pour chacune, **arrête-toi aux images demandées** : le porteur les juge à l'arrêt, à côté de l'illustration. Les autres vues viendront après son accord.
 
@@ -25,6 +25,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 | 2 | Revenant, `enemy.neutral.revenant` | `peinture_se.png`, `peinture_ne.png` | 1150 × 1170, 8 px | `reperes_se_ne.png` |
 | 3 | Aigle des cimes, `enemy.neutral.eagle` | `peinture_se.png`, `peinture_ne.png` | 1300 × 900, 12 px | `reperes_se_ne.png` |
 | 4 | Golem de magma, `enemy.neutral.magma_golem` | `peinture_ne.png`, `peinture_sw.png` | celles des deux dessins d'origine | `reperes_fissures.png` |
+| 5 | Braise, `enemy.neutral.ember` | `peinture_sw.png`, `peinture_nw.png` | 1400 × 1440, 27 px | `reperes_quatre_vues.png` |
+| 6 | Scorpion des dunes, `enemy.neutral.scorpion` | `peinture_ne.png` (retouche), `peinture_sw.png`, `peinture_nw.png` | 1500 × 1200, 11 px | `reperes_quatre_vues.png` |
+| 7 | Taupe des galeries, `enemy.neutral.mole` | `peinture_ne.png` (retouche), `peinture_sw.png`, `peinture_nw.png` | 1500 × 1080, 12 px | `reperes_quatre_vues.png` |
 
 **1. Gueule-de-Vase.** L'illustration `prototype/assets/enemies/rosters/gueule_de_vase_v001.png` sert de sud-est telle quelle. Peins seulement le nord-est, à la même échelle (1 073 px de haut).
 - **Crête** : trois grandes lames au milieu du crâne et de la nuque, pointes vers l'arrière, donc vers nous. Elles cachent une partie de la tête.
@@ -49,9 +52,25 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **`peinture_ne.png`** : pars de `design/essais/golem_virages_v0264/source_dos.png`, même taille de toile. Échange les fissures : la longue, d'un seul tenant du cou au poing, sur le bras droit (à droite de l'image) ; les deux courtes, épaule et avant-bras, sur le gauche.
 - **`peinture_sw.png`** : pars du miroir de `golem_de_magma_v001.png`, même taille de toile, et échange les fissures de la même façon : la longue sur le bras droit, à gauche de l'image.
 - Pierres, trait, pose et lumière ne changent pas. Lave 252/135/21, bord 164/84/36.
-- Le sud-est est l'illustration ; le nord-ouest sera le miroir de l'ancien dos, où la lave est déjà du bon côté. C'est une exception que je propose au porteur, pour ménager ton quota.
+- Le sud-est est l'illustration. Pour le nord-ouest, le miroir de l'ancien dos a déjà la lave du bon côté : **ne le peins pas tant que le porteur ne l'a pas demandé**.
 
-**Pas de commande pour la Braise, le Scorpion et la Taupe** (proposition de Claude Code, à confirmer par le porteur). Ils ont déjà une face et un dos validés. Le Scorpion et la Taupe sont symétriques, donc leur miroir est juste ; la Braise fait environ 22 px de haut en jeu.
+**5 à 7. Règle commune aux trois dernières.** La face et le dos validés restent la référence. À l'ouest, c'est le côté **gauche** du corps qui est près de nous. La lumière garde la même direction dans les quatre vues ; le miroir du jeu la retourne. Une flèche la montre sur chaque repère.
+
+**5. Braise.** Le miroir met ses coques de pierre du mauvais côté. Peins à l'échelle de `design/essais/braise_course_v0264/source_dos.png`, soit l'illustration `braise_v001.png` agrandie 2,02 fois.
+- **Coque du front** : haut de la tête et joue **gauche**, donc au premier plan dans ces deux vues. **Coque du flanc droit** : cachée, au plus son bord.
+- **Flanc gauche** : jamais dessiné. Je propose la lave nue derrière la coque du front, à confirmer par le porteur sur ton dessin.
+- **Flamme** vers l'arrière, trois grandes pointes et une petite. Pied gauche le plus près. Au sud-ouest, les deux yeux restent visibles.
+- **Teintes** : lave 253/79/0, 253/133/0 et 253/207/2, pierre 63/53/63 et 96/92/114, trait 32/16/15.
+
+**6. Scorpion des dunes.** Sud-est : `design/essais/scorpion_v0270/source_scorpion.png`, rien à repeindre. Même échelle partout, environ 1 250 px de large.
+- **Nord-est, retouche** : pars de `design/essais/scorpion_course_v0270/source_dos.png`. La plaque juste derrière la tête a une tache sombre que la face n'a pas : remets-la en ocre. Rien d'autre.
+- **Sud-ouest et nord-ouest** : le contour gris donne la place des membres. Cinq plaques, taches sur la deuxième, la troisième et la tête en partant de la queue. Quatre pattes de chaque côté, deux pinces de même taille, queue dans l'axe.
+- **Teintes** : ocre 252/168/68, 224/131/44 et 187/104/36, ardoise 78/70/80, dessous 71/50/46, trait 10/4/3.
+
+**7. Taupe des galeries.** Sud-est : `design/essais/taupe_v0270/source_taupe.png`, 1 236 px de large, rien à repeindre.
+- **Nord-est, retouche** : pars de `design/essais/taupe_marche_v0270/source_dos.png`, réduite 0,845 fois pour la mettre à l'échelle de la face. La patte avant gauche y a quatre griffes, contre trois de face : retire la plus petite. Ramène le pelage vers celui de la face, moins violet.
+- **Sud-ouest et nord-ouest** : le contour gris donne la place des membres. **Trois griffes à chaque patte.** Peins les mèches du flanc gauche au lieu de retourner celles du droit.
+- **Teintes** : pelage 66/51/69, 82/66/89 et 102/93/124, ventre 111/83/89, peau 195/131/127, griffes 230/208/178 et 185/162/134, trait 28/20/21.
 
 ### 2026-12-28 — Bouquetin des crêtes : peindre le sud-est, seul (ouvert)
 **La commande tient, à ton retour.** Pendant ton absence, j'ai essayé de tirer les vues d'un modèle 3D fait à partir de l'illustration. Le porteur ne les a pas retenues (« Non, attendre Codex », 28 décembre) : il veut ta peinture. Les planches `references/essai_*.png` peuvent t'aider à comprendre un volume, **pas à copier un dessin**. L'illustration du jeu reste le seul modèle.

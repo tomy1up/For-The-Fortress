@@ -338,10 +338,15 @@ Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran :
 | Revenant | un, 311 px de haut | visage montré de dos, bras tendu qui change de côté | Sud-est au propre et nord-est commandés |
 | Aigle des cimes | un, 274 px de large | visage montré de dos | Sud-est au propre et nord-est commandés ; vol jamais essayé |
 | Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Deux retouches commandées |
-| Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Pas de commande proposée |
-| Scorpion, Taupe | face et dos | aucun repéré : animaux symétriques | Pas de commande proposée |
+| Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Sud-ouest et nord-ouest commandés |
+| Scorpion | face et dos | lumière retournée ; une plaque tachée de dos, unie de face | Sud-ouest et nord-ouest commandés, dos à retoucher |
+| Taupe | face et dos | lumière retournée ; patte avant gauche à trois griffes de face, quatre de dos | Sud-ouest et nord-ouest commandés, dos à retoucher |
 
 **Côtés du corps dans l'image** : de face, la droite du personnage est à gauche de l'image ; de dos, elle est à droite. Numéroter les éléments sur le dessin validé et donner leur côté dans la vue à peindre, **sans dessiner un dos soi-même** : pour la Tortue, un croquis faux a été suivi à la lettre. Script : `C:/Projet/.tools/animation_3d/commandes_creatures/reperes.py`.
+
+**Avant de commander les vues qui manquent, compter les détails sur celles qui existent** : griffes, plaques, fissures, coques, pattes. Trois paires validées en novembre se contredisaient (Golem, Scorpion, Taupe), et une nouvelle vue aurait copié l'une ou l'autre. L'illustration de face fait référence ; le dos se retouche.
+
+**Quand le miroir peut servir de repère** : seulement pour un animal symétrique, réduit à son contour gris, sans teintes ni ombres. La flèche de lumière garde la même direction dans les quatre vues. Pour un corps asymétrique (Braise), laisser la toile vide avec les numéros.
 
 **Avant toute commande, regarder les études « quatre orientations fixes » de Codex** (`design/Visuels_*_angles_v0325.md` et `_v0326.md`). Celle du Fantassin humain a suffi, sans nouvelle peinture ni carte des pièces. Il en existe pour :
 
