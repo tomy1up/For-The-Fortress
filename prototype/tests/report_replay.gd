@@ -45,7 +45,7 @@ static func load_and_verify(path: String) -> Dictionary:
 	return verify(parser.data)
 
 ## Jeu de règles des arbres de talents d'un rapport : valeurs d'origine avant la v0.168, équilibrage de la v0.168
-## pour cette version, talents de l'Alliance alignés sur ceux de la Horde de la v0.169 à la v0.343, puis valeurs en vigueur (arbre du chaman renforcé depuis la v0.344).
+## pour cette version, talents de l'Alliance alignés sur ceux de la Horde de la v0.169 à la v0.343, arbre du chaman renforcé de la v0.344 à la v0.352, puis valeurs en vigueur (sommets de Fureur et du chaman renforcés depuis la v0.352).
 static func _minor_version(version: String) -> int:
 	var parts: PackedStringArray = version.split(".")
 	return int(parts[1]) if parts.size() >= 2 and parts[0] == "0" and parts[1].is_valid_int() else 1000000
@@ -56,7 +56,8 @@ static func talent_rules_for(version: String) -> int:
 	var minor: int = int(parts[1])
 	if minor < 168: return Model.MetaTalents.Expanded.RULES_HISTORICAL
 	if minor == 168: return Model.MetaTalents.Expanded.RULES_V168
-	return Model.MetaTalents.Expanded.RULES_V169 if minor < 344 else Model.MetaTalents.Expanded.RULES_CURRENT
+	if minor < 344: return Model.MetaTalents.Expanded.RULES_V169
+	return Model.MetaTalents.Expanded.RULES_V344 if minor < 353 else Model.MetaTalents.Expanded.RULES_CURRENT
 
 ## La brûlure du Pyromancien humain s'applique depuis la v0.221 : les rapports plus anciens se rejouent sans elle.
 static func burn_rules_for(version: String) -> bool:
