@@ -8,6 +8,17 @@ const Replay = preload("res://tests/report_replay.gd")
 const Profile = preload("res://scripts/meta_profile.gd")
 const Scout = preload("res://scripts/mission_scout.gd")
 const SAMPLE: Array = [[3,2,5,0.6],[5,4,2,1.5],[3,0,4,0.4]]
+## Horde après le renfort des talents du sommet, v0.352 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») :
+## mission -> [coefficient de PV Normal, coefficient héroïque, sangliers par vague (3, 5 et 7), éclaireurs elfes par vague (4, 6 et 8)]. Réglages de prototype, fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
+const HORDE_V352: Dictionary = {
+	69:[102,139,0,1],70:[111,125,5,0],73:[114,121,0,0],74:[117,115,0,0],75:[110,117,0,0],77:[111,133,0,0],78:[114,121,0,0],79:[117,119,8,2],80:[120,116,4,0],81:[108,118,10,0],82:[118,111,7,0],83:[111,134,0,0],
+	84:[100,127,10,0],85:[124,120,0,2],86:[103,108,8,0],87:[111,127,0,1],88:[112,125,0,0],89:[113,115,11,0],90:[102,114,5,0],91:[100,122,14,3],92:[106,111,25,0],93:[111,113,0,0],95:[105,118,17,0],96:[106,131,6,0],
+	97:[107,133,6,0],98:[115,105,0,0],99:[129,110,11,0],101:[124,105,17,0],102:[135,111,5,0],105:[167,110,7,0],106:[113,105,0,0],107:[121,129,0,1],108:[121,105,5,0],109:[117,105,12,0],111:[156,113,0,0],112:[125,126,12,0],
+	113:[110,113,0,0],114:[113,127,0,0],115:[143,124,9,0],118:[104,120,10,0],119:[112,132,11,0],121:[163,113,3,0],122:[135,119,0,0],123:[126,121,0,0],128:[122,121,11,0],129:[128,105,0,0],131:[146,105,6,0],132:[146,105,0,0],
+	133:[139,105,0,0],134:[133,105,6,0],136:[116,105,8,0],138:[144,108,0,0],139:[130,111,0,0],141:[141,105,7,0],142:[107,113,17,0],143:[113,121,0,0],144:[113,115,0,0],146:[113,118,0,1],148:[108,106,0,0],149:[106,112,16,0],
+	150:[126,105,0,0],151:[132,105,11,0],152:[166,113,7,0],154:[136,115,0,0],155:[133,113,11,0],156:[133,116,0,0],157:[130,112,0,0],159:[127,120,10,0],160:[132,128,0,0],161:[149,105,7,0],163:[147,105,0,0],165:[148,120,0,2],
+	166:[128,114,6,0],167:[135,115,0,0],168:[142,116,0,0],169:[144,109,0,0],170:[122,112,0,0],171:[129,107,11,0],172:[142,105,10,0],173:[143,109,2,0],175:[150,105,5,0],177:[146,105,0,0],178:[147,110,0,0],179:[143,105,3,0],
+	180:[106,114,11,0],181:[154,109,0,0],182:[137,110,7,0],185:[144,111,0,0],189:[148,105,0,0],191:[123,109,12,0],192:[134,109,5,0],193:[135,105,0,0],194:[124,117,5,0],195:[152,145,0,0],198:[127,130,0,0],199:[134,109,6,0]}
 var checks: int = 0
 var failures: int = 0
 func check(ok: bool, message: String) -> void:
@@ -122,7 +133,7 @@ func verify_catalogue() -> void:
 			check(counted == expected,"Faction %d, mission %d : la reconnaissance compte les renforts" % [faction,number])
 	check(Catalogue.wave_reinforcements(1,0).is_empty() and Catalogue.wave_reinforcements(1,2).is_empty(),"Pas de renfort hors du tableau ni pour une faction inconnue")
 	# Réglages de la v0.252 (fiche `design/Missions_renforts_v0252.md`), plus cinq en v0.256 (Alliance 13, 40, 132 ; Horde 34, 43 ; fiche `design/Missions_renforts_v0256.md`), cinq en v0.344 (Horde 56, 95, 101, 128, 142 ; fiche `design/Arbres_Horde_campagne_v0343.md`), puis seize missions de la Horde encore trop faciles (fiche `design/Missions_faciles_Horde.md`) ; missions 2 et 3 laissées sans renfort.
-	check(Catalogue.WAVE_REINFORCEMENTS[0].keys() == [13,16,23,33,39,40,72,79,105,132,173,178,180] and Catalogue.WAVE_REINFORCEMENTS[1].keys() == [5,6,8,9,10,11,16,19,20,22,30,31,34,36,37,38,41,43,44,56,62,64,72,79,85,91,92,95,101,117,128,131,136,142,151,155,158,172,175,176,192,194],"Les cinquante-cinq réglages renforcés")
+	check(Catalogue.WAVE_REINFORCEMENTS[0].keys() == [13,16,23,33,39,40,72,79,105,132,173,178,180] and Catalogue.WAVE_REINFORCEMENTS[1].keys() == [5,6,8,9,10,11,16,19,20,22,30,31,34,36,37,38,41,43,44,56,62,64,69,70,72,79,80,81,82,84,85,86,87,89,90,91,92,95,96,97,99,101,102,105,107,108,109,112,115,117,118,119,121,128,131,134,136,141,142,146,149,151,152,155,158,159,161,165,166,171,172,173,175,176,179,180,182,191,192,194,199],"Les cinquante-cinq réglages renforcés")
 	# Quantités de la v0.344 : l'armée de référence gagne encore la mission 95 avec 30 sprinters par vague, donc les suites de chapitre ne verraient pas une erreur de saisie.
 	var v344: Dictionary = {56:11,95:17,101:11,128:5,142:14}
 	for number in v344: check(Catalogue.wave_reinforcements(number,1) == [[3,2,v344[number],0.6],[5,2,v344[number],0.6],[7,2,v344[number],0.6]],"Horde, mission %d : %d sprinters aux vagues 3, 5 et 7" % [number,v344[number]])
