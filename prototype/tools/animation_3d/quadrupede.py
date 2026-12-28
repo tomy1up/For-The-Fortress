@@ -451,7 +451,7 @@ class Patte:
     def pose(s,t,corps):
         if s.source: return s.reporte(t)
         if s.rel: return s.suit(t,corps)
-        C=s.C; g=C["avant" if s.av else "arriere"]; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
+        C=s.C; g={**C["avant" if s.av else "arriere"],**s.geste}; A,d=C["demi_pas"]*s.part,C["appui"]*s.part; f=(t+s.phase)%1
         if f<d: u=f/d; x=A*(1-2*u); z=0.; w=0.; leve=doux(u,.78,1)
         else:
             w=(f-d)/(1-d); m=-2*A/d*(1-d)*C.get("elan",1); h=w; x=(2*h**3-3*h**2+1)*-A+(h**3-2*h**2+h)*m+(-2*h**3+3*h**2)*A+(h**3-h**2)*m
@@ -468,13 +468,13 @@ class Patte:
         if f>=d: H=T+rot(r[3]-r[4],sab); T2=T; k=1-doux(w,0,.25); H=H+(P-(T+rot(nez,sab)))*k; T2=T2+(P-(T+rot(nez,sab)))*k
         K=H+rot(r[2]-r[3],a)
         S0=s.plan(corps(s.J[0])); S0=S0+np.array([g["epaule"]*x,0])
-        l1,l2=s.L[0],s.L[1]; v=K-S0; D=np.hypot(*v); Dm=min(D,(l1+l2)*.995); 
+        l1,l2=s.L[0],s.L[1]; v=K-S0; D=np.hypot(*v); q=1-g.get("raccourci",0)*max(0,1-D/(.98*(l1+l2))); l1,l2=l1*q,l2*q; Dm=min(D,(l1+l2)*.995)  # raccourci : part du pli rendue par la perspective, os plus courts, au lieu du coude
         c=np.clip((l1*l1+Dm*Dm-l2*l2)/(2*l1*Dm),-1,1); b0=np.arctan2(v[1],v[0]); e=np.sign(np.cross(r[1]-r[0],r[2]-r[0]))  # même sens de pli qu'au repos
         E=S0+l1*np.array([np.cos(b0-e*np.arccos(c)),np.sin(b0-e*np.arccos(c))])
         s.tendu=D/(l1+l2)
         Q=[S0,E,K,H,T2]; out=[]
         for i,q in enumerate(Q):
-            p=s.ecran(q); prof=[0,.35,.8,1,1][i]; p=p+(s.pente-s.F*1)*q[0]*s.k*prof-(s.pente-s.F)*s.r[i][0]*s.k*prof; out.append(p)
+            p=s.ecran(q); prof=g.get("prof",[0,.35,.8,1,1])[i]; p=p+(s.pente-s.F*1)*q[0]*s.k*prof-(s.pente-s.F)*s.r[i][0]*s.k*prof; out.append(p)
         return np.array(out),sab,(f<d)
 def corps(u,v,t):
     """mouvement du tronc : renvoie une fonction point -> point"""
