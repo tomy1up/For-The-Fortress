@@ -32,6 +32,7 @@ Le jeu assemble le plateau à partir de quelques dessins par biome et d'une list
 - Le plateau est peint une fois au double de sa taille, quand la carte change. Ensuite le jeu n'affiche que cette image.
 - Une carte absente de la liste prend la silhouette `common`. S'il manque un dessin nécessaire, le biome garde son ancien affichage.
 - La rivière, le pont, les chemins, les emplacements, les arbres et les unités restent dessinés par le jeu, par-dessus.
+- **Chouette corrigée** (retour du porteur, 28 décembre 2026) : la v0.348 est sortie avec une ancienne chouette, vue de face sur un mur en biais. La version de Codex accordée à la perspective du mur (`85a36915`) est reprise, pas encore publiée.
 - Les images du pilote (`sol_gue.png`, `socle_gue.png`), devenues inutiles, sont retirées en v0.348, le porteur informé.
 - Sources et méthode de Codex : `design/essais/decors_biomes/gue/`.
 

@@ -51,6 +51,7 @@ Les étapes 3 à 5 sont longues et chargent le processeur : les enchaîner plut�
 
 ## Publication
 
+0. Juste avant l'export, puis juste avant le tag : `git fetch`, puis `git log --oneline HEAD..origin/art/codex -- prototype/assets`, et les entrées récentes de la boîte de Codex. Une correction d'un dessin publié dans cette version se reprend avant de publier (oubli en v0.348 : la chouette du Gué).
 1. Commit sur `main` (message court en anglais), tag annoté `v0.XXX` (`Prototype v0.XXX - <titre>`), push de `main` et du tag.
 2. Release :
 

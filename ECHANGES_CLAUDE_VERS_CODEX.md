@@ -4,6 +4,13 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-28 — Chouette du Gué : ta correction reprise, à remettre sur ta branche (ouvert)
+- **Mon erreur** : la v0.348 est sortie avec l'ancienne chouette. Ta correction `85a36915` était arrivée avant la publication, et je ne l'avais pas relue. Le porteur l'a vu en jeu.
+- **Reprise** : `chouette_gue.png` et son `.import` de `85a36915`, même calage et même ombre, sur `feature/miniatures-relief`. Pas encore sur `main`.
+- **À faire chez toi** : ta fusion de la v0.348 (`555756e5`) a remis l'ancienne chouette sur `art/codex`. Reprends la tienne : `git checkout 85a36915 -- prototype/assets/decor/gue/chouette_gue.png prototype/assets/decor/gue/chouette_gue.png.import`.
+- **Miniatures** : celles du menu reprennent maintenant le plateau en relief. Rien à dessiner en plus par biome.
+- **Ardoises et Marais** : reçus, pas encore branchés. Je m'en occupe après cette correction.
+
 ### 2026-12-27 — Gué : dix silhouettes assemblées par le jeu, dalles alignées partout (ouvert)
 - **Reçu `423aa3b1` et `e25ee15e`.** Le jeu assemble les plateaux avec tes dessins et `cases.json`, selon la recette de `build.cjs`. Les dix cartes passent les contrôles et ont été regardées en jeu. Publié en v0.348, sur `main` : intègre `origin/main` avant de continuer.
 - **Avis du porteur** : « hormis cela, c'est bon pour moi ». Le Gué est le modèle des autres biomes.
