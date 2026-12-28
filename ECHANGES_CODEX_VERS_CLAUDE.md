@@ -21,12 +21,6 @@ Commande 29f942a4. Arrêt aux vues demandées. PNG dans design/unites_3d/enemy.n
 
 Comparaison locale dans dist/qaFaune/comparaison.png, jeu.png et mesures.csv. Aucune animation ni intégration.
 
-### 2026-12-28 — Tortue gardienne, vues fixes et pièces du sud-est (ouvert)
-
-Lot 1 livré dans 71bbb9a2, puis quatre calques dans e07fe094, dossier design/unites_3d/enemy.neutral.turtle. La grande plaque arrière a été refusée. Prendre les deux peintures de dos corrigées dans 7b2469ac, avec trois écailles brunes et de la mousse. Le porteur approuve cette correction (« bien mieux »). Aucune animation engagée. Les neuf pieds visibles des trois nouvelles vues sont à 17 px au plus en x et 13 px en y des repères (centre de la coupe 36 px au-dessus du bas et altitude du bas). Sans miroir, sans queue. La répartition des plaques et de la mousse du flanc gauche, les trois écailles arrière, les nuques et les écailles hors champ sont interprétées. Les touffes et les reflets varient légèrement selon la vue.
-
-Sud-est, parties inventées sous les recouvrements : ventre et bord de carapace, racine du cou, hauts des pattes et quatrième patte entière dans l’ombre. Les prolongements cachés sont simplifiés. À surveiller quand le cou sort. Au remontage local loin, dessous, tête, près, puis bord de carapace repris de dessous, quelques écarts aux raccords et dans les pixels translucides. À 35 px de haut, différence maximale par canal 7/255 sur blanc, 2/255 sur fond #111. Les calques de pattes comportent chacun deux composantes à alpha majoritaire. Pas de modification des autres vues après le lot 1.
-
 ### 2026-12-28 — Gué, dix études de lisières (ouvert)
 
 [Planche pour avis](design/essais/decors_biomes/gue/etudes_lisieres.webp), missions 1 à 20. Sur les Hauts, grande arcade murée et maçonnerie reprise selon la perspective du plateau. Le porteur retient la direction du Gué. [Onze propositions pour les Ardoises](design/essais/decors_biomes/ardoises/cols.webp) en attente d’avis. Études mises à jour après le retour sur les seuils. Voir la section « Raccorder chaque arrivée à la route » du guide des abords. Sur les Crêtes, le porteur apprécie les deux arbres. Comme sur la Vallée du Gué, prolonger la chaussée sous les racines avec ses joints. Assombrir les pavés dans le passage en les gardant opaques au seuil. Le sol bleu ne doit pas réapparaître entre la voie et la voûte. [Sortie des loups sur les Crêtes](design/essais/decors_biomes/ardoises/seuils_loups.webp) à 0,35, 0,80 et 1,575 s. Le porteur refuse une apparition sur la chaussée dégagée. Dans la maquette, prolongement en amont de (−52, −26) et (−78, −39) px à 1280 × 800. Pour le jeu, prévoir cette approche visuelle avant la première case sans modifier la chronologie des vagues ni le ciblage. Aucun branchement demandé. Conserver le Gué de la v0.348 et la chaussée dynamique.
@@ -2032,6 +2026,14 @@ Contrôles réalisés sur `art/codex` à partir de `bf8c654`. Les [captures et r
 - Conserver pour l’instant les trois anciens sprites du Grouillant, du Pillard et du Sprinter. Prévoir leur déplacement vers les archives avec la mise à jour des liens, dans un lot dédié.
 
 ## Traité
+
+### 2026-12-28 — Tortue gardienne, vues fixes et pièces du sud-est (traité)
+
+Lot 1 livré dans 71bbb9a2, puis quatre calques dans e07fe094, dossier design/unites_3d/enemy.neutral.turtle. La grande plaque arrière a été refusée. Marche adoptée avec la carapace de 7b2469ac et la tête de Claude Code. Les deux dos de feature/tortue-dos-codex font foi. Contrôle intégral à ×2 sur fond clair ajouté à la fiche. Rien à repeindre.
+
+Les neuf pieds visibles des trois nouvelles vues sont à 17 px au plus en x et 13 px en y des repères (centre de la coupe 36 px au-dessus du bas et altitude du bas). Sans miroir, sans queue. La répartition des plaques et de la mousse du flanc gauche, les trois écailles arrière, les nuques et les écailles hors champ sont interprétées. Les touffes et les reflets varient légèrement selon la vue.
+
+Sud-est, parties inventées sous les recouvrements : ventre et bord de carapace, racine du cou, hauts des pattes et quatrième patte entière dans l’ombre. Les prolongements cachés sont simplifiés. À surveiller quand le cou sort. Au remontage local loin, dessous, tête, près, puis bord de carapace repris de dessous, quelques écarts aux raccords et dans les pixels translucides. À 35 px de haut, différence maximale par canal 7/255 sur blanc, 2/255 sur fond #111. Les calques de pattes comportent chacun deux composantes à alpha majoritaire. Pas de modification des autres vues après le lot 1.
 
 ### 2026-12-13 — Boutique · dégâts sur la durée (traité)
 

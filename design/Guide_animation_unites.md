@@ -111,6 +111,7 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] L'accord d'envoi à Tripo couvre toutes les images de l'unité.
 
 **À la livraison de Codex, avant tout réglage**
+- [ ] Avant chaque livraison, examiner chaque silhouette entière à ×2 sur fond clair, y compris les zones non retouchées. Suivre le contour sans interruption, vérifier la netteté des joints et rechercher les résidus de détourage.
 - [ ] Même hauteur de personnage et semelles sur la même ligne dans les quatre vues (orc : 493 px, à 1 px près).
 - [ ] Mêmes teintes par matière que la vue sud-est ; même façon de peindre les ombres, sans facettes dans une vue et dégradés dans une autre.
 - [ ] Arme, sangles, boucles et accessoires du même côté du corps dans les quatre vues ; rien ne disparaît sans raison d'une vue à l'autre.
