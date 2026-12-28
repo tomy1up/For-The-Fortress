@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-28 — Gué, dix études de lisières (ouvert)
+
+[Planche pour avis](design/essais/decors_biomes/gue/etudes_lisieres.webp), missions 1 à 20. Sur les Hauts, grande arcade murée et maçonnerie reprise selon la perspective du plateau. Attendre le retour du porteur. Aucun branchement demandé. Conserver le Gué de la v0.348 et la chaussée dynamique.
+
 ### 2026-12-28 — Ardoises, étude du col fortifié (ouvert)
 
 Le porteur valide le principe de la faille 1 et demande le même traitement pour la grotte 2. [Maquette des deux départs](design/Visuels_Abords_des_biomes.md) avec schiste_e1.png et grotte_e2.png. Abandonner les anciens premiers plans et le trajet anticipé. Avis attendu sur la seconde entrée. Ne rien intégrer pour le moment.

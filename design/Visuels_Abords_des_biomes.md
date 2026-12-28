@@ -23,6 +23,14 @@ Dessiner d’abord un lieu dans lequel passe la route. Prolonger ses matières, 
 
 Comparer chaque essai aux unités et aux deux forteresses à taille native. Reprendre leur épaisseur de contour, leurs ombres franches, leurs matériaux et leur vocabulaire architectural. Réserver les contrastes les plus forts aux silhouettes en combat. Toute entrée doit avoir une provenance lisible, avec un seuil dans le prolongement de la première dalle.
 
+## Gué — dix lisières à examiner
+
+[Planche des dix études](essais/decors_biomes/gue/etudes_lisieres.webp) du 28 décembre. Les missions 11 à 20 reprennent les tracés de 1 à 10. Les décors évoluent de la vallée à la chouette au bois humide, aux hauteurs fortifiées et aux îlots. Viennent ensuite les ruches, la gorge, le verger en terrasses, les saules au crépuscule, la palissade et les remparts entourés de douves.
+
+Sur les Hauts, le mur de soutènement ferme la grande arcade. Aligner les assises et les chapiteaux sur la pente projetée de la rive qui les porte. Garder les piles verticales. Vérifier les changements de plan sur chaque retour de mur. Le seul passage ouvert vers le chemin débouche au premier pavé.
+
+Galerie locale dans dist/qaGue/galerie.html. Essais de combat sur copie de la v0.347, missions 1 à 10 en alternant les factions. Les chemins visibles servent au calage. Conserver la chaussée dynamique en jeu et vérifier le raccord des premières dalles et la sortie des unités en mouvement avant adoption.
+
 ## Ardoises — étude du col fortifié
 
 Le porteur a refusé la paroi rectiligne et son assemblage de rochers répétés. [Étude de la mission 21](essais/decors_biomes/ardoises/col_m21.webp) en attente d’avis. Un sentier en lacet sort du défilé en hauteur, une cavité sous un surplomb enneigé abrite le passage bas. Composer la géographie et ses accès ensemble, en vérifiant la silhouette du relief avec les panneaux ouverts.

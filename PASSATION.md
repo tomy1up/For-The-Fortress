@@ -106,6 +106,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 28 décembre 2026 — Codex
 
+Gué, dix études en attente d’avis. Galerie locale dist/qaGue/galerie.html et planche design/essais/decors_biomes/gue/etudes_lisieres.webp. Grande arcade des Hauts murée et remise en perspective. Jeu inchangé.
+
 Avant tout prochain décor, lire [les abords des biomes](design/Visuels_Abords_des_biomes.md). Direction du porteur du 28 décembre, à expérimenter en jeu. Besoins techniques consignés dans la boîte de Claude.
 
 Loup de meute, dos et pattes avant pliées livrés de 32bea29e à a5afe2c0. Planche locale dist/wolf28/quatre.png. Contrôle statique effectué, essai en mouvement à faire par Claude sur feature/unite-loup. Branche art/codex à jour de main v0.348.
