@@ -17,7 +17,7 @@ Animation de Claude Code sur les peintures de Codex. Accords du porteur : démar
 - **Marche** : 192 poses regardées, puis en combat dans les deux factions : quatre directions, virages et recouvrements, à ×1,5.
 - **Régression visuelle** : 273 écrans comparés aux références. 114 changent : les 96 vues des défenseurs, dont le loup est la cible, 6 effets et 12 vues d'attaquants ; tous ont été regardés en gros plan, seuls les loups y sont différents. Quatre nouvelles captures suivent le Loup dans ses quatre directions.
 - **Défauts volontaires** : sept sur sept détectés.
-- **Paquet** : @PAQUET@
+- **Paquet** : 1 050 lancements sur 1 050, fichiers comparés aux sources ; 35 écrans du jeu exporté identiques aux références.
 
 ## Limites
 
