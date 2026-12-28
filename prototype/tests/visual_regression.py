@@ -85,6 +85,8 @@ def scenarios(types, groups):
             yield f"bear_{faction}_volcano62play", base + ["--capture-campaign=volcano62play", "--capture-mountain-defence", "--capture-timeline=4:20,4:43.5"], True
             # Loup de meute (unité neutre, vague 2) : la première image le montre de face vers la gauche et de dos vers la gauche, la seconde de face et de dos vers la droite.
             yield f"wolf_{faction}_volcano62play", base + ["--capture-campaign=volcano62play", "--capture-mountain-defence", "--capture-timeline=2:32,2:44"], True
+            # Tortue gardienne (unité neutre, vague 4 du chapitre 2) : les deux tortues de face vers la gauche, puis une de dos et une de face avec les loups devant.
+            yield f"turtle_{faction}_ford11play", base + ["--capture-campaign=ford11play", "--capture-mountain-defence", "--capture-timeline=4:9,4:18"], True
             # Unité héroïque (types 48 et 49) posée en E3 de la mission 171 en Héroïque : garde, puis combat.
             yield f"hero_{faction}_coast171play", base + ["--capture-campaign=coast171play", "--capture-difficulty=1", "--capture-heroic-unit", "--capture-seed=3", "--capture-timeline=1:5,1:12"], True
         if "effects" in groups:
