@@ -233,12 +233,16 @@ def decoupe_dessous(u, v):
         for q in l:
             if "dehors" in q:
                 G[..., 3] *= 1 - poly(sh, q["dehors"])
-            sain = cv2.erode(((G[..., 3] > 250) & ~encre(G)).astype(np.uint8), noyau(3)) > 0
-            m = ((trait(sh, q["ligne"][:q.get("ote")], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
+            sain = cv2.erode(((G[..., 3] > 250) & ~encre(G)).astype(np.uint8), noyau(q.get("marge", 3))) > 0
+            m = ((trait(sh, q["ligne"][q.get("depuis", 0):q.get("ote")], 2 * q["l"] + 6) > .5) | (poly(sh, q["net"]) > .5 if "net" in q else False)) & (G[..., 3] > 8) & ~sain
             G[..., :3][m] = proche(G[..., :3], sain)[m]
     F["tronc"] = T
     for nom, g in c.get("grossit", {}).items():
         F[nom] = agrandi(c["os"][nom], g)[1](F[nom])
+    for nom in c.get("pliee", {}):  # seconde peinture de la patte, coude plié : `une` la prend quand la patte se lève
+        G = u.peinture(v, "pliee_source").astype(float)
+        G[G[..., 3] < 6, :3] = ENCRE
+        np.save(u.couche(v, nom + "_pliee"), G.round().astype(np.uint8))
     for nom, G in F.items():
         np.save(u.couche(v, nom), np.clip(G, 0, 255).round().astype(np.uint8))
     return F
@@ -463,14 +467,14 @@ def seg(P,a,b):
     d=b-a; t=((P-a)@d)/(d@d); q=a+np.clip(t,0,1)[:,None]*d; return t,np.linalg.norm(P-q,axis=1)
 class Peau:
     """Déformation la plus rigide possible (Sorkine, Alexa 2007)"""
-    def __init__(s,al,attache,J,larg,retient=None,sens=None):
+    def __init__(s,al,attache,J,larg,retient=None,sens=None,bras=None):
         s.sens=sens
         s.P,s.T=maille(al); n=len(s.P); P=s.P
         e=np.vstack([s.T[:,[0,1]],s.T[:,[1,2]],s.T[:,[2,0]]]); e=np.unique(np.sort(e,1),axis=0); s.E=np.vstack([e,e[:,::-1]])
         g=np.zeros((2000,2000),np.uint8); cv2.fillPoly(g,[np.array(attache,np.int32)],1); s.fixe=g[P[:,1].astype(int).clip(0,1999),P[:,0].astype(int).clip(0,1999)]>0
         s.h=[]; pris=s.fixe.copy()
         t3,d3=seg(P,J[3],J[4]); sab=(((P-J[3])@(J[4]-J[3]))/np.dot(J[4]-J[3],J[4]-J[3])>.3)&~pris&(d3<larg[2]); s.h.append((3,np.flatnonzero(sab))); pris|=sab
-        for i,(lo,hi,l) in ((2,(.45,.75,larg[1])),(1,(.35,.62,larg[0]))):
+        for i,(lo,hi,l) in ((2,(.45,.75,larg[1])),(1,(.35,.62,larg[0])))+(((0,bras),) if bras else ()):  # `bras` : la patte pliée est peinte avec son bras, qui suit lui aussi le squelette
             t,d=seg(P,J[i],J[i+1]); k=(t>lo)&(t<hi)&(d<l)&~pris; s.h.append((i,np.flatnonzero(k))); pris|=k
         L=np.zeros((n,n)); np.add.at(L,(s.E[:,0],s.E[:,0]),1.); np.add.at(L,(s.E[:,0],s.E[:,1]),-1.)
         s.w=np.zeros(n); s.w[s.fixe]=50
@@ -542,7 +546,24 @@ def monde(u,v):
         a[...,:3]*=a[...,3:]; F[n]=a
     sens=lambda n:np.array(c["camera"]["F"])/np.linalg.norm(c["camera"]["F"])*(1 if n.startswith("arriere") else -1)
     pe={n:Peau(F[n][...,3],c["attache"][n],np.array(c["os"][n],float),C["largeurs"],c.get("retient",{}).get(n),sens(n)) for n in c["os"]}
+    for n,d in c.get("pliee",{}).items():
+        a=np.load(u.couche(v,n+"_pliee")).astype(np.float32)/255; a[...,:3]*=a[...,3:]; F[n+"_pliee"]=(a,Peau(a[...,3],[[0,0],[1,0],[1,1]],np.array(d["os"],float),C["largeurs"],bras=d["bras"]))
     _M[v]=(F,pe,{n:Patte(u,v,n) for n in c["os"]},{n:maille(F[n][...,3],40) for n in c["ordre"] if n not in c["os"]}); return _M[v]
+def part_pliee(d,f):
+    """Part de la patte peinte coude plié à la pose f : `poses` donne la première et la dernière, `fondu` la durée de chaque bascule, en poses."""
+    a,b=d["poses"]; x,l,e=(f-a)%N,(b-a)%N,d["fondu"]; return float(doux(x,0,e)*(1-doux(x,l-e,l))) if x<l else 0.
+def vers_pliee(p,X,p2,X2,reperes,w):
+    """Passage de forme entre les deux peintures de la patte : leurs contours sont tirés vers la même position, aux `reperes` (mêmes points sur l'une et sur l'autre). Un simple fondu laisserait un double trait."""
+    A,B=p.points(X,reperes[0]),p2.points(X2,reperes[1]); M=A*(1-w)+B*w
+    def tire(X,L): k=1/(((X[:,None]-L[None])**2).sum(2)+9)**1.5; return X+(k@(M-L))/k.sum(1)[:,None]
+    return tire(X,A),tire(X2,B)
+def fond_pelage(a,b,w,corps):
+    """Un seul contour à la fois, celui de la peinture dominante : seul le pelage passe d'une couleur à l'autre. Hors de ce contour, l'autre peinture ne paraît que devant le corps."""
+    if w>=1: return b
+    if w>=.5: a,b,w=b,a,1-w
+    encre=lambda i:cv2.dilate(((i[...,:3].sum(2)<.45*i[...,3])|(i[...,3]<.98)).astype(np.uint8),np.ones((5,5),np.uint8)).astype(np.float32)
+    m=(w*cv2.GaussianBlur((1-encre(a))*(1-encre(b)),(0,0),1.2))[...,None]
+    return (a*(1-m)+b*m+b*(1-a[...,3:])*min(1,2*w)*corps).astype(np.float32)
 def une(a):
     ide,sortie,v,f=a; u=_U.setdefault(ide,None) or Unite(ide); _U[ide]=u; F,pe,pa,ma=monde(u,v); c,C=u.vues[v],u.allure; t=(f-1)/N; tr=corps(u,v,t); dec=np.array([CAN/2,SOL])-np.array(c["camera"]["centre"]); out=np.zeros((CAN,CAN,4),np.float32); inf={}
     def tourne(P,piv,an,dy=0): ca,sa=np.cos(an),np.sin(an); return tr(np.array(piv,float)[None])+(P-piv)@np.array([[ca,sa],[-sa,ca]])+np.array([0,dy])
@@ -550,7 +571,9 @@ def une(a):
     for n in pe: Q,sab,app=pa[n].pose(t,tr); pose[n]=(Q,sab,app,pe[n].pose(Q,sab,tr))
     for n in c["ordre"]:
         if n in pe:
-            Q,sab,app,X=pose[n]; im=tisse(F[n],pe[n].P,pe[n].T,X,dec); nu=n+"_nu" in F
+            Q,sab,app,X=pose[n]; plie=part_pliee(c["pliee"][n],f) if n in c.get("pliee",{}) else 0.
+            if plie: seconde,peau=F[n+"_pliee"]; X,Y=vers_pliee(pe[n],X,peau,peau.pose(Q,sab,tr),c["pliee"][n]["reperes"],plie)
+            im=tisse(F[n],pe[n].P,pe[n].T,X,dec); nu=n+"_nu" in F
             if C.get("comble"):  # pli de l'articulation : la peau repliée laisse des dents de scie, l'encre les ferme
                 k=C["comble"]; al=im[...,3]; w=np.zeros((CAN,CAN),np.uint8)
                 for q in Q[1:4]: cv2.circle(w,tuple(int(x) for x in np.round(np.asarray(q)+dec)),75,1,-1)
@@ -566,7 +589,8 @@ def une(a):
                 L=pe[n].points(X,file(q["ligne"],3)); z=np.exp(-.5*(np.arange(-12,13)/(q["lisse"]/3))**2); z/=z.sum(); L=np.stack([np.convolve(np.pad(L[:,i],12,mode="reflect",reflect_type="odd"),z,"valid") for i in (0,1)],1)
                 if "efface" in q:  # la peau tirée hors du contour redessiné disparaît : (longueur du trait concernée, largeur, côté)
                     k=max(2,int(len(L)*q["efface"][0])); g=np.gradient(L[:k],axis=0); g/=np.linalg.norm(g,axis=1)[:,None]; g=np.stack([-g[:,1],g[:,0]],1)*q["efface"][2]; w=np.zeros((CAN,CAN),np.uint8); cv2.fillPoly(w,[np.round((np.vstack([L[:k],(L[:k]+g*q["efface"][1])[::-1]])+dec)*16).astype(np.int32)],255,cv2.LINE_AA,4); im=im*(1-w[...,None]/255.).astype(np.float32)
-                m=(effile((CAN,CAN),L[::-1]+dec,q["l"],q["pointe"]) if "pointe" in q else trait((CAN,CAN),L+dec,q["l"]))[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*ENCRE[i]/255 for i in range(3)]+[m])
+                m=(effile((CAN,CAN),L[::-1]+dec,q["l"],q["pointe"]) if "pointe" in q else trait((CAN,CAN),L+dec,q["l"]))[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*q.get("encre",ENCRE)[i]/255 for i in range(3)]+[m])
+            if plie: im=fond_pelage(im,tisse(seconde,peau.P,peau.T,Y,dec),plie,out[...,3:])
             inf[n]=(Q.tolist(),bool(app),float(pa[n].tendu))
         else:
             P,T=ma[n]; o=2*np.pi*t

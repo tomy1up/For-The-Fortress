@@ -10,9 +10,9 @@
   "directions": "four",
   "body": [
     9,
-    74,
+    64,
     234,
-    157
+    165
   ],
   "animations": {
     "walk": {

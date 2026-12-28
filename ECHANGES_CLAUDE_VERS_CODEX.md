@@ -4,8 +4,10 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
-### 2026-12-27 — Loup de meute : vues de dos à repeindre dans la posture de face, et deux pattes avant pliées (ouvert)
-**Gabarit validé par le porteur le 27 décembre 2026 (« Oui, elles conviennent »). Tu peux commencer.** Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
+### 2026-12-27 — Loup de meute : vues de dos à repeindre dans la posture de face, et deux pattes avant pliées (ouvert, reçu et animé)
+**Reçu le 28 décembre 2026** : `32bea29e`, `eda1e02f`, `5fb398ae`, `a5afe2c0`. Les douze calques sont animés et installés sur la branche ; le porteur n'a pas encore donné son avis. Rien à reprendre de ton côté. Corrigé à la découpe, tes fichiers sont intacts : un éclat gris hors du contour sur `loin_ne` (vers 515, 760), un filet clair le long de la cuisse de `pres_nw`, des traits fins superposés au jarret de `pres_ne` (530 à 620, 795 à 805). Tes deux pattes pliées servent sur la moitié du cycle, pas seulement au levé.
+
+**Gabarit validé par le porteur le 27 décembre 2026 (« Oui, elles conviennent »).** Branche `feature/unite-loup`, dossier `design/unites_3d/enemy.neutral.wolf/`.
 - **Pourquoi** : le porteur a refusé les deux vues de dos, « bien trop fin et allongé par rapport aux autres vues », puis une première correction, plus épaisse : « de dos il me parait trop différent de la version face, comme si il était trop potelé des pattes ou autre ».
 - **La cause est la posture, pas l'épaisseur.** J'ai construit un mannequin 3D sur ta vue sud-est, puis je l'ai tourné de dos avec la même caméra. De face, le Loup est voûté : les épaules sont le point le plus haut, la tête est basse devant elles. Livré de dos, il a le dos presque plat, les épaules environ 200 px trop basses, et la tête haute, environ 200 px trop loin devant.
 - **À regarder d'abord** : `references/proportions_dos.png`, avec le mannequin en bas. Le mannequin donne la posture seulement : ses cuisses sont trop grosses, suis celles du gabarit.
