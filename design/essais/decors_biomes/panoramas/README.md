@@ -18,3 +18,7 @@ Depuis `dist/qaMondes`, utiliser Node 26 et sharp 0.35.6 dans NODE_PATH. Sous Po
 4. Après la fin des captures, lancer `node "$d/gallery.cjs"` puis `node "$d/audit.cjs"`. Le contrôle compare les dates, les dimensions, les coordonnées de départ et les axes des 363 passages. Il ne prouve pas l’absence de recouvrement pour chaque gabarit. Pour les planches de détail, lancer `node "$d/review.cjs" 1 2 3 4 5 6 7 8 9 10`.
 
 Avant branchement, juger les raccords et la lisibilité à taille native. Contrôler les grands ennemis en mouvement, l’occultation par le premier plan, les variantes de faction et les effets spécifiques des cartes. Les pavages des maquettes illustrent le résultat recherché pour le tracé du jeu.
+
+## Reprise des 303 passages des missions 41 à 200
+
+Chaque rive.webp forme un flanc continu. Sa position dépend du contour opaque au droit de toutes les voies. Garder la première rangée de dalles sur la droite y + x / 2 = 503. Le pavage traverse le seuil et se perd dans son ombre. Le mode Sorties de la galerie masque le loup derrière le jambage proche. Cette occultation reste une étude pour le loup. Pour le jeu, vérifier les grands gabarits et faire passer les unités derrière les occultants du premier plan. La capture Godot montre les décors fixes, la simulation animée est distincte.

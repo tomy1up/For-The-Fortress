@@ -78,3 +78,7 @@ Comparer plusieurs missions en préparation et en combat, panneau supérieur dro
 ## Atlas du 29 décembre 2026
 
 Les [études des 200 missions](essais/decors_biomes/panoramas/README.md) sont prêtes à comparer. Vérifier séparément les passages espacés de deux cases et contrôler la date des miniatures après chaque nouvelle génération des décors. Le décalage du seuil se mesure sur l’axe de marche et se reporte aussi sur le début de la sortie simulée.
+
+### Entrées et silhouette du terrain
+
+Une porte isolée au milieu du sol reste artificielle même si le pavage est centré. Dessiner d’abord un flanc continu lié aux bords de l’écran, puis ménager les passages dans sa masse. Comparer les échelles, la netteté des contours et les aplats de lumière aux unités dans le même cadrage. Contrôler les deux bords de chaque route jusqu’à l’intérieur, la première silhouette dans l’ombre, le passage devant le montant éloigné et derrière le montant proche, puis la sortie en pleine lumière. Ne jamais valider le raccord uniquement sur les coordonnées.

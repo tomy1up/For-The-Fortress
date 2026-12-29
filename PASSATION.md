@@ -146,6 +146,8 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 Atlas des 200 missions à juger dans dist/qaMondes/galerie.html. Voir design/essais/decors_biomes/panoramas/README.md. Garder les dossiers actifs qaMondes, qaGue, qaArdoises et qaBoar. Aucun branchement. Main v0.353 intégrée, chouette identique à 85a36915.
 
+Reprise du 29 décembre, missions 41 à 200. Huit flancs continus et 303 seuils raccordés. Aperçu du loup dans dist/qaMondes/sorties.gif. L’occultation du premier plan est simulée dans la galerie. Attendre la revue avant intégration.
+
 Commande 29f942a4, huit créatures du Bouquetin à la Taupe, 17 images prêtes pour avis à l’arrêt. Voir la boîte Codex vers Claude pour le détail et dist/qaFaune/comparaison.png pour la planche. Ne pas poursuivre les autres vues avant avis.
 
 Tortue gardienne, peintures 71bbb9a2, calques e07fe094 puis correction des deux vues de dos pour remplacer la plaque unique par trois écailles. Marche avec carapace de 7b2469ac adoptée. Les dos NE et NW de feature/tortue-dos-codex font foi (tête de Claude Code, sommet abaissé, teintes et finitions corrigées). Rien à repeindre. Contrôles dans dist/qaTortue. Main v0.351 intégré, chouette identique à 85a36915. Pour les décors 1280 × 800, conserver les éléments importants hors des panneaux gauche (24–302, 122–753), supérieur droit (946–1256, 96–236) et bas (330–1256, 608–760).

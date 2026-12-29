@@ -87,6 +87,36 @@ async function render(m) {
     .removeAlpha()
     .raw()
     .toBuffer()
+  // Back the whole playable edge with one continuous bank. For the first
+  // row of tiles, y + x / 2 = 503. Leave room for both jambs on the bank.
+  const width = 997 + ((i * 37) % 149)
+  const left = 958 - width
+  const source = S(dir + 'rive.webp')
+  const { data, info } = await source
+    .clone()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  // Seat the mouths against the actual rock / root silhouette at each lane.
+  let top = 0
+  for (const v of starts) {
+    const [ex] = xy([0, v])
+    let rim = 0
+    for (let dx = -44; dx <= 23; dx++) {
+      let x = Math.round(((ex + dx - left) * info.width) / width),
+        y = info.height - 1
+      while (y > 0 && data[(y * info.width + x) * 4 + 3] < 170) y--
+      rim = Math.max(rim, ((y + x / 2) * width) / info.width)
+    }
+    top = Math.min(top, Math.floor(489 - rim - left / 2))
+  }
+  const bank = await source
+    .resize(width)
+    .modulate({
+      brightness: [0, 0, 0, 0.83, 0.88, 0.87, 0.82, 0.87, 0.81, 0.76, 0.93][b],
+    })
+    .png()
+    .toBuffer()
+  layers.push({ input: bank, left, top })
   for (let [u, v] of cells.values())
     if (u >= 0) avoid.push([...xy([u, v]), 29, 16])
   for (let p of m.slots) {
@@ -99,6 +129,7 @@ async function render(m) {
     Array.from({ length: 8 }, (_, j) => S(dir + j + '.webp').metadata()),
   )
   function prop(j, x, y, w, check = true) {
+    if (check && y + x / 2 < 535) return false
     if (j >= 2) w = Math.min(w, (134 * imgs[j].width) / imgs[j].height)
     let hh = (w * imgs[j].height) / imgs[j].width
     if (
@@ -116,17 +147,22 @@ async function render(m) {
   }
   starts.sort((a, b) => a - b)
   for (let [k, v] of starts.entries()) {
-    let j = (i + k + (b == 3 ? 0 : 1)) % 2,
+    let j =
+        b === 5 && starts.length > 1
+          ? starts.length === 3 && k === 1
+            ? 1
+            : 0
+          : (i + k + (b == 3 ? 0 : 1)) % 2,
       [cx, cy, w] = portals[b][j],
       close = starts.some((t) => Math.abs(t - v) == 2)
-    if (starts.length > 1) w *= close ? 0.75 : 0.87
+    if (starts.length > 1) w *= close ? 0.76 : 0.93
     let [x, y] = xy([0, v]),
       d =
         close && starts[k + 1] == v + 2
           ? 4
           : close && starts[k - 1] == v - 2
             ? 48
-            : 18
+            : 13
     x -= d
     y -= d / 2
     let hh = (w * imgs[j].height) / imgs[j].width
@@ -137,33 +173,9 @@ async function render(m) {
     pick = () => list[Math.floor(r() * list.length)]
   let flank = [0, 0, 0, 6, 7, 7, 3, 6, 5, 6, 4][b]
   for (let g of gates) {
-    for (let k = 0; k < 3; k++) {
-      let x = g.x - 72 - k * 46,
-        y = g.y + 14 + k * 18
-      if (
-        gates.some(
-          (o) => o !== g && Math.abs(o.x - x) < 74 && Math.abs(o.y - y) < 65,
-        )
-      )
-        break
-      prop(k === 1 ? pick() : flank, x, y, 48 + r() * 38, false)
-    }
-    if (
-      !gates.some(
-        (o) =>
-          o !== g &&
-          Math.abs(o.x - g.x + 70) < 81 &&
-          Math.abs(o.y - g.y - 22) < 72,
-      )
-    )
-      prop(flank, g.x - 55, g.y + 27, 37, false)
-  }
-  for (let g of gates) {
-    let near = gates.some((o) => o !== g && Math.abs(o.x - g.x) < 125)
-    if (!near) {
-      let j = [0, 0, 0, 7, 7, 6, 3, 7, 5, 5, 7][b]
-      prop(j, g.x - 93, g.y - 10, 100, false)
-    }
+    // Let the base disappear into the neighbouring bank, clear of the lane.
+    if (!gates.some((other) => other.v > g.v && other.v - g.v <= 3))
+      prop(flank, g.x - 65, g.y + 29, 41, false)
   }
   for (let k = 0; k < 100; k++) {
     let rear = i % 3 === 0 && k < 20
@@ -177,11 +189,11 @@ async function render(m) {
     )
       break
   }
-  for (let k = 0; k < 80 && objects.length < 15; k++)
+  for (let k = 0; k < 80 && objects.length < 10; k++)
     prop(pick(), 345 + r() * 809, 230 + r() * 349, 29 + r() * 28)
   for (let p of m.trees) {
     let [x, y] = xy(p)
-    if (r() < 0.4) prop(pick(), x, y, 21 + r() * 12)
+    if (r() < 0.25) prop(pick(), x, y, 21 + r() * 12)
   }
   for (let o of objects.slice())
     if (o.j > 1 && o.w > 60 && o.y > 375 && o.x > 360) {
@@ -196,9 +208,9 @@ async function render(m) {
       .toBuffer()
     let shadow = Buffer.from(
       '<svg width="220" height="70" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="s"><stop stop-color="#070814" stop-opacity=".85"/><stop offset="1" stop-color="#070814" stop-opacity="0"/></radialGradient></defs><ellipse cx="110" cy="35" rx="' +
-        w * 0.65 +
+        w * (j < 2 ? 0.73 : 0.65) +
         '" ry="' +
-        w * 0.19 +
+        w * (j < 2 ? 0.25 : 0.19) +
         '" fill="url(#s)"/></svg>',
     )
     layers.push(
@@ -244,8 +256,8 @@ async function render(m) {
             u = dx * 0.5 + dy,
             v = dx * 0.5 - dy
           if (Math.abs(v) > 19 || u > 35) continue
-          let t = ease((u + 15) / 44)
-          alpha *= ease((u + 16) / 15)
+          let t = ease((u + 14) / 45)
+          alpha *= ease((u + 19) / 16)
           light = Math.min(light, 0.065 + 0.935 * t)
         }
       for (let c = 0; c < 3; c++)
@@ -263,5 +275,9 @@ async function render(m) {
 }
 fs.mkdirSync('plateaux', { recursive: true })
 ;(async () => {
+  if (process.argv[4]) {
+    for (let n of process.argv.slice(2)) await render(M[n - 1])
+    return
+  }
   for (let m of M.slice(+process.argv[2] - 1, +process.argv[3])) await render(m)
 })()
