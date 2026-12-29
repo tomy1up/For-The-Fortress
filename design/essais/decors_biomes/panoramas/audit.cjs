@@ -1,0 +1,51 @@
+const { fs, M, xy, grid, S } = require('./lib.cjs')
+const assert = require('node:assert/strict')
+const html = fs.readFileSync('galerie.html', 'utf8')
+const script = html.split('<script>')[1].split('</script>')[0]
+const data = JSON.parse(script.split('const maps=')[1].split(',names=')[0])
+new Function(script)
+let passages = 0,
+  stale = [],
+  modes = ['plateaux', 'combat', 'mini'],
+  high = []
+;(async () => {
+  assert.equal(data.length, 200)
+  for (let m of M) {
+    let n = m.n,
+      starts = grid(m).starts
+    let [title, gates] = data[n - 1]
+    assert.equal(title, m.title)
+    assert.equal(gates.length, starts.length)
+    for (let g of gates) {
+      let v = (658 - g.x - g.d) / 27
+      assert(starts.includes(v))
+      let [x, y] = xy([0, v])
+      assert.equal(g.y + g.d / 2, y)
+      for (let t = -10; t <= g.d + 44; t++) {
+        let X = g.x + t,
+          Y = g.y + t * 0.5
+        assert(X - 20 > 302 && X + 20 < 946 && Y + 4 < 608)
+        assert(Math.abs(X - x - 2 * (Y - y)) < 0.001)
+      }
+      passages++
+    }
+    for (let mode of modes) {
+      let path = mode + '/' + n + '.webp',
+        info = await S(path).metadata()
+      assert.equal(info.width, mode === 'mini' ? 256 : 1280)
+      assert.equal(info.height, mode === 'mini' ? 160 : 800)
+      if (
+        mode !== 'plateaux' &&
+        fs.statSync(path).mtimeMs <
+          fs.statSync('plateaux/' + n + '.webp').mtimeMs
+      )
+        stale.push(path)
+    }
+    if (n > 40) {
+      let { objects } = JSON.parse(fs.readFileSync('plateaux/' + n + '.json', 'utf8'))
+      for (let o of objects) if (o.y - o.hh < 0) high.push([n, o.j])
+    }
+  }
+  console.log({ passages, stale: stale.length, first: stale[0], high })
+  assert(!stale.length)
+})()

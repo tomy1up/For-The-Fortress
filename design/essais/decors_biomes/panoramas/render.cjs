@@ -1,0 +1,267 @@
+const { fs, S, xy, M, grid, svg, road, clamp, ease, D } = require('./lib.cjs')
+const places = {
+  3: ['02131241413223231410', '26563263557266763535'],
+  4: ['02130412304312420313', '76243576764326767432'],
+  5: ['23003203101104320344', '73662376437366262744'],
+  6: ['30230114041203102434', '77237546754723427465'],
+  7: ['10231024032310122440', '23262543767377243756'],
+  8: ['11402014303334313014', '76635232624464634472'],
+  9: ['12340321243234013244', '52635263462363537643'],
+  10: ['01123242140122331204', '34426723452343674435'],
+}
+// Position of the interior threshold in each trimmed drawing
+const portals = {
+  9: [
+    [0.565, 0.87, 150],
+    [0.51, 0.865, 156],
+  ],
+  10: [
+    [0.54, 0.833, 151],
+    [0.54, 0.846, 159],
+  ],
+  6: [
+    [0.57, 0.82, 187],
+    [0.5, 0.8, 177],
+  ],
+  7: [
+    [0.535, 0.8, 140],
+    [0.53, 0.825, 144],
+  ],
+  8: [
+    [0.55, 0.82, 167],
+    [0.57, 0.85, 165],
+  ],
+  3: [
+    [0.6, 0.865, 166],
+    [0.58, 0.82, 147],
+  ],
+  4: [
+    [0.53, 0.81, 145],
+    [0.55, 0.8, 150],
+  ],
+  5: [
+    [0.6, 0.865, 142],
+    [0.51, 0.91, 152],
+  ],
+}
+const minor = {
+  3: [6, 7, 4],
+  4: [7, 6],
+  5: [7, 6, 2],
+  6: [7, 6],
+  7: [6, 7, 2],
+  8: [5, 6, 7],
+  9: [6, 5, 7],
+  10: [7, 4, 6],
+}
+async function render(m) {
+  let b = Math.ceil(m.n / 20),
+    i = (m.n - 1) % 20,
+    dir = D + b + '/',
+    dest = 'plateaux/' + m.n + '.webp'
+  if (b <= 2)
+    return S(
+      b === 1
+        ? '../qaGue/foret' + (1 + (i % 10)) + '.png'
+        : '../qaArdoises/col' + (m.n == 40 ? 40 : 21 + (i % 10)) + '.png',
+    )
+      .resize(1280, 800)
+      .webp({ quality: 93 })
+      .toFile(dest)
+  let seed = 390167 * m.n,
+    r = () =>
+      (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
+  let { cells, starts } = grid(m),
+    [a, h] = places[b],
+    bg = +a[i],
+    hero = +h[i],
+    layers = [],
+    objects = [],
+    gates = [],
+    avoid = []
+  let base = await S(dir + 'lieu' + bg + '.webp')
+    .resize(1280, 800)
+    .modulate({
+      brightness: [6, 8, 9].includes(b) ? 0.76 : b === 5 ? 0.84 : 0.94,
+    })
+    .removeAlpha()
+    .raw()
+    .toBuffer()
+  for (let [u, v] of cells.values())
+    if (u >= 0) avoid.push([...xy([u, v]), 29, 16])
+  for (let p of m.slots) {
+    let [x, y] = xy(p)
+    avoid.push([x, y - 19, 32, 39])
+  }
+  let end = xy(m.path.at(-2))
+  avoid.push([end[0] + 53, end[1] - 10, 88, 64])
+  let imgs = await Promise.all(
+    Array.from({ length: 8 }, (_, j) => S(dir + j + '.webp').metadata()),
+  )
+  function prop(j, x, y, w, check = true) {
+    if (j >= 2) w = Math.min(w, (134 * imgs[j].width) / imgs[j].height)
+    let hh = (w * imgs[j].height) / imgs[j].width
+    if (
+      check &&
+      avoid.some(
+        ([X, Y, W, H]) =>
+          Math.abs(X - x) < W + w * 0.44 &&
+          Math.abs(Y - y + hh * 0.5) < H + hh * 0.47,
+      )
+    )
+      return false
+    objects.push({ j, x, y, w, hh })
+    avoid.push([x, y - hh * 0.48, w * 0.46, hh * 0.46])
+    return true
+  }
+  starts.sort((a, b) => a - b)
+  for (let [k, v] of starts.entries()) {
+    let j = (i + k + (b == 3 ? 0 : 1)) % 2,
+      [cx, cy, w] = portals[b][j],
+      close = starts.some((t) => Math.abs(t - v) == 2)
+    if (starts.length > 1) w *= close ? 0.75 : 0.87
+    let [x, y] = xy([0, v]),
+      d =
+        close && starts[k + 1] == v + 2
+          ? 4
+          : close && starts[k - 1] == v - 2
+            ? 48
+            : 18
+    x -= d
+    y -= d / 2
+    let hh = (w * imgs[j].height) / imgs[j].width
+    prop(j, x + w * (0.5 - cx), y + hh * (1 - cy), w, false)
+    gates.push({ x, y, v, d, j })
+  }
+  let list = minor[b],
+    pick = () => list[Math.floor(r() * list.length)]
+  let flank = [0, 0, 0, 6, 7, 7, 3, 6, 5, 6, 4][b]
+  for (let g of gates) {
+    for (let k = 0; k < 3; k++) {
+      let x = g.x - 72 - k * 46,
+        y = g.y + 14 + k * 18
+      if (
+        gates.some(
+          (o) => o !== g && Math.abs(o.x - x) < 74 && Math.abs(o.y - y) < 65,
+        )
+      )
+        break
+      prop(k === 1 ? pick() : flank, x, y, 48 + r() * 38, false)
+    }
+    if (
+      !gates.some(
+        (o) =>
+          o !== g &&
+          Math.abs(o.x - g.x + 70) < 81 &&
+          Math.abs(o.y - g.y - 22) < 72,
+      )
+    )
+      prop(flank, g.x - 55, g.y + 27, 37, false)
+  }
+  for (let g of gates) {
+    let near = gates.some((o) => o !== g && Math.abs(o.x - g.x) < 125)
+    if (!near) {
+      let j = [0, 0, 0, 7, 7, 6, 3, 7, 5, 5, 7][b]
+      prop(j, g.x - 93, g.y - 10, 100, false)
+    }
+  }
+  for (let k = 0; k < 100; k++) {
+    let rear = i % 3 === 0 && k < 20
+    if (
+      prop(
+        hero,
+        rear ? 757 + r() * 122 : 407 + r() * 317,
+        rear ? 193 + r() * 53 : 482 + r() * 106,
+        Math.max(72, 119 - k),
+      )
+    )
+      break
+  }
+  for (let k = 0; k < 80 && objects.length < 15; k++)
+    prop(pick(), 345 + r() * 809, 230 + r() * 349, 29 + r() * 28)
+  for (let p of m.trees) {
+    let [x, y] = xy(p)
+    if (r() < 0.4) prop(pick(), x, y, 21 + r() * 12)
+  }
+  for (let o of objects.slice())
+    if (o.j > 1 && o.w > 60 && o.y > 375 && o.x > 360) {
+      prop(flank, o.x + o.w * 0.51, o.y, 32)
+      prop(pick(), o.x - o.w * 0.51, o.y + 7, 27)
+    }
+  objects.sort((a, b) => a.y - b.y)
+  for (let { x, y, j, w, hh } of objects) {
+    let input = await S(dir + j + '.webp')
+      .resize(Math.round(w))
+      .png()
+      .toBuffer()
+    let shadow = Buffer.from(
+      '<svg width="220" height="70" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="s"><stop stop-color="#070814" stop-opacity=".85"/><stop offset="1" stop-color="#070814" stop-opacity="0"/></radialGradient></defs><ellipse cx="110" cy="35" rx="' +
+        w * 0.65 +
+        '" ry="' +
+        w * 0.19 +
+        '" fill="url(#s)"/></svg>',
+    )
+    layers.push(
+      {
+        input: shadow,
+        left: Math.round(x - 110),
+        top: Math.round(y - hh * 0.09 - 35),
+      },
+      { input, left: Math.round(x - w / 2), top: Math.round(y - hh) },
+    )
+  }
+  let raw = { width: 1280, height: 800, channels: 3 }
+  let out = await S(base, { raw }).composite(layers).raw().toBuffer()
+  let [ex, ey] = end
+  let yard =
+    '<g transform="translate(' +
+    ex +
+    ' ' +
+    ey +
+    ')"><path d="M0 0L45 -22L125 18L68 49L-12 8Z" fill="#53433d" stroke="#221c24" stroke-width="2"/><path d="M0 0L45 -22L125 18L68 47L-12 6Z" fill="#a18b72"/><path d="M2 12L58 -15M18 20L74 -7M34 28L90 1M50 36L106 9M65 44L121 17M3 -1L81 39M16 -8L94 32M29 -15L107 25M42 -21L120 18" stroke="#665448" fill="none"/></g>'
+  let path = await S(svg(yard + road(b, cells, r)))
+    .raw()
+    .toBuffer()
+  for (let y = 0; y < 800; y++)
+    for (let x = 0; x < 1280; x++) {
+      let z = 4 * (1280 * y + x),
+        shade =
+          (0.56 + 0.44 * ease(y / 168)) *
+          (0.62 + 0.38 * ease((800 - y) / 191)) *
+          (0.67 + 0.33 * ease((1280 - x) / 181)) *
+          (0.69 + 0.31 * ease(x / 272))
+      shade *=
+        1 -
+        0.41 *
+          (1 - ease((y - 70) / 84)) *
+          (1 - ease((x - 258) / 180) * ease((891 - x) / 195))
+      let alpha = path[z + 3] / 255,
+        light = 1
+      if (alpha && x < 730 && y < 366)
+        for (let g of gates) {
+          let dx = x - g.x,
+            dy = y - g.y,
+            u = dx * 0.5 + dy,
+            v = dx * 0.5 - dy
+          if (Math.abs(v) > 19 || u > 35) continue
+          let t = ease((u + 15) / 44)
+          alpha *= ease((u + 16) / 15)
+          light = Math.min(light, 0.065 + 0.935 * t)
+        }
+      for (let c = 0; c < 3; c++)
+        out[z + c] =
+          shade * (out[z + c] * (1 - alpha) + path[z + c] * alpha * light)
+    }
+  await S(out, { raw: { ...raw, channels: 4 } })
+    .removeAlpha()
+    .webp({ quality: 91 })
+    .toFile(dest)
+  fs.writeFileSync(
+    'plateaux/' + m.n + '.json',
+    JSON.stringify({ bg, gates, objects }),
+  )
+}
+fs.mkdirSync('plateaux', { recursive: true })
+;(async () => {
+  for (let m of M.slice(+process.argv[2] - 1, +process.argv[3])) await render(m)
+})()

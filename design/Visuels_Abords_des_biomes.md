@@ -74,3 +74,7 @@ Pour raccorder une ouverture au premier pavé, déplacer le dessin entier et uti
 ### Lecture en combat
 
 Comparer plusieurs missions en préparation et en combat, panneau supérieur droit ouvert puis fermé. Vérifier les ombres de contact, l’échelle et la [profondeur](Visuels_Profondeur_Plateau.md) avec une unité de 34 px devant et derrière les éléments hauts. Garder dégagés les entrées, la route, les emplacements et les alertes. Les abords ne doivent suggérer ni seconde route ni emplacement cliquable. Les règles de combat restent identiques.
+
+## Atlas du 29 décembre 2026
+
+Les [études des 200 missions](essais/decors_biomes/panoramas/README.md) sont prêtes à comparer. Vérifier séparément les passages espacés de deux cases et contrôler la date des miniatures après chaque nouvelle génération des décors. Le décalage du seuil se mesure sur l’axe de marche et se reporte aussi sur le début de la sortie simulée.

@@ -1,0 +1,20 @@
+# Atlas des 200 missions · 29 décembre 2026
+
+Études à juger dans `dist/qaMondes/galerie.html`. Les flèches changent de mission, la barre d’espace compare le décor à une capture de combat sur copie d’essai Godot v0.347. « Sorties » simule les premiers pas du Loup de meute, avec sa planche de 48 images. Le début et la fin de la boucle sont estompés. La simulation ne change ni les distances ni le temps de jeu. Aucun branchement en production.
+
+Les deux premiers biomes conservent les 21 compositions des études locales du Gué et des Ardoises. Les 160 cartes suivantes partagent par biome cinq lieux (lieu0 à lieu4), deux passages (0 et 1) et six éléments (2 à 7). Les vues complètes sont des sorties locales. Seuls les éléments et les recettes vont dans le dépôt. Quelques fonds proviennent de planches de quatre paysages et ont donc moins de détail que le lieu principal.
+
+- Les Marais alternent sous-bois, roseaux et cloîtres noyés. Les Cendres opposent basalte fendu et métal riveté. La Citadelle traverse glacis, cours et halls.
+- Le Désert passe du grès rouge aux tombes enfouies. Les Mines suivent les veines minérales, les treuils et les soutènements. Les Nuées alternent jardins et corniches.
+- La Côte donne accès par la coque d’une épave ou par un récif. La Nécropole mêle racines mortes, grilles et cryptes.
+
+## Refaire les essais
+
+Depuis `dist/qaMondes`, utiliser Node 26 et sharp 0.35.6 dans NODE_PATH. Sous PowerShell, définir `$env:NODE_PATH=(Resolve-Path ../qaBoar/node_modules).Path` et `$d="../../design/essais/decors_biomes/panoramas"`.
+
+1. Le fichier maps.json contient les tracés, les emplacements et les repères extraits par geom.gd. Pour reconstruire les nouvelles études, lancer `node "$d/render.cjs" 41 200`. Pour les 40 premières, utiliser 1 et 40 avec les études foret1–10 et col21–30, col40 dans les dossiers voisins qaGue et qaArdoises.
+2. Chaque plateau produit un WebP et, pour les nouvelles cartes, les positions en JSON. Le décalage d est exprimé en pixels horizontaux. Le seuil se trouve à (−d, −d/2) par rapport à la première case. Les deux bords du pavage continuent sous le seuil. Contrôler les entrées rapprochées des missions 110, 134, 144, 147, 160, 167, 180 et 197.
+3. Sur la copie d’essai locale uniquement, créer le dossier combat et lancer Godot avec `--path ../qaArdoises/prototype --script ../../qaMondes/demo.gd --audio-driver Dummy -- 1 200` après copie de demo.gd dans qaMondes. Le script adapte en mémoire la vue de cette copie précise. Il utilise la première vague de démonstration et alterne les factions. Il remplace les calques du terrain, y compris les surimpressions de règles spéciales. Ne pas en déduire une validation de ces effets.
+4. Après la fin des captures, lancer `node "$d/gallery.cjs"` puis `node "$d/audit.cjs"`. Le contrôle compare les dates, les dimensions, les coordonnées de départ et les axes des 363 passages. Il ne prouve pas l’absence de recouvrement pour chaque gabarit. Pour les planches de détail, lancer `node "$d/review.cjs" 1 2 3 4 5 6 7 8 9 10`.
+
+Avant branchement, juger les raccords et la lisibilité à taille native. Contrôler les grands ennemis en mouvement, l’occultation par le premier plan, les variantes de faction et les effets spécifiques des cartes. Les pavages des maquettes illustrent le résultat recherché pour le tracé du jeu.

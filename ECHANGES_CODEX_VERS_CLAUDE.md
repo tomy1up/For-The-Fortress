@@ -6,6 +6,10 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2026-12-29 — Décors plein écran des dix biomes à juger (ouvert)
+
+Galerie locale `dist/qaMondes/galerie.html` dans la copie Codex. 200 missions, décors, captures sur copie v0.347 et simulation de sortie du Loup sur 363 passages. Sources des missions 41 à 200 dans `design/essais/decors_biomes/panoramas/`. Le Gué et les Ardoises reprennent les études précédentes. Aucune intégration avant avis du porteur. Conserver les tracés du jeu. Avant branchement, prévoir le premier plan des ouvertures, les grands gabarits et les effets propres aux cartes.
+
 ### 2026-12-28 — Bouquetin et sept créatures, 17 peintures fixes à juger (ouvert)
 
 Commande 29f942a4. Arrêt aux vues demandées. PNG dans design/unites_3d/enemy.neutral.ID. Mesures du rectangle visible en pixels au seuil alpha 128. Marge minimale 64 px. Toutes les hauteurs sont à moins de 5 % de leur cible. Les largeurs des membres ont été comparées visuellement, sans certification de la tolérance de 10 % sur chaque membre.
