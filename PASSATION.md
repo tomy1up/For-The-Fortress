@@ -146,7 +146,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 Atlas des 200 missions à juger dans dist/qaMondes/galerie.html. Voir design/essais/decors_biomes/panoramas/README.md. Garder les dossiers actifs qaMondes, qaGue, qaArdoises et qaBoar. Aucun branchement. Main v0.353 intégrée, chouette identique à 85a36915.
 
-Reprise du 29 décembre, missions 41 à 200. Huit flancs continus et 303 seuils raccordés. Aperçu du loup dans dist/qaMondes/sorties.gif. L’occultation du premier plan est simulée dans la galerie. Attendre la revue avant intégration.
+Deuxième passe du 29 décembre, missions 41 à 200. Seize paysages en grand format encadrent les tracés. Les 200 captures sont consultables dans dist/qaMondes/galerie.html. Huit flancs continus et 303 seuils raccordés. Aperçu du loup dans dist/qaMondes/sorties.gif. L’occultation du premier plan est simulée dans la galerie. Attendre la revue avant intégration.
 
 Commande 29f942a4, huit créatures du Bouquetin à la Taupe, 17 images prêtes pour avis à l’arrêt. Voir la boîte Codex vers Claude pour le détail et dist/qaFaune/comparaison.png pour la planche. Ne pas poursuivre les autres vues avant avis.
 

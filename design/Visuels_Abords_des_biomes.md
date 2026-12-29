@@ -82,3 +82,9 @@ Les [études des 200 missions](essais/decors_biomes/panoramas/README.md) sont pr
 ### Entrées et silhouette du terrain
 
 Une porte isolée au milieu du sol reste artificielle même si le pavage est centré. Dessiner d’abord un flanc continu lié aux bords de l’écran, puis ménager les passages dans sa masse. Comparer les échelles, la netteté des contours et les aplats de lumière aux unités dans le même cadrage. Contrôler les deux bords de chaque route jusqu’à l’intérieur, la première silhouette dans l’ombre, le passage devant le montant éloigné et derrière le montant proche, puis la sortie en pleine lumière. Ne jamais valider le raccord uniquement sur les coordonnées.
+
+## Contrôle de composition du 29 décembre 2026
+
+Prendre la Vallée du Gué comme étalon de finition. Le relief doit épouser la zone de combat sur plusieurs côtés. Prolonger la matière du sol dans les rebords, ancrer chaque passage dans le relief et faire entrer les deux bords de la route dans son ombre. Garder les silhouettes lisibles sur un centre éclairé, entouré de plans plus sombres. Varier les matériaux et les silhouettes selon le lieu.
+
+Comparer chaque carte entière au Gué à 1280 × 800 avec les panneaux, les défenseurs et la forteresse. Examiner les raccords agrandis, puis chaque apparition en mouvement. Écarter les images floues, les motifs répétés en bordure, les appuis dans le vide et les changements de perspective. Un contrôle géométrique seul ne vaut pas validation visuelle.

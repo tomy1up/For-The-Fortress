@@ -41,6 +41,14 @@ let passages = 0,
       )
         stale.push(path)
     }
+    // Timestamps miss captures started before a repaint and saved after it.
+    // This strip is outside the HUD, the road and the fortress.
+    const [battle, terrain] = await Promise.all(['combat','plateaux'].map(dir=>
+      S(dir+'/'+n+'.webp').extract({left:310,top:508,width:473,height:87})
+         .removeAlpha().raw().toBuffer()))
+    let delta=0
+    for(let i=0;i<terrain.length;i++) delta+=Math.abs(battle[i]-terrain[i])
+    assert(delta/terrain.length<2,'Cadrage du combat à vérifier pour la mission '+n)
     if (n > 40) {
       let { objects } = JSON.parse(fs.readFileSync('plateaux/' + n + '.json', 'utf8'))
       for (let o of objects) if (o.y - o.hh < 0) high.push([n, o.j])

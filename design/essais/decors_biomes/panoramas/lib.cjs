@@ -77,12 +77,52 @@ function road(b, cells, r) {
       }
     }
     let s = r() > 0.5 ? 1 : -1
-    let seams =
-      b === 3 || b === 9
-        ? 'M-18 -4.5L9 9M-9 -9L18 4.5M-21 -2L-19 -1M18 2L20 3'
-        : b === 8
-          ? 'M0 -13.5L0 13.5M-27 0L27 0'
-          : 'M-13.5 -6.75L13.5 6.75M-6.75 -3.4L-20.25 3.4M6.75 3.4L20.25 -3.4'
+    // Each plank crosses the road. Where axes meet, use a paved landing.
+    const alongU = cells.has([u - 1, v].join()) || cells.has([u + 1, v].join())
+    const alongV = cells.has([u, v - 1].join()) || cells.has([u, v + 1].join())
+    const timber = (b === 3 || b === 9) && alongU !== alongV
+    if (timber) s = alongU ? -1 : 1
+    const seams = timber
+      ? 'M-20.25 -3.375L6.75 10.125M-13.5 -6.75L13.5 6.75M-6.75 -10.125L20.25 3.375'
+      : b === 8
+        ? 'M0 -13.5L0 13.5M-27 0L27 0'
+        : 'M-13.5 -6.75L-5 -2.5L-4 -1 0 0 13.5 6.75M-6.75 -3.4L-20.25 3.4M6.75 3.4L20.25 -3.4'
+    let texture = ''
+    if (timber) {
+      for (let k = 0; k < 4; k++) {
+        let x = 6.75 * (k - 1.5)
+        texture +=
+          '<path d="M' +
+          (x - 12) +
+          ' ' +
+          (-x * 0.5 - 6) +
+          'l24 12" stroke="' +
+          (r() > 0.5 ? hi : joint) +
+          '" stroke-width="4" opacity=".22" />'
+        for (let side of [-1, 1])
+          texture +=
+            '<ellipse cx="' +
+            (x + 10 * side) +
+            '" cy="' +
+            (5 * side - x * 0.5) +
+            '" rx=".82" ry=".55" fill="' +
+            joint +
+            '" />'
+      }
+    } else {
+      for (let k = 0; k < 6; k++) {
+        let a = r() * 22 - 11,
+          h = r() * 22 - 11
+        texture +=
+          '<path d="M' +
+          (a - h) +
+          ' ' +
+          (a + h) / 2 +
+          'l3 -1 2 1 -3 1Z" opacity=".32" fill="' +
+          (r() < 0.5 ? hi : joint) +
+          '"/>'
+      }
+    }
     body +=
       '<g transform="translate(' +
       x +
@@ -98,7 +138,9 @@ function road(b, cells, r) {
       r() * 0.22 +
       '" fill="' +
       (r() > 0.5 ? hi : joint) +
-      '"/><path d="' +
+      '"/>' +
+      texture +
+      '<path d="' +
       seams +
       '" stroke="' +
       joint +
@@ -109,7 +151,7 @@ function road(b, cells, r) {
   return (
     '<path d="' +
     edges +
-    '" stroke="#110c14" stroke-width="9" opacity=".22" fill="none" stroke-linejoin="round"/>' +
+    '" stroke="#110c14" stroke-width="6" opacity=".16" fill="none" stroke-linejoin="round"/>' +
     body +
     '<path d="' +
     edges +
@@ -119,4 +161,42 @@ function road(b, cells, r) {
     chips
   )
 }
-module.exports = { fs, S, xy, M, grid, svg, road, clamp, ease, D }
+function variant(i) {
+  return [1, 4, 6, 9, 10, 12, 15, 17, 18, 19].includes(i) ? 'B' : 0
+}
+function camera(meta, i) {
+  const bg = variant(i)
+  // One uniform zoom and one translation for the complete painting.
+  const scale = (bg === 0 ? 1.16 : 1.18) + (i % 3) * 0.018
+  const sw = Math.max(
+    Math.round(1280 * scale),
+    Math.ceil((800 * meta.width) / meta.height),
+  )
+  const sh = Math.round((sw * meta.height) / meta.width)
+  const sx = Math.max(
+    0,
+    Math.min(sw - 1280, Math.round(((bg ? 727 : 717) * sw) / 1280 - 747)),
+  )
+  const sy = Math.max(
+    0,
+    Math.min(
+      sh - 800,
+      Math.round(((bg ? 315 : 309) * sh) / 800 - (bg ? 365 : 342)),
+    ),
+  )
+  return { sw, sh, sx, sy }
+}
+module.exports = {
+  camera,
+  variant,
+  fs,
+  S,
+  xy,
+  M,
+  grid,
+  svg,
+  road,
+  clamp,
+  ease,
+  D,
+}

@@ -1,14 +1,16 @@
-const { fs, S, xy, M, grid, svg, road, clamp, ease, D } = require('./lib.cjs')
-const places = {
-  3: ['02131241413223231410', '26563263557266763535'],
-  4: ['02130412304312420313', '76243576764326767432'],
-  5: ['23003203101104320344', '73662376437366262744'],
-  6: ['30230114041203102434', '77237546754723427465'],
-  7: ['10231024032310122440', '23262543767377243756'],
-  8: ['11402014303334313014', '76635232624464634472'],
-  9: ['12340321243234013244', '52635263462363537643'],
-  10: ['01123242140122331204', '34426723452343674435'],
-}
+const {
+  fs,
+  S,
+  xy,
+  M,
+  grid,
+  svg,
+  road,
+  ease,
+  D,
+  camera,
+  variant,
+} = require('./lib.cjs')
 // Position of the interior threshold in each trimmed drawing
 const portals = {
   9: [
@@ -72,25 +74,26 @@ async function render(m) {
     r = () =>
       (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
   let { cells, starts } = grid(m),
-    [a, h] = places[b],
-    bg = +a[i],
-    hero = +h[i],
     layers = [],
     objects = [],
     gates = [],
     avoid = []
-  let base = await S(dir + 'lieu' + bg + '.webp')
-    .resize(1280, 800)
+  const bg = variant(i)
+  const scene = S(dir + 'terrasse' + bg + '.webp')
+  const { sw, sh, sx, sy } = camera(await scene.metadata(), i)
+  let base = await scene
+    .resize(sw)
+    .extract({ left: sx, top: sy, width: 1280, height: 800 })
     .modulate({
-      brightness: [6, 8, 9].includes(b) ? 0.76 : b === 5 ? 0.84 : 0.94,
+      brightness: [0, 0, 0, 0.98, 1, 0.92, 0.89, 1, 0.87, 0.91, 0.99][b],
     })
     .removeAlpha()
     .raw()
     .toBuffer()
   // Back the whole playable edge with one continuous bank. For the first
   // row of tiles, y + x / 2 = 503. Leave room for both jambs on the bank.
-  const width = 997 + ((i * 37) % 149)
-  const left = 958 - width
+  const width = 919 + ((i * 37) % 50)
+  const left = 906 - width
   const source = S(dir + 'rive.webp')
   const { data, info } = await source
     .clone()
@@ -111,12 +114,34 @@ async function render(m) {
   }
   const bank = await source
     .resize(width)
+    .sharpen({ sigma: 1, m1: 0.65, m2: 1.25 })
     .modulate({
-      brightness: [0, 0, 0, 0.83, 0.88, 0.87, 0.82, 0.87, 0.81, 0.76, 0.93][b],
+      brightness: [0, 0, 0, 0.74, 0.83, 0.76, 0.76, 0.78, 0.76, 0.69, 0.79][b],
     })
-    .png()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const shadeRim = await S(bank.data, {
+    raw: { width, height: bank.info.height, channels: 4 },
+  })
+    .extractChannel('alpha')
+    .blur(8)
+    .raw()
     .toBuffer()
-  layers.push({ input: bank, left, top })
+  for (let y = 0; y < bank.info.height; y++)
+    for (let x = 0; x < width; x++) {
+      let X = x + left + 4,
+        Y = y + top + 6
+      if (X < 0 || Y < 0) continue
+      for (let k = 0; k < 3; k++)
+        base[3 * (1280 * Y + X) + k] *=
+          1 - (0.46 * shadeRim[width * y + x]) / 255
+    }
+  layers.push({
+    input: bank.data,
+    raw: { width, height: bank.info.height, channels: 4 },
+    left,
+    top,
+  })
   for (let [u, v] of cells.values())
     if (u >= 0) avoid.push([...xy([u, v]), 29, 16])
   for (let p of m.slots) {
@@ -177,33 +202,20 @@ async function render(m) {
     if (!gates.some((other) => other.v > g.v && other.v - g.v <= 3))
       prop(flank, g.x - 65, g.y + 29, 41, false)
   }
-  for (let k = 0; k < 100; k++) {
-    let rear = i % 3 === 0 && k < 20
-    if (
-      prop(
-        hero,
-        rear ? 757 + r() * 122 : 407 + r() * 317,
-        rear ? 193 + r() * 53 : 482 + r() * 106,
-        Math.max(72, 119 - k),
-      )
-    )
-      break
-  }
-  for (let k = 0; k < 80 && objects.length < 10; k++)
-    prop(pick(), 345 + r() * 809, 230 + r() * 349, 29 + r() * 28)
+  // Keep the walkable surface quiet. Scatter only on genuine interior cells.
   for (let p of m.trees) {
-    let [x, y] = xy(p)
-    if (r() < 0.25) prop(pick(), x, y, 21 + r() * 12)
-  }
-  for (let o of objects.slice())
-    if (o.j > 1 && o.w > 60 && o.y > 375 && o.x > 360) {
-      prop(flank, o.x + o.w * 0.51, o.y, 32)
-      prop(pick(), o.x - o.w * 0.51, o.y + 7, 27)
+    if (p[0] > 3 && p[0] < 14 && p[1] >= 2 && p[1] <= 8.4 && r() < 0.32) {
+      let [x, y] = xy(p)
+      prop(pick(), x, y, 22 + r() * 12)
     }
+  }
   objects.sort((a, b) => a.y - b.y)
   for (let { x, y, j, w, hh } of objects) {
     let input = await S(dir + j + '.webp')
       .resize(Math.round(w))
+      .modulate({
+        brightness: [0, 0, 0, 0.91, 0.96, 0.94, 0.91, 0.95, 0.92, 0.9, 0.96][b],
+      })
       .png()
       .toBuffer()
     let shadow = Buffer.from(
@@ -234,6 +246,12 @@ async function render(m) {
   let path = await S(svg(yard + road(b, cells, r)))
     .raw()
     .toBuffer()
+  // One lighting pass over both the paving and the land.
+  const pools = Array.from(
+    { length: 1280 },
+    (_, x) =>
+      Math.sin(x * 0.019 + i * 0.72) * 0.045 + Math.sin(x * 0.009 + i) * 0.04,
+  )
   for (let y = 0; y < 800; y++)
     for (let x = 0; x < 1280; x++) {
       let z = 4 * (1280 * y + x),
@@ -247,6 +265,7 @@ async function render(m) {
         0.41 *
           (1 - ease((y - 70) / 84)) *
           (1 - ease((x - 258) / 180) * ease((891 - x) / 195))
+      shade *= 0.97 + pools[(x + (y >> 1)) % 1280] * ease((800 - y) / 250)
       let alpha = path[z + 3] / 255,
         light = 1
       if (alpha && x < 730 && y < 366)
@@ -260,9 +279,18 @@ async function render(m) {
           alpha *= ease((u + 19) / 16)
           light = Math.min(light, 0.065 + 0.935 * t)
         }
+      if (alpha) {
+        let noise =
+          Math.sin(x * 0.32 + y * 0.45) * 0.014 +
+          Math.sin(x * 0.08 - y * 0.16) * 0.025
+        light *= 0.9 + noise + out[z + 1] / 1530
+        alpha *= 0.93
+      }
       for (let c = 0; c < 3; c++)
-        out[z + c] =
-          shade * (out[z + c] * (1 - alpha) + path[z + c] * alpha * light)
+        out[z + c] = Math.min(
+          255,
+          shade * (out[z + c] * (1 - alpha) + path[z + c] * alpha * light),
+        )
     }
   await S(out, { raw: { ...raw, channels: 4 } })
     .removeAlpha()
@@ -270,7 +298,7 @@ async function render(m) {
     .toFile(dest)
   fs.writeFileSync(
     'plateaux/' + m.n + '.json',
-    JSON.stringify({ bg, gates, objects }),
+    JSON.stringify({ bg, camera: { sw, sh, sx, sy }, gates, objects }),
   )
 }
 fs.mkdirSync('plateaux', { recursive: true })

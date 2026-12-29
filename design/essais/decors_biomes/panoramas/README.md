@@ -2,7 +2,7 @@
 
 Études à juger dans `dist/qaMondes/galerie.html`. Les flèches changent de mission, la barre d’espace compare le décor à une capture de combat sur copie d’essai Godot v0.347. « Sorties » simule les premiers pas du Loup de meute, avec sa planche de 48 images. Le début et la fin de la boucle sont estompés. La simulation ne change ni les distances ni le temps de jeu. Aucun branchement en production.
 
-Les deux premiers biomes conservent les 21 compositions des études locales du Gué et des Ardoises. Les 160 cartes suivantes partagent par biome cinq lieux (lieu0 à lieu4), deux passages (0 et 1) et six éléments (2 à 7). Les vues complètes sont des sorties locales. Seuls les éléments et les recettes vont dans le dépôt. Quelques fonds proviennent de planches de quatre paysages et ont donc moins de détail que le lieu principal.
+Les deux premiers biomes conservent les 21 compositions des études locales du Gué et des Ardoises. Pour les missions 41 à 200, chaque biome partage deux paysages peints en grand format (terrasse0 et terrasseB). Ils remplacent dans la galerie les cinq anciens lieux, dont certains perdaient en netteté à taille de jeu. Le cadrage, les passages et le pavage dépendent de la carte. Les sorties complètes restent locales.
 
 - Les Marais alternent sous-bois, roseaux et cloîtres noyés. Les Cendres opposent basalte fendu et métal riveté. La Citadelle traverse glacis, cours et halls.
 - Le Désert passe du grès rouge aux tombes enfouies. Les Mines suivent les veines minérales, les treuils et les soutènements. Les Nuées alternent jardins et corniches.
@@ -22,3 +22,5 @@ Avant branchement, juger les raccords et la lisibilité à taille native. Contr�
 ## Reprise des 303 passages des missions 41 à 200
 
 Chaque rive.webp forme un flanc continu. Sa position dépend du contour opaque au droit de toutes les voies. Garder la première rangée de dalles sur la droite y + x / 2 = 503. Le pavage traverse le seuil et se perd dans son ombre. Le mode Sorties de la galerie masque le loup derrière le jambage proche. Cette occultation reste une étude pour le loup. Pour le jeu, vérifier les grands gabarits et faire passer les unités derrière les occultants du premier plan. La capture Godot montre les décors fixes, la simulation animée est distincte.
+
+Depuis dist/qaMondes, lancer `node "$d/enveloppe.cjs"` et examiner enveloppe6.jpg et enveloppe10.jpg. Les tracés et les appuis doivent rester sur les replats. Après les captures, `node "$d/audit.cjs"` compare aussi une bande de terrain hors interface pour repérer les anciens cadrages. Ce test ne juge ni la peinture ni les occultations.
