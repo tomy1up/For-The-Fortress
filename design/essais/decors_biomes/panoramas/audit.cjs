@@ -21,10 +21,13 @@ let passages = 0,
       assert(starts.includes(v))
       let [x, y] = xy([0, v])
       assert.equal(g.y + g.d / 2, y)
+      assert(g.d + 44 + 29 < 156)
       for (let t = -10; t <= g.d + 44; t++) {
         let X = g.x + t,
           Y = g.y + t * 0.5
-        assert(X - 20 > 302 && X + 20 < 946 && Y + 4 < 608)
+        // In the second root vault the foreground trunk hides the trailing body.
+        const left = g.d === 78 ? Math.max(g.x - 21, X - 43) : X - 43
+        assert(left > 302 && X + 43 < 946 && Y + 5 < 608 && Y - 68 > 0)
         assert(Math.abs(X - x - 2 * (Y - y)) < 0.001)
       }
       passages++
@@ -43,17 +46,30 @@ let passages = 0,
     }
     // Timestamps miss captures started before a repaint and saved after it.
     // This strip is outside the HUD, the road and the fortress.
-    const [battle, terrain] = await Promise.all(['combat','plateaux'].map(dir=>
-      S(dir+'/'+n+'.webp').extract({left:310,top:508,width:473,height:87})
-         .removeAlpha().raw().toBuffer()))
-    let delta=0
-    for(let i=0;i<terrain.length;i++) delta+=Math.abs(battle[i]-terrain[i])
-    assert(delta/terrain.length<2,'Cadrage du combat à vérifier pour la mission '+n)
+    const [battle, terrain] = await Promise.all(
+      ['combat', 'plateaux'].map((dir) =>
+        S(dir + '/' + n + '.webp')
+          .extract({ left: 310, top: 508, width: 473, height: 87 })
+          .removeAlpha()
+          .raw()
+          .toBuffer(),
+      ),
+    )
+    let delta = 0
+    for (let i = 0; i < terrain.length; i++)
+      delta += Math.abs(battle[i] - terrain[i])
+    assert(
+      delta / terrain.length < 2,
+      'Cadrage du combat à vérifier pour la mission ' + n,
+    )
     if (n > 40) {
-      let { objects } = JSON.parse(fs.readFileSync('plateaux/' + n + '.json', 'utf8'))
+      let { objects } = JSON.parse(
+        fs.readFileSync('plateaux/' + n + '.json', 'utf8'),
+      )
       for (let o of objects) if (o.y - o.hh < 0) high.push([n, o.j])
     }
   }
   console.log({ passages, stale: stale.length, first: stale[0], high })
   assert(!stale.length)
+  assert(!high.length)
 })()
