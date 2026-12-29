@@ -19,7 +19,11 @@ func _initialize():
 	call_deferred("capture")
 func capture():
 	var args=OS.get_cmdline_user_args()
-	for n in range(int(args[0]),int(args[1])+1):
+	var missions = range(int(args[0]),int(args[1])+1)
+	if args.size()>2:
+		missions.clear()
+		for value in args: missions.append(int(value))
+	for n in missions:
 		var faction=n%2
 		var scene=Main.new()
 		scene.map_view.free()

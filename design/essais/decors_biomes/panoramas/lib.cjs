@@ -46,7 +46,38 @@ function grid(m) {
   }
   return { cells, starts }
 }
-function road(b, cells, r) {
+// Two adjacent tiles may be different arms of a hairpin.
+function dividers(m, cells) {
+  let lines = ''
+  for (const [x, y] of cells.values()) {
+    if (x < 0) continue
+    for (const [u, v] of [
+      [1, 0],
+      [0, 1],
+    ]) {
+      if (!cells.has([x + u, y + v].join())) continue
+      if (
+        m.path.some((p, i) => {
+          const q = m.path[i + 1]
+          return (
+            p &&
+            q &&
+            Math.min(p[0], q[0]) <= x &&
+            Math.min(p[1], q[1]) <= y &&
+            Math.max(p[0], q[0]) >= x + u &&
+            Math.max(p[1], q[1]) >= y + v
+          )
+        })
+      )
+        continue
+      const [a, h] = xy([x, y])
+      lines += 'M' + a + ' ' + (h + 13.5) + 'l' + (u ? 27 : -27) + ' -13.5'
+    }
+  }
+  return lines
+}
+function road(b, cells, r, m) {
+  const separators = dividers(m, cells)
   let [base, joint, hi, line] = palette[b],
     body = '',
     edges = '',
@@ -158,7 +189,18 @@ function road(b, cells, r) {
     '" stroke="' +
     line +
     '" stroke-width="1.8" fill="none" stroke-linejoin="round"/>' +
-    chips
+    chips +
+    (separators
+      ? '<path d="' +
+        separators +
+        '" fill="none" stroke="' +
+        line +
+        '" stroke-width="4.25" stroke-linecap="round"/><path d="' +
+        separators +
+        '" stroke="' +
+        joint +
+        '" stroke-width="1.5" stroke-dasharray="6 1" fill="none"/>'
+      : '')
   )
 }
 function variant(i) {
@@ -188,6 +230,7 @@ function camera(meta, i) {
 }
 module.exports = {
   camera,
+  dividers,
   variant,
   fs,
   S,

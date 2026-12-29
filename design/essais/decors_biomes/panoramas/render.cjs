@@ -61,15 +61,35 @@ async function render(m) {
     i = (m.n - 1) % 20,
     dir = D + b + '/',
     dest = 'plateaux/' + m.n + '.webp'
-  if (b <= 2)
-    return S(
+  if (b <= 2) {
+    const src = S(
       b === 1
         ? '../qaGue/foret' + (1 + (i % 10)) + '.png'
         : '../qaArdoises/col' + (m.n == 40 ? 40 : 21 + (i % 10)) + '.png',
-    )
-      .resize(1280, 800)
-      .webp({ quality: 93 })
-      .toFile(dest)
+    ).resize(1280, 800)
+    const details = []
+    if (b === 1 && ![0, 2].includes(i % 10)) {
+      // Carry the shadow of the lintel across the exposed cut of the first tile.
+      let [x, y] = xy([0, grid(m).starts[0]])
+      details.push({
+        input: svg(
+          `<defs><radialGradient id="depth"><stop stop-color="#010609" stop-opacity=".97"/><stop offset=".46" stop-color="#010609" stop-opacity=".79"/><stop offset="1" stop-color="#010609" stop-opacity="0"/></radialGradient></defs><ellipse cx="${x - 12}" cy="${y - 6}" rx="40" ry="25" fill="url(#depth)"/>`,
+        ),
+      })
+    }
+    // The combat demo replaces terrain layers, including the game's yard.
+    const [ex, ey] = xy(m.path.at(-2))
+    const court = b === 1 ? 'gue/cour_gue.png' : 'ardoises/cour.png'
+    details.push({
+      input: await S('../../prototype/assets/decor/' + court)
+        .resize(123, 54)
+        .png()
+        .toBuffer(),
+      left: ex - 12,
+      top: Math.round(ey - 5),
+    })
+    return src.composite(details).webp({ quality: 93 }).toFile(dest)
+  }
   let seed = 390167 * m.n,
     r = () =>
       (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
@@ -174,25 +194,62 @@ async function render(m) {
   for (let [k, v] of starts.entries()) {
     let j =
         b === 5 && starts.length > 1
-          ? starts.length === 3 && k === 1
+          ? starts.length === 3
             ? 1
             : 0
           : (i + k + (b == 3 ? 0 : 1)) % 2,
       [cx, cy, w] = portals[b][j],
       close = starts.some((t) => Math.abs(t - v) == 2)
-    if (starts.length > 1) w *= close ? 0.76 : 0.93
+    // Fit the largest walkers without stretching the drawings. Adjacent
+    // mouths share one bank, so stagger them along their own roads.
+    const factor = [
+      0,
+      0,
+      0,
+      [1.34, 1.24],
+      [1.24, 1.25],
+      [1.4, 1.19],
+      [1.29, 1.2],
+      [1.21, 1.29],
+      [1.18, 1.22],
+      [1.25, 1.35],
+      [1.18, 1.16],
+    ][b][j]
+    const gap = Math.min(
+      ...starts.filter((t) => t !== v).map((t) => Math.abs(t - v)),
+    )
+    w *= Math.min(
+      factor,
+      gap === 2
+        ? b === 6
+          ? 0.92
+          : 0.98
+        : gap === 3
+          ? b === 6
+            ? 0.93
+            : 1.0
+          : gap === 4
+            ? 1.12
+            : 1.4,
+    )
+    w = Math.min(
+      w,
+      ((xy([0, v])[1] - 10) * imgs[j].width) / (cy * imgs[j].height),
+    )
     let [x, y] = xy([0, v]),
       d =
         close && starts[k + 1] == v + 2
           ? 4
           : close && starts[k - 1] == v - 2
-            ? 48
-            : 13
+            ? 60
+            : gap === 3
+              ? 4 + k * 18
+              : 13
     x -= d
     y -= d / 2
     let hh = (w * imgs[j].height) / imgs[j].width
     prop(j, x + w * (0.5 - cx), y + hh * (1 - cy), w, false)
-    gates.push({ x, y, v, d, j })
+    gates.push({ x, y, v, d, j, scale: w / portals[b][j][2] })
   }
   let list = minor[b],
     pick = () => list[Math.floor(r() * list.length)]
@@ -219,7 +276,7 @@ async function render(m) {
       .png()
       .toBuffer()
     let shadow = Buffer.from(
-      '<svg width="220" height="70" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="s"><stop stop-color="#070814" stop-opacity=".85"/><stop offset="1" stop-color="#070814" stop-opacity="0"/></radialGradient></defs><ellipse cx="110" cy="35" rx="' +
+      '<svg width="420" height="180" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="s"><stop stop-color="#070814" stop-opacity=".85"/><stop offset="1" stop-color="#070814" stop-opacity="0"/></radialGradient></defs><ellipse cx="210" cy="90" rx="' +
         w * (j < 2 ? 0.73 : 0.65) +
         '" ry="' +
         w * (j < 2 ? 0.25 : 0.19) +
@@ -228,8 +285,8 @@ async function render(m) {
     layers.push(
       {
         input: shadow,
-        left: Math.round(x - 110),
-        top: Math.round(y - hh * 0.09 - 35),
+        left: Math.round(x - 210),
+        top: Math.round(y - hh * 0.09 - 90),
       },
       { input, left: Math.round(x - w / 2), top: Math.round(y - hh) },
     )
@@ -243,7 +300,7 @@ async function render(m) {
     ' ' +
     ey +
     ')"><path d="M0 0L45 -22L125 18L68 49L-12 8Z" fill="#53433d" stroke="#221c24" stroke-width="2"/><path d="M0 0L45 -22L125 18L68 47L-12 6Z" fill="#a18b72"/><path d="M2 12L58 -15M18 20L74 -7M34 28L90 1M50 36L106 9M65 44L121 17M3 -1L81 39M16 -8L94 32M29 -15L107 25M42 -21L120 18" stroke="#665448" fill="none"/></g>'
-  let path = await S(svg(yard + road(b, cells, r)))
+  let path = await S(svg(yard + road(b, cells, r,m)))
     .raw()
     .toBuffer()
   // One lighting pass over both the paving and the land.
