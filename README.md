@@ -1,5 +1,9 @@
 # For the Fortress!
 
+**Prototype v0.353**. Horde : les derniers talents de Fureur de guerre et de Voie des maléfices sont renforcés ; ces deux arbres tiennent maintenant jusqu'à la fin de la campagne, où la Démolition dominait seule. Les missions de la Horde sont réglées de nouveau en conséquence. L'Alliance ne change pas. [Notes](design/essais/v0353_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.353).
+
+**Prototype v0.352**. La Tortue gardienne marche avec une peinture par direction, de face comme de dos, à pas plus lents et plus amples. Quand elle protège un voisin, l'éclat apparaît bien sur sa carapace. Règles inchangées. [Notes](design/essais/v0352_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.352).
+
 **Prototype v0.351**. Le Loup de meute marche avec une peinture de Codex par direction, de face comme de dos, tête basse et épaules hautes. Il garde sa démarche et sa vitesse. Règles inchangées. [Notes](design/essais/v0351_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.351).
 
 **Prototype v0.350**. La chouette de pierre du Gué suit la perspective du mur, et les miniatures du menu de campagne et du détail des bonus montrent les plateaux en relief. Règles inchangées. [Notes](design/essais/v0350_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.350).

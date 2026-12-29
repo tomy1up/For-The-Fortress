@@ -9,6 +9,8 @@ extends "res://tools/faction_study.gd"
 ## Sortie : « G mission tirage configuration k marge ».
 const WAVES: Dictionary = {0:[3,5,7],1:[3,5,7],2:[3,5,7],3:[4,6,8],4:[4,6,8],5:[5,7,9],6:[5,7,9]}
 const GAPS: Dictionary = {0:0.4,1:0.8,2:0.6,3:2.0,4:1.5,5:3.0,6:3.0}
+## Unités de boutique dans l'ordre d'achat, une seule par mission : « 1:b2b:4 » = deux Brûleurs de cendres et un chaman.
+const SHOP: Dictionary = {"t":8,"j":17,"l":18,"p":20,"b":21,"c":26,"d":27,"m":33}
 func _initialize() -> void:
 	OS.set_environment("POLICY","") # SIX=1 : jusqu'à six défenseurs (`faction_study.gd`)
 	var hard: bool = OS.get_environment("HARD") == "1"
@@ -20,7 +22,7 @@ func _initialize() -> void:
 					if config == "ref":
 						print("G %s %d ref %s %.1f" % [mission_text,seed_value,k,witness(int(mission_text),k)]);continue
 					var p: PackedStringArray = config.split(":")
-					var types: Array = [];for c in p[1]: types.append(3+int(c))
+					var types: Array = [];for c in p[1]: types.append(SHOP[c] if SHOP.has(c) else 3+int(c))
 					print("G %s %d %s %s %.1f" % [mission_text,seed_value,config,k,margin(int(mission_text),int(p[0]),types,int(p[2]),seed_value,k,hard)])
 	quit()
 
@@ -28,6 +30,8 @@ func margin(mission: int, tree: int, types: Array, rules: int, seed_value: int, 
 	var m = prepared(mission,setting,hard)
 	m.talent_rules = rules
 	m.meta_ranks = ranks_for(tree,1,Catalogue.INFINITE_REQUIREMENT+1 if hard else mission)
+	for type in types:
+		if type > 5 and not m.configure_auxiliary(type): push_error("Unité de boutique refusée : %d" % type)
 	m.select_faction(1);m.rng.seed = seed_value
 	var slots := [3,4,2]
 	if not (m.buy(3,types[0]) and m.buy(4,types[1])): return -1.0

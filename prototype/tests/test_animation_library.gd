@@ -52,6 +52,7 @@ func verify_body_hover() -> void:
 	verify_body_of_unit("enemy.neutral.boar",0,"Sanglier")
 	verify_body_of_unit("enemy.neutral.wolf",0,"Loup")
 	verify_body_of_unit("enemy.neutral.bear",0,"Ours")
+	verify_body_of_unit("enemy.neutral.turtle",0,"Tortue")
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
 func verify_body_of_unit(id: String, faction: int, label: String) -> void:
@@ -89,15 +90,27 @@ func verify_body_of_unit(id: String, faction: int, label: String) -> void:
 		check(View.enemy_bounds(four,faction).encloses(Rect2(center+drawn.position*scale,drawn.size*scale)),"Quatre vues : zone de survol jamais retournée en miroir")
 	view.free()
 
-## Marches de la Tortue (v0.247), puis du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.
+## Marche du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.
 func verify_route_tilted_walkers() -> void:
 	var turtle: Dictionary = Library.spec_for("enemy.neutral.turtle")
 	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
-	check(not turtle.is_empty() and int(turtle.animations.walk.frames) == 60 and float(turtle.animations.walk.stride) == 13.0 and float(turtle.display_height) == 39.0,"Tortue : 60 images, foulée 13, hauteur 39")
-	# Ours : quatre vues peintes (démarche adoptée par le porteur le 27 décembre 2026). La pente est dans le dessin : ni inclinaison, ni miroir.
-	check(not bear.is_empty() and Library.is_four_view(bear) and not bear.animations.has("walk_up") and not "enemy.neutral.bear" in View.ROUTE_TILTED_WALKERS,"Ours : quatre vues réelles, sans inclinaison du moteur")
-	for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
-		check(Library.enemy_state(bear,{"direction":item[1].normalized()}) == item[0] and int(bear.animations[item[0]].frames) == 48 and Library.texture_for("enemy.neutral.bear",bear.animations[item[0]]) != null,"Ours : 48 poses chargées, vue %s" % item[0])
+	# Ours et Tortue : quatre vues peintes (démarches adoptées par le porteur les 27 et 28 décembre 2026). La pente est dans le dessin : ni inclinaison, ni miroir.
+	for unit in [["enemy.neutral.bear",bear,"Ours"],["enemy.neutral.turtle",turtle,"Tortue"]]:
+		var sheet: Dictionary = unit[1]
+		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up") and not unit[0] in View.ROUTE_TILTED_WALKERS,"%s : quatre vues réelles, sans inclinaison du moteur" % unit[2])
+		for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
+			check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0] and sheet.animations[item[0]].file == item[0]+".png" and int(sheet.animations[item[0]].frames) == 48 and Library.texture_for(unit[0],sheet.animations[item[0]]) != null,"%s : 48 poses chargées, vue %s" % [unit[2],item[0]])
+	# Éclat de protection de la Tortue : ses deux bouts et son sommet restent sur la carapace, dans chaque pose des quatre vues.
+	var foot := Vector2(turtle.foot[0],turtle.foot[1])
+	var unit_scale: float = float(turtle.display_height)/float(turtle.animations.walk.frame_size[1])
+	for view in ["walk_se","walk_sw","walk_ne","walk_nw"]:
+		var sheet_image := Image.load_from_file(ProjectSettings.globalize_path(Library.ROOT+"enemy.neutral.turtle/"+turtle.animations[view].file))
+		var covered := true
+		for index in range(48):
+			for tip in [Vector2.ZERO,Vector2(-10,0),Vector2(10,0),Vector2(0,-10)]:
+				var pixel: Vector2 = Library.frame_region(turtle.animations[view],index).position+foot+(View.GUARD_SHELL+tip)/unit_scale
+				covered = covered and sheet_image.get_pixelv(Vector2i(pixel)).a > 0.9
+		check(covered,"Tortue : éclat de protection posé sur la carapace, vue %s" % view)
 	var ibex: Dictionary = Library.spec_for("enemy.neutral.ibex") # Bouquetin des crêtes (lot Codex 6b9c4c9b, validé le 28 novembre 2026, branché en v0.265)
 	check(not ibex.is_empty() and int(ibex.animations.walk.frames) == 60 and int(ibex.animations.walk_up.frames) == 60 and float(ibex.animations.walk.stride) == 16.0 and float(ibex.display_height) == 51.0 and Vector2(float(ibex.foot[0]),float(ibex.foot[1])) == Vector2(50,106),"Bouquetin : deux planches de 60 images, foulée 16, hauteur 51, ancre (50 ; 106)")
 	check(Library.enemy_state(ibex,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(ibex,{"direction":Vector2(2,1).normalized()}) == "walk","Bouquetin : vue montante sur un trajet qui monte")
@@ -119,10 +132,7 @@ func verify_route_tilted_walkers() -> void:
 	var victim: Dictionary = Model.make_enemy(7,Model.Attackers.IBEX,0.0,0,100);victim.distance = 3.0;victim.charged = true;victim.boost_start = 0.0;victim.boost_until = 2.0;victim.boost_rate = Model.Attackers.CHARGE_RATE
 	ibex_model.enemies.append(victim);ibex_model._apply_damage({7:10000.0})
 	check(ibex_model.elimination_events.size() == 1 and ibex_model.elimination_events[0].get("charged",false) and float(ibex_model.elimination_events[0].boost_until) == 2.0,"Élimination en charge : début et fin du bonus gardés pour figer la posture")
-	for id in ["enemy.neutral.turtle","enemy.neutral.ibex"]:
-		check(Library.texture_for(id,Library.spec_for(id).animations.walk) != null,"Planche de marche chargée : %s" % id)
-		check(id in View.ROUTE_TILTED_WALKERS,"Inclinaison active : %s" % id)
-	check(Library.enemy_state(turtle,{"direction":Vector2(2,-1).normalized()}) == "walk","Tortue : une seule vue de marche")
+	check(Library.texture_for("enemy.neutral.ibex",ibex.animations.walk) != null and "enemy.neutral.ibex" in View.ROUTE_TILTED_WALKERS,"Bouquetin : planche de marche chargée, inclinaison active")
 	for id in ["enemy.neutral.scorpion","enemy.neutral.crab","enemy.neutral.mole"]:
 		check(Library.has_animation(id,"walk") and not id in View.ROUTE_TILTED_WALKERS,"Marche de Codex (v0.272), pente dessinée sans inclinaison : %s" % id)
 	var expected: float = deg_to_rad(13.28)

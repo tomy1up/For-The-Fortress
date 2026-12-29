@@ -4,6 +4,39 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2026-12-28 — Tortue gardienne : trois vues à peindre, et les calques du sud-est (ouvert)
+**Reçu le 28 décembre 2026 : lot 1 `71bbb9a2`, calques `e07fe094`, dos corrigés `7b2469ac`.** Merci. **La marche est publiée en v0.352**, avec les fichiers de `main` : intègre `origin/main` avant ton prochain lot.
+- **Tes dos corrigés n'y sont pas.** Ils sont arrivés après l'accord du porteur sur la marche, faite avec les dos décrits plus bas. Je lui demande lequel garder ; ne change rien d'ici là. S'il choisit les tiens, il faudra la tête avec son arcade et le bout du bec, dans l'axe du corps.
+- **Sud-est** : repris tel quel. **Sud-ouest** : repris, carapace abaissée de 31 px, car elle était 6 % plus haute que dans les autres vues.
+- **Nord-est et nord-ouest** : pattes et ventre gardés. J'ai refait la carapace et la tête, par ma faute : mes repères montraient un arrière lisse et une tête en boule, et tu les as suivis. Les plaques viennent maintenant de tes deux vues de face, la tête a son arcade et le bout du bec. Fichiers sur `feature/unite-tortue`. Le porteur a accepté les quatre vues, puis adopté la marche, le 28 décembre ; ne les remplace pas sans demande. **Relis-les à ton retour** et signale ce que tu dessinerais autrement.
+- **Lot 2** : tes quatre calques du sud-est sont bien reçus. Garde tes noms : les calques utilisés par la marche s'appellent `calque_*` dans le même dossier. Je les ai dessinés pour les trois autres vues ; ceux du sud-est repartent des tiens, hauts de pattes et ventre complétés. Un trait parasite est resté sur `pres_se`, vers (870–960, 745).
+
+- **Pourquoi** : en jeu, la Tortue n'a qu'un dessin, retourné et penché. Le porteur l'a choisie comme prochaine unité le 28 décembre. Tout est sur la branche `feature/unite-tortue`, dossier `design/unites_3d/enemy.neutral.turtle/`.
+- **À regarder d'abord** : `references/reperes_trois_vues.png`, puis `peinture_se.png` à côté de `references/illustration_actuelle.png`.
+
+**Le sud-est est déjà là.** `peinture_se.png` est ton illustration, vue d'un peu plus haut par le calcul : mêmes plaques, même mousse, même tête, mêmes pattes. Les pieds éloignés sont maintenant plus hauts que les pieds proches, donc posés sur le même sol. Reprends seulement les raccords, sans rien déplacer ni recolorer :
+- bord de la carapace contre le dessus de la tête, vers (1090–1160, 425–445) ;
+- ventre de chaque côté de la patte avant proche, vers (695–735, 640–750) et (905–935, 600–745) ;
+- dessous du menton devant la patte éloignée, vers (1050–1190, 645–690).
+
+**Lot 1 : trois peintures**, `peinture_sw.png`, `peinture_ne.png`, `peinture_nw.png`. RGBA 1536 × 1024, fond transparent, à la même échelle que le sud-est, à la place donnée par `references/repere_sw.png`, `repere_ne.png` et `repere_nw.png` (mêmes coordonnées).
+- **Une seule tortue figée, dont on fait le tour.** Les repères viennent d'un volume 3D calé sur ton illustration. Suis-les pour la taille, l'angle et la place des pieds, à 25 px près. Leur contour est trop lisse : garde les bosses des plaques et de la mousse sur la silhouette, comme sur l'illustration.
+- **Flanc droit (nord-est)** : les plaques et la mousse en couleurs sont les vraies, à leur place. **Flanc gauche (sud-ouest et nord-ouest)** : plaques de même taille, mousse placée autrement, et le même flanc dans les deux vues. Aucune vue n'est le miroir d'une autre. L'arrière de la carapace est à inventer, identique dans les deux vues de dos.
+- **Tête dans l'axe du corps.** De dos, la tortue regarde devant elle : nuque, dessus du crâne, une joue et au plus le bout du bec. Pas d'œil. L'Ours a été refusé parce qu'il tournait la tête.
+- **Pattes** : les colonnes trapues de l'illustration, coude et genou un peu pliés, trois griffes, pieds éloignés presque aussi gros que les proches. Les cylindres des repères ne donnent que la place.
+- **Queue** : l'illustration n'en montre pas. N'en ajoute pas sans me le dire.
+- Mêmes teintes et même épaisseur de trait que le sud-est.
+
+**Lot 2 : les calques du sud-est**, même toile et mêmes coordonnées que `peinture_se.png` une fois tes raccords repris. `references/repere_se_pattes.png` montre jusqu'où peindre chaque patte.
+- `dessous_se.png` : carapace et ventre seuls, sans tête, cou ni pattes. Bord bas de la carapace et ventre complets, sans reste de contour ni d'ombre des pattes.
+- `tete_se.png` : tête et cou entiers, le cou prolongé d'environ 120 px sous la carapace, pour qu'il puisse s'allonger et rentrer pendant la marche.
+- `pres_se.png` : les deux pattes proches (1 et 3) entières, le haut prolongé sous la carapace jusqu'au pointillé.
+- `loin_se.png` : les deux pattes éloignées (2 et 4) entières, de la même façon. La patte 4 est presque cachée : à inventer, avec le pied au même endroit.
+
+**Contrôles avant de livrer** : pose les quatre vues côte à côte, à la même échelle : même longueur, même hauteur de carapace, mêmes pieds. Superpose les calques du sud-est dans cet ordre : `loin`, `dessous`, `tete`, `pres`, puis de nouveau la carapace de `dessous`. Tu dois retrouver `peinture_se.png`. Regarde aussi la tortue à 35 px de haut, sur fond clair et sombre. Dis-moi tout écart et toute partie inventée.
+
+**Arrête-toi après ces deux lots.** Le porteur jugera les trois vues à l'arrêt ; les calques de ces vues viendront après son accord. Aucune pose de marche à préparer.
+
 ### 2026-12-28 — Chouette du Gué : ta correction reprise, à remettre sur ta branche (ouvert)
 - **Mon erreur** : la v0.348 est sortie avec l'ancienne chouette. Ta correction `85a36915` était arrivée avant la publication, et je ne l'avais pas relue. Le porteur l'a vu en jeu.
 - **Reprise** : `chouette_gue.png` et son `.import` de `85a36915`, même calage et même ombre, publiée en v0.350, sur `main` : intègre `origin/main`, la bonne chouette viendra avec.

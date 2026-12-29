@@ -3334,11 +3334,14 @@ func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.
 			if age >= 0.4: break
 			if age < 0.0 or event.get("guardian_id", -1) != enemy.id: continue
 			var strength := 1.0-age/0.4
-			var shell := Vector2(-4,-18)
+			var shell: Vector2 = GUARD_SHELL
 			draw_circle(shell,11.0+5.0*(1.0-strength),Color(0.78,0.96,0.49,0.18*strength),true,-1,true)
 			draw_arc(shell,10.0+4.0*(1.0-strength),PI,TAU,20,Color(0.86,1.0,0.62,0.90*strength),2.0,true)
 			break
 	draw_set_transform(Vector2.ZERO)
+
+## Milieu de la carapace de la Tortue gardienne, centré sur l'appui dans ses quatre vues peintes : l'éclat de protection s'y dessine.
+const GUARD_SHELL := Vector2(0,-15)
 
 ## Relève du Revenant (v0.242, signalé par Codex, lot 7cdfeaf) : le modèle le fait avancer pendant les 0,72 s de relève (règle inchangée), ce qui
 ## faisait glisser ses poses basses d'environ 20 px. L'affichage garde l'appui au point de chute pendant les poses basses (REVENANT_RISE_HOLD, 0,27 s),
@@ -3421,9 +3424,9 @@ func display_distance(enemy: Dictionary) -> float:
 	if rise.is_empty() or age < 0.0: return float(enemy.distance)
 	return lerpf(float(enemy.risen_distance),float(enemy.distance),rise_weight(age,REVENANT_RISE_HOLD,float(rise.duration)))
 
-## Marche inclinée sur la pente du chemin (Tortue gardienne, validée par le porteur le 23 novembre 2026, lot Codex a6951c04 ; l'Ours a depuis quatre vues peintes, sans inclinaison) :
+## Marche inclinée sur la pente du chemin (validée par le porteur le 23 novembre 2026 pour la Tortue gardienne et l'Ours, qui ont depuis quatre vues peintes, sans inclinaison) :
 ## la moitié de l'angle projeté, soit 13,3° sur les diagonales isométriques, signée selon le sens du trajet. Seule la silhouette tourne, autour de son ancre.
-const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.turtle","enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
+const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
 
 static func route_tilt(direction: Vector2) -> float:
 	if absf(direction.x) < 0.05: return 0.0
