@@ -40,3 +40,7 @@ Dans dist/qaArdoises, ardoises.cjs régénère les cols concernés à partir des
 Dans la galerie, choisir Sorties, puis 1:1 pour conserver 1280 × 800 même dans une fenêtre plus petite. Le ralenti ×0,25 conserve la phase. Les flèches changent de mission.
 
 Depuis dist/qaMondes avec sharp et @napi-rs/canvas accessibles, lancer `node "$d/natif.cjs" 1 200`. Le dossier natif contient par mission le plateau en 1280 × 800 et sN.jpg avec sept instants à échelle native pour chaque unité à chaque entrée. Le bilan JSON compte les positions entières parcourues et signale les pertes de surface visible. Ce test n'évalue pas la forme du passage ni le raccord des matériaux. Examiner séparément le plateau et chaque sortie. Le fondu de fin sert uniquement à reboucler l'essai.
+
+Pour créer le bilan complet après une passe 1 à 200, lancer `node "$d/bilan.cjs" 1`. Pour plusieurs lots, préciser leurs numéros de début dans l’ordre des reprises. Chaque nouvelle passe remplace les mesures des missions qu’elle couvre. Ouvrir controle-natif.html pour accéder à chaque animation avec le Colosse à taille réelle. La galerie accepte aussi `galerie.html?natif#107`.
+
+Pour les prochaines cartes, contrôler les deux bords de chaque route jusqu’au fond du seuil et les appuis des portes voisines. Vérifier la tête du Colosse sous le linteau, le poing du Golem au passage du montant proche et les raccords du plateau sans les panneaux. Revoir ensuite la capture avec interface.

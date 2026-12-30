@@ -44,4 +44,6 @@ func capture():
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_webp(OUT+"combat/%d.webp"%n,false,0.92)
 		scene.free()
+	# Allow the dummy audio driver to release the last combat sound.
+	await create_timer(0.5).timeout
 	quit()

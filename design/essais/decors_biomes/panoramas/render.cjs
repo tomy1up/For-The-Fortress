@@ -132,6 +132,12 @@ async function render(m) {
     }
     top = Math.min(top, Math.floor(489 - rim - left / 2))
   }
+  // Foundations project beyond the face of the Citadel. Clear the near
+  // tower as well as the road, including the recessed third breach.
+  if (b === 5) top -= starts.length === 3 ? 36 : 34
+  if (b === 6) top -= 28
+  if (b === 8 && starts.length === 3) top -= starts[1] + 2 === starts[2] ? 53 : 30
+  if (b === 9 && starts.length === 3) top -= 26
   const bank = await source
     .resize(width)
     .sharpen({ sigma: 1, m1: 0.65, m2: 1.25 })
@@ -140,6 +146,15 @@ async function render(m) {
     })
     .raw()
     .toBuffer({ resolveWithObject: true })
+  // Join the banks in a narrow recess aligned with the near cliff.
+  const recess = (x, y) => y - (b === 9 ? 220 + x * 0.32 : 440 - x * 0.27) -
+    8 * Math.sin(x / 32) - 4 * Math.sin(x / 9) + Math.max(0, 262 - x) * 0.08
+  if (b === 9 || b === 10) {
+    for (let y = 0; y < bank.info.height; y++)
+      for (let x = 0; x < width && x + left < 330; x++)
+        bank.data[4 * (y * width + x) + 3] *=
+          1 - ease((312 - x - left) / 44) * ease(recess(x + left, y + top) / 12)
+  }
   const shadeRim = await S(bank.data, {
     raw: { width, height: bank.info.height, channels: 4 },
   })
@@ -193,6 +208,8 @@ async function render(m) {
   starts.sort((a, b) => a - b)
   for (let [k, v] of starts.entries()) {
     let j =
+        m.n === 134 ? k % 2 :
+        b === 6 && starts.length === 3 ? (k === 0 ? 1 : 0) :
         b === 5 && starts.length > 1
           ? starts.length === 3
             ? 1
@@ -322,6 +339,12 @@ async function render(m) {
         0.41 *
           (1 - ease((y - 70) / 84)) *
           (1 - ease((x - 258) / 180) * ease((891 - x) / 195))
+      if ((b === 9 || b === 10) && x < 340)
+        shade *= 1 - 0.61 * ease((340 - x) / 65) *
+          ease((63 - Math.abs(recess(x,y) - 6)) / 54)
+      if (b === 10 && x < 310)
+        shade *= 1 - 0.83 * ease((310 - x) / 80) *
+          ease((recess(x,y) + 10) / 22) * ease((540 - y) / 123)
       shade *= 0.97 + pools[(x + (y >> 1)) % 1280] * ease((800 - y) / 250)
       let alpha = path[z + 3] / 255,
         light = 1
