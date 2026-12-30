@@ -32,3 +32,11 @@ Depuis la racine du projet, lancer Godot avec `--path prototype --script ../desi
 Depuis dist/qaMondes, après rendu, captures et galerie, ajouter `validation/node_modules` à NODE_PATH pour @napi-rs/canvas. Lancer `node "$d/audit.cjs"` puis `node "$d/seuils.cjs"`. Ce dernier exécute le dessin de la galerie et vérifie la présence de pixels sur cinq positions pour chacun des sept grands gabarits à chaque entrée. Il produit revue.html et les 200 lignes illustrées. Cela détecte une disparition, sans certifier la justesse artistique des contours. Les captures Godot et les simulations des seuils sont séparées. Vérifier l’occultation réelle, la profondeur des défenseurs et les effets spécifiques avant toute intégration.
 
 Les deux premiers biomes retrouvent les cours du jeu. Les passages des huit suivants sont agrandis uniformément et décalés sur leur axe selon la distance entre les voies. Sur les cartes à lacets, deux dalles voisines ne communiquent que si un segment de la mission les relie. Le filet de séparation laisse ouverts les virages et les embranchements.
+
+## Lecture individuelle à taille réelle
+
+Dans dist/qaArdoises, ardoises.cjs régénère les cols concernés à partir des sources art*.png et de maps.json. Les plans du bas se raccordent sur le schiste libre. Relancer ensuite le rendu des missions 21 à 40, les captures et la galerie depuis dist/qaMondes.
+
+Dans la galerie, choisir Sorties, puis 1:1 pour conserver 1280 × 800 même dans une fenêtre plus petite. Le ralenti ×0,25 conserve la phase. Les flèches changent de mission.
+
+Depuis dist/qaMondes avec sharp et @napi-rs/canvas accessibles, lancer `node "$d/natif.cjs" 1 200`. Le dossier natif contient par mission le plateau en 1280 × 800 et sN.jpg avec sept instants à échelle native pour chaque unité à chaque entrée. Le bilan JSON compte les positions entières parcourues et signale les pertes de surface visible. Ce test n'évalue pas la forme du passage ni le raccord des matériaux. Examiner séparément le plateau et chaque sortie. Le fondu de fin sert uniquement à reboucler l'essai.

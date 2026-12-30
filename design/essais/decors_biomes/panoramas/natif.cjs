@@ -1,0 +1,118 @@
+const vm = require('vm'),
+  { fs, S } = require('./lib.cjs'),
+  { createCanvas, loadImage } = require('@napi-rs/canvas')
+const canvas = createCanvas(1280, 800),
+  c = canvas.getContext('2d')
+let els = {},
+  frame
+function el(id) {
+  return (els[id] ??= {
+    children: [],
+    classList: { toggle() {} },
+    getContext: () => c,
+    append(a) {
+      this.children.push(a)
+    },
+    replaceChildren() {
+      this.children = []
+    },
+    click() {
+      this.onclick()
+    },
+  })
+}
+;(async () => {
+  let code = fs
+    .readFileSync('galerie.html', 'utf8')
+    .split('<script>')[1]
+    .split('</script>')[0]
+  let ctx = vm.createContext({
+    document: {
+      querySelector: el,
+      getElementById: el,
+      createElement: () => el(Math.random()),
+    },
+    history: { replaceState() {} },
+    location: { hash: '' },
+    Image: class {},
+    cancelAnimationFrame() {},
+    requestAnimationFrame(f) {
+      frame = f
+    },
+    performance: { now: () => 0 },
+  })
+  vm.runInContext(code.replace('const giant = new Image()', 'var giant'), ctx)
+  let large = []
+  for (let name of ['0_5', '0_14', '1_5', '0_7', '1_7', '0_10', '1_10'])
+    large.push(await loadImage('grand' + name + '.webp'))
+  els.acteur.value = 'x'
+  els.acteur.selectedOptions = [{ text: 'test' }]
+  vm.runInContext('large=true;mode="play"', ctx)
+  const stats = [],
+    out = 'natif'
+  fs.mkdirSync(out, { recursive: true })
+  const first = +process.argv[2] || 1,
+    last = +process.argv[3] || 200
+  for (let n = first; n <= last; n++) {
+    const source = await loadImage('plateaux/' + n + '.webp')
+    const gates = vm.runInContext('show(' + n + ');maps[n-1][1]', ctx)
+    const whole = createCanvas(1280, 800),
+      w = whole.getContext('2d')
+    const reel = createCanvas(7 * 112, 7 * 98 * gates.length),
+      p = reel.getContext('2d')
+    w.drawImage(source, 0, 0)
+    for (let [k, u] of large.entries()) {
+      ctx.giant = u
+      let previous = gates.map(() => 0)
+      for (let dx = -26; dx < Math.max(...gates.map((g) => g.d)) + 44; dx++) {
+        frame((dx + 29.01) / 0.042)
+        if (k === (n - 1) % 7 && dx === 12) w.drawImage(canvas, 0, 0)
+        for (let [j, g] of gates.entries()) {
+          if (dx >= g.d + 44) continue
+          let x = Math.round(g.x + dx),
+            y = Math.round(g.y + dx / 2)
+          let pixels = c.getImageData(x - 44, y - 71, 89, 79).data,
+            area = 0
+          for (let a = 3; a < pixels.length; a += 4) if (pixels[a] > 128) area++
+          const row = (stats[n] ??= {
+            n,
+            count: 0,
+            entrances: gates.length,
+            alerts: [],
+          })
+          row.count++
+          if (
+            dx >= 1 &&
+            dx <= g.d + 34 &&
+            (area < 320 || area < previous[j] * 0.79)
+          )
+            row.alerts.push([k, j, dx, area])
+          previous[j] = area
+          const t = [-9, 0, 6, 12, 20, 30, g.d + 34].indexOf(dx)
+          if (t < 0) continue
+          const left = Math.round(g.x + Math.max(0, dx - 14)) - 42,
+            top = Math.round(g.y + Math.max(0, dx - 14) / 2) - 75
+          for (let pic of [source, canvas])
+            p.drawImage(
+              pic,
+              left,
+              top,
+              112,
+              98,
+              t * 112,
+              (7 * j + k) * 98,
+              112,
+              98,
+            )
+        }
+      }
+    }
+    fs.writeFileSync(out + '/' + n + '.jpg', whole.toBuffer('image/jpeg', 96))
+    fs.writeFileSync(out + '/s' + n + '.jpg', reel.toBuffer('image/jpeg', 95))
+    console.log(n, stats[n].alerts.length)
+  }
+  fs.writeFileSync(
+    out + '/bilan' + first + '.json',
+    JSON.stringify(stats.filter(Boolean)),
+  )
+})()
