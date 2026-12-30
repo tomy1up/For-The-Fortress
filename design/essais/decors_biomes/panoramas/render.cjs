@@ -367,21 +367,26 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
       shade *= 0.97 + pools[(x + (y >> 1)) % 1280] * ease((800 - y) / 250)
       let alpha = path[z + 3] / 255,
         light = 1
-      if (alpha && x < 730 && y < 366)
+      if ((alpha || metadata.scene) && x < 730 && y < 366)
         for (let g of gates) {
           let dx = x - g.x,
             dy = y - g.y,
             u = dx * 0.5 + dy,
             v = dx * 0.5 - dy
-          if (Math.abs(v) > 19 || u > 35) continue
-          // A single pavement continues into the recess. The near jamb
-          // occludes its left edge, never the portion in front of the sill.
           if (metadata.scene) {
-            const depth = Math.min(60,g.lip+5)
-            alpha *= ease((u+depth)/22) * ease((dx+g.lip)/5)
-            light = Math.min(light,0.055+0.945*ease((u+depth-8)/(depth+25)))
+            // Light falls on the floor and paving together. Lose the seams
+            // and outlines in the recess before reaching the near jamb.
+            if (Math.abs(v) > 42 || u > 42 || u < -110) continue
+            const side = ease((dx + g.lip) / 12)
+            const floor = side * ease((42 - Math.abs(v)) / 26) *
+              ease((u + 110) / 80) * ease((g.ceiling + dy) / 48)
+            shade *= 1 - 0.66 * floor * (1 - ease((u + 19) / 51))
+            const depth = Math.min(42, g.lip - 5)
+            alpha *= side * ease((u + depth) / (depth + 17))
+            light = Math.min(light, 0.09 + 0.91 * ease((u + 24) / 59))
             continue
           }
+          if (Math.abs(v) > 19 || u > 35) continue
           let t = ease((u + 14) / 45)
           alpha *= ease((u + 19) / 16)
           light = Math.min(light, 0.065 + 0.935 * t)
