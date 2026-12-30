@@ -336,7 +336,7 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
     ' ' +
     ey +
     ')"><path d="M0 0L45 -22L125 18L68 49L-12 8Z" fill="#53433d" stroke="#221c24" stroke-width="2"/><path d="M0 0L45 -22L125 18L68 47L-12 6Z" fill="#a18b72"/><path d="M2 12L58 -15M18 20L74 -7M34 28L90 1M50 36L106 9M65 44L121 17M3 -1L81 39M16 -8L94 32M29 -15L107 25M42 -21L120 18" stroke="#665448" fill="none"/></g>'
-  let path = await S(svg(yard + road(b, cells, r,m)))
+  let path = metadata.scene ? require("./pavage.cjs")(m,b,cells) : await S(svg(yard + road(b, cells, r,m)))
     .raw()
     .toBuffer()
   // One lighting pass over both the paving and the land.
@@ -396,6 +396,7 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
           Math.sin(x * 0.32 + y * 0.45) * 0.014 +
           Math.sin(x * 0.08 - y * 0.16) * 0.025
         light *= 0.9 + noise + out[z + 1] / 1530
+        if (metadata.scene) light *= 0.86 + (out[z]+out[z+1]) / 1580
         alpha *= 0.93
       }
       for (let c = 0; c < 3; c++)

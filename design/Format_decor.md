@@ -61,3 +61,13 @@ Code : `scripts/decor_art.gd` (chargeur), `valley_view.gd` (`_draw_decor_props`,
 - Code : `DecorArt.terrain()`, `terrain_board.gd`, `road_tiles.gd`.
 - Contrôle : `python prototype/tests/run_regression.py --test test_decor_art.gd`.
 - Décision, contenu et limites : [Decors_biomes.md](Decors_biomes.md).
+
+## Revue visuelle obligatoire de chaque carte
+
+Retours du porteur, 30 décembre 2026. Reprendre cette liste à chaque nouvelle peinture ou modification du cadrage, du chemin ou des entrées. Le Gué sert de référence pour la continuité du sol et le niveau de finition.
+
+- [ ] Vérifier la scène entière en 1280 × 800, avec et sans interface. Une seule perspective et une même échelle de détail relient terrain, flancs et arrière-plan. Suivre les assises des murs, les racines, les rives et les niveaux d’eau. Les ouvertures font partie de la structure. Aucun faux passage ni élément déformé ou suspendu.
+- [ ] Superposer chaque axe réel et les deux bords du chemin au point d’apparition. Les prolonger dans le passage. Le couloir doit rester libre et à largeur constante. Préserver la trajectoire, les virages, les voies adjacentes et l’accès à la cour.
+- [ ] Contrôler le pavage à vide. Les pierres suivent la perspective, la matière et la lumière du biome. Les joints et les deux bordures disparaissent progressivement avec le sol dans l’ombre. Refuser toute première dalle visible, coupure transversale ou bande de terrain nu au seuil.
+- [ ] Regarder chaque sortie en mouvement, à vitesse normale puis au ralenti, avec le Colosse et le Golem. Vérifier pieds, épaules, armes, linteau, montants et ordre de profondeur avec les défenseurs. L’unité émerge de l’intérieur. Aucun surgissement au milieu de la route.
+- [ ] Contrôler les deux factions, les emplacements, la cour, la forteresse et les panneaux. Consigner par mission ce qui a été réellement examiné, les corrections et les contrôles restant à faire. Les planches et mesures complètent la revue individuelle.
