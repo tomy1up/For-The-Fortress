@@ -25,18 +25,21 @@ func _stage_board(definition: Dictionary) -> void:
 """)
 		s+="""
 func _test_passage(g: Dictionary):
-	var foot=Vector2(g.x+step_x,g.y+step_x*0.5)
-	var frame=step_x+29
+	var dx=mini(step_x,int(g.d)+40)
+	var foot=Vector2(g.x+dx,g.y+dx*0.5)
+	var frame=dx+29
 	var color=Color.WHITE * (0.06+0.94*clampf((step_x+10)/34.0,0,1))
 	color.a=clampf((step_x+26)/22.0,0,1)
 	var source=Vector2(128*(frame%12),128*floor(frame/12.0))
 	var pos=foot-Vector2(64,100)
 	var cut=maxf(0.0,g.x-g.lip-pos.x)
-	var size=Vector2(128-cut,128)
+	var rise=lerpf(g.ceiling,maxf(g.ceiling,84.0),smoothstep(-1.0,21.0,float(dx)))
+	var upper=maxf(0.0,g.y-rise-pos.y)
+	var size=Vector2(128-cut,128-upper)
 	draw_set_transform(foot,0,Vector2(1,0.31))
 	draw_circle(Vector2.ZERO,21,Color(0,0,0,0.28*color.a))
 	draw_set_transform(Vector2.ZERO)
-	draw_texture_rect_region(walker,Rect2(pos+Vector2(cut,0),size),Rect2(source+Vector2(cut,0),size),color)
+	draw_texture_rect_region(walker,Rect2(pos+Vector2(cut,upper),size),Rect2(source+Vector2(cut,upper),size),color)
 """
 	trial.source_code=s.replace("\t_draw_fortress_yard(project(_map_path()[-1]))","\tif false: pass")
 	if trial.reload()!=OK: quit(1);return
@@ -66,19 +69,31 @@ func capture():
 			var view=scene.map_view
 			view.passages=JSON.parse_string(FileAccess.get_file_as_string(OUT+"plateaux/%d.json"%n)).gates
 			scene._update_interface()
+			var length=0
+			for gate in view.passages:
+				length=maxi(length,67+int(gate.d))
+			assert(length<=132)
 			for kind in [5,14]:
+				var sheets=[]
+				for gate in view.passages:
+					sheets.append(Image.create(216*12,168*ceili(length/12.0),false,Image.FORMAT_RGB8))
 				view.walker=ImageTexture.create_from_image(Image.load_from_file(OUT+"grand0_%d.webp"%kind))
-				for step in range(-26, int(view.passages[0].d)+41):
+				for step in range(-26, length-26):
 					view.step_x=step
 					view.queue_redraw()
 					await process_frame
 					await RenderingServer.frame_post_draw
 					var capture_image=root.get_texture().get_image()
-					var gate=view.passages[0]
-					if step==-26:
+					capture_image.convert(Image.FORMAT_RGB8)
+					var f=step+26
+					if f==0 and kind==5:
 						capture_image.save_webp(OUT+"passages/%d.webp"%n,false,0.96)
-					var zone=Rect2i(int(gate.x)-80,int(gate.y)-104,208,176)
-					capture_image.get_region(zone).save_webp(OUT+"passages/%d_%d_%d.webp"%[n,kind,step],false,0.96)
+					for j in view.passages.size():
+						var g=view.passages[j]
+						var zone=Rect2i(int(g.x)-68,int(g.y)-92,216,168)
+						sheets[j].blit_rect(capture_image,zone,Vector2i((f%12)*216,floori(f/12.0)*168))
+				for j in sheets.size():
+					assert(sheets[j].save_webp(OUT+"passages/%d_%d_gate%d.webp"%[n,kind,j],false,0.94)==OK)
 			scene.free()
 			continue
 		for j in 160: scene.model.advance(.04)

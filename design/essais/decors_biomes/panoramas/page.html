@@ -26,7 +26,7 @@ b=Math.floor((n-1)/20);one('main').replaceChildren()
 for(let j=b*20+1;j<=b*20+20;j++)button('main','<img src="mini/'+j+'.webp" alt="">　'+j+' · '+maps[j-1][0],()=>{show(j);scrollTo(0,0)})
 }
 for(let k of ['main','nav'])Array.from(one(k).children).forEach((a,i)=>a.classList.toggle('on',i===(k==='nav'?b:(n-1)%20)))
-one('h1').textContent=n+' · '+maps[n-1][0];$('scene').alt=maps[n-1][0]
+one('h1').textContent=n+' · '+maps[n-1][0]+maps[n-1][2];$('scene').alt=maps[n-1][0]
 $('link').href=$('scene').src=(mode==='game'?'combat/':'plateaux/')+n+'.webp'
 for(let id of ['raw','game','play'])$(id).classList.toggle('on',mode===id)
 one('footer').textContent=({raw:'Décor seul · les emplacements et la forteresse apparaissent en combat.',game:'Essai Godot sur copie v0.347 · faction alternée · aperçu du placement, hors version publiée.',play:'Simulation visuelle des seuils · '+(large?$('acteur').selectedOptions[0].text:'Loup de meute')+' · le jeu conserve ses règles d’apparition.'})[mode]+'　← → Naviguer　 Espace Comparer'

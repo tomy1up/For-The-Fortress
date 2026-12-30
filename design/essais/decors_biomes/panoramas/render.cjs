@@ -282,7 +282,10 @@ async function render(m) {
     y -= d / 2
     let hh = (w * imgs[j].height) / imgs[j].width
     prop(j, x + w * (0.5 - cx), y + hh * (1 - cy), w, false)
-    gates.push({ x, y, v, d, j, scale: w / portals[b][j][2] })
+    const scale=w/portals[b][j][2]
+    const lip=[[21,30],[24,22],[32,20],[16,20],[22,23],[16,16],[21,18],[17,21]][b-3][j]*scale
+    const ceiling=[[39,53],[51,57],[34,58],[56,66],[64,48],[58,72],[43,47],[52,58]][b-3][j]*scale
+    gates.push({ x, y, v, d, j, scale,lip,ceiling })
   }
   let list = minor[b],
     pick = () => list[Math.floor(r() * list.length)]
@@ -362,21 +365,21 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata,recess) {
       shade *= .82 + .18 * lit(x,y)
       let alpha = path[z + 3] / 255,
         light = 1
-      if ((alpha || metadata.scene) && x < 730 && y < 366)
+      if (x < 730 && y < 366)
         for (let g of gates) {
           let dx = x - g.x,
             dy = y - g.y,
             u = dx * 0.5 + dy,
             v = dx * 0.5 - dy
-          if (metadata.scene) {
+          if (g.lip) {
             // Light falls on the floor and paving together. Lose the seams
             // and outlines in the recess before reaching the near jamb.
-            if (Math.abs(v) > 42 || u > 42 || u < -110) continue
-            const side = ease((dx + g.lip) / 12)
+            if (Math.abs(v) > 42 || u > 42) continue
+            const side = ease((dx + g.lip) / Math.min(12,g.lip*.42))
             const floor = side * ease((42 - Math.abs(v)) / 26) *
               ease((u + 110) / 80) * ease((g.ceiling + dy) / 48)
             shade *= 1 - 0.66 * floor * (1 - ease((u + 19) / 51))
-            const depth = Math.min(42, g.lip - 5)
+            const depth = Math.min(42, Math.max(12,g.lip - 5))
             alpha *= side * ease((u + depth) / (depth + 17))
             light = Math.min(light, 0.09 + 0.91 * ease((u + 24) / 59))
             continue
@@ -404,7 +407,7 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata,recess) {
   if(metadata.scene===1101)canvas.composite([{input:crossings()}])
   await canvas
     .removeAlpha()
-    .webp({ quality: metadata.scene ? 97 : 91 })
+    .webp({ quality: 97 })
     .toFile(dest)
   fs.writeFileSync(
     'plateaux/' + m.n + '.json',
