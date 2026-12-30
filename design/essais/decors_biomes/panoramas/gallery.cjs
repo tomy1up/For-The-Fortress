@@ -17,7 +17,8 @@ const data = M.map((m) => {
             d = index === 22 ? [52, 78][k] : 0
           return { x: x - d, y: y - d / 2, d }
         })
-  return [m.title, gates]
+  const stage = n<=40 ? '' : require('./scenes.json')[n] ? ' · Peinture complète' : ' · Étude assemblée'
+  return [m.title + stage, gates]
 })
 const names = [
   'Le Gué',

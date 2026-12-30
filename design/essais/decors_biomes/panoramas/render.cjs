@@ -2,10 +2,11 @@ const {
   fs,
   S,
   xy,
+  svg,
   M,
   grid,
-  svg,
-  road,
+
+
   ease,
   D,
   camera,
@@ -325,20 +326,13 @@ async function render(m) {
   }
   let raw = { width: 1280, height: 800, channels: 3 }
   let out = await S(base, { raw }).composite(layers).raw().toBuffer()
-  return finish(m,b,i,dest,out,gates,r,cells,{bg,camera:{sw,sh,sx,sy},gates,objects})
+  return finish(m,b,i,dest,out,gates,r,cells,{bg,camera:{sw,sh,sx,sy},gates,objects},recess)
 }
-async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
-  const end = xy(m.path.at(-2)), raw = {width:1280,height:800}
-  let [ex, ey] = end
-  let yard =
-    '<g transform="translate(' +
-    ex +
-    ' ' +
-    ey +
-    ')"><path d="M0 0L45 -22L125 18L68 49L-12 8Z" fill="#53433d" stroke="#221c24" stroke-width="2"/><path d="M0 0L45 -22L125 18L68 47L-12 6Z" fill="#a18b72"/><path d="M2 12L58 -15M18 20L74 -7M34 28L90 1M50 36L106 9M65 44L121 17M3 -1L81 39M16 -8L94 32M29 -15L107 25M42 -21L120 18" stroke="#665448" fill="none"/></g>'
-  let path = metadata.scene ? require("./pavage.cjs")(m,b,cells) : await S(svg(yard + road(b, cells, r,m)))
-    .raw()
-    .toBuffer()
+async function finish(m,b,i,dest,out,gates,r,cells,metadata,recess) {
+  const raw={width:1280,height:800}
+  const {exposure,crossings}=require('./terrain.cjs')
+  const lit=exposure(m,cells)
+  const path=require('./pavage.cjs')(m,b,cells)
   // One lighting pass over both the paving and the land.
   const pools = Array.from(
     { length: 1280 },
@@ -358,13 +352,14 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
         0.41 *
           (1 - ease((y - 70) / 84)) *
           (1 - ease((x - 258) / 180) * ease((891 - x) / 195))
-      if ((b === 9 || b === 10) && x < 340)
+      if (recess && (b === 9 || b === 10) && x < 340)
         shade *= 1 - 0.61 * ease((340 - x) / 65) *
           ease((63 - Math.abs(recess(x,y) - 6)) / 54)
-      if (b === 10 && x < 310)
+      if (recess && b === 10 && x < 310)
         shade *= 1 - 0.83 * ease((310 - x) / 80) *
           ease((recess(x,y) + 10) / 22) * ease((540 - y) / 123)
       shade *= 0.97 + pools[(x + (y >> 1)) % 1280] * ease((800 - y) / 250)
+      shade *= .82 + .18 * lit(x,y)
       let alpha = path[z + 3] / 255,
         light = 1
       if ((alpha || metadata.scene) && x < 730 && y < 366)
@@ -396,7 +391,7 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
           Math.sin(x * 0.32 + y * 0.45) * 0.014 +
           Math.sin(x * 0.08 - y * 0.16) * 0.025
         light *= 0.9 + noise + out[z + 1] / 1530
-        if (metadata.scene) light *= 0.86 + (out[z]+out[z+1]) / 1580
+        light *= 0.86 + (out[z]+out[z+1]) / 1580
         alpha *= 0.93
       }
       for (let c = 0; c < 3; c++)
@@ -405,7 +400,9 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
           shade * (out[z + c] * (1 - alpha) + path[z + c] * alpha * light),
         )
     }
-  await S(out, { raw: { ...raw, channels: 4 } })
+  const canvas=S(out, { raw: { ...raw, channels: 4 } })
+  if(metadata.scene===1101)canvas.composite([{input:crossings()}])
+  await canvas
     .removeAlpha()
     .webp({ quality: metadata.scene ? 97 : 91 })
     .toFile(dest)

@@ -64,7 +64,7 @@ Code : `scripts/decor_art.gd` (chargeur), `valley_view.gd` (`_draw_decor_props`,
 
 ## Revue visuelle obligatoire de chaque carte
 
-Retours du porteur, 30 décembre 2026. Reprendre cette liste à chaque nouvelle peinture ou modification du cadrage, du chemin ou des entrées. Le Gué sert de référence pour la continuité du sol et le niveau de finition.
+Retours du porteur, 30 décembre 2026. Reprendre cette liste à chaque nouvelle peinture ou modification du cadrage, du chemin ou des entrées. Le Gué sert de référence pour la continuité du sol et le niveau de finition. Cette exigence vaut pour chaque carte des biomes 3 à 10. Composer le lieu autour du tracé réel, en faisant entrer ses reliefs, ses matières et ses ombres dans les espaces entre les virages. Une fois les routes masquées, le terrain doit encore expliquer où l’on peut marcher et d’où arrivent les unités. Une fois les routes rétablies, suivre chaque franchissement de rive à rive et vérifier sur quoi reposent les six emplacements et toute la cour. Varier ces liens selon le lieu.
 
 - [ ] Vérifier la scène entière en 1280 × 800, avec et sans interface. Une seule perspective et une même échelle de détail relient terrain, flancs et arrière-plan. Suivre les assises des murs, les racines, les rives et les niveaux d’eau. Les ouvertures font partie de la structure. Aucun faux passage ni élément déformé ou suspendu.
 - [ ] Superposer chaque axe réel et les deux bords du chemin au point d’apparition. Les prolonger dans le passage. Le couloir doit rester libre et à largeur constante. Préserver la trajectoire, les virages, les voies adjacentes et l’accès à la cour.
