@@ -90,6 +90,21 @@ async function render(m) {
     })
     return src.composite(details).webp({ quality: 93 }).toFile(dest)
   }
+  const sceneId = require('./scenes.json')[m.n]
+  if (sceneId) {
+    // All relief, structural openings and scenery share one projection.
+    const [id, width, left, top, mouths, brightness] = sceneId
+    const {cells, starts} = grid(m)
+    const gates = starts.sort((a,b)=>a-b).map((v,k)=>{
+      const [d,lip,ceiling] = mouths[k], [x,y] = xy([0,v])
+      return {x:x-d, y:y-d/2, d, v, lip, ceiling}
+    })
+    if (starts.length !== mouths.length) throw Error('Entrées '+m.n)
+    const out = await S(D+'scenes/'+id+'.webp').resize(width)
+      .extract({left,top,width:1280,height:800})
+      .modulate({brightness,saturation:0.87}).ensureAlpha().raw().toBuffer()
+    return finish(m,b,i,dest,out,gates,()=>0.5,cells,{scene:id,objects:[],camera:{width,left,top},gates})
+  }
   let seed = 390167 * m.n,
     r = () =>
       (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
@@ -310,6 +325,10 @@ async function render(m) {
   }
   let raw = { width: 1280, height: 800, channels: 3 }
   let out = await S(base, { raw }).composite(layers).raw().toBuffer()
+  return finish(m,b,i,dest,out,gates,r,cells,{bg,camera:{sw,sh,sx,sy},gates,objects})
+}
+async function finish(m,b,i,dest,out,gates,r,cells,metadata) {
+  const end = xy(m.path.at(-2)), raw = {width:1280,height:800}
   let [ex, ey] = end
   let yard =
     '<g transform="translate(' +
@@ -355,6 +374,14 @@ async function render(m) {
             u = dx * 0.5 + dy,
             v = dx * 0.5 - dy
           if (Math.abs(v) > 19 || u > 35) continue
+          // A single pavement continues into the recess. The near jamb
+          // occludes its left edge, never the portion in front of the sill.
+          if (metadata.scene) {
+            const depth = Math.min(60,g.lip+5)
+            alpha *= ease((u+depth)/22) * ease((dx+g.lip)/5)
+            light = Math.min(light,0.055+0.945*ease((u+depth-8)/(depth+25)))
+            continue
+          }
           let t = ease((u + 14) / 45)
           alpha *= ease((u + 19) / 16)
           light = Math.min(light, 0.065 + 0.935 * t)
@@ -374,11 +401,11 @@ async function render(m) {
     }
   await S(out, { raw: { ...raw, channels: 4 } })
     .removeAlpha()
-    .webp({ quality: 91 })
+    .webp({ quality: metadata.scene ? 97 : 91 })
     .toFile(dest)
   fs.writeFileSync(
     'plateaux/' + m.n + '.json',
-    JSON.stringify({ bg, camera: { sw, sh, sx, sy }, gates, objects }),
+    JSON.stringify(metadata),
   )
 }
 fs.mkdirSync('plateaux', { recursive: true })

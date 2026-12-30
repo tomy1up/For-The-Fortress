@@ -14,6 +14,30 @@ func _initialize():
 	start=s.find("func _stage_board(")
 	s=s.left(s.find("\n",start)+1)+s.substr(s.find("\tvar anchor: Vector2 = project(_map_path()[-1])",start))
 	s=s.replace("\t\t_draw_entrance_arrow(screen_routes","\t\tif model.active: continue\n\t\t_draw_entrance_arrow(screen_routes")
+	if OS.get_environment("FTF_PASSAGES") == "1":
+		s=s.replace("func _stage_board(definition: Dictionary) -> void:", """
+var passages = []
+var walker: Texture2D
+var step_x := -26
+func _stage_board(definition: Dictionary) -> void:
+	for gate in passages:
+		_at(gate.y+step_x*0.5,STAGE_UNIT,"enemy",_test_passage.bind(gate))
+""")
+		s+="""
+func _test_passage(g: Dictionary):
+	var foot=Vector2(g.x+step_x,g.y+step_x*0.5)
+	var frame=step_x+29
+	var color=Color.WHITE * (0.06+0.94*clampf((step_x+10)/34.0,0,1))
+	color.a=clampf((step_x+26)/22.0,0,1)
+	var source=Vector2(128*(frame%12),128*floor(frame/12.0))
+	var pos=foot-Vector2(64,100)
+	var cut=maxf(0.0,g.x-g.lip-pos.x)
+	var size=Vector2(128-cut,128)
+	draw_set_transform(foot,0,Vector2(1,0.31))
+	draw_circle(Vector2.ZERO,21,Color(0,0,0,0.28*color.a))
+	draw_set_transform(Vector2.ZERO)
+	draw_texture_rect_region(walker,Rect2(pos+Vector2(cut,0),size),Rect2(source+Vector2(cut,0),size),color)
+"""
 	trial.source_code=s.replace("\t_draw_fortress_yard(project(_map_path()[-1]))","\tif false: pass")
 	if trial.reload()!=OK: quit(1);return
 	call_deferred("capture")
@@ -37,6 +61,26 @@ func capture():
 		scene.model.gold=300
 		for i in 3: scene.model.buy([0,1,3][i],3*faction+i)
 		scene.model.start()
+		if OS.get_environment("FTF_PASSAGES") == "1":
+			scene.model.enemies.clear()
+			var view=scene.map_view
+			view.passages=JSON.parse_string(FileAccess.get_file_as_string(OUT+"plateaux/%d.json"%n)).gates
+			scene._update_interface()
+			for kind in [5,14]:
+				view.walker=ImageTexture.create_from_image(Image.load_from_file(OUT+"grand0_%d.webp"%kind))
+				for step in range(-26, int(view.passages[0].d)+41):
+					view.step_x=step
+					view.queue_redraw()
+					await process_frame
+					await RenderingServer.frame_post_draw
+					var capture_image=root.get_texture().get_image()
+					var gate=view.passages[0]
+					if step==-26:
+						capture_image.save_webp(OUT+"passages/%d.webp"%n,false,0.96)
+					var zone=Rect2i(int(gate.x)-80,int(gate.y)-104,208,176)
+					capture_image.get_region(zone).save_webp(OUT+"passages/%d_%d_%d.webp"%[n,kind,step],false,0.96)
+			scene.free()
+			continue
 		for j in 160: scene.model.advance(.04)
 		scene._update_interface()
 		scene.map_view.queue_redraw()

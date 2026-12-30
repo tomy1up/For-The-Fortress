@@ -44,3 +44,11 @@ Depuis dist/qaMondes avec sharp et @napi-rs/canvas accessibles, lancer `node "$d
 Pour créer le bilan complet après une passe 1 à 200, lancer `node "$d/bilan.cjs" 1`. Pour plusieurs lots, préciser leurs numéros de début dans l’ordre des reprises. Chaque nouvelle passe remplace les mesures des missions qu’elle couvre. Ouvrir controle-natif.html pour accéder à chaque animation avec le Colosse à taille réelle. La galerie accepte aussi `galerie.html?natif#107`.
 
 Pour les prochaines cartes, contrôler les deux bords de chaque route jusqu’au fond du seuil et les appuis des portes voisines. Vérifier la tête du Colosse sous le linteau, le poing du Golem au passage du montant proche et les raccords du plateau sans les panneaux. Revoir ensuite la capture avec interface.
+
+## Scènes peintes d'un seul tenant · 30 décembre 2026
+
+Retour du porteur. Une carte se juge avec son terrain jouable. Commencer par les axes projetés, les deux bords de chaque route, les points d’apparition, les appuis des défenseurs, la cour et les zones réservées aux panneaux. Peindre le décor entier dans une seule perspective. Les ouvertures appartiennent à la structure qui les porte. Contrôler aussi les rives, les niveaux d’eau, les liaisons entre flancs et plateau et les points d’appui des éléments périphériques. Écarter les faux passages, les morceaux rapportés, le flou d’agrandissement et les déformations locales.
+
+Les missions 41, 61, 81, 101 et 121 sont des essais à confirmer. Dans scenes.json, chaque ligne donne la source, la largeur après réduction uniforme, le cadrage gauche et haut, les seuils (recul horizontal, montant proche, hauteur libre), puis la luminosité. La route continue dans la profondeur du passage. Vérifier les deux bords à échelle native avec et sans unité. Les autres missions conservent leurs études précédentes.
+
+Pour les cinq essais à entrée unique, lancer le rendu puis la capture habituelle avec les arguments 41 61 81 101 121. Créer dist/qaMondes/passages et refaire la capture avec FTF_PASSAGES=1 dans le processus de test uniquement. Lancer passages.cjs depuis dist/qaMondes. La boucle montre les sprites du Colosse et du Golem sur un trajet de contrôle, avec le tri de profondeur de Godot. Le compteur de vague est celui de la scène témoin. Les apparitions de la campagne publiée restent à vérifier après intégration.
