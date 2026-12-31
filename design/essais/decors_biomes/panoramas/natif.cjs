@@ -56,13 +56,22 @@ function el(id) {
   function checkOpening(n, gates) {
     ctx.giant = probe
     for (const step of [-12, 0, 10]) {
-      frame((step + 29.01) / 0.042)
       for (const g of gates) {
+        // Test the near side in isolation. Other walkers can legitimately
+        // cover this area when their lane is closer to the camera.
+        ctx.gate = g
+        vm.runInContext('maps[n-1][1]=[gate]',ctx)
+        frame((step + 29.01) / 0.042)
+        ctx.allGates = gates
+        vm.runInContext('maps[n-1][1]=allGates',ctx)
         const points = g.front
         for (let y = Math.floor(g.y) - 22; y <= g.y - 8; y += 2) {
           const i = points.findIndex(p => p[1] >= y + 0.5)
           const [x0, y0] = points[i - 1], [x1, y1] = points[i]
           const jamb = x0 + (x1 - x0) * (y + 0.5 - y0) / (y1 - y0)
+          const edge = Math.floor(jamb) - 2
+          if (c.getImageData(edge, y, 1, 1).data[3] > 0)
+            throw Error(['Débordement sur le montant', n, g.v, step, edge, y].join(' '))
           const left = Math.ceil(Math.max(jamb + 2, g.x + step - 62))
           const width = Math.floor(g.x) - left
           if (width <= 0) continue
@@ -83,6 +92,7 @@ function el(id) {
     const source = await loadImage('plateaux/' + n + '.webp')
     const gates = vm.runInContext('show(' + n + ');maps[n-1][1]', ctx)
     checkOpening(n, gates)
+    if (process.argv.includes('--seuils')) continue
     const whole = createCanvas(1280, 800),
       w = whole.getContext('2d')
     const reel = createCanvas(7 * 112, 7 * 98 * gates.length),
@@ -138,6 +148,7 @@ function el(id) {
     fs.writeFileSync(out + '/s' + n + '.jpg', reel.toBuffer('image/jpeg', 95))
     console.log(n, stats[n].alerts.length)
   }
+  if (process.argv.includes('--seuils')) return console.log('Seuils vérifiés', first, last)
   fs.writeFileSync(
     out + '/bilan' + first + '.json',
     JSON.stringify(stats.filter(Boolean)),

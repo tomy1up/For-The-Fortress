@@ -21,7 +21,7 @@ const data = M.map((m) => {
           return { x: x - d, y: y - d / 2, d }
         })
   // Profiles sampled from native captures, starting 70 px above the
-  // threshold, every 20 px. Reproject from the first camera of each scene.
+  // threshold, over a 100 px span. Reproject from the first camera of each scene.
   const [id,width,left,top] = scenes[n] || [index,1280,0,0]
   if (!references.has(id)) references.set(id,{n,width,left,top,gates})
   const ref = references.get(id)
@@ -32,7 +32,7 @@ const data = M.map((m) => {
     const scale = width/ref.width
     g.front = profiles[j].map((x,i)=>[
       Math.ceil((Math.floor(anchor.x)-80+x+ref.left)*scale-left),
-      Math.round((Math.floor(anchor.y)-70+i*20+ref.top)*scale-top)
+      Math.round((Math.floor(anchor.y)-70+i*100/(profiles[j].length-1)+ref.top)*scale-top)
     ])
   })
   const stage = n<=40 ? '' : require('./scenes.json')[n] ? ' · Peinture complète' : ' · Étude assemblée'

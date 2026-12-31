@@ -32,19 +32,7 @@ function paint(){
  const f=Math.floor(pos)%m.length,kind=Math.floor(pos/m.length)
  ctx.drawImage(base,0,0)
  m.gates.forEach((g,j)=>ctx.drawImage(frames[kind*m.gates.length+j],216*(f%12),168*Math.floor(f/12),216,168,Math.floor(g.x)-68,Math.floor(g.y)-92,216,168))
- // Restore the foreground once after all overlapping capture rectangles.
- for(const g of m.gates){
-   ctx.save()
-   ctx.beginPath()
-   ctx.moveTo(g.x-68,g.y-92)
-   ctx.lineTo(g.front[0][0],g.y-92)
-   for(const [x,y] of g.front)ctx.lineTo(x,y)
-   ctx.lineTo(g.x-68,g.front.at(-1)[1])
-   ctx.closePath()
-   ctx.clip()
-   ctx.drawImage(base,0,0)
-   ctx.restore()
- }
+ // Each crop already contains every walker and the foreground drawn by Godot.
  q('strong').textContent=m.title+' · '+(kind?'Golem de magma':'Colosse')+' · '+m.gates.length+' entrée'+(m.gates.length>1?'s':'')+' · '+(f+1)+' / '+m.length
 }
 function tick(t){if(frames.length&&!paused){pos=(pos+Math.min(60,Math.max(0,t-then))*.042*speed)%(2*m.length);paint()}then=t;requestAnimationFrame(tick)}
