@@ -23,6 +23,11 @@ func _stage_board(definition: Dictionary) -> void:
 	for gate in passages:
 		_at(gate.y+step_x*0.5,STAGE_UNIT,"enemy",_test_passage.bind(gate))
 """)
+		# The original route starts after the painted approach. Keep the
+		# badge over its own opening, clear of the neighbour's silhouette.
+		var old_origin="project(model.routes[index].path_points[0])+Vector2(-width/2.0,-76.0-ENTRY_LABEL_HEIGHT)"
+		assert(s.contains(old_origin))
+		s=s.replace(old_origin,"Vector2(passages[index].x-width/2.0,passages[index].y-104.0) if index<passages.size() else "+old_origin)
 		s+="""
 func _test_passage(g: Dictionary):
 	var dx=mini(step_x,int(g.d)+40)
@@ -32,7 +37,12 @@ func _test_passage(g: Dictionary):
 	color.a=clampf((step_x+26)/22.0,0,1)
 	var source=Vector2(128*(frame%12),128*floor(frame/12.0))
 	var pos=foot-Vector2(64,100)
-	var rise=lerpf(g.ceiling,maxf(g.ceiling,84.0),smoothstep(-1.0,21.0,float(dx)))
+	var exit=smoothstep(-1.0,21.0,float(dx))
+	if g.ceiling < 51:
+		# Low beams hide the head until it clears the opening.
+		exit=smoothstep(-6.0,12.0,float(dx))
+		color.a*=smoothstep(-11.0,5.0,float(dx))
+	var rise=lerpf(g.ceiling,maxf(g.ceiling,84.0),exit)
 	var upper=maxf(0.0,g.y-rise-pos.y)
 	# Follow the near bank in screen coordinates, without stretching the sprite.
 	for row in range(-6,7):
@@ -81,12 +91,13 @@ func capture():
 		scene.model.start()
 		if OS.get_environment("FTF_PASSAGES") == "1":
 			scene.model.enemies.clear()
+			scene.model.shots.clear()
 			var view=scene.map_view
 			view.passages=JSON.parse_string(FileAccess.get_file_as_string(OUT+"occultation.json"))[n-1]
 			scene._update_interface()
 			var length=0
 			for gate in view.passages:
-				length=maxi(length,67+int(gate.d))
+				length=maxi(length,mini(131,67+int(gate.d)))
 			assert(length<=132)
 			for kind in [5,14]:
 				var sheets=[]

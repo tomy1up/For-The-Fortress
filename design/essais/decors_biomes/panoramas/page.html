@@ -45,11 +45,13 @@ c.save()
 // The near jamb hides the trailing body. The far jamb is behind the unit.
 {
 // Only the near edge can hide a walker once its feet cross the threshold.
-const ceiling=g.ceiling??(n<=20?[70,78,74,60,78,80,74,77,80,40][(n-1)%10]:
-  n<=40?[g.x<500?77:58,72,65,58,68,39,80,57,38,64][(n-1)%10]:
-  [[39,53],[51,57],[34,58],[56,66],[64,48],[58,72],[43,47],[52,58]][b-2][g.j]*g.scale)
+const ceiling=g.ceiling
 // The head clears the lintel before the back foot passes the near jamb.
-const exit=Math.max(0,Math.min(1,(dx+1)/22))
+const exit=Math.max(0,Math.min(1,ceiling<51?(dx+6)/18:(dx+1)/22))
+if(ceiling<51){
+  const u=Math.max(0,Math.min(1,(dx+11)/16))
+  a*=u*u*(3-2*u)
+}
 const rise=ceiling+exit*exit*(3-2*exit)*Math.max(0,84-ceiling)
 const upper=Math.max(0,g.y-rise-y+100)
 c.beginPath()

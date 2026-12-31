@@ -72,12 +72,13 @@ function el(id) {
           const edge = Math.floor(jamb) - 2
           if (c.getImageData(edge, y, 1, 1).data[3] > 0)
             throw Error(['Débordement sur le montant', n, g.v, step, edge, y].join(' '))
+          const u = g.ceiling < 51 ? Math.max(0, Math.min(1, (step + 11) / 16)) : 1
           const left = Math.ceil(Math.max(jamb + 2, g.x + step - 62))
           const width = Math.floor(g.x) - left
           if (width <= 0) continue
           const line = c.getImageData(left, y, width, 1).data
           for (let j = 0; j < width; j++)
-            if (line[j * 4 + 3] < 250 * Math.min(1, (step + 26) / 22))
+            if (line[j * 4 + 3] < 250 * u*u*(3-2*u) * Math.min(1, (step + 26) / 22))
               throw Error(['Découpe dans le passage', n, g.v, step, left + j, y].join(' '))
         }
       }

@@ -78,6 +78,20 @@ async function render(m) {
         ),
       })
     }
+    // Give exposed slots a solid footing against the root or rock beneath them.
+    const footing = {5:0,6:0,15:0,16:0,23:1,28:1,33:1,38:1,40:1}[m.n]
+    if (footing !== undefined) {
+      const [x,y] = xy(m.slots[footing])
+      const [cap,left,right] = b === 1 ? ['#898460','#544f35','#363a28'] : ['#78879a','#435067','#273448']
+      details.push({input:svg(
+        `<g transform="translate(${x} ${y})" stroke="#131d21" stroke-linejoin="round">
+        <path d="M-30 4L0 19L30 4L30 8L0 23L-30 8Z" opacity=".38"/>
+        <path d="M-29 0L0 14.5V21L-29 6.5Z" fill="${left}"/>
+        <path d="M29 0L0 14.5V21L29 6.5Z" fill="${right}"/>
+        <path d="M-29 0L0 -14.5L29 0L0 14.5Z" fill="${cap}"/>
+        <path d="M-15 7.5v6M15 7.5v6" stroke-opacity=".65"/>
+        </g>` )})
+    }
     // The combat demo replaces terrain layers, including the game's yard.
     const [ex, ey] = xy(m.path.at(-2))
     const court = b === 1 ? 'gue/cour_gue.png' : 'ardoises/cour.png'

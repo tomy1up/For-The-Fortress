@@ -25,6 +25,12 @@ let passages = 0,
       for (let t = -10; t <= g.d + 44; t++) {
         let X = g.x + t,
           Y = g.y + t * 0.5
+        // In the Godot review the 28 × 24 number is centred on its opening.
+        if (gates.length > 1) for (const badge of gates) {
+          const touches = Math.abs(X - badge.x) <= 57 &&
+            Y - 66 <= badge.y - 80 && Y + 5 >= badge.y - 104
+          assert(!touches, 'Numéro sur une unité, mission ' + n)
+        }
         // The foreground jamb clips the sprite in both viewers. Check the
         // contact shadow separately since it can extend past the jamb.
         const jamb = Math.min(...g.front.map(([fx]) => fx))

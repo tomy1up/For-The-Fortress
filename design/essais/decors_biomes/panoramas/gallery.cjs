@@ -28,6 +28,8 @@ const data = M.map((m) => {
   const profiles = contours[ref.n]
   if (profiles?.length !== gates.length) throw Error('Contours '+n)
   gates.forEach((g,j)=>{
+    if(n<=40) g.ceiling=(n<=20?[70,78,74,60,78,80,74,77,80,40]:
+      [g.x<500?77:58,72,65,58,68,39,80,57,38,64])[(n-1)%10]
     const anchor = ref.gates[j]
     const scale = width/ref.width
     g.front = profiles[j].map((x,i)=>[

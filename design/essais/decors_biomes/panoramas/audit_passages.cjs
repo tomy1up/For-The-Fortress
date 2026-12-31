@@ -3,10 +3,23 @@ const assert=require('node:assert/strict')
 // Check the actual decoded Godot frames at 1:1, including occlusion by defenders.
 // Compare with the first (empty) frame of the same sheet, excluding static HUD.
 ;(async()=>{
- const report=[]
- for(const {n} of M.slice((+process.argv[2]||41)-1,+process.argv[3]||200)){
-  const {gates}=JSON.parse(fs.readFileSync('plateaux/'+n+'.json'))
-  const length=Math.max(...gates.map(g=>g.d))+67
+ const report=[],profiles=JSON.parse(fs.readFileSync('occultation.json'))
+ for(const {n} of M.slice((+process.argv[2]||1)-1,+process.argv[3]||200)){
+  const gates=profiles[n-1]
+  // Detect stale Godot captures that still anchor labels on the first tile.
+  if(gates.length>1){
+   const frame=await S('passages/'+n+'.webp').removeAlpha().raw().toBuffer()
+   for(const {x,y} of gates){
+    let inside=0
+    for(let j=-9;j<=9;j++)for(let i=-11;i<=11;i++){
+     const p=((Math.round(y-92)+j)*1280+Math.round(x)+i)*3
+     // Dark teal badge interior, allowing for the number and WebP compression.
+     if(frame[p]<36&&frame[p+1]>30&&frame[p+1]<59&&frame[p+2]>29&&frame[p+2]<60)inside++
+    }
+    assert(inside>=300,'Numéro décalé à la mission '+n+' en '+x+','+y)
+   }
+  }
+  const length=Math.min(131,Math.max(...gates.map(g=>g.d))+67)
   for(const [j,g] of gates.entries())for(const k of [5,14]){
    const file='passages/'+n+'_'+k+'_gate'+j+'.webp'
    assert(fs.statSync(file).mtimeMs>=fs.statSync('plateaux/'+n+'.webp').mtimeMs,file)
@@ -15,7 +28,7 @@ const assert=require('node:assert/strict')
    assert.equal(info.height,Math.ceil(length/12)*168)
    const alerts=[]
    let last=0,first=null
-   for(let f=1;f<=g.d+66;f++){
+   for(let f=1;f<length&&f<=g.d+66;f++){
     const dx=f-26,base=3*(216*(f%12)+168*Math.floor(f/12)*info.width)
     let area=0
     for(let y=21+Math.floor(dx/2);y<101+Math.floor(dx/2);y++){
@@ -28,10 +41,11 @@ const assert=require('node:assert/strict')
     if(dx>=6&&(area<210||area<.69*last))alerts.push([dx,area])
     last=area
    }
-   report.push({n,gate:j+1,k,first,count:g.d+67,alerts})
+   report.push({n,gate:j+1,k,first,count:Math.min(length,g.d+67),alerts})
   }
  }
  const bad=report.filter(r=>r.alerts.length||r.first===null||r.first>5)
  console.log(report.length,report.reduce((a,r)=>a+r.count,0),bad.length,bad.slice(0,6))
- fs.writeFileSync('passages/mesures'+(process.argv[2]||41)+'.json',JSON.stringify(report))
+ fs.writeFileSync('passages/mesures'+(process.argv[2]||1)+'.json',JSON.stringify(report))
+ assert.equal(bad.length,0)
 })()

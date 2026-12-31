@@ -55,7 +55,7 @@ Les missions 41, 61, 81, 101, 121, 141, 161 et 181 sont des essais à confirmer.
 
 Les 152 cartes hors pilotes comptent 295 entrées. Revue individuelle à 1280 × 800 des captures de combat et de trois instants par unité et par seuil dans les séquences Godot. Le contrôle automatique de visibilité couvre les 590 sorties du Colosse et du Golem, soit 60 520 positions avec la référence initiale. Aucune alerte. Les 218 015 positions de la simulation complémentaire à sept variantes passent aussi. Ces mesures détectent des disparitions, sans établir la justesse artistique des perspectives.
 
-Dans dist/qaMondes, ouvrir passages.html#42 pour les séquences Godot avec pause, ralenti et pas à pas. Les voies courtes attendent à la fin de leur segment pendant que la plus longue termine. Les défenseurs au premier plan peuvent occulter les pieds, notamment sur la mission 190. Le lecteur montre les essais, pas la chronologie de la campagne. Pour reconstruire le bilan après les captures, lancer gallery.cjs, passages.cjs, audit.cjs, audit_passages.cjs 41 200, natif.cjs 41 200, bilan.cjs 1 41 puis seuils.cjs avec Node et le bilan initial des missions 1 à 40. Refaire les captures et mesures de toute mission recadrée.
+Dans dist/qaMondes, ouvrir passages.html#1 pour les séquences Godot avec pause, ralenti et pas à pas. Les voies courtes attendent à la fin de leur segment pendant que la plus longue termine. Les défenseurs au premier plan peuvent occulter les pieds, notamment sur la mission 190. Le lecteur montre les essais, pas la chronologie de la campagne. Pour reconstruire le bilan après les captures, lancer gallery.cjs, passages.cjs, audit.cjs, audit_passages.cjs 1 200, natif.cjs 1 200, bilan.cjs 1 puis seuils.cjs avec Node. Refaire les captures et mesures de toute mission recadrée.
 
 Pour les Marais, lancer le rendu puis la capture habituelle sur la plage 41 60. Répéter par biome. Créer dist/qaMondes/passages et refaire la capture avec FTF_PASSAGES=1 dans le processus de test uniquement. Lancer passages.cjs depuis dist/qaMondes. La boucle montre les sprites du Colosse et du Golem sur un trajet de contrôle, avec le tri de profondeur de Godot. Le compteur de vague est celui de la scène témoin. Les apparitions de la campagne publiée restent à vérifier après intégration.
 
@@ -74,3 +74,13 @@ Après render.cjs, lancer gallery.cjs avant demo.gd pour produire occultation.js
 Le profil `front` du montant proche est la seule limite latérale de l’unité. Réserver `lip` au décor et au pavage. Une seconde découpe verticale avait tranché le poing du Golem en pleine ouverture sur la mission 46. Le haut de la silhouette sort progressivement de l’ombre sur six pixels. Après toute modification, reconstruire les captures Godot depuis la source. Un calque de premier plan ajouté au lecteur ne peut pas restituer les pixels déjà perdus.
 
 Dans `natif.cjs`, une silhouette opaque vérifie la continuité de la zone ouverte à trois positions autour de chaque seuil. Compléter ce contrôle par `audit_profondeur.cjs` pour la conservation du premier plan, puis examiner à vitesse réduite les premiers pas du Colosse et du Golem, en particulier le poing côté pilier sur la mission 46.
+
+### Revue des 200 missions à 1280 × 800
+
+Dans passages.html, « Enchaîner » passe à la mission suivante après les deux unités. Les 363 entrées ont été relues à taille native sur cinq temps par unité, puis en contexte sur chaque champ de bataille. Le contrôle automatique compare les images du lecteur aux captures Godot et mesure les pertes de visibilité. Il ne valide ni le dessin ni les vagues de la version publiée.
+
+- 5, 6, 15, 16, 23, 28, 33, 38 et 40 — appui en pierre sous les cases exposées. Conserver le centre de la case.
+- 27 et 37 — vérifier le sol devant la scierie. Le raccord doit commencer après la base des piliers pour éviter une seconde rangée fantôme.
+- 10, 20, 26, 29, 36 et 39 — contrôler le haut du crâne sous la herse ou la poutre. Sur 22 et 32, vérifier le poing du Golem à la fin de la séquence.
+- Profils des scènes 43, 104, 123, 144 et 183 — comparer les deux bords du montant proche et le bas du pilier. Vérifier la libération du poing sur 135 et la profondeur de la colonne centrale sur 160.
+- 47 et 180 — contrôler les trois voies simultanées. Ancrer les numéros sur les passages peints. Le test de couleur du fond des badges dans audit_passages.cjs dépend de la palette de la scène témoin.

@@ -4,6 +4,7 @@ const S = require('sharp'),
 let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
 ;(async () => {
   for (const n of [23,24,26,27,28,29,30,40]) {
+    if (process.argv[2] && !process.argv.slice(2).includes(String(n))) continue
     let m = M[n - 21],
       seed = 884 * n,
       r = () => (seed = (seed * 16807) % 2147483647) / 2147483647
@@ -51,7 +52,7 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
             n == 30 || n == 40
               ? Math.min(450, 395 + x * 0.14)
               : n == 27
-                ? 320
+                ? 365
                 : n == 28
                   ? 408
                   : n == 24
@@ -80,11 +81,6 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
               x < 270 || x > 850 ? (365 - y) / 65 : 1,
             ),
           )
-          if (n == 27)
-            f = Math.max(
-              0,
-              Math.min(1, (x - X) / 60, (width + X - x) / 80, (350 - y) / 45),
-            )
           if (n == 26 || n == 29)
             f = Math.max(
               0,

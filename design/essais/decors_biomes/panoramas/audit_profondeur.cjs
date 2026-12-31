@@ -6,7 +6,7 @@ const canvas=createCanvas(1280,800),c=canvas.getContext('2d')
 const box={document:{querySelector(){return {getContext:()=>c,add(){}}}},Option:class{},location:{hash:''},requestAnimationFrame(){},performance:{now:()=>0}}
 const {data,show,draw}=vm.runInNewContext(code.slice(0,code.indexOf('select(data.find'))+
 ';({data,show:(item,b,s)=>{m=item;base=b;frames=s},draw:i=>{pos=i;paint()}})',vm.createContext(box))
-assert.equal(data.length,160)
+assert.equal(data.length,200)
 ;(async()=>{
 const source=createCanvas(216,168).getContext("2d")
 let count=0,errors=0,low=[],entries=0
