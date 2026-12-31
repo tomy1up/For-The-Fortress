@@ -42,7 +42,10 @@ function paving(m,b,cells){
   }
   for(const [u,v] of cells.values())bed(u,v,.5,.5)
   bed(endU+1.21,endV-.46,1.66,1.24)
-  const tint=stone[b]
+  // A timber deck carries a lighter strip of worn boards, laid along
+  // the same axis all the way through bends and under the keep.
+  const quay=[1165,1170].includes(require('./scenes.json')[m.n]?.[0])
+  const tint=quay?[229,173,104]:stone[b]
   for(let z=0;z<field.length;z++){
     if(field[z]<-5)continue
     const x=z%1280,y=Math.floor(z/1280)
@@ -86,6 +89,14 @@ function paving(m,b,cells){
       const groove=(Math.sqrt(second)-Math.sqrt(min))*4.7
       const joint=ease((groove-.02-.38*(1-ease((third-second)*4)))/.89)
       level+=.25*(.775+.225*joint+.095*variation+.058*joint*(1-ease((groove-.7)/1.2)))
+    }
+    if(quay){
+      const cross=U*3+.018*ripple, row=Math.floor(cross)
+      const along=V*.53+.37*row
+      const gap=Math.min(Math.abs(cross-Math.round(cross))*9,Math.abs(along-Math.round(along))*51)
+      const grain=Math.sin(cross*35+1.6*Math.sin(along*4)+row)*.024
+      level=(.96+.057*Math.sin(row*17+Math.floor(along)*3)+grain)*(.55+.45*ease(gap/.93))
+      if(cross-row<.16)level+=.09
     }
     const edge=ease((d+.4)/1.8)
     level*=.38+.62*edge

@@ -25,8 +25,10 @@ let passages = 0,
       for (let t = -10; t <= g.d + 44; t++) {
         let X = g.x + t,
           Y = g.y + t * 0.5
-        // In the second root vault the foreground trunk hides the trailing body.
-        const left = g.d === 78 ? Math.max(g.x - 21, X - 43) : X - 43
+        // The foreground jamb clips the sprite in both viewers. Check the
+        // contact shadow separately since it can extend past the jamb.
+        const lip = g.lip ?? (g.d === 78 ? 21 : Infinity)
+        const left = Math.min(X - 22, Math.max(g.x - lip, X - 43))
         assert(left > 302 && X + 43 < 946 && Y + 5 < 608 && Y - 68 > 0)
         assert(Math.abs(X - x - 2 * (Y - y)) < 0.001)
       }
