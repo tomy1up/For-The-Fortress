@@ -32,7 +32,6 @@ func _test_passage(g: Dictionary):
 	color.a=clampf((step_x+26)/22.0,0,1)
 	var source=Vector2(128*(frame%12),128*floor(frame/12.0))
 	var pos=foot-Vector2(64,100)
-	var cut=maxf(0.0,g.x-g.lip-pos.x)
 	var rise=lerpf(g.ceiling,maxf(g.ceiling,84.0),smoothstep(-1.0,21.0,float(dx)))
 	var upper=maxf(0.0,g.y-rise-pos.y)
 	# Follow the near bank in screen coordinates, without stretching the sprite.
@@ -42,10 +41,12 @@ func _test_passage(g: Dictionary):
 		if start_x<foot.x+radius:
 			draw_rect(Rect2(start_x,foot.y+row,foot.x+radius-start_x,1),Color(0,0,0,0.28*color.a))
 	for row in range(ceili(upper),128):
-		var offset=maxf(cut,ceil(_front_x(g.front,pos.y+row+0.5)-pos.x))
+		var offset=maxf(0.0,ceil(_front_x(g.front,pos.y+row+0.5)-pos.x))
 		if offset<128:
 			var strip=Rect2(Vector2(offset,row),Vector2(128-offset,1))
-			draw_texture_rect_region(walker,Rect2(pos+strip.position,strip.size),Rect2(source+strip.position,strip.size),color)
+			var tint=color
+			tint.a*=smoothstep(upper,upper+6.0,row+0.5)
+			draw_texture_rect_region(walker,Rect2(pos+strip.position,strip.size),Rect2(source+strip.position,strip.size),tint)
 
 func _front_x(points:Array,y:float)->float:
 	for i in range(1,points.size()):

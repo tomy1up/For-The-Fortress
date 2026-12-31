@@ -30,7 +30,7 @@ function el(id) {
     document: {
       querySelector: el,
       getElementById: el,
-      createElement: () => el(Math.random()),
+      createElement: tag => tag === 'canvas' ? createCanvas(128,128) : el(Math.random()),
     },
     history: { replaceState() {} },
     location: { hash: '' },

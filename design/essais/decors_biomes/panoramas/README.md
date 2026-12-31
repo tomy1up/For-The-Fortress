@@ -68,3 +68,9 @@ Le bras et l’ombre du Golem ne doivent jamais recouvrir le tronc proche de la 
 Les 126 profils de `avant_plan.json` sont indexés par première mission utilisant la peinture, puis par entrée. Lire les six abscisses sur une vignette native de 148 × 132 dont l’origine est le seuil arrondi à l’entier inférieur moins (80, 92). Les ordonnées sont 22, 42, 62, 82, 102 et 122. Contrôler à nouveau les profils si la peinture ou le cadrage de référence change.
 
 Après render.cjs, lancer gallery.cjs avant demo.gd pour produire occultation.json et la galerie. Le lecteur passages.cjs restitue le premier plan depuis la capture vide après composition de toutes les zones, même si deux zones se recoupent. Cette étape permet de revoir les captures antérieures. Lancer audit_profondeur.cjs après passages.cjs pour comparer le décor protégé à chaque image du lecteur et relever les disparitions de sprites. Un écart de deux pixels est réservé au lissage du bord. Le test vérifie le respect du profil déclaré. Comparer aussi ce profil au contour peint. Lancer natif.cjs 1 200 et bilan.cjs 1 pour les sept variantes de la galerie.
+
+### Silhouette à la sortie du passage
+
+Le profil `front` du montant proche est la seule limite latérale de l’unité. Réserver `lip` au décor et au pavage. Une seconde découpe verticale avait tranché le poing du Golem en pleine ouverture sur la mission 46. Le haut de la silhouette sort progressivement de l’ombre sur six pixels. Après toute modification, reconstruire les captures Godot depuis la source. Un calque de premier plan ajouté au lecteur ne peut pas restituer les pixels déjà perdus.
+
+Dans `natif.cjs`, une silhouette opaque vérifie la continuité de la zone ouverte à trois positions autour de chaque seuil. Compléter ce contrôle par `audit_profondeur.cjs` pour la conservation du premier plan, puis examiner à vitesse réduite les premiers pas du Colosse et du Golem, en particulier le poing côté pilier sur la mission 46.

@@ -27,8 +27,8 @@ let passages = 0,
           Y = g.y + t * 0.5
         // The foreground jamb clips the sprite in both viewers. Check the
         // contact shadow separately since it can extend past the jamb.
-        const lip = g.lip ?? (g.d === 78 ? 21 : Infinity)
-        const left = Math.min(X - 22, Math.max(g.x - lip, X - 43))
+        const jamb = Math.min(...g.front.map(([fx]) => fx))
+        const left = Math.min(X - 22, Math.max(jamb, X - 43))
         assert(left > 302 && X + 43 < 946 && Y + 5 < 608 && Y - 68 > 0)
         assert(Math.abs(X - x - 2 * (Y - y)) < 0.001)
       }

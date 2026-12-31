@@ -30,7 +30,7 @@ function el(id) {
     document: {
       querySelector: el,
       getElementById: el,
-      createElement: () => el(Math.random()),
+      createElement: tag => tag === 'canvas' ? createCanvas(128,128) : el(Math.random()),
     },
     history: { replaceState() {} },
     location: { hash: '' },
@@ -48,6 +48,32 @@ function el(id) {
   els.acteur.value = 'x'
   els.acteur.selectedOptions = [{ text: 'test' }]
   vm.runInContext('large=true;mode="play"', ctx)
+  // Probe the empty space between the painted jamb and the walker.
+  // A second vertical crop used to remove the Golem's fist here (mission 46).
+  const probe = createCanvas(128 * 12, 128 * 4)
+  probe.naturalWidth = probe.width
+  probe.getContext('2d').fillRect(0, 0, probe.width, probe.height)
+  function checkOpening(n, gates) {
+    ctx.giant = probe
+    for (const step of [-12, 0, 10]) {
+      frame((step + 29.01) / 0.042)
+      for (const g of gates) {
+        const points = g.front
+        for (let y = Math.floor(g.y) - 22; y <= g.y - 8; y += 2) {
+          const i = points.findIndex(p => p[1] >= y + 0.5)
+          const [x0, y0] = points[i - 1], [x1, y1] = points[i]
+          const jamb = x0 + (x1 - x0) * (y + 0.5 - y0) / (y1 - y0)
+          const left = Math.ceil(Math.max(jamb + 2, g.x + step - 62))
+          const width = Math.floor(g.x) - left
+          if (width <= 0) continue
+          const line = c.getImageData(left, y, width, 1).data
+          for (let j = 0; j < width; j++)
+            if (line[j * 4 + 3] < 250 * Math.min(1, (step + 26) / 22))
+              throw Error(['Découpe dans le passage', n, g.v, step, left + j, y].join(' '))
+        }
+      }
+    }
+  }
   const stats = [],
     out = 'natif'
   fs.mkdirSync(out, { recursive: true })
@@ -56,6 +82,7 @@ function el(id) {
   for (let n = first; n <= last; n++) {
     const source = await loadImage('plateaux/' + n + '.webp')
     const gates = vm.runInContext('show(' + n + ');maps[n-1][1]', ctx)
+    checkOpening(n, gates)
     const whole = createCanvas(1280, 800),
       w = whole.getContext('2d')
     const reel = createCanvas(7 * 112, 7 * 98 * gates.length),
