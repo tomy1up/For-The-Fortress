@@ -1,4 +1,7 @@
 const { fs, M, S, grid, xy } = require('./lib.cjs')
+const contours = require('./avant_plan.json')
+const scenes = require('./scenes.json')
+const references = new Map()
 const data = M.map((m) => {
   let n = m.n,
     index =
@@ -17,6 +20,21 @@ const data = M.map((m) => {
             d = index === 22 ? [52, 78][k] : 0
           return { x: x - d, y: y - d / 2, d }
         })
+  // Profiles sampled from native captures, starting 70 px above the
+  // threshold, every 20 px. Reproject from the first camera of each scene.
+  const [id,width,left,top] = scenes[n] || [index,1280,0,0]
+  if (!references.has(id)) references.set(id,{n,width,left,top,gates})
+  const ref = references.get(id)
+  const profiles = contours[ref.n]
+  if (profiles?.length !== gates.length) throw Error('Contours '+n)
+  gates.forEach((g,j)=>{
+    const anchor = ref.gates[j]
+    const scale = width/ref.width
+    g.front = profiles[j].map((x,i)=>[
+      Math.ceil((Math.floor(anchor.x)-80+x+ref.left)*scale-left),
+      Math.round((Math.floor(anchor.y)-70+i*20+ref.top)*scale-top)
+    ])
+  })
   const stage = n<=40 ? '' : require('./scenes.json')[n] ? ' · Peinture complète' : ' · Étude assemblée'
   return [m.title, gates, stage]
 })
@@ -33,6 +51,7 @@ const names = [
   'La Nécropole',
 ]
 async function build() {
+  fs.writeFileSync('occultation.json', JSON.stringify(data.map(([,g])=>g)))
   let tiles = []
   fs.mkdirSync('mini', { recursive: true })
   for (let m of M) {

@@ -35,11 +35,25 @@ func _test_passage(g: Dictionary):
 	var cut=maxf(0.0,g.x-g.lip-pos.x)
 	var rise=lerpf(g.ceiling,maxf(g.ceiling,84.0),smoothstep(-1.0,21.0,float(dx)))
 	var upper=maxf(0.0,g.y-rise-pos.y)
-	var size=Vector2(128-cut,128-upper)
-	draw_set_transform(foot,0,Vector2(1,0.31))
-	draw_circle(Vector2.ZERO,21,Color(0,0,0,0.28*color.a))
-	draw_set_transform(Vector2.ZERO)
-	draw_texture_rect_region(walker,Rect2(pos+Vector2(cut,upper),size),Rect2(source+Vector2(cut,upper),size),color)
+	# Follow the near bank in screen coordinates, without stretching the sprite.
+	for row in range(-6,7):
+		var radius=21.0*sqrt(1.0-pow(row/6.5,2))
+		var start_x=maxf(foot.x-radius,_front_x(g.front,foot.y+row))
+		if start_x<foot.x+radius:
+			draw_rect(Rect2(start_x,foot.y+row,foot.x+radius-start_x,1),Color(0,0,0,0.28*color.a))
+	for row in range(ceili(upper),128):
+		var offset=maxf(cut,ceil(_front_x(g.front,pos.y+row+0.5)-pos.x))
+		if offset<128:
+			var strip=Rect2(Vector2(offset,row),Vector2(128-offset,1))
+			draw_texture_rect_region(walker,Rect2(pos+strip.position,strip.size),Rect2(source+strip.position,strip.size),color)
+
+func _front_x(points:Array,y:float)->float:
+	for i in range(1,points.size()):
+		var a=points[i-1]
+		var b=points[i]
+		if y<=b[1]:
+			return lerpf(a[0],b[0],clampf(inverse_lerp(a[1],b[1],y),0,1))
+	return points[-1][0]
 """
 	trial.source_code=s.replace("\t_draw_fortress_yard(project(_map_path()[-1]))","\tif false: pass")
 	if trial.reload()!=OK: quit(1);return
@@ -67,7 +81,7 @@ func capture():
 		if OS.get_environment("FTF_PASSAGES") == "1":
 			scene.model.enemies.clear()
 			var view=scene.map_view
-			view.passages=JSON.parse_string(FileAccess.get_file_as_string(OUT+"plateaux/%d.json"%n)).gates
+			view.passages=JSON.parse_string(FileAccess.get_file_as_string(OUT+"occultation.json"))[n-1]
 			scene._update_interface()
 			var length=0
 			for gate in view.passages:
