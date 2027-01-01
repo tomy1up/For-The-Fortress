@@ -74,10 +74,11 @@ const BOX_LIMIT := 680.0
 ## Vues de plus de neuf types relevées par Codex sur les 8 800 vues (`dist/rencontres-v0294/mesures.json`, copie de travail de Codex) :
 ## toutes en Héroïque, sur « Toute la mission », avec dix types. Missions par faction.
 ## Horde 136 ajoutée le 27 décembre 2026 : ses renforts en sangliers portent la mission à dix types (`design/Missions_faciles_Horde.md`), écran regardé.
+## Horde 134 ajoutée le 28 décembre 2026, pour la même raison (`design/Arbres_Horde_fin_campagne_v0347.md`), écran regardé.
 const CODEX_VIEWS := 8800
 const CODEX_DENSE: Dictionary = {
 	0:[33,39,71,73,75,77,79,111,112,113,114,115,116,117,118,119,120,132,151,152,153,154,155,156,157,158,159,160,171,172,173,174,175,176,177,178,179,180,191,192,193,194,195,196,197,198,199,200],
-	1:[71,73,75,77,79,111,112,113,114,115,116,117,118,119,120,131,136,151,152,153,154,155,156,157,158,159,160,171,172,173,174,175,176,177,178,179,180,191,192,193,194,195,196,197,198,199,200]}
+	1:[71,73,75,77,79,111,112,113,114,115,116,117,118,119,120,131,134,136,151,152,153,154,155,156,157,158,159,160,171,172,173,174,175,176,177,178,179,180,191,192,193,194,195,196,197,198,199,200]}
 const CODEX_MAX_TYPES := 10
 ## Rappels attendus sur les 400 missions héroïques (deux factions) : chapitres 3 à 10, un rappel ; 11 à 20, deux.
 const RECALL_ROWS_TOTAL := 560
