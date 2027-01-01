@@ -11,7 +11,12 @@ Peintures de Codex ; tête, raccords et animation de Claude Code. Le sommet de l
 
 ## Contrôles
 
-@CONTROLES@
+- **Régression complète** : 218 suites sur 218, 2 275 978 contrôles Godot, 22 tests Python.
+- **Marche** : les 48 poses des deux vues de dos regardées une par une, puis en combat : mission 11 dans les deux factions, missions Héroïques 145 (Alliance) et 162 (Horde), virage à ×1,5 (Alliance) et à ×2 (Horde).
+- **Régression visuelle** : 277 écrans comparés aux références, aucun écart. Les deux qui montrent la Tortue de dos en mission 11 avaient été regardés puis renouvelés.
+- **Paquet** : 1 050 cas réussis sur 1 050, 1 298 fichiers comparés aux sources. Deux cas relancés une fois : Windows avait fait échouer le démarrage avant la première ligne du jeu (code 0xC06D007F), un incident déjà rencontré dont la cause n'est pas connue.
+- **Jeu exporté** : 56 écrans identiques aux références.
+- Pas de défaut volontaire cette fois : aucun test ni script n'a changé.
 
 ## Limites
 
