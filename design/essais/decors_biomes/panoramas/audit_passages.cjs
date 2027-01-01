@@ -30,6 +30,18 @@ const assert=require('node:assert/strict')
    let last=0,first=null
    for(let f=1;f<length&&f<=g.d+66;f++){
     const dx=f-26,base=3*(216*(f%12)+168*Math.floor(f/12)*info.width)
+    // Native crop coordinates measured on the low trunk, independent of g.front.
+    // The mace must never repaint the bark, even if total visible area is stable.
+    if(n===4||n===14){
+     for(let y=32;y<=48;y++)for(let x=28;x<=60-1.4*(y-32);x++){
+      const i=3*(y*info.width+x)
+      for(let channel=0;channel<3;channel++){
+       const p=i+channel
+       assert(Math.abs(data[p]-data[p+base])<=5,
+        file+' écorce recouverte à la pose '+f+' en '+x+','+y)
+      }
+     }
+    }
     let area=0
     for(let y=21+Math.floor(dx/2);y<101+Math.floor(dx/2);y++){
      for(let x=68+dx-40;x<68+dx+40;x++){
