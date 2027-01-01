@@ -30,7 +30,7 @@ Marche validée le 29 novembre 2026 (98444613). Copier animation.json, walk.png 
 
 ## Marche à quatre vues
 
-Marche adoptée par le porteur le 1er janvier 2027 (« Oui, on la garde »), à 31 px de haut. Elle remplace les deux planches décrites ci-dessus. Installée sur `feature/unite-taupe`, pas encore publiée.
+Marche adoptée par le porteur le 1er janvier 2027 (« Oui, on la garde »), à 31 px de haut. Elle remplace les deux planches décrites ci-dessus. Publiée en v0.357 ; les anciennes `walk.png` et `walk_up.png` sont retirées avec l'accord du porteur (« Oui, publie »).
 
 - **Dessins** : le sud-est est l'illustration validée, les trois autres vues sont de Codex (`9ffdc9f8`), acceptées par le porteur le 1er janvier 2027 (« Oui, les six »). Quatre vues réelles, aucune en miroir, trois griffes à chaque patte.
 - **Planches** : `walk_se`, `walk_sw`, `walk_ne`, `walk_nw`, 48 poses de 256 × 256 px, foulée de 16,338 px avant l'échelle 0,85, soit 13,9 px affichés (13,6 avant). Ordre des pattes inchangé : chaque patte arrière se pose, puis l'avant du même côté un quart de cycle plus tard.

@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.357**. La Taupe des galeries a maintenant une peinture par direction, de face comme de dos. Ses quatre pattes creuseuses avancent l'une après l'autre, et elle est un peu plus grande à l'écran ; sa vitesse et ses passages sous terre ne changent pas. Règles inchangées. [Notes](design/essais/v0357_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.357).
+
 **Prototype v0.356**. Horde : onze unités de boutique de la Fureur de guerre sont moins puissantes. Elles dépassaient nettement l'armée sans boutique ; elles sont maintenant à son niveau. Prix, portées et cadences ne changent pas, l'Alliance non plus. [Notes](design/essais/v0356_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.356).
 
 **Prototype v0.355**. Le Golem de magma a maintenant une peinture par direction, de face comme de dos. Ses blocs de pierre restent nets pendant la marche ; sa démarche et sa taille ne changent pas. Règles inchangées. [Notes](design/essais/v0355_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.355).
