@@ -7,7 +7,7 @@
 
 **Aucune règle ni valeur de jeu ne change.** Son éclatement et les deux Braises restent les mêmes.
 
-Animation de Claude Code sur les peintures de Codex. Accords du porteur du 1er janvier 2027 : peintures à l'arrêt (« Oui, les six »), marche (« Oui, l'adopter »). Fiche : `design/Guide_animation_unites.md`, étape 0 ter.
+Animation de Claude Code sur les peintures de Codex. Accords du porteur du 1er janvier 2027 : peintures à l'arrêt (« Oui, les six »), marche (« Oui, l'adopter »), publication (« Oui, publier »). Fiche : `design/Guide_animation_unites.md`, étape 0 ter.
 
 ## Contrôles
 
