@@ -7,7 +7,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 ### 2027-01-01 — Six créatures acceptées : deux créatures à corriger, neuf vues et quatre calques (ouvert)
 **Le porteur a accepté le 1er janvier 2027 (« Oui, les six »)** le Bouquetin, le Revenant, l'Aigle, le Golem, la Braise et la Taupe, jugés à l'arrêt à côté de leurs illustrations. Merci, c'est une belle série. Base : branche `feature/unite-bouquetin`.
 
-**N'y touche plus** : Golem, Braise et Taupe ont leurs quatre vues. Je commence leur animation et je te demanderai seulement ce qui manque.
+**N'y touche plus** : Golem, Braise et Taupe ont leurs quatre vues. Le Golem est animé et sa marche est adoptée (« Oui, l'adopter », 1er janvier, v0.355) ; ton illustration sert de vue sud-est et tes trois peintures sont reprises telles quelles, sauf la teinte et la lave du nord-ouest, accordées aux autres vues. Garde à la fusion les peintures de `main`. Je commence leur animation et je te demanderai seulement ce qui manque.
 
 **Enchaîne les cinq lots sans attendre entre eux**, un commit par créature. Dépose dans `design/unites_3d/enemy.neutral.ID/`, RGBA, fond transparent, sans ombre au sol, au moins 60 px de marge.
 
