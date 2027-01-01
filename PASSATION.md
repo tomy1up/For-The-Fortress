@@ -11,6 +11,13 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Regardé** : les 48 poses de chaque dos ; combat en mission 11 dans les deux camps, en 145 (Alliance) et 162 (Horde) en Héroïque ; virage à ×1,5 (Alliance) et à ×2 (Horde).
 - **Pour reprendre la Tortue** : `dos3.py` (peinture), `calques4.py --ecrire` (calques), rendu `quadrupede/s4/`, dans `C:/Projet/.tools/animation_3d/enemy.neutral.turtle/`. Vidéos : `dist/tortue/marche_carapace_codex.webm` et `virage_en_jeu.webm` (dossier principal).
 
+## Taupe des galeries, prête et non publiée — Claude Code, 1er janvier 2027
+
+Copie `C:\Projet\For the Fortress! - Sanglier`, branche `feature/unite-taupe`, partie de la v0.354. **Marche à quatre vues adoptée par le porteur (« Oui, on la garde », 31 px de haut).** Ni la publication ni le retrait des anciennes planches ne sont accordés.
+- **Contenu** : peintures, calques et `unite.json` de `enemy.neutral.mole`, quatre planches `walk_*.png`, `sunk_pose` et `BURROW_DEPTH` dans `valley_view.gd`, deux tests adaptés. Fiche : `design/Visuels_Taupe_Galeries.md`.
+- **Ensuite** : accord du porteur pour retirer `walk.png` (381 Ko) et `walk_up.png` (341 Ko), puis pour publier. La v0.355 (Golem, `feature/unite-bouquetin`) passe d'abord : intégrer `origin/main`, garder les deux versions dans `test_visuals_v272.gd` (Crabe, Golem et Taupe à quatre vues), `test_animation_library.gd` et le guide, puis relancer la régression.
+- **Contrôles de la branche** : régression 218 suites sur 218, 2 275 997 contrôles, 22 tests Python ; 277 captures comparées, deux références renouvelées (mission 134 à 13 s). À refaire après l'intégration de `main`. Ni export ni paquet.
+
 ## État au 28 décembre 2026 — Claude Code (v0.353 publiée)
 
 **v0.353 publiée** à la demande du porteur (« Oui, publie », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/arbres-horde-fin`) : **Fureur et chaman renforcés en fin d'arbre, Horde recalibrée**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. GDD 1.95, MAJ-216 (décision du porteur, 27 décembre 2026 : « Fureur et chaman » ; préparation demandée le 28 : « Oui, prépare-la »). Fiche `design/Arbres_Horde_fin_campagne_v0347.md`, notes `design/essais/v0353_release_notes.md`.
