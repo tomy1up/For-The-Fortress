@@ -16,7 +16,7 @@ Animation de Claude Code sur les peintures de Codex. Accords du porteur du 1er j
 - **Régression complète** : 218 suites sur 218, 2 275 986 contrôles Godot, 22 tests Python.
 - **Régression visuelle** : 281 écrans comparés aux références. Quatre changent, ceux de la mission 74 où marche un Golem ; ils ont été regardés, puis renouvelés. Quatre nouveaux écrans suivent le Golem dans ses quatre directions.
 - **Défauts volontaires** : sept erreurs introduites exprès, sept détectées par les tests.
-- **Paquet** : @PAQUET@
+- **Paquet** : 1 050 cas réussis sur 1 050, aucun relancé, 1 300 fichiers comparés aux sources ; 61 écrans du jeu exporté identiques aux références.
 
 ## Limites
 
