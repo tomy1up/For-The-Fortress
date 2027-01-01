@@ -28,7 +28,7 @@ const data = M.map((m) => {
   const profiles = contours[ref.n]
   if (profiles?.length !== gates.length) throw Error('Contours '+n)
   gates.forEach((g,j)=>{
-    if(n<=40) g.ceiling=(n<=20?[70,78,74,60,78,80,74,77,80,40]:
+    if(n<=40) g.ceiling=(n<=20?[70,78,74,60,78,80,74,77,80,72]:
       [g.x<500?77:58,72,65,58,68,78,80,57,72,64])[(n-1)%10]
     const anchor = ref.gates[j]
     const scale = width/ref.width
@@ -60,8 +60,8 @@ async function build() {
       g.opening = aperture(pixels,g)
       // In these recessed doorways the far wall ends above the road.
       // Let the forward fist clear it before the shoulder crosses the sill.
-      if([29,39].includes(n) || ([25,35].includes(n) && j===1) || [104,107,110,120].includes(n)){
-        const wall=[29,39].includes(n) ? 18 : n<100 ? 14 : 45
+      if(([164,177].includes(n) && j<2) || [29,39].includes(n) || ([25,35].includes(n) && j===1) || [104,107,110,120].includes(n)){
+        const wall=[164,177].includes(n) ? 30 : [29,39].includes(n) ? 18 : n<100 ? 14 : 45
         const right=g.opening[wall][1]
         g.farEdge=g.opening.slice(0,wall).map(row=>row[1])
         for(let i=wall-1;i>=0;i--){

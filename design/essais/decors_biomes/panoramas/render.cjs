@@ -388,8 +388,13 @@ async function finish(m,b,i,dest,out,gates,r,cells,metadata,recess) {
           if (g.lip) {
             // Light falls on the floor and paving together. Lose the seams
             // and outlines in the recess before reaching the near jamb.
-            if (Math.abs(v) > 42 || u > 42) continue
             const side = ease((dx + g.lip) / Math.min(12,g.lip*.42))
+            // The deck continues into the recess behind the paving.
+            if (m.n===164 || m.n===177) {
+              const back = ease(((g.v===9?42:36)-dx)/18)
+              shade *= 1 - .8*side*back*ease((dy+93)/35)*ease((15-u)/34)
+            }
+            if (Math.abs(v) > 42 || u > 42) continue
             const floor = side * ease((42 - Math.abs(v)) / 26) *
               ease((u + 110) / 80) * ease((g.ceiling + dy) / 48)
             shade *= 1 - 0.66 * floor * (1 - ease((u + 19) / 51))
