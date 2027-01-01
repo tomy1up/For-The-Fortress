@@ -225,7 +225,8 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 | Cape | Pièce `cape` : derrière les jambes (Garde noir), ou devant elles et sur tout le dos (`cape_devant`, Chef de guerre orc) (étape 6) |
 | Robe longue | Non éprouvé : la jupe suit les cuisses, une robe les cacherait |
 | Quadrupède | Autre outil, `quadrupede.py` (étape 0 bis). Éprouvé sur le Sanglier sauvage : trot, quatre vues, adopté par le porteur le 26 décembre 2026 (« Oui, on le garde ») après un refus et trois reprises de l'arrière-train |
-| Crabe, golem, engins | Non couvert |
+| Golem, créature faite de blocs durs | Autre outil, `blocs.py` (étape 0 ter). Essayé sur le Golem de magma le 1er janvier 2027, à juger par le porteur |
+| Crabe, engins | Non couvert. Un engin fait de pièces rigides relève sans doute de l'étape 0 ter, pas essayé |
 
 ### Étape 0 bis : un animal à quatre pattes
 
@@ -341,6 +342,27 @@ Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran :
    - Rien à déclarer pour l'export : les trois listes prennent `assets/animations/` en entier.
 
 **Contrôles** : la pose au repos redonne la peinture ; les 48 poses de chaque vue, regardées une à une à **480 px de large au moins**, et une pose sur six à 900 px : les planches à 320 px ont laissé passer une croupe en double et une patte devant le corps. Gros plan ×4 sur la queue, la croupe, l'épaule contre la joue, les paturons et le ventre découvert, aux poses où la patte est le plus en avant et le plus en arrière. Sabot à plat sans glissement.
+
+### Étape 0 ter : une créature faite de blocs durs
+
+Un golem n'a ni peau ni muscles : ses pierres ne se déforment pas, elles glissent les unes sous les autres. L'outil `blocs.py` ne tire donc aucune matière. Il découpe les blocs de la peinture, taille la partie cachée de chacun, puis les porte avec une marche calculée. Premier essai : Golem de magma, 1er janvier 2027.
+
+| Commande | Ce qu'elle fait | Temps mesuré |
+| --- | --- | --- |
+| `python blocs.py pieces ID` | Découpe, planche des pièces, pose fixe comparée à la peinture | 35 s |
+| `python blocs.py essai ID` | Huit poses par vue | 20 s |
+| `python blocs.py tout ID` | 48 poses, planches du jeu, `animation.json` | 55 s |
+| `python blocs.py film ID` | Marche en grand, quatre directions, `.webm` | 2 à 5 min |
+
+1. **Numéroter les surfaces entourées d'encre** de chaque peinture (`zones`) avant de tracer un contour : la plupart des blocs sont déjà isolés par leur trait. Un polygone approximatif suffit, l'outil donne le bloc entier à la pièce qui en a la plus grande part. Seuls les blocs soudés, comme l'épaule et le buste du Golem, demandent une vraie ligne de coupe.
+2. **Couper une soudure le long d'une fissure de lave** : la couture tombe dans la couleur vive et ne se voit pas. `greffes` garde une bande peinte de l'épaule aussi sous elle, sur le buste ; sans cela, une encoche s'ouvre dans la silhouette quand l'épaule tourne.
+3. **`formes` : tailler la partie cachée** de chaque bloc (haut de cuisse, cheville, bassin) en polygone simple, avec `facettes` et contour d'encre. Ne pas prolonger la pierre par étirement : cela fait des stries et des bords effrangés. `prolonge` ne sert que sous un voisin qui bouge peu, avec `sans_lave` quand la fissure ne traverse pas le joint.
+4. **`joints`** : un trait sombre entre deux blocs, dessiné **derrière les deux**. Placé entre eux, il fait une tache noire sur la cheville ou la hanche.
+5. **`trait`** : l'épaisseur mesurée du trait peint (8,5 px de face, 18,5 de dos sur le Golem). Plus large, chaque bloc emporte un bout du trait du voisin, qui fait des pointes. `retire` ôte une pointe restante.
+6. **Marche** : une seule écriture pour les quatre directions, en longueurs de la peinture sud-est. Les vues de gauche sont calculées retournées, une demi-foulée plus tard : le pied droit se pose à la première pose partout. `neutre` recentre le pied sous la hanche, car la peinture montre déjà un pas.
+7. **Reprendre la démarche approuvée** quand il y en a une. Celle du Golem (28 novembre 2026) a été relue dans les scripts de Codex : appui 0,64, foulée 20, balancement des poings 0,17, levée 43 px.
+
+**Contrôles** : pièces une à une sur fond rose, pose fixe contre peinture, 48 poses de chaque vue, puis vidéo et combat. Comparer aussi la teinte de la pierre et de la lave entre les quatre peintures avant la découpe : celle du nord-ouest était plus violette et sa lave plus rouge, ce qui se voit au virage.
 
 ### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
 
@@ -628,6 +650,7 @@ Ajouter la ligne du journal, compléter le registre, et remonter dans `defauts.j
 | Script | Rôle |
 | --- | --- |
 | `unite.py` | Commande unique |
+| `blocs.py` | Créature faite de blocs durs (étape 0 ter) |
 | `commun.py`, `defauts.json` | Chemins, couleurs des pièces, réglages communs |
 | `b_modele.py`, `b_squelette.py`, `b_corps.py` | Étapes Blender 4.5.18 |
 | `marche48.json` | Marche de référence, 48 poses (orc de Quaternius, CC0) |
@@ -985,6 +1008,7 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | Sanglier sauvage `enemy.neutral.boar` | Commencé et **adopté** le 26 décembre 2026 (« Oui, on le garde »), installé sur sa branche le même jour, publié en v0.345 | Premier quadrupède, trot. Quatre vues animées : sud-est et nord-est depuis `design/essais/sanglier_virages/`, sud-ouest et nord-ouest depuis les peintures de Codex (`1ae4d5f0`) | Sept retours du porteur : quatre sur le premier essai (refusé), puis « grosses fesses », « capsule » et « pointu » | Un modèle Tripo retenu sur deux essais, utilisé comme repère de pose. Avant éloignée du nord-est composée, sabot arrière éloigné complété. Les trois reprises de l'arrière-train viennent d'une cause corrigée dans une seule vue et d'un essai jugé contre l'essai précédent |
 | Bouquetin des crêtes `enemy.neutral.ibex` | Commencé le 28 décembre 2026 (« Oui, le Bouquetin ») sur `feature/unite-bouquetin` ; **en attente de la peinture sud-est de Codex** | Aucun encore ; vues tirées d'un modèle Tripo non retenues (section 3) | Un : « Non, attendre Codex » | Texture avec ou sans « Supprimer l'éclairage » ; trait à tracer vers l'intérieur ; petits trous du modèle entourés d'un point noir |
 | Tortue gardienne `enemy.neutral.turtle` | Commencée le 28 décembre 2026 sur `feature/unite-tortue`. Sud-est tiré de l'illustration, sud-ouest de Codex (`71bbb9a2`), dos assemblés par Claude Code avec les plaques des vues de face, Codex étant à court de quota. Quatre vues à l'arrêt acceptées par le porteur le 28 décembre (« Oui, anime-la »). Rythme choisi par le porteur le 28 décembre : pas plus ample, 1,4 cycle par seconde à ×1,5 (« B, pas plus ample »). Quatre vues animées, **adoptées par le porteur le 28 décembre (« Oui, on la garde »)** et publiées en v0.352. Démarche de référence : la marche actuelle, préférée par le porteur le 23 novembre 2026 |
+| Golem de magma `enemy.neutral.magma_golem` | Commencé le 1er janvier 2027 (« Oui, le Golem ») sur `feature/unite-bouquetin` ; quatre vues animées, **à juger par le porteur** | Première créature en blocs durs (étape 0 ter). Quatre peintures de Codex (`8f409440`), démarche approuvée le 28 novembre 2026 reprise à l'identique | À venir | Orteil pris par le poing, taches noires aux chevilles, pointes de trait, encoche à l'épaule : réglés avant présentation |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 
