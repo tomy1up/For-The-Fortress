@@ -69,7 +69,7 @@ Valable pour Codex quand il peint, pour Claude Code quand il découpe, compose o
 
 ## 2. Qui fait quoi
 
-**Le porteur** choisit l'unité, juge le rendu et décide de l'adopter. Il autorise l'envoi des dessins à Tripo.
+**Le porteur** choisit l'unité, juge le rendu et décide de l'adopter. Il a donné un **accord permanent pour Tripo** (28 décembre 2026, voir l'étape 2).
 
 **Codex** fournit les peintures, les vues de construction et, si possible, la carte des pièces. Il juge la ressemblance.
 
@@ -108,7 +108,6 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 **Avant de commencer**
 - [ ] La morphologie est couverte (étape 0) ; sinon, dire au porteur ce qui sera essayé pour la première fois.
 - [ ] Les **quatre** vues sont commandées à Codex, avec les cartes des pièces et les trois vues de construction. Aucune vue n'est laissée « à composer ».
-- [ ] L'accord d'envoi à Tripo couvre toutes les images de l'unité.
 
 **À la livraison de Codex, avant tout réglage**
 - [ ] Même hauteur de personnage et semelles sur la même ligne dans les quatre vues (orc : 493 px, à 1 px près).
@@ -154,6 +153,21 @@ Tirée des retours du porteur sur l'orc. À recopier dans la passation au début
 - [ ] La planche place le rendu à côté de la peinture, à la même hauteur, avec un gros plan de l'endroit délicat.
 - [ ] Le corps entier a été revu, pas seulement l'endroit signalé la fois précédente.
 - [ ] Le message dit ce qui n'est pas vérifié, et n'appelle rien « juste » sur la seule foi des chiffres.
+
+### Essai non retenu : tirer les quatre vues du modèle Tripo
+
+**Non retenu par le porteur** pour le Bouquetin, le 28 décembre 2026, sur les dessins à l'arrêt : « Non, attendre Codex ». Il n'a pas donné de raison. **Quand il manque une vue, on attend la peinture de Codex** ; le modèle Tripo reste un repère d'angle et de volume, jamais le dessin du jeu. Ne pas reproposer cette méthode sans élément nouveau ou demande du porteur.
+
+Ce qui avait été essayé, Codex n'ayant plus de quota : tirer les vues d'un seul modèle fait à partir de l'illustration. Un rendu du même genre avait déjà été refusé pour l'orc (section 7). Planches : `design/unites_3d/enemy.neutral.ibex/references/essai_*.png`.
+
+1. **Modèle** : une image, H3.5, 300 000 polygones, deux textures (avec et sans « Supprimer l'éclairage »).
+2. **Trait peint retiré** : sombre sur la texture peinte et clair sur l'autre, c'est un trait. Il n'est juste que sous l'angle de l'illustration : tourné, il raye l'échine et les cornes. Les plis dessinés sur les flancs et le visage restent.
+3. **Tête redressée** : le modèle regarde de côté, comme l'illustration. Rotation progressive du cou, 26°.
+4. **Trait retracé** à chaque vue, au contour et aux ruptures de profondeur, **surtout vers l'intérieur** : Tripo modèle l'animal trait compris, un trait ajouté dehors épaissit les pattes et les sabots.
+5. **Teintes** ramenées à la moyenne et à l'écart de l'illustration, cornes et robe séparément.
+6. **Caméra** : hauteur 19,7°, tour 35°, soit la pente de 13,3° des autres unités sans raccourcir le corps.
+
+Mesures dans la pose de l'illustration, à la même hauteur (802 px) : largeur 766 contre 752, sabots 88 à 92 px contre 81 à 84, bas des pattes 1 à 16 % plus large selon l'endroit. Restaient à finir : dos de l'oreille gauche trop sombre au nord-ouest, quelques bords de mèches irréguliers. La marche n'a pas été essayée. Scripts : `C:/Projet/.tools/animation_3d/enemy.neutral.ibex/` (`prepare.py`, `nettoie.py`, `finition.py`, `moteur.py`, `montre.py`).
 
 ### Quand Codex n'est pas disponible
 
@@ -211,7 +225,8 @@ Ses remarques sur l'orc, dans l'ordre où elles sont tombées. Se les poser à s
 | Cape | Pièce `cape` : derrière les jambes (Garde noir), ou devant elles et sur tout le dos (`cape_devant`, Chef de guerre orc) (étape 6) |
 | Robe longue | Non éprouvé : la jupe suit les cuisses, une robe les cacherait |
 | Quadrupède | Autre outil, `quadrupede.py` (étape 0 bis). Éprouvé sur le Sanglier sauvage : trot, quatre vues, adopté par le porteur le 26 décembre 2026 (« Oui, on le garde ») après un refus et trois reprises de l'arrière-train |
-| Crabe, golem, engins | Non couvert |
+| Golem, créature faite de blocs durs | Autre outil, `blocs.py` (étape 0 ter). Marche du Golem de magma adoptée par le porteur le 1er janvier 2027 (« Oui, l'adopter ») |
+| Crabe, engins | Non couvert. Un engin fait de pièces rigides relève sans doute de l'étape 0 ter, pas essayé |
 
 ### Étape 0 bis : un animal à quatre pattes
 
@@ -329,9 +344,51 @@ Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran :
 
 **Contrôles** : la pose au repos redonne la peinture ; les 48 poses de chaque vue, regardées une à une à **480 px de large au moins**, et une pose sur six à 900 px : les planches à 320 px ont laissé passer une croupe en double et une patte devant le corps. Gros plan ×4 sur la queue, la croupe, l'épaule contre la joue, les paturons et le ventre découvert, aux poses où la patte est le plus en avant et le plus en arrière. Sabot à plat sans glissement.
 
+### Étape 0 ter : une créature faite de blocs durs
+
+Un golem n'a ni peau ni muscles : ses pierres ne se déforment pas, elles glissent les unes sous les autres. L'outil `blocs.py` ne tire donc aucune matière. Il découpe les blocs de la peinture, taille la partie cachée de chacun, puis les porte avec une marche calculée. Premier essai : Golem de magma, 1er janvier 2027.
+
+| Commande | Ce qu'elle fait | Temps mesuré |
+| --- | --- | --- |
+| `python blocs.py pieces ID` | Découpe, planche des pièces, pose fixe comparée à la peinture | 35 s |
+| `python blocs.py essai ID` | Huit poses par vue | 20 s |
+| `python blocs.py tout ID` | 48 poses, planches du jeu, `animation.json` | 55 s |
+| `python blocs.py film ID` | Marche en grand, quatre directions, `.webm` | 2 à 5 min |
+
+1. **Numéroter les surfaces entourées d'encre** de chaque peinture (`zones`) avant de tracer un contour : la plupart des blocs sont déjà isolés par leur trait. Un polygone approximatif suffit, l'outil donne le bloc entier à la pièce qui en a la plus grande part. Seuls les blocs soudés, comme l'épaule et le buste du Golem, demandent une vraie ligne de coupe.
+2. **Couper une soudure le long d'une fissure de lave** : la couture tombe dans la couleur vive et ne se voit pas. `greffes` garde une bande peinte de l'épaule aussi sous elle, sur le buste ; sans cela, une encoche s'ouvre dans la silhouette quand l'épaule tourne.
+3. **`formes` : tailler la partie cachée** de chaque bloc (haut de cuisse, cheville, bassin) en polygone simple, avec `facettes` et contour d'encre. Ne pas prolonger la pierre par étirement : cela fait des stries et des bords effrangés. `prolonge` ne sert que sous un voisin qui bouge peu, avec `sans_lave` quand la fissure ne traverse pas le joint.
+4. **`joints`** : un trait sombre entre deux blocs, dessiné **derrière les deux**. Placé entre eux, il fait une tache noire sur la cheville ou la hanche.
+5. **`trait`** : l'épaisseur mesurée du trait peint (8,5 px de face, 18,5 de dos sur le Golem). Plus large, chaque bloc emporte un bout du trait du voisin, qui fait des pointes. `retire` ôte une pointe restante.
+6. **Marche** : une seule écriture pour les quatre directions, en longueurs de la peinture sud-est. Les vues de gauche sont calculées retournées, une demi-foulée plus tard : le pied droit se pose à la première pose partout. `neutre` recentre le pied sous la hanche, car la peinture montre déjà un pas.
+7. **Reprendre la démarche approuvée** quand il y en a une. Celle du Golem (28 novembre 2026) a été relue dans les scripts de Codex : appui 0,64, foulée 20, balancement des poings 0,17, levée 43 px.
+
+**Contrôles** : pièces une à une sur fond rose, pose fixe contre peinture, 48 poses de chaque vue, puis vidéo et combat. Comparer aussi la teinte de la pierre et de la lave entre les quatre peintures avant la découpe : celle du nord-ouest était plus violette et sa lave plus rouge, ce qui se voit au virage.
+
 ### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
 
-**Avant de proposer une unité au porteur, vérifier son état** dans `prototype/assets/animations/ID/animation.json` : `"directions": "four"` veut dire quatre vues réelles. L'Ours lui a été présenté à tort comme une image fixe, alors qu'il a une marche depuis la v0.247. Au 28 décembre 2026, restent dessinés avec un miroir : Gueule-de-Vase, Aigle, Revenant, Bouquetin, Golem de magma, Braise, Scorpion, Taupe. Le Loup a sa marche propre, calculée par le jeu.
+**Avant de proposer une unité au porteur, vérifier son état** dans `prototype/assets/animations/ID/animation.json` : `"directions": "four"` veut dire quatre vues réelles. L'Ours lui a été présenté à tort comme une image fixe, alors qu'il a une marche depuis la v0.247. Le Loup a sa marche propre, calculée par le jeu.
+
+**Ce qui reste dessiné avec un miroir, au 28 décembre 2026.** Un miroir n'a pas partout le même coût : regarder les planches `walk` et `walk_up` avant de commander.
+
+| Créature | Dessins en jeu | Défaut visible | Suite |
+| --- | --- | --- | --- |
+| Bouquetin des crêtes | un | visage montré de dos | Sud-est **accepté le 1er janvier 2027** ; trois vues et calques du sud-est commandés |
+| Gueule-de-Vase | un, en grand format | visage montré de dos, feuille qui change d'épaule | Nord-est : pieds à corriger ; sud-ouest et nord-ouest commandés ; l'illustration sert de sud-est |
+| Revenant | un, 311 px de haut | visage montré de dos, bras tendu qui change de côté | Sud-est et nord-est **acceptés le 1er janvier 2027** ; sud-ouest et nord-ouest commandés |
+| Aigle des cimes | un, 274 px de large | visage montré de dos | Sud-est et nord-est **acceptés le 1er janvier 2027** ; sud-ouest et nord-ouest commandés ; vol jamais essayé |
+| Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Quatre vues **acceptées le 1er janvier 2027**, à animer |
+| Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Quatre vues **acceptées le 1er janvier 2027**, à animer |
+| Scorpion | face et dos | lumière retournée ; une plaque tachée de dos, unie de face | Taches sombres à corriger à l'ouest, repère refait |
+| Taupe | face et dos | lumière retournée ; patte avant gauche à trois griffes de face, quatre de dos | Quatre vues **acceptées le 1er janvier 2027**, à animer |
+
+**Côtés du corps dans l'image** : de face, la droite du personnage est à gauche de l'image ; de dos, elle est à droite. Numéroter les éléments sur le dessin validé et donner leur côté dans la vue à peindre, **sans dessiner un dos soi-même** : pour la Tortue, un croquis faux a été suivi à la lettre. Script : `C:/Projet/.tools/animation_3d/commandes_creatures/reperes.py`.
+
+**Avant de commander les vues qui manquent, compter les détails sur celles qui existent** : griffes, plaques, fissures, coques, pattes. Trois paires validées en novembre se contredisaient (Golem, Scorpion, Taupe), et une nouvelle vue aurait copié l'une ou l'autre. L'illustration de face fait référence ; le dos se retouche.
+
+**Quand le miroir peut servir de repère** : seulement pour un animal symétrique, réduit à son contour gris, sans teintes ni ombres. La flèche de lumière garde la même direction dans les quatre vues. Pour un corps asymétrique (Braise), laisser la toile vide avec les numéros. Un contour gris ne dit pas quelles zones sont sombres : écrire « sombre » dessus ou poser la teinte (les taches de la queue du Scorpion ont disparu, 28 décembre 2026). `calque()` de `C:/Projet/.tools/animation_3d/commandes_creatures/reperes2.py` ôte la lumière et garde les zones de couleur. Effacer du calque ce qui change de côté (la feuille de Gueule-de-Vase) et numéroter sa vraie place.
+
+**Contrôler une vue de dos livrée**, dans cet ordre : sens des pieds (talons vers nous), taille de la tête à côté de la face, nombre et place des taches, teinte moyenne du corps. Des ailes ou des bras écartés demandent une toile plus large de dos que de face, sinon tout le corps rétrécit (tête de l'Aigle, un tiers trop petite). Une échelle ou une teinte se corrige par le calcul ; un dessin faux retourne à Codex.
 
 **Avant toute commande, regarder les études « quatre orientations fixes » de Codex** (`design/Visuels_*_angles_v0325.md` et `_v0326.md`). Celle du Fantassin humain a suffi, sans nouvelle peinture ni carte des pièces. Il en existe pour :
 
@@ -380,9 +437,9 @@ Couleurs de la carte des pièces. « Droite » (`.R`) et « gauche » (`.L`) son
 
 Le modèle 3D n'est jamais montré : il donne la place des articulations et le relief du tronc. **Pour un humanoïde trapu, copier `modele.glb` de l'orc** et resserrer les épaules dans `modele.articulations` : c'est ce qui a été fait pour le Fantassin. Rien n'est alors envoyé à Tripo. Un nouveau modèle se justifie dans deux cas : la pose fixe ne tombe pas dans les bons membres (étape 6), ou les jambes en volume ne ressemblent pas à la peinture (étape 4 bis).
 
-### Étape 2 : demander l'accord d'envoi, une seule fois
+### Étape 2 : Tripo, sans demander
 
-L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les trois vues de l'unité **en une question** : pour l'orc, la troisième image a été bloquée en cours de route, faute d'accord explicite.
+**Décision du porteur, 28 décembre 2026** : « tu l'utilise QUAND TU VEUX et quand c'est nécessaire, je n'ai pas à t'autoriser ». Créer un modèle dès qu'un angle ou un volume manque, surtout quand Codex n'est pas disponible. L'accord couvre l'envoi des dessins du jeu et les crédits de l'abonnement, pas un achat ni un changement d'abonnement.
 
 ### Étape 3 : créer le modèle dans Tripo
 
@@ -391,6 +448,7 @@ L'envoi des dessins à Tripo demande l'accord du porteur. Le demander pour les t
 - Copier d'abord les images dans le dossier temporaire de la session : l'extension refuse d'envoyer depuis `Téléchargements`.
 - Mode **« Images multi-vues vers 3D »** : face dans « Avant », profil dans « Droite », dos dans « Retour », « Gauche » vide.
 - **Un animal : une seule image suffit**, le trois-quarts avant qui montre les quatre pattes (mode image simple). En multi-vues, une vue « gauche » qui n'est pas un vrai profil a donné un sanglier à **deux têtes**. Sans la vue de gauche, ce côté de la tête peut sortir taché : le modèle sert de repère de pose, pas de couleur.
+- **« Supprimer l'éclairage » change tout.** Activé, la texture sort douce et sans trait : c'est le bon réglage pour un simple repère. **Désactivé**, elle reprend les aplats, les mèches et le trait noir de l'illustration (Bouquetin, 28 décembre 2026). Une nouvelle texture sur le même modèle coûte 30 crédits (menu « Texture »). Garder les deux : leur comparaison dit où est le trait peint.
 - **Privé**. Modèle H3.5, maillage Ultra, 300 000 polygones, texture 8K, sans PBR, « Supprimer l'éclairage ».
 - 75 crédits affichés, environ 4 minutes. Export GLB, environ 14 Mo.
 
@@ -593,6 +651,7 @@ Ajouter la ligne du journal, compléter le registre, et remonter dans `defauts.j
 | Script | Rôle |
 | --- | --- |
 | `unite.py` | Commande unique |
+| `blocs.py` | Créature faite de blocs durs (étape 0 ter) |
 | `commun.py`, `defauts.json` | Chemins, couleurs des pièces, réglages communs |
 | `b_modele.py`, `b_squelette.py`, `b_corps.py` | Étapes Blender 4.5.18 |
 | `marche48.json` | Marche de référence, 48 poses (orc de Quaternius, CC0) |
@@ -875,6 +934,7 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | « Glissement » de 3,6 px qui n'existe pas | Botte cachée par l'autre jambe pendant la mesure | Mesure sur le modèle ; image ignorée si la botte se cache | Réglé |
 | Un réglage ne change rien | Image d'un rendu précédent | Le dossier de sortie est vidé avant chaque rendu | Réglé |
 | Blender échoue en silence | Il rend un code de réussite même si le script plante | `unite.py` lit la sortie et s'arrête | Réglé |
+| Images Blender introuvables, ou dossier créé à la racine du disque | Un chemin de sortie relatif part de la racine de `C:`, pas du dossier courant | Donner toujours un chemin absolu à Blender | Réglé |
 | `--only` de la régression visuelle répond `ok=True` sans rien contrôler | Nom de capture inconnu, donc aucune capture | L'outil s'arrête maintenant avec une erreur ; lire quand même `captures=N` | Réglé |
 | Contrôles beaucoup plus longs que d'habitude | Un autre jeu tourne sur le même PC ; certaines suites écrivent sans cesse sur le disque | Attendre, ne pas multiplier les processus, ne pas arrêter les programmes du porteur | À surveiller |
 | Le survol d'une unité voisine ouvre la fiche de l'unité animée | La zone de survol suivait la case entière (63 px), marges transparentes comprises, et non le corps (39 px) | Champ `body` d'`animation.json`, écrit par `planches.py` ; `test_animation_library` vérifie que la zone couvre le corps sans déborder. Trouvé par la vérification du paquet, pas par l'œil | Réglé, contrôlé |
@@ -893,7 +953,7 @@ Ne pas y revenir sans élément nouveau.
 - **Orc libre de droits** (Quaternius). Parfaitement fluide, mais « je ne veux pas de cet orc je veux le mien ». Sa marche est réutilisée.
 - **Modèle créé en local** (TRELLIS.2). Une seule vue en entrée, profil trop mince ; environ 20 Go et plus d'une heure et demie d'installation. Hunyuan3D est exclu par sa licence dans l'Union européenne.
 - **Meshy et l'offre gratuite de Tripo**. L'offre gratuite rend les modèles publics et n'accepte pas plusieurs vues.
-- **Rendu du modèle en aplats et traits** (v0.333). Fluide, mais trop petit, flou au ×2, arme cachée, trop vif.
+- **Rendu du modèle en aplats et traits** (v0.333). Fluide, mais trop petit, flou au ×2, arme cachée, trop vif. Repris le 28 décembre 2026 pour le Bouquetin avec la texture peinte de Tripo : non retenu non plus (« Non, attendre Codex »), voir « Essai non retenu », section 3.
 - **Teintes et traits ajustés sur ce rendu**. « Manque clairement de trait marqué », puis « mon orc est dégueulasse ».
 - **Rendu doux du modèle brut**. « Compare TOUJOURS avec le modèle initial avant de me proposer quelque chose. »
 - **Peinture projetée sur le modèle**. Première version acceptée dans l'esprit (« ENFIN ! »), mais finitions sales.
@@ -956,8 +1016,10 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | Ours sauvage `enemy.neutral.bear` | Commencé le 26 décembre 2026 ; deux marches **refusées par le porteur** : corps figé et pattes arrière trop petites, puis dessin lui-même (corps tassé). Nouveau sud-est de Codex **accepté à l'arrêt** par le porteur le 26 décembre 2026 ; marche de cette seule vue **acceptée en vidéo** par le porteur le 27 décembre ; trois autres vues acceptées à l'arrêt le même jour, puis animées ; têtes de dos repeintes (il « boudait »), **marche adoptée** le 27 décembre 2026 (« Oui, on le garde »), publiée en v0.349 | Marche à quatre temps, pieds à plat. Premier essai des vues `dessous_*` de Codex | Aucun pour l'instant | Une livraison de Codex, sans modèle Tripo. Huit essais avant de montrer, presque tous sur les raccords découverts par les pattes et la jonction sous la queue |
 | Loup de meute `enemy.neutral.wolf` | Commencé le 26 décembre 2026 ; quatre vues animées et essayées en combat le 27 décembre 2026 sur `feature/unite-loup`. **Vues de dos refusées par le porteur** le même jour (« bien trop fin et allongé par rapport aux autres vues ») : première correction, plus épaisse, refusée aussi (« trop potelé des pattes ou autre ») ; gabarit dans la posture de face, tiré d'un mannequin 3D ; sa démarche refusée à son tour (« pas naturelle »), refaite d'après celle de face (`demarche_de`), cuisses et dessous du corps corrigés, **modèle validé par le porteur le 27 décembre 2026 (« Oui, elles conviennent »)**. Repeint par Codex et animé le 28 décembre 2026, avec la patte avant pliée de face ; **marche adoptée par le porteur le 28 décembre 2026 (« Oui, l'adopter »)**, publiée en v0.351. **Trot refusé par le porteur** (« moins naturel que la précédente démarche »), remplacé par la marche du jeu ; deuxième version **validée le 27 décembre 2026** (« Oui, elle me convient »), pour la vue sud-est | `marche_approuvee.json` : pas et appuis de la marche approuvée le 2 novembre 2026, cadence inchangée | Le trot, choisi pour moins étirer les pattes. Remède : relever la démarche approuvée et plier la patte de profil | Une livraison de Codex en calques entiers (`loin_*`, `queue_*`), sans modèle Tripo. Il manquait `pres_*`, le haut des pattes proches ; Codex l'a livré pour les quatre vues. **Leçon** : comparer la posture des vues entre elles avant de commander les calques |
 | Sanglier sauvage `enemy.neutral.boar` | Commencé et **adopté** le 26 décembre 2026 (« Oui, on le garde »), installé sur sa branche le même jour, publié en v0.345 | Premier quadrupède, trot. Quatre vues animées : sud-est et nord-est depuis `design/essais/sanglier_virages/`, sud-ouest et nord-ouest depuis les peintures de Codex (`1ae4d5f0`) | Sept retours du porteur : quatre sur le premier essai (refusé), puis « grosses fesses », « capsule » et « pointu » | Un modèle Tripo retenu sur deux essais, utilisé comme repère de pose. Avant éloignée du nord-est composée, sabot arrière éloigné complété. Les trois reprises de l'arrière-train viennent d'une cause corrigée dans une seule vue et d'un essai jugé contre l'essai précédent |
+| Bouquetin des crêtes `enemy.neutral.ibex` | Commencé le 28 décembre 2026 (« Oui, le Bouquetin ») sur `feature/unite-bouquetin` ; **en attente de la peinture sud-est de Codex** | Aucun encore ; vues tirées d'un modèle Tripo non retenues (section 3) | Un : « Non, attendre Codex » | Texture avec ou sans « Supprimer l'éclairage » ; trait à tracer vers l'intérieur ; petits trous du modèle entourés d'un point noir |
 | Tortue gardienne `enemy.neutral.turtle` | Commencée le 28 décembre 2026 sur `feature/unite-tortue`. Sud-est tiré de l'illustration, sud-ouest de Codex (`71bbb9a2`), dos assemblés par Claude Code avec les plaques des vues de face, Codex étant à court de quota. Quatre vues à l'arrêt acceptées par le porteur le 28 décembre (« Oui, anime-la »). Rythme choisi par le porteur le 28 décembre : pas plus ample, 1,4 cycle par seconde à ×1,5 (« B, pas plus ample »). Quatre vues animées, **adoptées par le porteur le 28 décembre (« Oui, on la garde »)** et publiées en v0.352. Dos : carapace de Codex (`7b2469ac`) choisie par le porteur le 28 décembre (« Carapace de Codex »), tête et mouvement inchangés, marche refaite et adoptée le même jour (« Oui, on la garde »), publiée en v0.354. Démarche de référence : la marche actuelle, préférée par le porteur le 23 novembre 2026 |
 | Taupe des galeries `enemy.neutral.mole` | Commencée et **adoptée** le 1er janvier 2027 (« Oui, on la garde »), installée sur `feature/unite-taupe`, non publiée | Quadrupède. Sud-est tiré de l'illustration, trois vues de Codex (`9ffdc9f8`), calques dessinés par Claude Code. Foulée de l'ancienne marche gardée (13,9 px affichés contre 13,6), toile [1480, 1080], 31 px de haut au lieu de 25 | Adoptée à la première présentation, sans retour ; l'écart de taille lui a été signalé avant son accord | Griffes sous le museau, arc sombre sous les fondus, boucles au poignet, pied pincé, toile trop courte, enfoncement mesuré sur la case |
+| Golem de magma `enemy.neutral.magma_golem` | Commencé le 1er janvier 2027 (« Oui, le Golem ») sur `feature/unite-bouquetin` ; marche dans quatre vues **adoptée le 1er janvier 2027** (« Oui, l'adopter ») | Première créature en blocs durs (étape 0 ter). Quatre peintures de Codex (`8f409440`), démarche approuvée le 28 novembre 2026 reprise à l'identique | Aucun retour de correction : adoptée à la première présentation, publiée en v0.355 | Orteil pris par le poing, taches noires aux chevilles, pointes de trait, encoche à l'épaule : réglés avant présentation |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 

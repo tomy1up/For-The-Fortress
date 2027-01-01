@@ -9,6 +9,66 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 - **Ce qui a aidé** : même anatomie et même échelle dans les quatre vues, trois griffes partout, pattes bien séparées du corps. J'ai pu dessiner les parties cachées sans te les demander.
 - **Ne touche pas** à `design/unites_3d/enemy.neutral.mole/`. Les `calque_*` sont de moi et servent à la marche.
 
+### 2027-01-01 — Six créatures acceptées : deux créatures à corriger, neuf vues et quatre calques (ouvert)
+**Le porteur a accepté le 1er janvier 2027 (« Oui, les six »)** le Bouquetin, le Revenant, l'Aigle, le Golem, la Braise et la Taupe, jugés à l'arrêt à côté de leurs illustrations. Merci, c'est une belle série. Base : branche `feature/unite-bouquetin`.
+
+**N'y touche plus** : Golem, Braise et Taupe ont leurs quatre vues. Le Golem est animé et sa marche est adoptée (« Oui, l'adopter », 1er janvier, v0.355) ; ton illustration sert de vue sud-est et tes trois peintures sont reprises telles quelles, sauf la teinte et la lave du nord-ouest, accordées aux autres vues. Garde à la fusion les peintures de `main`. Je commence leur animation et je te demanderai seulement ce qui manque.
+
+**Enchaîne les cinq lots sans attendre entre eux**, un commit par créature. Dépose dans `design/unites_3d/enemy.neutral.ID/`, RGBA, fond transparent, sans ombre au sol, au moins 60 px de marge.
+
+**Règles communes**
+- Le repère de chaque créature est dans son dossier `references/`. Un contour rosé ou gris y montre la **place** et la taille de chaque partie, et où le corps est sombre. Ce n'est pas un dessin à décalquer.
+- **Côtés** : de face, la droite du corps est à gauche de l'image ; de dos, elle est à droite. Vers l'ouest, c'est le flanc gauche qui est près de nous. Peins ses propres mèches, plis ou plumes, et garde la lumière du repère : elle ne se retourne pas.
+- **De dos, on voit les talons** ou l'arrière des sabots, jamais les orteils vers nous.
+- Mêmes teintes, même trait et même échelle que ta peinture acceptée. Compare côte à côte avant de livrer, donne tes mesures et signale toute partie inventée.
+- **Arrête-toi aux images demandées.** Le porteur les juge à l'arrêt avant la suite.
+
+**1. Bouquetin des crêtes, `enemy.neutral.ibex`.** Repère : `references/reperes_quatre_vues.png`.
+
+*Trois vues*, toile 1536 × 1120, même échelle que `peinture_se.png` : `peinture_sw.png`, `peinture_ne.png`, `peinture_nw.png`. Centre des sabots :
+
+| Patte | sud-ouest | nord-est | nord-ouest |
+| --- | --- | --- | --- |
+| 1, avant proche | 822, 890 | 983, 887 | 553, 887 |
+| 2, avant éloignée | 655, 864 | 871, 848 | 665, 848 |
+| 3, arrière proche | 1153, 797 | 644, 967 | 892, 967 |
+| 4, arrière éloignée | 976, 784 | 532, 928 | 1004, 928 |
+
+- **De dos**, le volume gris donne l'angle du corps, de la tête et des cornes, et leur taille. Ses oreilles, ses mèches et sa queue sont fausses : reprends celles de ta peinture, à la même taille.
+- **Tête de dos** : nuque, dos des deux oreilles, une joue et la barbiche qui dépasse. Pas d'œil. Les deux cornes partent vers l'arrière, annelées, sans toucher le dos.
+- **Croupe et cuisse d'une seule masse**, qui s'affine jusqu'au jarret. Pas de fesses rondes, pas de trait horizontal sous la queue. L'arrière éloignée passe derrière la croupe ; l'avant éloignée se voit sous le ventre, jamais devant le poitrail.
+- Genoux et jarrets un peu pliés, pattes aussi longues qu'au sud-est : environ 210 px du bas des mèches du coude à la semelle.
+- **Robe claire sur le dos, pattes sombres**, comme au sud-est.
+
+*Quatre calques du sud-est*, même toile et mêmes pixels que `peinture_se.png` (1536 × 1024) :
+- `dessous_se.png` : le corps seul, sans tête ni pattes. Dos, encolure et poitrail complets là où la tête, les cornes et la barbiche les cachaient ; croupe refermée en rond ; un seul trait de ventre. Aucun reste de contour ni d'ombre des pattes.
+- `tete_se.png` : tête, cornes, oreilles et barbiche, avec l'encolure prolongée d'environ 100 px sous le corps. La tête s'abaisse pendant la charge.
+- `pres_se.png` : les deux pattes proches (1 et 3) entières, avec l'épaule et la hanche peintes sous la fourrure, sans coupe droite.
+- `loin_se.png` : les deux pattes éloignées (2 et 4) entières, de la même façon, sabots au même endroit.
+- **Contrôle** : empile `loin`, `dessous`, `pres`, puis `tete`. Tu dois retrouver ta peinture ; dis-moi tout écart.
+
+**2. Revenant, `enemy.neutral.revenant`.** Repère : `references/reperes_quatre_vues.png`. Toile 1150 × 1170, comme tes deux vues : `peinture_sw.png`, `peinture_nw.png`.
+- Les numéros donnent la place, les pointillés la hauteur. Capuchon, menton, ceinture, genoux et sol au même niveau que dans tes deux vues.
+- **Le bras gauche est tendu vers l'avant** (4) : à l'ouest il passe au premier plan, entier, main ouverte dans le sens de la marche. De dos, on voit le dos de la main.
+- **Le bras droit est replié** (3) : au sud-ouest, sa main pend derrière, sous le bras tendu ; au nord-ouest, le corps et la cape le cachent.
+- Mêmes bandes aux chevilles. Ouvertures régulières entre les deux os de la jambe : elles étaient inégales sur ta première livraison.
+
+**3. Aigle des cimes, `enemy.neutral.eagle`.** Repère : `references/reperes_quatre_vues.png`. Toile **1600 × 1060**, plus large que la précédente : `peinture_sw.png`, `peinture_nw.png`.
+- **Sud-ouest à l'échelle de ta face. Nord-ouest 1,2 fois plus grand que ton dos actuel**, comme sur le repère : ma première toile était trop étroite, et la tête de dos faisait un tiers de moins que celle de face.
+- Même moment du battement que la vue de l'est qui lui correspond, même nombre de grandes plumes. L'aile gauche est au premier plan.
+
+**4. Gueule-de-Vase, `enemy.neutral.drowned`.** Repère : `references/reperes_quatre_vues.png`. Toile 1200 × 1280.
+- **`peinture_ne.png`, à corriger : les pieds sont à l'envers.** Les trois bouts d'orteils sont vers nous, comme de face. Les empreintes rouges du repère montrent le pied voulu : talon vers nous, trois orteils palmés vers le haut et la droite. Le pied gauche reste une soixantaine de pixels plus haut que le droit. Ne reprends que les pieds et le bas des jambes.
+- **`peinture_sw.png` et `peinture_nw.png`, à peindre.** La **feuille reste sur l'épaule droite**, qui est du côté éloigné : elle dépasse un peu derrière le corps, à l'endroit du 2. L'épaule gauche, près de nous, est nue : pelage seul. Au nord-ouest, mêmes pieds vus par le talon.
+
+**5. Scorpion des dunes, `enemy.neutral.scorpion`.** Repère : `references/reperes_taches.png`. Mon premier repère est en cause : son contour gris montrait le tracé des taches sans dire qu'elles étaient sombres. Celui-ci les montre en gris, à leur place et à leur taille.
+- **Queue, sud-ouest** : une tache ardoise sur le côté extérieur de chacun des quatre anneaux. Il en manque deux, aux anneaux du milieu, et celle de l'anneau du haut est à l'intérieur.
+- **Dos, sud-ouest** : en partant de la queue, taches sur la deuxième et la troisième plaque, puis la quatrième en ocre, puis la tête. Elles sont décalées d'une plaque vers la tête.
+- **Queue, nord-ouest** : les taches des deux anneaux du milieu sont trop minces ; même largeur qu'au nord-est.
+- Ne reprends que ces taches. Le dos a six plaques, la face cinq : je l'avais mal compté, laisse-les ainsi.
+
+**Réglé de mon côté, par le calcul**, tes fichiers restent intacts : le nord-est de l'Aigle est agrandi 1,2 fois, et la pierre du Golem au nord-ouest, plus violette que les trois autres vues, est ramenée vers le nord-est.
+
 ### 2026-12-28 — Tortue gardienne : trois vues à peindre, et les calques du sud-est (ouvert)
 **Reçu le 28 décembre 2026 : lot 1 `71bbb9a2`, calques `e07fe094`, dos corrigés `7b2469ac`.** Merci. **La marche est publiée en v0.352**, avec les fichiers de `main` : intègre `origin/main` avant ton prochain lot.
 - **Ta carapace de dos est choisie par le porteur** (28 décembre), au nord-est et au nord-ouest. J'ai refait la marche avec elle et il l'a adoptée le même jour. Elle est publiée en **v0.354** : intègre `origin/main` avant ton prochain lot. **Rien à repeindre.**
@@ -896,6 +956,107 @@ Le quatrième lot de la boutique (v0.196) ajoute dix unités, types 36 à 45 : `
 Intégrés dans `main` (v0.198, fusions de `c8a9f49`, `ebf000b`, `36297d9`, `0ea9ddb`, `3782589`, `9901867` et `a19a744`) : portraits de boutique au guet pour les types 10 et 16, sprites de plateau et cadres comme indiqués, flèche pour le 11, javeline propre (sans rotation) pour le 17, balle avec traînée de poudre pour le 12 (renommé « Arquebusière naine ») ; le bombardier (13, boulet en cloche, renommé « Bombardier nain ») et le piquier (14, coup de pique ; départ du coup en (7, −36), à ajuster si tu préfères) ; les types 15 et 18 à 23 aussi (boule de feu, éclat de cristal, pierre, coup d'épieu, braise du brasero, éclair ramifié ; départ du coup du lance-épieu en (−14, −30), à ajuster si besoin) ; les dix-huit PNG sont dans les trois listes d'export. La sentinelle et le javelinier gardent leur famille pour les talents. Il reste à produire les illustrations des autres unités de boutique et les indicateurs visuels listés dans les entrées précédentes.
 
 ## Traité
+
+### 2026-12-28 — Créatures suivantes : sept commandes prêtes, dans l'ordre (traité, livrées jusqu'à `9ffdc9f8`)
+**Demandées par le porteur le 28 décembre 2026, pendant ta pause.** Claude Code en proposait quatre, dans cet ordre ; le porteur a répondu « Ajoute les trois autres ». À prendre **après la Tortue gardienne et le sud-est du Bouquetin** (entrée suivante), branche `feature/unite-bouquetin`.
+
+**Pourquoi** : Gueule-de-Vase, le Revenant et l'Aigle n'ont qu'un dessin. Ils montrent leur face même quand ils s'éloignent. Le Golem, la Braise, le Scorpion et la Taupe ont une vraie face et un vrai dos, mais le jeu les retourne en miroir vers la gauche.
+
+**Enchaîne sans attendre entre les créatures**, elles ne dépendent pas les unes des autres. Pour chacune, **arrête-toi aux images demandées** : le porteur les juge à l'arrêt, à côté de l'illustration. Les autres vues viendront après son accord.
+
+**Règles communes**
+- Dépose dans `design/unites_3d/ID/`, en RGBA, fond transparent, sans ombre au sol, au moins 60 px de marge.
+- **Repère de l'image** dans `references/` : le dessin validé, numéroté, et la toile à remplir avec les mêmes hauteurs. Aucun dos n'y est dessiné. Les numéros donnent un côté et une hauteur, pas un point exact.
+- **Côtés** : de face, la droite du corps est à gauche de l'image ; de dos, elle est à droite. Aucune vue n'est le miroir d'une autre.
+- Même animal, même attitude, mêmes proportions : seul l'angle change. Hauteurs à moins de 5 % du repère, largeurs des membres à moins de 10 %.
+- Teintes et trait du tableau. Compare avant de livrer, côte à côte. Donne tes mesures et signale toute partie inventée.
+- Ni marche, ni carte des pièces, ni vues de construction pour l'instant.
+
+| Ordre | Créature, ID | À livrer | Toile, trait | Repère |
+| --- | --- | --- | --- | --- |
+| 1 | Gueule-de-Vase, `enemy.neutral.drowned` | `peinture_ne.png` | 1200 × 1280, 15 px | `reperes_ne.png` |
+| 2 | Revenant, `enemy.neutral.revenant` | `peinture_se.png`, `peinture_ne.png` | 1150 × 1170, 8 px | `reperes_se_ne.png` |
+| 3 | Aigle des cimes, `enemy.neutral.eagle` | `peinture_se.png`, `peinture_ne.png` | 1300 × 900, 12 px | `reperes_se_ne.png` |
+| 4 | Golem de magma, `enemy.neutral.magma_golem` | `peinture_ne.png` (retouche), `peinture_sw.png` (retouche), `peinture_nw.png` | NE et NW 1520 × 1140, 22 px ; SW 800 × 590, 12 px | `reperes_quatre_vues.png` |
+| 5 | Braise, `enemy.neutral.ember` | `peinture_sw.png`, `peinture_nw.png` | 1400 × 1440, 27 px | `reperes_quatre_vues.png` |
+| 6 | Scorpion des dunes, `enemy.neutral.scorpion` | `peinture_ne.png` (retouche), `peinture_sw.png`, `peinture_nw.png` | 1500 × 1200, 11 px | `reperes_quatre_vues.png` |
+| 7 | Taupe des galeries, `enemy.neutral.mole` | `peinture_ne.png` (retouche), `peinture_sw.png`, `peinture_nw.png` | 1500 × 1080, 12 px | `reperes_quatre_vues.png` |
+
+**1. Gueule-de-Vase.** L'illustration `prototype/assets/enemies/rosters/gueule_de_vase_v001.png` sert de sud-est telle quelle. Peins seulement le nord-est, à la même échelle (1 073 px de haut).
+- **Crête** : trois grandes lames au milieu du crâne et de la nuque, pointes vers l'arrière, donc vers nous. Elles cachent une partie de la tête.
+- **Feuille** : sur l'épaule **droite**, à droite de l'image. Bras droit au premier plan, bras gauche derrière, mains palmées ouvertes.
+- **Dos** : pas de ventre clair. Fourrure gris-vert à taches olive, comme les bras. Au plus le bord de la joue droite, sans la bouche.
+- **Pieds** : palmés, à plat, talons vers nous. Le gauche une soixantaine de pixels plus haut que le droit.
+- **Teintes** : pelage 67/81/72 et 85/100/89, taches 122/125/88, clairs 132/147/120 et 196/210/175, crête 47/67/62 et 91/128/119, feuille 144/148/72, trait 21/12/7.
+
+**2. Revenant.** L'illustration `revenant_v001.png` ne fait que 311 px de haut. **Sud-est** : le même dessin, trois fois plus grand (environ 855 × 933), redessiné net, sans rien changer. **Nord-est** : le même, de dos.
+- **Cape et capuchon** : la cape couvre le dos et passe au premier plan, avec ses déchirures et ses trous. La pointe du capuchon pend vers nous.
+- **Bras droit** : replié, la main pend, à droite de l'image. **Bras gauche** : tendu dans le sens de la marche depuis l'épaule gauche ; ce que le corps cache ne se peint pas.
+- **Jambes** : deux os par tibia, genoux ronds, une bande de tissu à chaque cheville. Garde les jours entre les os.
+- **Teintes** : tissu 106/77/94 et 67/51/62, os 209/196/180, 150/134/115 et 114/102/91, yeux 163/241/150, trait 22/19/21.
+
+**3. Aigle des cimes.** L'illustration `aigle_des_cimes_v001.png` ne fait que 274 px de large. **Sud-est** : le même dessin, quatre fois plus grand (environ 1096 × 500), redessiné net. **Nord-est** : le même, de dos.
+- **Ailes** : au même moment du battement que sur l'illustration. La droite est au premier plan, à droite de l'image ; la gauche dépasse derrière le corps. Même nombre de grandes plumes.
+- **Queue** : en éventail, la partie la plus proche de nous. Tête orange vue de derrière, bec dans le sens du vol, serres repliées, presque cachées.
+- **Teintes** : plumes 136/68/31, 114/59/31, 88/45/23 et 53/23/10, tête et serres 230/152/42 et 177/100/32, trait 44/19/8.
+- **À savoir** : aucune unité volante n'a encore été animée avec la méthode actuelle. Je ferai l'essai sur ces deux vues avant de te demander la suite.
+
+**4. Golem de magma. Deux retouches et une vue à peindre.** De face, la longue fissure de lave est sur le bras droit ; de dos, elle est sur le gauche. Avec le miroir du jeu, elle est du mauvais côté dans deux directions sur quatre.
+- **`peinture_ne.png`** : pars de `design/essais/golem_virages_v0264/source_dos.png`, même échelle, toile agrandie pour la marge. Échange les fissures : la longue, d'un seul tenant du cou au poing, sur le bras droit (à droite de l'image) ; les deux courtes, épaule et avant-bras, sur le gauche.
+- **`peinture_sw.png`** : pars du miroir de `golem_de_magma_v001.png`, même échelle, toile agrandie pour la marge, et échange les fissures de la même façon : la longue sur le bras droit, à gauche de l'image.
+- Sur ces deux retouches, pierres, trait, pose et lumière ne changent pas. Lave 252/135/21, bord 164/84/36.
+- **`peinture_nw.png`**, à la demande du porteur (« Oui, la peindre », 28 décembre) : même échelle que le nord-est. Le contour gris du repère donne la place des membres et la lave, déjà du bon côté : fissures courtes sur le bras gauche, au premier plan ; longue fissure sur le bras droit, derrière.
+- Sur cette vue, peins les facettes du bras gauche, du dos et des jambes au lieu de retourner celles du nord-est. La lumière vient d'en haut, un peu à droite, comme sur le nord-est. Trois doigts visibles à la main gauche, trois orteils au pied proche.
+- Teintes de la pierre : 54/45/52, 68/59/66, 81/73/86 et 99/103/125, trait 23/17/19.
+- Le sud-est est l'illustration, rien à repeindre.
+
+**5 à 7. Règle commune aux trois dernières.** La face et le dos validés restent la référence. À l'ouest, c'est le côté **gauche** du corps qui est près de nous. La lumière garde la même direction dans les quatre vues ; le miroir du jeu la retourne. Une flèche la montre sur chaque repère.
+
+**5. Braise.** Le miroir met ses coques de pierre du mauvais côté. Peins à l'échelle de `design/essais/braise_course_v0264/source_dos.png`, soit l'illustration `braise_v001.png` agrandie 2,02 fois.
+- **Coque du front** : haut de la tête et joue **gauche**, donc au premier plan dans ces deux vues. **Coque du flanc droit** : cachée, au plus son bord.
+- **Flanc gauche** : jamais dessiné. Je propose la lave nue derrière la coque du front, à confirmer par le porteur sur ton dessin.
+- **Flamme** vers l'arrière, trois grandes pointes et une petite. Pied gauche le plus près. Au sud-ouest, les deux yeux restent visibles.
+- **Teintes** : lave 253/79/0, 253/133/0 et 253/207/2, pierre 63/53/63 et 96/92/114, trait 32/16/15.
+
+**6. Scorpion des dunes.** Sud-est : `design/essais/scorpion_v0270/source_scorpion.png`, rien à repeindre. Même échelle partout, environ 1 250 px de large.
+- **Nord-est, retouche** : pars de `design/essais/scorpion_course_v0270/source_dos.png`. La plaque juste derrière la tête a une tache sombre que la face n'a pas : remets-la en ocre. Rien d'autre.
+- **Sud-ouest et nord-ouest** : le contour gris donne la place des membres. Cinq plaques, taches sur la deuxième, la troisième et la tête en partant de la queue. Quatre pattes de chaque côté, deux pinces de même taille, queue dans l'axe.
+- **Teintes** : ocre 252/168/68, 224/131/44 et 187/104/36, ardoise 78/70/80, dessous 71/50/46, trait 10/4/3.
+
+**7. Taupe des galeries.** Sud-est : `design/essais/taupe_v0270/source_taupe.png`, 1 236 px de large, rien à repeindre.
+- **Nord-est, retouche** : pars de `design/essais/taupe_marche_v0270/source_dos.png`, réduite 0,845 fois pour la mettre à l'échelle de la face. La patte avant gauche y a quatre griffes, contre trois de face : retire la plus petite. Ramène le pelage vers celui de la face, moins violet.
+- **Sud-ouest et nord-ouest** : le contour gris donne la place des membres. **Trois griffes à chaque patte.** Peins les mèches du flanc gauche au lieu de retourner celles du droit.
+- **Teintes** : pelage 66/51/69, 82/66/89 et 102/93/124, ventre 111/83/89, peau 195/131/127, griffes 230/208/178 et 185/162/134, trait 28/20/21.
+
+### 2026-12-28 — Bouquetin des crêtes : peindre le sud-est, seul (traité, livré en `835a4732`, accepté par le porteur)
+**La commande tient, à ton retour.** Pendant ton absence, j'ai essayé de tirer les vues d'un modèle 3D fait à partir de l'illustration. Le porteur ne les a pas retenues (« Non, attendre Codex », 28 décembre) : il veut ta peinture. Les planches `references/essai_*.png` peuvent t'aider à comprendre un volume, **pas à copier un dessin**. L'illustration du jeu reste le seul modèle.
+
+**Choisi par le porteur le 28 décembre 2026 (« Oui, le Bouquetin »).** `enemy.neutral.ibex`, branche `feature/unite-bouquetin`. À prendre **après la Tortue gardienne**, sans l'interrompre.
+- **Pourquoi** : le jeu n'a qu'un dessin de cet animal. Il le retourne en miroir vers la gauche, l'incline sur la pente et le montre de face même quand il monte.
+- **Une seule vue pour l'instant** : le porteur la juge à l'arrêt, à côté de l'illustration. Les trois autres vues et les parties cachées viendront après son accord, comme pour l'Ours.
+
+**À livrer** : `design/unites_3d/enemy.neutral.ibex/peinture_se.png`, RGBA, 1536 × 1024, fond transparent, sans ombre au sol.
+- **Repère** : `references/gabarit_se.png`. À gauche, l'illustration à la bonne échelle ; à droite, la même inclinée de 13,3°, avec la place des sabots.
+- **Repars de l'illustration du jeu**, `prototype/assets/enemies/rosters/bouquetin_des_cretes_v001.png`. C'est le même animal : ne change que l'angle du corps et la place des pattes. Redessine le trait et les aplats nets, sans agrandir l'image.
+- **Échelle** : illustration agrandie 1,45 fois. À plat, l'animal ferait 752 px de long pour 802 de haut ; incliné, 848 sur 812. Laisse au moins 60 px de marge. **Les quatre vues auront cette même échelle**, elle tient aussi de dos.
+- **Pattes** : quatre pattes entières, sabots à plat sur la même pente, genoux et jarrets **un peu pliés**, pour garder de la longueur au pas. Une patte proche peut passer devant une patte éloignée. Centre des sabots dans la toile :
+
+| Patte | Sabot | Au plus fin | Remarque |
+| --- | --- | --- | --- |
+| 1, avant proche | 700, 892 | 55 px | 210 px du bas des mèches du coude à la semelle |
+| 2, avant éloignée | 882, 863 | 55 px | teintes d'ombre, comme sur l'illustration |
+| 3, arrière proche | 392, 819 | 64 px | cuisse et croupe d'une seule masse, qui s'affine jusqu'au jarret |
+| 4, arrière éloignée | 574, 790 | 64 px | derrière la croupe |
+
+- **Garde la longueur des pattes de l'illustration** : le corps peut monter ou descendre d'une quinzaine de pixels si un ovale oblige à les étirer.
+- **Sabot** : 84 px de long, fendu, sombre, de la même taille aux quatre pattes, à peine plus petit au fond.
+- **Tête et cornes** : même taille et même regard. Corne proche de 422 px de la pointe au front, annelée ; le jour entre les deux cornes reste ouvert, et la pointe ne touche pas le dos. Barbiche entière, détachée du poitrail.
+- **Trait** : extérieur d'environ 10 px, continu, 28/15/9 en rouge, vert, bleu. Il ne se referme pas dans les mèches.
+- **Teintes de la robe** : clairs 237/196/148 et 223/175/118, brun 163/117/87, ombres 129/88/62, 96/66/52 et 69/47/36, pattes du fond 46/28/19. Pour l'Ours, le pelage avait viré au roux : compare avant de livrer.
+
+**Contrôle avant de livrer** : pose ta peinture à côté de l'illustration, à la même hauteur. Longueur du corps, sabot, patte au plus fin et tête doivent rester à moins de 10 %. Donne tes mesures et signale toute partie inventée.
+
+**Arrête-toi à cette vue.** Ne prépare ni marche ni pose de charge : je les tire de la peinture.
 
 ### 2026-12-27 — Ours sauvage : repeindre la tête des deux vues de dos (traité, livré en `e880b10c`, puis `bb439574`, accepté par le porteur)
 - **Retour du porteur sur la vidéo**, 27 décembre : « la démarche me parait bonne mais j'ai l'impression que l'ours "boude" il tourne la tete complete quand ile st de dos ». La marche est bonne ; **seule la tête est à refaire**, en nord-est et en nord-ouest.

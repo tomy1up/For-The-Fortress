@@ -30,7 +30,7 @@ func run_checks() -> void:
 
 func verify_sheets() -> void:
 	# [identifiant, images, foulée, hauteur, appui, planches]
-	for item in [["enemy.neutral.magma_golem",60,20.0,60.3,Vector2(72,99),["walk","walk_up"]],["enemy.neutral.ember",64,16.0,56.5,Vector2(55,88),["walk","walk_up"]],
+	for item in [["enemy.neutral.magma_golem",48,20.0,65.36,Vector2(128,190),["walk","walk_ne","walk_nw","walk_se","walk_sw"]],["enemy.neutral.ember",64,16.0,56.5,Vector2(55,88),["walk","walk_up"]],
 		["enemy.neutral.scorpion",60,16.0,46.0,Vector2(37,46),["walk","walk_up"]],["enemy.neutral.mole",48,16.338,70.65,Vector2(128,186.8),["walk","walk_ne","walk_nw","walk_se","walk_sw"]],
 		["enemy.neutral.crab",60,15.0,64.6,Vector2(50,58),["walk","walk_ne","walk_nw","walk_se","walk_sw"]]]:
 		var spec: Dictionary = Library.spec_for(item[0])
@@ -39,7 +39,7 @@ func verify_sheets() -> void:
 		check(int(spec.animations.walk.frames) == item[1] and is_equal_approx(float(spec.animations.walk.stride),item[2]) and is_equal_approx(float(spec.display_height),item[3]) and Vector2(float(spec.foot[0]),float(spec.foot[1])) == item[4],"Réglages de la fiche : %s" % item[0])
 		for name in item[5]: check(spec.animations.has(name) and Library.texture_for(item[0],spec.animations[name]) != null,"%s : planche %s" % [item[0],name])
 		check(not item[0] in View.ROUTE_TILTED_WALKERS,"La pente est dessinée, aucune inclinaison du moteur : %s" % item[0])
-		check(Library.is_four_view(spec) == (item[0] in ["enemy.neutral.crab","enemy.neutral.mole"]),"Quatre vues pour le Crabe et la Taupe : %s" % item[0])
+		check(Library.is_four_view(spec) == (item[0] in ["enemy.neutral.crab","enemy.neutral.magma_golem","enemy.neutral.mole"]),"Quatre vues pour le Crabe, le Golem de magma et la Taupe : %s" % item[0])
 	for item in [["effect.magma_golem_burst",32,0.42],["effect.ember_extinction",24,0.30],["effect.scorpion_elimination",20,0.28],["effect.mole_elimination",24,0.32]]:
 		var spec: Dictionary = Library.spec_for(item[0])
 		check(not spec.is_empty() and int(spec.animations.death.frames) == item[1] and is_equal_approx(float(spec.animations.death.duration),item[2]),"Effet %s" % item[0])
