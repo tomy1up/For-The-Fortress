@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coxyi1ifclm74"
-path="res://.godot/imported/walk.png-4d9297e0d119c8de459b1e655c343f79.ctex"
+uid="uid://cuknf7462yy4o"
+path="res://.godot/imported/walk_ne.png-dcef612d9d0df92a817b61e3b0747815.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/enemy.neutral.magma_golem/walk.png"
-dest_files=["res://.godot/imported/walk.png-4d9297e0d119c8de459b1e655c343f79.ctex"]
+source_file="res://assets/animations/enemy.neutral.magma_golem/walk_ne.png"
+dest_files=["res://.godot/imported/walk_ne.png-dcef612d9d0df92a817b61e3b0747815.ctex"]
 
 [params]
 

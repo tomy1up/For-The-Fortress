@@ -60,6 +60,7 @@ static func run_case(card: Dictionary,mission: int,layout_index: int,policy: Str
 	_audit(Talents.valid(ranks) and Talents.spent(ranks) <= budget.points,"Talents valides et accessibles avec les premières victoires antérieures",state)
 	var m = Model.new(true,Model.Maps.for_id(entry.map_id))
 	m.rules_v232 = not (legacy_bonus_pool or historical_talents) # Les rapports historiques (version 0.167) rejouent le tirage de douze bonus
+	m.rules_v356 = not (legacy_bonus_pool or historical_talents) # Même raison : unités de la Fureur d'avant la v0.356 (Traqueur troll).
 	_audit(m.configure_enemy_hp(entry.hp_percent) and m.configure_auxiliary(card.type if alternative else -1),"Règles de mission et choix d’unité configurés",state)
 	if historical_cost > 0 and alternative: m.configure_auxiliary_cost(historical_cost)
 	if historical_talents: m.talent_rules = Model.MetaTalents.Expanded.RULES_HISTORICAL

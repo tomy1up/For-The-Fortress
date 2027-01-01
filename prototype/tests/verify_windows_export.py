@@ -815,7 +815,7 @@ for name,state,faction in cases:
                 expected=[ # v0.302 (maquette de Codex 1980a4b5) : prix de recrutement sans « or », la pile de pièces le dit ; v0.325 (18c47560) : « N max. » devant les silhouettes
                     [['50','60'],['8','6'],['1 s','0,7 s'],['4','3,5']],
                     [['75','90'],['24','38'],['2,5 s','4 s'],['5','6']],
-                    [['50','65'],['16','10'],['2 s','1,25 s'],['3,5','4'],['8','4'],['1 max.','1 max.'],['1','1']],
+                    [['50','65'],['16','7'],['2 s','1,25 s'],['3,5','4'],['8','2,8'],['1 max.','1 max.'],['1','1']],
                     [['75','75'],['24','18'],['2,5 s','2 s'],['3','2,7'],['9,6','6'],['3 max.','4 max.'],['1','1,15']]][camp*2+index]
                 assert [row[1:] for row in snapshot['rows']]==expected,snapshot['rows']
             else: assert not snapshot['comparison'] and snapshot['index']==-1

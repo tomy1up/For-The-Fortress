@@ -45,7 +45,7 @@ static func load_and_verify(path: String) -> Dictionary:
 	return verify(parser.data)
 
 ## Jeu de règles des arbres de talents d'un rapport : valeurs d'origine avant la v0.168, équilibrage de la v0.168
-## pour cette version, talents de l'Alliance alignés sur ceux de la Horde de la v0.169 à la v0.343, arbre du chaman renforcé de la v0.344 à la v0.352, puis valeurs en vigueur (sommets de Fureur et du chaman renforcés depuis la v0.352).
+## pour cette version, talents de l'Alliance alignés sur ceux de la Horde de la v0.169 à la v0.343, arbre du chaman renforcé de la v0.344 à la v0.352, puis valeurs en vigueur (sommets de Fureur et du chaman renforcés depuis la v0.353).
 static func _minor_version(version: String) -> int:
 	var parts: PackedStringArray = version.split(".")
 	return int(parts[1]) if parts.size() >= 2 and parts[0] == "0" and parts[1].is_valid_int() else 1000000
@@ -159,6 +159,10 @@ static func rules_v276_for(version: String) -> bool:
 static func rules_v277_for(version: String) -> bool:
 	return _minor_version(version) >= 277
 
+## Unités de boutique de la Fureur baissées (v0.356) : les rapports plus anciens gardent leurs valeurs.
+static func rules_v356_for(version: String) -> bool:
+	return _minor_version(version) >= 356
+
 ## Bonus rééquilibrés (v0.254) : les rapports plus anciens gardent les anciennes valeurs.
 static func rules_v254_for(version: String) -> bool:
 	return _minor_version(version) >= 254
@@ -195,6 +199,7 @@ static func verify(data: Variant) -> Dictionary:
 	model.rules_v275 = rules_v275_for(data.game_version)
 	model.rules_v276 = rules_v276_for(data.game_version)
 	model.rules_v277 = rules_v277_for(data.game_version)
+	model.rules_v356 = rules_v356_for(data.game_version)
 	model.talent_rules = talent_rules_for(data.game_version) # Chaque rapport garde les valeurs de talents de sa version.
 	if data.has("combat_affix") and not model.configure_combat_affix(data.combat_affix): return _fail("Affixe de combat invalide.")
 	if not model.routes.is_empty():

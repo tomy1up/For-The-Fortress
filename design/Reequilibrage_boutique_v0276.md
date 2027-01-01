@@ -1,6 +1,6 @@
 # Rééquilibrage de la boutique (v0.276)
 
-**Statut.** Décision du porteur du 30 novembre 2026 : « Option 2 » de `Mesure_boutique_v0275.md` (O-031). La décision porte sur le périmètre (Pyromancien et unités trop faibles, dégâts seulement, cible entre −10 et 0). **Les valeurs sont des réglages de prototype à confirmer en jeu.** Sentinelle, Mage de la foudre, Éclaireur et Marchand ont été repris en v0.277 (« Oui, seconde passe ») : `Reequilibrage_boutique_v0277.md`.
+**Statut.** Décision du porteur du 30 novembre 2026 : « Option 2 » de `Mesure_boutique_v0275.md` (O-031). La décision porte sur le périmètre (Pyromancien et unités trop faibles, dégâts seulement, cible entre −10 et 0). **Les valeurs sont des réglages de prototype à confirmer en jeu.** Sentinelle, Mage de la foudre, Éclaireur et Marchand ont été repris en v0.277 (« Oui, seconde passe ») : `Reequilibrage_boutique_v0277.md`. L'Ancien des tribus et le Pillard gobelin sont baissés en v0.356, avec neuf autres unités de la Fureur : `Boutique_Fureur_apres_v0353.md`.
 
 ## Ce qui change
 
