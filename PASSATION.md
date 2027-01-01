@@ -2,6 +2,12 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
+## En cours — Claude Code (Dev4), missions uniques, 2 janvier 2027
+
+Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniques` (base v0.356). Demande du porteur : aucune mission ne ressemble à une autre, difficulté liée à l'équilibrage, aux emplacements, au nombre d'attaquants, à la forme du terrain et à la progression. Cadre et dix cartes d'essai : `design/Missions_uniques.md`. **Étude seulement** : rien n'est branché ni simulé, règles chiffrées à confirmer par le porteur.
+- **Suite, après son accord** : chapitre 2 jouable, puis chapitre 4.
+- **Autres sessions** : ne pas lancer de nouveau réglage de PV par mission avant la validation du cadre.
+
 ## État au 1er janvier 2027 — Claude Code (v0.356 publiée)
 
 **v0.356 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/boutique-fureur`) : **onze unités de boutique de la Fureur de guerre baissées** (décision du porteur, 1er janvier 2027 : « Oui, applique »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.98, MAJ-219. Fiche `design/Boutique_Fureur_apres_v0353.md`, notes `design/essais/v0356_release_notes.md`.
