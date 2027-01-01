@@ -17,7 +17,7 @@ const data = M.map((m) => {
       ? JSON.parse(fs.readFileSync('plateaux/' + n + '.json', 'utf8')).gates
       : grid(m).starts.map((v, k) => {
           let [x, y] = xy([0, v]),
-            d = index === 22 ? [52, 78][k] : 0
+            d = index === 22 ? [52, 78][k] : (require("./galeries.json")[index]?.[k] ?? 0)
           return { x: x - d, y: y - d / 2, d }
         })
   // Profiles sampled from native captures, starting 70 px above the
@@ -29,7 +29,7 @@ const data = M.map((m) => {
   if (profiles?.length !== gates.length) throw Error('Contours '+n)
   gates.forEach((g,j)=>{
     if(n<=40) g.ceiling=(n<=20?[70,78,74,60,78,80,74,77,80,40]:
-      [g.x<500?77:58,72,65,58,68,39,80,57,38,64])[(n-1)%10]
+      [g.x<500?77:58,72,65,58,68,78,80,57,72,64])[(n-1)%10]
     const anchor = ref.gates[j]
     const scale = width/ref.width
     g.front = profiles[j].map((x,i)=>[
@@ -66,15 +66,6 @@ async function build() {
         g.farEdge=g.opening.slice(0,wall).map(row=>row[1])
         for(let i=wall-1;i>=0;i--){
           g.opening[i][1]=Math.max(g.opening[i][1], Math.min(g.x+42,right+2*(wall-i)))
-        }
-      }
-      if(n===29 || n===39){
-        // The first lantern hangs lower. The other two end above the
-        // far-side flare of the floor, which is lit even inside the tunnel.
-        if(j===0) g.drop=7
-        else {
-          const edge=j===1 ? [22,21,20,19,18,17,16,15,14,13] : [25,24,23,22,21,20,19,18,17,16,15]
-          edge.forEach((offset,i)=>g.opening[i][1]=g.x+offset)
         }
       }
     }

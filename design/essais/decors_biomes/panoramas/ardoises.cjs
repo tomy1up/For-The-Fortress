@@ -16,15 +16,14 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
       23: [1, 16, -15],
       24: [1, 60, -27],
       25: [0.84, 93, 0],
-      26: [0.7, 168, 45],
+      26: [745/1280, 180, 33],
       27: [1, 0, -94],
       28: [1, 21, -33],
-      29: [0.66, 203, 49],
+      29: [888/1280, 157, 22],
       30: [1, 19, -13],
       40: [1, 27, -1],
     }[n]
-    let width = Math.round(1280 * scale),
-      layer = await S(file).resize(width).removeAlpha().raw().toBuffer()
+    const width = Math.round(1280 * scale)
     if (n != 26 && n != 29) {
       let base = Buffer.from(out)
       if (n == 24) {
@@ -67,68 +66,25 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
                   base[(Math.min(799, y - Y) * 1280 + Math.abs(x - X)) * 3 + j],
             )
         }
-    } else
-      for (let y = Math.max(0, Y); y < 490; y++)
-        for (let x = X; x < Math.min(1280, width + X); x++) {
-          let f = Math.max(
-            0,
-            Math.min(
-              1,
-              (x - X) / 60,
-              (width + X - x) / 80,
-              (490 - y) / 95,
-              (y - Y) / 24,
-              x < 270 || x > 850 ? (365 - y) / 65 : 1,
-            ),
-          )
-          if (n == 26 || n == 29)
-            f = Math.max(
-              0,
-              Math.min(
-                1,
-                (x - X) / 63,
-                (width + X - x) / 75,
-                (420 - y) / 55,
-                (y - Y) / 24,
-              ),
-            )
-          let l = x / 2,
-            t = y / 2
-          let top =
-            n == 29
-              ? Math.max(63, 92 - (l - 135) * 0.24)
-              : 113 - (l - 130) * 0.28
-          let bot = n == 29 ? 212 - (l - 130) * 0.27 : 220 - (l - 130) * 0.28
-          f = Math.min(
-            1,
-            Math.max(0, (l - 108) / 18),
-            Math.max(0, (406 - l) / 20),
-            Math.max(0, (t - top) / 6),
-            Math.max(0, (bot - t) / 10),
-          )
-          // Resolve the spare pool of lantern light and camp edge with the slate floor layer.
-          if (x < 446 && y > 314) {
-            let a =
-              smooth((x - 265) / 23) *
-              smooth((446 - x) / 30) *
-              smooth((y - 314) / 16) *
-              smooth((420 - y) / 20)
-            for (let j = 0; j < 3; j++) {
-              let i = 3 * (y * 1280 + x) + j
-              out[i] = Math.round(out[i] * (1 - a) + out[i + 3 * 170] * a)
-            }
-          }
-          f *= smooth(
-            (n == 26 ? 342 - y : 332 - y) / 19 + Math.max(0, (x - 318) / 25),
-          )
-          f = f * f * (3 - 2 * f)
-          for (let j = 0; j < 3; j++) {
-            let p = 3 * (y * 1280 + x) + j
-            out[p] = Math.round(
-              out[p] * (1 - f) + layer[3 * ((y - Y) * width + x - X) + j] * f,
-            )
-          }
+    } else {
+      // One uniform camera for all three openings. Join on bare slate only.
+      const ridge = await S(__dirname+'/scenes/ardoises'+n+'.webp')
+        .resize(width).removeAlpha().raw().toBuffer()
+      const base=Buffer.from(out)
+      const lift=n===29?43:75
+      for(let y=0;y<800;y++) for(let x=0;x<1280;x++){
+        const end=(n===26?332:358)-Math.max(0,x-400)*0.14
+        const start=n===29?80+Math.max(0,600-x)*0.18:Math.max(35,90-(x-250)*0.19)
+        const a=smooth((end-y)/20)*smooth((y-start)/10)*
+          smooth((x-(n===26?262:235))/32)*smooth((820-x)/55)
+        const shift=Math.round(lift*smooth((800-y)/180))
+        for(let j=0;j<3;j++){
+          const p=3*(y*1280+x)+j
+          const bg=base[p+3*1280*shift]
+          out[p]=a ? Math.round(bg*(1-a)+ridge[3*((y-Y)*width+x-X)+j]*a) : bg
         }
+      }
+    }
     for (let y = 0; y < 800; y++)
       for (let x = 0; x < 1280; x++) {
         let light =
@@ -149,7 +105,7 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
       30: [0, 12],
       40: [0, 10],
     }[n]
-    depths ??= [0, 0, 0]
+    depths = require("./galeries.json")[n] ?? depths ?? [0, 0, 0]
     let a = new Map(),
       edges = '',
       bricks = '',
@@ -169,7 +125,7 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
     m.path
       .filter((p) => p && p[0] === 0)
       .forEach(([u, v], i) => {
-        if (depths[i]) a.set('-1,' + v, [-1, v])
+        for(let k=1;k<=Math.ceil(depths[i]/27);k++) a.set(-k+','+v, [-k,v])
       })
     for (let [u, v] of a.values()) {
       let [x, y] = xy(u, v),
@@ -267,11 +223,11 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
     let gates = m.path.filter((p) => p && p[0] === 0)
     for (let [i, p] of gates.entries()) {
       let [ex, ey] = xy(...p)
-      for (let y = Math.floor(ey) - 50; y < ey + 50; y++)
-        for (let x = ex - 70; x < ex + 82; x++) {
+      for (let y = Math.floor(ey) - 88; y < ey + 50; y++)
+        for (let x = ex - 130; x < ex + 82; x++) {
           let u = (x - ex) * 0.5 + (y - ey),
             v = (x - ex) * 0.5 - (y - ey)
-          if (Math.abs(v) > 26 || u > 55 || u < -60) continue
+          if (Math.abs(v) > 26 || u > 55 || u < -110) continue
           let a = (x + 1280 * y) * c,
             b = (x + 1280 * y) * 3
           let distance = u + depths[i],
