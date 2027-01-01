@@ -30,7 +30,7 @@ Décision du porteur, 5 décembre 2026. Afficher tous les nombres de points de v
 
 Décision du porteur, 1er décembre 2026. Sur tout le plateau, les éléments qui occupent l’espace du monde respectent la perspective isométrique. Dessiner d’abord les éléments les plus éloignés, en utilisant la coordonnée verticale de l’appui projeté au sol. Appliquer le même ordre aux unités, à la forteresse, aux pièces de décor et aux effets ancrés au sol. Le point d’appui au sol fixe la profondeur pendant les sauts, les vols et les animations. Une unité au premier plan masque la partie qu’elle recouvre d’un élément plus éloigné.
 
-Les calques à plat sur le sol et les éléments de l’interface écran gardent leur couche propre. Les éléments qui suivent une unité, comme les effets attachés à son corps, suivent sa profondeur. Vérifier tout nouveau visuel du plateau à taille de jeu avec un recouvrement, dans les deux sens de profondeur. [Contrôle et points d’intégration](design/Visuels_Profondeur_Plateau.md).
+Les calques à plat sur le sol et les éléments de l’interface écran gardent leur couche propre. Les éléments qui suivent une unité, comme les effets attachés à son corps, suivent sa profondeur. Vérifier tout nouveau visuel du plateau à taille de jeu avec un recouvrement, dans les deux sens de profondeur. [Contrôle et points d’intégration](design/Visuels_Profondeur_Plateau.md). Pour chaque carte et chaque entrée, appliquer la [revue visuelle obligatoire](design/Format_decor.md#revue-visuelle-obligatoire-de-chaque-carte) avec le Colosse et le Golem, y compris le contrôle au pixel près des éléments qui occultent les unités pendant leur apparition.
 
 ## Outils et commandes
 
