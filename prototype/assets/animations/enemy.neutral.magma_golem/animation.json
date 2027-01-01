@@ -1,29 +1,66 @@
 {
   "version": 1,
   "id": "enemy.neutral.magma_golem",
+  "display_height": 65.36,
   "foot": [
-    72,
-    99
+    128.0,
+    190.0
   ],
-  "display_height": 60.3,
   "facing": "right",
+  "directions": "four",
+  "body": [
+    17,
+    51,
+    222,
+    154
+  ],
   "animations": {
     "walk": {
-      "file": "walk.png",
-      "frames": 60,
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
-        136,
-        111
+        256,
+        256
       ],
       "mode": "distance",
       "stride": 20.0
     },
-    "walk_up": {
-      "file": "walk_up.png",
-      "frames": 60,
+    "walk_se": {
+      "file": "walk_se.png",
+      "frames": 48,
       "frame_size": [
-        136,
-        111
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 20.0
+    },
+    "walk_sw": {
+      "file": "walk_sw.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 20.0
+    },
+    "walk_ne": {
+      "file": "walk_ne.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
+      ],
+      "mode": "distance",
+      "stride": 20.0
+    },
+    "walk_nw": {
+      "file": "walk_nw.png",
+      "frames": 48,
+      "frame_size": [
+        256,
+        256
       ],
       "mode": "distance",
       "stride": 20.0
