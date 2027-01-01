@@ -90,3 +90,11 @@ Ses décors plein écran sont dessinés autour des chemins actuels. Ceux des mis
 - `valley_view.gd` : `fortress_center` décale la forteresse vers la droite et le bas ; l'adapter au côté d'arrivée.
 - `campaign_data.gd` et `campaign_catalogue.gd` : une liste de vagues par mission.
 - Nouveau test d'unicité sur les 200 missions.
+
+## Mesurer la difficulté (repères de Dev3, 2 janvier 2027)
+
+- Horde : `design/essais/equilibre_bonus/faciles_horde/marges.gd`, lancé par `lancer.py`, avec `RULES_CURRENT` pour les talents. Alliance : `prototype/tools/faction_study.gd` ; il manque un script équivalent sur 30 tirages.
+- Meilleure armée : moyenne des 30 tirages pour chacune des neuf armées, puis la plus haute. Ne pas prendre le maximum à chaque tirage.
+- Coût estimé : 270 parties par mission et par faction, environ 25 s sur 12 processus.
+- L'ordre d'achat des emplacements (3, 4, puis 2) est fixé dans le script : à définir pour chaque nouvelle carte.
+- Les onze unités de boutique baissées en v0.356 sont réglées sur les missions actuelles : à remesurer une fois les cartes et les vagues changées.
