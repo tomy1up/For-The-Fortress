@@ -2,12 +2,19 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
+## État au 2 janvier 2027 — Claude Code (boutique expliquée, non publiée)
+
+**Branche `feature/boutique-expliquee`**, copie `C:\Projet\For the Fortress! - Capitaine orc`, partie de la v0.356 : les cartes et la comparaison de la boutique montrent, par la ligne « Défenseurs du même arbre », que la recrue s'ajoute aux deux exemplaires permis de l'unité de base (décision du porteur, 2 janvier 2027 : « Oui, intègre »). Fiche `design/Boutique_meme_arbre.md`. Ni version, ni GDD, ni paquet : à faire si le porteur demande de la publier, avec un numéro libre à annoncer aux autres sessions (la v0.357, Taupe, est en ligne et n’est pas encore intégrée ici).
+- **Contenu** : `ShopComparison._same_tree` et `copy_frame`, `ShopScreen._build_identity`, `ValleyModel.MAX_COPIES` (2, règle inchangée). La comparaison entre deux recrues ne change pas.
+- **Contrôles** : régression 219 suites sur 219, 2 280 315 contrôles, 22 tests Python ; défauts volontaires 14 sur 14 (`C:/Projet/.tools/copieprof/mutation_meme_arbre.py`) ; captures : 281 comparées, aucun écart, les deux vues de la boutique renouvelées avant.
+- **Regardé** : boutique et comparaison dans les deux factions, recrue à acheter, débloquée, choisie et améliorée ; comparaison entre deux recrues.
+
 ## État au 1er janvier 2027 — Claude Code (v0.356 publiée)
 
 **v0.356 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/boutique-fureur`) : **onze unités de boutique de la Fureur de guerre baissées** (décision du porteur, 1er janvier 2027 : « Oui, applique »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.98, MAJ-219. Fiche `design/Boutique_Fureur_apres_v0353.md`, notes `design/essais/v0356_release_notes.md`.
 - **Contenu** : dégâts de dix unités et marque du Totem (+55 % → +20 %), spécialisations en proportion ; `Shop.VALUES_V355`, `rules_v356` et son seuil pour les anciens rapports ; deux textes de carte ; test `test_shop_values_v356.gd`.
 - **Contrôles** : régression 219 suites sur 219, 2 277 349 contrôles, 22 tests Python ; défauts volontaires 22 sur 22 (`C:/Projet/.tools/copieprof/mutation356.py`) ; 520 parties de l'étude redonnées à l'identique ; captures : 281 comparées, aucun écart, 27 renouvelées avant ; paquet 1 050 cas sur 1 050, aucun relancé, 1 300 sources, ZIP `338c6883…` (`dist/v0356-validation/`, `dist/v0356-verification/`) ; face au paquet de la v0.355, 7 captures sur 1 049 changent, toutes expliquées.
-- **Au choix du porteur** : expliquer dans la boutique l'intérêt d'une troisième unité de la même famille, car « Comparer les chiffres » montre ces unités plus faibles que le Lanceur de haches ; Traqueur faible au début et fort à la fin ; Totem trop faible à six défenseurs ; unités de boutique de la Démolition et du chaman, non mesurées.
+- **Au choix du porteur** : Traqueur faible au début et fort à la fin ; Totem trop faible à six défenseurs ; unités de boutique de la Démolition et du chaman, non mesurées.
 
 ## État au 1er janvier 2027 — Claude Code (v0.355 publiée)
 
