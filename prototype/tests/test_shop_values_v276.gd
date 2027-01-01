@@ -53,7 +53,7 @@ func verify_tables() -> void:
 		var old: Dictionary = EXPECTED[type][0];var new: Dictionary = EXPECTED[type][1]
 		var card: Dictionary = Shop.for_type(type)
 		check(not card.is_empty() and Shop.VALUES_V275.has(type),"Type %d : unité de boutique avec ses anciennes valeurs" % type)
-		var legacy: Dictionary = Shop.VALUES_V275[type];var later: Dictionary = Shop.VALUES_V276.get(type,{}) # unités reprises en v0.277
+		var legacy: Dictionary = Shop.VALUES_V275[type];var later: Dictionary = Shop.values_before(type,277) # unités reprises en v0.277 ou en v0.356
 		var roster: Dictionary = Model.ROSTER[type] if later.is_empty() else later.stats;var stats: Dictionary = card.stats if later.is_empty() else later.stats
 		check(legacy.stats.size() == old.size() and legacy.branches.size() == 2,"%s : anciennes valeurs complètes" % card.name)
 		for field in FIELDS:
@@ -90,7 +90,7 @@ func verify_others() -> void:
 	for type in range(Model.ROSTER.size()):
 		if EXPECTED.has(type): continue
 		for level in range(1,5):
-			for branch in ([0,1] if level == 4 else [-1]): check(Model.stats_for(type,level,branch) == Model.stats_for(type,level,branch,276),"%s inchangé au niveau %d" % [Model.ROSTER[type].name,level])
+			for branch in ([0,1] if level == 4 else [-1]): check(Model.stats_for(type,level,branch,277) == Model.stats_for(type,level,branch,276),"%s inchangé au niveau %d" % [Model.ROSTER[type].name,level])
 
 func verify_versions() -> void:
 	check(not Replay.rules_v276_for("0.275") and Replay.rules_v276_for("0.276") and Replay.rules_v276_for("0.300") and not Replay.rules_v276_for("0.99.1") and not Replay.rules_v276_for("0.197"),"Nouveaux dégâts à partir de la v0.276 seulement")

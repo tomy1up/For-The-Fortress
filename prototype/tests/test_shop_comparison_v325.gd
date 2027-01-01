@@ -339,7 +339,7 @@ func verify_effects(shop: ShopScreen, card: Dictionary, expected: Dictionary) ->
 		for column in range(2):
 			var path: Node = shop.comparison.layer.find_child("Travel%d" % column,true,false)
 			check(path != null and rel(shop,path) == Vector2(14+457+300*column,effect_top) and path.size == Vector2(118,35) and is_equal_approx(path.ratio,[1.0,Model.SLOW_FACTOR][column]) and path.mouse_filter == Control.MOUSE_FILTER_PASS and path.tooltip_text.begins_with("Distance parcourue en 3 s"),"%s : trajet %d" % [tag,column])
-	for effect in [["mark_seconds","mark","30283e","marque_24",["Cible marquée","Exemple · tir direct d’un allié","Sans marque","+55 % pendant 4 s"],"edb7ff"],
+	for effect in [["mark_seconds","mark","30283e","marque_24",["Cible marquée","Exemple · tir direct d’un allié","Sans marque","+55 % pendant 4 s" if card.faction == 0 else "+20 % pendant 4 s"],"edb7ff"],
 			["loot_seconds","loot","393322","butin_24",["Or de combat · exemple","Cible éliminée dans les 4 s","Gain normal","Pillage  +120 %"],"ffce65"],
 			["aura_radius","aura","1b4037","soutien_24",["Aura · rayon de 4,2 cases","Exemple · tir direct d’un allié","Hors de l’aura","Dans l’aura  +40 %"],"8ff2c5"]]:
 		if not alt.has(effect[0]): continue
@@ -353,7 +353,7 @@ func verify_effects(shop: ShopScreen, card: Dictionary, expected: Dictionary) ->
 	if alt.has("wounded_bonus"):
 		note("wound")
 		var hit: float = snappedf(alt.damage*(1.0+alt.wounded_bonus),0.01)
-		check(num(hit) == ("12,35" if card.type == 23 else "11,47"),"%s : %s sur cible blessée (fiche de Codex)" % [tag,num(hit)])
+		check(num(hit) == ("12,35" if card.type == 23 else "7,4"),"%s : %s sur cible blessée (fiche de Codex ; Lanceur double baissé en v0.356)" % [tag,num(hit)])
 		check(shop.comparison_rows[1][0].text == "Dégâts · cible intacte","%s : ligne des dégâts sur cible intacte" % tag)
 		check(panel_at(shop,Vector2(14,234),Vector2(912,36),"402e29") and label_at(shop,"Dégâts · cible blessée",Vector2(48,240),16,"ffe4db"),"%s : bandeau de la cible blessée" % tag)
 		check(label_at(shop,num(base.damage),Vector2(324,240),16) and label_at(shop,num(hit),Vector2(624,240),16) and label_at(shop,"(+%d %%)" % roundi(alt.wounded_bonus*100),Vector2(530,240),15,"ffcc75"),"%s : valeurs sur cible blessée" % tag)
@@ -393,7 +393,7 @@ func verify_effects(shop: ShopScreen, card: Dictionary, expected: Dictionary) ->
 	if alt.has("entrance_mult"):
 		note("path")
 		var multipliers: Array[float] = ShopComparison.path_multipliers(alt)
-		var values: Array = ["39,6","22","8,8"] if alt.entrance_mult > 1.0 else ["14,4","36","64,8"]
+		var values: Array = ["39,6","22","8,8"] if alt.entrance_mult > 1.0 else ["14,4","36","64,8"] if card.faction == 0 else ["10","25","45"] # Baliste de guerre baissée en v0.356
 		check(not shop.comparison_rows[1][0].visible and not shop.comparison_icons[1].visible,"%s : ligne des dégâts remplacée" % tag)
 		for stage in range(3):
 			var top: float = 192+42*stage

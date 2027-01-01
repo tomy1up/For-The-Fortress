@@ -85,7 +85,7 @@ Armées avec une unité de boutique, 9 missions, 12 tirages, Normal :
 | avec Brûleur de cendres | 23 % | 32 % |
 | avec Chaman des marais | 12 % | 27 % |
 
-**À décider par le porteur** : les unités de boutique de la Fureur dépassaient déjà la cible en v0.349 et montent encore. Rien n'est réglé ici.
+Les unités de boutique de la Fureur dépassaient déjà la cible en v0.349 et montent encore. Rien n'est réglé ici ; onze d'entre elles sont baissées en v0.356 (`Boutique_Fureur_apres_v0353.md`).
 
 ## Puissance face à l'Alliance
 
