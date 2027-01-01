@@ -1,0 +1,13 @@
+{
+ "horde.tracker": {"damage": 7.0, "secondary_damage": 2.8},
+ "horde.spearman": {"damage": 8.2},
+ "horde.chainaxe": {"damage": 9.3, "secondary_damage": 5.8},
+ "horde.doublethrower": {"damage": 4.0},
+ "horde.blowgun": {"damage": 5.0},
+ "horde.shardthrower": {"damage": 2.7},
+ "horde.elder": {"damage": 9.4},
+ "horde.pillager": {"damage": 6.3},
+ "horde.warballista": {"damage": 25.0},
+ "horde.warveteran": {"damage": 8.1},
+ "horde.wartotem": {"mark_bonus": 0.2}
+}
