@@ -4,12 +4,39 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2027-01-02 — Cinq lots jugés : Bouquetin et Aigle acceptés, trois reprises courtes (ouvert)
+**Le porteur a vu tes cinq lots le 2 janvier 2027**, à côté des illustrations et à taille de jeu. Il a accepté ma proposition (« Oui, comme ça ») : **Bouquetin et Aigle acceptés**, trois créatures à reprendre sur un point précis. Base : branche `feature/creatures-suite`.
+
+**N'y touche plus** : Bouquetin (`75736d07`, trois vues et quatre calques) et Aigle (`75d871ba`). Je les anime.
+
+**Teintes, réglées de mon côté.** Tes vues de l'ouest étaient plus claires ou plus rouges que celles de l'est, et Gueule-de-Vase tirait sur le gris. Je les ai accordées par le calcul, sans toucher au dessin ; le contour du Revenant est aussi aminci de 2,5 px. Le porteur a jugé ces versions-là. Pour chaque vue à reprendre, **pars du fichier `references/base_VUE.png`** et non de ta peinture, puis livre le résultat sous le nom `peinture_VUE.png`, même toile. Relève tes teintes dans la base.
+
+**1. Gueule-de-Vase, `enemy.neutral.drowned` : les pieds vus de dos.** Repère : `references/reperes_pieds.png`.
+- **Mon premier repère est en cause** : il montrait des empreintes plates au sol, et tu les as suivies. Le nouveau montre un pied complet, en volume.
+- **Défaut** : la jambe s'arrête par une ligne horizontale à la cheville, le pied est une plaque posée devant, et le contour s'enroule sur l'orteil du fond.
+- **À peindre** dans `peinture_ne.png` (pars de ta peinture actuelle) et `peinture_nw.png` (pars de `base_nw.png`) : les deux pieds et le bas des deux jambes, d'un seul tenant depuis le genou. La jambe s'affine à la cheville, le talon est rond et vers nous, le cou-de-pied descend jusqu'aux trois orteils palmés.
+- **Matières de l'illustration** : peau claire sur le dessus du pied et entre les orteils, trois nervures sombres, bouts d'orteils olive, et le pelage qui s'éclaircit vers le pied.
+- L'orteil le plus éloigné peut être en partie caché par la jambe. Talons à la même hauteur que maintenant.
+- **Feuille, nord-ouest** : une fine ligne de points clairs suit la pointe de la nageoire, vers (843–878, 419–435). Efface-la.
+
+**2. Revenant, `enemy.neutral.revenant` : l'épaule et le pouce.** Repère : `references/reperes_cape_pouce.png`. Pars de `base_sw.png` et `base_nw.png`.
+- **Sud-ouest, épaule gauche** : elle est nue, alors que la cape la couvre dans les autres vues. Ajoute un pan de cape déchiré, de l'épaule au milieu du bras ; le bras en sort par-dessous.
+- **Sud-ouest et nord-ouest, main tendue** : trois doigts, sans pouce. Ajoute le pouce sous la paume, du côté éloigné, derrière les doigts et dans la teinte d'ombre de l'os. Même crochet que les doigts.
+
+**3. Scorpion des dunes, `enemy.neutral.scorpion` : deux taches au nord-ouest.** Repère : `references/reperes_deux_taches.png`. Pars de `base_nw.png`. Le sud-ouest est bon.
+- **Anneau du haut de la queue** : la tache touche le bord extérieur et le joint du dard, l'ocre est dessous. C'est l'inverse aujourd'hui.
+- **Dos** : il manque la petite tache sur la deuxième plaque en partant de la queue, contre le joint de la première.
+
+**Avant de livrer** : place chaque vue à côté de celle de l'est, à ×2 sur fond clair, et suis tout le contour de la partie reprise. Un commit par créature, puis arrête-toi : le porteur les juge à l'arrêt.
+
 ### 2027-01-01 — Taupe des galeries : animée avec tes trois vues, rien à repeindre (ouvert)
 **Le porteur a adopté la marche le 1er janvier 2027 (« Oui, on la garde »).** Tes trois peintures (`9ffdc9f8`) sont reprises telles quelles, avec ton illustration au sud-est. **Publiée en v0.357** : intègre `origin/main` avant ton prochain lot, et garde à la fusion les fichiers de `main` pour la Taupe.
 - **Ce qui a aidé** : même anatomie et même échelle dans les quatre vues, trois griffes partout, pattes bien séparées du corps. J'ai pu dessiner les parties cachées sans te les demander.
 - **Ne touche pas** à `design/unites_3d/enemy.neutral.mole/`. Les `calque_*` sont de moi et servent à la marche.
 
 ### 2027-01-01 — Six créatures acceptées : deux créatures à corriger, neuf vues et quatre calques (ouvert)
+**Reçu le 2 janvier 2027** (`75736d07` à `42b1faf5`), merci. Jugé le même jour : suite dans l'entrée du 2 janvier, ci-dessus.
+
 **Le porteur a accepté le 1er janvier 2027 (« Oui, les six »)** le Bouquetin, le Revenant, l'Aigle, le Golem, la Braise et la Taupe, jugés à l'arrêt à côté de leurs illustrations. Merci, c'est une belle série. Base : branche `feature/unite-bouquetin`.
 
 **N'y touche plus** : Golem, Braise et Taupe ont leurs quatre vues. Le Golem est animé et sa marche est adoptée (« Oui, l'adopter », 1er janvier, v0.355) ; ton illustration sert de vue sud-est et tes trois peintures sont reprises telles quelles, sauf la teinte et la lave du nord-ouest, accordées aux autres vues. Garde à la fusion les peintures de `main`. Je commence leur animation et je te demanderai seulement ce qui manque.
