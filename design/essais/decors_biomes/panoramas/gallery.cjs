@@ -53,6 +53,32 @@ const names = [
   'La Nécropole',
 ]
 async function build() {
+  const aperture = require('./ouverture.cjs')
+  for (const {n} of M) {
+    const pixels = await S('plateaux/'+n+'.webp').removeAlpha().raw().toBuffer()
+    for (const [j,g] of data[n-1][1].entries()) {
+      g.opening = aperture(pixels,g)
+      // In these recessed doorways the far wall ends above the road.
+      // Let the forward fist clear it before the shoulder crosses the sill.
+      if(([25,35].includes(n) && j===1) || [104,107,110,120].includes(n)){
+        const wall=n<100 ? 14 : 45
+        const right=g.opening[wall][1]
+        g.farEdge=g.opening.slice(0,wall).map(row=>row[1])
+        for(let i=wall-1;i>=0;i--){
+          g.opening[i][1]=Math.max(g.opening[i][1], Math.min(g.x+42,right+2*(wall-i)))
+        }
+      }
+      if(n===29 || n===39){
+        // The first lantern hangs lower. The other two end above the
+        // far-side flare of the floor, which is lit even inside the tunnel.
+        if(j===0) g.drop=7
+        else {
+          const edge=j===1 ? [22,21,20,19,18,17,16,15,14,13] : [25,24,23,22,21,20,19,18,17,16,15]
+          edge.forEach((offset,i)=>g.opening[i][1]=g.x+offset)
+        }
+      }
+    }
+  }
   fs.writeFileSync('occultation.json', JSON.stringify(data.map(([,g])=>g)))
   let tiles = []
   fs.mkdirSync('mini', { recursive: true })

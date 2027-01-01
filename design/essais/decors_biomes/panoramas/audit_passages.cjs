@@ -6,6 +6,23 @@ const assert=require('node:assert/strict')
  const report=[],profiles=JSON.parse(fs.readFileSync('occultation.json'))
  for(const {n} of M.slice((+process.argv[2]||1)-1,+process.argv[3]||200)){
   const gates=profiles[n-1]
+  const paint=await S('plateaux/'+n+'.webp').removeAlpha().raw().toBuffer()
+  // Independent of the stored profiles: protect the lit edges above the
+  // floor, including the lower parts of the three hanging mine lanterns.
+  for(const [j,g] of gates.entries()){
+   for(let h=30;h<=90;h++){
+    const span=g.opening[h-16]
+    if(!span) continue
+    // Only the far wall behind the forward arm is excluded here.
+    const end=g.farEdge?.[h-16] ?? span[1]
+    for(let x=span[0];x<end;x++){
+     const p=3*((Math.floor(g.y)-h)*1280+x)
+     if(n===110 && j===2 && h<=35 && x>=373 && x<384 && paint[p+1]<35)continue
+     assert(Math.max(paint[p],paint[p+1],paint[p+2])<=75,
+       'Bord éclairé dans le passage '+n+' voie '+(j+1)+' en '+x+','+(Math.floor(g.y)-h))
+    }
+   }
+  }
   // Detect stale Godot captures that still anchor labels on the first tile.
   if(gates.length>1){
    const frame=await S('passages/'+n+'.webp').removeAlpha().raw().toBuffer()
@@ -39,6 +56,33 @@ const assert=require('node:assert/strict')
        const p=i+channel
        assert(Math.abs(data[p]-data[p+base])<=5,
         file+' écorce recouverte à la pose '+f+' en '+x+','+y)
+      }
+     }
+    }
+    if((n===29||n===39) && dx<=0){
+     for(let y=22;y<=(j===0?81:68);y++)for(let x=69;x<108;x++){
+      const i=3*(y*info.width+x)
+      if(data[i]>130)for(let k=0;k<3;k++)assert.equal(data[i+k+base],data[i+k],
+        file+' lanterne recouverte à la pose '+f)
+     }
+    }
+    // Until the threshold, no changed pixel above the floor may lie outside
+    // the hollow. Exclude neighbouring lanes only where they can actually draw.
+    if(dx<=0){
+     for(let y=6;y<=76;y++){
+      const span=g.opening[76-y]
+      for(let x=2;x<112;x++){
+       const wx=Math.floor(g.x)+x-68, wy=Math.floor(g.y)+y-92
+       if(span && wx>=span[0] && wx<span[1])continue
+       const i=3*(y*info.width+x)
+       if(data[i]===data[i+base] && data[i+1]===data[i+base+1] && data[i+2]===data[i+base+2])continue
+       if(gates.some(other=>{
+        if(other===g || Math.abs(wx-other.x-dx)>44 || wy>other.y+dx*.5+9)return false
+        const h=Math.floor(other.y)-wy-16
+        const lane=other.opening[h]
+        return h<0 || (lane && wx>=lane[0] && wx<lane[1])
+       }))continue
+       throw Error(file+' débordement à la pose '+f+' en '+wx+','+wy)
       }
      }
     }

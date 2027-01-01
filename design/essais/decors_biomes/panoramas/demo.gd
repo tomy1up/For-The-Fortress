@@ -37,28 +37,52 @@ func _test_passage(g: Dictionary):
 	color.a=clampf((step_x+26)/22.0,0,1)
 	var source=Vector2(128*(frame%12),128*floor(frame/12.0))
 	var pos=foot-Vector2(64,100)
-	var exit=smoothstep(-1.0,21.0,float(dx))
+	# The whole hollow occludes the unit until its feet cross the sill.
+	var low=g.opening.size()<42
 	if g.ceiling < 51:
-		# Low beams hide the head until it clears the opening.
-		exit=smoothstep(-6.0,12.0,float(dx))
 		color.a*=smoothstep(-11.0,5.0,float(dx))
-	var rise=lerpf(g.ceiling,maxf(g.ceiling,84.0),exit)
-	var upper=maxf(0.0,g.y-rise-pos.y)
+	var origin=pos.round()
 	# Follow the near bank in screen coordinates, without stretching the sprite.
 	for row in range(-6,7):
 		var radius=21.0*sqrt(1.0-pow(row/6.5,2))
 		var start_x=maxf(foot.x-radius,_front_x(g.front,foot.y+row))
-		if start_x<foot.x+radius:
-			draw_rect(Rect2(start_x,foot.y+row,foot.x+radius-start_x,1),Color(0,0,0,0.28*color.a))
-	for row in range(ceili(upper),128):
-		var offset=maxf(0.0,ceil(_front_x(g.front,pos.y+row+0.5)-pos.x))
-		if offset<128:
-			var strip=Rect2(Vector2(offset,row),Vector2(128-offset,1))
-			var tint=color
-			tint.a*=smoothstep(upper,upper+6.0,row+0.5)
-			draw_texture_rect_region(walker,Rect2(pos+strip.position,strip.size),Rect2(source+strip.position,strip.size),tint)
+		var end_x=foot.x+radius
+		var depth=floori(g.y)-floori(foot.y+row)-16
+		if depth>=0 and dx<=0:
+			start_x=maxf(start_x,g.opening[depth][0])
+			end_x=minf(end_x,g.opening[depth][1])
+		if start_x<end_x:
+			draw_rect(Rect2(start_x,floori(foot.y+row) if depth>=0 else foot.y+row,end_x-start_x,1),Color(0,0,0,0.28*color.a))
+	for row in range(128):
+		var sy=origin.y+row
+		var left=clampi(ceili(_front_x(g.front,sy)-origin.x),0,128)
+		var h=floori(g.y)-int(sy)-16
+		# At a low opening the lower body clears before the shoulders.
+		var delay=clampf(float(h)/5.0,0.0,9.0) if low else 0.0
+		var release=smoothstep(delay,delay+4.0,float(dx))
+		var lo=left
+		var hi=128
+		if release<1.0:
+			if h>=g.opening.size():
+				lo=128
+			elif h>=0:
+				lo=clampi(int(g.opening[h][0]-origin.x),left,128)
+				hi=clampi(int(g.opening[h][1]-origin.x),lo,128)
+			else:
+				hi=clampi(int(g.opening[0][1]-origin.x)+2*maxi(0,-h-int(g.get("drop",0))),left,128)
+		var outside=color
+		outside.a*=release
+		if lo>left and release>0: _band(origin,source,row,left,lo,outside)
+		if hi>lo: _band(origin,source,row,lo,hi,color)
+		if hi<128 and release>0: _band(origin,source,row,hi,128,outside)
+
+func _band(origin,source,row,lo,hi,tint):
+	var strip=Rect2(lo,row,hi-lo,1)
+	draw_texture_rect_region(walker,Rect2(origin+strip.position,strip.size),Rect2(source+strip.position,strip.size),tint)
 
 func _front_x(points:Array,y:float)->float:
+	var index=clampi(int(y)-int(points[0][1]),0,points.size()-1)
+	if points[index][1]==y: return points[index][0]
 	for i in range(1,points.size()):
 		var a=points[i-1]
 		var b=points[i]
@@ -75,6 +99,7 @@ func capture():
 	if args.size()>2:
 		missions.clear()
 		for value in args: missions.append(int(value))
+	var profiles=JSON.parse_string(FileAccess.get_file_as_string(OUT+"occultation.json")) if OS.get_environment("FTF_PASSAGES") == "1" else []
 	for n in missions:
 		var faction=n%2
 		var scene=Main.new()
@@ -93,10 +118,11 @@ func capture():
 			scene.model.enemies.clear()
 			scene.model.shots.clear()
 			var view=scene.map_view
-			view.passages=JSON.parse_string(FileAccess.get_file_as_string(OUT+"occultation.json"))[n-1]
+			view.passages=profiles[n-1]
 			scene._update_interface()
 			var length=0
 			for gate in view.passages:
+				assert(gate.opening.size()>=12)
 				length=maxi(length,mini(131,67+int(gate.d)))
 			assert(length<=132)
 			for kind in [5,14]:

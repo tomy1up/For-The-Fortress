@@ -66,15 +66,15 @@ function el(id) {
         vm.runInContext('maps[n-1][1]=allGates',ctx)
         const points = g.front
         for (let y = Math.floor(g.y) - 22; y <= g.y - 8; y += 2) {
-          const i = points.findIndex(p => p[1] >= y + 0.5)
-          const [x0, y0] = points[i - 1], [x1, y1] = points[i]
-          const jamb = x0 + (x1 - x0) * (y + 0.5 - y0) / (y1 - y0)
-          const edge = Math.floor(jamb) - 2
+          const jamb = points[y-points[0][1]][0]
+          const edge = jamb - 1
           if (c.getImageData(edge, y, 1, 1).data[3] > 0)
             throw Error(['Débordement sur le montant', n, g.v, step, edge, y].join(' '))
           const u = g.ceiling < 51 ? Math.max(0, Math.min(1, (step + 11) / 16)) : 1
-          const left = Math.ceil(Math.max(jamb + 2, g.x + step - 62))
-          const width = Math.floor(g.x) - left
+          const h=Math.floor(g.y)-y-16
+          const aperture=step>0 ? null : h>=0 ? g.opening[h] : [0,g.opening[0][1]-2*Math.min(0,h+(g.drop||0))]
+          const left = Math.ceil(Math.max(jamb + 2, g.x + step - 62, aperture?.[0]??0))
+          const width = Math.min(Math.floor(g.x),aperture?.[1]??1280) - left
           if (width <= 0) continue
           const line = c.getImageData(left, y, width, 1).data
           for (let j = 0; j < width; j++)
