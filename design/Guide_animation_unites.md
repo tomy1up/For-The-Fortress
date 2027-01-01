@@ -350,20 +350,20 @@ Les étapes 4 à 8 ne s'appliquent pas. La peinture entière reste à l'écran :
 
 | Créature | Dessins en jeu | Défaut visible | Suite |
 | --- | --- | --- | --- |
-| Bouquetin des crêtes | un | visage montré de dos | Sud-est livré (`835a4732`), à juger par le porteur |
-| Gueule-de-Vase | un, en grand format | visage montré de dos, feuille qui change d'épaule | Nord-est livré, pieds à corriger ; l'illustration sert de sud-est |
-| Revenant | un, 311 px de haut | visage montré de dos, bras tendu qui change de côté | Sud-est et nord-est livrés, à juger |
-| Aigle des cimes | un, 274 px de large | visage montré de dos | Sud-est et nord-est livrés, à juger ; vol jamais essayé |
-| Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Quatre vues livrées, à juger |
-| Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Quatre vues livrées, à juger |
-| Scorpion | face et dos | lumière retournée ; une plaque tachée de dos, unie de face | Livré, taches sombres à corriger à l'ouest |
-| Taupe | face et dos | lumière retournée ; patte avant gauche à trois griffes de face, quatre de dos | Quatre vues livrées, à juger |
+| Bouquetin des crêtes | un | visage montré de dos | Sud-est **accepté le 1er janvier 2027** ; trois vues et calques du sud-est commandés |
+| Gueule-de-Vase | un, en grand format | visage montré de dos, feuille qui change d'épaule | Nord-est : pieds à corriger ; sud-ouest et nord-ouest commandés ; l'illustration sert de sud-est |
+| Revenant | un, 311 px de haut | visage montré de dos, bras tendu qui change de côté | Sud-est et nord-est **acceptés le 1er janvier 2027** ; sud-ouest et nord-ouest commandés |
+| Aigle des cimes | un, 274 px de large | visage montré de dos | Sud-est et nord-est **acceptés le 1er janvier 2027** ; sud-ouest et nord-ouest commandés ; vol jamais essayé |
+| Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Quatre vues **acceptées le 1er janvier 2027**, à animer |
+| Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Quatre vues **acceptées le 1er janvier 2027**, à animer |
+| Scorpion | face et dos | lumière retournée ; une plaque tachée de dos, unie de face | Taches sombres à corriger à l'ouest, repère refait |
+| Taupe | face et dos | lumière retournée ; patte avant gauche à trois griffes de face, quatre de dos | Quatre vues **acceptées le 1er janvier 2027**, à animer |
 
 **Côtés du corps dans l'image** : de face, la droite du personnage est à gauche de l'image ; de dos, elle est à droite. Numéroter les éléments sur le dessin validé et donner leur côté dans la vue à peindre, **sans dessiner un dos soi-même** : pour la Tortue, un croquis faux a été suivi à la lettre. Script : `C:/Projet/.tools/animation_3d/commandes_creatures/reperes.py`.
 
 **Avant de commander les vues qui manquent, compter les détails sur celles qui existent** : griffes, plaques, fissures, coques, pattes. Trois paires validées en novembre se contredisaient (Golem, Scorpion, Taupe), et une nouvelle vue aurait copié l'une ou l'autre. L'illustration de face fait référence ; le dos se retouche.
 
-**Quand le miroir peut servir de repère** : seulement pour un animal symétrique, réduit à son contour gris, sans teintes ni ombres. La flèche de lumière garde la même direction dans les quatre vues. Pour un corps asymétrique (Braise), laisser la toile vide avec les numéros. Un contour gris ne dit pas quelles zones sont sombres : écrire « sombre » dessus ou poser la teinte (les taches de la queue du Scorpion ont disparu, 28 décembre 2026).
+**Quand le miroir peut servir de repère** : seulement pour un animal symétrique, réduit à son contour gris, sans teintes ni ombres. La flèche de lumière garde la même direction dans les quatre vues. Pour un corps asymétrique (Braise), laisser la toile vide avec les numéros. Un contour gris ne dit pas quelles zones sont sombres : écrire « sombre » dessus ou poser la teinte (les taches de la queue du Scorpion ont disparu, 28 décembre 2026). `calque()` de `C:/Projet/.tools/animation_3d/commandes_creatures/reperes2.py` ôte la lumière et garde les zones de couleur. Effacer du calque ce qui change de côté (la feuille de Gueule-de-Vase) et numéroter sa vraie place.
 
 **Contrôler une vue de dos livrée**, dans cet ordre : sens des pieds (talons vers nous), taille de la tête à côté de la face, nombre et place des taches, teinte moyenne du corps. Des ailes ou des bras écartés demandent une toile plus large de dos que de face, sinon tout le corps rétrécit (tête de l'Aigle, un tiers trop petite). Une échelle ou une teinte se corrige par le calcul ; un dessin faux retourne à Codex.
 
