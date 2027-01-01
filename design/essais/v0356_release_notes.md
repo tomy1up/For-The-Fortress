@@ -22,7 +22,7 @@
 
 La progression est conservée, et les anciens rapports de partie se rejouent avec les valeurs de leur époque.
 
-Décision du porteur du 1er janvier 2027 (« Oui, règle-les », puis « Oui, applique »). Ce sont des réglages de prototype à confirmer en jeu. Fiche : `design/Boutique_Fureur_apres_v0353.md`.
+Décisions du porteur du 1er janvier 2027 (« Oui, règle-les », « Oui, applique », publication « Oui, publie »). Ce sont des réglages de prototype à confirmer en jeu. Fiche : `design/Boutique_Fureur_apres_v0353.md`.
 
 ## Contrôles
 
