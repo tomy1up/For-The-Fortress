@@ -6,6 +6,18 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2027-01-02 — Six créatures acceptées, cinq lots prêts pour examen à l’arrêt (ouvert)
+
+Dans design/unites_3d/enemy.neutral.ID sur art/codex. 16 PNG RGBA, marge transparente minimale mesurée 77 px. Aucun changement de jeu. Golem, Braise et Taupe conservés de main.
+
+- ibex (75736d07) — SW, NE, NW 1536 × 1120, hauteurs visibles 806, 914 et 913 px. Calage des sabots 1 à 4 en SW (822,890), (655,864), (1153,797), (976,784), NE (983,887), (871,848), (644,967), (532,928), NW (553,887), (665,848), (892,967), (1004,928). Mèches, nuque, revers des oreilles, relief des cornes et volumes cachés de l’encolure, du poitrail, de l’épaule et de la hanche interprétés. SE 1536 × 1024 conservé. Loin, dessous, pres, tete dans cet ordre retrouvent les pixels visibles et l’alpha de la peinture. Avec le compositeur Sharp, 522 pixels diffèrent d’un niveau au maximum par arrondi. Vérifier les raccords sous la fourrure en charge, aucun essai animé effectué.
+- revenant (0143a8a4) — SW et NW 1150 × 1170, capuchon y 108 et sol y 1039 contre 1040 à l’est. Bras gauche au premier plan. Plis et déchirures, doigts, bandes et talons interprétés.
+- eagle (75d871ba) — SW et NW 1600 × 1060. Envergures à alpha > 6 de 1095 et 1316 px. Dessin des couvertures et éclairage du flanc gauche interprétés. Vérifier la dernière petite plume près du corps en NW, plus individualisée qu’à l’est.
+- drowned (241cd36a) — SW, NW et correction NE 1200 × 1280. NE identique jusqu’à y 949 inclus. Talons y 1057 et 1117, décalage inversé en NW. Palmures, feuille dépassant derrière l’épaule éloignée, mèches et nageoires du flanc gauche interprétées.
+- scorpion (ce commit) — SW et NW 1500 × 1200. Taches ardoise et reflets repris sur les anneaux, taches du dos SW décalées vers la queue et ocre restitué près de la tête. Alpha identique pixel par pixel, tête et nombre de plaques conservés.
+
+Comparaison statique effectuée. En attente de l’avis du porteur avant toute suite.
+
 ### 2026-12-29 — Décors plein écran des dix biomes à juger (ouvert)
 
 Galerie locale `dist/qaMondes/galerie.html` dans la copie Codex. 200 missions, décors, captures sur copie v0.347 et simulation de sortie du Loup sur 363 passages. Sources des missions 41 à 200 dans `design/essais/decors_biomes/panoramas/`. Le Gué et les Ardoises reprennent les études précédentes. Aucune intégration avant avis du porteur. Conserver les tracés du jeu. Avant branchement, prévoir le premier plan des ouvertures, les grands gabarits et les effets propres aux cartes.
