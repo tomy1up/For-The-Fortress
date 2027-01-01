@@ -11,14 +11,13 @@ Animation de Claude Code sur les peintures de Codex. Accords du porteur du 1er j
 
 ## Contrôles
 
-- **Marche** : 192 poses regardées, puis en combat à ×1,5 et ×2 : missions 131 et 134 dans les deux factions, mission 138 pour la Horde, avec les virages et l'élimination.
+- **Marche** : 192 poses regardées, puis en combat à ×1,5 et ×2 : missions 131 et 134 dans les deux factions, mission 138 pour la Horde, avec les virages et l'élimination. La vue de dos vers la gauche a été regardée dans la mission 172 en Héroïque, dans les deux factions : aucune route des Mines ne monte de ce côté.
 - **Passage sous terre** : comparé à l'ancienne marche aux mêmes instants, à l'entrée et à la sortie.
-- **Régression complète** : @@REG@@
-- **Régression visuelle** : @@VIS@@
+- **Régression complète** : 219 suites sur 219, 2 277 368 contrôles Godot, 22 tests Python.
+- **Régression visuelle** : 281 écrans comparés aux références, aucun écart. Deux avaient été renouvelés avant, ceux de la mission 134 où marche une Taupe, après avoir été regardés.
 - **Défauts volontaires** : dix erreurs introduites exprès, dix détectées par les tests.
-- **Paquet** : @@PAQ@@
+- **Paquet** : 1 050 cas réussis sur 1 050, aucun relancé, 1 302 fichiers comparés aux sources ; 60 écrans du jeu exporté identiques aux références.
 
 ## Limites
 
-- La vue de dos vers la gauche a été regardée pose par pose, mais pas en combat : aucune route des missions 131 à 140, celles des Mines, ne monte vers la gauche.
 - Dix-huit unités bougent maintenant avec une peinture par direction : les douze attaquants des deux factions, le Sanglier, l'Ours, le Loup, la Tortue, le Golem et la Taupe. Les autres gardent leurs animations dessinées.

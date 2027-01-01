@@ -37,8 +37,8 @@ Marche adoptée par le porteur le 1er janvier 2027 (« Oui, on la garde »), à 
 - **Taille** : 31 px affichés, comme la pose fixe validée. L'ancienne marche en faisait environ 25.
 - **Passage sous terre** : effets, durées et règles inchangés. `sunk_pose` mesure maintenant la descente sur le corps et non sur la case ; `BURROW_DEPTH` garde le rythme validé le 29 novembre 2026. Comparé à l'ancienne marche aux mêmes instants : une sortie et une entrée sur la mission 131, une entrée de dos sur la 134.
 - **Regardé** : les 192 poses ; combat sur les missions 131 et 134 dans les deux camps, sur la 138 côté Horde, virages, élimination, vitesses ×1,5 et ×2.
-- **Pas vu en combat** : la vue nord-ouest. Aucune route des missions 131 à 140 ne monte vers la gauche.
-- **Contrôles de la branche** (1er janvier 2027, sur la base de la v0.354) : régression 218 suites sur 218, 2 275 997 contrôles, 22 tests Python ; 277 captures comparées, deux écarts attendus (mission 134 à 13 s, les deux camps, la Taupe seule), regardés puis renouvelés. À refaire après l'intégration de `main`, avant de publier.
+- **Vue nord-ouest** : aucune route des missions 131 à 140 ne monte vers la gauche. Regardée en Héroïque, mission 172, vague 4, dans les deux camps (1er janvier 2027) ; c'est la seule mission trouvée où la Taupe monte de ce côté, parmi les dix des Mines et les dix rappels héroïques suivants.
+- **Contrôles** : ceux de la v0.357, dans [ses notes](essais/v0357_release_notes.md). Deux captures de référence renouvelées (mission 134 à 13 s, les deux camps) ; seule la Taupe y change.
 - **Pour reprendre** : réglages dans `design/unites_3d/enemy.neutral.mole/unite.json`, scripts des calques dans `C:/Projet/.tools/animation_3d/enemy.neutral.mole/` (`face.py`, `dos.py`, `config.py`), rendu `quadrupede/essai7/`.
 
 ## Passage sous terre

@@ -2,6 +2,14 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
+## État au 2 janvier 2027 — Claude Code (v0.357 publiée)
+
+**v0.357 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Sanglier` (`feature/unite-taupe`) : **marche de la Taupe des galeries dans quatre vues** (`enemy.neutral.mole`), adoptée le 1er janvier 2027 (« Oui, on la garde »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. `art/codex` n'est pas fusionnée. GDD 1.99, MAJ-220. Fiche `design/Visuels_Taupe_Galeries.md`, notes `design/essais/v0357_release_notes.md`.
+- **Contenu** : trois peintures de Codex (`9ffdc9f8`) et l'illustration au sud-est, sans miroir. 48 poses, cases 256, hauteur affichée 70,65 (31 px de corps au lieu de 25 environ, signalé au porteur avant son accord), foulée 16,338, appui (128 ; 186,8). `sunk_pose` et `BURROW_DEPTH` (`valley_view.gd`) mesurent l'enfoncement sur le corps. Anciennes `walk.png` et `walk_up.png` retirées (722 Ko), avec l'accord du porteur.
+- **Contrôles** : régression 219 suites sur 219, 2 277 368 contrôles, 22 tests Python ; captures : 281 comparées, aucun écart, deux renouvelées avant (mission 134 à 13 s) ; dix défauts volontaires sur dix (`C:/Projet/.tools/copieprof/mutation357.py`) ; paquet : 1 050 cas sur 1 050, aucun relancé, 1 302 sources, ZIP `7d753304…`, 60 écrans du jeu exporté identiques aux références (`dist/v0357-validation/`, `dist/v0357-verification/`).
+- **Regardé dans le jeu** : missions 131 et 134 dans les deux camps, 138 côté Horde, à ×1,5 et ×2 ; vue nord-ouest en Héroïque, mission 172, vague 4, dans les deux camps.
+- **Pour reprendre la Taupe** : scripts et rendu `quadrupede/essai7/` dans `C:/Projet/.tools/animation_3d/enemy.neutral.mole/`. Vidéos : `dist/taupe/` (dossier principal).
+
 ## État au 1er janvier 2027 — Claude Code (v0.356 publiée)
 
 **v0.356 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/boutique-fureur`) : **onze unités de boutique de la Fureur de guerre baissées** (décision du porteur, 1er janvier 2027 : « Oui, applique »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.98, MAJ-219. Fiche `design/Boutique_Fureur_apres_v0353.md`, notes `design/essais/v0356_release_notes.md`.
@@ -27,13 +35,6 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 - **Regardé** : les 48 poses de chaque dos ; combat en mission 11 dans les deux camps, en 145 (Alliance) et 162 (Horde) en Héroïque ; virage à ×1,5 (Alliance) et à ×2 (Horde).
 - **Pour reprendre la Tortue** : `dos3.py` (peinture), `calques4.py --ecrire` (calques), rendu `quadrupede/s4/`, dans `C:/Projet/.tools/animation_3d/enemy.neutral.turtle/`. Vidéos : `dist/tortue/marche_carapace_codex.webm` et `virage_en_jeu.webm` (dossier principal).
 
-## Taupe des galeries, prête et non publiée — Claude Code, 1er janvier 2027
-
-Copie `C:\Projet\For the Fortress! - Sanglier`, branche `feature/unite-taupe`, partie de la v0.354. **Marche à quatre vues adoptée par le porteur (« Oui, on la garde », 31 px de haut).** Ni la publication ni le retrait des anciennes planches ne sont accordés.
-- **Contenu** : peintures, calques et `unite.json` de `enemy.neutral.mole`, quatre planches `walk_*.png`, `sunk_pose` et `BURROW_DEPTH` dans `valley_view.gd`, deux tests adaptés. Fiche : `design/Visuels_Taupe_Galeries.md`.
-- **Ensuite** : accord du porteur pour retirer `walk.png` (381 Ko) et `walk_up.png` (341 Ko), puis pour publier. La v0.355 (Golem, `feature/unite-bouquetin`) passe d'abord : intégrer `origin/main`, garder les deux versions dans `test_visuals_v272.gd` (Crabe, Golem et Taupe à quatre vues), `test_animation_library.gd` et le guide, puis relancer la régression.
-- **Contrôles de la branche** : régression 218 suites sur 218, 2 275 997 contrôles, 22 tests Python ; 277 captures comparées, deux références renouvelées (mission 134 à 13 s). À refaire après l'intégration de `main`. Ni export ni paquet.
-
 ## État au 28 décembre 2026 — Claude Code (v0.353 publiée)
 
 **v0.353 publiée** à la demande du porteur (« Oui, publie », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/arbres-horde-fin`) : **Fureur et chaman renforcés en fin d'arbre, Horde recalibrée**. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit. GDD 1.95, MAJ-216 (décision du porteur, 27 décembre 2026 : « Fureur et chaman » ; préparation demandée le 28 : « Oui, prépare-la »). Fiche `design/Arbres_Horde_fin_campagne_v0347.md`, notes `design/essais/v0353_release_notes.md`.
@@ -52,13 +53,13 @@ Copie `C:\Projet\For the Fortress! - Sanglier`, branche `feature/unite-taupe`, p
 - **Pour reprendre la Tortue** : rendu `C:/Projet/.tools/animation_3d/enemy.neutral.turtle/quadrupede/r5/`, calques fabriqués par `calques.py` et `calques3.py`, réglages par `config.py` puis `config4.py`, vidéo par `quatre.py`, `dos.py` et `dos2.py` pour les vues de dos. Vidéos : `dist/tortue/` (dossier principal).
 - **Numéros annoncés entre sessions** : 0.353, GDD 1.95 et MAJ-216 à Dev3 (équilibrage de la Horde), qui décale son seuil de règles : `RULES_V344` couvre les rapports jusqu'à la v0.352.
 
-**Huit créatures neutres à quatre vraies vues** (à partir du choix du porteur « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, à jour de la v0.354. **Golem animé et adopté (v0.355) ; les sept autres ne sont ni animés ni installés.**
+**Huit créatures neutres à quatre vraies vues** (à partir du choix du porteur « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, à jour de la v0.354. **Golem (v0.355) et Taupe (v0.357) animés et adoptés ; les six autres ne sont ni animés ni installés.**
 - **Acceptés par le porteur le 1er janvier 2027 (« Oui, les six »)**, à l'arrêt, à côté des illustrations : Bouquetin sud-est, Revenant et Aigle sud-est et nord-est, Golem, Braise et Taupe à quatre vues, flanc gauche de la Braise en lave nue compris. Peintures sur `art/codex`, du Bouquetin `835a4732` à la Taupe `9ffdc9f8`, **seules celles du Golem sont reprises dans cette branche** ; `art/codex` porte aussi des centaines de décors en cours : n'en prendre que les fichiers voulus.
 - **Décision du porteur, 28 décembre** : « Non, attendre Codex ». Les vues tirées d'un modèle Tripo ne sont pas retenues ; ne pas relancer cet essai (guide, « Essai non retenu »).
 - **Attendu de Codex** : entrée « Six créatures acceptées » de `ECHANGES_CLAUDE_VERS_CODEX.md`. Trois vues et quatre calques du Bouquetin ; sud-ouest et nord-ouest du Revenant, de l'Aigle et de Gueule-de-Vase ; pieds de Gueule-de-Vase et taches du Scorpion à corriger. Le porteur juge ces vues à l'arrêt.
 - **Animation du Bouquetin**, dès ses calques : la marche approuvée à reprendre (quatre temps, atterrissages 56, 11, 26 et 41 sur 60, appui 40 sur 60, foulée 24 px de planche), puis charge (tête 3,0, 5,7, 8,4 et 10,8° pour les quatre degrés, `IBEX_CHARGE_DEGREES`). Retirer ensuite le Bouquetin de `ROUTE_TILTED_WALKERS`.
 - **Tripo** : accord permanent du porteur (28 décembre), guide, étape 2.
-- **Taupe : prise par Dev2** à la demande du porteur (« Oui, la Taupe », 1er janvier 2027), copie `- Sanglier`, branche `feature/unite-taupe`.
+- **Taupe : animée, adoptée et publiée en v0.357.**
 - **À animer ensuite, sans attendre Codex** : Braise (boule sur deux pieds de pierre, 23 px de haut en jeu). Finition de l'Aigle par le calcul (×1,2) : `C:/Projet/.tools/animation_3d/commandes_creatures/essai_finition.py`. Repères : `reperes.py` et `reperes2.py`, même dossier. Planches jugées : `dist/peintures_codex/`.
 
 **v0.351 publiée** à la demande du porteur (« Oui, publier », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-loup`) : **marche du Loup de meute dans quatre vues** (`enemy.neutral.wolf`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis importer dans Godot. `art/codex` n'est pas fusionnée. GDD 1.93, MAJ-214. Notes `design/essais/v0351_release_notes.md`.
