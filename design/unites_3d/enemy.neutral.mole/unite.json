@@ -1,0 +1,732 @@
+{
+ "nom": "Taupe des galeries",
+ "quadrupede": {
+  "toile": [1480, 1080],
+  "hauteur_jeu": 31,
+  "hauteur_peinture": 764,
+  "echelle_jeu": 0.85,
+  "vitesse": 30.19,
+  "allure": {
+   "comble": 13,
+   "demi_pas": 115,
+   "appui": 0.6,
+   "pente": 1.0,
+   "phase": {
+    "arriere.R": 0,
+    "avant.R": 0.75,
+    "arriere.L": 0.5,
+    "avant.L": 0.25
+   },
+   "avant": {
+    "leve": 46,
+    "tot": 0.8,
+    "decal": 0,
+    "canon": 8,
+    "pli": 18,
+    "pic": 0.36,
+    "pointe": 10,
+    "pli_sabot": 14,
+    "epaule": 0.62,
+    "nez": 60
+   },
+   "arriere": {
+    "leve": 36,
+    "tot": 0.8,
+    "decal": 0,
+    "canon": 8,
+    "pli": 20,
+    "pic": 0.36,
+    "pointe": 14,
+    "pli_sabot": 14,
+    "epaule": 0.5,
+    "nez": 45
+   },
+   "tronc": {
+    "rebond": 12,
+    "phase_avant": 0.3,
+    "phase_arriere": 0.6,
+    "bas": -2,
+    "onde": 9
+   },
+   "souple": {
+    "tete": {
+     "cycles": 2,
+     "phase": 0.1,
+     "tour": 2.2,
+     "va": [3, 4]
+    }
+   },
+   "largeurs": [
+    70,
+    70,
+    210
+   ]
+  },
+  "vues": {
+   "se": {
+    "source": "design/unites_3d/enemy.neutral.mole/peinture_se.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.mole/calque_dessous_se.png",
+    "pres_source": "design/unites_3d/enemy.neutral.mole/calque_pres_se.png",
+    "loin_source": "design/unites_3d/enemy.neutral.mole/calque_loin_se.png",
+    "camera": {
+     "F": [0.7986, 0.1888],
+     "Z": 0.9495,
+     "centre": [722, 790]
+    },
+    "decal": {
+     "avant.L": -20,
+     "arriere.L": 75
+    },
+    "ordre": [
+     "arriere.L",
+     "avant.L",
+     "arriere.R",
+     "tronc",
+     "avant.R"
+    ],
+    "os": {
+     "avant.R": [
+      [665, 545],
+      [590, 640],
+      [580, 728],
+      [562, 802],
+      [722, 826]
+     ],
+     "arriere.R": [
+      [328, 562],
+      [222, 614],
+      [207, 690],
+      [200, 735],
+      [275, 752]
+     ],
+     "avant.L": [
+      [1030, 642],
+      [1050, 697],
+      [1128, 706],
+      [1138, 722],
+      [1230, 752]
+     ],
+     "arriere.L": [
+      [505, 618],
+      [480, 668],
+      [455, 710],
+      [455, 725],
+      [502, 748]
+     ]
+    },
+    "attache": {
+     "avant.R": [
+      [590, 490],
+      [745, 490],
+      [745, 545],
+      [590, 545]
+     ],
+     "arriere.R": [
+      [275, 540],
+      [385, 540],
+      [385, 595],
+      [275, 595]
+     ],
+     "avant.L": [
+      [1012, 630],
+      [1078, 630],
+      [1078, 668],
+      [1012, 668]
+     ],
+     "arriere.L": [
+      [440, 600],
+      [575, 600],
+      [575, 630],
+      [440, 630]
+     ]
+    },
+    "souple": [
+     {
+      "geste": "tete",
+      "centre": [1150, 540],
+      "rayon": [90, 430],
+      "pivot": [900, 520]
+     }
+    ],
+    "geste": {
+     "avant.R": {
+      "leve": 36,
+      "pli": 4,
+      "canon": 3
+     },
+     "avant.L": {
+      "epaule": 0.72,
+      "leve": 30
+     },
+     "arriere.L": {
+      "leve": 18
+     }
+    },
+    "proches": {
+     "avant.R": {
+      "zone": [
+       [460, 0],
+       [1535, 0],
+       [1535, 1023],
+       [460, 1023]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [455, 0],
+       [455, 1023],
+       [0, 1023]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [850, 0],
+       [1535, 0],
+       [1535, 1023],
+       [850, 1023]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [850, 0],
+       [850, 1023],
+       [0, 1023]
+      ]
+     }
+    },
+    "foulee": {
+     "avant.L": 0.7,
+     "arriere.L": 0.85
+    }
+   },
+   "sw": {
+    "source": "design/unites_3d/enemy.neutral.mole/peinture_sw.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.mole/calque_dessous_sw.png",
+    "pres_source": "design/unites_3d/enemy.neutral.mole/calque_pres_sw.png",
+    "loin_source": "design/unites_3d/enemy.neutral.mole/calque_loin_sw.png",
+    "camera": {
+     "F": [0.7986, 0.1888],
+     "Z": 0.9495,
+     "centre": [722, 812]
+    },
+    "decal": {
+     "avant.R": -20,
+     "arriere.R": 75
+    },
+    "ordre": [
+     "arriere.R",
+     "avant.R",
+     "arriere.L",
+     "tronc",
+     "avant.L"
+    ],
+    "os": {
+     "avant.L": [
+      [690, 565],
+      [604, 665],
+      [590, 755],
+      [568, 830],
+      [742, 856]
+     ],
+     "arriere.L": [
+      [304, 590],
+      [190, 642],
+      [172, 705],
+      [166, 755],
+      [245, 772]
+     ],
+     "avant.R": [
+      [1028, 664],
+      [1046, 717],
+      [1120, 728],
+      [1130, 745],
+      [1222, 775]
+     ],
+     "arriere.R": [
+      [500, 628],
+      [478, 678],
+      [455, 720],
+      [455, 738],
+      [508, 764]
+     ]
+    },
+    "attache": {
+     "avant.L": [
+      [620, 515],
+      [730, 515],
+      [730, 560],
+      [620, 560]
+     ],
+     "arriere.L": [
+      [245, 565],
+      [360, 565],
+      [360, 620],
+      [245, 620]
+     ],
+     "avant.R": [
+      [1008, 654],
+      [1074, 654],
+      [1074, 690],
+      [1008, 690]
+     ],
+     "arriere.R": [
+      [440, 612],
+      [580, 612],
+      [580, 642],
+      [440, 642]
+     ]
+    },
+    "souple": [
+     {
+      "geste": "tete",
+      "centre": [1140, 570],
+      "rayon": [90, 430],
+      "pivot": [900, 540]
+     }
+    ],
+    "geste": {
+     "avant.L": {
+      "leve": 36,
+      "pli": 4,
+      "canon": 3
+     },
+     "avant.R": {
+      "epaule": 0.72,
+      "leve": 30
+     },
+     "arriere.R": {
+      "leve": 18
+     }
+    },
+    "proches": {
+     "avant.L": {
+      "zone": [
+       [460, 0],
+       [1499, 0],
+       [1499, 1079],
+       [460, 1079]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [455, 0],
+       [455, 1079],
+       [0, 1079]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [850, 0],
+       [1499, 0],
+       [1499, 1079],
+       [850, 1079]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [850, 0],
+       [850, 1079],
+       [0, 1079]
+      ]
+     }
+    },
+    "foulee": {
+     "avant.R": 0.7,
+     "arriere.R": 0.85
+    }
+   },
+   "ne": {
+    "source": "design/unites_3d/enemy.neutral.mole/peinture_ne.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.mole/calque_dessous_ne.png",
+    "pres_source": "design/unites_3d/enemy.neutral.mole/calque_pres_ne.png",
+    "loin_source": "design/unites_3d/enemy.neutral.mole/calque_loin_ne.png",
+    "camera": {
+     "F": [0.7986, -0.1888],
+     "Z": 0.9495,
+     "centre": [740, 690]
+    },
+    "decal": {
+     "avant.R": -25,
+     "avant.L": -85,
+     "arriere.L": 30,
+     "arriere.R": -42
+    },
+    "ordre": [
+     "arriere.L",
+     "avant.L",
+     "tronc",
+     "avant.R",
+     "arriere.R"
+    ],
+    "os": {
+     "arriere.R": [
+      [640, 645],
+      [592, 745],
+      [505, 800],
+      [470, 852],
+      [610, 897]
+     ],
+     "avant.R": [
+      [880, 510],
+      [975, 575],
+      [1030, 562],
+      [1060, 550],
+      [1190, 515]
+     ],
+     "avant.L": [
+      [890, 385],
+      [868, 300],
+      [955, 250],
+      [972, 235],
+      [1040, 222]
+     ],
+     "arriere.L": [
+      [290, 640],
+      [232, 672],
+      [243, 725],
+      [243, 745],
+      [278, 790]
+     ]
+    },
+    "attache": {
+     "arriere.R": [
+      [550, 605],
+      [720, 605],
+      [720, 660],
+      [550, 660]
+     ],
+     "avant.R": [
+      [805, 470],
+      [850, 470],
+      [850, 540],
+      [805, 540]
+     ],
+     "avant.L": [
+      [845, 360],
+      [960, 360],
+      [960, 420],
+      [845, 420]
+     ],
+     "arriere.L": [
+      [245, 620],
+      [335, 620],
+      [335, 660],
+      [245, 660]
+     ]
+    },
+    "souple": [
+     {
+      "geste": "tete",
+      "centre": [1060, 310],
+      "rayon": [80, 380],
+      "pivot": [860, 420]
+     }
+    ],
+    "geste": {
+     "arriere.R": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.68
+     },
+     "avant.R": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.85,
+      "raccourci": 0.6
+     },
+     "avant.L": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.9,
+      "leve": 26
+     },
+     "arriere.L": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.9
+     }
+    },
+    "proches": {
+     "avant.R": {
+      "zone": [
+       [786, 0],
+       [1499, 0],
+       [1499, 1079],
+       [786, 1079]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [785, 0],
+       [785, 1079],
+       [0, 1079]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [700, 0],
+       [1499, 0],
+       [1499, 1079],
+       [700, 1079]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [700, 0],
+       [700, 1079],
+       [0, 1079]
+      ]
+     }
+    },
+    "foulee": {
+     "avant.L": 0.8,
+     "avant.R": 0.78
+    }
+   },
+   "nw": {
+    "source": "design/unites_3d/enemy.neutral.mole/peinture_nw.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.mole/calque_dessous_nw.png",
+    "pres_source": "design/unites_3d/enemy.neutral.mole/calque_pres_nw.png",
+    "loin_source": "design/unites_3d/enemy.neutral.mole/calque_loin_nw.png",
+    "camera": {
+     "F": [0.7986, -0.1888],
+     "Z": 0.9495,
+     "centre": [745, 690]
+    },
+    "decal": {
+     "avant.L": -25,
+     "avant.R": -85,
+     "arriere.R": 30,
+     "arriere.L": -42
+    },
+    "ordre": [
+     "arriere.R",
+     "avant.R",
+     "tronc",
+     "avant.L",
+     "arriere.L"
+    ],
+    "os": {
+     "arriere.L": [
+      [650, 655],
+      [602, 755],
+      [520, 805],
+      [485, 852],
+      [630, 895]
+     ],
+     "avant.L": [
+      [875, 505],
+      [975, 565],
+      [1032, 560],
+      [1062, 546],
+      [1195, 508]
+     ],
+     "avant.R": [
+      [880, 375],
+      [860, 298],
+      [945, 250],
+      [962, 235],
+      [1030, 213]
+     ],
+     "arriere.R": [
+      [292, 645],
+      [234, 676],
+      [247, 728],
+      [247, 748],
+      [288, 795]
+     ]
+    },
+    "attache": {
+     "arriere.L": [
+      [560, 620],
+      [730, 620],
+      [730, 670],
+      [560, 670]
+     ],
+     "avant.L": [
+      [802, 470],
+      [848, 470],
+      [848, 540],
+      [802, 540]
+     ],
+     "avant.R": [
+      [840, 350],
+      [955, 350],
+      [955, 415],
+      [840, 415]
+     ],
+     "arriere.R": [
+      [245, 620],
+      [345, 620],
+      [345, 660],
+      [245, 660]
+     ]
+    },
+    "souple": [
+     {
+      "geste": "tete",
+      "centre": [1050, 310],
+      "rayon": [80, 380],
+      "pivot": [860, 420]
+     }
+    ],
+    "geste": {
+     "arriere.L": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.68
+     },
+     "avant.L": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.85,
+      "raccourci": 0.6
+     },
+     "avant.R": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.9,
+      "leve": 26
+     },
+     "arriere.R": {
+      "pointe": 5,
+      "pli_sabot": 3,
+      "epaule": 0.9
+     }
+    },
+    "proches": {
+     "avant.L": {
+      "zone": [
+       [789, 0],
+       [1499, 0],
+       [1499, 1079],
+       [789, 1079]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [788, 0],
+       [788, 1079],
+       [0, 1079]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [700, 0],
+       [1499, 0],
+       [1499, 1079],
+       [700, 1079]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [700, 0],
+       [700, 1079],
+       [0, 1079]
+      ]
+     }
+    },
+    "foulee": {
+     "avant.R": 0.8,
+     "avant.L": 0.78
+    }
+   }
+  }
+ }
+}
