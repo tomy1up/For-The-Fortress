@@ -16,10 +16,10 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
       23: [1, 16, -15],
       24: [1, 60, -27],
       25: [0.84, 93, 0],
-      26: [745/1280, 180, 33],
+      26: [642/1280, 198, 33],
       27: [1, 0, -94],
       28: [1, 21, -33],
-      29: [888/1280, 157, 22],
+      29: [702/1280, 205, 31],
       30: [1, 19, -13],
       40: [1, 27, -1],
     }[n]
@@ -71,12 +71,12 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
       const ridge = await S(__dirname+'/scenes/ardoises'+n+'.webp')
         .resize(width).removeAlpha().raw().toBuffer()
       const base=Buffer.from(out)
-      const lift=n===29?43:75
+      const lift=n===29?50:75
       for(let y=0;y<800;y++) for(let x=0;x<1280;x++){
-        const end=(n===26?332:358)-Math.max(0,x-400)*0.14
-        const start=n===29?80+Math.max(0,600-x)*0.18:Math.max(35,90-(x-250)*0.19)
-        const a=smooth((end-y)/20)*smooth((y-start)/10)*
-          smooth((x-(n===26?262:235))/32)*smooth((820-x)/55)
+        const end=(n===26?314:344)-Math.max(0,x-400)*0.14
+        const start=n===29?75+Math.max(0,600-x)*0.19:Math.max(33,104-(x-250)*0.32)
+        const a=smooth((end-y)/20)*smooth((y-start)/(n===26?4:10))*
+          smooth((x-(n===26?262:235))/32)*smooth(((n===29?748:820)-x)/(n===29?25:55))
         const shift=Math.round(lift*smooth((800-y)/180))
         for(let j=0;j<3;j++){
           const p=3*(y*1280+x)+j
@@ -227,12 +227,12 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
         for (let x = ex - 130; x < ex + 82; x++) {
           let u = (x - ex) * 0.5 + (y - ey),
             v = (x - ex) * 0.5 - (y - ey)
-          if (Math.abs(v) > 26 || u > 55 || u < -110) continue
+          if (Math.abs(v) > (n===26||n===29?80:26) || u > 55 || u < -125) continue
           let a = (x + 1280 * y) * c,
             b = (x + 1280 * y) * 3
           let distance = u + depths[i],
-            reveal = smooth((distance + 13) / 31),
-            lum = smooth((distance + 11) / 43)
+            reveal = (n===26||n===29) ? smooth((distance+22)/30) : smooth((distance + 13) / 31),
+            lum = (n===26||n===29) ? smooth((distance+20)/40) : smooth((distance + 11) / 43)
           let falloff =
             (1 - smooth((Math.abs(v) - 11) / 15)) *
             smooth((distance + 38) / 26) *
@@ -243,7 +243,13 @@ let xy = (u, v) => [658 + 27 * (u - v), 174 + 13.5 * (u + v)]
               shade = [4, 7, 13][j]
 
             let ground = base + (lit - base) * reveal * (0.145 + 0.855 * lum)
-            let amount = (n == 29 ? 0.68 : 0.27) * falloff
+            let amount = (n == 29 ? 0.42 : 0.27) * falloff
+            if (n===29 || n===26) {
+              // The cool reflected light dies away behind the sill.
+              const recess = smooth((42-Math.abs(x-ex+depths[i]))/14) *
+                smooth((10-distance)/32)*smooth((distance+75)/26)
+              amount=Math.max(amount,0.68*recess)
+            }
             result[a + j] = Math.round(ground * (1 - amount) + shade * amount)
           }
         }

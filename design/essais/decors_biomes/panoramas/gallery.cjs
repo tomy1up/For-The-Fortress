@@ -60,8 +60,8 @@ async function build() {
       g.opening = aperture(pixels,g)
       // In these recessed doorways the far wall ends above the road.
       // Let the forward fist clear it before the shoulder crosses the sill.
-      if(([25,35].includes(n) && j===1) || [104,107,110,120].includes(n)){
-        const wall=n<100 ? 14 : 45
+      if([29,39].includes(n) || ([25,35].includes(n) && j===1) || [104,107,110,120].includes(n)){
+        const wall=[29,39].includes(n) ? 18 : n<100 ? 14 : 45
         const right=g.opening[wall][1]
         g.farEdge=g.opening.slice(0,wall).map(row=>row[1])
         for(let i=wall-1;i>=0;i--){
