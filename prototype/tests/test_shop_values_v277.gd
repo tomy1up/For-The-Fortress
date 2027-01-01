@@ -73,7 +73,7 @@ func verify_others() -> void:
 	for type in range(Model.ROSTER.size()):
 		if EXPECTED.has(type): continue
 		for level in range(1,5):
-			for branch in ([0,1] if level == 4 else [-1]): check(Model.stats_for(type,level,branch) == Model.stats_for(type,level,branch,277),"%s inchangé au niveau %d" % [Model.ROSTER[type].name,level])
+			for branch in ([0,1] if level == 4 else [-1]): check(Model.stats_for(type,level,branch,356) == Model.stats_for(type,level,branch,277),"%s inchangé au niveau %d" % [Model.ROSTER[type].name,level])
 	check(not Replay.rules_v277_for("0.276") and Replay.rules_v277_for("0.277") and Replay.rules_v277_for("0.300") and not Replay.rules_v277_for("0.99.1"),"Seconde passe à partir de la v0.277 seulement")
 	check(Model.new(true).rules_v277,"Une partie neuve suit la v0.277")
 

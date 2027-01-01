@@ -15,7 +15,7 @@
 |---|---|---|---:|---:|---:|---:|---:|
 | Alliance | Rôdeur elfe | Archer elfe | 180 | 60 | 6 | 0,7 s | 3,5 |
 | Alliance | Mousquetaire nain | Arbalétrier nain | 240 | 90 | 38 | 4 s | 6 |
-| Horde | Traqueur troll | Lanceur de haches troll | 180 | 65 | 10 | 1,25 s | 4 |
+| Horde | Traqueur troll | Lanceur de haches troll | 180 | 65 | 10 (7 depuis la v0.356) | 1,25 s | 4 |
 | Horde | Grenadier gobelin | Sapeur gobelin | 240 | 90 | 18 | 2 s | 2,7 |
 
 Traqueur : un rebond de 4 dégâts, distance inférieure à 1. Grenadier : explosion de 6 dégâts, jusqu’à quatre autres ennemis, rayon 1,15. Les limites et distances suivent les règles de résolution existantes. Le rôdeur se distingue de l’attaquant « Éclaireur elfe », qui conserve son identité.
