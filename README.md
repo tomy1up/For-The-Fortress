@@ -1,5 +1,7 @@
 # For the Fortress!
 
+**Prototype v0.358**. La boutique montre ce qu'une recrue ajoute à l'armée : deux défenseurs de plus pour le même arbre de talents, en portraits sur sa carte et dans « Comparer les chiffres ». Règles et valeurs inchangées. [Notes](design/essais/v0358_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.358).
+
 **Prototype v0.357**. La Taupe des galeries a maintenant une peinture par direction, de face comme de dos. Ses quatre pattes creuseuses avancent l'une après l'autre, et elle est un peu plus grande à l'écran ; sa vitesse et ses passages sous terre ne changent pas. Règles inchangées. [Notes](design/essais/v0357_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.357).
 
 **Prototype v0.356**. Horde : onze unités de boutique de la Fureur de guerre sont moins puissantes. Elles dépassaient nettement l'armée sans boutique ; elles sont maintenant à son niveau. Prix, portées et cadences ne changent pas, l'Alliance non plus. [Notes](design/essais/v0356_release_notes.md) · [Version Windows](https://github.com/tomy1up/For-The-Fortress/releases/tag/v0.356).

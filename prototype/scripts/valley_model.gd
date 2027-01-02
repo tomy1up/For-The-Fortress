@@ -34,6 +34,7 @@ var difficulty: int = 0
 ## Amélioration héroïque des unités de boutique (v0.268, décisions du porteur du 28 novembre 2026) : types améliorés par le joueur, +30 % à tous leurs dégâts
 ## en Héroïque et en Mythique seulement. Réglage de prototype à confirmer en jeu.
 const HEROIC_UPGRADE_BONUS := 0.30
+const MAX_COPIES := 2 # exemplaires d'un même type par mission, hors unités héroïques (une seule)
 var heroic_upgrades: Array[int] = []
 ## Unité héroïque de la faction (v0.269) : achetable dans la mission, un seul exemplaire, niveau 3 au plus ; Héroïque et Mythique seulement.
 var heroic_unit_enabled: bool = false
@@ -1068,7 +1069,7 @@ func purchase_error(slot: int, type: int) -> String:
 		return "Cet emplacement est occupé."
 	if Shop.is_heroic_unit(type) and count_type(type) >= 1:
 		return "Une seule unité héroïque par mission."
-	if count_type(type) >= 2:
+	if count_type(type) >= MAX_COPIES:
 		return "Deux exemplaires de ce type sont déjà déployés."
 	if gold < purchase_cost(type):
 		return "Or insuffisant."

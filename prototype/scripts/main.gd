@@ -3762,7 +3762,7 @@ func _update_interface() -> void:
 		var four: bool = offers >= 4
 		var actual_type: int = model.available_types()[type]
 		var offer: Dictionary = Model.ROSTER[actual_type]
-		var limit: int = 1 if Model.Shop.is_heroic_unit(actual_type) else 2
+		var limit: int = 1 if Model.Shop.is_heroic_unit(actual_type) else Model.MAX_COPIES
 		var margin: float = 44.0 if offers == 5 else 54.0
 		var width: float = 168.0 if offers == 5 else 211.5 if four else 278.0
 		if button.get_theme_stylebox("normal").content_margin_left != margin: # appelé à chaque image : ne rien invalider sans changement
