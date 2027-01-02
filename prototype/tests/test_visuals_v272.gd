@@ -38,7 +38,6 @@ func verify_sheets() -> void:
 		if spec.is_empty(): continue
 		check(int(spec.animations.walk.frames) == item[1] and is_equal_approx(float(spec.animations.walk.stride),item[2]) and is_equal_approx(float(spec.display_height),item[3]) and Vector2(float(spec.foot[0]),float(spec.foot[1])) == item[4],"Réglages de la fiche : %s" % item[0])
 		for name in item[5]: check(spec.animations.has(name) and Library.texture_for(item[0],spec.animations[name]) != null,"%s : planche %s" % [item[0],name])
-		check(not item[0] in View.ROUTE_TILTED_WALKERS,"La pente est dessinée, aucune inclinaison du moteur : %s" % item[0])
 		check(Library.is_four_view(spec) == (item[0] in ["enemy.neutral.crab","enemy.neutral.magma_golem","enemy.neutral.mole"]),"Quatre vues pour le Crabe, le Golem de magma et la Taupe : %s" % item[0])
 	for item in [["effect.magma_golem_burst",32,0.42],["effect.ember_extinction",24,0.30],["effect.scorpion_elimination",20,0.28],["effect.mole_elimination",24,0.32]]:
 		var spec: Dictionary = Library.spec_for(item[0])

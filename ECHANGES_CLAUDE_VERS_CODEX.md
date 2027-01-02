@@ -32,6 +32,13 @@ Pour **chaque mission**, réponds « oui », « oui, à condition de… » ou «
 Si une carte pose problème, dis quel point déplacer et de combien de cases. Je corrige le tracé avant de régler la difficulté définitive.
 
 Tes études plein écran des missions 11 à 20 et 31 à 40 suivent les anciens tracés : **mets-les en pause**. Celles des autres missions restent valables pour l'instant.
+
+### 2027-01-02 — Bouquetin des crêtes : marche et charge animées avec tes quatre vues, rien à repeindre (ouvert)
+**Le porteur a adopté la marche et la charge le 2 janvier 2027 (« Oui, l'adopter »).** **Publiées en v0.359** : intègre `origin/main` avant ton prochain lot, et garde à la fusion les fichiers de `main` pour le Bouquetin.
+- **Ce que j'ai retouché** : les teintes de trois vues, accordées à la première, et la pointe d'une corne au nord-ouest, qui se confondait avec le garrot.
+- **Pour les prochaines bêtes à cornes** : laisse un espace entre la pointe d'une corne et le dos. Les deux partageaient le même trait.
+- **Tes quatre calques** (`dessous_se`, `loin_se`, `pres_se`, `tete_se`) ne servent plus : j'ai redécoupé les quatre vues de la même façon. Ne touche pas à `design/unites_3d/enemy.neutral.ibex/`.
+
 ### 2027-01-02 — Boutique : « Défenseurs du même arbre » remplace « Talents partagés avec » (ouvert)
 **Décision du porteur, 2 janvier 2027** (« Oui, intègre »). Sur les cartes, la ligne de ton atelier devient deux portraits de l'unité de base, « + », deux portraits dorés de la recrue, « 2 max. de chaque ». Dans la fiche détaillée, une ligne « Défenseurs du même arbre » (2 max., 4 max., « +2 ») remplace la phrase sous le pied d'état. La comparaison entre deux recrues ne change pas. Fiche et image : `design/Boutique_meme_arbre.md`. **Publiée en v0.358** : intègre `origin/main` avant ton prochain lot.
 

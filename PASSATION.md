@@ -4,13 +4,23 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## En cours — Claude Code (Dev4), missions uniques 11 à 20, 2 janvier 2027
 
-Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniques`, v0.358 intégrée. Demande du porteur : rendre ces dix missions jouables pour essai. **Aucun accord pour pousser `main` ni publier.** Fiche : `design/Missions_uniques.md`.
+Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniques`, v0.359 intégrée. Demande du porteur : rendre ces dix missions jouables pour essai. **Aucun accord pour pousser `main` ni publier.** Fiche : `design/Missions_uniques.md`.
 
 - **Fait** : dix cartes, vagues, PV Normal et Héroïque des deux factions, arrivées par le fond seulement (remarque du porteur), 4 à 8 emplacements, tests adaptés et `test_unique_missions.gd`.
+- **Essai remis au porteur le 2 janvier 2027** : `dist/essai-missions-11-20/` (base v0.358, non publié), lancé par `Lancer_essai_tout_debloque.cmd` : sauvegarde séparée, 200 missions et 51 points par faction. Régression 220/220 (2 312 308 contrôles) avant l'intégration de la v0.359 ; contrôles du paquet rejoués sans écart sur ses captures après correction d'une attente (ennemis des missions 11 et 20) ; vérification entière à refaire avant toute publication.
 - **En attente** : avis de Codex sur la faisabilité des décors, avant de figer les cartes ; essai et avis du porteur sur les tracés, les noms et la difficulté.
 - **Limites** : au plus deux exemplaires par unité, donc six défenseurs sans unité de boutique, même avec sept ou huit emplacements ; troisième arbre de talents souvent faible.
 - **Ensuite, après son accord** : chapitre 4, puis les autres chapitres.
 - Ne pas commiter les `.import` d'`assets/animations`, `fond_gue.png.import` et `LICENCES_GODOT.txt` (fins de ligne seulement).
+
+## État au 2 janvier 2027 — Claude Code (v0.359 publiée)
+
+**Bouquetin des crêtes : marche et charge adoptées par le porteur le 2 janvier 2027 (« Oui, l'adopter »)**, sur `feature/unite-bouquetin` (dossier `For the Fortress! - Marechal`). Installé, planches de charge lues en arrière-plan, inclinaison du moteur retirée. **v0.359 publiée** à la demande du porteur (« Oui, publier », 2 janvier 2027), GDD 2.01, MAJ-222, v0.358 intégrée. Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. Suivants : 0.360, GDD 2.02 et MAJ-223 annoncés par Dev2 pour l'Aigle. Non contrôlé en combat : la charge de dos vers la gauche. Prochaine étape de cette copie : la Braise. Régression 219 sur 219, 2 280 291 contrôles, 22 tests Python ; défauts volontaires 8 sur 8 (`C:/Projet/.tools/copieprof/mutation359.py`) ; captures 281 sans écart, quatre références `ibex_*` ajoutées ; paquet 1 050 cas sur 1 050, aucun relancé, 1 312 sources, ZIP `b98a7396…` (`dist/v0359-validation/`, `dist/v0359-verification/`). Loup, Ours, Sanglier, Tortue et Taupe inchangés au pixel (deux poses par vue).
+
+- Outils : `C:/Projet/.tools/animation_3d/enemy.neutral.ibex/` : `calques.py` (calques tirés des peintures), `config.py` (écrit `unite.json`), `essai.sh SORTIE VUES POSES CADRE ZOOM COLONNES [calques]` (tout l'essai), `poses.py`. Planches dans `dist/bouquetin/`.
+- Réglage trouvé : `canon` négatif (-16 avant, -20 arrière) ; positif, la patte se plie au lieu de s'allonger.
+- Planches à case serrée (`case_serree`), 24 poses pour les degrés 1 à 3 (`une_sur`), 48 pour la marche et le degré 4.
+- Dix anciennes images `walk.png` et `walk_up.png` (8,5 Mo) retirées le 2 janvier 2027 avec l'accord du porteur (« Oui, les retirer »). Version 0.359 au moins, GDD 2.01, MAJ-222, après la v0.358 de Dev3 (`feature/boutique-expliquee`). Les calques `dessous/loin/pres/tete_se` de Codex ne servent plus : ne pas les commiter.
 
 ## État au 2 janvier 2027 — Claude Code (v0.358 publiée)
 
@@ -71,11 +81,10 @@ Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniqu
 - **Pour reprendre la Tortue** : rendu `C:/Projet/.tools/animation_3d/enemy.neutral.turtle/quadrupede/r5/`, calques fabriqués par `calques.py` et `calques3.py`, réglages par `config.py` puis `config4.py`, vidéo par `quatre.py`, `dos.py` et `dos2.py` pour les vues de dos. Vidéos : `dist/tortue/` (dossier principal).
 - **Numéros annoncés entre sessions** : 0.353, GDD 1.95 et MAJ-216 à Dev3 (équilibrage de la Horde), qui décale son seuil de règles : `RULES_V344` couvre les rapports jusqu'à la v0.352.
 
-**Huit créatures neutres à quatre vraies vues** (à partir du choix du porteur « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, à jour de la v0.354. **Golem (v0.355) et Taupe (v0.357) animés et adoptés ; les six autres ne sont ni animés ni installés.**
+**Huit créatures neutres à quatre vraies vues** (à partir du choix du porteur « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, à jour de la v0.354. **Golem (v0.355), Taupe (v0.357) et Bouquetin (v0.359) animés et publiés ; l'Aigle est chez Dev2 (`feature/creatures-suite`).**
 - **Acceptés par le porteur le 1er janvier 2027 (« Oui, les six »)**, à l'arrêt, à côté des illustrations : Bouquetin sud-est, Revenant et Aigle sud-est et nord-est, Golem, Braise et Taupe à quatre vues, flanc gauche de la Braise en lave nue compris. Peintures sur `art/codex`, du Bouquetin `835a4732` à la Taupe `9ffdc9f8`, **seules celles du Golem sont reprises dans cette branche** ; `art/codex` porte aussi des centaines de décors en cours : n'en prendre que les fichiers voulus.
 - **Décision du porteur, 28 décembre** : « Non, attendre Codex ». Les vues tirées d'un modèle Tripo ne sont pas retenues ; ne pas relancer cet essai (guide, « Essai non retenu »).
-- **Attendu de Codex** : entrée « Six créatures acceptées » de `ECHANGES_CLAUDE_VERS_CODEX.md`. Trois vues et quatre calques du Bouquetin ; sud-ouest et nord-ouest du Revenant, de l'Aigle et de Gueule-de-Vase ; pieds de Gueule-de-Vase et taches du Scorpion à corriger. Le porteur juge ces vues à l'arrêt.
-- **Animation du Bouquetin**, dès ses calques : la marche approuvée à reprendre (quatre temps, atterrissages 56, 11, 26 et 41 sur 60, appui 40 sur 60, foulée 24 px de planche), puis charge (tête 3,0, 5,7, 8,4 et 10,8° pour les quatre degrés, `IBEX_CHARGE_DEGREES`). Retirer ensuite le Bouquetin de `ROUTE_TILTED_WALKERS`.
+- **Attendu de Codex** : entrée « Six créatures acceptées » de `ECHANGES_CLAUDE_VERS_CODEX.md`. Bouquetin reçu et animé ; sud-ouest et nord-ouest du Revenant, de l'Aigle et de Gueule-de-Vase ; pieds de Gueule-de-Vase et taches du Scorpion à corriger. Le porteur juge ces vues à l'arrêt.
 - **Tripo** : accord permanent du porteur (28 décembre), guide, étape 2.
 - **Taupe : animée, adoptée et publiée en v0.357.**
 - **À animer ensuite, sans attendre Codex** : Braise (boule sur deux pieds de pierre, 23 px de haut en jeu). Finition de l'Aigle par le calcul (×1,2) : `C:/Projet/.tools/animation_3d/commandes_creatures/essai_finition.py`. Repères : `reperes.py` et `reperes2.py`, même dossier. Planches jugées : `dist/peintures_codex/`.
