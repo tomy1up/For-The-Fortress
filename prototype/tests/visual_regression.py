@@ -89,6 +89,8 @@ def scenarios(types, groups):
             yield f"turtle_{faction}_ford11play", base + ["--capture-campaign=ford11play", "--capture-mountain-defence", "--capture-timeline=4:9,4:18"], True
             # Golem de magma (unité neutre, vague 6 du chapitre 8) : la première image montre les trois golems de face et de dos vers la gauche, la seconde de face et de dos vers la droite.
             yield f"golem_{faction}_ash72play", base + ["--capture-campaign=ash72play", "--capture-mountain-defence", "--capture-timeline=6:24,6:45"], True
+            # Bouquetin des crêtes (unité neutre, vague 6 du chapitre 4) : marche, puis marche et charge ensemble, de face et de dos.
+            yield f"ibex_{faction}_mountain35play", base + ["--capture-campaign=mountain35play", "--capture-mountain-defence", "--capture-timeline=6:20,6:33"], True
             # Unité héroïque (types 48 et 49) posée en E3 de la mission 171 en Héroïque : garde, puis combat.
             yield f"hero_{faction}_coast171play", base + ["--capture-campaign=coast171play", "--capture-difficulty=1", "--capture-heroic-unit", "--capture-seed=3", "--capture-timeline=1:5,1:12"], True
         if "effects" in groups:
