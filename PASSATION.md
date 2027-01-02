@@ -4,6 +4,14 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 
 ## État au 2 janvier 2027 — Claude Code (v0.357 publiée)
 
+**Bouquetin des crêtes : marche et charge adoptées par le porteur le 2 janvier 2027 (« Oui, l'adopter »)**, sur `feature/unite-bouquetin` (dossier `For the Fortress! - Marechal`). Installé, planches de charge lues en arrière-plan, inclinaison du moteur retirée. Suites ciblées réussies ; régression complète, export et version à faire. Loup, Ours, Sanglier, Tortue et Taupe inchangés au pixel (deux poses par vue).
+
+- Outils : `C:/Projet/.tools/animation_3d/enemy.neutral.ibex/` : `calques.py` (calques tirés des peintures), `config.py` (écrit `unite.json`), `essai.sh SORTIE VUES POSES CADRE ZOOM COLONNES [calques]` (tout l'essai), `poses.py`. Planches dans `dist/bouquetin/`.
+- Réglage trouvé : `canon` négatif (-16 avant, -20 arrière) ; positif, la patte se plie au lieu de s'allonger.
+- Planches à case serrée (`case_serree`), 24 poses pour les degrés 1 à 3 (`une_sur`), 48 pour la marche et le degré 4.
+- Reste : dix anciennes images `walk.png` et `walk_up.png` (8,5 Mo) à retirer avec l'accord du porteur ; version 0.359 au moins, GDD 2.01, MAJ-222, après la v0.358 de Dev3 (`feature/boutique-expliquee`). Les calques `dessous/loin/pres/tete_se` de Codex ne servent plus : ne pas les commiter.
+
+
 **v0.357 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Sanglier` (`feature/unite-taupe`) : **marche de la Taupe des galeries dans quatre vues** (`enemy.neutral.mole`), adoptée le 1er janvier 2027 (« Oui, on la garde »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. `art/codex` n'est pas fusionnée. GDD 1.99, MAJ-220. Fiche `design/Visuels_Taupe_Galeries.md`, notes `design/essais/v0357_release_notes.md`.
 - **Contenu** : trois peintures de Codex (`9ffdc9f8`) et l'illustration au sud-est, sans miroir. 48 poses, cases 256, hauteur affichée 70,65 (31 px de corps au lieu de 25 environ, signalé au porteur avant son accord), foulée 16,338, appui (128 ; 186,8). `sunk_pose` et `BURROW_DEPTH` (`valley_view.gd`) mesurent l'enfoncement sur le corps. Anciennes `walk.png` et `walk_up.png` retirées (722 Ko), avec l'accord du porteur.
 - **Contrôles** : régression 219 suites sur 219, 2 277 368 contrôles, 22 tests Python ; captures : 281 comparées, aucun écart, deux renouvelées avant (mission 134 à 13 s) ; dix défauts volontaires sur dix (`C:/Projet/.tools/copieprof/mutation357.py`) ; paquet : 1 050 cas sur 1 050, aucun relancé, 1 302 sources, ZIP `7d753304…`, 60 écrans du jeu exporté identiques aux références (`dist/v0357-validation/`, `dist/v0357-verification/`).
