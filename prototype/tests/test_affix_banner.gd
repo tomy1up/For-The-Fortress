@@ -80,6 +80,9 @@ func verify_entry_labels_apart() -> void:
 			for i in range(labels.size()):
 				var natural := Rect2(view.project(m.routes[i].path_points[0])+Vector2(-labels[i].area.size.x/2.0,-76.0-labels[i].area.size.y),labels[i].area.size)
 				var shift: float = Rect2(labels[i].area).position.distance_to(natural.position)
+				if Catalogue.Unique.CAMPAIGN.has(number): # cartouche derrière la flèche d'entrée
+					var gate: Vector2 = view.project(m.routes[i].path_points[0])
+					shift = maxf(0.0,gate.distance_to(gate.clamp(labels[i].area.position,labels[i].area.end))-40.0)
 				check(shift <= 40.0,"%s : l'étiquette « Entrée %d » reste près de son point d'entrée" % [context,i+1])
 				if busiest == -2: check(shift <= 1.01,"%s : l'étiquette « Entrée %d » garde sa place au combat" % [context,i+1])
 				if shift > 1.01 and number not in moved: moved.append(number)

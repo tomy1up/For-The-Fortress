@@ -292,11 +292,11 @@ func verify_specialisation(s: Node, type: int, tag: String) -> void:
 		for index in range(chips.chips.size()): check(chips._get_tooltip(chips.areas[index].get_center()) == chips.chips[index].tip,here+" : infobulle %d" % index)
 
 # ---------------------------------------------------------------- touches
-## Relevé de la maquette de Codex (4 décembre 2026) : 200 missions, deux factions, quatre peuplements, 9 600 cartouches.
-const KEYCAP_FIRST: Array = [308,4,338,0,0] # défenseur, autre losange, forteresse, autre cartouche, hors zone
-const KEYCAP_FINAL: Array = [169,0,36,0,0]
-const KEYCAP_MOVED: int = 439
-const KEYCAP_SPARE_USED: int = 163
+## Relevé de la maquette de Codex (4 décembre 2026) : 200 missions, deux factions, quatre peuplements. Refait le 2 janvier 2027 avec les champs de bataille propres des missions 11 à 20.
+const KEYCAP_FIRST: Array = [305,4,338,0,0] # défenseur, autre losange, forteresse, autre cartouche, hors zone
+const KEYCAP_FINAL: Array = [163,0,36,0,0]
+const KEYCAP_MOVED: int = 442
+const KEYCAP_SPARE_USED: int = 166
 
 func keycap_count(m: RefCounted, places: Array[int], obstacles: Dictionary, totals: Array) -> void:
 	for slot in range(places.size()):
@@ -337,13 +337,13 @@ func verify_keycaps() -> void:
 		for faction in range(2):
 			for army in range(4):
 				m.reset();m.select_faction(faction);m.gold = 90000
-				for slot in range(6): if army == 1 or (army == 2 and slot%2 == 0) or (army == 3 and slot%2 == 1): m.buy(slot,faction*3+slot%3)
+				for slot in range(m.slots.size()): if army == 1 or (army == 2 and slot%2 == 0) or (army == 3 and slot%2 == 1): m.buy(slot,faction*3+slot%3)
 				var tag: String = "Mission %d, faction %d, peuplement %d" % [number,faction,army]
 				var obstacles: Dictionary = view.marker_obstacles()
 				var first: Array[int] = view.keycap_places(false);var final: Array[int] = view.keycap_places()
 				keycap_count(m,first,obstacles,first_totals);keycap_count(m,final,obstacles,final_totals)
 				var posed: Array[Rect2] = []
-				for slot in range(6):
+				for slot in range(m.slots.size()):
 					# Étape 1 : la première des cinq places dégagée ; sans place dégagée, l'une des trois places usuelles.
 					var clean: Array[int] = []
 					for place in range(View.KEYCAP_PLACES.size()):
@@ -368,11 +368,11 @@ func verify_keycaps() -> void:
 	check(moved == KEYCAP_MOVED and spares == KEYCAP_SPARE_USED,"Affinage : %d cartouches déplacés, %d sur une place de repli" % [moved,spares])
 
 # ---------------------------------------------------------------- maillon
-## Relevé de la maquette de Codex (2 décembre 2026) : 200 missions, deux factions, six cases, trois unités de base.
-const LINK_ELIGIBLE: int = 13248
-const LINK_FRAGILE: int = 252
-const LINK_BLIND: int = 76
-const LINK_FOUND: int = 250
+## Relevé de la maquette de Codex (2 décembre 2026), refait le 2 janvier 2027 avec les champs de bataille propres des missions 11 à 20 : 200 missions, deux factions, six cases, trois unités de base.
+const LINK_ELIGIBLE: int = 13440
+const LINK_FRAGILE: int = 243
+const LINK_BLIND: int = 78
+const LINK_FOUND: int = 241
 
 func link_spot_free(view: Node2D, obstacles: Dictionary, board: PackedVector2Array, placed: Array[Rect2], center: Vector2, slot: int, offset: Vector2) -> bool:
 	var spot: Vector2 = center+offset;var box := Rect2(spot-View.LINK_SPOT*0.5,View.LINK_SPOT)
@@ -395,7 +395,7 @@ func verify_links() -> void:
 		var view := View.new();view.model = m
 		var board: PackedVector2Array = view._board_outline()
 		for faction in range(2):
-			for slot in range(6):
+			for slot in range(m.slots.size()):
 				for unit in range(3):
 					m.reset();m.select_faction(faction);m.gold = 90000
 					m.buy(slot,faction*3+unit);view.selected = slot

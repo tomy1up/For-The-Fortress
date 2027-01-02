@@ -2754,6 +2754,7 @@ func entry_label_layouts() -> Array[Dictionary]:
 			var forward: Vector2 = gate.direction_to(project(model.routes[index].path_points[1]))
 			var behind: Vector2 = gate-forward*(ENTRANCE_ARROW_GAP+ENTRANCE_ARROW_LENGTH+4.0)
 			origin = behind-Vector2(width if forward.x > 0.0 else 0.0,ENTRY_LABEL_HEIGHT if forward.y > 0.0 else 0.0)
+			if origin.x < ENTRY_LABEL_ZONE.position.x: origin = Vector2(ENTRY_LABEL_ZONE.position.x,origin.y-10.0) # à l'écart du panneau de gauche, au-dessus de la flèche
 		result.append({"area":Rect2(origin,Vector2(width,ENTRY_LABEL_HEIGHT)),"number":index+1,"count":count,"main":not busiest_route.is_empty() and route_id == busiest_route,"color":entry_color(index)})
 	var areas: Array[Rect2] = []
 	for entry in result: areas.append(entry.area)

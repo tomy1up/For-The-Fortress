@@ -227,7 +227,7 @@ func verify_zone_rules() -> void:
 	for number in range(1,201):
 		var id: String = str(Catalogue.definition(number).get("map_id",""))
 		if not id.is_empty() and id not in ids: ids.append(id)
-	check(ids.size() == 181,"181 cartes de campagne (%d)" % ids.size())
+	check(ids.size() == 191,"191 cartes de campagne (%d)" % ids.size())
 	var drawn := OfferMaps.RouteMap.new()
 	drawn.size = OfferMaps.ZONE_MAP.size
 	for id in ids:

@@ -129,9 +129,9 @@ func row_of(s: Node, type: int) -> int:
 		if int(s.forecast_data.groups[index].type) == type: return index
 	return -1
 
-## Missions des maquettes : 11 (vague 4, Gardienne), 51 (vague 2, Gueule-de-Vase), 197 Héroïque (vague 7, Revenant) ; puis forteresse à 1 PV.
+## Missions des maquettes : 11 (vague 5, Gardienne), 51 (vague 2, Gueule-de-Vase), 197 Héroïque (vague 7, Revenant) ; puis forteresse à 1 PV.
 func verify_forecast(side: int) -> void:
-	for info in [[11,4,0,Model.Banks.GUARD_TYPE,"Protège","guard"],[51,2,0,Model.Drowned.TYPE,"Soin · eau","drowned"],[197,7,1,Model.Revenant.TYPE,"Relève","revenant"]]:
+	for info in [[11,5,0,Model.Banks.GUARD_TYPE,"Protège","guard"],[51,2,0,Model.Drowned.TYPE,"Soin · eau","drowned"],[197,7,1,Model.Revenant.TYPE,"Relève","revenant"]]:
 		var s = scene(side,info[0],info[1],info[2])
 		var tag := "Camp %d, mission %d, vague %d" % [side,info[0],info[1]]
 		var index: int = row_of(s,info[3])

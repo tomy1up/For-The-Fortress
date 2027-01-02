@@ -160,13 +160,14 @@ func verify_repair_place() -> void:
 	for number in range(1,201):
 		var m := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(number).map_id)))
 		var anchor: Vector2 = View.project(m.path_points[-1])
-		var center: Vector2 = View.fortress_center(anchor)+Vector2(0,52)
+		var shift: Vector2 = View.fortress_shift(m.map_definition)
+		var center: Vector2 = View.fortress_center(anchor,shift)+Vector2(0,52)
 		var reach := Rect2(center+Vector2(-28,-15),Vector2(56,26)) # du départ à la fin de la montée
-		var gauge: Rect2 = View.fortress_gauge_area(anchor).grow(1.0)
+		var gauge: Rect2 = View.fortress_gauge_area(anchor,shift).grow(1.0)
 		check(gauge.end.y < reach.position.y and is_equal_approx(reach.get_center().x,gauge.get_center().x),"Mission %d : pastille sous la jauge, centrée" % number)
 		check(Rect2(302,60,978,540).encloses(reach),"Mission %d : pastille dans la zone de carte" % number)
-		places[center] = true
-	check(places.size() == 2,"Deux places de forteresse sur les 200 missions (%d)" % places.size())
+		if not Catalogue.Unique.CAMPAIGN.has(number): places[center] = true
+	check(places.size() == 2,"Deux places de forteresse hors des champs de bataille propres (%d)" % places.size())
 
 # ---------------------------------------------------------------- compteurs du modèle
 func verify_counters(side: int) -> void:

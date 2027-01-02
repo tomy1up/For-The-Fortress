@@ -38,7 +38,7 @@ func run_checks() -> void:
 					check(bound.has_point(Art.king_anchor(faction)+transform*corner+Art.shake(0.2)),"Roi animé contenu dans la silhouette réservée au bâtiment")
 	for number in range(1,21):
 		var data: Dictionary = Model.Maps.for_id(Catalogue.definition(number).map_id)
-		var bounds: Rect2 = View.fortress_bounds(View.project(data.path_points[-1]))
+		var bounds: Rect2 = View.fortress_bounds(View.project(data.path_points[-1]),View.fortress_shift(data))
 		for slot in data.slots: check(not bounds.has_point(View.project(slot)),"Centre de placement dégagé : mission %d, position %s, projection %s, bâtiment %s" % [number,str(slot),str(View.project(slot)),str(bounds)])
 	check(Art.king_pose(20,2,2) == 0 and Art.king_pose(20,2,0) == 1,"Repos et encouragement dépendent de l’événement de vague")
 	check(Art.king_pose(10,0,0) == 2 and Art.king_pose(0,0,0) == 2 and Art.king_pose(0,0.65,0) == 3,"Priorité à l’impact, puis défaite quand la forteresse est détruite")

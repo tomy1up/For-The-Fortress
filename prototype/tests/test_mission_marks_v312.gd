@@ -474,7 +474,7 @@ func with_castle(obstacles: Dictionary, castle: Vector2) -> Dictionary:
 	copy.castle = castle
 	return copy
 
-## Relevé de l'atelier de Codex : 13 248 maillons ; seuls deux changent, en mission 192, sur la place de repli libre.
+## Relevé de l'atelier de Codex, refait avec les champs de bataille propres des missions 11 à 20 : 13 440 maillons ; seuls deux changent, en mission 192, sur la place de repli libre.
 func verify_link_audit() -> void:
 	var total: int = 0;var changes: Array = []
 	for number in range(1,Catalogue.TOTAL_MISSIONS+1):
@@ -484,7 +484,7 @@ func verify_link_audit() -> void:
 		var plain := Plain.new();plain.model = m
 		var board: PackedVector2Array = view._board_outline()
 		for faction in range(2):
-			for slot in range(6):
+			for slot in range(m.slots.size()):
 				for unit in range(3):
 					m.reset();m.select_faction(faction);m.gold = 90000
 					m.buy(slot,faction*3+unit)
@@ -501,5 +501,5 @@ func verify_link_audit() -> void:
 						check(before[index] == center and after[index] == center+Vector2(-52,0),"Mission %d : repli depuis le centre" % number)
 						check(fallback_free(view,obstacles,board,after,index,center),"Mission %d : repli sur une place libre" % number)
 		view.free();plain.free()
-	check(total == 13248,"Maillons relevés : %d" % total)
+	check(total == 13440,"Maillons relevés : %d" % total)
 	check(changes == [[192,0,2,5,0],[192,0,2,5,2]],"Maillons déplacés par le repli : %s" % str(changes))

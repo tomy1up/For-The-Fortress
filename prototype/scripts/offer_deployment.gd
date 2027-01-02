@@ -36,6 +36,7 @@ const PLACEMENT_COUNT := Rect2(561,4,426,31)
 const PLACEMENT_RULE := Rect2(561,44,426,25)
 const PLACEMENT_GAIN := Rect2(561,79,426,25)
 const PLACEMENT_PORTRAIT := Rect2(561,131,48,52)
+const SHEET_RIGHT := 994.0 # bord droit utile de la fiche
 const PLACEMENT_STEP := 61.0
 const STATS_CAPTION := Rect2(0,248,990,24)
 const STATS_CAPTION_TEXT := "Statistiques des défenseurs concernés"
@@ -139,6 +140,10 @@ static func decimal(value: float) -> String:
 	if is_equal_approx(value,roundf(value)): return "%d" % roundi(value)
 	return ("%.1f" % value).replace(".",",")
 
+## Écart entre deux portraits : resserré au-delà de six bénéficiaires, pour rester dans la fiche.
+static func placement_step(count: int) -> float:
+	return PLACEMENT_STEP if count <= 6 else floorf((SHEET_RIGHT-PLACEMENT_PORTRAIT.end.x)/(count-1))
+
 ## Placement : miniature, compte, condition, gain et portraits ; rend le haut des lignes des défenseurs (0 sans bénéficiaire : rien en dessous).
 static func placement(sheet: Control, values: Dictionary) -> float:
 	var map := LinkMap.new()
@@ -159,8 +164,9 @@ static func placement(sheet: Control, values: Dictionary) -> float:
 	var gain: String = "+%d %% de dégâts" % int(values.gain)
 	if float(values.range) > 0.0: gain += " · +%s de portée" % decimal(float(values.range))
 	Parts.label(sheet,gain,PLACEMENT_GAIN.position,PLACEMENT_GAIN.size,17,GAIN_INK)
+	var step: float = placement_step(count)
 	for rank in range(count):
-		OfferMaps.portrait(sheet,Rect2(PLACEMENT_PORTRAIT.position+Vector2(PLACEMENT_STEP*rank,0),PLACEMENT_PORTRAIT.size),values.units[rank])
+		OfferMaps.portrait(sheet,Rect2(PLACEMENT_PORTRAIT.position+Vector2(step*rank,0),PLACEMENT_PORTRAIT.size),values.units[rank])
 	if count == 0: return 0.0
 	Parts.label(sheet,STATS_CAPTION_TEXT,STATS_CAPTION.position,STATS_CAPTION.size,14,CAPTION_INK)
 	return STATS_TOP

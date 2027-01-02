@@ -36,7 +36,7 @@ func fresh(number: int, faction: int) -> RefCounted:
 ## Sur chaque carte et pour chaque emplacement : les cases marquées sont exactement celles où recruter une famille attendue crée la synergie.
 func verify_map(number: int) -> void:
 	var faction: int = number%2
-	for slot in range(6):
+	for slot in range(Model.Maps.for_id(str(Catalogue.definition(number).map_id)).slots.size()):
 		var m: RefCounted = fresh(number,faction)
 		var type: int = faction*3+slot%3
 		m.buy(slot,type)
@@ -44,7 +44,7 @@ func verify_map(number: int) -> void:
 		var missing: Dictionary = View.missing_proximity(m,slot)
 		check(before == "%d %s %s" % [m.gold,m.defenders,m.rng.state],"Mission %d, E%d : le modèle n'est pas touché" % [number,slot+1])
 		var wanted: Array[int] = []
-		for other in range(6): if other != slot and m.slots[slot].distance_squared_to(m.slots[other]) <= 25.0: wanted.append(other)
+		for other in range(m.slots.size()): if other != slot and m.slots[slot].distance_squared_to(m.slots[other]) <= 25.0: wanted.append(other)
 		var others: Array[int] = []
 		for family in range(faction*3,faction*3+3): if family != type: others.append(family)
 		if wanted.is_empty():
@@ -52,7 +52,7 @@ func verify_map(number: int) -> void:
 			continue
 		var families: Array = missing.families.duplicate();families.sort()
 		check(missing.slots == wanted and families == others,"Mission %d, E%d : cases et familles attendues" % [number,slot+1])
-		for other in range(6):
+		for other in range(m.slots.size()):
 			if other == slot: continue
 			var partner: int = others[other%2]
 			m.buy(other,partner)

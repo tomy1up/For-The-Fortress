@@ -44,10 +44,16 @@ static func read_events(events: Array, from: int) -> Dictionary:
 			"dernier": cues.last_stand = true
 	return cues
 
+## Panneau de droite : une forteresse du fond (mission 20) porte son signal de l'autre côté.
+const PANEL_SIDE := Rect2(940,90,320,260)
+static func mark_offset(center: Vector2) -> Vector2:
+	var reach := Rect2(center+MARK_OFFSET-Vector2(21,35),Vector2(42,53))
+	return Vector2(-MARK_OFFSET.x,MARK_OFFSET.y) if reach.intersects(PANEL_SIDE) else MARK_OFFSET
+
 ## Place du signal autour de `center` (centre de la forteresse) : (+63, −18), sauf si son encombrement de 36 × 36 touche une pastille
 ## de vol (`thefts`) ; il passe alors sous la plus basse pastille de ce côté, à 26 px de son bord.
 static func mark_place(center: Vector2, thefts: Array[Rect2]) -> Vector2:
-	var place: Vector2 = center+MARK_OFFSET
+	var place: Vector2 = center+mark_offset(center)
 	var reach := Rect2(place-Vector2(MARK_REACH,MARK_REACH),Vector2(MARK_REACH,MARK_REACH)*2.0)
 	if not thefts.any(func(area: Rect2) -> bool: return reach.intersects(area)): return place
 	for area in thefts:

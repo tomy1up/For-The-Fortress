@@ -162,7 +162,7 @@ func verify_constants() -> void:
 ## au plus six emplacements par carte, les portraits et les groupes tiennent dans la zone.
 func verify_placement_rules() -> void:
 	var ids: Array[String] = campaign_maps()
-	check(ids.size() == 181,"181 cartes de campagne (%d)" % ids.size())
+	check(ids.size() == 191,"191 cartes de campagne (%d)" % ids.size())
 	var largest: int = 0
 	for number in range(ids.size()):
 		var id: String = ids[number]
@@ -170,7 +170,7 @@ func verify_placement_rules() -> void:
 		var probe := Model.new(true,Maps.for_id(id))
 		var count: int = probe.slots.size()
 		largest = maxi(largest,count)
-		var patterns: Array = [range(count),range(0,count,2),[0],[count-1,0]]
+		var patterns: Array = [range(mini(count,6)),range(count-1,maxi(-1,count-7),-1),range(0,count,2),[0],[count-1,0]]
 		for pattern in patterns:
 			for code in [Model.B_TIGHT,Model.B_LONE]:
 				var m := Model.new(true,Maps.for_id(id))
@@ -217,8 +217,8 @@ func verify_placement_rules() -> void:
 				if code == Model.B_TIGHT: note("rule_tight" if not expected.is_empty() else "rule_tight_none")
 				else: note("rule_lone" if not expected.is_empty() else "rule_lone_none")
 				if links.size() > 1: note("rule_links")
-	check(largest == 6,"Six emplacements au plus par carte (%d)" % largest)
-	check(561+61*(largest-1)+48 <= 994 and largest*103+(largest-1)*11 <= 994,"Portraits et groupes dans la zone")
+	check(largest == 8,"Huit emplacements au plus par carte (%d)" % largest)
+	check(OfferDeployment.placement_step(6) == 61.0 and range(1,largest+1).all(func(count: int) -> bool: return 561+OfferDeployment.placement_step(count)*(count-1)+48 <= 994 and (count < 2 or OfferDeployment.placement_step(count) >= 50.0)) and largest*103+(largest-1)*11 <= 994,"Portraits et groupes dans la zone")
 
 ## Composition : groupes, gain et règle égaux au bonus du moteur après le choix, avec les taux héroïques actuels et anciens (atelier de Codex).
 func verify_composition_rules(side: int, recent: bool) -> void:

@@ -84,7 +84,8 @@ func verify_map(number: int) -> void:
 		var view := View.new();view.model = m
 		var d: Dictionary = m.map_definition
 		m.gold = 9000
-		for slot in range(6): m.buy(slot,faction*3+slot%3)
+		var army: int = mini(6,m.slots.size())
+		for slot in range(army): m.buy(slot,faction*3+slot%3)
 		var routes: Array = m.routes if not m.routes.is_empty() else [{}]
 		var id: int = 1
 		for route in routes:
@@ -96,9 +97,9 @@ func verify_map(number: int) -> void:
 		var label: String = "Mission %d, camp %d" % [number,faction]
 		var props: Array = DecorArt.props(str(d.id),str(d.decoration),faction)
 		check(of(items,"tree").size() == d.trees.size() and of(items,"detail").size() == view.terrain_details.size() and of(items,"prop").size() == props.size(),label+" : chaque décor une fois")
-		check(items.size() == d.trees.size()+view.terrain_details.size()+props.size()+1+6+m.enemies.size(),label+" : rien d'autre hors combat")
+		check(items.size() == d.trees.size()+view.terrain_details.size()+props.size()+1+army+m.enemies.size(),label+" : rien d'autre hors combat")
 		var castle: Array = of(items,"fortress")
-		check(castle.size() == 1 and castle[0].depth == View.fortress_center(View.project(m.path_points[-1])).y and castle[0].rank == View.STAGE_BEHIND,label+" : forteresse à l'appui du bâtiment")
+		check(castle.size() == 1 and castle[0].depth == View.fortress_center(View.project(m.path_points[-1]),View.fortress_shift(d)).y and castle[0].rank == View.STAGE_BEHIND,label+" : forteresse à l'appui du bâtiment")
 		for pair in [["tree",d.trees.map(func(p): return View.project(p).y)],["detail",view.terrain_details.map(func(i): return View.project(i.point).y)],["prop",props.map(func(p): return View.project(p.point).y)]]:
 			var wanted: Array = pair[1];wanted.sort()
 			var found: Array = of(items,pair[0]).map(func(i): return i.depth);found.sort()
@@ -109,7 +110,7 @@ func verify_map(number: int) -> void:
 			var spots: Array = items.filter(func(i): return i.kind == "enemy" and is_equal_approx(i.depth,foot))
 			check(not spots.is_empty() and spots.all(func(i): return (items.find(i) > place) == (foot >= castle[0].depth)),label+" : ennemi devant ou derrière la forteresse selon son appui")
 		for index in range(1,items.size()): if not View.stage_before(items[index-1],items[index]): check(false,label+" : file en désordre")
-		check(view._flat_marks.size() == 6+m.enemies.size(),label+" : une marque à plat par unité")
+		check(view._flat_marks.size() == army+m.enemies.size(),label+" : une marque à plat par unité")
 		var anchor: Vector2 = View.project(m.path_points[-1])
 		for slot in m.slots:
 			var point: Vector2 = View.project(slot)
@@ -215,7 +216,8 @@ func verify_hits() -> void:
 ## Vraies vagues Héroïques : file ordonnée à chaque instant, chaque unité une fois, chutes à leur point de chute, rien d'inconnu, et le modèle intact.
 func verify_game(number: int, faction: int) -> void:
 	var m: RefCounted = model_for(number,faction,true);m.gold = 9000;m.max_hp = 9000;m.fortress_hp = 9000
-	for slot in range(6): m.buy(slot,faction*3+slot%3);m.upgrade(slot)
+	for slot in range(mini(6,m.slots.size())): m.buy(slot,faction*3+slot%3);m.upgrade(slot)
+	var army: int = m.defenders.filter(func(unit: Dictionary) -> bool: return not unit.is_empty()).size()
 	var view := View.new();view.model = m
 	for wave in range(4):
 		if not m.start(): break
@@ -230,7 +232,7 @@ func verify_game(number: int, faction: int) -> void:
 			check(ordered,label+" : file ordonnée")
 			check(items.all(func(i): return i.kind in KINDS and is_finite(i.depth) and i.draw.is_valid()),label+" : éléments connus, à une profondeur finie")
 			var waiting: int = m.enemies.filter(func(e): return not view.ember_birth(e).is_empty() and float(view.ember_birth(e).age) < 0.0).size()
-			check(of(items,"defender").size() == 6 and of(items,"enemy").size() == m.enemies.size()-waiting,label+" : chaque unité une fois")
+			check(of(items,"defender").size() == army and army >= mini(5,m.slots.size()) and of(items,"enemy").size() == m.enemies.size()-waiting,label+" : chaque unité une fois")
 			check(of(items,"death").all(func(i): return view._feet.values().any(func(foot): return is_equal_approx(foot.y,i.depth))),label+" : chutes à leur appui")
 			check(of(items,"impact").all(func(i): return i.rank == View.STAGE_ABOVE) and of(items,"eruption_warning").all(func(i): return i.rank == View.STAGE_BEHIND),label+" : rangs")
 			check(before == "%s|%s|%s" % [m.event_log.size(),m.elapsed,m.rng.state],label+" : le combat n'est pas touché")

@@ -209,18 +209,19 @@ func verify_places() -> void:
 	for number in range(1,201):
 		var m := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(number).map_id)))
 		var anchor: Vector2 = View.project(m.path_points[-1])
-		var center: Vector2 = View.fortress_center(anchor)
-		var theft: Rect2 = View.theft_area(m.path_points[-1],86.0,0)
+		var shift: Vector2 = View.fortress_shift(m.map_definition)
+		var center: Vector2 = View.fortress_center(anchor,shift)
+		var theft: Rect2 = View.theft_area(m.path_points[-1],86.0,0,shift)
 		var fallback: Vector2 = Gate.mark_place(center,[theft])
 		for place in [Gate.mark_place(center,[]),fallback]:
 			var extent := Rect2(place+Vector2(-21,-35),Vector2(42,53)) # losange, étincelles et anneau extérieur
 			check(Rect2(302,60,978,540).encloses(extent),"Mission %d : signal en %s dans la zone de carte" % [number,place])
 			check(not panels.any(func(panel: Rect2) -> bool: return panel.intersects(extent)),"Mission %d : signal hors des panneaux" % number)
-			check(not View.fortress_gauge_area(anchor).grow(4.0).intersects(extent),"Mission %d : signal à l'écart de la jauge" % number)
+			check(not View.fortress_gauge_area(anchor,shift).grow(4.0).intersects(extent),"Mission %d : signal à l'écart de la jauge" % number)
 			check(not Rect2(center+Vector2(-28,37),Vector2(56,26)).intersects(extent),"Mission %d : signal à l'écart des réparations" % number)
-		check(fallback == center+Vector2(63,0) and not Rect2(fallback-Vector2(18,18),Vector2(36,36)).intersects(theft.grow(6.0)),"Mission %d : repli sous la pastille de vol" % number)
-		places[center] = true
-	check(places.size() == 2,"Deux places de forteresse sur les 200 missions (%d)" % places.size())
+		check((fallback == center+Vector2(63,0) or Catalogue.Unique.CAMPAIGN.has(number)) and not Rect2(fallback-Vector2(18,18),Vector2(36,36)).intersects(theft.grow(6.0)),"Mission %d : repli sous la pastille de vol" % number)
+		if not Catalogue.Unique.CAMPAIGN.has(number): places[center] = true
+	check(places.size() == 2,"Deux places de forteresse hors des champs de bataille propres (%d)" % places.size())
 
 # ---------------------------------------------------------------- passage bloqué
 func verify_gate(side: int) -> void:
