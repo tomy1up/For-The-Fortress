@@ -12,24 +12,29 @@ W, H = 18, 10
 ASSETS = Path(__file__).parents[2] / "assets"
 # nom, tracés, emplacements, rythme, familles d'ennemis [principale, appui, renfort] : valeurs d'essai
 MISSIONS = {
-    11: ("Le Gué des Tortues", [[(0, 8), (5, 8), (5, 4), (10, 4), (10, 8), (14, 8), (14, 2), (16, 2)]], 6, "montée régulière", (8, 1, 0)),
-    12: ("La Spirale Noyée", [[(18, 2), (2, 2), (2, 8), (14, 8), (14, 5), (8, 5)]], 7, "marée", (0, 1, 8)),
-    13: ("L'Escalier des Sangliers", [[(18, 1), (14, 1), (14, 3), (10, 3), (10, 5), (6, 5), (6, 7), (2, 7), (2, 9)]], 5, "départ rapide", (2, 4, 0)),
-    14: ("La Lente Avancée", [[(1, 10), (1, 1), (5, 1), (5, 8), (9, 8), (9, 1), (13, 1), (13, 8), (17, 8)]], 4, "peu et lourds", (5, 3, 8)),
-    15: ("Les Deux Rives", [[(0, 8), (3, 8), (3, 2), (7, 2), (7, 6), (9, 6), (9, 9)], [(18, 8), (15, 8), (15, 2), (11, 2), (11, 6), (9, 6), (9, 9)]], 8, "deux fronts", (1, 3, 8)),
-    16: ("Le Nœud du Gué", [[(0, 5), (12, 5), (12, 1), (6, 1), (6, 9), (16, 9), (16, 5)]], 5, "coups de force", (6, 1, 8)),
-    17: ("Voie Courte, Voie Longue", [[(2, 0), (2, 5), (9, 5), (9, 9), (13, 9), (16, 9)], [(7, 0), (7, 3), (17, 3), (17, 6), (13, 6), (13, 9), (16, 9)]], 6, "deux vitesses", (4, 2, 8)),
-    18: ("L'Îlot Fendu", [[(0, 5), (4, 5), (4, 1), (13, 1), (13, 5), (17, 5)], [(0, 5), (4, 5), (4, 9), (13, 9), (13, 5), (17, 5)]], 7, "flux et reflux", (3, 0, 8)),
-    19: ("Le Grand Détour", [[(0, 1), (16, 1), (16, 9), (1, 9)]], 8, "trois assauts", (4, 1, 8)),
-    20: ("Les Remparts Renversés", [[(3, 10), (3, 6), (12, 6), (12, 3), (8, 3), (8, 1)], [(15, 10), (15, 8), (6, 8), (6, 3), (8, 3), (8, 1)]], 6, "crescendo", (1, 6, 4)),
+    11: ("Le Gué des Tortues", [[(0, 8), (5, 8), (5, 4), (10, 4), (10, 8), (14, 8), (14, 2), (16, 2)]], 6, "montée régulière", (1, 8, 0)),
+    12: ("La Spirale Noyée", [[(0, 1), (12, 1), (12, 9), (2, 9), (2, 6), (7, 6)]], 7, "marée", (0, 3, 8)),
+    13: ("L'Escalier des Sangliers", [[(0, 1), (4, 1), (4, 3), (8, 3), (8, 5), (12, 5), (12, 7), (16, 7)]], 5, "départ rapide", (2, 4, 0)),
+    14: ("La Lente Avancée", [[(1, 0), (1, 9), (5, 9), (5, 2), (9, 2), (9, 8), (13, 8), (13, 4), (16, 4)]], 4, "peu et lourds", (5, 3, 8)),
+    15: ("Les Deux Rives", [[(0, 8), (5, 8), (5, 5), (9, 5), (9, 8), (13, 8), (16, 8)], [(4, 0), (4, 2), (13, 2), (13, 8), (16, 8)]], 8, "deux fronts", (1, 3, 8)),
+    16: ("Le Nœud du Gué", [[(0, 5), (12, 5), (12, 1), (6, 1), (6, 9), (16, 9), (16, 5)]], 5, "coups de force", (6, 8, 1)),
+    17: ("Voie Courte, Voie Longue", [[(2, 0), (2, 5), (9, 5), (9, 9), (13, 9), (15, 9)], [(7, 0), (7, 3), (17, 3), (17, 6), (13, 6), (13, 9), (15, 9)]], 6, "deux vitesses", (4, 1, 8)),
+    18: ("L'Îlot Fendu", [[(2, 0), (2, 3), (14, 3), (14, 5), (17, 5)], [(0, 7), (14, 7), (14, 5), (17, 5)]], 7, "flux et reflux", (0, 2, 8)),
+    19: ("Le Grand Détour", [[(0, 1), (6, 1), (6, 3), (15, 3), (15, 8), (2, 8)]], 8, "trois assauts", (4, 3, 8)),
+    20: ("Les Remparts Renversés", [[(0, 9), (13, 9), (13, 6), (7, 6), (7, 1)], [(0, 3), (10, 3), (10, 6), (7, 6), (7, 1)]], 6, "crescendo", (1, 6, 4)),
 }
 GOLD = {0: 1, 1: 3, 2: 3, 3: 7, 4: 6, 5: 14, 6: 20, 7: 40, 8: 8}
 HP = {0: 12, 1: 40, 2: 24, 3: 120, 4: 80, 5: 240, 6: 360, 7: 600, 8: 180}
-CURVE = [30, 38, 48, 44, 88, 82, 96, 108, 132, 104]  # or par vague de la liste actuelle, 770 au total
-RHYTHM = {"montée régulière": [1]*10, "marée": [1.0, 1.3, .8, 1.3, .9, 1.1, .8, 1.25, .9, 1.0], "départ rapide": [1.3, 1.4, 1.3, 1.2, 1.0, 1.0, .95, .9, .9, .9],
+CURVE = [30, 38, 40, 42, 86, 84, 98, 112, 134, 106]  # or par vague : celui de la liste actuelle (770 au total), un peu moins aux vagues 3 et 4
+RHYTHM = {"montée régulière": [1]*10, "marée": [1.0, 1.3, .8, 1.3, .9, 1.1, .8, 1.25, .9, 1.0], "départ rapide": [1.2, 1.2, 1.1, 1.1, 1.0, 1.0, .97, .95, .95, .95],
           "peu et lourds": [1.0]*10, "deux fronts": [1, 1.1, 1, 1.1, .95, 1, 1, 1, 1, 1], "coups de force": [.9, .8, .8, .9, 1.2, .8, 1.2, .8, 1.2, 1],
-          "deux vitesses": [1.1, 1, 1.1, 1, 1.05, 1, .95, 1, .95, 1], "flux et reflux": [1, 1.4, .7, 1.5, .8, 1.25, .75, 1.3, .8, 1], "trois assauts": [1, .8, 1.5, 1, .8, 1.3, .85, .85, 1.2, 1],
+          "deux vitesses": [1.1, 1, 1.1, 1, 1.05, 1, .95, 1, .95, 1], "flux et reflux": [1, 1.2, .75, 1.25, .8, 1.25, .8, 1.3, .85, 1.05], "trois assauts": [1, .9, 1.15, .95, .9, 1.15, .9, .9, 1.25, 1.05],
           "crescendo": [.9, .9, .85, .9, .85, .95, 1, 1.05, 1.1, 1.15]}
+EARLY = {18: 12}  # loups au plus dans les trois premières vagues, quand la route laisse peu de temps aux deux premières unités
+SHARES = {12: (.4, .3, .3)}  # part de l'or donnée aux trois familles : plus d'ours et de tortues dans la spirale, dont le long chemin favorise la défense
+OVERFLOW = {18: 4}  # type qui reçoit l'or en trop (ours sinon) : des maraudeurs, moins solides, sur l'îlot
+EASE = {2: .3, 3: .6, 4: .6, 5: .4, 6: .4}  # part de l'or confiée aux sangliers, peu solides pour leur or : sans elle, presque toutes les défaites tombaient à ces vagues
+GUARDS, GUARDED = .5, (7, 8, 9, 10)  # part confiée aux élites : sans elles, la fin de mission ne menaçait plus personne
 WAVE_LIMIT = 44  # attaquants au plus par vague : le maximum actuel du jeu, pour rester lisible
 FIRST = {0: 1, 1: 1, 2: 1, 3: 4, 4: 4, 5: 5, 6: 6, 8: 2}  # première vague où un type peut paraître : on garde l'apprentissage actuel
 
@@ -49,24 +54,39 @@ def likeness(a, b):
 def check(routes):
     for r in routes:
         u, v = r[0]
-        assert u in (0, W) or v in (0, H), ("entrée hors bord", r)
+        assert u == 0 or v == 0 and u <= 7, ("les ennemis arrivent par un bord du fond : sa porte se peint de face, et aucun panneau ne la couvre", r)
         assert r[-1] == routes[0][-1]
         for i, j in itertools.combinations(range(len(r)-1), 2):
             if j-i >= 2: assert not F.seg_cross_or_touch(r[i], r[i+1], r[j], r[j+1]), ("trop proche", r, i, j)
 
-def place(routes, count, rng):
-    fort = routes[0][-1]
-    def behind_fort(p):  # l'image de la forteresse monte derrière son appui : aucun emplacement dessous
-        x, y = 2*((p[0]-fort[0])-(p[1]-fort[1])), (p[0]-fort[0])+(p[1]-fort[1])
-        return abs(x) < 5.2 and -7.2 < y < 2.8
+# Forteresse : côté d'arrivée et décalage de son centre à l'écran, comme `FORTRESS_SHIFTS` dans valley_view.gd.
+SIDES = {(1, 0): ("east", 68, 26), (0, 1): ("south", -68, 26), (0, -1): ("north", 54, -21), (-1, 0): ("west", -54, -21)}
+def project(p): return 658+27*(p[0]-p[1]), 174+13.5*(p[0]+p[1])
+def side(routes):
+    (a, b), (x, y) = routes[0][-2:]
+    return SIDES[((x > a)-(x < a), (y > b)-(y < b))]
+def castle(routes):
+    """Cadre de la forteresse à l'écran : gauche, haut, droite, bas (`fortress_bounds`)."""
+    _, dx, dy = side(routes); x, y = project(routes[0][-1])
+    return x+dx-50, y+dy-101, x+dx+56, y+dy+23
+
+def place(mission, routes, count, rng):
+    left, top, right, bottom = castle(routes)
+    def behind_fort(p):  # un défenseur ne se tient ni derrière la forteresse, ni devant elle au point de la cacher
+        x, y = project(p)
+        if x+26 <= left or x-26 >= right: return False
+        return y > top-4 if y < bottom-23 else y-62 < bottom-30
+    rows = max(len(w) for w in waves(mission)); panel = 96+76+rows*(60 if len(routes) > 1 else 44)  # bas du panneau de prévision, à droite de l'écran
+    def under_panel(p): x, y = project(p); return x+26 > 946 and y-50 < panel
     def beside_road(p):  # le losange ne mord pas sur la chaussée, même dans un virage
         return all(max(max(min(a[0], b[0])-p[0], p[0]-max(a[0], b[0]), 0), max(min(a[1], b[1])-p[1], p[1]-max(a[1], b[1]), 0)) >= 1.2 for r in routes for a, b in zip(r, r[1:]))
     grid = [(x/2, y/2) for x in range(2, 35) for y in range(2, 19)]
-    cands = [p for p in grid if beside_road(p) and min(F.point_poly_dist(p, r) for r in routes) <= 2.6 and not behind_fort(p) and min(math.dist(p, r[0]) for r in routes) >= 1.6]
+    cands = [p for p in grid if beside_road(p) and min(F.point_poly_dist(p, r) for r in routes) <= 2.6 and not behind_fort(p) and not under_panel(p) and min(math.dist(p, r[0]) for r in routes) >= 1.6]
     def score(slots):
         m = F.metrics(routes, slots)
         useful = sum(min(1.0, sum(b-a for r in routes for a, b in F.coverage_windows(s, F.RANGE, r))/9.0) for s in slots)
-        return m["cover"]*2+m["min_cover"]+m["first_half"]+useful/count*1.5+min(math.dist(a, b) for a, b in itertools.combinations(slots, 2))*.12
+        seen = sorted((sum(b-a for r in routes for a, b in F.coverage_windows(s, 3.8, r))/len(routes) for s in slots), reverse=True)  # les trois meilleures places d'une petite armée
+        return sum(seen[:3])*.12+m["cover"]*2+m["min_cover"]+m["first_half"]+useful/count*1.5+min(math.dist(a, b) for a, b in itertools.combinations(slots, 2))*.12
     best, top = None, -1e9
     for _ in range(6):
         rng.shuffle(cands); cur = []
@@ -89,24 +109,41 @@ def target(mission):
     chapter, rank = (mission-1)//10, (mission-1) % 10
     return 65-20*chapter/19+5-10*rank/9
 
+_EARLY = {3: .7, 4: .7, 5: .7}; _LONG = {3: .7, 4: .65, 5: .55, 6: .6, 7: .85}
+SOFTENED = {11: _EARLY, 14: _EARLY, 15: _LONG, 17: {1: .8, 2: .7, 3: .6, 4: .6, 5: .55, 6: .6, 7: .85}, 20: {7: .85, 8: .8, 9: .85}}  # vagues allégées : sinon un seul arbre de talents y survit ; la menace passe aux autres vagues
+FEWER_GUARDS = {14: .25, 15: .2, 17: .2, 20: .2}  # part des élites en fin de partie : au-delà, un seul arbre de la Horde tient
+
 def waves(mission):
     _, _, _, rhythm, (main, second, extra) = MISSIONS[mission]
-    weights = [c*k for c, k in zip(CURVE, RHYTHM[rhythm])]
+    weights = [c*k*SOFTENED.get(mission, {}).get(wave, 1) for wave, (c, k) in enumerate(zip(CURVE, RHYTHM[rhythm]), 1)]
     factor = (770-40)/(sum(weights)-40); out = []
     for index, weight in enumerate(weights):
         wave = index+1; budget = weight*factor if wave < 10 else max(20, weight*factor-40)
-        shares = [(main, .6), (second, .3), (extra, .1)] if wave % 3 else [(second, .45), (extra, .3), (main, .25)] if wave % 2 else [(main, .85), (extra, .15)]
+        a, b, c = SHARES.get(mission, (.6, .3, .1)); shares = [(main, a), (second, b), (extra, c)] if wave % 3 else [(second, .45), (extra, .3), (main, .25)] if wave % 2 else [(main, .85), (extra, .15)]
         counts = {}
         for kind, share in shares:
             while FIRST[kind] > wave: kind = {8: 1, 6: 4, 5: 3, 4: 2, 3: 1}[kind]
             counts[kind] = counts.get(kind, 0)+share*budget
+        if 8 not in (main, second, extra) and wave in (4, 6, 9):  # la tortue, nouveauté du chapitre, paraît dans chacune de ses missions
+            counts = {k: g*(1-16/budget) for k, g in counts.items()}; counts[8] = 16
+        part, kind = (EASE[wave], 2) if wave in EASE else (FEWER_GUARDS.get(mission, GUARDS), 6) if wave in GUARDED else (0, 0)
+        if part: counts = {k: g*(1-part) for k, g in counts.items()}; counts[kind] = counts.get(kind, 0)+part*budget
+        if wave <= 4 and counts.get(8, 0) > 8: counts[2] = counts.get(2, 0)+counts[8]-8; counts[8] = 8  # une seule tortue tant que la défense débute
         # Trop de monde : l'or en trop passe aux ours (ou aux guerriers en début de partie), plus rares et plus solides.
-        small, big = counts.get(0, 0), 3 if wave >= 4 else 1
+        small, big = counts.get(0, 0), OVERFLOW.get(mission, 3) if wave >= 4 else 1
         room = WAVE_LIMIT-4-sum(g/GOLD[k] for k, g in counts.items() if k != 0)
+        if wave <= 3: room = min(room, EARLY.get(mission, room))
         if small > room: counts[0] = max(6, room*.8); counts[big] = counts.get(big, 0)+small-counts[0]
         groups = [[k, max(1, round(g/GOLD[k]))] for k, g in counts.items() if g >= GOLD[k]*.5] or [[1, max(1, round(budget/3))]]
         out.append(([[7, 1]] if wave == 10 else [])+groups)
     return out
+
+PACE = {0: (.5, .3), 1: (1.6, .6), 2: (1.1, .45), 3: (2.6, 1.2), 4: (1.5, .7), 5: (4.0, 2.5), 6: (4.5, 3.0), 7: (0.0, 0.0), 8: (2.4, 1.4)}  # secondes entre deux ennemis : usuel, minimum
+def timed(groups, wave):
+    """Ajoute l'intervalle de chaque groupe : un groupe nombreux se resserre pour sortir en 14 s environ. Les tortues passent devant ceux qu'elles protègent, le boss ouvre."""
+    slow, span = (1.35, 19.0) if wave <= 6 else (1.0, 14.0)  # entrées espacées tant que la défense se construit : les armées à tir lent ont le temps de tirer
+    order = sorted(groups, key=lambda g: {7: 0, 8: 1}.get(g[0], 2))
+    return [[k, c, 0.0 if c == 1 else round(max(PACE[k][1], min(PACE[k][0]*slow, span/c)), 2)] for k, c in order]
 
 # ---------- planche ----------
 FONT = lambda size, bold=False: ImageFont.truetype("C:/Windows/Fonts/%s.ttf" % ("segoeuib" if bold else "segoeui"), size)
@@ -133,14 +170,14 @@ def board(draw, sheet, origin, scale, routes, slots, big=True):
         draw.line([a, b], fill=(255, 196, 76), width=w); n = math.hypot(b[0]-a[0], b[1]-a[1]); ex, ey = (b[0]-a[0])/n, (b[1]-a[1])/n; t = w*2.6
         draw.polygon([(b[0]+ex*t, b[1]+ey*t), (b[0]-ey*t*.8, b[1]+ex*t*.8), (b[0]+ey*t*.8, b[1]-ex*t*.8)], fill=(255, 196, 76))
     fort = Image.open(ASSETS/"fortresses/forteresse_alliance_v001.png").convert("RGBA"); fort = fort.crop(fort.getbbox()); h = round(scale*6.6); fort = fort.resize((round(fort.width*h/fort.height), h), Image.LANCZOS)
-    x, y = P(*routes[0][-1]); sheet.paste(fort, (round(x-fort.width/2), round(y-h*.8)), fort)
+    _, dx, dy = side(routes); x, y = P(*routes[0][-1]); k = scale*2/27; sheet.paste(fort, (round(x+(dx+3)*k-fort.width/2), round(y+(dy+23)*k-h)), fort)
 
 def main(existing_path, sheet_path, report_path):
     existing = json.load(open(existing_path, encoding="utf8")); old = {m["n"]: cells(m["routes"]) for m in existing}; report = []; drawn = {}
     for n, (name, routes, count, rhythm, kinds) in MISSIONS.items():
         check(routes); mine = cells(routes); near = max((likeness(mine, c), k) for k, c in old.items()); sib = max((likeness(mine, cells(MISSIONS[k][1])), k) for k in MISSIONS if k != n)
-        slots = place(routes, count, random.Random(n)); lists = waves(n); drawn[n] = (slots, lists)
-        report.append({"mission": n, "nom": name, "routes": routes, "emplacements": slots, "vagues": lists, "attaquants": sum(c for w in lists for _, c in w), "or": sum(GOLD[k]*c for w in lists for k, c in w),
+        slots = place(n, routes, count, random.Random(n)); lists = waves(n); drawn[n] = (slots, lists)
+        report.append({"mission": n, "nom": name, "routes": routes, "cote": side(routes)[0], "emplacements": slots, "vagues": [timed(w, i+1) for i, w in enumerate(lists)], "attaquants": sum(c for w in lists for _, c in w), "or": sum(GOLD[k]*c for w in lists for k, c in w),
                        "pv": sum(HP[k]*c for w in lists for k, c in w), "longueurs": [F.poly_len(r) for r in routes], "cible_pv_forteresse": round(target(n), 1), "ressemblance_jeu": [round(near[0], 2), near[1]], "ressemblance_essai": [round(sib[0], 2), sib[1]]})
     json.dump(report, open(report_path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     CW, CH, TOP = 900, 560, 620; sheet = Image.new("RGB", (CW*2, TOP+CH*5), (14, 26, 30)); draw = ImageDraw.Draw(sheet)

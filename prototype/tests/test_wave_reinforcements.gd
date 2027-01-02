@@ -9,9 +9,9 @@ const Profile = preload("res://scripts/meta_profile.gd")
 const Scout = preload("res://scripts/mission_scout.gd")
 const SAMPLE: Array = [[3,2,5,0.6],[5,4,2,1.5],[3,0,4,0.4]]
 ## Horde après le renfort des talents du sommet, v0.353 (décision du porteur, 27 décembre 2026 : « Fureur et chaman ») :
-## mission -> [coefficient de PV Normal, coefficient héroïque, sangliers par vague (3, 5 et 7), éclaireurs elfes par vague (4, 6 et 8)]. Réglages de prototype, fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
+## mission -> [coefficient de PV Normal, coefficient héroïque, sangliers par vague (3, 5 et 7), éclaireurs elfes par vague (4, 6 et 8)]. Missions 12, 14, 17 et 20 retirées : champs de bataille propres (`test_unique_missions.gd`). Réglages de prototype, fiche `design/Arbres_Horde_fin_campagne_v0347.md`.
 const HORDE_V353: Dictionary = {
-	4:[119,196,0,0],9:[119,192,0,2],12:[123,176,0,0],14:[111,194,0,0],17:[125,175,0,0],20:[111,187,0,3],21:[111,168,0,0],23:[100,170,0,0],24:[118,166,0,0],25:[104,173,0,0],26:[110,164,0,0],27:[118,160,0,0],
+	4:[119,196,0,0],9:[119,192,0,2],21:[111,168,0,0],23:[100,170,0,0],24:[118,166,0,0],25:[104,173,0,0],26:[110,164,0,0],27:[118,160,0,0],
 	29:[103,170,0,0],31:[117,153,0,2],34:[122,155,2,0],35:[115,147,0,0],37:[118,153,0,2],39:[115,145,0,0],40:[104,155,0,0],42:[120,135,0,0],43:[101,154,0,1],45:[112,152,0,0],48:[112,147,0,0],49:[121,143,0,0],
 	51:[100,143,0,0],52:[111,134,0,0],53:[100,152,0,0],54:[106,138,0,0],57:[109,151,0,0],59:[103,157,0,0],61:[111,142,0,0],69:[102,139,0,1],70:[111,125,5,0],73:[114,120,0,0],74:[117,112,0,0],75:[110,115,0,0],
 	77:[111,131,0,0],78:[114,119,0,0],79:[117,119,8,2],80:[120,116,4,0],81:[108,116,10,0],82:[118,108,7,0],83:[111,127,0,0],84:[100,119,10,0],85:[124,117,0,2],86:[103,108,8,0],87:[111,125,0,1],88:[112,122,0,0],
@@ -136,7 +136,7 @@ func verify_catalogue() -> void:
 			check(counted == expected,"Faction %d, mission %d : la reconnaissance compte les renforts" % [faction,number])
 	check(Catalogue.wave_reinforcements(1,0).is_empty() and Catalogue.wave_reinforcements(1,2).is_empty(),"Pas de renfort hors du tableau ni pour une faction inconnue")
 	# Réglages de la v0.252 (fiche `design/Missions_renforts_v0252.md`), plus cinq en v0.256 (Alliance 13, 40, 132 ; Horde 34, 43 ; fiche `design/Missions_renforts_v0256.md`), cinq en v0.344 (Horde 56, 95, 101, 128, 142 ; fiche `design/Arbres_Horde_campagne_v0343.md`), puis seize missions de la Horde encore trop faciles (fiche `design/Missions_faciles_Horde.md`) ; missions 2 et 3 laissées sans renfort.
-	check(Catalogue.WAVE_REINFORCEMENTS[0].keys() == [13,16,23,33,39,40,72,79,105,132,173,178,180] and Catalogue.WAVE_REINFORCEMENTS[1].keys() == [5,6,8,9,10,11,16,19,20,22,30,31,34,36,37,38,41,43,44,56,62,64,69,70,72,79,80,81,82,84,85,86,87,89,90,91,92,95,96,97,99,101,102,105,107,108,109,112,115,117,118,119,121,128,131,134,136,141,142,146,149,151,152,155,158,159,161,165,166,171,172,173,175,176,179,180,182,191,192,194,199],"Les 94 réglages renforcés")
+	check(Catalogue.WAVE_REINFORCEMENTS[0].keys() == [23,33,39,40,72,79,105,132,173,178,180] and Catalogue.WAVE_REINFORCEMENTS[1].keys() == [5,6,8,9,10,22,30,31,34,36,37,38,41,43,44,56,62,64,69,70,72,79,80,81,82,84,85,86,87,89,90,91,92,95,96,97,99,101,102,105,107,108,109,112,115,117,118,119,121,128,131,134,136,141,142,146,149,151,152,155,158,159,161,165,166,171,172,173,175,176,179,180,182,191,192,194,199],"Les 94 réglages renforcés")
 	# Quantités de la v0.344 : l'armée de référence gagne encore la mission 95 avec 30 sprinters par vague, donc les suites de chapitre ne verraient pas une erreur de saisie.
 	var v344: Dictionary = {56:11}
 	for number in v344: check(Catalogue.wave_reinforcements(number,1) == [[3,2,v344[number],0.6],[5,2,v344[number],0.6],[7,2,v344[number],0.6]],"Horde, mission %d : %d sprinters aux vagues 3, 5 et 7" % [number,v344[number]])
@@ -156,9 +156,9 @@ func verify_catalogue() -> void:
 ## La victoire de l'armée de référence ne suffit pas à protéger ces valeurs : elle gagne aussi avec beaucoup d'autres.
 func verify_easy_horde_missions() -> void:
 	var early: Array = [3,5,7];var late: Array = [4,6,8]
-	var expected: Dictionary = {8:[[[late,4,2]],124,186],10:[[[late,4,2]],122,186],16:[[[early,2,14],[late,4,3]],106,178],19:[[[early,2,10],[late,4,4]],104,182],30:[[[late,4,2]],100,157],36:[[[late,4,1]],119,150],62:[[[early,2,8]],118,121],72:[[[early,2,8]],118,123]}
+	var expected: Dictionary = {8:[[[late,4,2]],124,186],10:[[[late,4,2]],122,186],30:[[[late,4,2]],100,157],36:[[[late,4,1]],119,150],62:[[[early,2,8]],118,121],72:[[[early,2,8]],118,123]}
 	expected.merge({5:[[[late,4,2]],107,190],6:[[[late,4,2]],121,210],64:[[[late,4,2]],104,127],117:[[[early,2,10]],120,122],158:[[[late,4,1]],136,113],176:[[[early,2,5]],146,126]})
-	check(expected.size() == 14,"14 missions contrôlées")
+	check(expected.size() == 12,"12 missions contrôlées : les 16 et 19 ont désormais leur propre champ de bataille et leurs propres vagues")
 	for number in expected:
 		var groups: Array = []
 		for part in expected[number][0]:

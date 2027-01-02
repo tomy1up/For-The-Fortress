@@ -298,7 +298,7 @@ func _free(box: Rect2, layout: Dictionary, placed: Array[Dictionary]) -> bool:
 		if _path_hits(path,box.grow(4.0)) or box.grow(6).has_point(entry_center(path)): return false
 	for slot in layout.slots:
 		if box.intersects(Rect2(slot-Vector2(7.75,4.75),Vector2(15.5,9.5))): return false
-	if box.intersects(fortress_area(layout.paths[0][-1],faction).grow(2)): return false
+	if box.intersects(fortress_area(layout.paths[0][-1],faction,str(definition.get("fortress_side","east"))).grow(2)): return false
 	for piece in placed:
 		if box.grow(1).intersects(piece.box): return false
 	return true
@@ -345,19 +345,22 @@ func _draw_entry(path: PackedVector2Array, index: int, font: Font) -> void:
 	var text: String = str(index+1)
 	draw_string(font,center+Vector2(-font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x*0.5,(font.get_ascent(10)-font.get_descent(10))*0.5),text,HORIZONTAL_ALIGNMENT_LEFT,-1,10,INK)
 
-static func fortress_area(point: Vector2, for_faction: int) -> Rect2:
+static func fortress_area(point: Vector2, for_faction: int, board_side: String = "east") -> Rect2:
 	var source: Rect2 = FortressArt.SOURCES[FortressArt.side(for_faction)]
-	return Rect2(point+Vector2(4,0),Vector2(24,roundf(24*source.size.y/source.size.x)))
+	var extent := Vector2(24,roundf(24*source.size.y/source.size.x))
+	return Rect2(point+{"east":Vector2(4,0),"south":Vector2(-28,0),"north":Vector2(4,-extent.y+2),"west":Vector2(-28,-extent.y+2)}[board_side],extent)
 
 ## Forteresse de la faction jouée, reliée à la fin du trajet.
 func _draw_fortress(point: Vector2) -> void:
 	var side: int = FortressArt.side(faction)
 	var tint := Color("b8d7e8") if side == 0 else Color("ecc8a0")
-	draw_line(point,point+Vector2(9,10),INK,3.0,true)
-	draw_line(point,point+Vector2(9,10),tint,1.2,true)
+	var board_side: String = str(definition.get("fortress_side","east"))
+	var link: Vector2 = Vector2(9,10)*Vector2(Plateau.FORTRESS_SHIFTS[board_side].sign())
+	draw_line(point,point+link,INK,3.0,true)
+	draw_line(point,point+link,tint,1.2,true)
 	draw_circle(point,3.0,INK,true,-1,true)
 	draw_circle(point,2.0,tint,true,-1,true)
-	var area: Rect2 = fortress_area(point,faction)
+	var area: Rect2 = fortress_area(point,faction,board_side)
 	var texture: Texture2D = _shrunk(FortressArt.BUILDINGS[side],Vector2i(area.size),false,Rect2i(FortressArt.SOURCES[side]))
 	if texture != null: draw_texture_rect(texture,area,false)
 

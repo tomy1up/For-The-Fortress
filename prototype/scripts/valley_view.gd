@@ -1926,7 +1926,7 @@ func marker_obstacles() -> Dictionary:
 		var point: Vector2 = project(_map_slots()[slot])
 		diamonds.append(slot_diamond(point))
 		if model != null and not model.defenders[slot].is_empty(): bodies.append(defender_footprint(point,int(model.defenders[slot].type)))
-	var castle: Vector2 = fortress_center(project(_map_path()[-1]))
+	var castle: Vector2 = castle_center()
 	return {"bodies":bodies,"diamonds":diamonds,"castle":castle,"fortress":Rect2(castle+KEYCAP_FORTRESS.position,KEYCAP_FORTRESS.size)}
 
 ## Contacts d'un cartouche (avec sa marge) : défenseur, autre losange, zone de la forteresse.
@@ -2048,7 +2048,16 @@ static func covered_route_bands(sections: Array[PackedVector2Array], center: Vec
 
 static func _clipped_band(points: PackedVector2Array, half_width: float, fence: PackedVector2Array) -> Array[PackedVector2Array]:
 	var patches: Array[PackedVector2Array] = []
-	for stroke in Geometry2D.offset_polyline(points,half_width,Geometry2D.JOIN_MITER,Geometry2D.END_BUTT):
+	var strokes: Array[PackedVector2Array] = Geometry2D.offset_polyline(points,half_width,Geometry2D.JOIN_MITER,Geometry2D.END_BUTT)
+	if points.size() > 2 and strokes.any(func(stroke: PackedVector2Array) -> bool: return Geometry2D.is_polygon_clockwise(stroke)):
+		# Route qui se recoupe : la bande entoure un trou, qui serait peint plein. Deux moitiés, coupées au milieu d'un segment, n'en entourent pas.
+		var cut: int = points.size()/2
+		var middle: Vector2 = (points[cut-1]+points[cut])*0.5
+		var first: PackedVector2Array = points.slice(0,cut);first.append(middle)
+		var second := PackedVector2Array([middle]);second.append_array(points.slice(cut))
+		patches.append_array(_clipped_band(first,half_width,fence));patches.append_array(_clipped_band(second,half_width,fence))
+		return patches
+	for stroke in strokes:
 		for patch in Geometry2D.intersect_polygons(stroke,fence):
 			if patch.size() < 3 or Geometry2D.triangulate_polygon(patch).is_empty(): continue
 			patch.append(patch[0])
@@ -2114,28 +2123,33 @@ static func scenery_bounds(item: Dictionary) -> Rect2:
 	if item.kind in ["willow","ruin","reeds"]: return MarshArt.bounds(center,item.kind)
 	return Rect2(center+Vector2(-16,-46),Vector2(32,60)) if item.kind == "pine" else Rect2(center+Vector2(-13,-14),Vector2(26,23))
 
-static func scenery_for(definition: Dictionary) -> Array[Dictionary]:
+## `everywhere` : sans tenir compte des vides du plateau (outil qui dessine les silhouettes).
+static func scenery_for(definition: Dictionary, everywhere: bool = false) -> Array[Dictionary]:
 	# Habillage des nouveaux terrains uniquement. Aucun tirage du générateur de combat.
 	var result: Array[Dictionary] = []
 	var mountain: bool = definition.get("decoration","") == "mountain"
 	var marsh: bool = definition.get("decoration","") == "marsh"
-	if not mountain and not marsh and definition.get("id","") not in Model.Maps.CHAPTER_ONE_MAPS: return result
+	if not mountain and not marsh and definition.get("id","") not in Model.Maps.CHAPTER_ONE_MAPS and not Model.Maps.Unique.BOARDS.has(definition.get("id","")): return result
 	if not Model.Maps.validation_error(definition).is_empty(): return result
 	var board := PackedVector2Array([project(Vector2.ZERO),project(Vector2(definition.size.x,0)),project(Vector2(definition.size)),project(Vector2(0,definition.size.y))])
-	var reserved: Array[Rect2] = [fortress_bounds(project(definition.path_points[-1])).grow(12)]
+	var reserved: Array[Rect2] = [fortress_bounds(project(definition.path_points[-1]),fortress_shift(definition)).grow(12)]
 	for route in routes_for(definition): reserved.append(Rect2(project(route.path_points[0])+Vector2(-60,-43),Vector2(116,65)))
 	for slot in definition.slots: reserved.append(Rect2(project(slot)+Vector2(-44,-78),Vector2(88,110)))
 	var candidates: Array[Dictionary] = []
 	var seed_value: int = absi(String(definition.id).hash())
-	for x in range(12):
-		for y in range(7):
+	var unique: bool = Model.Maps.Unique.BOARDS.has(definition.id)
+	var finer: int = 2 if unique else 1 # plus d'emplacements : il en faut plus de places possibles pour garder un décor
+	for x in range(12*finer):
+		for y in range(7*finer):
 			var order: int = (x*29+y*47+seed_value)%101
 			var kind: String = ["pine","shrub","rock"][order%3]
 			if marsh: kind = ["reeds","ruin","willow"][order%3]
 			if mountain and kind == "shrub": kind = "rock"
-			candidates.append({"point":Vector2(0.8+x*1.45,0.8+y*1.35),"kind":kind,"order":order})
+			candidates.append({"point":Vector2(0.8+x*1.45/finer,0.8+y*1.35/finer),"kind":kind,"order":order})
 	candidates.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.order < b.order)
+	var land: Dictionary = DecorArt.land(str(definition.id)) if unique and not everywhere else {} # ces plateaux ont leurs vides : rien n'y flotte
 	for candidate in candidates:
+		if not land.is_empty() and not DecorArt.on_land(land,candidate.point): continue
 		var area: Rect2 = scenery_bounds(candidate)
 		var clear: bool = true
 		for corner in [area.position,Vector2(area.end.x,area.position.y),area.end,Vector2(area.position.x,area.end.y)]:
@@ -2390,7 +2404,7 @@ func _stage_board(definition: Dictionary) -> void:
 	for item in terrain_details: _at(project(item.point).y,STAGE_BEHIND,"detail",_draw_terrain_detail.bind(item))
 	if model != null: _stage_decor_props(definition)
 	var anchor: Vector2 = project(_map_path()[-1])
-	_at(fortress_center(anchor).y,STAGE_BEHIND,"fortress",_draw_fortress.bind(anchor))
+	_at(castle_center().y,STAGE_BEHIND,"fortress",_draw_fortress.bind(anchor))
 
 func _stage_decor_props(definition: Dictionary) -> void:
 	for prop in DecorArt.props(str(definition.id),str(definition.decoration),model.faction): _at(project(prop.point).y,STAGE_BEHIND,"prop",_draw_decor_prop.bind(prop))
@@ -2456,7 +2470,7 @@ func _draw_defender_actor(slot: int, point: Vector2) -> void:
 	_draw_warlord_rally(slot)
 	_draw_defender(point,defender.type,defender.get("level",1),defender.get("branch",-1),defender_pose(slot))
 	# Anneau de niveau (v0.307, maquettes 21ce9a4a et d4392fb3) : juste après le badge, à la profondeur de l'appui du défenseur.
-	if level_rings.has(slot): _draw_level_ring(point+level_badge_spot(point,project(_map_path()[-1])),float(level_rings[slot]))
+	if level_rings.has(slot): _draw_level_ring(point+level_badge_spot(point,project(_map_path()[-1]),castle_shift()),float(level_rings[slot]))
 
 ## Marques à plat d'un ennemi : givre, aura de champion, anneau d'inspection et ombre. Sous terre, il ne reste que l'ombre de la pose qui s'enfonce.
 func _draw_enemy_marks(enemy: Dictionary, point: Vector2) -> void:
@@ -2734,7 +2748,12 @@ func entry_label_layouts() -> Array[Dictionary]:
 		for entry in entry_forecast:
 			if entry.route_id==route_id: count = int(entry.count)
 		var width: float = ENTRY_LABEL_NUMBER if count < 0 else maxf(ENTRY_LABEL_COUNT,ENTRY_COUNT_AT+font.get_string_size("×%d" % count,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+8.0)
-		var origin: Vector2=project(model.routes[index].path_points[0])+Vector2(-width/2.0,-76.0-ENTRY_LABEL_HEIGHT)
+		var gate: Vector2 = project(model.routes[index].path_points[0])
+		var origin: Vector2 = gate+Vector2(-width/2.0,-76.0-ENTRY_LABEL_HEIGHT)
+		if Model.Maps.Unique.BOARDS.has(model.map_definition.id): # entrées de tous les côtés : le cartouche se tient derrière la flèche, hors du plateau
+			var forward: Vector2 = gate.direction_to(project(model.routes[index].path_points[1]))
+			var behind: Vector2 = gate-forward*(ENTRANCE_ARROW_GAP+ENTRANCE_ARROW_LENGTH+4.0)
+			origin = behind-Vector2(width if forward.x > 0.0 else 0.0,ENTRY_LABEL_HEIGHT if forward.y > 0.0 else 0.0)
 		result.append({"area":Rect2(origin,Vector2(width,ENTRY_LABEL_HEIGHT)),"number":index+1,"count":count,"main":not busiest_route.is_empty() and route_id == busiest_route,"color":entry_color(index)})
 	var areas: Array[Rect2] = []
 	for entry in result: areas.append(entry.area)
@@ -2830,8 +2849,8 @@ static func breach_shift(center: Vector2, width: float, top: float, bars: Array[
 	return best
 
 func _draw_breach_feedback() -> void:
-	var area: Rect2 = fortress_bounds(project(_map_path()[-1]))
-	var center: Vector2 = fortress_center(project(_map_path()[-1]))
+	var area: Rect2 = castle_bounds()
+	var center: Vector2 = castle_center()
 	# Cartouche à l'écu fendu (v0.280, dessin de Codex validé) : pointe vers la forteresse, teintes renforcées quand l'arrivée est fatale.
 	var fatal: bool = model.fortress_hp <= 0
 	var text: String = breach_text(breach_feedback.count,breach_feedback.damage)
@@ -3168,8 +3187,8 @@ static func near_fortress(point: Vector2, radius: float) -> bool:
 			if Geometry2D.is_point_in_polygon(point+Vector2.from_angle(TAU*step/24.0)*radius,PackedVector2Array(shape)): return true
 	return behind_fortress(point)
 
-static func level_badge_spot(center: Vector2, anchor: Vector2) -> Vector2:
-	var castle: Vector2 = fortress_center(anchor)
+static func level_badge_spot(center: Vector2, anchor: Vector2, shift: Vector2 = FORTRESS_SHIFTS.east) -> Vector2:
+	var castle: Vector2 = fortress_center(anchor,shift)
 	if center.y >= castle.y: return BADGE_SPOTS[0]
 	for spot in BADGE_SPOTS:
 		if not behind_fortress(center+spot-castle): return spot
@@ -3177,7 +3196,7 @@ static func level_badge_spot(center: Vector2, anchor: Vector2) -> Vector2:
 
 func _draw_level_badge(center: Vector2, level: int, branch: int) -> void:
 	if level > 1:
-		var badge: Vector2 = center + level_badge_spot(center,project(_map_path()[-1]))
+		var badge: Vector2 = center + level_badge_spot(center,project(_map_path()[-1]),castle_shift())
 		_unit_disk(badge,11 if level == 4 else 9,Color("7b6c41") if level == 4 else Color("304d42"))
 		var badge_text: String = str(level) + ("A" if branch == 0 else "B") if level == 4 else str(level)
 		draw_string(font,badge+Vector2(-7 if level == 4 else -3,4),badge_text,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("efe0b8"))
@@ -3204,11 +3223,25 @@ static func fortress_style(faction: int) -> Dictionary:
 		return {"faction":1,"wall":Color("956746"),"shade":Color("624c3c"),"roof":Color("a63f31"),"flag":Color("bd4936"),"trim":Color("c5bda7")}
 	return {"faction":0,"wall":Color("c2c8b6"),"shade":Color("84958a"),"roof":Color("356582"),"flag":Color("376b99"),"trim":Color("d9b968")}
 
-static func fortress_center(anchor: Vector2) -> Vector2:
-	return anchor+Vector2(68,26) # Cour allongée pour dégager les placements des nouvelles silhouettes.
+## Forteresse dans le prolongement du chemin : décalage de son centre selon le côté donné par la carte (`fortress_side`). « east » : cour allongée, pour dégager les
+## placements des nouvelles silhouettes. Vers le haut de l'écran, elle reste plus près de la route pour ne pas cacher ce qui passe derrière.
+const FORTRESS_SHIFTS: Dictionary = {"east":Vector2(68,26),"south":Vector2(-68,26),"north":Vector2(54,-21),"west":Vector2(-54,-21)}
+static func fortress_shift(definition: Dictionary) -> Vector2:
+	return FORTRESS_SHIFTS[str(definition.get("fortress_side","east"))]
 
-static func fortress_bounds(anchor: Vector2) -> Rect2:
-	return Rect2(fortress_center(anchor)+Vector2(-50,-101),Vector2(106,124))
+static func fortress_center(anchor: Vector2, shift: Vector2 = FORTRESS_SHIFTS.east) -> Vector2:
+	return anchor+shift
+
+static func fortress_bounds(anchor: Vector2, shift: Vector2 = FORTRESS_SHIFTS.east) -> Rect2:
+	return Rect2(fortress_center(anchor,shift)+Vector2(-50,-101),Vector2(106,124))
+
+## Centre et cadre de la forteresse de la carte affichée.
+func castle_shift() -> Vector2:
+	return fortress_shift(model.map_definition if model != null else {})
+func castle_center() -> Vector2:
+	return fortress_center(project(_map_path()[-1]),castle_shift())
+func castle_bounds() -> Rect2:
+	return fortress_bounds(project(_map_path()[-1]),castle_shift())
 
 static func fortress_condition(hp: int, maximum: int) -> int:
 	if hp <= 0: return 3
@@ -3224,8 +3257,8 @@ const FORTRESS_GAUGE_INK := Color("111b1b")
 const FORTRESS_GAUGE_GROUND := Color("28312e")
 const FORTRESS_GAUGE_FILLS: Array[Color] = [Color("c8d08c"),Color("e2be78"),Color("ef8c7c"),Color("ef8c7c")] # selon `fortress_condition`
 const FORTRESS_GAUGE_EDGES: Array[Color] = [Color("73755b"),Color("73755b"),Color("a56459"),Color("a56459")]
-static func fortress_gauge_area(anchor: Vector2) -> Rect2:
-	return Rect2(fortress_center(anchor)+Vector2(-FORTRESS_GAUGE_SIZE.x*0.5,FORTRESS_GAUGE_DROP),FORTRESS_GAUGE_SIZE)
+static func fortress_gauge_area(anchor: Vector2, shift: Vector2 = FORTRESS_SHIFTS.east) -> Rect2:
+	return Rect2(fortress_center(anchor,shift)+Vector2(-FORTRESS_GAUGE_SIZE.x*0.5,FORTRESS_GAUGE_DROP),FORTRESS_GAUGE_SIZE)
 
 ## Largeur remplie, au pixel : 2 px au moins tant qu'il reste un PV.
 static func fortress_gauge_fill(hp: int, maximum: int) -> float:
@@ -3240,7 +3273,7 @@ func fortress_gauge_visible() -> bool:
 func _draw_board_captions() -> void:
 	if not fortress_gauge_visible(): return
 	var condition: int = fortress_condition(model.fortress_hp,model.max_hp)
-	var area: Rect2 = fortress_gauge_area(project(_map_path()[-1]))
+	var area: Rect2 = fortress_gauge_area(project(_map_path()[-1]),castle_shift())
 	draw_rect(area.grow(1.0),FORTRESS_GAUGE_INK)
 	draw_rect(area,FORTRESS_GAUGE_EDGES[condition])
 	var inner: Rect2 = area.grow(-1.0)
@@ -3251,15 +3284,15 @@ func _draw_board_captions() -> void:
 ## Cour de la forteresse : à plat, sous les volumes.
 func _draw_fortress_yard(anchor: Vector2) -> void:
 	var terrain: Dictionary = _terrain_board.shown
-	if terrain.has("yard"):
-		draw_texture_rect(terrain.yard,Rect2(anchor+terrain.yard_rect.position,terrain.yard_rect.size),false) # Cour dallée dessinée par Codex.
-		return
-	var center: Vector2 = fortress_center(anchor)
-	draw_colored_polygon(PackedVector2Array([anchor+Vector2(-12,0),anchor+Vector2(36,-5),center+Vector2(43,3),center+Vector2(0,23)]),Color("576650"))
+	var shift: Vector2 = castle_shift()
+	draw_set_transform(anchor,0.0,Vector2(signf(shift.x),signf(shift.y))) # la cour part vers la forteresse, de quelque côté qu'elle soit
+	if terrain.has("yard"): draw_texture_rect(terrain.yard,terrain.yard_rect,false) # Cour dallée dessinée par Codex.
+	else: draw_colored_polygon(PackedVector2Array([Vector2(-12,0),Vector2(36,-5),Vector2(111,29),Vector2(68,49)]),Color("576650"))
+	draw_set_transform(Vector2.ZERO)
 
 ## Bâtiment, dégâts, souverain et drapeau, à l'appui du bâtiment (`fortress_center`).
 func _draw_fortress(anchor: Vector2) -> void:
-	var center: Vector2 = fortress_center(anchor)
+	var center: Vector2 = fortress_center(anchor,castle_shift())
 	var faction: int = FortressArt.side(model.faction if model != null else 0)
 	var style: Dictionary = fortress_style(faction)
 	var condition: int = fortress_condition(model.fortress_hp,model.max_hp) if model != null else 0
@@ -4023,8 +4056,8 @@ static func theft_groups(events: Array, now: float) -> Array[Dictionary]:
 	return groups.filter(func(group: Dictionary) -> bool: return now-float(group.latest) < THEFT_EVENT_DURATION)
 
 ## Cadre de la pastille : à droite des limites de la forteresse, sinon à gauche ; les pastilles suivantes montent de 28 px.
-static func theft_area(at: Vector2, width: float, row: int) -> Rect2:
-	var bounds: Rect2 = fortress_bounds(project(at))
+static func theft_area(at: Vector2, width: float, row: int, shift: Vector2 = FORTRESS_SHIFTS.east) -> Rect2:
+	var bounds: Rect2 = fortress_bounds(project(at),shift)
 	var place := Vector2(bounds.end.x+10.0,bounds.position.y+50.0-28.0*row)
 	if place.x+width > THEFT_RIGHT_EDGE: place.x = bounds.position.x-width-10.0
 	return Rect2(place,Vector2(width,25.0))
@@ -4032,7 +4065,7 @@ static func theft_area(at: Vector2, width: float, row: int) -> Rect2:
 ## Cadres des pastilles de vol visibles, rangée par rangée (v0.308 : le signal de la porte s'en écarte, maquette cdc81dbd).
 func theft_areas() -> Array[Rect2]:
 	var areas: Array[Rect2] = []
-	for group in theft_groups(model.affix_events,model.elapsed): areas.append(theft_area(group.at,font.get_string_size("−%d or" % int(group.amount),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+40.0,areas.size()))
+	for group in theft_groups(model.affix_events,model.elapsed): areas.append(theft_area(group.at,font.get_string_size("−%d or" % int(group.amount),HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+40.0,areas.size(),castle_shift()))
 	return areas
 
 func _draw_thefts() -> void:

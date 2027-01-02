@@ -1,6 +1,6 @@
 # Missions uniques — cadre des 200 missions
 
-**Statut.** Demande du porteur, nuit du 1er au 2 janvier 2027. Le principe est décidé. Les règles chiffrées, les noms, les tracés et les vagues ci-dessous sont des **propositions de Claude Code à confirmer** : rien n'est branché dans le jeu, rien n'est simulé.
+**Statut.** Demande du porteur, nuit du 1er au 2 janvier 2027. Le principe est décidé. Les règles chiffrées, les noms, les tracés et les vagues ci-dessous sont des **propositions de Claude Code à confirmer** : le cadre des 200 missions reste une proposition ; seul le chapitre 2 est jouable, voir plus bas.
 
 ## Décision du porteur
 
@@ -50,26 +50,36 @@ Les bornes de 40 à 70 % sont conservées, mais la cible descend au fil de la ca
 
 Les missions 1 à 3 restent faciles pour la prise en main. L'équilibre entre les trois arbres et entre les deux factions garde ses règles. Les PV ennemis servent au réglage final, une fois la carte et les vagues fixées.
 
-## Essai : chapitre 2
+## Chapitre 2 jouable (2 janvier 2027)
 
-![Dix champs de bataille d'essai](essais/missions_uniques/essai_11_20.webp)
+**Statut.** Les missions 11 à 20 sont branchées dans le jeu sur la branche `feature/missions-uniques`, non publiées. Tracés, noms, vagues et valeurs : réglages de prototype à confirmer par le porteur après essai.
 
-| Mission | Nom d'essai | Entrées | Emplacements | Attaquants | Rythme |
-| --- | --- | --- | --- | --- | --- |
-| 11 | Le Gué des Tortues | 1 | 6 | 219 | Montée régulière |
-| 12 | La Spirale Noyée | 1 | 7 | 339 | Marée de loups |
-| 13 | L'Escalier des Sangliers | 1 | 5 | 278 | Départ rapide, chemin court |
-| 14 | La Lente Avancée | 1 | 4 | 100 | Peu d'ennemis, très solides |
-| 15 | Les Deux Rives | 2 | 8 | 189 | Deux fronts opposés |
-| 16 | Le Nœud du Gué | 1 | 5 | 134 | Coups de force, chemin qui se recoupe |
-| 17 | Voie Courte, Voie Longue | 2 | 6 | 163 | Deux vitesses |
-| 18 | L'Îlot Fendu | 1, puis 2 voies | 7 | 261 | Flux et reflux |
-| 19 | Le Grand Détour | 1 | 8 | 165 | Trois assauts |
-| 20 | Les Remparts Renversés | 2 | 6 | 179 | Crescendo, forteresse au fond |
+![Les dix plateaux dans l'écran de combat](essais/missions_uniques/plateaux_en_jeu.webp)
 
-Ressemblance la plus forte avec une carte actuelle : 56 % (mission 15). Entre deux essais : 34 %. Outil : `prototype/tools/map_forge/missions_uniques.py`.
+[Comparaison avec les anciennes cartes](essais/missions_uniques/essai_11_20.webp)
 
-Ce chapitre introduit les deux entrées dès la mission 15 ; aujourd'hui elles arrivent à la 21.
+| Mission | Nom | Entrées | Emplacements | Attaquants | Rythme | PV ennemis A / H | Normal A / H | Héroïque A / H |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | Le Gué des Tortues | 1 | 6 | 201 | Montée régulière | 140 / 143 % | 70 / 69 % | 72 / 69 % |
+| 12 | La Spirale Noyée | 1 | 7 | 244 | Marée | 167 / 173 % | 59 / 69 % | 71 / 66 % |
+| 13 | L'Escalier des Sangliers | 1 | 5 | 209 | Départ rapide | 147 / 133 % | 57 / 69 % | 56 / 56 % |
+| 14 | La Lente Avancée | 1 | 4 | 111 | Peu et lourds | 159 / 155 % | 57 / 67 % | 64 / 72 % |
+| 15 | Les Deux Rives | 2 | 8 | 176 | Deux fronts | 131 / 129 % | 62 / 67 % | 71 / 61 % |
+| 16 | Le Nœud du Gué | 1 | 5 | 116 | Coups de force | 173 / 170 % | 65 / 69 % | 70 / 67 % |
+| 17 | Voie Courte, Voie Longue | 2 | 6 | 159 | Deux vitesses | 158 / 145 % | 65 / 62 % | 68 / 55 % |
+| 18 | L'Îlot Fendu | 2 | 7 | 272 | Flux et reflux | 124 / 123 % | 63 / 72 % | 70 / 65 % |
+| 19 | Le Grand Détour | 1 | 8 | 126 | Trois assauts | 169 / 165 % | 66 / 60 % | 71 / 65 % |
+| 20 | Les Remparts Renversés | 2 | 6 | 171 | Crescendo | 165 / 168 % | 62 / 71 % | 67 / 64 % |
+
+Normal et Héroïque : PV de forteresse gardés par la meilleure de neuf armées de trois unités, chaque arbre de talents sur ses meilleurs emplacements. Normal sur 30 tirages, première carte de bonus. Héroïque sur 15 tirages, joueur avisé. Les mesures n'utilisent que trois défenseurs : un joueur qui remplit sa carte a plus de marge.
+
+- **Arrivées** (remarque du porteur, 2 janvier 2027) : toutes par les deux bords du fond, jamais par le bas. Un test le contrôle. Les décors de Codex partent aujourd'hui tous du bord gauche ; sa réponse sur la faisabilité est attendue avant de figer les cartes.
+- **Ressemblance** la plus forte avec une autre carte du jeu : 51 % ; entre deux nouvelles cartes : 50 %. Limite du test : 62 %.
+- **Arbres de talents** : en Normal, deux arbres sur trois au moins gardent environ un tiers de la forteresse ou plus. Le troisième reste souvent faible, surtout le troisième de la Horde.
+- **Sensibilité** : sur plusieurs cartes, un seul point de PV ennemis change le résultat de dix à vingt points. Les valeurs sont donc à juger en jouant.
+- **Anciens renforts** des missions 11, 13, 16, 19 et 20 retirés : chaque mission a ses propres vagues.
+
+Outils : `prototype/tools/map_forge/missions_uniques.py` (tracés, vagues), `brancher_missions_uniques.py` (écriture dans le jeu), `mesurer.py` et `prototype/tools/unique_margins.gd` (mesures). Test : `prototype/tests/test_unique_missions.gd`.
 
 ## Étapes proposées
 

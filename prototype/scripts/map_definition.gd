@@ -9,6 +9,7 @@ const MineMaps = preload("res://scripts/mine_maps.gd")
 const SkyMaps = preload("res://scripts/sky_maps.gd")
 const CoastMaps = preload("res://scripts/coast_maps.gd")
 const NecroMaps = preload("res://scripts/necro_maps.gd")
+const Unique = preload("res://scripts/unique_missions.gd")
 ## Dix terrains de prototype du premier chapitre. Géométries à éprouver en jeu.
 const CHAPTER_ONE_MAPS: Dictionary = {
 	"ford_turns": {
@@ -580,6 +581,7 @@ static func for_id(id: String) -> Dictionary:
 	if SkyMaps.IDS.has(id): return SkyMaps.board(id)
 	if CoastMaps.IDS.has(id): return CoastMaps.board(id)
 	if NecroMaps.IDS.has(id): return NecroMaps.board(id)
+	if Unique.BOARDS.has(id): return Unique.board(id)
 	if id == "marsh_channels":
 		var shared: Array[Vector2] = [Vector2(8,6),Vector2(11,6),Vector2(11,2),Vector2(15,2),Vector2(15,6),Vector2(17,6)]
 		var upper: Array[Vector2] = [Vector2(0,1),Vector2(5,1),Vector2(5,4),Vector2(8,4)]
@@ -764,13 +766,20 @@ static func measured_length(points: Array) -> float:
 	for index in range(1,points.size()): total += points[index-1].distance_to(points[index])
 	return total
 
+## Emplacements d'une carte : six sur les premières, de quatre à huit depuis les missions au champ de bataille propre.
+const MIN_SLOTS: int = 4
+const MAX_SLOTS: int = 8
+## Côté de la forteresse, vu de la fin du chemin ; l'affichage la place ainsi dans le prolongement du trajet. Absent : « east », comme sur toutes les premières cartes.
+const FORTRESS_SIDES: Array[String] = ["east","south","north","west"]
+
 static func validation_error(data: Dictionary) -> String:
 	for key in ["id","title","size","path_points","slots","path_length","trees","decoration"]:
 		if not data.has(key): return "Donnée de carte absente : "+key
 	if not data.id is String or data.id.strip_edges().is_empty() or not data.title is String or data.title.strip_edges().is_empty(): return "Identité de carte invalide."
 	if not data.size is Vector2i or data.size.x < 1 or data.size.y < 1 or data.size.x > 64 or data.size.y > 64: return "Dimensions de carte invalides."
 	if not data.path_points is Array or (data.path_points.size() < 2 or data.path_points.size() > 512): return "Le chemin doit comporter au moins deux points."
-	if not data.slots is Array or data.slots.size() != 6: return "Le prototype nécessite six emplacements."
+	if not data.slots is Array or data.slots.size() < MIN_SLOTS or data.slots.size() > MAX_SLOTS: return "Une carte comporte de quatre à huit emplacements."
+	if data.has("fortress_side") and (not data.fortress_side is String or data.fortress_side not in FORTRESS_SIDES): return "Côté de la forteresse inconnu."
 	if not data.trees is Array or data.trees.size() > 128: return "Décor de carte invalide."
 	for list in [data.path_points,data.slots,data.trees]:
 		for point in list:

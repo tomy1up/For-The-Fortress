@@ -605,7 +605,7 @@ func _refresh_detail() -> void:
 	if Attackers.valid_set(definition.get("wave_set_id","")):
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\n%s" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty),Attackers.SHEET_LINES[definition.wave_set_id]]
 		mission_detail.tooltip_text = Attackers.rule_for_set(str(definition.wave_set_id))
-	if definition.get("wave_set_id","") == "ford_banks":
+	if Campaign.Unique.base_set(str(definition.get("wave_set_id",""))) == "ford_banks":
 		mission_detail.text = "%d vagues · PV ennemis : %d %%\nNouveau : tortue gardienne" % [definition.waves,Catalogue.faction_hp_percent(number,faction,difficulty)]
 		mission_detail.tooltip_text = "La tortue encaisse 25 % des dégâts des voisins proches, dans la limite de ses PV. Ne protège ni les autres tortues ni les boss. Mêmes tracés que le chapitre 1 ; nouvelles rencontres."
 	if definition.get("wave_set_id","") == "necro_revenants":
@@ -675,7 +675,7 @@ func _show_rewards(number: int) -> void:
 ## Nouvel attaquant d'un jeu de rencontres, −1 s'il n'en a pas.
 static func attacker_of(wave_set: String) -> int:
 	if Attackers.PROFILES.has(wave_set): return int(Attackers.PROFILES[wave_set][0])
-	return int({"ford_banks":8,"marsh_drowned":9,"citadel_garrison":10,"sky_eagles":11,"necro_revenants":12}.get(wave_set,-1))
+	return int({"ford_banks":8,"marsh_drowned":9,"citadel_garrison":10,"sky_eagles":11,"necro_revenants":12}.get(Campaign.Unique.base_set(wave_set),-1))
 
 ## Portrait du nouvel attaquant et pictogramme de l'affixe, au bas de la miniature (v0.292) ; leurs règles au survol.
 func _show_mission_images(definition: Dictionary) -> void:

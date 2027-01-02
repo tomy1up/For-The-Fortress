@@ -67,7 +67,7 @@ func verify_catalogue() -> void:
 		if OTHER_SETS.has(chapter): expected = OTHER_SETS[chapter]
 		for number in range((chapter-1)*10+1,chapter*10+1):
 			var definition: Dictionary = Catalogue.definition(number)
-			check(str(definition.get("wave_set_id","")) == expected,"Mission %d : jeu de rencontres %s" % [number,expected])
+			check(Catalogue.Unique.base_set(str(definition.get("wave_set_id",""))) == expected,"Mission %d : jeu de rencontres %s" % [number,expected])
 			check(number == 1 or definition.has("combat_affix"),"Mission %d : le biome garde son affixe" % number)
 	var values := {13:[70.0,0.9],14:[150.0,0.6],15:[15.0,1.4],16:[90.0,0.85],17:[60.0,1.0],18:[100.0,0.8]}
 	for type in values:

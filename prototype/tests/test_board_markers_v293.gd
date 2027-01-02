@@ -74,26 +74,32 @@ func verify_map(number: int) -> void:
 			check(label.number == index+1 and label.count == (-1 if busiest == -2 else 112 if index == busiest else 8) and label.main == (index == busiest) and label.color == View.entry_color(index),tag+" : numéro, effectif et entrée principale")
 			check(label.area.size.y == 24.0 and (label.area.size.x == 28.0 if busiest == -2 else label.area.size.x >= 64.0),tag+" : taille du cartouche")
 			if busiest > -2: check(35.0+view.font.get_string_size("×%d" % label.count,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+6.0 <= label.area.size.x,tag+" : l'effectif tient")
-			check(is_equal_approx(label.area.end.y,View.project(m.routes[index].path_points[0]).y-76.0) or label.area.position.distance_to(View.project(m.routes[index].path_points[0])+Vector2(-label.area.size.x*0.5,-100.0)) <= 40.0,tag+" : cartouche au-dessus de son entrée")
+			var gate: Vector2 = View.project(m.routes[index].path_points[0])
+			if Model.Maps.Unique.BOARDS.has(m.map_definition.id): # entrées de tous les côtés (missions 11 à 20) : cartouche derrière la flèche, hors du plateau
+				var near: Vector2 = gate.clamp(label.area.position,label.area.end)
+				check(near.distance_to(gate) >= 20.0 and near.distance_to(gate) <= 60.0 and Rect2(302,60,978,540).encloses(label.area),tag+" : cartouche derrière sa flèche, dans la zone de carte")
+				check(m.slots.all(func(slot): return not Rect2(View.project(slot)-Vector2(26,50),Vector2(52,63)).intersects(label.area)),tag+" : cartouche hors des défenseurs")
+			else:
+				check(is_equal_approx(label.area.end.y,View.project(m.routes[index].path_points[0]).y-76.0) or label.area.position.distance_to(View.project(m.routes[index].path_points[0])+Vector2(-label.area.size.x*0.5,-100.0)) <= 40.0,tag+" : cartouche au-dessus de son entrée")
 			for route in routes_of(m): check(Geometry2D.intersect_polygons(View.entrance_arrow(route),PackedVector2Array([label.area.position,Vector2(label.area.end.x,label.area.position.y),label.area.end,Vector2(label.area.position.x,label.area.end.y)])).is_empty(),tag+" : cartouche et flèche séparés")
 	# Pastille de niveau : dégagée partout, écartée en 122 seulement.
-	var anchor: Vector2 = View.project(m.path_points[-1]);var castle: Vector2 = View.fortress_center(anchor)
-	for slot in range(6):
+	var anchor: Vector2 = View.project(m.path_points[-1]);var shift: Vector2 = View.fortress_shift(m.map_definition);var castle: Vector2 = View.fortress_center(anchor,shift)
+	for slot in range(m.slots.size()):
 		var point: Vector2 = View.project(m.slots[slot])
-		var spot: Vector2 = View.level_badge_spot(point,anchor)
+		var spot: Vector2 = View.level_badge_spot(point,anchor,shift)
 		check((spot == View.BADGE_FAR_SPOT) == (number == 122 and slot == 5),tag+", emplacement %d : pastille écartée en 122 seulement" % (slot+1))
 		if point.y < castle.y: check(not View.behind_fortress(point+spot-castle),tag+", emplacement %d : pastille jamais cachée par la forteresse" % (slot+1))
 		if spot == View.BADGE_FAR_SPOT: check(not View.near_fortress(point+spot-castle,12.0),tag+" : pastille dégagée à 12 px")
 	# Jauge de la forteresse : au pied du bâtiment, au-dessus du panneau de la fiche.
-	var gauge: Rect2 = View.fortress_gauge_area(anchor)
+	var gauge: Rect2 = View.fortress_gauge_area(anchor,shift)
 	check(gauge.size == Vector2(70,8) and gauge.position.y == castle.y+27.0 and is_equal_approx(gauge.get_center().x,castle.x) and gauge.end.y < 572.0 and gauge.end.x < 1256.0,tag+" : jauge au pied de la forteresse")
 	# Touches : une place par case, dans la zone de carte, jamais l'une sur l'autre. La règle des places (v0.296) est vérifiée par test_mission_screen_v296.gd.
 	for army in range(4):
 		m.reset();m.select_faction(number%2);m.gold = 90000
-		for slot in range(6): if army == 1 or (army == 2 and slot%2 == 0) or (army == 3 and slot%2 == 1): m.buy(slot,(number%2)*3+slot%3)
+		for slot in range(m.slots.size()): if army == 1 or (army == 2 and slot%2 == 0) or (army == 3 and slot%2 == 1): m.buy(slot,(number%2)*3+slot%3)
 		var places: Array[int] = view.keycap_places()
-		check(places.size() == 6,tag+" : une place par case")
-		for slot in range(6):
+		check(places.size() == m.slots.size(),tag+" : une place par case")
+		for slot in range(m.slots.size()):
 			var area: Rect2 = View.keycap_area(View.project(m.slots[slot]),places[slot])
 			check(area.size == Vector2(18,16) and Rect2(302,60,978,540).encloses(area),tag+" : touche %d dans la zone de carte" % (slot+1))
 			for other in range(slot): check(not area.grow(0.5).intersects(View.keycap_area(View.project(m.slots[other]),places[other])),tag+" : touches %d et %d séparées" % [other+1,slot+1])

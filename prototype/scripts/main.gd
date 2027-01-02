@@ -848,7 +848,7 @@ func _ready() -> void:
 		if "--capture-fortress" in OS.get_cmdline_user_args():
 			var style: Dictionary = MapView.fortress_style(model.faction)
 			var condition: int = MapView.fortress_condition(model.fortress_hp,model.max_hp)
-			print("FORTRESS_SNAPSHOT=",JSON.stringify({"faction":style.faction,"banner":style.flag.to_html(false),"e6_clear":not MapView.fortress_bounds(MapView.project(model.path_points[-1])).has_point(MapView.project(model.slots[5])),"hp":model.fortress_hp,"condition":condition,"gauge":MapView.fortress_gauge_fill(model.fortress_hp,model.max_hp)}))
+			print("FORTRESS_SNAPSHOT=",JSON.stringify({"faction":style.faction,"banner":style.flag.to_html(false),"e6_clear":not map_view.castle_bounds().has_point(MapView.project(model.slots[-1])),"hp":model.fortress_hp,"condition":condition,"gauge":MapView.fortress_gauge_fill(model.fortress_hp,model.max_hp)}))
 		if "--capture-forecast-portraits" in OS.get_cmdline_user_args():
 			var portraits: Array = []
 			for index in range(forecast_data.groups.size()):
@@ -1053,7 +1053,7 @@ func _capture_campaign_menu(camp: int) -> void:
 			if "--capture-full-army" in OS.get_cmdline_user_args():
 				# Armée complète pour le contrôle visuel : six défenseurs de niveaux variés (or d'essai, pas une campagne jouée).
 				model.gold = 5000
-				for slot in range(6):
+				for slot in range(model.slots.size()):
 					model.buy(slot,camp*3+slot%3)
 					for _upgrade in range(slot%3): model.upgrade(slot)
 			else:
@@ -1332,7 +1332,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	var codes: Array[int] = [event.physical_keycode,event.keycode]
 	for code in codes:
-		var slot: int = code-KEY_1 if code >= KEY_1 and code <= KEY_6 else code-KEY_KP_1 if code >= KEY_KP_1 and code <= KEY_KP_6 else -1
+		var slot: int = code-KEY_1 if code >= KEY_1 and code <= KEY_8 else code-KEY_KP_1 if code >= KEY_KP_1 and code <= KEY_KP_8 else -1
 		if slot >= 0:
 			if _select_slot(slot):
 				map_view.show_slot_numbers() # les numéros ne paraissent que pour qui se sert des touches (v0.291)
@@ -1870,7 +1870,7 @@ func _build_run_summary(screen: Control) -> void:
 	summary_army_heading = _label(summary_wave_content,"Défense finale",Vector2(24,448),Vector2(394,22),14,Color("cdb47e"))
 	summary_final_button = _button(summary_wave_content,"Voir la défense finale",Rect2(432,444,190,26),_select_summary_wave.bind(0))
 	summary_bonus_heading = _label(summary_wave_content,"Bonus choisis",Vector2(650,448),Vector2(298,22),14,Color("cdb47e"))
-	for index in range(6):
+	for index in range(Model.Maps.MAX_SLOTS):
 		var place := Vector2(24+306*(index/3),478+32*(index%3))
 		var portrait := Portraits.Portrait.new(Rect2(place,Vector2(30,30)));summary_wave_content.add_child(portrait);summary_army_portraits.append(portrait)
 		portrait.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -2470,6 +2470,9 @@ func _fill_summary_army(army: Array) -> void:
 	for index in range(summary_army.size()):
 		var portrait = summary_army_portraits[index]
 		portrait.visible = index < army.size()
+		var column: int = 205 if army.size() > 6 else 306 # trois colonnes plus étroites pour une septième et une huitième unité
+		portrait.position = Vector2(24+column*(index/3),478+32*(index%3))
+		summary_army[index].size.x = column-44
 		summary_army[index].position = portrait.position+Vector2(38 if portrait.visible else 0,8)
 		summary_army[index].text = "Aucun défenseur" if index == 0 and army.is_empty() else ""
 		portrait.tooltip_text = ""
@@ -3793,7 +3796,7 @@ func _update_interface() -> void:
 			missing_recruit_gold = missing if missing_recruit_gold == 0 else mini(missing_recruit_gold,missing)
 	if selected < 0:
 		title_label.text = "CONSTRUIRE · " + ("ALLIANCE" if model.faction == 0 else "HORDE")
-		_show_details("Choisissez un emplacement sur la carte, à la souris ou avec les touches 1 à 6.")
+		_show_details("Choisissez un emplacement sur la carte, à la souris ou avec les touches 1 à %d." % model.slots.size())
 	elif occupied:
 		var defender: Dictionary = model.defenders[selected]
 		var stats: Dictionary = model.get_stats(selected)
@@ -3989,7 +3992,7 @@ func _build_bonus_selector(screen: Control) -> void:
 		bonus_notes.append(_label(panel,"",Vector2(x+18,382),Vector2(292,72),14,Color("aabbb0")))
 		for label in [bonus_effects[-1],bonus_scopes[-1],bonus_notes[-1]]: label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var audience: Array = []
-		for unit in range(6):
+		for unit in range(Model.Maps.MAX_SLOTS):
 			var portrait := Portraits.Portrait.new(Rect2(x+18+34*unit,382,30,32));panel.add_child(portrait);audience.append(portrait)
 			portrait.mouse_filter = Control.MOUSE_FILTER_STOP
 		bonus_audiences.append(audience)
@@ -4102,7 +4105,7 @@ func _play_wave_cues() -> void:
 	if max_change != 0: max_health_badge.start(max_change,hp_label,counter_captions[0],ChoiceMarks.BADGE_FONT if pending_max_change != 0 else WaveCues.PACT_FONT)
 	pending_max_change = 0
 	# Réparations (maquette 20105d43) : gain effectif, sous la jauge de la forteresse. Intérêts (maquette 9da4013a) : versement, sur la ligne de l'or.
-	if int(cues.get("repair",0)) > 0: repair_badge.start(int(cues.repair),MapView.fortress_center(MapView.project(map_view._map_path()[-1]))+WaveCues.REPAIR_OFFSET)
+	if int(cues.get("repair",0)) > 0: repair_badge.start(int(cues.repair),map_view.castle_center()+WaveCues.REPAIR_OFFSET)
 	if int(cues.get("interest",0)) > 0: interest_badge.start(int(cues.interest),gold_label,counter_captions[1])
 	# Forge ardente (maquette 21ce9a4a), Promotion et Ascension (d4392fb3) : anneau sur le badge de niveau de chaque défenseur concerné.
 	map_view.ring_levels(cues.rings)
@@ -4110,7 +4113,7 @@ func _play_wave_cues() -> void:
 	# Le Dernier souffle passe avant un blocage de la même mise à jour, et un blocage ne l'interrompt pas.
 	var gate: String = "souffle" if cues.get("last_stand",false) else str(cues.get("blocked",""))
 	if gate == "souffle" or (not gate.is_empty() and not (gate_mark.visible and gate_mark.kind == "souffle")):
-		gate_mark.start(gate,GateCues.mark_place(MapView.fortress_center(MapView.project(map_view._map_path()[-1])),map_view.theft_areas()))
+		gate_mark.start(gate,GateCues.mark_place(map_view.castle_center(),map_view.theft_areas()))
 
 func _clear_wave_cues() -> void:
 	pending_wave_cues = {}
@@ -4337,6 +4340,7 @@ func _beneficiaries(code: int) -> Array[int]:
 	return _beneficiary_cache[code]
 
 func _show_bonus_audience(index: int, slots: Array, at: Vector2, extent: Vector2) -> void:
+	if slots.size() > 6: extent.x = floorf(6.0*(extent.x+4)/slots.size())-4 # une septième et une huitième unité tiennent sur la même ligne
 	for rank in range(bonus_audiences[index].size()):
 		var portrait = bonus_audiences[index][rank]
 		portrait.visible = rank < slots.size()

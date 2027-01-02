@@ -1,5 +1,6 @@
 extends RefCounted
 ## Identités des attaquants, séparées des huit profils statistiques et des défenseurs.
+const Unique = preload("res://scripts/unique_missions.gd")
 const NEUTRALS: Dictionary = {
 	0: {"id":"enemy.neutral.wolf","name":"Loup de meute","origin":"neutral","profile":0},
 	2: {"id":"enemy.neutral.boar","name":"Sanglier sauvage","origin":"neutral","profile":2},
@@ -40,6 +41,7 @@ static func for_profile(profile: int, defending_faction: int) -> Dictionary:
 static func available(defending_faction: int, wave_set: String = "ford") -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if defending_faction not in [0,1]: return result
+	wave_set = Unique.base_set(wave_set)
 	var profiles: Array[int] = [0,1,2,3,4,5,6,7]
 	if wave_set == "ford_banks": profiles.append(8)
 	if wave_set == "marsh_drowned": profiles.append(9)

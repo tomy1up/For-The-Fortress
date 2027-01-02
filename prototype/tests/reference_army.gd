@@ -1,4 +1,7 @@
 extends RefCounted
+const Catalogue = preload("res://scripts/campaign_catalogue.gd")
+const Talents = preload("res://scripts/meta_talents_linked.gd")
+const Experience = preload("res://scripts/talent_experience.gd")
 ## Composition de référence des suites de campagne : garde-fou de la difficulté, elle doit gagner chaque mission avec la stratégie d'achat fixe des tests
 ## (deux unités à l'ouverture sur les emplacements 3 et 4, la troisième à la vague 2 sur l'emplacement 2, mêmes améliorations, choix de bonus avisé `choose_bonus` depuis la v0.255).
 ## Alliance : archer elfe et deux arbalétriers nains, arbre Maîtrise du tir, sur toute la campagne.
@@ -14,6 +17,46 @@ const HORDE_SWITCH_MISSION: int = 71
 static func types(faction: int, mission: int) -> Array:
 	if faction == 0: return ALLIANCE.duplicate()
 	return (HORDE_LATE if mission >= HORDE_SWITCH_MISSION else HORDE_EARLY).duplicate()
+
+## Emplacements achetés, dans l'ordre : 3, 4 puis 2 sur les cartes à six emplacements d'origine. Une carte propre à une mission (`unique_missions.gd`) a 4 à 8 emplacements,
+## placés autrement : ses trois meilleurs pour l'armée de chaque faction, relevés par `tools/map_forge/mesurer.py`. Mission -> [Alliance, Horde].
+const UNIQUE_SLOTS: Dictionary = {11:[[1,0,4],[2,3,4]],12:[[3,2,5],[2,1,3]],13:[[3,1,4],[3,2,1]],14:[[1,2,3],[3,1,2]],15:[[4,5,7],[6,4,7]],16:[[1,4,2],[4,2,1]],17:[[3,5,4],[3,4,5]],18:[[5,4,1],[1,5,4]],19:[[3,5,7],[3,5,6]],20:[[2,1,4],[1,4,2]]}
+
+static func slots(faction: int, mission: int) -> Array:
+	return (UNIQUE_SLOTS[mission][faction] if UNIQUE_SLOTS.has(mission) else [3,4,2]).duplicate()
+
+## Rangs de talents d'un joueur arrivé à la mission par son seul parcours : l'arbre de la référence reçoit tous les points.
+static func ranks(faction: int, mission: int) -> Array:
+	var xp := 0
+	for previous in range(1,mission): xp += int(Catalogue.definition(previous).xp)
+	var points: int = Experience.points_for_xp(xp)
+	var first: int = first_talent(faction,mission);var tree: int = Talents.coordinates(first).x
+	var result: Array = Talents.empty_ranks()
+	for index in [first,first,first,first,first,Talents.index_for(tree,1)]:
+		if Talents.allocation_error(result,index,points,faction).is_empty(): result[index] += 1
+	var priority: Array = [5,7,9,16,18];priority.append_array(range(21))
+	while Talents.spent(result) < points:
+		var allocated := false
+		for local in priority:
+			var index: int = Talents.index_for(tree,local)
+			if Talents.allocation_error(result,index,points,faction).is_empty(): result[index] += 1;allocated = true;break
+		if not allocated: break
+	return result
+
+## Partie de référence : deux unités à l'ouverture, la troisième à la vague 2, puis les améliorations.
+static func play(model, army: Array, places: Array) -> void:
+	if not (model.buy(places[0],army[0]) and model.buy(places[1],army[1])): return
+	for wave in range(1,11):
+		if wave == 2: model.upgrade(places[0])
+		if wave >= 2 and model.defenders[places[2]].is_empty(): model.buy(places[2],army[2])
+		if wave >= 5:
+			for slot in places:
+				if not model.defenders[slot].is_empty(): model.upgrade(slot,0 if model.defenders[slot].level == 3 else -1)
+		if not model.start(): return
+		model.advance(10000)
+		if model.phase == "defeat": return
+		if model.phase == "bonus": choose_bonus(model)
+		if wave < 10: model.prepare_next_wave()
 
 ## Premier talent investi (cinq rangs, puis un rang du suivant), dont l'arbre reçoit ensuite tous les points : arbre 1 de l'Alliance (index 5), arbre 0 (index 0) ou 2 (index 10) de la Horde.
 static func first_talent(faction: int, mission: int) -> int:

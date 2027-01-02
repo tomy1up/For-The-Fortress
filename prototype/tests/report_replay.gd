@@ -240,7 +240,7 @@ static func verify(data: Variant) -> Dictionary:
 		if index >= model.action_history.size():
 			var required: Array = {"faction":["faction"],"buy":["slot","type"],"upgrade":["slot","branch"],"sell":["slot"],"bonus_choice":["chosen"]}.get(action.kind,[])
 			for field in required:
-				var bounds: Array = {"faction":[0,1],"slot":[0,5],"type":[0,Model.ROSTER.size()-1],"branch":[-1,1],"chosen":[0,Model.Campaign.BONUSES.size()-1]}[field]
+				var bounds: Array = {"faction":[0,1],"slot":[0,model.defenders.size()-1],"type":[0,Model.ROSTER.size()-1],"branch":[-1,1],"chosen":[0,Model.Campaign.BONUSES.size()-1]}[field]
 				if not _integer(action.get(field),bounds[0],bounds[1]): return _fail("Action %d : champ %s invalide." % [index+1,field])
 			var accepted: bool = false
 			match action.kind:

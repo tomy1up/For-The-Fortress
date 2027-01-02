@@ -63,11 +63,11 @@ func run_checks() -> void:
 	check(m.configure_wave_set(Banks.ID) and m.select_faction(0) and not m.configure_wave_set("ford"),"Rencontres figées avant le premier choix de faction")
 	for number in range(11,21):
 		var data: Dictionary = Catalogue.runtime(Catalogue.id_for(number))
-		check(data.wave_set_id == Banks.ID and data.hp_percent == 99+number and data.po == 60 and data.xp == 100,"Dix missions du chapitre 2, mêmes règles de récompense et courbe de PV")
+		check(data.wave_set_id == "ford_banks_%d" % number and data.hp_percent == 99+number and data.po == 60 and data.xp == 100,"Dix missions du chapitre 2, mêmes règles de récompense et courbe de PV")
 		var counts: int = 0
 		for wave in range(1,11):
 			var forecast: Dictionary = Model.wave_forecast(wave,0,data.hp_percent,data.wave_set_id)
-			check(forecast.total == Model.Campaign.schedule(wave,Banks.ID).size(),"Aperçu et apparitions utilisent la même séquence")
+			check(forecast.total == Model.Campaign.schedule(wave,data.wave_set_id).size(),"Aperçu et apparitions utilisent la même séquence")
 			for entry in forecast.groups:
 				if entry.type == 8: counts += entry.count;check(entry.origin == "neutral" and close(entry.hp,180*data.hp_percent/100.0),"Tortue neutre aux PV du bon palier")
 		check(counts > 0,"La nouveauté est présente dans chacune des dix missions")
@@ -92,7 +92,7 @@ func run_checks() -> void:
 		var id: int = scene.meta_profile.begin_mission(0,Catalogue.id_for(number),60,10,100)
 		scene.meta_profile.credit_mission(id,0,10,true)
 	scene._open_campaign(0);scene._launch_campaign_mission("campaign.011")
-	check(scene.model.wave_set_id == Banks.ID and scene.model.enemy_hp_percent == Main.CampaignCatalogue.faction_hp_percent(11,0) and scene.model.faction == 0 and not scene.choosing_faction,"Le vrai parcours lance la mission 11 avec les bonnes rencontres")
+	check(scene.model.wave_set_id == "ford_banks_11" and scene.model.enemy_hp_percent == Main.CampaignCatalogue.faction_hp_percent(11,0) and scene.model.faction == 0 and not scene.choosing_faction,"Le vrai parcours lance la mission 11 avec les bonnes rencontres")
 	scene.model.wave = 2;scene.forecast_wave = -1;scene._update_wave_forecast()
 	check(scene.forecast_data.groups[0].type == 8 and "25 %" in scene.forecast_rows[0].tooltip_text,"L’aperçu explique la nouvelle capacité avant la vague")
 	scene.queue_free();await process_frame

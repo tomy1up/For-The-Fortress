@@ -248,7 +248,7 @@ func verify_ford_props() -> void:
 			check(View.scenery_bounds(item).grow(0.01).encloses(drawn),"Mission %d : pièce dans le cadre de l'objet, même réduite ou retournée" % number)
 		for index in range(definition.trees.size()):
 			check(not Decor.ford_tree(str(definition.id),index).is_empty(),"Mission %d : arbre fixe dessiné" % number)
-	check(maps.size() == 10 and maps.keys().all(func(id) -> bool: return Decor.ford_map(str(id))),"Dix cartes du Gué habillées")
+	check(maps.size() == 20 and maps.keys().all(func(id) -> bool: return Decor.ford_map(str(id))),"Vingt cartes du Gué habillées")
 	check(Decor.ford_prop("ford_glade","pine",2).texture == Decor.texture("gue/pin_du_bois.png") and Decor.ford_prop("ford_glade","pine",3).texture == Decor.texture("gue/pin_du_gue.png"),"Pins du bois et du gué selon la parité de l'ordre")
 	check(Decor.ford_prop("ford_glade","shrub",2).texture == Decor.texture("gue/buisson_fleuri.png") and Decor.ford_prop("ford_glade","shrub",3).texture == Decor.texture("gue/fougeres.png") and Decor.ford_prop("ford_glade","rock",3).texture == Decor.texture("gue/rocher_moussu.png"),"Buisson fleuri, fougères et roche moussue")
 	check(is_equal_approx(float(Decor.ford_prop("ford_glade","rock",0).scale),0.91) and is_equal_approx(float(Decor.ford_prop("ford_glade","rock",1).scale),0.955) and is_equal_approx(float(Decor.ford_prop("ford_glade","rock",2).scale),1.0),"Taille 0,91, 0,955 ou 1 selon l'ordre")
@@ -313,7 +313,7 @@ func verify_terrains() -> void:
 			for item in View.scenery_for(definition): carried.call(View.project(item.point),"décor naturel")
 			for prop in Decor.props(id,str(definition.decoration),faction): carried.call(View.project(prop.point),"pièce de décor")
 			var anchor: Vector2 = View.project(definition.path_points[-1])
-			var center: Vector2 = View.fortress_center(anchor)
+			var center: Vector2 = View.fortress_center(anchor,View.fortress_shift(definition))
 			for corner in [anchor,center+Vector2(43,3),center+Vector2(0,23),center]: carried.call(corner,"cour de la forteresse")
 			if id == "valley_ford":
 				for along in range(41):
@@ -325,7 +325,7 @@ func verify_terrains() -> void:
 			var box: AABB = meshes.base.get_aabb().merge(meshes.ground.get_aabb())
 			var limits := Rect2(Board.BAKED.position*Board.DETAIL,Board.BAKED.size*Board.DETAIL)
 			check(box.position.x >= limits.position.x and box.end.x <= limits.end.x and box.position.y >= limits.position.y,"Plateau contenu dans son image (%s)" % id)
-	check(seen.size() == 10 and shapes.size() == 10,"Dix cartes du Gué, dix silhouettes (%d, %d)" % [seen.size(),shapes.size()])
+	check(seen.size() == 20 and shapes.size() == 20,"Vingt cartes du Gué, vingt silhouettes (%d, %d)" % [seen.size(),shapes.size()])
 
 ## Concordance des dalles et des chemins dans tous les biomes (demande du porteur, 27 décembre 2026).
 func verify_road_tiles() -> void:
@@ -353,7 +353,7 @@ func verify_road_tiles() -> void:
 		var board := Rect2(Vector2.ZERO,Vector2(definition.size))
 		var road: Dictionary = RoadTiles.build(routes,View.project,RoadTiles.style(str(definition.decoration)).tones,board)
 		check(road.mesh.surface_get_array_len(0) == plan.cells.size()*6 and road.joints.size() == plan.links.size() and not road.edges.is_empty(),"%s : une dalle par pas, un joint par passage" % definition.id)
-	check(seen.size() == 181,"Toutes les cartes de la campagne (%d)" % seen.size())
+	check(seen.size() == 191,"Toutes les cartes de la campagne (%d)" % seen.size())
 	# Petit chemin en équerre longé par un second couloir : le bord sépare les couloirs voisins, le joint relie les pas d'un même chemin.
 	var corner: Array = [{"path_points":[Vector2(0,0),Vector2(2,0),Vector2(2,1)]},{"path_points":[Vector2(0,1),Vector2(1,1)]}]
 	var shape: Dictionary = RoadTiles.build(corner,func(point: Vector2) -> Vector2: return point,RoadTiles.EARTH.tones)

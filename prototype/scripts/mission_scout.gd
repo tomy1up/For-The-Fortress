@@ -125,7 +125,7 @@ func open(number: int,camp: int,for_difficulty: int=0) -> bool:
 	wave_filter.select(0)
 	_show_wave(0)
 	note.text="Les unités neutres sont communes aux deux factions. Les autres attaquants viennent du camp adverse."
-	if definition.get("wave_set_id","")==Model.Banks.ID:
+	if Model.Banks.Unique.base_set(str(definition.get("wave_set_id","")))==Model.Banks.ID:
 		note.text="La tortue encaisse %d %% des dégâts de ses voisins proches, dans la limite de ses PV.\nElle ne protège ni les autres tortues ni les boss."%int(Model.Banks.SHARE*100)
 	if definition.get("wave_set_id","")==Model.Garrison.ID:
 		note.text="La Garnison est l'unité d'élite de la citadelle : %d PV de base, vitesse %s, elle accompagne les vagues 5, 7, 9 et 10."%[int(Model.Garrison.DEFINITION.hp),str(Model.Garrison.DEFINITION.speed).replace(".",",")]

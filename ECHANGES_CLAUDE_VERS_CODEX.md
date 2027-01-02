@@ -4,6 +4,35 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2027-01-02 — Missions 11 à 20 : peux-tu peindre un décor autour de ces dix plateaux ? (ouvert)
+Le porteur veut que deux missions ne se ressemblent plus (1er janvier 2027). Les missions 11 à 20 reçoivent donc dix champs de bataille à elles, toujours dans le Gué. Il demande si leurs décors sont réalisables **avant que les cartes soient figées**. Réponds seulement : **ne peins rien pour l'instant**.
+
+À regarder : `design/essais/missions_uniques/plateaux_en_jeu.webp`, branche `feature/missions-uniques`. Les dix plateaux y sont dans l'écran de combat, panneaux ouverts. Le sol et le socle viennent de tes calques ; les silhouettes sont un habillage provisoire, calculé par un script et ajouté à ton `cases_gue.json`. Tu pourras les redessiner.
+
+Les ennemis arrivent seulement par les deux bords du fond : en haut à gauche, comme dans tes 363 passages, et en haut à droite, ce qui est nouveau. Aucune arrivée en bas. Points à l'écran en 1280 × 800 :
+
+| Mission | Arrivées | Pied de la forteresse |
+| --- | --- | --- |
+| 11 Le Gué des Tortues | gauche (442, 282) | 1107, 466, à droite |
+| 12 La Spirale Noyée | gauche (631, 188) | 756, 398, au centre |
+| 13 L'Escalier des Sangliers | gauche (631, 188) | 972, 534, devant à droite |
+| 14 La Lente Avancée | droite (685, 188) | 1053, 493, à droite |
+| 15 Les Deux Rives | gauche (442, 282) et droite (766, 228) | 945, 547, devant à droite |
+| 16 Le Nœud du Gué | gauche (523, 242) | 1012, 460, à droite |
+| 17 Voie Courte, Voie Longue | droite (712, 201) et droite (847, 269) | 891, 547, devant |
+| 18 L'Îlot Fendu | droite (712, 201) et gauche (469, 269) | 1053, 520, à droite |
+| 19 Le Grand Détour | gauche (631, 188) | 445, 311, à gauche |
+| 20 Les Remparts Renversés | gauche (415, 296) et gauche (577, 215) | 877, 284, au fond à droite |
+
+Pour **chaque mission**, réponds « oui », « oui, à condition de… » ou « non, parce que… » :
+1. Peux-tu peindre un décor plein écran autour de ce plateau, avec tes règles de `Visuels_Abords_des_biomes.md` ?
+2. Chaque arrivée laisse-t-elle la place d'un seuil au sol, avec deux dalles de prolongement derrière et le passage du plus grand ennemi ? Regarde surtout les arrivées de droite (14, 15, 17, 18) et la voie 2 de la 17, proche du panneau de prévision.
+3. La cour de la forteresse se raccorde-t-elle au paysage quand elle n'est pas en bas à droite (12, 19 et 20 surtout) ?
+
+Si une carte pose problème, dis quel point déplacer et de combien de cases. Je corrige le tracé avant de régler la difficulté définitive.
+
+Tes études plein écran des missions 11 à 20 et 31 à 40 suivent les anciens tracés : **mets-les en pause**. Celles des autres missions restent valables pour l'instant.
+
 ### 2027-01-01 — Six créatures acceptées : deux créatures à corriger, neuf vues et quatre calques (ouvert)
 **Le porteur a accepté le 1er janvier 2027 (« Oui, les six »)** le Bouquetin, le Revenant, l'Aigle, le Golem, la Braise et la Taupe, jugés à l'arrêt à côté de leurs illustrations. Merci, c'est une belle série. Base : branche `feature/unite-bouquetin`.
 

@@ -153,8 +153,10 @@ const Garrison = preload("res://scripts/garrison_encounters.gd")
 const Eagle = preload("res://scripts/eagle_encounters.gd")
 const Revenant = preload("res://scripts/revenant_encounters.gd")
 const Attackers = preload("res://scripts/biome_attackers.gd")
+const Unique = preload("res://scripts/unique_missions.gd")
 
 static func waves_for(set_id: String = "ford") -> Array:
+	if Unique.WAVES.has(set_id): return Unique.WAVES[set_id]
 	return Banks.WAVES if set_id == Banks.ID else Drowned.WAVES if set_id == Drowned.ID else Garrison.WAVES if set_id == Garrison.ID else Eagle.WAVES if set_id == Eagle.ID else Revenant.WAVES if set_id == Revenant.ID else Attackers.WAVES[set_id] if Attackers.WAVES.has(set_id) else WAVES
 
 ## Renforts de mission (v0.252) : groupes `[vague, type, quantité, intervalle]` ajoutés après ceux du jeu de vagues, pour une mission et une faction

@@ -25,16 +25,19 @@ func _process(_delta: float) -> bool:
 	quit(0 if failures == 0 else 1)
 	return true
 
-## Sur chaque carte : six emplacements, chacun retrouvé au centre de son losange, et des pointes dorées dans ses bouts.
+## Sur chaque carte : six emplacements, ou quatre à huit sur un champ de bataille propre à sa mission (`unique_missions.gd`), chacun retrouvé au centre de son losange, et des pointes dorées dans ses bouts.
 func verify_map(number: int) -> void:
 	var m := Model.new(true,Model.Maps.for_id(str(Catalogue.definition(number).map_id)))
-	check(m.slots.size() == 6,"Mission %d : six emplacements" % number)
+	check(m.slots.size() == slot_count(number),"Mission %d : %d emplacements" % [number,m.slots.size()])
 	for slot in range(m.slots.size()):
 		var center: Vector2 = View.project(m.slots[slot])
 		var corners: Array[PackedVector2Array] = View.slot_corners(center)
 		check(corners.size() == 2 and corners[0][1] == center+Vector2(-26,0) and corners[1][1] == center+Vector2(26,0),"Mission %d, emplacement %d : pointes aux deux bouts du losange" % [number,slot+1])
 		for corner in corners:
 			for point in corner: check(Rect2(center-Vector2(26,4.5),Vector2(52,9)).grow(0.01).has_point(point),"Mission %d, emplacement %d : pointes dans le losange" % [number,slot+1])
+
+static func slot_count(number: int) -> int:
+	return Catalogue.Unique.BOARDS[Catalogue.Unique.CAMPAIGN[number]].slots.size() if Catalogue.Unique.CAMPAIGN.has(number) else 6
 
 ## Plus aucun numéro d'emplacement dessiné par la vue du plateau, bandeau d'éruption compris (v0.289).
 func verify_source() -> void:

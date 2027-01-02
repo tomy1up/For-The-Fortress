@@ -8,7 +8,7 @@ const View = preload("res://scripts/valley_view.gd")
 const SIZE := Vector2(358,144)
 ## Tailles des miniatures : menu de campagne, puis détail des offres (`offer_maps.gd`, `offer_deployment.gd`).
 const RELIEF_SIZES: Array[Vector2] = [SIZE,Vector2(365,186),Vector2(440,230),Vector2(539,230),Vector2(575,240)]
-## Pièces attendues par décor : minimum et maximum.
+## Pièces attendues par décor : minimum et maximum. Deux au moins sur les champs de bataille propres (missions 11 à 20), dont la route laisse moins de place.
 const EXPECTED: Dictionary = {"ford":[4,4],"mountain":[1,3],"marsh":[2,3],"volcanic":[3,3],"citadel":[3,3],"desert":[3,3],"mine":[3,3],"sky":[0,0],"coast":[0,0],"necro":[3,3]}
 var checks: int = 0
 var failures: int = 0
@@ -28,7 +28,7 @@ func _process(_delta: float) -> bool:
 		mission += 5
 		return false
 	check(flooded_total == 22,"Vingt-deux tronçons inondés sur les missions 51 à 60 : %d" % flooded_total)
-	check(entries_total == 277,"Deux cent soixante-dix-sept entrées numérotées : %d" % entries_total)
+	check(entries_total == 285,"Deux cent quatre-vingt-cinq entrées numérotées : %d" % entries_total)
 	verify_citadels()
 	verify_relief()
 	verify_screen()
@@ -49,10 +49,10 @@ func verify_mission(number: int) -> void:
 	for faction in range(2):
 		var preview: Control = preview_for(id,faction)
 		var layout: Dictionary = preview.geometry()
-		check(layout.id == id and layout.slots.size() == 6 and layout.paths.size() == definition.get("routes",[definition]).size(),"Mission %d : tracés et emplacements de la carte" % number)
+		check(layout.id == id and layout.slots.size() == definition.slots.size() and layout.paths.size() == definition.get("routes",[definition]).size(),"Mission %d : tracés et emplacements de la carte" % number)
 		var pieces: Array[Dictionary] = preview.pieces(layout)
-		check(pieces.size() >= EXPECTED[kind][0] and pieces.size() <= EXPECTED[kind][1],"Mission %d, faction %d : %d pièces (%s)" % [number,faction,pieces.size(),kind])
-		var fortress: Rect2 = Miniature.fortress_area(layout.paths[0][-1],faction)
+		check(pieces.size() >= (2 if Catalogue.Unique.CAMPAIGN.has(number) else EXPECTED[kind][0]) and pieces.size() <= EXPECTED[kind][1],"Mission %d, faction %d : %d pièces (%s)" % [number,faction,pieces.size(),kind])
+		var fortress: Rect2 = Miniature.fortress_area(layout.paths[0][-1],faction,str(definition.get("fortress_side","east")))
 		check(Rect2(Vector2.ZERO,SIZE-Vector2(0,20)).encloses(fortress),"Mission %d, faction %d : forteresse dans la miniature, au-dessus de la légende" % [number,faction])
 		for index in range(pieces.size()):
 			var box: Rect2 = pieces[index].box

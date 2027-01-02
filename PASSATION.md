@@ -2,6 +2,19 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
+### Dev4 — missions uniques 11 à 20, travail en cours (2 janvier 2027)
+
+Copie `For the Fortress! - Chute orc`, branche `feature/missions-uniques`. **Rien de ce lot n'est commité.** Demande du porteur : rendre les dix missions 11 à 20 jouables pour essai. Aucun accord pour pousser `main` ni publier.
+
+- **Fait** : dix cartes et leurs vagues branchées (`prototype/scripts/unique_missions.gd`, généré), 4 à 8 emplacements, forteresse mobile, plateaux et miniatures regardés en capture avant les derniers changements de vagues et d'emplacements.
+- **Vagues refaites** (`prototype/tools/map_forge/missions_uniques.py`) : sangliers et entrées espacées aux premières vagues, élites à partir de la vague 7. Avant, presque toutes les défaites tombaient aux vagues 3 à 6 et un seul arbre de talents gagnait.
+- **Pas encore dans le jeu** : les PV ennemis. `REBALANCE_PERCENT`, `WAVE_REINFORCEMENTS` et les coefficients héroïques 11 à 20 de `campaign_catalogue.gd` sont ceux des anciennes cartes.
+- **Dernière mesure, 3 tirages seulement** (PV ennemis en %, marge de la meilleure armée ; `dist/missions_uniques/mesures/fin11.txt`) : Alliance 12 200 → 66, 14 155 → 60, 20 150 → 66 ; Horde 12 200 → 62, 14 170 → 72, 18 130 → 66. Les autres missions sont à encadrer. Cible : 69 % à la mission 11, 59 % à la mission 20. Les relevés `fin9.txt` et antérieurs portent sur d'autres vagues.
+- **Reprise** : `TOUR=11 python -X utf8 dist/missions_uniques/fin.py 12 fin11 "11A=…;11H=…"`, puis 30 tirages ; recalculer d'abord les ordres d'emplacements (`ordres.py`), repris des vagues précédentes.
+- **Reste** : PV et renforts des deux factions, Héroïque, ordre d'achat par carte dans `reference_army.gd`, second numéro d'entrée de la mission 18, adaptation des tests et test d'unicité, captures en combat, régression, fiche et planche, export d'essai. Aucune suite de tests ni `quick_check.py` lancés sur ce lot.
+- **Points faibles connus** : Démolition de la Horde encore faible sur les missions 14, 15, 18 et 19 (0 % aux PV mesurés les plus hauts) ; au plus deux exemplaires par unité, donc six défenseurs sans unité de boutique, même avec sept ou huit emplacements.
+- Ne pas commiter les `.import` d'`assets/animations`, `fond_gue.png.import` et `LICENCES_GODOT.txt` (fins de ligne seulement).
+
 ## En cours — Claude Code (Dev4), missions uniques, 2 janvier 2027
 
 Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniques` (base v0.356). Demande du porteur : aucune mission ne ressemble à une autre, difficulté liée à l'équilibrage, aux emplacements, au nombre d'attaquants, à la forme du terrain et à la progression. Cadre et dix cartes d'essai : `design/Missions_uniques.md`. **Étude seulement** : rien n'est branché ni simulé, règles chiffrées à confirmer par le porteur.

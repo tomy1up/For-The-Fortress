@@ -1,6 +1,7 @@
 extends RefCounted
 ## Proposition de chapitre 2. Noms, statistiques et composition H.
 const ID := "ford_banks"
+const Unique = preload("res://scripts/unique_missions.gd")
 const GUARD_TYPE := 8
 const GUARD := {"name":"Tortue gardienne des berges","hp":180.0,"speed":0.8,"fortress_damage":2,"reward":8}
 const RADIUS := 2.0
@@ -19,7 +20,7 @@ const WAVES: Array = [
 ]
 
 static func valid_set(id: Variant) -> bool:
-	return id is String and id in ["ford",ID,"marsh_drowned","citadel_garrison","sky_eagles","necro_revenants","slate_ibex","ash_golems","dune_scorpions","mine_moles","coast_crabs"]
+	return id is String and id in ["ford",ID,"marsh_drowned","citadel_garrison","sky_eagles","necro_revenants","slate_ibex","ash_golems","dune_scorpions","mine_moles","coast_crabs"] or Unique.WAVES.has(id)
 
 static func guardian_for(enemy: Dictionary, guards: Array, positions: Dictionary, damage: Dictionary = {}) -> int:
 	if enemy.get("type",1) in [GUARD_TYPE,7] or enemy.hp <= 0.0: return -1

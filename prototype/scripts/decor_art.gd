@@ -89,7 +89,7 @@ static func _terrain_from(entry: Dictionary, map_id: String) -> Dictionary:
 	if entry.has("sculpture"):
 		var piece: Dictionary = entry.sculpture
 		var image: Texture2D = _read(ROOT+str(piece.file))
-		if image != null and piece.cells.all(func(cell: Array) -> bool: return result.cells.has(Vector2i(int(cell[0]),int(cell[1])))):
+		if image != null and piece.cells.all(func(cell: Array) -> bool: return result.cells.has(Vector2i(int(cell[0]),int(cell[1]))) and not result.cells.has(Vector2i(int(cell[0]),int(cell[1])+1))):
 			result.sculpture = image
 			result.sculpture_at = Vector2(piece.at[0],piece.at[1])
 			result.niche_cells = piece.cells.map(func(cell: Array) -> Vector2i: return Vector2i(int(cell[0]),int(cell[1])))
@@ -99,6 +99,13 @@ static func _terrain_from(entry: Dictionary, map_id: String) -> Dictionary:
 		var area: Array = entry.yard.rect
 		if paving != null: result.merge({"yard":paving,"yard_rect":Rect2(area[0],area[1],area[2],area[3])})
 	return result
+
+## Cases à hauteur de route du plateau peint du Gué, et appui d'une pièce posée dessus (un demi-pas de chaque côté).
+static func land(map_id: String) -> Dictionary:
+	return terrain_cells(str(data().get("terrains",{}).get("ford",{}).get("cells","")),map_id)
+
+static func on_land(cells: Dictionary, point: Vector2) -> bool:
+	return [Vector2(-0.4,-0.4),Vector2(0.4,-0.4),Vector2(-0.4,0.4),Vector2(0.4,0.4)].all(func(step: Vector2) -> bool: return float(cells.get(Vector2i((point+step).floor()),1.0)) == 0.0)
 
 ## Cases du plateau d'une carte. Le fichier garde le format de Codex : `origin`, puis une ligne par v et une colonne par u ; -1 laisse du vide, 0 porte le terrain
 ## à hauteur de route, une valeur positive abaisse le dessus du bloc.
