@@ -8,7 +8,7 @@
 
 **Aucune règle ni valeur de jeu ne change.** Il charge toujours une seule fois, sous la moitié de ses points de vie, 70 % plus vite pendant deux secondes.
 
-Animation de Claude Code sur les peintures de Codex, adoptée par le porteur le 2 janvier 2027 (« Oui, l'adopter »). Fiche : `design/Visuels_Bouquetin_Cretes.md`.
+Animation de Claude Code sur les peintures de Codex, adoptée par le porteur le 2 janvier 2027 (« Oui, l'adopter ») ; publication du même jour (« Oui, publier »). Fiche : `design/Visuels_Bouquetin_Cretes.md`.
 
 ## Contrôles
 
