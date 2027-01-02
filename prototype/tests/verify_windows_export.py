@@ -34,6 +34,13 @@ def _reinforcement_table():
     return table
 REINFORCEMENTS=_reinforcement_table()
 
+def unique_waves(number):
+    """Vagues du champ de bataille propre d'une mission (`unique_missions.gd`) : `[type, nombre, intervalle]` par groupe ; vide si la mission suit le biome."""
+    source=(Path(__file__).resolve().parents[1]/'scripts'/'unique_missions.gd').read_text(encoding='utf-8')
+    block=source[source.index('const WAVES'):]
+    found=re.search(r'"[a-z_]+_%d":(\[.*?\n\t\])'%number,block[:block.index('\n}')],re.S)
+    return json.loads(found.group(1)) if found else []
+
 def horde_hp(base, number, camp):
     """PV d'ennemis joués : la Horde a 10 % de PV en moins à partir de la mission 150 (v0.212), puis coefficient de rééquilibrage de la v0.232 (arrondis comme Godot)."""
     if camp==1 and number==200: base=int(base*0.85+0.5)
@@ -790,7 +797,12 @@ for name,state,faction in cases:
             reinforced={}
             for wave,kind,count,interval in REINFORCEMENTS.get((camp,number),[]): # v0.252 : un renfort peut avancer la première vague d'un type, placé après les groupes de sa vague
                 if int(wave)<base_first[int(kind)] and int(wave)<reinforced.get(int(kind),11): reinforced[int(kind)]=int(wave)
-            types=sorted(types,key=lambda t:(reinforced[t],100+t) if t in reinforced else (base_first[t],types.index(t)))
+            own={}
+            for wave,groups in enumerate(unique_waves(number),1):
+                for group in groups: own.setdefault(int(group[0]),wave) # ordre de première apparition
+            assert bool(own)==(11<=number<=20),number
+            if own: types=list(own);base_first={};reinforced=own
+            if not own: types=sorted(types,key=lambda t:(reinforced[t],100+t) if t in reinforced else (base_first[t],types.index(t)))
             assert [e['type'] for e in snapshot['entries']]==types,([e['type'] for e in snapshot['entries']],types)
             assert snapshot['names']==[e['name'] for e in snapshot['entries']]
             assert all(e['origin'] in ['neutral','horde' if camp==0 else 'alliance'] for e in snapshot['entries'])
