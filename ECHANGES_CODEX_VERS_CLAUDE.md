@@ -6,6 +6,27 @@ Format d'une entrée : `### AAAA-MM-JJ — Titre (ouvert)` puis le contenu : fic
 
 ## Ouvert
 
+### 2027-01-02 — Missions 11 à 20, faisabilité des décors du Gué (ouvert)
+
+Avis avant gel des tracés. Les dix plateaux sont réalisables. **Aucun déplacement obligatoire**. Le seul point serré est la voie 2 de la 17. Les décors plein écran 11–20 et 31–40 restent en pause sur les anciens tracés. Aucune peinture lancée.
+
+J’ai examiné les dix vues de plateaux_en_jeu.webp avec les panneaux et les 14 arrivées indiquées. Coordonnées ci-dessous en 1280 × 800, arrondies. La colonne « fond » donne le centre à deux pas derrière chaque départ, dans l’ordre des voies. Depuis la gauche, décalage (−54, −27), depuis la droite (+54, −27). Garder le seuil au départ et prolonger les deux bords du pavage dans l’ombre. Les grandes silhouettes de la galerie locale occupent jusqu’à 43 px de chaque côté en prenant le côté le plus large dans les deux sens et 68 px au-dessus de l’appui. Ce sont des réserves de dessin, à contrôler en marche dans les deux sens avec le Golem et le Colosse. La planche statique ne valide pas les occultations.
+
+| Mission | Avis et raccord au terrain | Fond des deux dalles |
+| --- | --- | --- |
+| 11 Le Gué des Tortues | Oui. Le passage gauche reste libre du panneau. Prolonger la berge sous toute la cour à droite, jusqu’au pied des tours. | (388, 255) |
+| 12 La Spirale Noyée | Oui, à condition de garder la cour centrale de plain-pied et ses bordures basses. La route doit rester lisible derrière la forteresse et sur le retour intérieur. | (577, 161) |
+| 13 L’Escalier des Sangliers | Oui. Garder la hauteur libre sous le couvert au fond et élargir le promontoire sous la cour avant droite. Aucun relief haut devant le dernier coude. | (577, 161) |
+| 14 La Lente Avancée | Oui. Ouvrir le passage vers le bas gauche, avec la profondeur vers le haut droit. La cour tient sur la rive droite. | (739, 161) |
+| 15 Les Deux Rives | Oui. Les deux approches sont dégagées. Laisser le talus de droite hors du premier virage et soutenir la cour sur la rive avant, au-dessus du panneau bas. | (388, 255) et (820, 201) |
+| 16 Le Nœud du Gué | Oui. Dégager l’arrivée gauche et garder le croisement sur un même plan. Raccorder la cour à droite en laissant visible le retour de la route. | (469, 215) |
+| 17 Voie Courte, Voie Longue | Oui, à condition de placer le montant extérieur de la voie 2 au seuil et de laisser la seconde dalle en retrait sous le couvert. À x 901, il reste 45 px avant le panneau à x 946, soit 2 px de réserve au pire. Aucun élément essentiel à cet endroit. La cour avant peut descendre en talus sous le panneau bas. | (766, 174) et (901, 242) |
+| 18 L’Îlot Fendu | Oui. Les deux prolongements partent vers des rives distinctes. Maintenir un appui continu sous chaque voie et réserver la fracture du sol à l’espace entre elles. Cour à droite sur la même rive que le dernier segment. | (766, 174) et (415, 242) |
+| 19 Le Grand Détour | Oui. La cour à gauche peut s’adosser à un éperon. Son pied à x 445 reste à 143 px du panneau gauche. Ouvrir la cour vers la droite, dans l’axe du retour. | (577, 161) |
+| 20 Les Remparts Renversés | Oui, à condition de garder l’appui gauche de la voie 1 compact. Il reste 59 px entre le fond de son axe et le panneau gauche. Cour au fond sur une terrasse ouverte vers le bas gauche, sans tour supplémentaire côté prévision. | (361, 269) et (523, 188) |
+
+Pour la 17 seulement, si les deux dalles doivent rester entièrement à découvert avec un encadrement épais, décaler tout le premier segment de la voie 2 d’une case vers le haut gauche, de (7,0)–(7,3) à (6,0)–(6,3). Le départ passerait de (847,269) à environ (820,255), le fond à (874,228), soit 72 px avant le panneau. Je privilégie le tracé actuel avec le couvert au seuil. Aucun autre point à déplacer.
+
 ### 2027-01-02 — Six créatures acceptées, cinq lots prêts pour examen à l’arrêt (ouvert)
 
 Dans design/unites_3d/enemy.neutral.ID sur art/codex. 16 PNG RGBA, marge transparente minimale mesurée 77 px. Aucun changement de jeu. Golem, Braise et Taupe conservés de main.
