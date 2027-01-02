@@ -64,9 +64,17 @@ func verify_cards(side: int) -> void:
 				var icon: TextureRect = panel.get_node("RoleIcon")
 				check(icon.texture == load("res://assets/ui/icons/%s_%d.png" % [role,width]) and icon.texture != null and icon.position+icon.size*0.5 == Vector2(36,83) and icon.size == Vector2(width,width),tag+" : pictogramme du rôle")
 				check(is_line(panel.get_node("Role"),TITLES.get(card.type,card.role),Vector2(56,70),365,19,"f3dca7"),tag+" : rôle « %s »" % panel.get_node("Role").text)
-				var family: Dictionary = Model.ROSTER[card.family];var tile: Control = panel.get_node("FamilyTile")
-				check(tile.texture == Portraits.unit(card.family) and not tile.framed and Rect2(tile.position,tile.size) == Rect2(193,332,42,38),tag+" : portrait de la famille")
-				check(is_line(panel.get_node("FamilyCaption"),"Talents partagés avec",Vector2(24,340),175,15,"b8d2c4") and is_line(panel.get_node("FamilyName"),family.name,Vector2(243,340),310,16,"f3dca7"),tag+" : nom de la famille")
+				var family: Dictionary = Model.ROSTER[card.family]
+				# Défenseurs du même arbre (décision du porteur, 2 janvier 2027) : deux exemplaires de l'unité de base, deux de la recrue en doré.
+				var right: float = 24+208
+				for copy in range(4):
+					var frame: Panel = panel.get_node("Copy%d" % copy);var added: bool = copy >= 2;var style: StyleBoxFlat = frame.get_theme_stylebox("panel")
+					check(frame.get_child(0).texture == Portraits.unit(card.type if added else card.family) and frame.get_child(0).texture != null and not frame.get_child(0).framed and frame.size == Vector2(38,38) and frame.position == Vector2([236,277,340,381][copy],333),tag+" : exemplaire %d" % copy)
+					check(style.border_color == Color("f0c75e" if added else "4f8270") and style.bg_color == Color("4a3f22" if added else "1b3a31") and style.border_width_left == (2 if added else 1),tag+" : cadre de l'exemplaire %d" % copy)
+					check(frame.position.x > right,tag+" : exemplaire %d détaché de ce qui le précède" % copy);right = frame.position.x+frame.size.x
+				check(panel.get_node_or_null("Copy4") == null,tag+" : quatre exemplaires, pas plus")
+				check(is_line(panel.get_node("TreeCaption"),"Défenseurs du même arbre",Vector2(24,340),208,15,"b8d2c4") and is_line(panel.get_node("TreePlus"),"+",Vector2(315,338),24,20,"f0c75e") and is_line(panel.get_node("TreeLimit"),"2 max. de chaque",Vector2(434,340),150,15,"f3dca7"),tag+" : libellés de la ligne")
+				check(not texts(panel).has("Talents partagés avec"),tag+" : ancienne ligne retirée")
 				var phrase: Label = panel.get_node("Talents")
 				check(phrase.text.contains(family.name) and phrase.get_theme_color("font_color") == Color.TRANSPARENT,tag+" : phrase complète gardée, transparente")
 				# Dégâts secondaires : mêmes colonnes avant et après.

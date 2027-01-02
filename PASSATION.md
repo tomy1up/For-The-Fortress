@@ -2,6 +2,14 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
+## État au 2 janvier 2027 — Claude Code (v0.358 publiée)
+
+**v0.358 publiée** à la demande du porteur (« Oui, publie », 2 janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/boutique-expliquee`), v0.357 intégrée : les cartes et la comparaison de la boutique montrent, par la ligne « Défenseurs du même arbre », que la recrue s'ajoute aux deux exemplaires permis de l'unité de base (« Oui, intègre », 2 janvier 2027). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. `art/codex` n'est pas fusionnée. GDD 2.00, MAJ-221. Fiche `design/Boutique_meme_arbre.md`, notes `design/essais/v0358_release_notes.md`.
+- **Contenu** : `ShopComparison._same_tree` et `copy_frame`, `ShopScreen._build_identity`, `ValleyModel.MAX_COPIES` (2, règle inchangée). La comparaison entre deux recrues ne change pas.
+- **Contrôles** : régression 219 suites sur 219, 2 280 290 contrôles, 22 tests Python ; défauts volontaires 14 sur 14 (`C:/Projet/.tools/copieprof/mutation_meme_arbre.py`), avant l'intégration de la v0.357 ; captures : 281 comparées, aucun écart ; paquet 1 050 cas sur 1 050, un relancé (démarrage échoué sous Windows), 1 302 sources, ZIP `a4791b8f…` (`dist/v0358-validation/`, `dist/v0358-verification/`) ; face au paquet de la v0.356, 14 captures sur 1 049 changent, toutes expliquées.
+- **Regardé** : boutique et comparaison dans les deux factions, depuis les sources (recrue à acheter, débloquée, choisie, améliorée ; comparaison entre recrues) et quatre écrans du jeu exporté.
+- **Numéros annoncés entre sessions** : suivants 0.359, GDD 2.01, MAJ-222.
+
 ## État au 2 janvier 2027 — Claude Code (v0.357 publiée)
 
 **Bouquetin des crêtes : marche et charge adoptées par le porteur le 2 janvier 2027 (« Oui, l'adopter »)**, sur `feature/unite-bouquetin` (dossier `For the Fortress! - Marechal`). Installé, planches de charge lues en arrière-plan, inclinaison du moteur retirée. Suites ciblées réussies ; régression complète, export et version à faire. Loup, Ours, Sanglier, Tortue et Taupe inchangés au pixel (deux poses par vue).
@@ -23,7 +31,7 @@ Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `
 **v0.356 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/boutique-fureur`) : **onze unités de boutique de la Fureur de guerre baissées** (décision du porteur, 1er janvier 2027 : « Oui, applique »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.98, MAJ-219. Fiche `design/Boutique_Fureur_apres_v0353.md`, notes `design/essais/v0356_release_notes.md`.
 - **Contenu** : dégâts de dix unités et marque du Totem (+55 % → +20 %), spécialisations en proportion ; `Shop.VALUES_V355`, `rules_v356` et son seuil pour les anciens rapports ; deux textes de carte ; test `test_shop_values_v356.gd`.
 - **Contrôles** : régression 219 suites sur 219, 2 277 349 contrôles, 22 tests Python ; défauts volontaires 22 sur 22 (`C:/Projet/.tools/copieprof/mutation356.py`) ; 520 parties de l'étude redonnées à l'identique ; captures : 281 comparées, aucun écart, 27 renouvelées avant ; paquet 1 050 cas sur 1 050, aucun relancé, 1 300 sources, ZIP `338c6883…` (`dist/v0356-validation/`, `dist/v0356-verification/`) ; face au paquet de la v0.355, 7 captures sur 1 049 changent, toutes expliquées.
-- **Au choix du porteur** : expliquer dans la boutique l'intérêt d'une troisième unité de la même famille, car « Comparer les chiffres » montre ces unités plus faibles que le Lanceur de haches ; Traqueur faible au début et fort à la fin ; Totem trop faible à six défenseurs ; unités de boutique de la Démolition et du chaman, non mesurées.
+- **Au choix du porteur** : Traqueur faible au début et fort à la fin ; Totem trop faible à six défenseurs ; unités de boutique de la Démolition et du chaman, non mesurées.
 
 ## État au 1er janvier 2027 — Claude Code (v0.355 publiée)
 

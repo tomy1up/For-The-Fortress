@@ -108,8 +108,7 @@ var stat_layers: Array[Control] = []
 var detail_icons: Array[TextureRect] = []
 var effect_rows: Array[Control] = [] # dégâts secondaires et pastilles violettes de chaque carte
 var role_icons: Array[TextureRect] = []
-var family_tiles: Array = []
-var family_names: Array[Label] = []
+var tree_tiles: Array = [] # par carte : portraits de la ligne « Défenseurs du même arbre »
 var gate_layers: Array[Control] = []
 var balance_preview: Panel
 var preview_button: Button # seul bouton dont la page montre l'effet : achat, choix d'un renfort ou retrait
@@ -436,15 +435,22 @@ func _build_identity(panel: Panel) -> void:
 	var role: Label = panel.get_node("Role");role.position = ROLE_AREA.position;role.size = ROLE_AREA.size;role.add_theme_color_override("font_color",CARD_INK)
 	var icon := TextureRect.new();icon.name = "RoleIcon";icon.mouse_filter = Control.MOUSE_FILTER_IGNORE;panel.add_child(icon);role_icons.append(icon)
 	panel.get_node("Talents").add_theme_color_override("font_color",Color.TRANSPARENT) # la phrase complète reste lue par les aides d'accessibilité
-	_ink_line(panel,"Talents partagés avec",Vector2(24,340),175,15,Color("b8d2c4")).name = "FamilyCaption"
-	var tile := Portraits.Portrait.new(Rect2(193,332,42,38),false);tile.name = "FamilyTile";panel.add_child(tile);family_tiles.append(tile)
-	family_names.append(_ink_line(panel,"",Vector2(243,340),310,16,CARD_INK));family_names[-1].name = "FamilyName"
+	# Ce que la recrue apporte à l'armée : ses exemplaires, en doré, s'ajoutent à ceux de l'unité de base (décision du porteur, 2 janvier 2027).
+	_ink_line(panel,ShopComparison.SAME_TREE,Vector2(24,340),208,15,Color("b8d2c4")).name = "TreeCaption"
+	var tiles: Array = []
+	for copy in range(2*Model.MAX_COPIES):
+		var added: bool = copy >= Model.MAX_COPIES
+		var frame: Panel = ShopComparison.copy_frame(Vector2(236+41*copy+(22 if added else 0),333),Vector2(38,38),added)
+		frame.name = "Copy%d" % copy;panel.add_child(frame);tiles.append(frame.get_child(0))
+	tree_tiles.append(tiles)
+	var plus: Label = _ink_line(panel,"+",Vector2(315,338),24,20,Color(ShopComparison.COPY_INKS[true][1]));plus.name = "TreePlus";plus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ink_line(panel,"%d max. de chaque" % Model.MAX_COPIES,Vector2(434,340),150,15,CARD_INK).name = "TreeLimit"
 func _show_identity(index: int, card: Dictionary) -> void:
 	var tag: String = ShopComparison.ROLE_TAGS[card.type-6]
 	var width: int = 16 if tag.begins_with("si_") else 24
 	role_icons[index].texture = load("res://assets/ui/icons/%s_%d.png" % [tag,width]);role_icons[index].size = Vector2.ONE*width;role_icons[index].position = ROLE_CENTRE-Vector2.ONE*width*0.5
 	card_panels[index].get_node("Role").text = CARD_ROLE_TITLES.get(card.type,ShopComparison.ROLE_TITLES.get(card.type,card.role))
-	Portraits.show_unit(family_tiles[index],card.family);family_names[index].text = Model.ROSTER[card.family].name
+	for copy in range(tree_tiles[index].size()): Portraits.show_unit(tree_tiles[index][copy],card.family if copy < Model.MAX_COPIES else card.type)
 # ---------------------------------------------------------------- conditions de déblocage (2d6379e6)
 ## Conditions encore à remplir : missions réussies de la faction puis PO manquantes pour une recrue à acheter, Héroïque à ouvrir puis PO manquantes
 ## pour une recrue acquise encore améliorable (b88defd7). Vide pour un profil bloqué ou une amélioration acquise : le statut garde alors sa place.

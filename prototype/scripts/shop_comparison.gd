@@ -42,6 +42,8 @@ const LOOT_EXAMPLE := 5 # or d'une élimination ordinaire, pour l'exemple du pil
 const TRAVEL_TIP := "Distance parcourue en 3 s par une même cible sensible au ralentissement, sans autre effet. Chaque graduation marque une seconde."
 const ROAD_TIPS := ["Moins de 35 % du trajet parcouru.","De 35 à 65 % du trajet, bornes incluses.","Plus de 65 % du trajet parcouru."]
 const HEROIC_INKS := ["392d4c","9873b9","211d30"] # fond et filet de la pastille, fond de son infobulle
+const SAME_TREE := "Défenseurs du même arbre" # aussi sur les cartes de la boutique
+const COPY_INKS: Dictionary = {false:["1b3a31","4f8270"],true:["4a3f22","f0c75e"]} # fond et filet d'un exemplaire : unité de base, recrue ajoutée
 const DELAY_TIP := "1 segment = 1 s. Chaque nouveau tir renouvelle le délai."
 
 var shop # ShopScreen ; pas de type pour éviter une dépendance circulaire entre les deux scripts
@@ -94,7 +96,7 @@ func decorate(index: int, card: Dictionary) -> void:
 	else:
 		_delta_boxes(card.family,card.type)
 		_trigger(card);_timeline(card);_slow(card);_mark(card);_loot(card);_aura(card)
-		_wound(card);_profiles(card);_path(card);_veterans(card)
+		_wound(card);_profiles(card);_path(card);_veterans(card);_same_tree(card)
 	if not reference.is_empty():
 		switcher = shop.button_at("Voir la fiche détaillée" if paired else "Comparer à mon renfort",Rect2(24,shop.comparison_close.position.y,295,38),shop._toggle_comparison,layer)
 		switcher.name = "Switcher"
@@ -476,6 +478,31 @@ func _veterans(card: Dictionary) -> void: # 037f20fc
 		_damage_values(band,base.damage,hit,"+%d %%" % roundi(bonus*100)+(" max." if waves == 6 else " / vague") if waves > 0 else "","f7df99",99.0,"eee9dc",502.0,alternative.damage,"f7df99" if waves > 0 else "")
 		_row_delta(top+42*line,hit,base.damage)
 
+# ---------------------------------------------------------------- défenseurs du même arbre (décision du porteur, 2 janvier 2027)
+## Portrait encadré d'un exemplaire, à poser par l'appelant ; doré pour la recrue qui s'ajoute.
+static func copy_frame(at: Vector2, area: Vector2, added: bool) -> Panel:
+	var frame := Panel.new();frame.position = at;frame.size = area;frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new();style.bg_color = Color(COPY_INKS[added][0]);style.border_color = Color(COPY_INKS[added][1])
+	style.set_border_width_all(2 if added else 1);style.set_corner_radius_all(5);frame.add_theme_stylebox_override("panel",style)
+	frame.add_child(Portraits.Portrait.new(Rect2(Vector2(2,2),area-Vector2(4,4)),false));return frame
+
+## La recrue compte à part : elle double le nombre de défenseurs qui profitent de l'arbre. Dernière ligne avant le pied, qui n'a plus
+## besoin de la phrase sur les talents communs.
+func _same_tree(card: Dictionary) -> void:
+	var band: Panel = _band(Vector2(14,shop.comparison_note.position.y-8),Vector2(912,42),"2a3a24");band.name = "SameTree"
+	_expand(24)
+	for item in [shop.comparison_note,shop.comparison_note_mark]: item.position.y += 26
+	_icon(band,"res://assets/ui/icons/soutien_24.png",Vector2(6,9))
+	_line(band,SAME_TREE,34,9,270,16,"f3dca7")
+	for side in range(2):
+		var total: int = Model.MAX_COPIES*(side+1)
+		_line(band,"%d max." % total,310+300*side,9,56,16,"f3efe0")
+		for copy in range(total):
+			var added: bool = copy >= Model.MAX_COPIES
+			var frame: Panel = copy_frame(Vector2(366+300*side+31*copy,4),Vector2(29,34),added);band.add_child(frame)
+			Portraits.show_unit(frame.get_child(0),card.type if added else card.family)
+	_delta_box(band,Vector2(792,8),"+%d" % Model.MAX_COPIES,true)
+
 # ---------------------------------------------------------------- pied d'état (e3f6eea0)
 func _part(x: float, y: float, tag: String, text: String, ink: String, value: float = -1.0, total: float = 1.0) -> void:
 	var mark := ShopMarks.Mark.new();layer.add_child(mark)
@@ -508,7 +535,6 @@ func _footer(card: Dictionary) -> void:
 		if profile.shop_error(faction,card.id).is_empty():
 			_part(324,y,"","Achat possible","a7edbf")
 			_part(624,y,"po_16","Après achat · %d PO" % (-missing),"f6ce83")
-	_line(layer,shop.comparison_note.text.split("\n")[1],48,y+34,820,15,"e3e1cb")
 
 ## Bandeau de déblocage de la recrue comparée au renfort choisi (c94b8d83).
 func _offer(card: Dictionary, bank: Dictionary) -> void:
