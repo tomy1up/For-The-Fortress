@@ -28,6 +28,19 @@ Dessin de dos produit avec l’outil d’image intégré à partir de la Taupe a
 
 Marche validée le 29 novembre 2026 (98444613). Copier animation.json, walk.png et walk_up.png de ce lot dans assets/animations/enemy.neutral.mole/.
 
+## Marche à quatre vues
+
+Marche adoptée par le porteur le 1er janvier 2027 (« Oui, on la garde »), à 31 px de haut. Elle remplace les deux planches décrites ci-dessus. Publiée en v0.357 ; les anciennes `walk.png` et `walk_up.png` sont retirées avec l'accord du porteur (« Oui, publie »).
+
+- **Dessins** : le sud-est est l'illustration validée, les trois autres vues sont de Codex (`9ffdc9f8`), acceptées par le porteur le 1er janvier 2027 (« Oui, les six »). Quatre vues réelles, aucune en miroir, trois griffes à chaque patte.
+- **Planches** : `walk_se`, `walk_sw`, `walk_ne`, `walk_nw`, 48 poses de 256 × 256 px, foulée de 16,338 px avant l'échelle 0,85, soit 13,9 px affichés (13,6 avant). Ordre des pattes inchangé : chaque patte arrière se pose, puis l'avant du même côté un quart de cycle plus tard.
+- **Taille** : 31 px affichés, comme la pose fixe validée. L'ancienne marche en faisait environ 25.
+- **Passage sous terre** : effets, durées et règles inchangés. `sunk_pose` mesure maintenant la descente sur le corps et non sur la case ; `BURROW_DEPTH` garde le rythme validé le 29 novembre 2026. Comparé à l'ancienne marche aux mêmes instants : une sortie et une entrée sur la mission 131, une entrée de dos sur la 134.
+- **Regardé** : les 192 poses ; combat sur les missions 131 et 134 dans les deux camps, sur la 138 côté Horde, virages, élimination, vitesses ×1,5 et ×2.
+- **Vue nord-ouest** : aucune route des missions 131 à 140 ne monte vers la gauche. Regardée en Héroïque, mission 172, vague 4, dans les deux camps (1er janvier 2027) ; c'est la seule mission trouvée où la Taupe monte de ce côté, parmi les dix des Mines et les dix rappels héroïques suivants.
+- **Contrôles** : ceux de la v0.357, dans [ses notes](essais/v0357_release_notes.md). Deux captures de référence renouvelées (mission 134 à 13 s, les deux camps) ; seule la Taupe y change.
+- **Pour reprendre** : réglages dans `design/unites_3d/enemy.neutral.mole/unite.json`, scripts des calques dans `C:/Projet/.tools/animation_3d/enemy.neutral.mole/` (`face.py`, `dos.py`, `config.py`), rendu `quadrupede/essai7/`.
+
 ## Passage sous terre
 
 Un bourrelet de terre se forme quand la Taupe s’enfonce. Le monticule roule sur la route en rejetant quelques cailloux vers l’arrière, puis s’affaisse à la remontée. La marche conserve sa phase et reprend dès la réapparition. Le prototype conserve les positions de combat, les fenêtres où la Taupe est ciblable et la règle de la dernière case. Le monticule reste l’indicateur pendant la phase souterraine.

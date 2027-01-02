@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw4o18avddqcu"
-path="res://.godot/imported/walk_up.png-df0e515ee06e28359c5275f1f4817248.ctex"
+uid="uid://o4xkabnlt05c"
+path="res://.godot/imported/walk_ne.png-3dd4143b4665db9ac0749b7e5df2b128.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/enemy.neutral.mole/walk_up.png"
-dest_files=["res://.godot/imported/walk_up.png-df0e515ee06e28359c5275f1f4817248.ctex"]
+source_file="res://assets/animations/enemy.neutral.mole/walk_ne.png"
+dest_files=["res://.godot/imported/walk_ne.png-3dd4143b4665db9ac0749b7e5df2b128.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

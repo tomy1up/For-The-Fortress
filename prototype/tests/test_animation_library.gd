@@ -94,8 +94,8 @@ func verify_body_of_unit(id: String, faction: int, label: String) -> void:
 func verify_route_tilted_walkers() -> void:
 	var turtle: Dictionary = Library.spec_for("enemy.neutral.turtle")
 	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
-	# Ours, Tortue et Golem de magma : quatre vues peintes (démarches adoptées par le porteur les 27 et 28 décembre 2026 et le 1er janvier 2027). La pente est dans le dessin : ni inclinaison, ni miroir.
-	for unit in [["enemy.neutral.bear",bear,"Ours"],["enemy.neutral.turtle",turtle,"Tortue"],["enemy.neutral.magma_golem",Library.spec_for("enemy.neutral.magma_golem"),"Golem de magma"]]:
+	# Ours, Tortue, Golem de magma et Taupe : quatre vues peintes (démarches adoptées par le porteur les 27 et 28 décembre 2026 et le 1er janvier 2027). La pente est dans le dessin : ni inclinaison, ni miroir.
+	for unit in [["enemy.neutral.bear",bear,"Ours"],["enemy.neutral.turtle",turtle,"Tortue"],["enemy.neutral.magma_golem",Library.spec_for("enemy.neutral.magma_golem"),"Golem de magma"],["enemy.neutral.mole",Library.spec_for("enemy.neutral.mole"),"Taupe"]]:
 		var sheet: Dictionary = unit[1]
 		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up") and not unit[0] in View.ROUTE_TILTED_WALKERS,"%s : quatre vues réelles, sans inclinaison du moteur" % unit[2])
 		for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
