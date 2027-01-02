@@ -60,7 +60,11 @@ def agrandi(os, g):
 class Unite:
     def __init__(self, ide):
         global CAN, SOL
-        self.ide, self.cfg = ide, json.loads((c.UNITES / ide / "unite.json").read_text(encoding="utf-8"))["quadrupede"]
+        self.ide = ide
+        ide, _, degre = ide.partition(".charge_")  # « ID.charge_2 » : même fiche, même découpe, avec les réglages du degré 2 de « charge »
+        self.cfg = json.loads((c.UNITES / ide / "unite.json").read_text(encoding="utf-8"))["quadrupede"]
+        if degre:
+            self.cfg["allure"] = c.fusion(self.cfg["allure"], self.cfg["charge"][int(degre) - 1])
         CAN, SOL = self.cfg.get("toile", (1400, 1080))  # une seule unité par lancement ; un animal long, comme le Loup, demande plus large
         self.vues, self.allure = self.cfg["vues"], self.cfg["allure"]
         self.brut = copy.deepcopy(self.vues)  # coordonnées de la peinture, avant agrandissement d'une patte
@@ -74,8 +78,9 @@ class Unite:
                     q["ligne"] = va(q["ligne"]).tolist()
                 v["os"][n] = va(v["os"][n]).tolist()
         self.releve = json.loads((c.UNITES / ide / self.allure["releve"]).read_text(encoding="utf-8")) if "releve" in self.allure else None
-        self.travail = c.TRAVAIL / ide / "quadrupede"
-        (self.travail / "couches").mkdir(parents=True, exist_ok=True)
+        self.travail, self.decoupes = c.TRAVAIL / self.ide / "quadrupede", c.TRAVAIL / ide / "quadrupede" / "couches"
+        self.travail.mkdir(parents=True, exist_ok=True)
+        self.decoupes.mkdir(parents=True, exist_ok=True)
 
     def peinture(self, v, cle="source"):
         """Peinture de la vue, regard à droite : une vue de gauche est travaillée retournée, puis remise à l'endroit dans les planches."""
@@ -86,7 +91,7 @@ class Unite:
         return a[:, ::-1].copy() if v in c.BASE else a
 
     def couche(self, v, nom):
-        return self.travail / "couches" / f"{v}_{nom}.npy"
+        return self.decoupes / f"{v}_{nom}.npy"
 
 
 def aplats(a):
@@ -121,7 +126,7 @@ def decoupe_dessous(u, v):
     l'autre, le corps est le dessous. Seul le haut des pattes éloignées, caché par le corps, est prolongé."""
     c, P, D = u.brut[v], u.peinture(v).astype(float), u.peinture(v, "dessous_source").astype(float)
     sh, noyau = P.shape[:2], lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "pres", "queue", "cou") if k + "_source" in c}  # pattes, queue, cou et tête livrés seuls, entiers
+    part = {k: u.peinture(v, k + "_source").astype(float) for k in ("loin", "pres", "queue", "cou", "cornes", "dessus") if k + "_source" in c}  # pattes, queue, cou, tête et cornes livrés seuls, entiers
     for a in (P, D, *part.values()):
         a[a[..., 3] < 6, :3] = ENCRE  # le noir du contour se prolonge dans le vide : pas de liseré clair
     flou = lambda m, s: cv2.GaussianBlur(m.astype(np.float32), (0, 0), s)
@@ -157,6 +162,9 @@ def decoupe_dessous(u, v):
         w = np.exp(-(d / q.get("tau", 45)) ** 1.5) * (c_ > 0) * (1 - A[y0:y1, x0:x1, 0].ravel())
         m = (1 + (r[k] - 1) * w[:, None]).reshape(y1 - y0, x1 - x0, 3)
         T[y0:y1, x0:x1, :3] = np.clip(T[y0:y1, x0:x1, :3] * m, 0, 255)
+    for k in ("cornes", "dessus"):  # cornes : d'un seul bloc avec la tête ; dessus : ce qui repasse devant les pattes proches, la queue par exemple
+        if k in part:
+            F[k] = part[k]
     for q in [c["tete"]["contour"]] if "tete" in c else []:  # de face, la joue passe devant la patte proche
         A = flou(poly(sh, q), .8)[..., None]
         src = D if "pres" in part else P  # sans aucune patte, le dessous donne la crinière seule
@@ -482,14 +490,18 @@ def corps(u,v,t):
     if u.releve: ya,yb=(-c["rebond"]*lit(u.releve["corps"][n]["haut"],t) for n in ("hanche","epaule"))
     else: ya=-c["rebond"]*np.cos(o-2*np.pi*c["phase_arriere"]); yb=-c["rebond"]*np.cos(o-2*np.pi*c["phase_avant"])
     an=(yb-ya)/(b[0]-a[0]); m=(a+b)/2; ym=(ya+yb)/2; ca,sa=np.cos(np.arctan(an)),np.sin(np.arctan(an)); R=np.array([[ca,-sa],[sa,ca]])
-    def place(p):
+    def place(p,racine=None):  # `racine` : pièce rigide (cornes), emportée d'un bloc par ce qui porte ce point
         p=np.asarray(p,float); X=(p-m)@R.T+m+np.array([0,ym+u.vues[v].get("hauteur_corps",c["bas"])])
         if "onde" in c:  # le dos ondule : le corps passe d'un côté sur la patte qui porte, du bassin vers les épaules
             d=u.allure["appui"]/2; f=u.allure["phase"]; ta=d-f["arriere."+p_]; tb=ta+((d-f["avant."+p_]-ta+.5)%1-.5); s=np.clip(((p-hanche)@(garrot-hanche))/((garrot-hanche)@(garrot-hanche)),-.4,1.5); g=np.array(J["avant."+p_][4],float)-np.array(J["avant."+("R" if p_=="L" else "L")][4],float)
             X=X+(c["onde"]*np.cos(2*np.pi*(t-ta-s*(tb-ta))))[...,None]*g/np.linalg.norm(g)
         for q in u.vues[v].get("souple",[]):  # tête, épaules et hanches bougent sans couture : tout ce qui est au même endroit reçoit le même mouvement
-            w=(1-doux(np.linalg.norm((p-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]; g=u.allure["souple"][q["geste"]]; k=lit(u.releve["corps"][g["courbe"]]["tour"],t)*np.sign(u.vues[v]["camera"]["F"][0]) if "courbe" in g else np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k)
-            d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(q.get("va",g.get("va",[0,0])),float)*k)
+            s_=p if racine is None else np.broadcast_to(np.array(racine,float),p.shape)
+            if "axe" in q:  # cou : rien au premier point, toute la tête à partir du second
+                e1,e2=np.array(q["axe"],float); w=doux((s_-e1)@(e2-e1)/((e2-e1)@(e2-e1)),0,1)[...,None]
+            else: w=(1-doux(np.linalg.norm((s_-q["centre"])/np.array(q.get("forme",[1,1])),axis=-1),*q["rayon"]))[...,None]
+            g=u.allure["souple"][q["geste"]]; k=lit(u.releve["corps"][g["courbe"]]["tour"],t)*np.sign(u.vues[v]["camera"]["F"][0]) if "courbe" in g else np.cos(2*np.pi*(g["cycles"]*t+g["phase"]+q.get("phase",0))); b=np.radians(g.get("tour",0)*k+g.get("baisse",0))
+            d=np.array(q.get("pivot",q["centre"]),float); e=p-d; X=X+w*(np.stack([e[...,0]*np.cos(b)-e[...,1]*np.sin(b),e[...,0]*np.sin(b)+e[...,1]*np.cos(b)],-1)-e+np.array(q.get("va",g.get("va",[0,0])),float)*k+np.array(g.get("avance",[0,0]),float))
         return X
     return place
 _corps=corps  # dans Patte, « corps » est le mouvement déjà calculé
@@ -625,6 +637,7 @@ def une(a):
                 al=im[...,3]; m=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))>.98)&(al<.98); im[m]=proche(im,al>.98)[m]
             for q in vif:
                 L=pe[n].points(X,file(q["ligne"],3)); z=np.exp(-.5*(np.arange(-12,13)/(q["lisse"]/3))**2); z/=z.sum(); L=np.stack([np.convolve(np.pad(L[:,i],12,mode="reflect",reflect_type="odd"),z,"valid") for i in (0,1)],1)
+                if "ajuste" in q: z=np.linspace(0,1,len(L)); p=np.r_[9,np.ones(len(L)-2),9]; L=np.stack([np.polyval(np.polyfit(z,L[:,i],q["ajuste"],w=p),z) for i in (0,1)],1)  # courbe simple, de ce degré : la peau qui se plisse n'y fait pas d'encoche
                 if "efface" in q:  # la peau tirée hors du contour redessiné disparaît : (longueur du trait concernée, largeur, côté)
                     k=max(2,int(len(L)*q["efface"][0])); g=np.gradient(L[:k],axis=0); g/=np.linalg.norm(g,axis=1)[:,None]; g=np.stack([-g[:,1],g[:,0]],1)*q["efface"][2]; w=np.zeros((CAN,CAN),np.uint8); cv2.fillPoly(w,[np.round((np.vstack([L[:k],(L[:k]+g*q["efface"][1])[::-1]])+dec)*16).astype(np.int32)],255,cv2.LINE_AA,4); im=im*(1-w[...,None]/255.).astype(np.float32)
                 m=(effile((CAN,CAN),L[::-1]+dec,q["l"],q["pointe"]) if "pointe" in q else trait((CAN,CAN),L+dec,q["l"]))[...,None].astype(np.float32); im=im*(1-m)+np.dstack([m*q.get("encre",ENCRE)[i]/255 for i in range(3)]+[m])
@@ -633,6 +646,7 @@ def une(a):
         else:
             P,T=ma[n]; o=2*np.pi*t
             if n=="cou": g=C["cou"]; k=np.cos(2*np.pi*(g["cycles"]*t-g["phase"])); X=tourne(P,np.array(c["cou"]["pivot"],float),np.radians(g["hoche"]*k),g["leve"]*k)+np.array(c["camera"]["F"])*g["avance"]*np.sin(2*np.pi*(g["cycles"]*t-g["phase"]))
+            elif n=="cornes": X=tr(P,c["cornes"]["racine"])
             elif n=="tronc" or ("dessous_source" in c and not (n=="queue" and "queue" in c)): X=tr(P)  # avec un dessous, la tête bouge par « souple » ; la queue, seulement si elle a son pivot
             elif n=="tete": g=C["tete"]; X=tourne(P,c["tete"]["pivot"],np.radians(g["hoche"]*np.sin(2*o-2*np.pi*g["retard"])),g["bas"]*np.cos(2*o-2*np.pi*g["retard"]))
             else: g=C["queue"]; piv=np.array(c["queue"]["pivot"],float); r=np.linalg.norm(P-piv,axis=1)/150; an=np.radians(g["balance"]*np.sin(o-1.1*r)+g["saut"]*np.sin(2*o-1.3*r-g.get("retard",1)))*(np.sign(c["camera"]["F"][0]) if u.releve else 1); d=P-piv; X=tr(piv[None])+np.stack([d[:,0]*np.cos(an)-d[:,1]*np.sin(an),d[:,0]*np.sin(an)+d[:,1]*np.cos(an)],1)
@@ -769,15 +783,16 @@ def film(u, sortie, T=600):
 
 
 def planche_jeu(a):
-    """Une direction : 48 cases à l'endroit. Les phases suivent le nom des pattes : la même patte se pose à la même image dans les quatre vues."""
+    """Une direction : 48 cases à l'endroit (moins avec `une_sur`). Les phases suivent le nom des pattes : la même patte se pose à la même image dans les quatre vues."""
     ide, sortie, v = a
     u = Unite(ide)
-    A = Image.new("RGBA", (CASE * N, CASE))
-    for i in range(N):
-        im = Image.open(u.travail / sortie / v / f"image_{i + 1:02d}.png").convert("RGBa").resize((CASE, CASE), Image.LANCZOS).convert("RGBA")
+    k = u.cfg["allure"].get("une_sur", 1)
+    A = Image.new("RGBA", (CASE * (N // k), CASE))
+    for i in range(N // k):
+        im = Image.open(u.travail / sortie / v / f"image_{i * k + 1:02d}.png").convert("RGBa").resize((CASE, CASE), Image.LANCZOS).convert("RGBA")
         A.paste(im.transpose(Image.FLIP_LEFT_RIGHT) if v in c.BASE else im, (CASE * i, 0))
     A.save(c.dossier(ide, u.travail / sortie, "planches") / f"walk_{v}.png", optimize=True)
-    return (np.asarray(A)[..., 3] > 16).reshape(CASE, N, CASE).any(1)
+    return (np.asarray(A)[..., 3] > 16).reshape(CASE, N // k, CASE).any(1)
 
 
 def jeu(u, sortie):
@@ -786,12 +801,23 @@ def jeu(u, sortie):
         ys, xs = np.nonzero(np.any(p.map(planche_jeu, [(u.ide, sortie, v) for v in c.VUES]), axis=0))
     affiche = round(u.cfg["hauteur_jeu"] / u.cfg["echelle_jeu"] * CAN / u.cfg["hauteur_peinture"], 2)  # le jeu réduit ensuite l'unité et sa foulée
     pas = round(float(np.mean([foulee(u, v) for v in c.VUES])) / c_pente() * affiche / CAN, 3)
-    marche = lambda v: {"file": f"walk_{v}.png", "frames": N, "frame_size": [CASE, CASE], "mode": "distance", "stride": pas}
-    (u.travail / sortie / "planches" / "animation.json").write_text(json.dumps({
-        "version": 1, "id": u.ide, "display_height": affiche, "foot": [CASE / 2, round(SOL * CASE / CAN, 1)], "facing": "right", "directions": "four",
-        "body": [int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)],  # corps dans toutes les poses : zone de survol
+    ecarts = [round(foulee(u, v) / c_pente() * affiche / CAN / pas, 3) for v in c.VUES]
+    n = N // u.cfg["allure"].get("une_sur", 1)  # posture de passage, vue quelques images seulement : une pose sur deux suffit
+    x0, y0, l, h, g = 0, 0, CASE, CASE, u.travail / sortie / "planches"
+    if u.cfg.get("case_serree"):  # unité à plusieurs jeux de planches : sans le vide autour du corps, la mémoire vidéo est divisée par deux
+        m = 6  # vide gardé : les niveaux réduits ne mêlent pas deux poses voisines
+        x0, y0 = max(0, int(xs.min()) - m), max(0, int(ys.min()) - m)
+        l, h = min(CASE, int(xs.max()) + 1 + m) - x0, min(CASE, int(ys.max()) + 1 + m) - y0
+        for v in c.VUES:
+            A = np.asarray(Image.open(g / f"walk_{v}.png")).reshape(CASE, n, CASE, 4)[y0:y0 + h, :, x0:x0 + l]
+            Image.fromarray(A.reshape(h, n * l, 4)).save(g / f"walk_{v}.png", optimize=True)
+        affiche = round(affiche * h / CASE, 3)
+    marche = lambda v: {"file": f"walk_{v}.png", "frames": n, "frame_size": [l, h], "mode": "distance", "stride": pas}
+    (g / "animation.json").write_text(json.dumps({
+        "version": 1, "id": u.ide, "display_height": affiche, "foot": [CASE / 2 - x0, round(SOL * CASE / CAN - y0, 1)], "facing": "right", "directions": "four",
+        "body": [int(xs.min()) - x0, int(ys.min()) - y0, int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)],  # corps dans toutes les poses : zone de survol
         "animations": {"walk": marche("se"), **{f"walk_{v}": marche(v) for v in c.VUES}}}, indent=2), encoding="utf-8", newline="\n")
-    print("PLANCHES display_height", affiche, "foulée", pas, "écart de foulée entre vues", [round(foulee(u, v) / c_pente() * affiche / CAN / pas, 3) for v in c.VUES])
+    print("PLANCHES display_height", affiche, "foulée", pas, "case", (l, h), "écart de foulée entre vues", ecarts)
 
 
 def c_pente():

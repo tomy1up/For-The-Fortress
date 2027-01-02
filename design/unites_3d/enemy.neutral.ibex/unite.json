@@ -1,0 +1,1081 @@
+{
+ "nom": "Bouquetin des crêtes",
+ "quadrupede": {
+  "hauteur_jeu": 38.7,
+  "hauteur_peinture": 807,
+  "echelle_jeu": 1.05,
+  "vitesse": 27.17,
+  "case_serree": true,
+  "allure": {
+   "comble": 13,
+   "demi_pas": 130,
+   "appui": 0.6666666666666666,
+   "pente": 1.0,
+   "phase": {
+    "arriere.R": 0.06666666666666667,
+    "avant.R": 0.8166666666666667,
+    "arriere.L": 0.5666666666666667,
+    "avant.L": 0.31666666666666665
+   },
+   "avant": {
+    "leve": 34,
+    "tot": 0.8,
+    "decal": 0,
+    "canon": -16,
+    "pli": 34,
+    "pic": 0.36,
+    "pointe": 18,
+    "pli_sabot": 26,
+    "epaule": 0.34,
+    "nez": 45
+   },
+   "arriere": {
+    "leve": 32,
+    "tot": 0.8,
+    "decal": 0,
+    "canon": -20,
+    "pli": 22,
+    "pic": 0.36,
+    "pointe": 18,
+    "pli_sabot": 20,
+    "epaule": 0.28,
+    "nez": 40
+   },
+   "tronc": {
+    "rebond": 7,
+    "phase_avant": 0.3,
+    "phase_arriere": 0.55,
+    "bas": 0
+   },
+   "souple": {
+    "epaule": {
+     "cycles": 1,
+     "phase": 0.45,
+     "va": [0, -12]
+    },
+    "epaule_avance": {
+     "cycles": 1,
+     "phase": 0.75,
+     "va": [12, 3]
+    },
+    "hanche": {
+     "cycles": 1,
+     "phase": 0.7,
+     "va": [0, -10]
+    },
+    "hanche_avance": {
+     "cycles": 1,
+     "phase": 0,
+     "va": [10, 2]
+    },
+    "tete": {
+     "cycles": 2,
+     "phase": 0.1,
+     "tour": 1.6,
+     "va": [2, 3]
+    }
+   },
+   "largeurs": [
+    70,
+    60,
+    90
+   ]
+  },
+  "charge": [
+   {
+    "souple": {
+     "tete": {
+      "baisse": 3.0
+     },
+     "epaule": {
+      "avance": [1.5, 2.4]
+     }
+    },
+    "avant": {
+     "leve": 38
+    },
+    "arriere": {
+     "leve": 35
+    },
+    "une_sur": 2
+   },
+   {
+    "souple": {
+     "tete": {
+      "baisse": 5.7
+     },
+     "epaule": {
+      "avance": [2.9, 4.6]
+     }
+    },
+    "avant": {
+     "leve": 41
+    },
+    "arriere": {
+     "leve": 38
+    },
+    "une_sur": 2
+   },
+   {
+    "souple": {
+     "tete": {
+      "baisse": 8.4
+     },
+     "epaule": {
+      "avance": [4.2, 6.7]
+     }
+    },
+    "avant": {
+     "leve": 45
+    },
+    "arriere": {
+     "leve": 41
+    },
+    "une_sur": 2
+   },
+   {
+    "souple": {
+     "tete": {
+      "baisse": 10.8
+     },
+     "epaule": {
+      "avance": [5.4, 8.6]
+     }
+    },
+    "avant": {
+     "leve": 48
+    },
+    "arriere": {
+     "leve": 44
+    }
+   }
+  ],
+  "vues": {
+   "se": {
+    "source": "design/unites_3d/enemy.neutral.ibex/peinture_se.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.ibex/calque_corps_se.png",
+    "pres_source": "design/unites_3d/enemy.neutral.ibex/calque_pres_se.png",
+    "loin_source": "design/unites_3d/enemy.neutral.ibex/calque_loin_se.png",
+    "cornes_source": "design/unites_3d/enemy.neutral.ibex/calque_cornes_se.png",
+    "dessus_source": "design/unites_3d/enemy.neutral.ibex/calque_queue_se.png",
+    "camera": {
+     "F": [0.8, 0.225],
+     "Z": 0.95,
+     "centre": [634, 834]
+    },
+    "decal": {
+     "avant.R": -5,
+     "arriere.R": 42,
+     "avant.L": -17,
+     "arriere.L": -8
+    },
+    "ordre": [
+     "arriere.L",
+     "avant.L",
+     "tronc",
+     "arriere.R",
+     "avant.R",
+     "dessus",
+     "cornes"
+    ],
+    "os": {
+     "avant.R": [
+      [738, 500],
+      [688, 640],
+      [698, 725],
+      [692, 846],
+      [716, 888]
+     ],
+     "arriere.R": [
+      [488, 490],
+      [505, 598],
+      [388, 640],
+      [368, 748],
+      [386, 795]
+     ],
+     "avant.L": [
+      [860, 545],
+      [815, 670],
+      [828, 735],
+      [850, 838],
+      [882, 864]
+     ],
+     "arriere.L": [
+      [600, 520],
+      [606, 620],
+      [520, 672],
+      [533, 752],
+      [562, 784]
+     ]
+    },
+    "attache": {
+     "avant.R": [
+      [670, 470],
+      [800, 470],
+      [800, 545],
+      [670, 545]
+     ],
+     "arriere.R": [
+      [440, 455],
+      [545, 455],
+      [545, 530],
+      [440, 530]
+     ],
+     "avant.L": [
+      [790, 530],
+      [920, 530],
+      [920, 610],
+      [790, 610]
+     ],
+     "arriere.L": [
+      [540, 500],
+      [660, 500],
+      [660, 570],
+      [540, 570]
+     ]
+    },
+    "cornes": {
+     "racine": [985, 390]
+    },
+    "proches": {
+     "avant.R": {
+      "zone": [
+       [600, 0],
+       [1535, 0],
+       [1535, 1119],
+       [600, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [600, 0],
+       [600, 1119],
+       [0, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [700, 0],
+       [1535, 0],
+       [1535, 1119],
+       [700, 1119]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [700, 0],
+       [700, 1119],
+       [0, 1119]
+      ]
+     }
+    },
+    "jours": 1200,
+    "souple": [
+     {
+      "geste": "epaule",
+      "centre": [738, 430],
+      "rayon": [60, 300]
+     },
+     {
+      "geste": "epaule_avance",
+      "centre": [738, 500],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche",
+      "centre": [488, 430],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche_avance",
+      "centre": [488, 480],
+      "rayon": [60, 240]
+     },
+     {
+      "geste": "tete",
+      "centre": [985, 390],
+      "rayon": [1, 2],
+      "axe": [
+       [761, 499],
+       [899, 441]
+      ],
+      "pivot": [790, 500]
+     }
+    ],
+    "derriere_contour": {
+     "arriere.R": {
+      "contour": [
+       [460, 471],
+       [448, 490],
+       [438, 511],
+       [432, 530],
+       [427, 548],
+       [421, 566],
+       [413, 584],
+       [392, 592],
+       [372, 600],
+       [362, 612],
+       [356, 640],
+       [350, 680]
+      ],
+      "dehors": [
+       [290, 690],
+       [290, 500],
+       [420, 460]
+      ]
+     }
+    },
+    "efface": {
+     "arriere.R": [
+      [424, 546],
+      [416, 570],
+      [406, 583],
+      [386, 590],
+      [366, 596],
+      [366, 560],
+      [400, 540]
+     ]
+    }
+   },
+   "sw": {
+    "source": "design/unites_3d/enemy.neutral.ibex/peinture_sw.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.ibex/calque_corps_sw.png",
+    "pres_source": "design/unites_3d/enemy.neutral.ibex/calque_pres_sw.png",
+    "loin_source": "design/unites_3d/enemy.neutral.ibex/calque_loin_sw.png",
+    "cornes_source": "design/unites_3d/enemy.neutral.ibex/calque_cornes_sw.png",
+    "dessus_source": "design/unites_3d/enemy.neutral.ibex/calque_queue_sw.png",
+    "camera": {
+     "F": [0.8, 0.225],
+     "Z": 0.95,
+     "centre": [634.5, 833.75]
+    },
+    "decal": {
+     "avant.L": -5,
+     "arriere.L": 42,
+     "avant.R": -17,
+     "arriere.R": -8
+    },
+    "ordre": [
+     "arriere.R",
+     "avant.R",
+     "tronc",
+     "arriere.L",
+     "avant.L",
+     "dessus",
+     "cornes"
+    ],
+    "os": {
+     "avant.L": [
+      [742, 540],
+      [700, 655],
+      [713, 748],
+      [702, 848],
+      [714, 889]
+     ],
+     "arriere.L": [
+      [465, 505],
+      [495, 605],
+      [380, 662],
+      [370, 748],
+      [383, 796]
+     ],
+     "avant.R": [
+      [872, 560],
+      [828, 668],
+      [842, 735],
+      [862, 832],
+      [881, 864]
+     ],
+     "arriere.R": [
+      [590, 545],
+      [600, 632],
+      [527, 680],
+      [542, 752],
+      [560, 784]
+     ]
+    },
+    "attache": {
+     "avant.L": [
+      [670, 500],
+      [800, 500],
+      [800, 585],
+      [670, 585]
+     ],
+     "arriere.L": [
+      [420, 470],
+      [525, 470],
+      [525, 555],
+      [420, 555]
+     ],
+     "avant.R": [
+      [800, 530],
+      [920, 530],
+      [920, 610],
+      [800, 610]
+     ],
+     "arriere.R": [
+      [520, 515],
+      [650, 515],
+      [650, 590],
+      [520, 590]
+     ]
+    },
+    "cornes": {
+     "racine": [985, 405]
+    },
+    "proches": {
+     "avant.L": {
+      "zone": [
+       [600, 0],
+       [1535, 0],
+       [1535, 1119],
+       [600, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [600, 0],
+       [600, 1119],
+       [0, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [700, 0],
+       [1535, 0],
+       [1535, 1119],
+       [700, 1119]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [700, 0],
+       [700, 1119],
+       [0, 1119]
+      ]
+     }
+    },
+    "jours": 1200,
+    "souple": [
+     {
+      "geste": "epaule",
+      "centre": [742, 470],
+      "rayon": [60, 300]
+     },
+     {
+      "geste": "epaule_avance",
+      "centre": [742, 540],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche",
+      "centre": [465, 445],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche_avance",
+      "centre": [465, 495],
+      "rayon": [60, 240]
+     },
+     {
+      "geste": "tete",
+      "centre": [985, 405],
+      "rayon": [1, 2],
+      "axe": [
+       [761, 515],
+       [899, 457]
+      ],
+      "pivot": [790, 515]
+     }
+    ],
+    "derriere_contour": {
+     "arriere.L": {
+      "contour": [
+       [448, 492],
+       [435, 504],
+       [423, 522],
+       [415, 546],
+       [410, 572],
+       [405, 596],
+       [397, 618],
+       [382, 633],
+       [360, 646],
+       [350, 662],
+       [352, 690]
+      ],
+      "dehors": [
+       [290, 700],
+       [290, 500],
+       [420, 470]
+      ]
+     }
+    }
+   },
+   "ne": {
+    "source": "design/unites_3d/enemy.neutral.ibex/peinture_ne.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.ibex/calque_corps_ne.png",
+    "pres_source": "design/unites_3d/enemy.neutral.ibex/calque_pres_ne.png",
+    "loin_source": "design/unites_3d/enemy.neutral.ibex/calque_loin_ne.png",
+    "cornes_source": "design/unites_3d/enemy.neutral.ibex/calque_cornes_ne.png",
+    "dessus_source": "design/unites_3d/enemy.neutral.ibex/calque_queue_ne.png",
+    "camera": {
+     "F": [0.8, -0.19],
+     "Z": 0.95,
+     "centre": [757.5, 907.5]
+    },
+    "decal": {
+     "avant.R": -28,
+     "arriere.R": -40,
+     "avant.L": 0,
+     "arriere.L": -25
+    },
+    "ordre": [
+     "arriere.L",
+     "avant.L",
+     "tronc",
+     "avant.R",
+     "arriere.R",
+     "dessus",
+     "cornes"
+    ],
+    "os": {
+     "avant.R": [
+      [985, 600],
+      [960, 690],
+      [950, 765],
+      [962, 848],
+      [983, 887]
+     ],
+     "arriere.R": [
+      [665, 600],
+      [705, 705],
+      [618, 785],
+      [624, 918],
+      [644, 967]
+     ],
+     "avant.L": [
+      [868, 620],
+      [850, 695],
+      [858, 760],
+      [860, 822],
+      [873, 849]
+     ],
+     "arriere.L": [
+      [555, 600],
+      [575, 695],
+      [522, 780],
+      [521, 897],
+      [532, 929]
+     ]
+    },
+    "attache": {
+     "avant.R": [
+      [890, 540],
+      [1060, 540],
+      [1060, 645],
+      [890, 645]
+     ],
+     "arriere.R": [
+      [545, 560],
+      [780, 560],
+      [780, 645],
+      [545, 645]
+     ],
+     "avant.L": [
+      [815, 580],
+      [915, 580],
+      [915, 655],
+      [815, 655]
+     ],
+     "arriere.L": [
+      [485, 570],
+      [610, 570],
+      [610, 650],
+      [485, 650]
+     ]
+    },
+    "cornes": {
+     "racine": [1080, 330]
+    },
+    "proches": {
+     "avant.R": {
+      "zone": [
+       [800, 0],
+       [1535, 0],
+       [1535, 1119],
+       [800, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [800, 0],
+       [800, 1119],
+       [0, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [720, 0],
+       [1535, 0],
+       [1535, 1119],
+       [720, 1119]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [720, 0],
+       [720, 1119],
+       [0, 1119]
+      ]
+     }
+    },
+    "jours": 1200,
+    "souple": [
+     {
+      "geste": "epaule",
+      "centre": [985, 530],
+      "rayon": [60, 300]
+     },
+     {
+      "geste": "epaule_avance",
+      "centre": [985, 600],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche",
+      "centre": [665, 540],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche_avance",
+      "centre": [665, 590],
+      "rayon": [60, 240]
+     },
+     {
+      "geste": "tete",
+      "centre": [1080, 330],
+      "rayon": [1, 2],
+      "axe": [
+       [900, 500],
+       [1030, 400]
+      ],
+      "pivot": [950, 470]
+     }
+    ],
+    "derriere_contour": {
+     "arriere.R": {
+      "contour": [
+       [561, 612],
+       [560, 640],
+       [566, 666],
+       [579, 692],
+       [590, 712],
+       [593, 740],
+       [598, 758]
+      ],
+      "dehors": [
+       [560, 800],
+       [470, 720],
+       [500, 600]
+      ]
+     },
+     "avant.R": {
+      "contour": [
+       [1046, 607],
+       [1042, 638],
+       [1031, 664],
+       [1014, 684],
+       [1003, 705],
+       [992, 732]
+      ],
+      "dehors": [
+       [1060, 800],
+       [1200, 800],
+       [1200, 640],
+       [1056, 612]
+      ]
+     }
+    },
+    "contour_vivant": {
+     "arriere.R": [
+      {
+       "ligne": [
+        [731, 725],
+        [750, 698],
+        [766, 661],
+        [769, 630],
+        [762, 606],
+        [752, 584]
+       ],
+       "l": 13,
+       "lisse": 13,
+       "pointe": 55,
+       "ajuste": 3,
+       "encre": [
+        35,
+        20,
+        13
+       ]
+      }
+     ],
+     "avant.R": [
+      {
+       "ligne": [
+        [986, 770],
+        [984, 750],
+        [988, 732],
+        [999, 705],
+        [1010, 684],
+        [1027, 664],
+        [1038, 638],
+        [1042, 607],
+        [1038, 582],
+        [1028, 562]
+       ],
+       "l": 11,
+       "lisse": 13,
+       "pointe": 55,
+       "encre": [
+        35,
+        20,
+        13
+       ]
+      }
+     ]
+    },
+    "geste": {
+     "avant.R": {
+      "leve": 20,
+      "pli": 16
+     }
+    },
+    "efface": {
+     "avant.R": [
+      [895, 832],
+      [916, 832],
+      [916, 862],
+      [895, 862]
+     ]
+    }
+   },
+   "nw": {
+    "source": "design/unites_3d/enemy.neutral.ibex/peinture_nw.png",
+    "dessous_source": "design/unites_3d/enemy.neutral.ibex/calque_corps_nw.png",
+    "pres_source": "design/unites_3d/enemy.neutral.ibex/calque_pres_nw.png",
+    "loin_source": "design/unites_3d/enemy.neutral.ibex/calque_loin_nw.png",
+    "cornes_source": "design/unites_3d/enemy.neutral.ibex/calque_cornes_nw.png",
+    "dessus_source": "design/unites_3d/enemy.neutral.ibex/calque_queue_nw.png",
+    "camera": {
+     "F": [0.8, -0.19],
+     "Z": 0.95,
+     "centre": [757.5, 907.5]
+    },
+    "decal": {
+     "avant.L": -15,
+     "arriere.L": -38,
+     "avant.R": 0,
+     "arriere.R": -5
+    },
+    "ordre": [
+     "arriere.R",
+     "avant.R",
+     "tronc",
+     "avant.L",
+     "arriere.L",
+     "dessus",
+     "cornes"
+    ],
+    "os": {
+     "avant.L": [
+      [998, 620],
+      [967, 690],
+      [968, 757],
+      [962, 848],
+      [983, 887]
+     ],
+     "arriere.L": [
+      [668, 610],
+      [715, 705],
+      [635, 795],
+      [622, 918],
+      [644, 967]
+     ],
+     "avant.R": [
+      [893, 635],
+      [875, 700],
+      [866, 762],
+      [860, 824],
+      [873, 849]
+     ],
+     "arriere.R": [
+      [588, 595],
+      [598, 695],
+      [545, 790],
+      [524, 895],
+      [532, 929]
+     ]
+    },
+    "attache": {
+     "avant.L": [
+      [930, 560],
+      [1070, 560],
+      [1070, 660],
+      [930, 660]
+     ],
+     "arriere.L": [
+      [530, 560],
+      [805, 560],
+      [805, 655],
+      [530, 655]
+     ],
+     "avant.R": [
+      [845, 600],
+      [935, 600],
+      [935, 675],
+      [845, 675]
+     ],
+     "arriere.R": [
+      [515, 570],
+      [645, 570],
+      [645, 650],
+      [515, 650]
+     ]
+    },
+    "cornes": {
+     "racine": [1080, 335]
+    },
+    "proches": {
+     "avant.L": {
+      "zone": [
+       [800, 0],
+       [1535, 0],
+       [1535, 1119],
+       [800, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     },
+     "arriere.L": {
+      "zone": [
+       [0, 0],
+       [800, 0],
+       [800, 1119],
+       [0, 1119]
+      ],
+      "haut": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ]
+     }
+    },
+    "loin": {
+     "avant.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [720, 0],
+       [1535, 0],
+       [1535, 1119],
+       [720, 1119]
+      ]
+     },
+     "arriere.R": {
+      "zone": [
+       [0, 0],
+       [1, 0],
+       [1, 1]
+      ],
+      "entiere": [
+       [0, 0],
+       [720, 0],
+       [720, 1119],
+       [0, 1119]
+      ]
+     }
+    },
+    "jours": 1200,
+    "souple": [
+     {
+      "geste": "epaule",
+      "centre": [998, 550],
+      "rayon": [60, 300]
+     },
+     {
+      "geste": "epaule_avance",
+      "centre": [998, 620],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche",
+      "centre": [668, 550],
+      "rayon": [60, 260]
+     },
+     {
+      "geste": "hanche_avance",
+      "centre": [668, 600],
+      "rayon": [60, 240]
+     },
+     {
+      "geste": "tete",
+      "centre": [1080, 335],
+      "rayon": [1, 2],
+      "axe": [
+       [890, 500],
+       [1030, 410]
+      ],
+      "pivot": [950, 480]
+     }
+    ],
+    "derriere_contour": {
+     "arriere.L": {
+      "contour": [
+       [548, 577],
+       [539, 597],
+       [540, 621],
+       [548, 648],
+       [572, 682],
+       [597, 712],
+       [620, 738],
+       [634, 752]
+      ],
+      "dehors": [
+       [580, 830],
+       [470, 720],
+       [500, 560]
+      ]
+     }
+    },
+    "contour_vivant": {
+     "arriere.L": [
+      {
+       "ligne": [
+        [754, 720],
+        [776, 689],
+        [788, 660],
+        [786, 636],
+        [775, 610],
+        [760, 586]
+       ],
+       "l": 13,
+       "lisse": 13,
+       "pointe": 55,
+       "ajuste": 3,
+       "encre": [
+        35,
+        20,
+        13
+       ]
+      }
+     ],
+     "avant.L": [
+      {
+       "ligne": [
+        [1008, 760],
+        [1008, 740],
+        [1024, 705],
+        [1029, 682],
+        [1044, 664],
+        [1050, 646],
+        [1046, 625],
+        [1041, 605]
+       ],
+       "l": 11,
+       "lisse": 13,
+       "pointe": 55,
+       "encre": [
+        35,
+        20,
+        13
+       ]
+      }
+     ]
+    },
+    "geste": {
+     "avant.L": {
+      "leve": 20,
+      "pli": 16
+     }
+    }
+   }
+  }
+ }
+}

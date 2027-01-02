@@ -5,6 +5,17 @@ Proposition du 28 novembre 2026 pour les Ardoises. Les cornes annelées, la barb
 - [Le Bouquetin en combat, à taille de jeu et en agrandi](essais/bouquetin_v0263/Bouquetin_sur_le_plateau.jpg)
 - [PNG transparent du Bouquetin](../prototype/assets/enemies/rosters/bouquetin_des_cretes_v001.png)
 
+## Marche et charge dans quatre vues · 2 janvier 2027
+
+**Adoptées par le porteur le 2 janvier 2027 (« Oui, l'adopter »).** Une peinture de Codex par direction, sans miroir ni inclinaison du moteur. Cette section remplace les planches et l'inclinaison décrites plus bas dans « Marche » et « Charge » ; la silhouette fixe et l'élimination ne changent pas.
+
+- Marche : quatre temps, rythme approuvé le 28 novembre 2026, 48 poses par vue, foulée 15,931 avant l'échelle 1,05 (16,7 px affichés).
+- Charge : tête abaissée de 3 / 5,7 / 8,4 / 10,8°, épaules engagées, sabots levés plus haut. 24 poses pour les degrés 1 à 3, 48 pour le degré 4. Règles et durées inchangées.
+- Sources : `design/unites_3d/enemy.neutral.ibex/`. Teintes des vues sud-ouest et de dos accordées au sud-est ; au nord-ouest, pointe de la corne proche écartée du garrot.
+- Lecture des planches de charge en arrière-plan dès le premier Bouquetin : sans elle, la première charge figeait l'image environ 0,4 s.
+- Contrôles : les 48 poses des quatre vues pour la marche et les quatre degrés, sur planches ; deux combats filmés à ×1,5, mission 31 (Alliance) et mission 35 (Horde), vague 6.
+- Limite : de dos, la charge se remarque moins que de face.
+
 ## Réglages essayés
 
 `enemy.neutral.ibex`, profil 13, utilise `prototype/assets/enemies/rosters/bouquetin_des_cretes_v001.png`. Cadre 526 × 560, ancre (154 ; 560), hauteur de référence 36,9 px. L’échelle 1,05 du modèle donne une hauteur d’environ 39 px sur le plateau. La copie d’essai retire la teinte provisoire pour ce profil et garde l’orientation gauche/droite actuelle de la pose fixe. Elle utilise la même ressource pour les deux factions. Claude Code doit adapter l’assertion de teinte provisoire du profil 13 au branchement.

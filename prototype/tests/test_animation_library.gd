@@ -17,7 +17,7 @@ func run_checks() -> void:
 	verify_assets_on_disk()
 	verify_event_animations()
 	verify_walk_variants_and_warning()
-	verify_route_tilted_walkers()
+	verify_four_view_walkers()
 	verify_body_hover()
 	await verify_rendering()
 	await verify_event_rendering()
@@ -117,14 +117,14 @@ func verify_eagle_flight() -> void:
 			check(reached,"Aigles en file serrée, camp %d : l'oiseau %d reste désignable" % [faction,eagle.id])
 		view.free()
 
-## Marche du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.
-func verify_route_tilted_walkers() -> void:
+## Attaquants peints dans quatre vues : la pente est dans le dessin, le moteur ne penche et ne retourne aucune silhouette.
+func verify_four_view_walkers() -> void:
 	var turtle: Dictionary = Library.spec_for("enemy.neutral.turtle")
 	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
 	# Ours, Tortue, Golem de magma, Taupe et Aigle : quatre vues peintes (adoptées par le porteur les 27 et 28 décembre 2026, 1er et 2 janvier 2027). La pente est dans le dessin : ni inclinaison, ni miroir.
 	for unit in [["enemy.neutral.bear",bear,"Ours"],["enemy.neutral.turtle",turtle,"Tortue"],["enemy.neutral.magma_golem",Library.spec_for("enemy.neutral.magma_golem"),"Golem de magma"],["enemy.neutral.mole",Library.spec_for("enemy.neutral.mole"),"Taupe"],["enemy.neutral.eagle",Library.spec_for("enemy.neutral.eagle"),"Aigle"]]:
 		var sheet: Dictionary = unit[1]
-		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up") and not unit[0] in View.ROUTE_TILTED_WALKERS,"%s : quatre vues réelles, sans inclinaison du moteur" % unit[2])
+		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up"),"%s : quatre vues réelles" % unit[2])
 		for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
 			check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0] and sheet.animations[item[0]].file == item[0]+".png" and int(sheet.animations[item[0]].frames) == 48 and is_equal_approx(float(sheet.animations[item[0]].stride),float(sheet.animations.walk.stride)) and Library.texture_for(unit[0],sheet.animations[item[0]]) != null,"%s : 48 poses chargées, vue %s" % [unit[2],item[0]])
 	# Éclat de protection de la Tortue : ses deux bouts et son sommet restent sur la carapace, dans chaque pose des quatre vues.
@@ -138,13 +138,23 @@ func verify_route_tilted_walkers() -> void:
 				var pixel: Vector2 = Library.frame_region(turtle.animations[view],index).position+foot+(View.GUARD_SHELL+tip)/unit_scale
 				covered = covered and sheet_image.get_pixelv(Vector2i(pixel)).a > 0.9
 		check(covered,"Tortue : éclat de protection posé sur la carapace, vue %s" % view)
-	var ibex: Dictionary = Library.spec_for("enemy.neutral.ibex") # Bouquetin des crêtes (lot Codex 6b9c4c9b, validé le 28 novembre 2026, branché en v0.265)
-	check(not ibex.is_empty() and int(ibex.animations.walk.frames) == 60 and int(ibex.animations.walk_up.frames) == 60 and float(ibex.animations.walk.stride) == 16.0 and float(ibex.display_height) == 51.0 and Vector2(float(ibex.foot[0]),float(ibex.foot[1])) == Vector2(50,106),"Bouquetin : deux planches de 60 images, foulée 16, hauteur 51, ancre (50 ; 106)")
-	check(Library.enemy_state(ibex,{"direction":Vector2(2,-1).normalized()}) == "walk_up" and Library.enemy_state(ibex,{"direction":Vector2(2,1).normalized()}) == "walk","Bouquetin : vue montante sur un trajet qui monte")
-	# Charge du Bouquetin (lot Codex 3fd547c7, branché en v0.265) : quatre degrés de posture, mêmes réglages que la marche.
-	for degree in range(1,5):
-		var charge: Dictionary = Library.spec_for("enemy.neutral.ibex.charge_%d" % degree)
-		check(not charge.is_empty() and int(charge.animations.walk.frames) == 60 and int(charge.animations.walk_up.frames) == 60 and float(charge.animations.walk.stride) == 16.0 and float(charge.display_height) == 51.0 and Vector2(float(charge.foot[0]),float(charge.foot[1])) == Vector2(50,106) and Library.texture_for("enemy.neutral.ibex.charge_%d" % degree,charge.animations.walk_up) != null,"Charge du Bouquetin, degré %d : deux planches de 60 images, réglages de la marche" % degree)
+	# Bouquetin des crêtes : marche et quatre degrés de charge, quatre vues chacun. Même foulée et même taille : passer d'un degré à l'autre ne change que la posture.
+	var ibex: Dictionary = Library.spec_for("enemy.neutral.ibex")
+	var unit_size: float = float(ibex.display_height)/float(ibex.animations.walk.frame_size[1])
+	for id in ["enemy.neutral.ibex","enemy.neutral.ibex.charge_1","enemy.neutral.ibex.charge_2","enemy.neutral.ibex.charge_3","enemy.neutral.ibex.charge_4"]:
+		var sheet: Dictionary = Library.spec_for(id)
+		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up") and absf(float(sheet.display_height)/float(sheet.animations.walk.frame_size[1])-unit_size) < 0.0005,"%s : quatre vues réelles, à la taille de la marche" % id)
+		for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
+			var anim: Dictionary = sheet.animations[item[0]]
+			check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0] and anim.file == item[0]+".png" and int(anim.frames) == (24 if id.right(2) in ["_1","_2","_3"] else 48) and is_equal_approx(float(anim.stride),float(ibex.animations.walk.stride)) and Library.texture_for(id,anim) != null,"%s : poses chargées, vue %s" % [id,item[0]])
+	# Lecture en arrière-plan avant la première charge : mêmes planches, rien à relire ensuite.
+	Library.clear_cache()
+	Library.request_sheets(["enemy.neutral.ibex.charge_4","enemy.absent"])
+	check(Library._requested.size() == 4,"Charge : quatre planches demandées en arrière-plan, dossier absent ignoré")
+	var late: Dictionary = Library.spec_for("enemy.neutral.ibex.charge_4")
+	check(Library.is_four_view(late) and Library._requested.is_empty() and Library.texture_for("enemy.neutral.ibex.charge_4",late.animations.walk_nw).get_size() == Vector2(9600,200),"Charge : planches reçues entières après la lecture en arrière-plan")
+	Library.request_sheets(["enemy.neutral.ibex.charge_4"])
+	check(Library._requested.is_empty(),"Charge : aucune seconde lecture d'une planche déjà ouverte")
 	var charging: Dictionary = {"charged":true,"boost_start":10.0,"boost_until":12.0,"boost_rate":Model.Attackers.CHARGE_RATE}
 	check(View.ibex_charge_degree(charging,10.0) == 0 and View.ibex_charge_degree(charging,10.28) == 4 and View.ibex_charge_degree(charging,11.0) == 4 and View.ibex_charge_degree(charging,11.95) == 0,"Charge : montée en 0,28 s, retour dans les 0,33 dernières secondes")
 	check(View.ibex_charge_degree(charging,10.14) in [2,3] and View.ibex_charge_effort(charging,11.835) > 0.3 and View.ibex_charge_effort(charging,11.835) < 0.7,"Charge : degrés intermédiaires pendant les raccords")
@@ -159,22 +169,6 @@ func verify_route_tilted_walkers() -> void:
 	var victim: Dictionary = Model.make_enemy(7,Model.Attackers.IBEX,0.0,0,100);victim.distance = 3.0;victim.charged = true;victim.boost_start = 0.0;victim.boost_until = 2.0;victim.boost_rate = Model.Attackers.CHARGE_RATE
 	ibex_model.enemies.append(victim);ibex_model._apply_damage({7:10000.0})
 	check(ibex_model.elimination_events.size() == 1 and ibex_model.elimination_events[0].get("charged",false) and float(ibex_model.elimination_events[0].boost_until) == 2.0,"Élimination en charge : début et fin du bonus gardés pour figer la posture")
-	check(Library.texture_for("enemy.neutral.ibex",ibex.animations.walk) != null and "enemy.neutral.ibex" in View.ROUTE_TILTED_WALKERS,"Bouquetin : planche de marche chargée, inclinaison active")
-	for id in ["enemy.neutral.scorpion","enemy.neutral.crab","enemy.neutral.mole"]:
-		check(Library.has_animation(id,"walk") and not id in View.ROUTE_TILTED_WALKERS,"Marche de Codex (v0.272), pente dessinée sans inclinaison : %s" % id)
-	var expected: float = deg_to_rad(13.28)
-	for item in [[Vector2(2,1),1.0],[Vector2(2,-1),-1.0],[Vector2(-2,1),-1.0],[Vector2(-2,-1),1.0]]:
-		check(absf(View.route_tilt(item[0].normalized())-expected*item[1]) < 0.001,"Angle signé de 13,3° : %s" % item[0])
-	check(View.route_tilt(Vector2.DOWN) == 0.0 and View.route_tilt(Vector2.RIGHT) == 0.0,"Aucune inclinaison sur un trajet frontal ou à plat")
-	var body := Transform2D(Vector2(-1.2,0),Vector2(0,1.2),Vector2(40,70))
-	var tilted: Transform2D = View.route_tilted(body,Vector2(-2,1).normalized())
-	check(tilted.origin.is_equal_approx(body.origin),"L'ancre au sol ne bouge pas")
-	check(absf(tilted.determinant()-body.determinant()) < 0.0001,"Le miroir et l'échelle sont conservés")
-	check(absf(Vector2(-1,0).angle_to(tilted.basis_xform(Vector2.RIGHT))-View.route_tilt(Vector2(-2,1).normalized())) < 0.001 and tilted.basis_xform(Vector2.RIGHT).y > 0.0,"En descendant vers la gauche, la tête penche vers le bas")
-	var image := Rect2(-30,-40,60,44)
-	var covered: Rect2 = View.route_tilted_bounds(image,Vector2(2,1).normalized())
-	for corner in [image.position,image.position+Vector2(image.size.x,0),image.end,image.position+Vector2(0,image.size.y)]:
-		check(covered.grow(0.001).has_point(Transform2D(View.route_tilt(Vector2(2,1).normalized()),Vector2.ZERO)*corner),"L'emprise couvre la silhouette inclinée")
 
 func sample() -> Dictionary:
 	return {"version":1,"id":"enemy.test.walker","display_height":34.0,"foot":[32,60],"facing":"right","muzzle":[50,20],"animations":{

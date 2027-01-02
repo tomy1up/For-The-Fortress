@@ -21,7 +21,7 @@ func run_checks() -> void:
 		check(at.direction.is_equal_approx((item[2]*View.AXIS).normalized()),"Direction du tronçon en cours : %s" % item[0])
 	# Marche peinte dans les quatre directions, adoptée par le porteur le 28 décembre 2026.
 	var sheet: Dictionary = Library.spec_for(WOLF_ID)
-	check(Library.is_four_view(sheet) and not WOLF_ID in View.ROUTE_TILTED_WALKERS,"Le loup marche avec ses quatre vues peintes, sans inclinaison du moteur")
+	check(Library.is_four_view(sheet),"Le loup marche avec ses quatre vues peintes")
 	for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:
 		check(Library.enemy_state(sheet,{"direction":item[1].normalized()}) == item[0],"Loup : vue %s dans sa direction" % item[0])
 		var walk: Dictionary = sheet.animations[item[0]]

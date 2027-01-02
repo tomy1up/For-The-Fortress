@@ -32,6 +32,7 @@ const DEFENDER_IDS: Array[String] = [
 
 static var _specs: Dictionary = {}
 static var _textures: Dictionary = {}
+static var _requested: Dictionary = {} # planches en cours de lecture en arrière-plan
 
 static func defender_id(type: int) -> String:
 	return DEFENDER_IDS[type] if type >= 0 and type < DEFENDER_IDS.size() else ""
@@ -276,12 +277,26 @@ static func sheet_size(id: String, anim: Dictionary) -> Vector2i:
 	var texture: Texture2D = texture_for(id,anim)
 	return Vector2i(texture.get_size()) if texture != null else Vector2i.ZERO
 
+## Lecture en arrière-plan des planches dont un combat aura besoin plus tard : ouvertes au moment de s'en servir, elles figeraient l'image.
+static func request_sheets(ids: Array) -> void:
+	for id in ids:
+		if _specs.has(id) or not FileAccess.file_exists(description_path(id)): continue
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(description_path(id)))
+		if validation_error(data,id) != "": continue
+		for name in data.animations:
+			var path: String = ROOT + id + "/" + str(data.animations[name].file)
+			if _textures.has(path) or _requested.has(path) or not ResourceLoader.exists(path): continue
+			if ResourceLoader.load_threaded_request(path) == OK: _requested[path] = true
+
 ## Planche déjà importée si elle existe, sinon le PNG brut (inclus tel quel dans le paquet).
 static func texture_for(id: String, anim: Dictionary) -> Texture2D:
 	var path: String = ROOT + id + "/" + str(anim.file)
 	if _textures.has(path): return _textures[path]
 	var texture: Texture2D = null
-	if ResourceLoader.exists(path):
+	if _requested.has(path):
+		texture = ResourceLoader.load_threaded_get(path) as Texture2D
+		_requested.erase(path)
+	elif ResourceLoader.exists(path):
 		texture = load(path) as Texture2D
 	if texture == null and FileAccess.file_exists(path):
 		var image := Image.load_from_file(path)

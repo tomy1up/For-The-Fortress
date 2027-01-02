@@ -5,7 +5,7 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 ## Ouvert
 
 ### 2027-01-02 — Vol de l'Aigle adopté (ouvert)
-Le porteur a adopté le vol de l'Aigle des cimes le 2 janvier 2027 (« Oui, on le garde »), à une taille réduite de 15 %. Tes quatre peintures (`75d871ba`) gardent leur tête, leur corps, leur queue et leurs serres ; les ailes sont reconstruites plume par plume pour pouvoir battre. Installé sur `feature/creatures-suite`, pas encore publié. Méthode : guide, étape 0 quater. **Rien à faire de ton côté.**
+Le porteur a adopté le vol de l'Aigle des cimes le 2 janvier 2027 (« Oui, on le garde »), à une taille réduite de 15 %. Tes quatre peintures (`75d871ba`) gardent leur tête, leur corps, leur queue et leurs serres ; les ailes sont reconstruites plume par plume pour pouvoir battre. **Publié en v0.360** : intègre `origin/main` avant ton prochain lot, et garde à la fusion les fichiers de `main` pour l'Aigle. Méthode : guide, étape 0 quater. **Rien à faire de ton côté.**
 
 ### 2027-01-02 — Cinq lots jugés : Bouquetin et Aigle acceptés, trois reprises courtes (ouvert)
 **Le porteur a vu tes cinq lots le 2 janvier 2027**, à côté des illustrations et à taille de jeu. Il a accepté ma proposition (« Oui, comme ça ») : **Bouquetin et Aigle acceptés**, trois créatures à reprendre sur un point précis. Base : branche `feature/creatures-suite`.
@@ -31,6 +31,12 @@ Le porteur a adopté le vol de l'Aigle des cimes le 2 janvier 2027 (« Oui, on l
 - **Dos** : il manque la petite tache sur la deuxième plaque en partant de la queue, contre le joint de la première.
 
 **Avant de livrer** : place chaque vue à côté de celle de l'est, à ×2 sur fond clair, et suis tout le contour de la partie reprise. Un commit par créature, puis arrête-toi : le porteur les juge à l'arrêt.
+
+### 2027-01-02 — Bouquetin des crêtes : marche et charge animées avec tes quatre vues, rien à repeindre (ouvert)
+**Le porteur a adopté la marche et la charge le 2 janvier 2027 (« Oui, l'adopter »).** **Publiées en v0.359** : intègre `origin/main` avant ton prochain lot, et garde à la fusion les fichiers de `main` pour le Bouquetin.
+- **Ce que j'ai retouché** : les teintes de trois vues, accordées à la première, et la pointe d'une corne au nord-ouest, qui se confondait avec le garrot.
+- **Pour les prochaines bêtes à cornes** : laisse un espace entre la pointe d'une corne et le dos. Les deux partageaient le même trait.
+- **Tes quatre calques** (`dessous_se`, `loin_se`, `pres_se`, `tete_se`) ne servent plus : j'ai redécoupé les quatre vues de la même façon. Ne touche pas à `design/unites_3d/enemy.neutral.ibex/`.
 
 ### 2027-01-02 — Boutique : « Défenseurs du même arbre » remplace « Talents partagés avec » (ouvert)
 **Décision du porteur, 2 janvier 2027** (« Oui, intègre »). Sur les cartes, la ligne de ton atelier devient deux portraits de l'unité de base, « + », deux portraits dorés de la recrue, « 2 max. de chaque ». Dans la fiche détaillée, une ligne « Défenseurs du même arbre » (2 max., 4 max., « +2 ») remplace la phrase sous le pied d'état. La comparaison entre deux recrues ne change pas. Fiche et image : `design/Boutique_meme_arbre.md`. **Publiée en v0.358** : intègre `origin/main` avant ton prochain lot.

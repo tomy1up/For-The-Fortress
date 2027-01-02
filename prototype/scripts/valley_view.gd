@@ -1630,7 +1630,6 @@ static func enemy_bounds(enemy: Dictionary, defending_faction: int = -1, route_p
 			var sheet: Dictionary = SheetAnimations.spec_for(enemy_art_id(enemy,defending_faction))
 			image = SheetAnimations.body_destination(sheet,sheet.animations.walk)
 			mirrored = not SheetAnimations.is_four_view(sheet) # Quatre vues réelles : aucune image retournée.
-			if enemy_art_id(enemy,defending_faction) in ROUTE_TILTED_WALKERS: image = route_tilted_bounds(image,EnemyWalkArt.path_motion(enemy.distance,route_points,AXIS).direction)
 		if mirrored and enemy_facing(enemy,route_points,route_length) < 0.0: image.position.x = -image.end.x
 		bounds = bounds.merge(Rect2(center+image.position*scale,image.size*scale).grow(1.0))
 	return bounds.grow(8.0) # Marge fixe couvrant les poses, sans survol qui tremble avec le corps.
@@ -3321,7 +3320,6 @@ func _draw_pillager(center: Vector2, enemy: Dictionary, hit_strength: float = 0.
 	var body: Transform2D = enemy_body_transform(enemy,facing,pose,model.elapsed,model.active and not sheet_walk, motion.get("direction", Vector2.ZERO))
 	if _ghost_squash != 1.0 or _ghost_stretch != 1.0: body = body.scaled_local(Vector2(_ghost_stretch,_ghost_squash))
 	body.origin += center-Vector2(0,updraft_lift(enemy)) # l'ombre reste sur la route
-	if sheet_walk and id in ROUTE_TILTED_WALKERS: body = route_tilted(body,motion.direction)
 	draw_set_transform_matrix(body)
 	if sheet_walk:
 		_draw_sheet_walker(id,enemy,motion,scale,facing,body,hit_strength)
@@ -3424,31 +3422,14 @@ func display_distance(enemy: Dictionary) -> float:
 	if rise.is_empty() or age < 0.0: return float(enemy.distance)
 	return lerpf(float(enemy.risen_distance),float(enemy.distance),rise_weight(age,REVENANT_RISE_HOLD,float(rise.duration)))
 
-## Marche inclinée sur la pente du chemin (validée par le porteur le 23 novembre 2026 pour la Tortue gardienne et l'Ours, qui ont depuis quatre vues peintes, sans inclinaison) :
-## la moitié de l'angle projeté, soit 13,3° sur les diagonales isométriques, signée selon le sens du trajet. Seule la silhouette tourne, autour de son ancre.
-const ROUTE_TILTED_WALKERS: Array[String] = ["enemy.neutral.ibex"] # Bouquetin : marche de Codex (lot 6b9c4c9b, validée le 28 novembre 2026, v0.265)
-
-static func route_tilt(direction: Vector2) -> float:
-	if absf(direction.x) < 0.05: return 0.0
-	return 0.5*atan2(direction.y,absf(direction.x))*signf(direction.x)
-
-static func route_tilted(body: Transform2D, direction: Vector2) -> Transform2D:
-	var tilted: Transform2D = Transform2D(route_tilt(direction),Vector2.ZERO)*body
-	tilted.origin = body.origin
-	return tilted
-
-## Emprise de la silhouette inclinée, avant le miroir appliqué par `enemy_bounds`.
-static func route_tilted_bounds(image: Rect2, direction: Vector2) -> Rect2:
-	return Transform2D(route_tilt(Vector2(absf(direction.x),direction.y)),Vector2.ZERO)*image
-
-## Charge du Bouquetin (lot Codex 3fd547c7, validé par le porteur le 28 novembre 2026) : quatre degrés de posture (`enemy.neutral.ibex.charge_1` à `_4`),
-## mêmes cadre, ancre, hauteur et foulée que la marche. Pendant la charge propre au profil 13 (`charged`, bonus de vitesse `Attackers.CHARGE_RATE`),
+## Charge du Bouquetin : quatre degrés de posture (`enemy.neutral.ibex.charge_1` à `_4`), quatre vues chacun, même foulée et mêmes instants de pose que la marche. Pendant la charge propre au profil 13 (`charged`, bonus de vitesse `Attackers.CHARGE_RATE`),
 ## l'effort monte en 0,28 s, puis redescend pendant les 0,33 dernières secondes du bonus, avec une interpolation douce sur le temps de combat ;
-## le degré le plus proche de l'effort est dessiné (aucun : marche). Orientation, inclinaison et phase de foulée restent celles de la marche.
+## le degré le plus proche de l'effort est dessiné (aucun : marche). Orientation et phase de foulée restent celles de la marche.
 const IBEX_SHEET_ID := "enemy.neutral.ibex"
 const IBEX_CHARGE_DEGREES := 4
 const IBEX_CHARGE_IN := 0.28
 const IBEX_CHARGE_OUT := 0.33
+var _ibex_charge_requested := false
 
 static func ibex_charge_effort(enemy: Dictionary, time: float) -> float:
 	if not enemy.get("charged",false) or not enemy.has("boost_until") or not is_equal_approx(float(enemy.get("boost_rate",0.0)),Model.Attackers.CHARGE_RATE): return 0.0
@@ -3463,6 +3444,9 @@ static func ibex_charge_degree(enemy: Dictionary, time: float) -> int:
 ## Ennemi animé par une planche d'images (format de `animation_library.gd`) : cycle de marche réglé sur la distance parcourue.
 func _draw_sheet_walker(id: String, enemy: Dictionary, motion: Dictionary, scale: float, facing: float, body: Transform2D, hit_strength: float) -> void:
 	if id == IBEX_SHEET_ID:
+		if not _ibex_charge_requested: # lues dès le premier Bouquetin, prêtes avant sa charge
+			_ibex_charge_requested = true
+			SheetAnimations.request_sheets(range(1,IBEX_CHARGE_DEGREES+1).map(func(index: int) -> String: return "%s.charge_%d" % [IBEX_SHEET_ID,index]))
 		var degree: int = ibex_charge_degree(enemy,float(enemy.get("charge_time",model.elapsed))) # éliminé : posture figée à l'instant de l'élimination
 		var charge_id: String = "%s.charge_%d" % [IBEX_SHEET_ID,degree]
 		if degree > 0 and SheetAnimations.has_animation(charge_id,"walk"): id = charge_id

@@ -610,7 +610,7 @@ Format : une case par tâche, avec le contexte (mission, unité, écran), ce qui
 
 - [x] **Icônes des 12 traits de champions mutants (Héroïque)** — Planche de pictogrammes à 11 px et aura segmentée. Les douze traits ont été contrôlés dans les deux factions sur v0.263. Validé par le porteur le 28 novembre 2026. À intégrer par Claude Code. [Planche et captures](design/Visuels_Champions_Heroiques.md).
 
-- [x] **Bouquetin des crêtes (Ardoises, missions 31 à 40)** — Pose fixe, marche (6b9c4c9b), charge (3fd547c7) et élimination (9ce24ce7) validées le 28 novembre 2026. Lot à brancher pour `enemy.neutral.ibex`. [Fiche et captures](design/Visuels_Bouquetin_Cretes.md).
+- [x] **Bouquetin des crêtes (Ardoises, missions 31 à 40)** — Pose fixe, marche (6b9c4c9b), charge (3fd547c7) et élimination (9ce24ce7) validées le 28 novembre 2026. Branché en v0.265 ; marche et charge refaites dans quatre vues en v0.359. [Fiche et captures](design/Visuels_Bouquetin_Cretes.md).
 
 - [x] **Golem de magma et Braise (Volcan, missions 71 à 80)** — Silhouettes contrôlées et validées le 28 novembre 2026 (419f6446). Marche du Golem validée le 28 novembre 2026 (9c4ae96e), à brancher. Course de la Braise validée le 28 novembre 2026 (78fb84a8), à brancher. Éclatement du Golem validé dans sa version actuelle le 28 novembre 2026 (f70b7100), à brancher. Élimination de la Braise validée le 28 novembre 2026 (67de7243), à brancher. [Fiche et captures](design/Visuels_Golem_Braise.md).
 
