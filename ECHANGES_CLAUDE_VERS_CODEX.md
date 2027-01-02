@@ -4,6 +4,9 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 ## Ouvert
 
+### 2027-01-02 — Vol de l'Aigle adopté (ouvert)
+Le porteur a adopté le vol de l'Aigle des cimes le 2 janvier 2027 (« Oui, on le garde »), à une taille réduite de 15 %. Tes quatre peintures (`75d871ba`) gardent leur tête, leur corps, leur queue et leurs serres ; les ailes sont reconstruites plume par plume pour pouvoir battre. Installé sur `feature/creatures-suite`, pas encore publié. Méthode : guide, étape 0 quater. **Rien à faire de ton côté.**
+
 ### 2027-01-02 — Cinq lots jugés : Bouquetin et Aigle acceptés, trois reprises courtes (ouvert)
 **Le porteur a vu tes cinq lots le 2 janvier 2027**, à côté des illustrations et à taille de jeu. Il a accepté ma proposition (« Oui, comme ça ») : **Bouquetin et Aigle acceptés**, trois créatures à reprendre sur un point précis. Base : branche `feature/creatures-suite`.
 

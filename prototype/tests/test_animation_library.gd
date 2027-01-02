@@ -53,6 +53,7 @@ func verify_body_hover() -> void:
 	verify_body_of_unit("enemy.neutral.wolf",0,"Loup")
 	verify_body_of_unit("enemy.neutral.bear",0,"Ours")
 	verify_body_of_unit("enemy.neutral.turtle",0,"Tortue")
+	verify_eagle_flight()
 
 ## Une unité à quatre vues : zone de survol juste dans chaque pose, puis dans un groupe serré (faction du joueur : 0 Alliance, 1 Horde).
 func verify_body_of_unit(id: String, faction: int, label: String) -> void:
@@ -90,12 +91,38 @@ func verify_body_of_unit(id: String, faction: int, label: String) -> void:
 		check(View.enemy_bounds(four,faction).encloses(Rect2(center+drawn.position*scale,drawn.size*scale)),"Quatre vues : zone de survol jamais retournée en miroir")
 	view.free()
 
+## Aigle en vol : ses ailes dépassent exprès de la zone de survol, pour que chaque oiseau d'une file serrée reste désignable (à recouvrement, le premier plan l'emporte). Aucune pose ne touche le bord de sa case, et le corps est dessiné dans la zone à chaque pose.
+func verify_eagle_flight() -> void:
+	var spec: Dictionary = Library.spec_for("enemy.neutral.eagle")
+	check(spec.has("body") and Library.validation_error(spec,"enemy.neutral.eagle") == "" and is_equal_approx(float(spec.display_height),72.0) and is_equal_approx(float(spec.animations.walk.stride),36.0),"Aigle : taille et rythme adoptés par le porteur, zone de survol déclarée")
+	var body := Rect2(spec.body[0],spec.body[1],spec.body[2],spec.body[3])
+	for state in ["walk_se","walk_sw","walk_ne","walk_nw"]:
+		var anim: Dictionary = spec.animations[state]
+		var image := Image.load_from_file(ProjectSettings.globalize_path(Library.ROOT+"enemy.neutral.eagle/"+anim.file))
+		for index in range(int(anim.frames)):
+			var region: Rect2 = Library.frame_region(anim,index)
+			var used := Rect2(image.get_region(Rect2i(region)).get_used_rect())
+			check(Rect2(1,1,254,254).encloses(used) and image.get_pixelv(Vector2i(region.position+body.get_center()+Vector2(0,20))).a > 0.9,"Aigle, %s, pose %d : entier dans sa case, corps dans la zone de survol" % [state,index+1])
+	for faction in [0,1]:
+		var model := Model.new(true);model.select_faction(faction)
+		for index in range(4):
+			var eagle: Dictionary = Model.make_enemy(index,Model.Eagle.TYPE,0,0,110);eagle.distance = 8.0+index*0.9;model.enemies.append(eagle)
+		var view := View.new();view.model = model
+		for eagle in model.enemies:
+			var scale: float = View._enemy_scale(eagle)
+			var box: Rect2 = Library.body_destination(spec,spec.animations.walk)
+			var reached := false
+			for column in range(21):
+				for row in range(21): reached = reached or view.enemy_at(View.project(model.point_on_path(eagle.distance))+(box.position+box.size*Vector2(column,row)/20.0)*scale) == eagle.id
+			check(reached,"Aigles en file serrée, camp %d : l'oiseau %d reste désignable" % [faction,eagle.id])
+		view.free()
+
 ## Marche du Bouquetin (v0.265) : planches validées par le porteur, inclinaison de 13,3° autour de l'ancre ; les marches de la v0.272 dessinent la pente.
 func verify_route_tilted_walkers() -> void:
 	var turtle: Dictionary = Library.spec_for("enemy.neutral.turtle")
 	var bear: Dictionary = Library.spec_for("enemy.neutral.bear")
-	# Ours, Tortue, Golem de magma et Taupe : quatre vues peintes (démarches adoptées par le porteur les 27 et 28 décembre 2026 et le 1er janvier 2027). La pente est dans le dessin : ni inclinaison, ni miroir.
-	for unit in [["enemy.neutral.bear",bear,"Ours"],["enemy.neutral.turtle",turtle,"Tortue"],["enemy.neutral.magma_golem",Library.spec_for("enemy.neutral.magma_golem"),"Golem de magma"],["enemy.neutral.mole",Library.spec_for("enemy.neutral.mole"),"Taupe"]]:
+	# Ours, Tortue, Golem de magma, Taupe et Aigle : quatre vues peintes (adoptées par le porteur les 27 et 28 décembre 2026, 1er et 2 janvier 2027). La pente est dans le dessin : ni inclinaison, ni miroir.
+	for unit in [["enemy.neutral.bear",bear,"Ours"],["enemy.neutral.turtle",turtle,"Tortue"],["enemy.neutral.magma_golem",Library.spec_for("enemy.neutral.magma_golem"),"Golem de magma"],["enemy.neutral.mole",Library.spec_for("enemy.neutral.mole"),"Taupe"],["enemy.neutral.eagle",Library.spec_for("enemy.neutral.eagle"),"Aigle"]]:
 		var sheet: Dictionary = unit[1]
 		check(not sheet.is_empty() and Library.is_four_view(sheet) and not sheet.animations.has("walk_up") and not unit[0] in View.ROUTE_TILTED_WALKERS,"%s : quatre vues réelles, sans inclinaison du moteur" % unit[2])
 		for item in [["walk_se",Vector2(2,1)],["walk_sw",Vector2(-2,1)],["walk_ne",Vector2(2,-1)],["walk_nw",Vector2(-2,-1)]]:

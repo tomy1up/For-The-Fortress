@@ -89,6 +89,9 @@ def scenarios(types, groups):
             yield f"turtle_{faction}_ford11play", base + ["--capture-campaign=ford11play", "--capture-mountain-defence", "--capture-timeline=4:9,4:18"], True
             # Golem de magma (unité neutre, vague 6 du chapitre 8) : la première image montre les trois golems de face et de dos vers la gauche, la seconde de face et de dos vers la droite.
             yield f"golem_{faction}_ash72play", base + ["--capture-campaign=ash72play", "--capture-mountain-defence", "--capture-timeline=6:24,6:45"], True
+            # Aigle des cimes (unité neutre, vague 3 du chapitre 16) : file de face et de dos vers la droite, puis de dos vers la gauche.
+            yield f"eagle_{faction}_sky151play", base + ["--capture-campaign=sky151play", "--capture-mountain-defence", "--capture-timeline=3:20,3:22.25"], True
+            yield f"eagle_{faction}_sky152play", base + ["--capture-campaign=sky152play", "--capture-mountain-defence", "--capture-timeline=3:30,3:32"], True
             # Unité héroïque (types 48 et 49) posée en E3 de la mission 171 en Héroïque : garde, puis combat.
             yield f"hero_{faction}_coast171play", base + ["--capture-campaign=coast171play", "--capture-difficulty=1", "--capture-heroic-unit", "--capture-seed=3", "--capture-timeline=1:5,1:12"], True
         if "effects" in groups:

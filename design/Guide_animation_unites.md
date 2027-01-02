@@ -366,6 +366,28 @@ Un golem n'a ni peau ni muscles : ses pierres ne se déforment pas, elles glisse
 
 **Contrôles** : pièces une à une sur fond rose, pose fixe contre peinture, 48 poses de chaque vue, puis vidéo et combat. Comparer aussi la teinte de la pierre et de la lave entre les quatre peintures avant la découpe : celle du nord-ouest était plus violette et sa lave plus rouge, ce qui se voit au virage.
 
+### Étape 0 quater : une créature ailée
+
+Une aile peinte ne se plie pas et ne change pas d'angle : étirée, elle emporte la tête. L'Aigle garde donc la tête, le corps, la queue et les serres de la peinture ; **seules les ailes sont reconstruites en 3D, plume par plume**, puis dessinées en aplats cernés comme la peinture. Premier essai : Aigle des cimes, 2 janvier 2027, adopté à la première présentation.
+
+Outil : `prototype/tools/animation_3d/oiseau/`. Il est réglé pour l'Aigle ; une autre créature ailée demande ses propres relevés. Peintures : `design/unites_3d/enemy.neutral.eagle/`. Lancer depuis un dossier de travail dans `dist/` :
+
+| Commande | Ce qu'elle fait | Temps mesuré |
+| --- | --- | --- |
+| `python corps.py` | Ôte les ailes peintes, referme le dos, sépare la tête ; planche `corps.png` | 6 s |
+| `python epaules.py VUE 0,0.25,0.5` | Peinture à côté des poses, gros plan de l'épaule, épaisseur du trait | 10 s |
+| `python planches_vol.py SORTIE` | 48 poses, quatre planches, `animation.json` | 65 s |
+| `python feuille.py SORTIE` | 24 poses par vue, à regarder une à une | 5 s |
+
+1. **Relever les mêmes points sur les quatre vues** (`reperes_ailes.py` : épaule, poignet, bouts des plumes), puis ajuster une seule aile 3D sur toutes (`ajuste.py`). Laisser un roulis par vue : l'écart moyen passe de 109 à 26 px.
+2. **Relever chaque plume dans le plan de l'aile, séparément de face et de dos.** Si les angles concordent (2 à 6° ici), la géométrie est bonne ; une plume dessinée au jugé ne l'est pas.
+3. **Attacher la racine au corps** (`ANCRE`) : le bord clair s'effile jusqu'au cou et prend la couleur du dos. La base des plumes suit l'attache, de moins en moins en s'éloignant. De dos, deux attaches (cou et dos) ; de face, une seule.
+4. **Mouvement** : épaule de +29° à -31°, poignet en retard, plumes serrées à la remontée, corps qui monte quand l'aile descend, tête moins mobile que le corps.
+5. **Rythme** : environ 2,4 battements par seconde à ×1,5 (foulée 36), adopté par le porteur.
+6. **Taille** : comparer l'envergure des quatre vues à l'ancienne, en file serrée et dans toutes les directions, avant de filmer. De dos, l'aile ouverte est plus large que de face.
+
+**Contrôles** : épaule en gros plan à cinq phases par vue, 24 poses par vue, combat en file (151), vers la gauche de dos (152, vague 3, de 30 à 34 s), vague dense (160), bond de Courant ascendant (152, vague 3, 30 s).
+
 ### Étape 1 : chercher les quatre vues déjà peintes, puis commander ce qui manque
 
 **Avant de proposer une unité au porteur, vérifier son état** dans `prototype/assets/animations/ID/animation.json` : `"directions": "four"` veut dire quatre vues réelles. L'Ours lui a été présenté à tort comme une image fixe, alors qu'il a une marche depuis la v0.247. Le Loup a sa marche propre, calculée par le jeu.
@@ -377,7 +399,7 @@ Un golem n'a ni peau ni muscles : ses pierres ne se déforment pas, elles glisse
 | Bouquetin des crêtes | un | visage montré de dos | Sud-est **accepté le 1er janvier 2027** ; trois vues et calques du sud-est commandés |
 | Gueule-de-Vase | un, en grand format | visage montré de dos, feuille qui change d'épaule | Nord-est : pieds à corriger ; sud-ouest et nord-ouest commandés ; l'illustration sert de sud-est |
 | Revenant | un, 311 px de haut | visage montré de dos, bras tendu qui change de côté | Sud-est et nord-est **acceptés le 1er janvier 2027** ; sud-ouest et nord-ouest commandés |
-| Aigle des cimes | un, 274 px de large | visage montré de dos | Sud-est et nord-est **acceptés le 1er janvier 2027** ; sud-ouest et nord-ouest commandés ; vol jamais essayé |
+| Aigle des cimes | un, 274 px de large | visage montré de dos | Quatre vues acceptées ; vol **adopté le 2 janvier 2027** (étape 0 quater) |
 | Golem de magma | face et dos | longue fissure de lave sur le mauvais bras au nord-est et au sud-ouest | Quatre vues **acceptées le 1er janvier 2027**, à animer |
 | Braise | face et dos | coques de pierre retournées, environ 22 px de haut en jeu | Quatre vues **acceptées le 1er janvier 2027**, à animer |
 | Scorpion | face et dos | lumière retournée ; une plaque tachée de dos, unie de face | Sud-ouest corrigé ; deux taches à reprendre au nord-ouest, demandées le 2 janvier 2027 |
@@ -945,6 +967,12 @@ L'unité qui grossit en tournant, l'avant-bras vu en raccourci et les épaules t
 | Erreur de recopie dans une formule | Réécriture de la chaîne | Rejouer l'orc et comparer à la version adoptée après toute modification des scripts | Règle |
 | La Taupe s'enfonçait dans le sol trop vite avec ses nouvelles planches | La descente se mesurait sur la hauteur de la case, qui a plus de marge vide que l'ancienne | `sunk_pose` mesure le corps (`body`), et `BURROW_DEPTH` garde le rythme validé. Pour une unité dont le code décale ou rogne la pose, filmer l'ancienne et la nouvelle planche aux mêmes instants | Réglé, test ajouté |
 | La nouvelle marche paraît plus grande que l'ancienne (Taupe, 31 px contre 25) | L'ancienne marche était dessinée plus petite que la pose fixe validée | `hauteur_jeu` suit la pose validée ; mesurer l'ancienne marche et dire l'écart au porteur avant qu'il choisisse. Regarder aussi la hauteur de la planche sur laquelle il a jugé les peintures (27 px ici) | 31 px gardés par le porteur le 1er janvier 2027 (« Oui, on la garde ») |
+| Épaule en moignon arrondi, tache floue sur le dos (Aigle) | Racine d'aile fermée par son propre contour, puis fondue par un flou | Racine ouverte, attachée au cou et au dos ; couleur qui passe du bord clair au dos | Réglé |
+| Trait plus épais que la peinture (12,8 px contre 10) | Épaisseur choisie à l'œil | `epaules.py` mesure les deux ; viser l'écart nul | Réglé |
+| Tête en double ou en escalier | La tête restait aussi sur le calque du corps ; découpe sans demi-teinte | Ôter la tête du corps, combler dessous, adoucir la découpe | Réglé |
+| Aigles de dos en masse brune dans une file | Envergure de dos plus large que l'ancienne (53 px contre 41) | Taille réduite de 15 %, adoptée par le porteur. L'aile levée cache encore par moments la tête du précédent | Accepté |
+| La barre de vie touche la tête de dos | Tête plus haute dans la vue de dos | Oiseau 3 px plus bas (`foot`) | Réglé |
+| Le survol d'une file serrée désigne l'oiseau de devant | Règle du jeu : le premier plan l'emporte | `body` limité au corps, sans les bouts d'ailes ; un test vérifie que chaque oiseau reste désignable | Réglé, test ajouté |
 
 **Après toute modification des scripts**, relancer `tout enemy.horde.warrior --sortie verif` et regarder `dessin.png` : l'orc est le témoin. Comparer au dernier rendu de la chaîne, qui se rejoue au pixel près ; les planches sud-est et nord-est publiées en v0.334 viennent du rendu adopté juste avant et en diffèrent sur les contours. Rejouer aussi `enemy.alliance.infantry`, dont les planches de `verif` doivent être celles du jeu, à 0 pixel d'écart dans les quatre vues. Lancer les deux l'un après l'autre : en même temps, ils prennent plus de cinq minutes au lieu de deux et demie chacun.
 
@@ -1023,6 +1051,7 @@ Heures de Paris, relevées dans les échanges. Entre la bascule en 3D et l'adopt
 | Tortue gardienne `enemy.neutral.turtle` | Commencée le 28 décembre 2026 sur `feature/unite-tortue`. Sud-est tiré de l'illustration, sud-ouest de Codex (`71bbb9a2`), dos assemblés par Claude Code avec les plaques des vues de face, Codex étant à court de quota. Quatre vues à l'arrêt acceptées par le porteur le 28 décembre (« Oui, anime-la »). Rythme choisi par le porteur le 28 décembre : pas plus ample, 1,4 cycle par seconde à ×1,5 (« B, pas plus ample »). Quatre vues animées, **adoptées par le porteur le 28 décembre (« Oui, on la garde »)** et publiées en v0.352. Dos : carapace de Codex (`7b2469ac`) choisie par le porteur le 28 décembre (« Carapace de Codex »), tête et mouvement inchangés, marche refaite et adoptée le même jour (« Oui, on la garde »), publiée en v0.354. Démarche de référence : la marche actuelle, préférée par le porteur le 23 novembre 2026 |
 | Taupe des galeries `enemy.neutral.mole` | Commencée et **adoptée** le 1er janvier 2027 (« Oui, on la garde »), publiée en v0.357 | Quadrupède. Sud-est tiré de l'illustration, trois vues de Codex (`9ffdc9f8`), calques dessinés par Claude Code. Foulée de l'ancienne marche gardée (13,9 px affichés contre 13,6), toile [1480, 1080], 31 px de haut au lieu de 25 | Adoptée à la première présentation, sans retour ; l'écart de taille lui a été signalé avant son accord | Griffes sous le museau, arc sombre sous les fondus, boucles au poignet, pied pincé, toile trop courte, enfoncement mesuré sur la case |
 | Golem de magma `enemy.neutral.magma_golem` | Commencé le 1er janvier 2027 (« Oui, le Golem ») sur `feature/unite-bouquetin` ; marche dans quatre vues **adoptée le 1er janvier 2027** (« Oui, l'adopter ») | Première créature en blocs durs (étape 0 ter). Quatre peintures de Codex (`8f409440`), démarche approuvée le 28 novembre 2026 reprise à l'identique | Aucun retour de correction : adoptée à la première présentation, publiée en v0.355 | Orteil pris par le poing, taches noires aux chevilles, pointes de trait, encoche à l'épaule : réglés avant présentation |
+| Aigle des cimes `enemy.neutral.eagle` | Commencé et **adopté** le 2 janvier 2027 (« Oui, on le garde »), à publier | Première créature ailée (étape 0 quater). Quatre peintures de Codex (`75d871ba`), teintes accordées par Claude Code, ailes reconstruites plume par plume | Adopté à la première présentation, sans retour ; taille réduite et têtes parfois cachées signalées avant son accord | Racine de l'aile, file serrée, survol |
 
 Noter à chaque unité le temps passé et le nombre d'allers-retours : c'est la mesure de l'industrialisation. Objectif proposé pour la suivante, à confirmer par le porteur : une livraison de Codex, un calage, une présentation, au plus deux retours.
 
