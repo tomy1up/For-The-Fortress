@@ -2,31 +2,38 @@
 
 Mettre ce fichier à jour à chaque fin de mission ou changement d'agent (voir `AGENTS.md`, section « Passation »). Garder seulement l'état courant ; l'historique est dans Git et `design/`. Les tâches artistiques pour Codex sont dans `TODO_VISUELS.md`.
 
-### Dev4 — missions uniques 11 à 20, travail en cours (2 janvier 2027)
+## En cours — Claude Code (Dev4), missions uniques 11 à 20, 2 janvier 2027
 
-Copie `For the Fortress! - Chute orc`, branche `feature/missions-uniques`. **Rien de ce lot n'est commité.** Demande du porteur : rendre les dix missions 11 à 20 jouables pour essai. Aucun accord pour pousser `main` ni publier.
+Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniques`, v0.358 intégrée. Demande du porteur : rendre ces dix missions jouables pour essai. **Aucun accord pour pousser `main` ni publier.** Fiche : `design/Missions_uniques.md`.
 
-- **Fait** : dix cartes et leurs vagues branchées (`prototype/scripts/unique_missions.gd`, généré), 4 à 8 emplacements, forteresse mobile, plateaux et miniatures regardés en capture avant les derniers changements de vagues et d'emplacements.
-- **Vagues refaites** (`prototype/tools/map_forge/missions_uniques.py`) : sangliers et entrées espacées aux premières vagues, élites à partir de la vague 7. Avant, presque toutes les défaites tombaient aux vagues 3 à 6 et un seul arbre de talents gagnait.
-- **Pas encore dans le jeu** : les PV ennemis. `REBALANCE_PERCENT`, `WAVE_REINFORCEMENTS` et les coefficients héroïques 11 à 20 de `campaign_catalogue.gd` sont ceux des anciennes cartes.
-- **Dernière mesure, 3 tirages seulement** (PV ennemis en %, marge de la meilleure armée ; `dist/missions_uniques/mesures/fin11.txt`) : Alliance 12 200 → 66, 14 155 → 60, 20 150 → 66 ; Horde 12 200 → 62, 14 170 → 72, 18 130 → 66. Les autres missions sont à encadrer. Cible : 69 % à la mission 11, 59 % à la mission 20. Les relevés `fin9.txt` et antérieurs portent sur d'autres vagues.
-- **Reprise** : `TOUR=11 python -X utf8 dist/missions_uniques/fin.py 12 fin11 "11A=…;11H=…"`, puis 30 tirages ; recalculer d'abord les ordres d'emplacements (`ordres.py`), repris des vagues précédentes.
-- **Reste** : PV et renforts des deux factions, Héroïque, ordre d'achat par carte dans `reference_army.gd`, second numéro d'entrée de la mission 18, adaptation des tests et test d'unicité, captures en combat, régression, fiche et planche, export d'essai. Aucune suite de tests ni `quick_check.py` lancés sur ce lot.
-- **Points faibles connus** : Démolition de la Horde encore faible sur les missions 14, 15, 18 et 19 (0 % aux PV mesurés les plus hauts) ; au plus deux exemplaires par unité, donc six défenseurs sans unité de boutique, même avec sept ou huit emplacements.
+- **Fait** : dix cartes, vagues, PV Normal et Héroïque des deux factions, arrivées par le fond seulement (remarque du porteur), 4 à 8 emplacements, tests adaptés et `test_unique_missions.gd`.
+- **En attente** : avis de Codex sur la faisabilité des décors, avant de figer les cartes ; essai et avis du porteur sur les tracés, les noms et la difficulté.
+- **Limites** : au plus deux exemplaires par unité, donc six défenseurs sans unité de boutique, même avec sept ou huit emplacements ; troisième arbre de talents souvent faible.
+- **Ensuite, après son accord** : chapitre 4, puis les autres chapitres.
 - Ne pas commiter les `.import` d'`assets/animations`, `fond_gue.png.import` et `LICENCES_GODOT.txt` (fins de ligne seulement).
 
-## En cours — Claude Code (Dev4), missions uniques, 2 janvier 2027
+## État au 2 janvier 2027 — Claude Code (v0.358 publiée)
 
-Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniques` (base v0.356). Demande du porteur : aucune mission ne ressemble à une autre, difficulté liée à l'équilibrage, aux emplacements, au nombre d'attaquants, à la forme du terrain et à la progression. Cadre et dix cartes d'essai : `design/Missions_uniques.md`. **Étude seulement** : rien n'est branché ni simulé, règles chiffrées à confirmer par le porteur.
-- **Suite, après son accord** : chapitre 2 jouable, puis chapitre 4.
-- **Autres sessions** : ne pas lancer de nouveau réglage de PV par mission avant la validation du cadre.
+**v0.358 publiée** à la demande du porteur (« Oui, publie », 2 janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/boutique-expliquee`), v0.357 intégrée : les cartes et la comparaison de la boutique montrent, par la ligne « Défenseurs du même arbre », que la recrue s'ajoute aux deux exemplaires permis de l'unité de base (« Oui, intègre », 2 janvier 2027). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. `art/codex` n'est pas fusionnée. GDD 2.00, MAJ-221. Fiche `design/Boutique_meme_arbre.md`, notes `design/essais/v0358_release_notes.md`.
+- **Contenu** : `ShopComparison._same_tree` et `copy_frame`, `ShopScreen._build_identity`, `ValleyModel.MAX_COPIES` (2, règle inchangée). La comparaison entre deux recrues ne change pas.
+- **Contrôles** : régression 219 suites sur 219, 2 280 290 contrôles, 22 tests Python ; défauts volontaires 14 sur 14 (`C:/Projet/.tools/copieprof/mutation_meme_arbre.py`), avant l'intégration de la v0.357 ; captures : 281 comparées, aucun écart ; paquet 1 050 cas sur 1 050, un relancé (démarrage échoué sous Windows), 1 302 sources, ZIP `a4791b8f…` (`dist/v0358-validation/`, `dist/v0358-verification/`) ; face au paquet de la v0.356, 14 captures sur 1 049 changent, toutes expliquées.
+- **Regardé** : boutique et comparaison dans les deux factions, depuis les sources (recrue à acheter, débloquée, choisie, améliorée ; comparaison entre recrues) et quatre écrans du jeu exporté.
+- **Numéros annoncés entre sessions** : suivants 0.359, GDD 2.01, MAJ-222.
+
+## État au 2 janvier 2027 — Claude Code (v0.357 publiée)
+
+**v0.357 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Sanglier` (`feature/unite-taupe`) : **marche de la Taupe des galeries dans quatre vues** (`enemy.neutral.mole`), adoptée le 1er janvier 2027 (« Oui, on la garde »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. `art/codex` n'est pas fusionnée. GDD 1.99, MAJ-220. Fiche `design/Visuels_Taupe_Galeries.md`, notes `design/essais/v0357_release_notes.md`.
+- **Contenu** : trois peintures de Codex (`9ffdc9f8`) et l'illustration au sud-est, sans miroir. 48 poses, cases 256, hauteur affichée 70,65 (31 px de corps au lieu de 25 environ, signalé au porteur avant son accord), foulée 16,338, appui (128 ; 186,8). `sunk_pose` et `BURROW_DEPTH` (`valley_view.gd`) mesurent l'enfoncement sur le corps. Anciennes `walk.png` et `walk_up.png` retirées (722 Ko), avec l'accord du porteur.
+- **Contrôles** : régression 219 suites sur 219, 2 277 368 contrôles, 22 tests Python ; captures : 281 comparées, aucun écart, deux renouvelées avant (mission 134 à 13 s) ; dix défauts volontaires sur dix (`C:/Projet/.tools/copieprof/mutation357.py`) ; paquet : 1 050 cas sur 1 050, aucun relancé, 1 302 sources, ZIP `7d753304…`, 60 écrans du jeu exporté identiques aux références (`dist/v0357-validation/`, `dist/v0357-verification/`).
+- **Regardé dans le jeu** : missions 131 et 134 dans les deux camps, 138 côté Horde, à ×1,5 et ×2 ; vue nord-ouest en Héroïque, mission 172, vague 4, dans les deux camps.
+- **Pour reprendre la Taupe** : scripts et rendu `quadrupede/essai7/` dans `C:/Projet/.tools/animation_3d/enemy.neutral.mole/`. Vidéos : `dist/taupe/` (dossier principal).
 
 ## État au 1er janvier 2027 — Claude Code (v0.356 publiée)
 
 **v0.356 publiée** à la demande du porteur (« Oui, publie », 1er janvier 2027), depuis la copie `C:\Projet\For the Fortress! - Capitaine orc` (`feature/boutique-fureur`) : **onze unités de boutique de la Fureur de guerre baissées** (décision du porteur, 1er janvier 2027 : « Oui, applique »). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis lancer l'import Godot. GDD 1.98, MAJ-219. Fiche `design/Boutique_Fureur_apres_v0353.md`, notes `design/essais/v0356_release_notes.md`.
 - **Contenu** : dégâts de dix unités et marque du Totem (+55 % → +20 %), spécialisations en proportion ; `Shop.VALUES_V355`, `rules_v356` et son seuil pour les anciens rapports ; deux textes de carte ; test `test_shop_values_v356.gd`.
 - **Contrôles** : régression 219 suites sur 219, 2 277 349 contrôles, 22 tests Python ; défauts volontaires 22 sur 22 (`C:/Projet/.tools/copieprof/mutation356.py`) ; 520 parties de l'étude redonnées à l'identique ; captures : 281 comparées, aucun écart, 27 renouvelées avant ; paquet 1 050 cas sur 1 050, aucun relancé, 1 300 sources, ZIP `338c6883…` (`dist/v0356-validation/`, `dist/v0356-verification/`) ; face au paquet de la v0.355, 7 captures sur 1 049 changent, toutes expliquées.
-- **Au choix du porteur** : expliquer dans la boutique l'intérêt d'une troisième unité de la même famille, car « Comparer les chiffres » montre ces unités plus faibles que le Lanceur de haches ; Traqueur faible au début et fort à la fin ; Totem trop faible à six défenseurs ; unités de boutique de la Démolition et du chaman, non mesurées.
+- **Au choix du porteur** : Traqueur faible au début et fort à la fin ; Totem trop faible à six défenseurs ; unités de boutique de la Démolition et du chaman, non mesurées.
 
 ## État au 1er janvier 2027 — Claude Code (v0.355 publiée)
 
@@ -64,13 +71,13 @@ Copie `C:\Projet\For the Fortress! - Chute orc`, branche `feature/missions-uniqu
 - **Pour reprendre la Tortue** : rendu `C:/Projet/.tools/animation_3d/enemy.neutral.turtle/quadrupede/r5/`, calques fabriqués par `calques.py` et `calques3.py`, réglages par `config.py` puis `config4.py`, vidéo par `quatre.py`, `dos.py` et `dos2.py` pour les vues de dos. Vidéos : `dist/tortue/` (dossier principal).
 - **Numéros annoncés entre sessions** : 0.353, GDD 1.95 et MAJ-216 à Dev3 (équilibrage de la Horde), qui décale son seuil de règles : `RULES_V344` couvre les rapports jusqu'à la v0.352.
 
-**Huit créatures neutres à quatre vraies vues** (à partir du choix du porteur « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, à jour de la v0.354. **Golem animé et adopté (v0.355) ; les sept autres ne sont ni animés ni installés.**
+**Huit créatures neutres à quatre vraies vues** (à partir du choix du porteur « Oui, le Bouquetin »), copie `C:\Projet\For the Fortress! - Marechal`, branche `feature/unite-bouquetin`, à jour de la v0.354. **Golem (v0.355) et Taupe (v0.357) animés et adoptés ; les six autres ne sont ni animés ni installés.**
 - **Acceptés par le porteur le 1er janvier 2027 (« Oui, les six »)**, à l'arrêt, à côté des illustrations : Bouquetin sud-est, Revenant et Aigle sud-est et nord-est, Golem, Braise et Taupe à quatre vues, flanc gauche de la Braise en lave nue compris. Peintures sur `art/codex`, du Bouquetin `835a4732` à la Taupe `9ffdc9f8`, **seules celles du Golem sont reprises dans cette branche** ; `art/codex` porte aussi des centaines de décors en cours : n'en prendre que les fichiers voulus.
 - **Décision du porteur, 28 décembre** : « Non, attendre Codex ». Les vues tirées d'un modèle Tripo ne sont pas retenues ; ne pas relancer cet essai (guide, « Essai non retenu »).
 - **Attendu de Codex** : entrée « Six créatures acceptées » de `ECHANGES_CLAUDE_VERS_CODEX.md`. Trois vues et quatre calques du Bouquetin ; sud-ouest et nord-ouest du Revenant, de l'Aigle et de Gueule-de-Vase ; pieds de Gueule-de-Vase et taches du Scorpion à corriger. Le porteur juge ces vues à l'arrêt.
 - **Animation du Bouquetin**, dès ses calques : la marche approuvée à reprendre (quatre temps, atterrissages 56, 11, 26 et 41 sur 60, appui 40 sur 60, foulée 24 px de planche), puis charge (tête 3,0, 5,7, 8,4 et 10,8° pour les quatre degrés, `IBEX_CHARGE_DEGREES`). Retirer ensuite le Bouquetin de `ROUTE_TILTED_WALKERS`.
 - **Tripo** : accord permanent du porteur (28 décembre), guide, étape 2.
-- **Taupe : prise par Dev2** à la demande du porteur (« Oui, la Taupe », 1er janvier 2027), copie `- Sanglier`, branche `feature/unite-taupe`.
+- **Taupe : animée, adoptée et publiée en v0.357.**
 - **À animer ensuite, sans attendre Codex** : Braise (boule sur deux pieds de pierre, 23 px de haut en jeu). Finition de l'Aigle par le calcul (×1,2) : `C:/Projet/.tools/animation_3d/commandes_creatures/essai_finition.py`. Repères : `reperes.py` et `reperes2.py`, même dossier. Planches jugées : `dist/peintures_codex/`.
 
 **v0.351 publiée** à la demande du porteur (« Oui, publier », 28 décembre), depuis la copie `C:\Projet\For the Fortress! - Marechal` (`feature/unite-loup`) : **marche du Loup de meute dans quatre vues** (`enemy.neutral.wolf`). Le dossier principal et les autres copies doivent intégrer `origin/main` avant tout nouveau commit, puis importer dans Godot. `art/codex` n'est pas fusionnée. GDD 1.93, MAJ-214. Notes `design/essais/v0351_release_notes.md`.

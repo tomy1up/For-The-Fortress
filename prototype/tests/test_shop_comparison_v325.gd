@@ -20,6 +20,7 @@ const ShopMarks = preload("res://scripts/shop_marks.gd")
 const GAIN := ["244338","83bda5","daf4cb"]
 const TRADEOFF := ["4a312e","d69988","ffcab8"]
 const TALENTS := "Les talents de cette famille s’appliquent aux deux unités."
+const TREE := Vector2(24,26) # ligne « Défenseurs du même arbre » (2 janvier 2027) : px ajoutés au panneau, puis au pied en plus du panneau
 ## Pictogrammes de rôle de l'atelier « roles-comparatif-324 », par type à partir de 6 (cd4fc758).
 const ROLE_TAGS := "cadence degats rebond explosion portee degats cadence explosion prix_recrue brulure portee degats cadence explosion prix_recrue brulure cibles execution perce_armure si_rapides rebond execution perce_armure si_rapides ralentissement marque soutien ralentissement marque soutien butin si_pres_entree forteresse explosion_mort xp butin si_pres_entree forteresse explosion_mort xp"
 
@@ -60,7 +61,7 @@ func run() -> void:
 	check(not is_instance_valid(detached),"La coche détachée est libérée avec la boutique")
 	for key in ["volatile","curse","slow","mark","loot","aura","wound","profiles","path","veterans","crowd","crowd_special","spread","spread_bounce","spread_special","bystander","bystander_special","curse_total","travel","ally_example","coins","health_pills","enemy_tiles","road","veteran_stages","delay","roles","common_family","separate_family","offer_owned","offer_locked","offer_buy","offer_coins","neighbour_status","neighbour_plain","delta_gain","delta_tradeoff",
 			"pair","pair_self","pair_back","no_reference","nav_keys","nav_buttons","nav_pages","nav_ends","escape","requested_kept","requested_reset",
-			"footer_blocked","footer_owned","footer_chosen","footer_heroic","footer_missions","footer_po","footer_buy","footer_full"]:
+			"footer_blocked","footer_owned","footer_chosen","footer_heroic","footer_missions","footer_po","footer_buy","footer_full","same_tree"]:
 		check(tally.get(key,0) > 0,"Cas rencontré : "+key)
 	print("Cas rencontrés : ",tally)
 	print("SHOP_COMPARISON_V325_TESTS checks=%d failures=%d" % [checks,failures])
@@ -191,8 +192,8 @@ func layout_of(card: Dictionary) -> Dictionary:
 	var band: float = 42.0 if alt.has("slow_seconds") else 56.0 if alt.has("mark_seconds") or alt.has("loot_seconds") or alt.has("aura_radius") else 0.0
 	var tops: Array[float] = []
 	for row in range(8): tops.append(154.0+row*42+(insert if row >= 2 else 0.0))
-	return {"rows":rows,"footer":footer,"insert":insert,"band":band,"tops":tops,"note":footer+band+insert,"close":footer+70+band+insert,
-		"height":footer+124+band+insert,"y":(800.0-(footer+124))/2.0-(band+insert)/2.0,"replaced":alt.has("entrance_mult") or alt.has("pivot_bonus")}
+	return {"rows":rows,"footer":footer,"insert":insert,"band":band,"tops":tops,"tree":footer+band+insert-8.0,"note":footer+band+insert+TREE.x+TREE.y,"close":footer+70+band+insert+TREE.x,
+		"height":footer+124+band+insert+TREE.x,"y":(800.0-(footer+124))/2.0-(band+insert+TREE.x)/2.0,"replaced":alt.has("entrance_mult") or alt.has("pivot_bonus")}
 
 func verify_details(side: int) -> void:
 	var p := profile_with(side,200,100000)
@@ -213,7 +214,8 @@ func verify_details(side: int) -> void:
 			if row < expected.rows: check(shop.comparison_rows[row][0].position.y == tops[row] and shop.comparison_rows[row][2].position.y == tops[row],"%s, ligne %d : hauteur %s" % [tag,row,num(tops[row])])
 		check(shop.comparison_rows[0][0].text == "Recrutement en or de combat" and shop.comparison_rows[3][0].text == "Portée en cases","%s : libellés des jauges" % tag)
 		check(label_at(shop,"Tirs sur 6 s",Vector2(206,tops[2]+2),14,"efd99f"),"%s : légende de la cadence" % tag)
-		check(not shop.comparison_note.visible and not shop.comparison_note_mark.visible and label_at(shop,TALENTS,Vector2(48,expected.note+34),15),"%s : talents partagés sous le pied d'état" % tag)
+		check(not shop.comparison_note.visible and not shop.comparison_note_mark.visible and not has_text(shop,TALENTS),"%s : plus de phrase sur les talents sous le pied d'état" % tag)
+		verify_tree(shop,card,expected)
 		verify_rows_deltas(shop,card,expected)
 		verify_bars(shop,card,[card.family,card.type],tops,not expected.replaced)
 		verify_effects(shop,card,expected)
@@ -230,6 +232,38 @@ func verify_details(side: int) -> void:
 	shop._close_comparison()
 	check(JSON.stringify(p.data) == before,"Faction %d : consulter ne change pas le profil" % side)
 	shop.free()
+
+## Défenseurs du même arbre : deux exemplaires sans la recrue, quatre avec elle, et le combat les accepte vraiment (ni plus, ni moins).
+func verify_tree(shop: ShopScreen, card: Dictionary, expected: Dictionary) -> void:
+	var tag: String = card.name
+	var band: Panel = shop.comparison.layer.get_node_or_null("SameTree")
+	check(band != null and band.position == Vector2(14,expected.tree) and band.size == Vector2(912,42),"%s : ligne de l'arbre au-dessus du pied" % tag)
+	if band == null: return
+	note("same_tree")
+	for node in decor(shop):
+		if node == band or band.is_ancestor_of(node) or node.get_parent() != shop.comparison.layer or not node is Panel or not node.visible: continue
+		check(not Rect2(node.position,node.size).intersects(band.get_rect()),"%s : %s ne touche pas la ligne de l'arbre" % [tag,node.name])
+	var model := Model.new(true)
+	check(model.configure_auxiliary(card.type),"%s : recrue choisie pour la mission" % tag)
+	model.select_faction(card.faction);model.gold = 100000
+	var bought: Dictionary = {};var slot: int = 0
+	for type in [card.family,card.type]:
+		bought[type] = 0
+		for attempt in range(3):
+			if model.buy(slot,type): bought[type] += 1;slot += 1
+	var totals: Array = [bought[card.family],bought[card.family]+bought[card.type]]
+	check(totals == [2,4],"%s : le combat accepte %s défenseurs de l'arbre" % [tag,totals])
+	var frames: Array = band.get_children().filter(func(node): return node is Panel and node.name != "Delta")
+	var wanted: Array = []
+	for side in range(2):
+		check(label_at(shop,"%d max." % totals[side],Vector2(324+300*side,expected.tree+9),16,"f3efe0"),"%s : %d max." % [tag,totals[side]])
+		for copy in range(totals[side]): wanted.append([Vector2(366+300*side+31*copy,4),card.type if copy >= bought[card.family] else card.family,copy >= bought[card.family]])
+	check(frames.size() == wanted.size(),"%s : %d portraits" % [tag,frames.size()])
+	for index in range(mini(frames.size(),wanted.size())):
+		var frame: Panel = frames[index];var style: StyleBoxFlat = frame.get_theme_stylebox("panel")
+		check(frame.position == wanted[index][0] and frame.size == Vector2(29,34) and frame.get_child(0).texture == Portraits.unit(wanted[index][1]) and style.border_color == Color("f0c75e" if wanted[index][2] else "4f8270"),"%s : portrait %d de la ligne" % [tag,index])
+	check(label_at(shop,"Défenseurs du même arbre",Vector2(48,expected.tree+9),16,"f3dca7") and icon_at(shop,"res://assets/ui/icons/soutien_24.png",Vector2(20,expected.tree+9)),"%s : libellé et pictogramme" % tag)
+	delta_is(shop,Vector2(806,expected.tree+8),"+%d" % bought[card.type],true,"%s, défenseurs ajoutés" % tag)
 
 func verify_rows_deltas(shop: ShopScreen, card: Dictionary, expected: Dictionary) -> void:
 	var base: Dictionary = Model.ROSTER[card.family];var alt: Dictionary = Model.ROSTER[card.type]
@@ -250,7 +284,7 @@ func verify_rows_deltas(shop: ShopScreen, card: Dictionary, expected: Dictionary
 	if alt.has("wounded_bonus"): extra = 1
 	for kind in ["heavy_mult","entrance_mult","pivot_bonus"]:
 		if alt.has(kind): extra = -1
-	if extra >= 0: check(deltas(shop).size() == count+extra,"%s : %d pastilles d'écart (%d)" % [card.name,count+extra,deltas(shop).size()])
+	if extra >= 0: check(deltas(shop).size() == count+extra+1,"%s : %d pastilles d'écart, celle de l'arbre comprise (%d)" % [card.name,count+extra+1,deltas(shop).size()])
 
 func verify_bars(shop: ShopScreen, card: Dictionary, types: Array, tops: Array, damage_row: bool) -> void:
 	var tag: String = card.name
@@ -598,7 +632,7 @@ func verify_footer(side: int) -> void:
 					check(part_is(shop,324,y,"","Achat possible","a7edbf") and part_is(shop,624,y,"po_16","Après achat · %d PO" % -missing,"f6ce83"),"%s : achat possible et solde après achat" % tag)
 				if wins < needed and missing > 0: note("footer_full")
 				check(parts == 1+int(wins < needed)+int(missing > 0)+(2 if possible else 0),"%s : pied de %d parties" % [tag,parts])
-			check(y+57 < shop.comparison_close.position.y,"%s : pied au-dessus du retour" % tag)
+			check(y+29 < shop.comparison_close.position.y and shop.comparison.layer.has_node("SameTree"),"%s : pied et jauges au-dessus du retour, ligne de l'arbre gardée" % tag)
 		shop._close_comparison()
 		check(JSON.stringify(p.data) == before,"Faction %d (%s) : profil inchangé" % [side,sample[0]])
 		shop.free()
@@ -674,7 +708,7 @@ func verify_pairs(side: int) -> void:
 						var joint: Node = shop.comparison.layer.get_node_or_null("Joint%d" % joint_side)
 						var u: float = 462+300*joint_side
 						check(joint is Line2D and joint.points == PackedVector2Array([Vector2(u,356),Vector2(u,384),Vector2(left-10 if joint_side == 0 else left+44+width+10,384)]) and joint.default_color == Color("78ad98") and joint.width == 2,"%s : lien %d vers la famille commune" % [tag,joint_side])
-			check(label_at(shop,"Rôle",Vector2(24,326),16) and label_at(shop,"Talents en commun" if common else "Talents partagés avec",Vector2(24,373),16) and not has_text(shop,TALENTS) and not label_at(shop,card.name,Vector2(24,418),15),"%s : rôle et talents, sans la note générique" % tag)
+			check(label_at(shop,"Rôle",Vector2(24,326),16) and label_at(shop,"Talents en commun" if common else "Talents partagés avec",Vector2(24,373),16) and not has_text(shop,TALENTS) and not shop.comparison.layer.has_node("SameTree") and not label_at(shop,card.name,Vector2(24,418),15),"%s : rôle et talents, sans la note générique" % tag)
 			check(decor(shop).filter(func(node): return node.get_script() != null and node.get("count") != null).is_empty(),"%s : pas de silhouettes entre renforts" % tag)
 			switcher = shop.comparison.switcher
 			check(switcher != null and switcher.text == "Voir la fiche détaillée" and switcher.has_focus() and switcher.get_child(0).texture == Portraits.unit(card.type),"%s : bouton de retour à la fiche détaillée" % tag)

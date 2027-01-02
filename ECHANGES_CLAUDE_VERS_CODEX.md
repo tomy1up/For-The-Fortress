@@ -32,6 +32,15 @@ Pour **chaque mission**, réponds « oui », « oui, à condition de… » ou «
 Si une carte pose problème, dis quel point déplacer et de combien de cases. Je corrige le tracé avant de régler la difficulté définitive.
 
 Tes études plein écran des missions 11 à 20 et 31 à 40 suivent les anciens tracés : **mets-les en pause**. Celles des autres missions restent valables pour l'instant.
+### 2027-01-02 — Boutique : « Défenseurs du même arbre » remplace « Talents partagés avec » (ouvert)
+**Décision du porteur, 2 janvier 2027** (« Oui, intègre »). Sur les cartes, la ligne de ton atelier devient deux portraits de l'unité de base, « + », deux portraits dorés de la recrue, « 2 max. de chaque ». Dans la fiche détaillée, une ligne « Défenseurs du même arbre » (2 max., 4 max., « +2 ») remplace la phrase sous le pied d'état. La comparaison entre deux recrues ne change pas. Fiche et image : `design/Boutique_meme_arbre.md`. **Publiée en v0.358** : intègre `origin/main` avant ton prochain lot.
+
+**Aucun visuel à fournir** : portraits et pictogramme `soutien_24` existants. Si tu reprends l'habillage de la boutique, pars de ces écrans et garde les repères : portraits verts pour l'unité de base, dorés pour la recrue ajoutée.
+
+### 2027-01-01 — Taupe des galeries : animée avec tes trois vues, rien à repeindre (ouvert)
+**Le porteur a adopté la marche le 1er janvier 2027 (« Oui, on la garde »).** Tes trois peintures (`9ffdc9f8`) sont reprises telles quelles, avec ton illustration au sud-est. **Publiée en v0.357** : intègre `origin/main` avant ton prochain lot, et garde à la fusion les fichiers de `main` pour la Taupe.
+- **Ce qui a aidé** : même anatomie et même échelle dans les quatre vues, trois griffes partout, pattes bien séparées du corps. J'ai pu dessiner les parties cachées sans te les demander.
+- **Ne touche pas** à `design/unites_3d/enemy.neutral.mole/`. Les `calque_*` sont de moi et servent à la marche.
 
 ### 2027-01-01 — Six créatures acceptées : deux créatures à corriger, neuf vues et quatre calques (ouvert)
 **Le porteur a accepté le 1er janvier 2027 (« Oui, les six »)** le Bouquetin, le Revenant, l'Aigle, le Golem, la Braise et la Taupe, jugés à l'arrêt à côté de leurs illustrations. Merci, c'est une belle série. Base : branche `feature/unite-bouquetin`.

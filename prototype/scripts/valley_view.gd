@@ -3515,7 +3515,7 @@ func _draw_sheet_walker(id: String, enemy: Dictionary, motion: Dictionary, scale
 	var region: Rect2 = SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,cycle))
 	var rect: Rect2 = SheetAnimations.destination(spec,anim)
 	if _burrow_sink > 0.0:
-		var sunk: Dictionary = sunk_pose(rect,region,_burrow_sink)
+		var sunk: Dictionary = sunk_pose(rect,region,_burrow_sink,SheetAnimations.body_destination(spec,anim))
 		if sunk.region.size.y <= 0.0: return
 		rect = sunk.rect;region = sunk.region
 	draw_texture_rect_region(texture,rect,region,_enemy_tint(hit_strength))
@@ -4120,12 +4120,14 @@ func _draw_burrow_sheet(state: String, point: Vector2, enemy: Dictionary, progre
 	draw_texture_rect_region(texture,SheetAnimations.destination(spec,anim),SheetAnimations.frame_region(anim,SheetAnimations.frame_index(anim,phase)))
 	draw_set_transform(Vector2.ZERO)
 
-## Pose qui s'enfonce : décalée vers le bas et rognée au ras du sol (`rect` et `region` de la pose entière).
-static func sunk_pose(rect: Rect2, region: Rect2, sink: float) -> Dictionary:
-	var ground: float = lerpf(rect.end.y,2.0,smoothstep(0.0,0.3,sink))
-	var shifted := Rect2(rect.position+Vector2(0.0,-rect.position.y*sink),rect.size)
+## Pose qui s'enfonce : décalée vers le bas et rognée au ras du sol (`rect` et `region` de la pose entière). La descente se mesure sur le corps (`body`), pas sur la case, dont les marges
+## changent d'une planche à l'autre ; `BURROW_DEPTH` garde le rythme validé avec les planches de la v0.272.
+const BURROW_DEPTH := 1.3
+static func sunk_pose(rect: Rect2, region: Rect2, sink: float, body: Rect2 = rect) -> Dictionary:
+	var ground: float = lerpf(body.end.y,2.0,smoothstep(0.0,0.3,sink))
+	var shifted := Rect2(rect.position+Vector2(0.0,-body.position.y*BURROW_DEPTH*sink),rect.size)
 	var shown: float = clampf((ground-shifted.position.y)/rect.size.y,0.0,1.0)
-	return {"rect":Rect2(shifted.position,Vector2(rect.size.x,rect.size.y*shown)),"region":Rect2(region.position,Vector2(region.size.x,region.size.y*shown))}
+	return {"rect":Rect2(shifted.position.x,minf(shifted.position.y,ground),rect.size.x,rect.size.y*shown),"region":Rect2(region.position,Vector2(region.size.x,region.size.y*shown))}
 
 ## Taupe sous terre : un monticule qui avance, sans corps ni jauge, pour montrer qu'elle ne peut pas être visée.
 func _draw_burrow(point: Vector2, enemy: Dictionary) -> void:
