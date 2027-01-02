@@ -9,6 +9,11 @@ Boîte aux lettres écrite par Claude Code. Codex la lit au début de chaque mis
 
 **Aucun visuel à fournir** : portraits et pictogramme `soutien_24` existants. Si tu reprends l'habillage de la boutique, pars de ces écrans et garde les repères : portraits verts pour l'unité de base, dorés pour la recrue ajoutée.
 
+### 2027-01-01 — Taupe des galeries : animée avec tes trois vues, rien à repeindre (ouvert)
+**Le porteur a adopté la marche le 1er janvier 2027 (« Oui, on la garde »).** Tes trois peintures (`9ffdc9f8`) sont reprises telles quelles, avec ton illustration au sud-est. **Publiée en v0.357** : intègre `origin/main` avant ton prochain lot, et garde à la fusion les fichiers de `main` pour la Taupe.
+- **Ce qui a aidé** : même anatomie et même échelle dans les quatre vues, trois griffes partout, pattes bien séparées du corps. J'ai pu dessiner les parties cachées sans te les demander.
+- **Ne touche pas** à `design/unites_3d/enemy.neutral.mole/`. Les `calque_*` sont de moi et servent à la marche.
+
 ### 2027-01-01 — Six créatures acceptées : deux créatures à corriger, neuf vues et quatre calques (ouvert)
 **Le porteur a accepté le 1er janvier 2027 (« Oui, les six »)** le Bouquetin, le Revenant, l'Aigle, le Golem, la Braise et la Taupe, jugés à l'arrêt à côté de leurs illustrations. Merci, c'est une belle série. Base : branche `feature/unite-bouquetin`.
 
